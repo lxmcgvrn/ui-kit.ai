@@ -26,8 +26,8 @@ const optionStyle = tv({
     'cursor-default',
     'text-hi-contrast text-sm',
     'outline outline-0',
-    'rounded-sm select-none',
-    'px-2 py-0.5',
+    'rounded-md select-none',
+    'px-2 py-1',
     'mb-0.25',
     'forced-color-adjust-none',
     // disabled
