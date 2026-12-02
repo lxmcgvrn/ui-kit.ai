@@ -28,6 +28,7 @@ const optionStyle = tv({
     'outline outline-0',
     'rounded-sm select-none',
     'px-2 py-0.5',
+    'mb-0.25',
     'forced-color-adjust-none',
     // disabled
     'disabled:text-placeholder',
@@ -102,7 +103,13 @@ function OptionsItem<TType extends OptionType>({
             </div>
           ) : null}
           <div className='flex-1 truncate'>
-            <span className={twMerge('flex items-center gap-1', 'truncate font-normal', 'group-selected/options-item:font-medium')}>
+            <span
+              className={twMerge(
+                'flex items-center gap-1',
+                'truncate font-normal'
+                // 'group-selected/options-item:font-medium'
+              )}
+            >
               {props.children ?? props.textValue}
             </span>
             {props.description != null ? (
@@ -142,7 +149,7 @@ OptionsSection.displayName = 'OptionsSection'
 function OptionsSectionHeader(props: RACHeadingProps) {
   return (
     <RACHeader
-      className='text-lo-contrast px-1.5 py-1 text-xs font-medium tracking-wide uppercase'
+      className='text-lo-contrast mt-3 mb-1.5 px-1.5 text-xs font-medium tracking-wide uppercase'
       {...props}
     />
   )
