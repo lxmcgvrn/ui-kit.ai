@@ -7,7 +7,7 @@ const root = import.meta.dirname
 
 const setupFiles = [path.resolve(root, 'vitest.setup.ts')]
 
-/** Published name → source. Mirror in tsconfig, docs tsconfig, next.config. */
+/** Published name → source. Mirror in tsconfig and docs tsconfig. */
 const alias = {
   '@ui-kit.ai/components': path.resolve(root, 'src/components/index.ts'),
   '@ui-kit.ai/mocks': path.resolve(root, 'src/mocks/index.ts'),

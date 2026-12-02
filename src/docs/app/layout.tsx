@@ -1,16 +1,14 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 
+import '@fontsource-variable/inter'
+
 import './global.css'
 
 import { UIKitRouterProvider } from '@/components/providers/router-provider'
+import { SearchDialog } from '@/components/search'
 import { DrawerThemeEditor } from '@/components/theme-editor'
-import { RootProvider } from 'fumadocs-ui/provider'
-import { Inter } from 'next/font/google'
-
-const inter = Inter({
-  subsets: ['latin', 'latin-ext'],
-})
+import { ThemeProvider } from 'next-themes'
 
 export const metadata: Metadata = {
   description: 'A component library for the AI age.',
@@ -28,26 +26,22 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html
-      className={inter.className}
       lang='en'
+      // next-themes sets the theme class before React hydrates.
       suppressHydrationWarning
     >
       <body className='relative flex min-h-screen flex-col antialiased'>
-        <RootProvider
-          search={{
-            options: {
-              // Built by `app/static.json/route.ts`.
-              api: '/static.json',
-              type: 'static',
-            },
-          }}
+        <ThemeProvider
+          attribute='class'
+          disableTransitionOnChange
         >
           <UIKitRouterProvider>
             {children}
-            {/* Mounted once, site-wide: it restores the saved theme on load. */}
+            {/* Mounted once, site-wide: they restore saved state and answer ⌘K. */}
             <DrawerThemeEditor />
+            <SearchDialog />
           </UIKitRouterProvider>
-        </RootProvider>
+        </ThemeProvider>
       </body>
     </html>
   )

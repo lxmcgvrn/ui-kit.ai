@@ -13,20 +13,24 @@ and Vitest) is configured once at the repo root.
   `types` are shared across them
 - `src/theme` - Design tokens and the palette generator
 - `src/mocks` - Mock API handlers used by the docs demos
-- `src/docs` - Documentation site (Next.js + Fumadocs, static export to `src/docs/out`). It owns
-  every page under `src/docs/content/docs` and every demo under `src/docs/components/examples`
+- `src/docs` - Documentation site (Next.js + `@next/mdx`, static export to `src/docs/out`). Each
+  page is its own route, `src/docs/app/docs/**/page.mdx`, and every demo lives under
+  `src/docs/components/examples`
 
-Docs live in the docs app, not next to the components. Fumadocs watches its content directory, so
-colocating pages in `src/components` made every component edit invalidate the whole docs route.
+Every docs page is a static route, so the dev server compiles only the pages you visit and an edit
+recompiles only the pages it touches. Avoid a dynamic `[...slug]` route: in dev, Next re-imports a
+dynamic route in a fresh process on every request to call `generateStaticParams`.
+
+The sidebar, search index and prev/next links read each page's `title` and `description`
+frontmatter (`src/docs/lib/pages.ts`). Leading pages are ordered there; the rest sort by URL.
 
 The docs site imports the library by its published name (`@ui-kit.ai/components`,
 `@ui-kit.ai/theme`, `@ui-kit.ai/mocks`) so documentation snippets stay copy-pasteable, but those
 names are **aliased to source** — there is no build step between editing a component and seeing it
-in the docs. The aliases are declared in four places, and all four must agree:
+in the docs. The aliases are declared in three places, and all three must agree:
 
 - `tsconfig.json` (`compilerOptions.paths`)
-- `src/docs/tsconfig.json` (`compilerOptions.paths`)
-- `src/docs/next.config.mjs` (`turbopack.resolveAlias` **and** the `webpack` alias)
+- `src/docs/tsconfig.json` (`compilerOptions.paths`, which Next reads for both Turbopack and webpack)
 - `vitest.config.mjs` (`resolve.alias`)
 
 ## Development Workflow
@@ -47,22 +51,22 @@ is only a `devDependency`. Run `pnpm build` first — it needs `dist/`.
 A page's MDX and its demos both live in the docs app; only the component source stays in
 `src/components`.
 
-1. Export a `<Component>Props` **interface** from `src/components/<component>/index.tsx`, declared
+1. Export a `<Component>Props` **interface** from `src/components/<component>.tsx`, declared
    directly above the component, with a doc comment on every member — that is what the props table
    is generated from. Prefer `interface X extends Y {}` over a type alias, and give any generic
    parameter a default (`<T extends object = object>`) so it can be resolved by bare name.
 2. Add demo files under `src/docs/components/examples/<component>/<variant>.tsx`, each with
    `'use client'` and a default export.
-3. Add the page at `src/docs/content/docs/components/<component>.mdx` with `title` and
-   `description` frontmatter, and list `<component>` in
-   `src/docs/content/docs/components/meta.json`, which orders the sidebar.
+3. Add the page at `src/docs/app/docs/components/<component>/page.mdx` with `title` and
+   `description` frontmatter. It joins the sidebar, search and pager on its own.
 4. Import each demo with the `@/` alias
    (`import Demo from '@/components/examples/<component>/<variant>'`) and wrap it in
    `<ComponentPreview name='<component>/<variant>'>`, where `name` is the demo's path under the
    examples root, without the extension.
 5. Render the props table with
-   `<AutoTypeTable name='<Component>Props' path='../components/<component>/index.tsx' />` — that
-   path resolves from `src/docs`, so it points at the library source.
+   `<PropsTable name='<Component>Props' path='../components/<component>.tsx' />` — that path
+   resolves from `src/docs`, so it points at the library source. It lists props declared in the
+   library or React Aria; inherited React DOM attributes stay on the type but out of the docs.
 
 ## Commits and Releases
 

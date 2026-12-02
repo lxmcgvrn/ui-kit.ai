@@ -1,9 +1,9 @@
-import type { ComponentProps, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
+import { CodeBlock } from '@/components/code-block'
 import { DemoFrame } from '@/components/demo-frame'
-import { highlight } from 'fumadocs-core/highlight'
-import { CodeBlock, Pre } from 'fumadocs-ui/components/codeblock'
-import { Tab, Tabs } from 'fumadocs-ui/components/tabs'
+import { codeOptions, highlighter } from '@/lib/shiki.mjs'
+import { Tab, TabList, TabPanel, Tabs } from '@ui-kit.ai/components'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 
@@ -21,42 +21,26 @@ export interface ComponentPreviewProps {
 
 /** Renders a demo in a `Preview` tab and its source in a `Code` tab. */
 export async function ComponentPreview({ children, mocks = false, name }: ComponentPreviewProps) {
-  const source = await readExampleSource(name)
-
-  const code = await highlight(source.trim(), {
-    components: {
-      pre: (props: ComponentProps<'pre'>) => (
-        <CodeBlock
-          className='my-0'
-          {...props}
-        >
-          <Pre>{props.children}</Pre>
-        </CodeBlock>
-      ),
-    },
-    lang: 'tsx',
-    themes: {
-      dark: 'github-dark',
-      light: 'github-light',
-    },
-  })
+  const source = await readFile(path.join(EXAMPLES_DIR, `${name}.tsx`), 'utf8')
+  const html = (await highlighter).codeToHtml(source.trim(), { ...codeOptions, lang: 'tsx' })
 
   return (
-    <Tabs
-      // Keep the tab state per demo rather than shared across the page.
-      groupId={`component-preview-${name}`}
-      items={['Preview', 'Code']}
-    >
-      <Tab value='Preview'>
+    <Tabs className='my-4'>
+      <TabList
+        aria-label={`${name} example`}
+        className='mb-2'
+      >
+        <Tab id='preview'>Preview</Tab>
+        <Tab id='code'>Code</Tab>
+      </TabList>
+      <TabPanel id='preview'>
         <DemoFrame mocks={mocks}>{children}</DemoFrame>
-      </Tab>
-      <Tab value='Code'>{code}</Tab>
+      </TabPanel>
+      <TabPanel id='code'>
+        <CodeBlock>
+          <div dangerouslySetInnerHTML={{ __html: html }} />
+        </CodeBlock>
+      </TabPanel>
     </Tabs>
   )
-}
-
-async function readExampleSource(name: string) {
-  const [component = '', example = ''] = name.split('/')
-
-  return readFile(path.join(EXAMPLES_DIR, component, `${example}.tsx`), 'utf8')
 }

@@ -6,9 +6,7 @@
  * page background, root font size, paragraph rhythm, and so on.
  * None of the library's components depend on them, so they were moved here.
  *
- * `global.css` imports this file at exactly the point `../../components/index.css`
- * used to sit in the cascade (before the Fumadocs preset), so the rendered docs
- * site is unchanged.
+ * `global.css` imports it straight after `../../components/index.css`.
  */
 
 /* Scale up hit targets on high resolution mobile devices. */
@@ -36,7 +34,7 @@
 }
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter Variable', sans-serif;
 }
 
 p:not(:last-child) {

@@ -1,5 +1,5 @@
 import { ButtonThemeEditor } from '@/components/theme-editor'
-import { GITHUB_URL } from '@/lib/layout.shared'
+import { GITHUB_URL } from '@/lib/site'
 import { FieldButtonCopy, FieldGroup, Heading, Input, LinkButton, TextField } from '@ui-kit.ai/components'
 import { LucideChevronRight } from 'lucide-react'
 

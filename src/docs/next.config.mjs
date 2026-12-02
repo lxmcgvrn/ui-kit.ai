@@ -1,18 +1,15 @@
-import { createMDX } from 'fumadocs-mdx/next'
+import createMDX from '@next/mdx'
 import path from 'node:path'
-
-const withMDX = createMDX()
 
 const repoRoot = path.resolve(import.meta.dirname, '../..')
 
-/** Mirror in this app's tsconfig, the root tsconfig and vitest.config.mjs. */
-const resolveAlias = {
-  '@ui-kit.ai/components': path.resolve(repoRoot, 'src/components/index.ts'),
-  '@ui-kit.ai/mocks': path.resolve(repoRoot, 'src/mocks/index.ts'),
-  '@ui-kit.ai/theme': path.resolve(repoRoot, 'src/theme/index.ts'),
-}
-
-/** @typedef {{ resolve: { alias?: Record<string, string> } }} WebpackConfig */
+/* Plugins go by name: Turbopack passes loader options as JSON. */
+const withMDX = createMDX({
+  options: {
+    rehypePlugins: ['rehype-slug', path.resolve(import.meta.dirname, 'lib/rehype-code.mjs')],
+    remarkPlugins: ['remark-gfm', 'remark-frontmatter', ['remark-mdx-frontmatter', { name: 'metadata' }]],
+  },
+})
 
 /** @type {import('next').NextConfig} */
 const config = {
@@ -28,25 +25,11 @@ const config = {
   output: 'export',
   // Next otherwise guesses the tracing root, and warns about it.
   outputFileTracingRoot: repoRoot,
-  // `ts-morph` (used by AutoTypeTable) runs server-side and is CommonJS-ish.
-  serverExternalPackages: ['ts-morph'],
+  // Every docs page is an `app/**/page.mdx` route.
+  pageExtensions: ['mdx', 'ts', 'tsx'],
   turbopack: {
     // Otherwise inferred from the lockfile dir, breaking `app/` lookup.
     root: repoRoot,
-  },
-
-  /**
-   * Turbopack takes `resolveAlias`; webpack needs it merged in by hand.
-   * @param {WebpackConfig} webpackConfig Next's own defaults.
-   * @returns {WebpackConfig} The same config, plus our aliases.
-   */
-  webpack: (webpackConfig) => {
-    webpackConfig.resolve.alias = {
-      ...webpackConfig.resolve.alias,
-      ...resolveAlias,
-    }
-
-    return webpackConfig
   },
 }
 
