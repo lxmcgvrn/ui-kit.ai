@@ -57,8 +57,10 @@ A page's MDX and its demos both live in the docs app; only the component source 
    parameter a default (`<T extends object = object>`) so it can be resolved by bare name.
 2. Add demo files under `src/docs/components/examples/<component>/<variant>.tsx`, each with
    `'use client'` and a default export.
-3. Add the page at `src/docs/app/docs/components/<component>/page.mdx` with `title` and
-   `description` frontmatter. It joins the sidebar, search and pager on its own.
+3. Add the page at `src/docs/app/docs/components/<component>/page.mdx` with `title`,
+   `description` and `category` frontmatter. `category` is one of the ids in
+   `src/docs/lib/categories.ts`; the build fails without it. The page joins the sidebar, search and
+   pager on its own.
 4. Import each demo with the `@/` alias
    (`import Demo from '@/components/examples/<component>/<variant>'`) and wrap it in
    `<ComponentPreview name='<component>/<variant>'>`, where `name` is the demo's path under the
