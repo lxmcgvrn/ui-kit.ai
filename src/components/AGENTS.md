@@ -1,0 +1,17 @@
+# Transitions
+
+- Use `ease-out-expo` and `duration-500` unless there is a reason not to. The curve ramps up so steeply that 500ms is perceived as closer to 200-300ms.
+- Never prefix the ease or duration with `entering:`. A transition runs on its end state's timing, so put them on the base style.
+- Group transition styles under one `// transition` comment in a single `tv` call: timing first, then all `entering:` styles on one line, then all `exiting:` styles on one line.
+
+```ts
+const popoverStyles = tv({
+  base: [
+    // transition
+    'ease-out-expo transition-all duration-500',
+    'entering:opacity-0 entering:translate-y-4',
+    'exiting:opacity-0 exiting:translate-y-4',
+    'exiting:pointer-events-none', // keeps content behind interactive during exit
+  ],
+})
+```
