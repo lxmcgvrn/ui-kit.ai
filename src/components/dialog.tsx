@@ -26,11 +26,10 @@ const modalOverlayStyles = tv({
     'fixed inset-0 z-50',
     'h-dvh w-dvw',
     'flex items-center justify-center text-center',
-    // Blurred backdrop, disabled
-    'transition-opacity ease-out',
-    // entering
+    'bg-base/50',
+    // transition
+    'ease-out-expo transition-opacity duration-400',
     'entering:opacity-0',
-    // exiting
     'exiting:opacity-0',
     'exiting:pointer-events-none', // keeps content behind interactive during exit
   ],
@@ -43,15 +42,9 @@ const modalStyles = tv({
     'relative',
     'forced-colors:bg-[Canvas]',
     // transition
-    'transition-transform duration-200',
-    // entering
-    // 'md:entering:translate-y-4',
-    'entering:ease-out',
-    'md:entering:scale-95',
-    // exiting
-    // 'md:exiting:translate-y-4',
-    'exiting:ease-in',
-    'md:exiting:scale-98',
+    'ease-out-expo transition-transform duration-600',
+    'md:entering:translate-y-4',
+    'md:exiting:translate-y-4',
     'exiting:pointer-events-none', // keeps content behind interactive during exit
   ],
 })
