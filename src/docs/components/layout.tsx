@@ -59,7 +59,7 @@ export function LayoutSidebar({ className, ...props }: ComponentProps<'aside'>) 
     <aside
       {...props}
       className={twMerge(
-        'border-default bg-base sticky top-12 hidden h-[calc(100dvh-3rem)] w-64 shrink-0 flex-col gap-3 overflow-y-auto border-e p-3 md:flex',
+        'bg-base sticky top-12 hidden h-[calc(100dvh-3rem)] w-64 shrink-0 flex-col gap-3 overflow-y-auto p-3 md:flex',
         className
       )}
     />
