@@ -1,5 +1,5 @@
 import { parseDate } from '@internationalized/date'
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import { userEvent } from '@vitest/browser/context'
 import { expect, test, vi } from 'vitest'
 
@@ -31,14 +31,18 @@ test('the clear button empties the field', async () => {
   expect(onChange).toHaveBeenCalledWith(null)
 })
 
-test('the clear button hides while the field is empty', () => {
+test('there is no clear button while the field is empty', () => {
   renderClearableDateField(null)
 
-  /* Hidden means gone from the accessibility tree too, so query by attribute. */
-  const clearButton = document.querySelector('[aria-label="Clear"]')
-  if (clearButton == null) {
-    throw new Error('The clear button never rendered')
-  }
+  expect(screen.queryByRole('button', { name: 'Clear' })).not.toBeInTheDocument()
+})
 
-  expect(getComputedStyle(clearButton).display).toBe('none')
+test('clearing the field takes the clear button away', async () => {
+  renderClearableDateField(parseDate('2026-08-18'))
+
+  await userEvent.click(screen.getByRole('button', { name: 'Clear' }))
+
+  await waitFor(() => {
+    expect(screen.queryByRole('button', { name: 'Clear' })).not.toBeInTheDocument()
+  })
 })
