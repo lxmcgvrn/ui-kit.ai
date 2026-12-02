@@ -18,51 +18,6 @@
 }
 
 /*
- * Hairline borders and outlines — the design system's default stroke is 0.5px,
- * not Tailwind's 1px.
- *
- * This has to be a `@layer utilities` block rather than `@utility`: Tailwind
- * emits `@utility` (static) definitions *before* its own functional utilities
- * of the same name, so an `@utility border { … }` loses to core `.border` and
- * is dead on arrival. Appending to `@layer utilities` after `tailwindcss` has
- * been imported puts these last in the layer, where they win — while still
- * staying inside a layer, so a consumer's own unlayered CSS still beats them.
- *
- * Only the widths are set. `border-style` is already `solid` for every element
- * via Tailwind's preflight, and leaving it alone is what lets `border-dashed` /
- * `border-none` keep working alongside these.
- *
- * There is no `outline-top-width` (or -right/-bottom/-left) property in CSS, so
- * outlines only get the shorthand.
- */
-@layer utilities {
-  .border {
-    border-width: 0.5px;
-  }
-
-  .border-t {
-    border-top-width: 0.5px;
-  }
-
-  .border-r {
-    border-right-width: 0.5px;
-  }
-
-  .border-b {
-    border-bottom-width: 0.5px;
-  }
-
-  .border-l {
-    border-left-width: 0.5px;
-  }
-
-  .outline {
-    outline-style: var(--tw-outline-style, solid);
-    outline-width: 0.5px;
-  }
-}
-
-/*
  * Suppress the user-agent focus ring so the one below is the only ring that
  * ever shows. Both selectors are weak on purpose (specificity 0-0-0 and 0-1-0),
  * so a consuming app's own focus styles still win.

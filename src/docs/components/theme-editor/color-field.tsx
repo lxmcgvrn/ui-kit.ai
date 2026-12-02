@@ -24,8 +24,7 @@ const fieldStyles = tv({
   variants: {
     isGenerated: {
       false: '',
-      // A full 1px, not the 0.5px hairline: a half-pixel dash reads as a rule.
-      true: 'border-[1px] border-dashed',
+      true: 'border-dashed',
     },
   },
 })

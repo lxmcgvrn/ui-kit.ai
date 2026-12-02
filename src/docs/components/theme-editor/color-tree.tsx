@@ -42,7 +42,7 @@ const TREE_TOKENS: readonly Token[] = [
   'text-placeholder',
 ]
 
-/** The elbow that hangs a leaf off its intent, in the theme hairline. */
+/** The elbow that hangs a leaf off its intent, in the field border color. */
 const elbowStyles = tv({
   // The gutter is a chevron wide, so the trunk drops from the chevron's centre.
   base: 'border-field absolute left-4 w-4 border-b border-l',
