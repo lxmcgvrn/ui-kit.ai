@@ -15,7 +15,7 @@ import { Checkbox } from './checkbox'
 import { collectionRowButtonStyles, collectionRowStyles } from './styles/collection-row'
 
 /** RAC sets `--tree-item-level` on every row, starting at 1. */
-const INDENT = 'ps-[calc((var(--tree-item-level)_-_1)*1.25rem)]'
+const INDENT = 'ms-[calc(calc(var(--tree-item-level)_-_1)_*_--spacing(2))]'
 
 export interface TreeProps<T extends object = object> extends RACTreeProps<T> {
   /** Which side of the rows the expand chevron sits on. */
