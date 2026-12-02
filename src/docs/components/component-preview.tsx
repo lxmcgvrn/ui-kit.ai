@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { CodeBlock } from '@/components/code-block'
 import { DemoFrame } from '@/components/demo-frame'
 import { codeOptions, highlighter } from '@/lib/shiki.mjs'
-import { Tab, TabList, TabPanel, Tabs } from '@ui-kit.ai/components'
+import { Card, Disclosure, DisclosureButton, DisclosurePanel } from '@ui-kit.ai/components'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 
@@ -19,28 +19,28 @@ export interface ComponentPreviewProps {
   name: string
 }
 
-/** Renders a demo in a `Preview` tab and its source in a `Code` tab. */
+/** A demo in a card, its source folded below; the HTML holds both. */
 export async function ComponentPreview({ children, mocks = false, name }: ComponentPreviewProps) {
   const source = await readFile(path.join(EXAMPLES_DIR, `${name}.tsx`), 'utf8')
   const html = (await highlighter).codeToHtml(source.trim(), { ...codeOptions, lang: 'tsx' })
 
   return (
-    <Tabs className='my-4'>
-      <TabList
-        aria-label={`${name} example`}
-        className='mb-2'
-      >
-        <Tab id='preview'>Preview</Tab>
-        <Tab id='code'>Code</Tab>
-      </TabList>
-      <TabPanel id='preview'>
-        <DemoFrame mocks={mocks}>{children}</DemoFrame>
-      </TabPanel>
-      <TabPanel id='code'>
-        <CodeBlock>
-          <div dangerouslySetInnerHTML={{ __html: html }} />
-        </CodeBlock>
-      </TabPanel>
-    </Tabs>
+    <Card className='my-6'>
+      <DemoFrame mocks={mocks}>{children}</DemoFrame>
+
+      <Disclosure className='border-default border-t'>
+        <div className='p-1'>
+          <DisclosureButton>
+            <span className='group-expanded:hidden'>View code</span>
+            <span className='group-expanded:inline hidden'>Hide code</span>
+          </DisclosureButton>
+        </div>
+        <DisclosurePanel>
+          <CodeBlock className='my-0 rounded-none border-0 border-t'>
+            <div dangerouslySetInnerHTML={{ __html: html }} />
+          </CodeBlock>
+        </DisclosurePanel>
+      </Disclosure>
+    </Card>
   )
 }
