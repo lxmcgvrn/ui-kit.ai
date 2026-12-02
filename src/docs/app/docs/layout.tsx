@@ -1,8 +1,23 @@
 import type { ReactNode } from 'react'
 
-import { DocsShell } from '@/components/docs-shell'
+import { DocsPage } from '@/components/docs-page'
+import { Layout, LayoutBody, LayoutSidebar } from '@/components/layout'
+import { SidebarTree } from '@/components/sidebar-tree'
+import { SiteHeader } from '@/components/site-header'
 import { getPages } from '@/lib/pages'
 
-export default function Layout({ children }: { children: ReactNode }) {
-  return <DocsShell pages={getPages()}>{children}</DocsShell>
+export default function DocsLayout({ children }: { children: ReactNode }) {
+  const pages = getPages()
+
+  return (
+    <Layout>
+      <SiteHeader />
+      <LayoutBody>
+        <LayoutSidebar>
+          <SidebarTree pages={pages} />
+        </LayoutSidebar>
+        <DocsPage pages={pages}>{children}</DocsPage>
+      </LayoutBody>
+    </Layout>
+  )
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import { Link } from '@ui-kit.ai/components'
+import { Disclosure, DisclosureButton, DisclosurePanel, Link } from '@ui-kit.ai/components'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { tv } from 'tailwind-variants'
@@ -19,8 +19,30 @@ interface Heading {
   text: string
 }
 
+/** The contents in a sticky column beside the article, on wide screens. */
+export function TableOfContentsDesktop() {
+  return (
+    <aside className='sticky top-22 hidden h-fit max-h-[calc(100dvh-8rem)] w-52 shrink-0 overflow-y-auto xl:block'>
+      <p className='text-hi-contrast mb-2 text-sm font-medium'>On this page</p>
+      <TableOfContents />
+    </aside>
+  )
+}
+
+/** The contents as a toggle above the article, for screens with no side rail. */
+export function TableOfContentsMobile() {
+  return (
+    <Disclosure className='mb-6 xl:hidden'>
+      <DisclosureButton>On this page</DisclosureButton>
+      <DisclosurePanel>
+        <TableOfContents />
+      </DisclosurePanel>
+    </Disclosure>
+  )
+}
+
 /** The page's headings, read from the DOM, with the one in view highlighted. */
-export function Toc() {
+function TableOfContents() {
   const pathname = usePathname()
   const [headings, setHeadings] = useState<Heading[]>([])
   const [activeId, setActiveId] = useState<string>()
