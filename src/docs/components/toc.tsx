@@ -48,7 +48,6 @@ export function Toc() {
 
   return (
     <nav aria-label='On this page'>
-      <p className='text-hi-contrast mb-2 text-sm font-medium'>On this page</p>
       <ul>
         {headings.map((heading) => (
           <li key={heading.id}>
