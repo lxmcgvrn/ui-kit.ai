@@ -13,3 +13,6 @@ src/docs/public/mockServiceWorker.js
 
 # Local agent skills — not part of the app.
 .claude/skills
+
+# Rewritten by `next dev` and `next build` in their own style.
+src/docs/next-env.d.ts

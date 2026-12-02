@@ -13,9 +13,10 @@ const withMDX = createMDX({
 
 /** @type {import('next').NextConfig} */
 const config = {
-  // The repo root owns linting (`pnpm check:eslint`).
-  eslint: {
-    ignoreDuringBuilds: true,
+  // AGENTS.md is ours; Next must not write its own blocks into it.
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
   },
   images: {
     // Next's image optimizer is unavailable in a static export.
