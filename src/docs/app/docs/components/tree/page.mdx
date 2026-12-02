@@ -19,7 +19,8 @@ import { Tree, TreeItem } from '@ui-kit.ai/components'
 ```
 
 A `TreeItem` takes its row content as `title` and its nested rows as children. Rows with children
-grow a chevron — the same rotating chevron as `Disclosure` — and indent one step per level. Use
+grow a chevron — the same rotating chevron as `Disclosure`. Each level indents one step, and guide
+lines branch from the parent's chevron to every child, rounding off at the last one. Use
 `defaultExpandedKeys` to start some branches open, or `expandedKeys` with `onExpandedChange` to
 control them.
 
