@@ -18,7 +18,7 @@ Never delete `.next`: it holds the running dev server's output. `next-env.d.ts`,
 
 ## Layout
 
-- `app/docs/**/page.mdx`: one static route per page. Frontmatter needs `title` and `description`, and component pages also need a `category` from `lib/categories.ts`; the sidebar, search and pager read them. Do not add a dynamic `[...slug]` route: on Next 15 it made every dev navigation slow.
+- `app/docs/**/page.mdx`: one static route per page. Frontmatter needs `title` and `description`; the sidebar, search and pager read them. Do not add a dynamic `[...slug]` route: on Next 15 it made every dev navigation slow.
 - `components/examples/<component>/<variant>.tsx`: demos, each with `'use client'` and a default export. A page shows one with `<ComponentPreview name='<component>/<variant>'>`.
 - `<PropsTable name='<Component>Props' path='../components/<component>.tsx' />`: props read from the TypeScript source. It lists props declared in this library or React Aria; inherited React DOM attributes stay out.
 - `components/layout.tsx`: thin styled primitives for the page frame. `site-header.tsx`, `docs-page.tsx`, `table-of-contents.tsx`, `sidebar-nav.tsx` and `search.tsx` build on them.

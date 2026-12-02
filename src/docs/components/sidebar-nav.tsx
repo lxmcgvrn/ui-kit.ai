@@ -1,44 +1,39 @@
 'use client'
 
 import type { Page } from '@/lib/pages'
-import type { Key as RACKey } from 'react-aria-components'
 
-import { CATEGORIES } from '@/lib/categories'
 import { Tree, TreeItem } from '@ui-kit.ai/components'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
-const COMPONENTS = 'components'
+const COMPONENTS = '/docs/components/'
 
-/** Every docs page in one tree: guides, then components by category. */
+/** Every docs page in one tree: the guides, then a folder of components. */
 export function SidebarNav({ pages }: { pages: Page[] }) {
   const pathname = usePathname()
-  const current = pages.find((page) => page.href === pathname)?.category
-  const [expanded, setExpanded] = useState<Set<RACKey>>(() => new Set(current == null ? [] : [COMPONENTS, current]))
+  const isOnComponent = pathname.startsWith(COMPONENTS)
+  const [isExpanded, setIsExpanded] = useState(isOnComponent)
 
   /* A navigation from elsewhere — search, say — still reveals the new page. */
   useEffect(() => {
-    if (current != null) setExpanded((open) => new Set([...open, COMPONENTS, current]))
-  }, [current])
+    if (isOnComponent) setIsExpanded(true)
+  }, [isOnComponent])
 
-  const toggle = (key: RACKey) => {
-    setExpanded((open) => {
-      const next = new Set(open)
-      if (!next.delete(key)) next.add(key)
-
-      return next
-    })
+  const toggle = () => {
+    setIsExpanded((open) => !open)
   }
 
   return (
     <Tree
       aria-label='Documentation'
-      expandedKeys={expanded}
+      expandedKeys={isExpanded ? ['components'] : []}
       expandIconPosition='right'
-      onExpandedChange={setExpanded}
+      onExpandedChange={(keys) => {
+        setIsExpanded(keys.has('components'))
+      }}
     >
       {pages
-        .filter((page) => page.category == null)
+        .filter((page) => !page.href.startsWith(COMPONENTS))
         .map((page) => (
           <PageItem
             key={page.href}
@@ -48,34 +43,20 @@ export function SidebarNav({ pages }: { pages: Page[] }) {
         ))}
 
       <TreeItem
-        id={COMPONENTS}
-        onAction={() => {
-          toggle(COMPONENTS)
-        }}
+        id='components'
+        onAction={toggle}
         textValue='Components'
         title='Components'
       >
-        {CATEGORIES.map(({ id, label }) => (
-          <TreeItem
-            id={id}
-            key={id}
-            onAction={() => {
-              toggle(id)
-            }}
-            textValue={label}
-            title={label}
-          >
-            {pages
-              .filter((page) => page.category === id)
-              .map((page) => (
-                <PageItem
-                  key={page.href}
-                  page={page}
-                  pathname={pathname}
-                />
-              ))}
-          </TreeItem>
-        ))}
+        {pages
+          .filter((page) => page.href.startsWith(COMPONENTS))
+          .map((page) => (
+            <PageItem
+              key={page.href}
+              page={page}
+              pathname={pathname}
+            />
+          ))}
       </TreeItem>
     </Tree>
   )
