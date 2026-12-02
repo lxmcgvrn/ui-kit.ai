@@ -37,7 +37,7 @@ export async function PropsTable({ name, path }: PropsTableProps) {
           key={prop.name}
         >
           <summary className='hover:bg-tint flex cursor-pointer list-none items-center gap-3 px-3 py-2 font-mono [&::-webkit-details-marker]:hidden'>
-            <LucideChevronRight className='text-lo-contrast size-4 shrink-0 transition-transform group-open:rotate-90' />
+            <LucideChevronRight className='text-lo-contrast ease-out-expo size-4 shrink-0 transition-transform duration-500 group-open:rotate-90' />
             <span className='text-hi-contrast'>
               {prop.deprecated ? <s>{prop.name}</s> : prop.name}
               {prop.required ? '' : '?'}

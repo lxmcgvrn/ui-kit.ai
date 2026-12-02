@@ -34,9 +34,7 @@ const panelStyles = tv({
     'border-default shadow-2xl',
     'forced-colors:bg-[Canvas]',
     // transition
-    'transition-transform duration-200',
-    'entering:ease-out',
-    'exiting:ease-in',
+    'ease-out-expo transition-transform duration-500',
     'exiting:pointer-events-none', // keeps content behind interactive during exit
   ],
   variants: {

@@ -50,7 +50,7 @@ const thumbStyles = tv({
   base: [
     'size-3',
     'rounded-full',
-    'transition',
+    'ease-out-expo transition-transform duration-500',
     'bg-[var(--theme-default-text-lo-contrast)]',
     // hover
     'group-hover:bg-[var(--theme-default-text-hi-contrast)]',

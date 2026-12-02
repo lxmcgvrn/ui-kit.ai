@@ -166,7 +166,7 @@ function IntentNode({ controller, intent, isExpanded, onToggle, scheme }: Intent
           onPress={onToggle}
           variant='tertiary'
         >
-          <LucideChevronRight className={twMerge('transition-transform duration-150 ease-out', isExpanded && 'rotate-90')} />
+          <LucideChevronRight className={twMerge('ease-out-expo transition-transform duration-500', isExpanded && 'rotate-90')} />
         </Button>
 
         <Label className='mb-0 flex-none'>{name}</Label>

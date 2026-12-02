@@ -13,7 +13,7 @@ export const fillVariants = tv({
   },
   variants: {
     isIndeterminate: {
-      false: 'transition-[width]',
+      false: 'ease-out-expo transition-[width] duration-500',
       // Progress is unknown, so a band sweeps the whole track instead.
       true: [
         'animate-shimmer',

@@ -11,10 +11,11 @@ const containerStyles = tv({
 const iconSlotStyles = tv({
   base: [
     'col-start-1 row-start-1',
-    'transition-all duration-200 ease-out',
-    'motion-reduce:transition-none',
-    'exiting:scale-90 exiting:opacity-0 exiting:blur-xs',
+    // transition
+    'ease-out-expo transition-all duration-500',
     'data-swapped:starting:scale-90 data-swapped:starting:opacity-0 data-swapped:starting:blur-xs',
+    'exiting:scale-90 exiting:opacity-0 exiting:blur-xs',
+    'motion-reduce:transition-none',
   ],
 })
 
@@ -42,7 +43,7 @@ interface Swap {
 }
 
 /** Drops an outgoing icon when no transition event ever arrives to drop it. */
-const EXIT_FALLBACK_MS = 400
+const EXIT_FALLBACK_MS = 1000
 
 /** Animates between icons, in and out of the same cell, whenever its child changes. */
 export function AnimatedIconContainer({ children, className }: AnimatedIconContainerProps) {
