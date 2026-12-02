@@ -1,6 +1,7 @@
 # Transitions
 
-- Use `ease-out-expo` and `duration-500` unless there is a reason not to. The curve ramps up so steeply that 500ms is perceived as closer to 200-300ms.
+- For enter/exit and movement transitions, use `ease-out-expo` and `duration-500` unless there is a reason not to. The curve ramps up so steeply that 500ms is perceived as closer to 200-300ms.
+- Colour transitions for interaction states (hover, press) keep the 50ms theme default: write `transition-colors`, with no ease or duration.
 - Never prefix the ease or duration with `entering:`. A transition runs on its end state's timing, so put them on the base style.
 - Group transition styles under one `// transition` comment in a single `tv` call: timing first, then all `entering:` styles on one line, then all `exiting:` styles on one line.
 
