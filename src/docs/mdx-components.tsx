@@ -7,27 +7,29 @@ import { PropsTable } from '@/components/props-table'
 import { ButtonThemeEditor } from '@/components/theme-editor'
 import { CardDescription, CardHeader, CardLink, CardTitle, Heading, Link, Separator } from '@ui-kit.ai/components'
 import { LucideInfo, LucideTriangleAlert } from 'lucide-react'
-import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
-const prose = tv({
-  slots: {
-    anchor: 'text-inherit no-underline',
-    callout: 'border-default bg-tint my-4 flex gap-3 rounded-lg border p-3 text-sm [&_p]:mb-0',
-    calloutTitle: 'text-hi-contrast mb-1 font-medium',
-    cards: 'my-4 grid gap-3 sm:grid-cols-2',
-    h2: 'mt-12 scroll-mt-20',
-    h3: 'mt-8 scroll-mt-20',
-    li: 'mb-1',
-    ol: 'mb-4 list-decimal ps-6',
-    table: 'mb-4 w-full text-sm',
-    td: 'border-default border-b px-2 py-1.5',
-    th: 'border-default text-hi-contrast border-b px-2 py-1.5 text-start font-medium',
-    ul: 'mb-4 list-disc ps-6',
+const headingStyles = tv({
+  base: 'scroll-mt-20',
+  variants: {
+    level: {
+      2: 'mt-12',
+      3: 'mt-8',
+    },
   },
 })
 
-const styles = prose()
+const calloutStyles = tv({
+  base: 'border-default bg-tint my-4 flex gap-3 rounded-lg border p-3 text-sm [&_p]:mb-0',
+  defaultVariants: { type: 'info' },
+  variants: {
+    // Intent classes recolor the border and text from the theme.
+    type: {
+      info: 'info',
+      warn: 'warning',
+    },
+  },
+})
 
 /** Next's hook for the components every `page.mdx` renders with. */
 export function useMDXComponents(components: MDXComponents): MDXComponents {
@@ -42,7 +44,7 @@ const mdxComponents: MDXComponents = {
   Cards: (props) => (
     <div
       {...props}
-      className={styles.cards()}
+      className='my-4 grid gap-3 sm:grid-cols-2'
     />
   ),
   ComponentPreview,
@@ -52,13 +54,13 @@ const mdxComponents: MDXComponents = {
   li: (props) => (
     <li
       {...props}
-      className={styles.li()}
+      className='mb-1'
     />
   ),
   ol: (props) => (
     <ol
       {...props}
-      className={styles.ol()}
+      className='mb-4 list-decimal ps-6'
     />
   ),
   pre: ({ title, ...props }: ComponentProps<'pre'>) => (
@@ -70,25 +72,25 @@ const mdxComponents: MDXComponents = {
   table: (props) => (
     <table
       {...props}
-      className={styles.table()}
+      className='mb-4 w-full text-sm'
     />
   ),
   td: (props) => (
     <td
       {...props}
-      className={styles.td()}
+      className='border-default border-b px-2 py-1.5'
     />
   ),
   th: (props) => (
     <th
       {...props}
-      className={styles.th()}
+      className='border-default text-hi-contrast border-b px-2 py-1.5 text-start font-medium'
     />
   ),
   ul: (props) => (
     <ul
       {...props}
-      className={styles.ul()}
+      className='mb-4 list-disc ps-6'
     />
   ),
 }
@@ -98,12 +100,12 @@ function anchoredHeading(level: 2 | 3) {
   return function AnchoredHeading({ children, id = '' }: ComponentProps<'h2'>) {
     return (
       <Heading
-        className={level === 2 ? styles.h2() : styles.h3()}
+        className={headingStyles({ level })}
         id={id}
         level={level}
       >
         <a
-          className={styles.anchor()}
+          className='text-inherit no-underline'
           href={`#${id}`}
         >
           {children}
@@ -118,10 +120,10 @@ function Callout({ children, title, type }: { children: ReactNode; title?: strin
   const Icon = type === 'warn' ? LucideTriangleAlert : LucideInfo
 
   return (
-    <div className={twMerge(styles.callout(), type === 'warn' ? 'warning' : 'info')}>
+    <div className={calloutStyles({ type })}>
       <Icon className='mt-0.5 size-4 shrink-0' />
       <div>
-        {title == null ? null : <p className={styles.calloutTitle()}>{title}</p>}
+        {title == null ? null : <p className='text-hi-contrast mb-1 font-medium'>{title}</p>}
         {children}
       </div>
     </div>

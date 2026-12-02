@@ -163,6 +163,11 @@ export default [
           message: 'Import lucide icons by their Lucide* export name (e.g. `LucideSearch`), not `Search`/`SearchIcon`.',
           selector: 'ImportDeclaration[source.value="lucide-react"] ImportSpecifier[imported.name=/^[A-Z]/]:not([local.name=/^Lucide/])',
         },
+        {
+          message:
+            'Do not use `tv` slots. Write Tailwind inline in `className`, the fastest option. For conditional styling, use one `tv` call per element with `variants`.',
+          selector: 'CallExpression[callee.name="tv"] > ObjectExpression > Property[key.name="slots"]',
+        },
       ],
       'no-useless-rename': [
         'error',

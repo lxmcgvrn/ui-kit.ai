@@ -42,43 +42,31 @@ const TREE_TOKENS: readonly Token[] = [
   'text-placeholder',
 ]
 
-const nodeStyles = tv({
-  slots: {
-    label: 'mb-0 flex-none',
-    leaves: 'mt-1 flex flex-col gap-1',
-    row: 'flex min-h-8 items-center gap-2',
+/** The elbow that hangs a leaf off its intent, in the theme hairline. */
+const elbowStyles = tv({
+  // The gutter is a chevron wide, so the trunk drops from the chevron's centre.
+  base: 'border-field absolute left-4 w-4 border-b border-l',
+  variants: {
+    isFirst: {
+      false: 'top-0 h-4',
+
+      // The first elbow reaches up over the gap to meet the root it hangs from.
+      true: '-top-1 h-5',
+    },
+    // The branch ends here: the elbow rounds off.
+    isLast: {
+      true: 'rounded-bl-xs',
+    },
   },
 })
 
-/** The elbow and trunk that hang a leaf off its intent, in the theme hairline. */
-const leafStyles = tv({
-  slots: {
-    chip: [
-      'inline-block max-w-full align-middle',
-      'overflow-hidden text-ellipsis whitespace-nowrap',
-      'bg-tint border-field rounded-sm border px-1.5 py-0.5',
-      'font-mono text-xs font-normal',
-    ],
-    // The gutter is a chevron wide, so the trunk drops from the chevron's centre.
-    elbow: 'border-field absolute left-4 w-4 border-b border-l',
-    gutter: 'relative w-(--height-ui-element) flex-none',
-    row: 'hover:bg-base-raised flex min-h-8 items-stretch rounded-md',
-
-    // Overshoots the row gap below, so the trunk reads as continuous.
-    trunk: 'border-field absolute top-4 -bottom-1 left-4 border-l',
-  },
+/** The trunk that drops from the chevron's centre, until the last leaf. */
+const trunkStyles = tv({
+  // Overshoots the row gap below, so the trunk reads as continuous.
+  base: 'border-field absolute top-4 -bottom-1 left-4 border-l',
   variants: {
-    isFirst: {
-      false: { elbow: 'top-0 h-4' },
-
-      // The first elbow reaches up over the gap to meet the root it hangs from.
-      true: { elbow: '-top-1 h-5' },
-    },
     isLast: {
-      false: {},
-
-      // The branch ends here: the elbow rounds off and the trunk drops.
-      true: { elbow: 'rounded-bl-xs', trunk: 'hidden' },
+      true: 'hidden',
     },
   },
 })
@@ -151,7 +139,6 @@ function ButtonContrastWarning({ message }: { message: string }) {
 
 /** One intent's seed, and — once opened — the twelve tokens it generates. */
 function IntentNode({ controller, intent, isExpanded, onToggle, scheme }: IntentNodeProps) {
-  const { label, leaves, row } = nodeStyles()
   const name = INTENT_LABELS[intent]
   const seed = controller.input.colors[intent]
 
@@ -167,7 +154,7 @@ function IntentNode({ controller, intent, isExpanded, onToggle, scheme }: Intent
   return (
     <div>
       <ColorFieldHex
-        className={row()}
+        className='flex min-h-8 items-center gap-2'
         isReadOnly={isMirroring}
         onChange={onChange}
         value={color}
@@ -182,7 +169,7 @@ function IntentNode({ controller, intent, isExpanded, onToggle, scheme }: Intent
           <LucideChevronRight className={twMerge('transition-transform duration-150 ease-out', isExpanded && 'rotate-90')} />
         </Button>
 
-        <Label className={label()}>{name}</Label>
+        <Label className='mb-0 flex-none'>{name}</Label>
 
         {overrides === 0 ? null : (
           <TooltipTrigger>
@@ -220,7 +207,7 @@ function IntentNode({ controller, intent, isExpanded, onToggle, scheme }: Intent
       </ColorFieldHex>
 
       {isExpanded ? (
-        <div className={leaves()}>
+        <div className='mt-1 flex flex-col gap-1'>
           {TREE_TOKENS.map((token, index) => (
             <TokenLeaf
               address={{ intent, scheme, token }}
@@ -241,7 +228,6 @@ function TokenLeaf({ address, controller, isFirst, isLast }: TokenLeafProps) {
   const { intent, scheme, token } = address
   const isOverridden = controller.override(address) != null
   const message = controller.contrast.messageAt(address)
-  const styles = leafStyles({ isFirst, isLast })
   const color = formatOklch(controller.palettes[intent][scheme][token])
 
   const onChange = (color: string) => {
@@ -250,19 +236,24 @@ function TokenLeaf({ address, controller, isFirst, isLast }: TokenLeafProps) {
 
   return (
     <ColorFieldHex
-      className={styles.row()}
+      className='hover:bg-base-raised flex min-h-8 items-stretch rounded-md'
       isReadOnly={!isOverridden}
       onChange={onChange}
       value={color}
     >
-      <span className={styles.gutter()}>
-        <span className={styles.elbow()} />
-        <span className={styles.trunk()} />
+      <span className='relative w-(--height-ui-element) flex-none'>
+        <span className={elbowStyles({ isFirst, isLast })} />
+        <span className={trunkStyles({ isLast })} />
       </span>
 
       <span className='min-w-0 flex-1 self-center overflow-hidden pr-2'>
         <Label className='mb-0 min-w-0'>
-          <span className={styles.chip()}>--{token}</span>
+          <span
+            className={`bg-tint border-field inline-block max-w-full overflow-hidden rounded-sm border px-1.5 py-0.5 align-middle font-mono text-xs font-normal
+              text-ellipsis whitespace-nowrap`}
+          >
+            --{token}
+          </span>
         </Label>
       </span>
 

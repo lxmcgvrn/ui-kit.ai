@@ -31,25 +31,6 @@ import {
 import { LucideMenu, LucidePanelLeft } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
-import { tv } from 'tailwind-variants'
-
-const styles = tv({
-  slots: {
-    article: 'min-w-0 flex-1',
-    columns: 'mx-auto flex w-full max-w-6xl gap-12 px-6 py-10',
-    description: 'mb-10 text-lg',
-    logo: 'text-hi-contrast me-auto font-mono text-sm font-medium no-underline',
-    mobileToc: 'mb-6 xl:hidden',
-    pager: 'mt-16 grid gap-3 sm:grid-cols-2',
-    sidebar: 'border-default bg-base sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-3 border-e p-3 md:flex',
-    sidebarRow: 'flex items-center gap-1',
-    sidebarTree: 'min-h-0 flex-1 overflow-y-auto',
-    toc: 'sticky top-10 hidden h-fit max-h-[calc(100dvh-5rem)] w-52 shrink-0 overflow-y-auto xl:block',
-    tocTitle: 'text-hi-contrast mb-2 text-sm font-medium',
-  },
-})
-
-const s = styles()
 
 /** The sidebar, mobile nav, header, pager and contents around a docs page. */
 export function DocsShell({ children, pages }: { children: ReactNode; pages: Page[] }) {
@@ -73,8 +54,8 @@ export function DocsShell({ children, pages }: { children: ReactNode; pages: Pag
           <LucidePanelLeft />
         </Button>
       ) : (
-        <aside className={s.sidebar()}>
-          <div className={s.sidebarRow()}>
+        <aside className='border-default bg-base sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-3 border-e p-3 md:flex'>
+          <div className='flex items-center gap-1'>
             <Logo />
             <ButtonThemeEditorNav />
             <Button
@@ -89,10 +70,10 @@ export function DocsShell({ children, pages }: { children: ReactNode; pages: Pag
             </Button>
           </div>
           <SearchButton />
-          <nav className={s.sidebarTree()}>
+          <nav className='min-h-0 flex-1 overflow-y-auto'>
             <SidebarTree pages={pages} />
           </nav>
-          <div className={s.sidebarRow()}>
+          <div className='flex items-center gap-1'>
             <Link
               className='me-auto text-sm'
               href={GITHUB_URL}
@@ -132,15 +113,15 @@ export function DocsShell({ children, pages }: { children: ReactNode; pages: Pag
           </DrawerTrigger>
         </TopNav>
 
-        <div className={s.columns()}>
-          <main className={s.article()}>
+        <div className='mx-auto flex w-full max-w-6xl gap-12 px-6 py-10'>
+          <main className='min-w-0 flex-1'>
             {page == null ? null : (
               <header>
                 <Heading level={1}>{page.title}</Heading>
-                <p className={s.description()}>{page.description}</p>
+                <p className='mb-10 text-lg'>{page.description}</p>
               </header>
             )}
-            <Disclosure className={s.mobileToc()}>
+            <Disclosure className='mb-6 xl:hidden'>
               <DisclosureButton>On this page</DisclosureButton>
               <DisclosurePanel>
                 <Toc />
@@ -152,8 +133,8 @@ export function DocsShell({ children, pages }: { children: ReactNode; pages: Pag
               previous={page && pages[index - 1]}
             />
           </main>
-          <aside className={s.toc()}>
-            <p className={s.tocTitle()}>On this page</p>
+          <aside className='sticky top-10 hidden h-fit max-h-[calc(100dvh-5rem)] w-52 shrink-0 overflow-y-auto xl:block'>
+            <p className='text-hi-contrast mb-2 text-sm font-medium'>On this page</p>
             <Toc />
           </aside>
         </div>
@@ -165,7 +146,7 @@ export function DocsShell({ children, pages }: { children: ReactNode; pages: Pag
 function Logo() {
   return (
     <Link
-      className={s.logo()}
+      className='text-hi-contrast me-auto font-mono text-sm font-medium no-underline'
       href='/'
     >
       @ui-kit.ai
@@ -178,7 +159,7 @@ function Pager({ next, previous }: { next?: Page; previous?: Page }) {
   return (
     <nav
       aria-label='Pagination'
-      className={s.pager()}
+      className='mt-16 grid gap-3 sm:grid-cols-2'
     >
       {[previous, next].map((page, side) =>
         page == null ? (

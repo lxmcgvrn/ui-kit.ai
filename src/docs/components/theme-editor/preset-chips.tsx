@@ -26,22 +26,19 @@ const ERROR_RANGE: SeedRange = { chroma: [0.13, 0.21], hue: [-10, 40], lightness
 const SUCCESS_RANGE: SeedRange = { chroma: [0.1, 0.16], hue: [140, 180], lightness: [0.55, 0.78] }
 const WARNING_RANGE: SeedRange = { chroma: [0.07, 0.15], hue: [65, 105], lightness: [0.83, 0.94] }
 
-const presetStyles = tv({
-  slots: {
-    /* Overlapping coins, each ringed in the surface behind it. */
-    chip: [
-      'relative -ml-2 size-7 shrink-0 first:ml-0',
-      'cursor-pointer rounded-full',
-      'border-2 border-[var(--theme-default-bg-base-raised)]',
-    ],
-    stack: 'flex flex-none items-center',
-  },
+/* Overlapping coins, each ringed in the surface behind it. */
+const chipStyles = tv({
+  base: [
+    'relative -ml-2 size-7 shrink-0 first:ml-0',
+    'cursor-pointer rounded-full',
+    'border-2 border-[var(--theme-default-bg-base-raised)]',
+  ],
   variants: {
     isActive: {
-      true: { chip: 'z-10 ring-2 ring-[var(--theme-default-bg-primary)]' },
+      true: 'z-10 ring-2 ring-[var(--theme-default-bg-primary)]',
     },
     isRandom: {
-      true: { chip: 'bg-tint text-lo-contrast grid place-items-center [&_svg]:size-3.5' },
+      true: 'bg-tint text-lo-contrast grid place-items-center [&_svg]:size-3.5',
     },
   },
 })
@@ -77,7 +74,7 @@ function GroupPresets({ theme }: { theme: ThemeEditorController }) {
   return (
     <div
       aria-labelledby={labelId}
-      className={presetStyles().stack()}
+      className='flex flex-none items-center'
       role='group'
     >
       {PRESETS.map((preset) => (
@@ -94,7 +91,7 @@ function GroupPresets({ theme }: { theme: ThemeEditorController }) {
       <TooltipTrigger delay={200}>
         <RACButton
           aria-label='Surprise me — roll a random theme'
-          className={presetStyles({ isRandom: true }).chip()}
+          className={chipStyles({ isRandom: true })}
           onPress={() => {
             applyRandomTheme(theme)
           }}
@@ -118,7 +115,7 @@ function PresetChip({ isActive, onPress, preset }: { isActive: boolean; onPress:
     <TooltipTrigger delay={200}>
       <RACButton
         aria-label={preset.label}
-        className={presetStyles({ isActive }).chip()}
+        className={chipStyles({ isActive })}
         onPress={onPress}
         style={{ backgroundImage: gradient }}
       />
