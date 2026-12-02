@@ -16,3 +16,8 @@ const popoverStyles = tv({
   ],
 })
 ```
+
+# Testing
+
+- Test behaviour: what happens on press, type, select or swap. Don't assert how it looks (sizes, positions, padding, colour, which classes apply). Appearance is tuned by eye, and later by snapshot tests.
+- Tests run in Chromium and sit next to their component as `<component>.test.tsx`.
