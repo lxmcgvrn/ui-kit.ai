@@ -15,9 +15,7 @@ export function Disclosure({ children, className, ...props }: DisclosureProps) {
   return (
     <RACDisclosure
       {...props}
-      className={(renderProps) =>
-        twMerge('group flex w-full flex-col gap-2', typeof className === 'function' ? className(renderProps) : className)
-      }
+      className={(renderProps) => twMerge('group', typeof className === 'function' ? className(renderProps) : className)}
     >
       {children}
     </RACDisclosure>
