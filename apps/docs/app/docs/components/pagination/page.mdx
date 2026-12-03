@@ -4,6 +4,8 @@ description: Composable controls for moving through pages of items, with a summa
 ---
 
 import PaginationFirstLast from '#components/examples/pagination/first-last'
+import PaginationWithoutPageSize from '#components/examples/pagination/without-page-size'
+import PaginationWithPageSize from '#components/examples/pagination/with-page-size'
 import PaginationPagesDemo from '#components/examples/pagination/pages'
 import PaginationPreviousNext from '#components/examples/pagination/previous-next'
 
@@ -20,6 +22,7 @@ import {
   PaginationLast,
   PaginationNext,
   PaginationPages,
+  PaginationPageSize,
   PaginationPrevious,
   PaginationSummary,
 } from '@ui-kit.ai/components'
@@ -55,6 +58,24 @@ The smallest set of controls: the summary, with a button for each direction. Eac
   <PaginationFirstLast />
 </ComponentPreview>
 
+## Page size
+
+`PaginationPageSize` is a labelled select that lets people change the page size. It offers the sizes in `options` (default 10, 20 and 50), plus the current size when it isn't among them. `Pagination` owns the size like it owns the page: set `defaultPageSize`, or control it with `pageSize` and `onPageSizeChange`. Every other part follows the new size.
+
+When the size changes, the page changes with it so the first item that was on screen stays in view. From page 3 of 10 per page, the first item is number 21, so choosing 20 per page lands on page 2, which starts at that item. `onPageChange` is called only when the page actually changes. Pass children to replace the label text "Rows per page".
+
+<ComponentPreview name='pagination/with-page-size'>
+  <PaginationWithPageSize />
+</ComponentPreview>
+
+## Without a page size
+
+Leave `PaginationPageSize` out when the size is fixed. Set it with `pageSize`, and every other part works the same.
+
+<ComponentPreview name='pagination/without-page-size'>
+  <PaginationWithoutPageSize />
+</ComponentPreview>
+
 ## Edge cases
 
 - With a `total` of 0 there are no pages: every button is disabled, `PaginationPages` renders nothing, and the summary reads "0 of 0". Show your own empty state if you need one.
@@ -86,6 +107,13 @@ The buttons carry English labels such as "Next page". Pass `aria-label` to repla
 
 <PropsTable
   name='PaginationPagesProps'
+  path='../../packages/components/src/pagination.tsx'
+/>
+
+### PaginationPageSize
+
+<PropsTable
+  name='PaginationPageSizeProps'
   path='../../packages/components/src/pagination.tsx'
 />
 

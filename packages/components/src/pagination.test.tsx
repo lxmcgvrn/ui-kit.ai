@@ -9,6 +9,7 @@ import {
   PaginationLast,
   PaginationNext,
   PaginationPages,
+  PaginationPageSize,
   PaginationPrevious,
   type PaginationProps,
   PaginationSummary,
@@ -286,4 +287,151 @@ test('a part outside a Pagination says so', () => {
   vi.spyOn(console, 'error').mockImplementation(() => undefined)
 
   expect(() => render(<PaginationNext />)).toThrow('PaginationNext must be rendered inside a Pagination')
+})
+
+async function pickPageSize(size: string) {
+  await userEvent.click(screen.getByRole('button', { name: /Rows per page/ }))
+  await userEvent.click(await screen.findByRole('option', { name: size }))
+}
+
+function renderWithPageSize(props: Partial<PaginationProps> = {}) {
+  return render(
+    <Pagination
+      total={100}
+      {...props}
+    >
+      <PaginationSummary />
+      <PaginationPages />
+      <PaginationPageSize />
+    </Pagination>
+  )
+}
+
+test('picking a page size calls onPageSizeChange with it', async () => {
+  const onPageSizeChange = vi.fn()
+  renderWithPageSize({ onPageSizeChange })
+
+  await pickPageSize('20')
+
+  expect(onPageSizeChange).toHaveBeenCalledExactlyOnceWith(20)
+})
+
+test('the page size select offers 10, 20 and 50 by default', async () => {
+  renderWithPageSize()
+
+  await userEvent.click(screen.getByRole('button', { name: /Rows per page/ }))
+
+  expect((await screen.findAllByRole('option')).map((option) => option.textContent)).toEqual(['10', '20', '50'])
+})
+
+test('the page size select offers the options the consumer passes', async () => {
+  render(
+    <Pagination
+      defaultPageSize={5}
+      total={100}
+    >
+      <PaginationPageSize options={[5, 25]} />
+    </Pagination>
+  )
+
+  await userEvent.click(screen.getByRole('button', { name: /Rows per page/ }))
+
+  expect((await screen.findAllByRole('option')).map((option) => option.textContent)).toEqual(['5', '25'])
+})
+
+test('a page size outside the options still shows as selected', () => {
+  render(
+    <Pagination
+      defaultPageSize={15}
+      total={100}
+    >
+      <PaginationPageSize />
+    </Pagination>
+  )
+
+  expect(screen.getByRole('button', { name: /Rows per page/ })).toHaveTextContent('15')
+})
+
+test('children of the page size replace its label', () => {
+  render(
+    <Pagination total={100}>
+      <PaginationPageSize>Items per page</PaginationPageSize>
+    </Pagination>
+  )
+
+  expect(screen.getByRole('button', { name: /Items per page/ })).toBeInTheDocument()
+})
+
+test('doubling the size from the third page lands on the page holding its first item', async () => {
+  const onPageChange = vi.fn()
+  renderWithPageSize({ defaultPage: 3, onPageChange })
+
+  await pickPageSize('20')
+
+  expect(onPageChange).toHaveBeenCalledExactlyOnceWith(2)
+  expect(currentPage()).toHaveTextContent('2')
+  expect(screen.getByText('21-40 of 100')).toBeInTheDocument()
+})
+
+test('growing the size past the first item of the page lands on the first page', async () => {
+  renderWithPageSize({ defaultPage: 3 })
+
+  await pickPageSize('50')
+
+  expect(currentPage()).toHaveTextContent('1')
+})
+
+test('shrinking the size moves to the page holding the first item', async () => {
+  renderWithPageSize({ defaultPage: 2, defaultPageSize: 50 })
+
+  await pickPageSize('10')
+
+  expect(currentPage()).toHaveTextContent('6')
+  expect(screen.getByText('51-60 of 100')).toBeInTheDocument()
+})
+
+test('the summary follows a size change', async () => {
+  renderWithPageSize()
+  expect(screen.getByText('1-10 of 100')).toBeInTheDocument()
+
+  await pickPageSize('20')
+
+  expect(screen.getByText('1-20 of 100')).toBeInTheDocument()
+})
+
+test('the page buttons follow a size change', async () => {
+  renderWithPageSize({ total: 100 })
+  expect(screen.queryByRole('button', { name: 'Page 10' })).toBeInTheDocument()
+
+  await pickPageSize('50')
+
+  expect(screen.queryByRole('button', { name: 'Page 10' })).toBeNull()
+  expect(screen.getByRole('button', { name: 'Page 2' })).toBeInTheDocument()
+})
+
+test('keeping the page when the first item stays on it does not call onPageChange', async () => {
+  const onPageChange = vi.fn()
+  renderWithPageSize({ onPageChange })
+
+  await pickPageSize('20')
+
+  expect(onPageChange).not.toHaveBeenCalled()
+})
+
+test('a controlled page size reports the change without applying it', async () => {
+  const onPageSizeChange = vi.fn()
+  renderWithPageSize({ onPageSizeChange, pageSize: 10 })
+
+  await pickPageSize('20')
+
+  expect(onPageSizeChange).toHaveBeenCalledExactlyOnceWith(20)
+  expect(screen.getByText('1-10 of 100')).toBeInTheDocument()
+})
+
+test('a pagination without a page size select works as before', async () => {
+  renderPagination()
+
+  await userEvent.click(next())
+
+  expect(screen.getByText('11-20 of 100')).toBeInTheDocument()
 })

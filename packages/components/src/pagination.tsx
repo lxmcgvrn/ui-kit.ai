@@ -3,14 +3,17 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import { useControlledState } from '@react-stately/utils'
 import { LucideChevronLeft, LucideChevronRight, LucideChevronsLeft, LucideChevronsRight } from 'lucide-react'
 import { createContext, use, useMemo } from 'react'
-import { useLocale } from 'react-aria-components'
+import { composeRenderProps, useLocale } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
 import { Button, type ButtonProps } from './button'
 import { getPageItems } from './get-page-items'
 import { i18n } from './i18n'
+import { Label } from './label'
+import { Select, SelectButton, type SelectProps } from './select'
 
 const DEFAULT_PAGE_SIZE = 10
+const DEFAULT_PAGE_SIZE_OPTIONS = [10, 20, 50]
 
 /** What the parts of a `Pagination` know about the current page. */
 export interface PaginationState {
@@ -35,6 +38,7 @@ export interface PaginationState {
 
 interface PaginationContextValue {
   setPage: (page: number) => void
+  setPageSize: (pageSize: number) => void
   state: PaginationState
 }
 
@@ -46,13 +50,19 @@ export interface PaginationProps extends ComponentPropsWithoutRef<'nav'> {
   /** The initial page when uncontrolled, 1-based. Defaults to 1. */
   defaultPage?: number
 
+  /** The initial page size when uncontrolled. Defaults to 10. */
+  defaultPageSize?: number
+
   /** Called with the new page, 1-based, whenever the user changes it. */
   onPageChange?: (page: number) => void
+
+  /** Called with the new page size when the user changes it. */
+  onPageSizeChange?: (pageSize: number) => void
 
   /** The current page when controlled, 1-based. Out of range shows the nearest page. */
   page?: number
 
-  /** The number of items on a full page. Defaults to 10. */
+  /** The page size when controlled: the number of items on a full page. */
   pageSize?: number
 
   /** The number of items in total. With none, there are no pages. */
@@ -65,15 +75,19 @@ export function Pagination({
   children,
   className,
   defaultPage = 1,
+  defaultPageSize = DEFAULT_PAGE_SIZE,
   onPageChange,
+  onPageSizeChange,
   page: pageProp,
-  pageSize: pageSizeProp = DEFAULT_PAGE_SIZE,
+  pageSize: pageSizeProp,
   total,
   ...props
 }: PaginationProps) {
   const [requestedPage, setRequestedPage] = useControlledState(pageProp, defaultPage, onPageChange)
 
-  const pageSize = Math.max(1, Math.floor(pageSizeProp))
+  const [requestedPageSize, setRequestedPageSize] = useControlledState(pageSizeProp, defaultPageSize, onPageSizeChange)
+
+  const pageSize = Math.max(1, Math.floor(requestedPageSize))
   const itemCount = Math.max(0, Math.floor(total))
   const pageCount = Math.ceil(itemCount / pageSize)
   const page = Math.min(Math.max(Math.floor(requestedPage), 1), Math.max(pageCount, 1))
@@ -85,9 +99,14 @@ export function Pagination({
       setPage: (next) => {
         setRequestedPage(Math.min(Math.max(Math.floor(next), 1), Math.max(pageCount, 1)))
       },
+      setPageSize: (next) => {
+        const nextSize = Math.max(1, Math.floor(next))
+        setRequestedPageSize(nextSize)
+        setRequestedPage(Math.floor(((page - 1) * pageSize) / nextSize) + 1)
+      },
       state: { end, page, pageCount, pageSize, start, total: itemCount },
     }),
-    [end, itemCount, page, pageCount, pageSize, setRequestedPage, start]
+    [end, itemCount, page, pageCount, pageSize, setRequestedPage, setRequestedPageSize, start]
   )
 
   return (
@@ -297,3 +316,35 @@ export function PaginationPages({ className, siblingCount = 1, ...props }: Pagin
   )
 }
 PaginationPages.displayName = 'PaginationPages'
+
+export interface PaginationPageSizeProps
+  extends Omit<SelectProps, 'children' | 'defaultSelectedKey' | 'items' | 'onSelectionChange' | 'selectedKey' | 'selectionMode'> {
+  /** Replaces the label text "Rows per page". */
+  children?: ReactNode
+
+  /** The page sizes to offer. Defaults to 10, 20 and 50. */
+  options?: number[]
+}
+
+/** A labelled select for the page size. The page keeps the first item in view. */
+export function PaginationPageSize({ children, className, options = DEFAULT_PAGE_SIZE_OPTIONS, ...props }: PaginationPageSizeProps) {
+  const { setPageSize, state } = usePaginationContext('PaginationPageSize')
+  const format = useNumberFormat()
+  const sizes = options.includes(state.pageSize) ? options : [...options, state.pageSize].sort((a, b) => a - b)
+
+  return (
+    <Select
+      {...props}
+      className={composeRenderProps(className, (className) => twMerge('flex w-auto items-center gap-2', className))}
+      items={sizes.map((size) => ({ id: String(size), textValue: format.format(size) }))}
+      onSelectionChange={(key) => {
+        setPageSize(Number(key))
+      }}
+      selectedKey={String(state.pageSize)}
+    >
+      <Label className='mb-0 whitespace-nowrap'>{children ?? i18n.pagination.pageSize}</Label>
+      <SelectButton className='w-auto min-w-20' />
+    </Select>
+  )
+}
+PaginationPageSize.displayName = 'PaginationPageSize'

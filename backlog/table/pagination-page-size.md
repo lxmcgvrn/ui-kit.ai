@@ -1,6 +1,6 @@
 ---
 title: Add a page size selector to Pagination
-status: todo
+status: done
 priority: p2
 type: feat
 size: s
@@ -22,12 +22,12 @@ Read `backlog/table/README.md`, then `packages/components/src/pagination.tsx` fr
 
 ## Acceptance criteria
 
-- [ ] A test picks a new size in `PaginationPageSize`, and `onPageSizeChange` is called with it.
-- [ ] A test changes the size from the third page and sees the page become the one that still contains the first item that was on screen.
-- [ ] A test shows the summary text updating after a size change.
-- [ ] A `Pagination` without a `PaginationPageSize` works as before.
-- [ ] `PaginationPageSize` is exported from `index.ts`, in the same module, and the docs build with the new examples.
-- [ ] `pnpm check` and `pnpm build` pass.
+- [x] A test picks a new size in `PaginationPageSize`, and `onPageSizeChange` is called with it.
+- [x] A test changes the size from the third page and sees the page become the one that still contains the first item that was on screen.
+- [x] A test shows the summary text updating after a size change.
+- [x] A `Pagination` without a `PaginationPageSize` works as before.
+- [x] `PaginationPageSize` is exported from `index.ts`, in the same module, and the docs build with the new examples.
+- [x] `pnpm check` and `pnpm build` pass.
 
 ## Out of scope
 

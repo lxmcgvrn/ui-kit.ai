@@ -170,6 +170,8 @@ export {
   PaginationNext,
   type PaginationNextProps,
   PaginationPages,
+  PaginationPageSize,
+  type PaginationPageSizeProps,
   type PaginationPagesProps,
   PaginationPrevious,
   type PaginationPreviousProps,

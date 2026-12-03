@@ -8,6 +8,7 @@ export const i18n = {
     last: 'Last page',
     next: 'Next page',
     page: (page: string) => `Page ${page}`,
+    pageSize: 'Rows per page',
     previous: 'Previous page',
     summary: (start: string, end: string, total: string) => `${start}-${end} of ${total}`,
     summaryEmpty: (total: string) => `0 of ${total}`,
