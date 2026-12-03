@@ -6,6 +6,13 @@
     "target": "ES2022",
     "types": ["@testing-library/jest-dom", "node"]
   },
-  "include": ["src/**/*", "vite.config.mjs", "vitest.browser.setup.ts", "vitest.config.mjs", "vitest.setup.ts"],
+  "include": [
+    "src/**/*",
+    "vite.config.mjs",
+    "vitest.browser.global-setup.mjs",
+    "vitest.browser.setup.ts",
+    "vitest.config.mjs",
+    "vitest.setup.ts"
+  ],
   "exclude": ["dist", "node_modules"]
 }

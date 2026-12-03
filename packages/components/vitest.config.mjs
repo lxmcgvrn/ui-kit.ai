@@ -23,6 +23,7 @@ function browserProject() {
       },
       exclude: [...configDefaults.exclude, '**/__tests__/**'],
       globals: true,
+      globalSetup: [path.resolve(root, 'vitest.browser.global-setup.mjs')],
       include: ['src/**/*.test.{js,cjs,mjs,ts,tsx}'],
       name: 'browser',
       root,

@@ -1,9 +1,20 @@
 # Contributing to ui-kit.ai
 
-## Project Setup
+## Getting started
 
-This repo is a pnpm and Turborepo workspace. Run `pnpm install` once at the root to install every
-package.
+You need Node 22 (`nvm use` reads `.nvmrc`) and pnpm 10, which Corepack picks from `packageManager`.
+`pnpm install` stops with a message on any other Node major.
+
+```sh
+pnpm install
+pnpm --filter @ui-kit.ai/components exec playwright install chromium
+pnpm check
+pnpm dev
+```
+
+The second command downloads the Chromium that the library's browser tests run in. Run it once per
+machine, and again when the `playwright` version changes. `pnpm check` runs every check, and
+`pnpm dev` serves the docs site at http://localhost:3000. Neither needs a build first.
 
 ## Backlog
 

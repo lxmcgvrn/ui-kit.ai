@@ -1,5 +1,6 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
+  "globalPassThroughEnv": ["PLAYWRIGHT_BROWSERS_PATH"],
   "tasks": {
     "//#check:backlog": {
       "inputs": ["backlog/**", "tools/backlog/**", "pnpm-workspace.yaml", "package.json"]
