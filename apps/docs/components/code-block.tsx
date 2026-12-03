@@ -29,6 +29,7 @@ export function CodeBlock({ children, className, title }: CodeBlockProps) {
         className='p-4 [&_pre]:!bg-transparent'
         orientation='horizontal'
         ref={body}
+        showShims
       >
         {children}
       </ScrollArea>
