@@ -14,12 +14,12 @@ export type BreadcrumbProps = Omit<RACLinkProps, 'className'> & RACBreadcrumbPro
 export function Breadcrumb({ className, id, ...props }: BreadcrumbProps) {
   return (
     <RACBreadcrumb
-      className={composeRenderProps(className, (className) => twMerge(className, 'flex items-center gap-2'))}
+      className={composeRenderProps(className, (className) => twMerge('flex items-center gap-2', className))}
       id={id}
     >
       <RACLink
         {...props}
-        className={twMerge(props.href != null ? 'text-lo-contrast hover:text-hi-contrast underline decoration-dotted' : 'text-placeholder')}
+        className={props.href != null ? 'text-lo-contrast hover:text-hi-contrast underline decoration-dotted' : 'text-placeholder'}
       />
       {props.href != null && <LucideChevronRight className='text-hi-contrast size-3' />}
     </RACBreadcrumb>

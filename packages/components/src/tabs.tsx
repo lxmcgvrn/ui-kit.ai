@@ -29,7 +29,7 @@ export function Tabs({ variant = 'underline', ...props }: TabsProps) {
       <RACTabs
         {...props}
         className={composeRenderProps(props.className, (className) =>
-          twMerge(className, 'group/tabs orientation-horizontal:flex-col orientation-vertical:flex-row flex')
+          twMerge('group/tabs orientation-horizontal:flex-col orientation-vertical:flex-row flex', className)
         )}
       />
     </TabsVariantContext>

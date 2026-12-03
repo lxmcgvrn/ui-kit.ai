@@ -19,7 +19,7 @@ export const SearchField = forwardRef(
     return (
       <RACSearchField
         {...props}
-        className={composeRenderProps(props.className, (className) => twMerge(className, 'group relative w-full grow'))}
+        className={composeRenderProps(props.className, (className) => twMerge('group relative w-full', className))}
         ref={ref}
       >
         {children}

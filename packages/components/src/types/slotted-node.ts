@@ -15,11 +15,10 @@ export type SlotNodeProps = HTMLAttributes<HTMLElement> & Record<`data-${string}
 export function renderSlot(node: SlotNode | undefined, props: SlotNodeProps) {
   if (!node) return null
 
-  const nodeProps = node.props
+  const { className: slotClassName, ...slotProps } = props
 
   return cloneElement(node, {
-    ...nodeProps,
-    ...props,
-    className: twMerge(nodeProps.className, props.className),
+    ...slotProps,
+    className: twMerge(slotClassName, node.props.className),
   })
 }

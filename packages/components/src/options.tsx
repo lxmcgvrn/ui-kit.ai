@@ -96,7 +96,7 @@ function OptionsItem<TType extends OptionType>({
                 'flex items-center justify-center',
                 'text-lo-contrast',
                 'pointer-events-none',
-                'size-4 [&_svg]:size-3 [&_svg]:shrink-0'
+                'size-4 [&_svg]:shrink-0 [:where(&)_svg]:size-3'
               )}
             >
               {props.icon}

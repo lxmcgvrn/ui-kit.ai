@@ -18,14 +18,14 @@ const toggleButtonStyles = tv({
     'rounded-sm',
     'border',
     'inline-flex shrink-0 items-center justify-center gap-1.5',
-    'h-ui-element',
+    'h-(--height-ui-element)',
     'text-center text-sm font-medium',
     'cursor-pointer',
     'transition-colors',
     'px-4 py-2',
     '[&:has([data-slot=slot-left])]:pl-3',
     '[&:has([data-slot=slot-right])]:pr-3',
-    '[&_svg]:size-3 [&_svg]:shrink-0',
+    '[&_svg]:shrink-0 [:where(&)_svg]:size-3',
     'disabled:cursor-not-allowed',
     'disabled:opacity-50',
   ],
@@ -120,8 +120,8 @@ export function ToggleButton({ intent, isIcon = false, ref, slotLeft, slotRight,
             isSelected: renderProps.isSelected,
             variant: variant ?? group?.variant ?? 'secondary',
           }),
-          className,
-          intent
+          intent,
+          className
         )
       )}
       ref={ref}

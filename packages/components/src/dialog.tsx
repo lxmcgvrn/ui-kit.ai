@@ -101,7 +101,6 @@ export function DialogCloseButton(props: Omit<ComponentProps<typeof Button>, 'ar
     <Button
       {...props}
       aria-label='Close'
-      className={composeRenderProps(props.className, (className) => twMerge(className))}
       isIcon
       name='close'
       onPress={(e) => {
@@ -215,14 +214,14 @@ export function DialogModal({ isDismissable = true, ...props }: DialogModalProps
 }
 DialogModal.displayName = 'DialogModal'
 
-export interface DialogModalOverlayProps extends Omit<RACModalOverlayProps, 'className'> {}
+export interface DialogModalOverlayProps extends RACModalOverlayProps {}
 
 /** Renders the backdrop. It sits behind {@link DialogModal}. */
 export function DialogModalOverlay({ isDismissable = true, ...props }: DialogModalOverlayProps) {
   return (
     <RACModalOverlay
       {...props}
-      className={modalOverlayStyles()}
+      className={composeRenderProps(props.className, (className) => twMerge(modalOverlayStyles(), className))}
       isDismissable={isDismissable}
     />
   )

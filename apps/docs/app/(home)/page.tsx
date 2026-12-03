@@ -22,14 +22,14 @@ export default function HomePage() {
 
         <div className='mb-20 flex flex-wrap items-center gap-2'>
           <LinkButton
-            className='!h-10'
+            className='h-10'
             href='/docs'
             slotRight={<LucideChevronRight />}
           >
             Get started
           </LinkButton>
           <LinkButton
-            className='!h-10'
+            className='h-10'
             href={GITHUB_URL}
             target='_blank'
             variant='secondary'
@@ -42,12 +42,12 @@ export default function HomePage() {
             isReadOnly
             value='npm i @ui-kit.ai/components'
           >
-            <FieldGroup className='!h-10'>
+            <FieldGroup className='h-10'>
               <Input
                 className='font-mono'
                 isBorderless
               />
-              <FieldButtonCopy className='!size-7.5' />
+              <FieldButtonCopy className='size-7.5' />
             </FieldGroup>
           </TextField>
         </div>

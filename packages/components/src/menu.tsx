@@ -1,15 +1,15 @@
 import type { ReactNode } from 'react'
 import type { MenuProps as RACMenuProps, MenuTriggerProps as RACMenuTriggerProps } from 'react-aria-components'
 
-import { Menu as RACMenu, MenuTrigger as RACMenuTrigger } from 'react-aria-components'
+import { composeRenderProps, Menu as RACMenu, MenuTrigger as RACMenuTrigger } from 'react-aria-components'
+import { twMerge } from 'tailwind-merge'
 
 import type { OptionsSchema } from './types/options'
 
 import { OptionRenderer } from './options'
 import { ScrollArea } from './scroll-area'
 
-export interface MenuProps<T extends OptionsSchema<'menu'> = OptionsSchema<'menu'>>
-  extends Omit<RACMenuProps<T>, 'children' | 'className'> {
+export interface MenuProps<T extends OptionsSchema<'menu'> = OptionsSchema<'menu'>> extends Omit<RACMenuProps<T>, 'children'> {
   /** When `true`, Menu renders a checkmark next to the selected option(s). */
   showCheckmarkOnSelected?: boolean
 }
@@ -20,7 +20,7 @@ export function Menu<T extends OptionsSchema<'menu'>>({ showCheckmarkOnSelected 
     <ScrollArea className='max-h-[inherit] [clip-path:inset(0_0_0_0_round_.25rem)]'>
       <RACMenu
         {...props}
-        className='p-1 outline-0'
+        className={composeRenderProps(props.className, (className) => twMerge('p-1 outline-0', className))}
       >
         {(renderProps) => (
           <OptionRenderer<'menu'>

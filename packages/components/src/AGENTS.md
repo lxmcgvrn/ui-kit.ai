@@ -23,6 +23,16 @@ const popoverStyles = tv({
 })
 ```
 
+# Open styling
+
+- The host can override any style a component sets. One `className` at the call site beats a fork or a one-off copy of the component.
+- Every component accepts `className`, passes it to its root element, and merges it last: `twMerge(defaults, className)`, or `composeRenderProps(props.className, (className) => twMerge(defaults, className))`. `tv()` adds `className` last for you. ESLint flags a `twMerge` call that doesn't end with `className`.
+- Leave layout that depends on the parent to the host: `grow`, `flex-1`, outer margins.
+- Never use `!` to beat a default. If a host class doesn't win, fix the default instead:
+  - Merge order: put `className` last.
+  - tailwind-merge can't see the conflict: write `h-(--height-ui-element)`, not the theme utility `h-ui-element`.
+  - Specificity: wrap a default that targets children in `:where()`, e.g. `[:where(&)_svg]:size-3`, so the child's own class wins.
+
 # Scrolling
 
 - Anything that scrolls inside a contained element (a popover's list, a dialog's body, a table, a code block) is a `ScrollArea`. Never put `overflow-auto` or `overflow-y-auto` on an element yourself.

@@ -45,7 +45,7 @@ export function Alert({ actions, className, icon = <LucideInfo />, intent, text,
   return (
     <div
       {...props}
-      className={twMerge(alertStyles(), className, intent)}
+      className={twMerge(alertStyles(), intent, className)}
     >
       {renderSlot(icon, {
         'aria-hidden': true,
@@ -64,7 +64,6 @@ export function Alert({ actions, className, icon = <LucideInfo />, intent, text,
       {renderActionNodes({
         actions,
         className: 'ml-auto',
-        props: {},
       })}
     </div>
   )

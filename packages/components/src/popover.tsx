@@ -80,7 +80,7 @@ export function PopoverDialog(props: PopoverDialogProps) {
   return (
     <RACDialog
       {...props}
-      className={twMerge(props.className, 'p-4 outline-0')}
+      className={twMerge('p-4 outline-0', props.className)}
     />
   )
 }

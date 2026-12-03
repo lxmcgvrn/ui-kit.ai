@@ -29,7 +29,7 @@ export function Meter({ intent, label, ref, ...props }: MeterProps) {
   return (
     <RACMeter
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge(meterStyles(), className, intent))}
+      className={composeRenderProps(props.className, (className) => twMerge(meterStyles(), intent, className))}
       ref={ref}
     >
       {(renderProps) => (

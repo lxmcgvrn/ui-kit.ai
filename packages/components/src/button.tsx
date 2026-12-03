@@ -15,14 +15,14 @@ const buttonStyle = tv({
     'rounded-sm',
     'border',
     'inline-flex shrink-0 items-center justify-center gap-1.5',
-    'h-ui-element',
+    'h-(--height-ui-element)',
     'text-center text-sm font-medium',
     'cursor-pointer',
     'transition-colors',
     'px-4 py-2',
     '[&:has([data-slot=slot-left])]:pl-3',
     '[&:has([data-slot=slot-right])]:pr-3',
-    '[&_svg]:size-3 [&_svg]:shrink-0',
+    '[&_svg]:shrink-0 [:where(&)_svg]:size-3',
     'disabled:cursor-not-allowed',
     'disabled:opacity-50',
   ],
@@ -76,7 +76,7 @@ const ButtonLoadingState = ({ children, isPending }: { children: React.ReactNode
         {children}
       </div>
       <div className='absolute inset-0 flex items-center justify-center'>
-        <Loader className='!size-4' />
+        <Loader className='size-4' />
       </div>
     </div>
   ) : (
@@ -110,8 +110,8 @@ export function Button({
             isIcon,
             variant,
           }),
-          className,
-          intent
+          intent,
+          className
         )
       )}
       isPending={isPending}
@@ -147,8 +147,8 @@ export const LinkButton = ({ intent, isIcon, ref, slotLeft, slotRight, variant, 
             isIcon,
             variant,
           }),
-          className,
-          intent
+          intent,
+          className
         )
       )}
       ref={ref}

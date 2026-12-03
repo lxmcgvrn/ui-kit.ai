@@ -29,7 +29,7 @@ export function ProgressBar({ intent, label, ref, ...props }: ProgressBarProps) 
   return (
     <RACProgressBar
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge(progressBarStyles(), className, intent))}
+      className={composeRenderProps(props.className, (className) => twMerge(progressBarStyles(), intent, className))}
       ref={ref}
     >
       {(renderProps) => (

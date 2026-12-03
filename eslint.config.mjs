@@ -171,6 +171,11 @@ export default [
             'Do not use `tv` slots. Write Tailwind inline in `className`, the fastest option. For conditional styling, use one `tv` call per element with `variants`.',
           selector: 'CallExpression[callee.name="tv"] > ObjectExpression > Property[key.name="slots"]',
         },
+        {
+          message: 'Pass the host `className` last to `twMerge`, so the host can override any default style.',
+          selector:
+            'CallExpression[callee.name="twMerge"] > :matches(Identifier[name="className"], MemberExpression[property.name="className"]):not(:last-child)',
+        },
       ],
       'no-useless-rename': [
         'error',

@@ -1,6 +1,5 @@
-import type { HTMLAttributes, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
-import { cloneElement, isValidElement } from 'react'
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
@@ -16,15 +15,7 @@ const actionsStyle = tv({
   },
 })
 
-export function renderActionNodes({
-  actions,
-  className,
-  props,
-}: {
-  actions: ActionNodes | undefined
-  className?: string
-  props: HTMLAttributes<HTMLElement>
-}) {
+export function renderActionNodes({ actions, className }: { actions: ActionNodes | undefined; className?: string }) {
   if (!Array.isArray(actions)) return null
 
   return (
@@ -37,16 +28,7 @@ export function renderActionNodes({
         className
       )}
     >
-      {actions.map((action) => {
-        if (isValidElement<HTMLAttributes<HTMLElement>>(action)) {
-          return cloneElement(action, {
-            ...action.props,
-            ...props,
-            className: twMerge(action.props.className, props.className),
-          })
-        }
-        return action
-      })}
+      {actions}
     </div>
   )
 }

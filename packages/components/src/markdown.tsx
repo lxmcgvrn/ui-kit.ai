@@ -54,42 +54,42 @@ const COMPONENTS = {
   h1: ({ node: _node, ...props }) => (
     <Heading
       {...props}
-      className={twMerge(props.className, 'mb-4')}
+      className={twMerge('mb-4', props.className)}
       level={1}
     />
   ),
   h2: ({ node: _node, ...props }) => (
     <Heading
       {...props}
-      className={twMerge(props.className, 'mb-4')}
+      className={twMerge('mb-4', props.className)}
       level={2}
     />
   ),
   h3: ({ node: _node, ...props }) => (
     <Heading
       {...props}
-      className={twMerge(props.className, 'mb-4')}
+      className={twMerge('mb-4', props.className)}
       level={3}
     />
   ),
   h4: ({ node: _node, ...props }) => (
     <Heading
       {...props}
-      className={twMerge(props.className, 'mb-4')}
+      className={twMerge('mb-4', props.className)}
       level={4}
     />
   ),
   h5: ({ node: _node, ...props }) => (
     <Heading
       {...props}
-      className={twMerge(props.className, 'mb-4')}
+      className={twMerge('mb-4', props.className)}
       level={5}
     />
   ),
   h6: ({ node: _node, ...props }) => (
     <Heading
       {...props}
-      className={twMerge(props.className, 'mb-4')}
+      className={twMerge('mb-4', props.className)}
       level={6}
     />
   ),

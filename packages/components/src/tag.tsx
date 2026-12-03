@@ -34,7 +34,7 @@ const tagStyles = tv({
     'text-center text-sm font-medium',
     'inline-flex shrink-0 items-center justify-center gap-1.5',
     'rounded-full border',
-    '[&_svg]:size-3 [&_svg]:shrink-0',
+    '[&_svg]:shrink-0 [:where(&)_svg]:size-3',
     // padding
     'px-3 py-1.5',
     '[&:has([data-slot=slot-left])]:pl-1.5',
@@ -76,8 +76,8 @@ export function Tag({ children, className, intent, isDashed, ref, slotLeft, slot
           isDashed,
           variant,
         }),
-        className,
-        intent
+        intent,
+        className
       )}
       ref={ref}
     >

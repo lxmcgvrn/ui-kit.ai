@@ -31,7 +31,7 @@ export const Input = ({ icon, isBorderless, ref, ...props }: InputProps) => {
   return (
     <div className='relative inline-flex w-full items-center'>
       {icon == null ? null : (
-        <AnimatedIconContainer className='text-placeholder pointer-events-none absolute inset-y-0 left-0 w-(--height-ui-element) [&_svg]:size-3'>
+        <AnimatedIconContainer className='text-placeholder pointer-events-none absolute inset-y-0 left-0 w-(--height-ui-element) [:where(&)_svg]:size-3'>
           {icon}
         </AnimatedIconContainer>
       )}

@@ -100,7 +100,7 @@ export function ComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'lis
   return (
     <RACComboBox<T>
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge('group relative w-full grow', className))}
+      className={composeRenderProps(props.className, (className) => twMerge('group relative w-full', className))}
       ref={ref}
     >
       {composeRenderProps(children, (children) => (

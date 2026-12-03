@@ -21,7 +21,7 @@ export default function GridListWithActions() {
           <span className='flex-1 truncate'>{task.name}</span>
           <Button
             aria-label={`Delete ${task.name}`}
-            className='!size-6'
+            className='size-6'
             isIcon
             variant='tertiary'
           >
