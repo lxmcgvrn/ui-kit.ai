@@ -77,7 +77,8 @@ Apply a consistent focus ring to any focus-visible element,
 and to any focus-within element that has a focus-visible child.
 */
 [data-focus-visible]:not(:is([aria-autocomplete='list'], [role='menuitem'], [role='listitem'])),
-[data-focus-within]:has([data-focus-visible]) {
+[data-focus-within]:has([data-focus-visible]),
+[data-scroll-area]:focus-visible {
   outline: 2px solid;
   outline-color: var(--theme-default-bg-primary-hover);
   outline-offset: 2px;
@@ -126,6 +127,55 @@ and to any focus-within element that has a focus-visible child.
 .no-scrollbar {
   -ms-overflow-style: none; /* IE and Edge */
   scrollbar-width: none; /* Firefox */
+}
+
+/*
+ * `ScrollArea` shims fade in over the first stretch of scrolling and out over
+ * the last, driven by the area's own scroll position. Without support for
+ * scroll-driven animations they keep their base `opacity: 0`, so they never
+ * show at all.
+ */
+@keyframes scroll-area-shim-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scroll-area-shim-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  [data-scroll-area-shim] {
+    animation-fill-mode: both;
+    animation-timing-function: linear;
+  }
+
+  [data-scroll-area-shim$='-start'] {
+    animation-name: scroll-area-shim-in;
+    animation-range: 0 var(--scroll-area-shim-size, 2rem);
+  }
+
+  [data-scroll-area-shim$='-end'] {
+    animation-name: scroll-area-shim-out;
+    animation-range: calc(100% - var(--scroll-area-shim-size, 2rem)) 100%;
+  }
+
+  [data-scroll-area-shim^='block'] {
+    animation-timeline: scroll(nearest block);
+  }
+
+  [data-scroll-area-shim^='inline'] {
+    animation-timeline: scroll(nearest inline);
+  }
 }
 
 /*

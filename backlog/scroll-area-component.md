@@ -1,6 +1,6 @@
 ---
 title: Add a ScrollArea component with scroll shims and a custom scrollbar
-status: todo
+status: done
 priority: p2
 type: feat
 size: m
@@ -22,7 +22,7 @@ Read `src/components/AGENTS.md` (transitions and testing), then `card.tsx` and `
 **Component.** Add `src/components/scroll-area.tsx` exporting `ScrollArea` and `ScrollAreaProps`, and export both from `src/components/index.ts` in its alphabetical place.
 
 - `orientation?: 'both' | 'horizontal' | 'vertical'`, default `'vertical'`. The first two use the React Aria names.
-- `hasShims?: boolean`, default `false`. Follow the repo's boolean prop naming if `hasShims` clashes with it.
+- `showShims?: boolean`, default `false`. The repo names display toggles `show*` (`showArrow`, `showSkeleton`) and state flags `is*`, so `hasShims` would be the odd one out.
 - Children are the content. All other props go to the scroll container.
 
 **Shims.** Sticky edge elements inside the scroll container, `pointer-events: none`, with a gradient from the shim colour to transparent, one pair per scrolling axis. Drive each one's opacity with a scroll-driven animation on the container's scroll timeline, with the animation range tied to the shim's own size, so the start shim is hidden at scroll position 0 and the end shim is hidden at the end. Use logical properties so the horizontal axis works for right-to-left text.
@@ -45,16 +45,16 @@ Read `src/components/AGENTS.md` (transitions and testing), then `card.tsx` and `
 
 ## Acceptance criteria
 
-- [ ] `ScrollArea` scrolls vertically, horizontally and on both axes, set by `orientation`, and is exported from `src/components/index.ts`.
-- [ ] With `hasShims`, a fade shows at an edge only while there is more content past it, and it follows the scroll position with no scroll listener. Verified by eye in the docs examples in vertical, horizontal and both-axes layouts.
-- [ ] The native scrollbar is hidden. The custom bar is thin, takes no layout space, is hidden at rest, appears while scrolling or hovering, and hides again after about a second.
-- [ ] The thumb can be dragged with the mouse, and a click on the track scrolls toward it.
-- [ ] Neither feature breaks wheel scrolling, keyboard scrolling, touch scrolling or `scrollTo`.
-- [ ] A scrollable region with no focusable content is keyboard focusable, and one with focusable content adds no extra tab stop.
-- [ ] A scroll event does not trigger a React render of `ScrollArea`.
-- [ ] The docs page has the four examples and a props table, and renders in `pnpm dev`.
-- [ ] The tests above exist and pass, and none asserts appearance.
-- [ ] `pnpm check` passes.
+- [x] `ScrollArea` scrolls vertically, horizontally and on both axes, set by `orientation`, and is exported from `src/components/index.ts`.
+- [x] With `showShims`, a fade shows at an edge only while there is more content past it, and it follows the scroll position with no scroll listener. Verified by eye in the docs examples in vertical, horizontal and both-axes layouts.
+- [x] The native scrollbar is hidden. The custom bar is thin, takes no layout space, is hidden at rest, appears while scrolling or hovering, and hides again after about a second.
+- [x] The thumb can be dragged with the mouse, and a click on the track scrolls toward it.
+- [x] Neither feature breaks wheel scrolling, keyboard scrolling, touch scrolling or `scrollTo`.
+- [x] A scrollable region with no focusable content is keyboard focusable, and one with focusable content adds no extra tab stop.
+- [x] A scroll event does not trigger a React render of `ScrollArea`.
+- [x] The docs page has the four examples and a props table, and renders in `pnpm dev`.
+- [x] The tests above exist and pass, and none asserts appearance.
+- [x] `pnpm check` passes.
 
 ## Out of scope
 
