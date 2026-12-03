@@ -5,8 +5,6 @@ import { composeRenderProps, ProgressBar as RACProgressBar } from 'react-aria-co
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
-import type { Intent } from './types/intent'
-
 import { Label } from './label'
 import { fillVariants, trackVariants } from './styles/track-variants'
 
@@ -15,8 +13,8 @@ const progressBarStyles = tv({
 })
 
 export interface ProgressBarProps extends RACProgressBarProps {
-  /** Convey semantic meaning with color. */
-  intent?: Intent
+  /** `error` colors the fill red, for an operation that failed. */
+  intent?: 'error'
 
   /** Rendered above the track, opposite the formatted value. */
   label?: ReactNode

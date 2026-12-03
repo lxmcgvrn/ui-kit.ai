@@ -7,7 +7,6 @@ import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
 import type { ToggleButtonVariant } from './toggle-button-group'
-import type { Intent } from './types/intent'
 
 import { ToggleGroupStyleContext } from './toggle-button-group'
 import { renderSlot, Slot, type SlotNode } from './types/slotted-node'
@@ -87,8 +86,8 @@ const toggleButtonStyles = tv({
 })
 
 export interface ToggleButtonProps extends RACToggleButtonProps {
-  /** Convey semantic meaning with color. */
-  intent?: Intent
+  /** `error` colors the button red, for a destructive toggle. */
+  intent?: 'error'
 
   /** Square, fixed-size button for an icon. Pass `aria-label` when there is no text. */
   isIcon?: boolean

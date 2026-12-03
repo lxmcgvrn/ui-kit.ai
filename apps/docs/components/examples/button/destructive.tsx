@@ -2,23 +2,23 @@
 
 import { Button } from '@ui-kit.ai/components'
 
-export default function ButtonIntentSuccess() {
+export default function ButtonDestructive() {
   return (
     <div className='flex gap-2'>
       <Button
-        intent='success'
+        intent='error'
         variant='primary'
       >
         Primary
       </Button>
       <Button
-        intent='success'
+        intent='error'
         variant='secondary'
       >
         Secondary
       </Button>
       <Button
-        intent='success'
+        intent='error'
         variant='tertiary'
       >
         Tertiary

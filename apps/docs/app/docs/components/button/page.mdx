@@ -1,14 +1,12 @@
 ---
 title: Button
-description: Lets a user perform an action, with three visual variants and full intent support.
+description: Lets a user perform an action, with three visual variants and a destructive style.
 ---
 
 import ButtonDefault from '#components/examples/button/default'
+import ButtonDestructive from '#components/examples/button/destructive'
 import ButtonDisabled from '#components/examples/button/disabled'
 import ButtonIcon from '#components/examples/button/icon'
-import ButtonIntentError from '#components/examples/button/intent-error'
-import ButtonIntentSuccess from '#components/examples/button/intent-success'
-import ButtonIntentWarning from '#components/examples/button/intent-warning'
 import ButtonSlotLeft from '#components/examples/button/slot-left'
 import ButtonSlotRight from '#components/examples/button/slot-right'
 
@@ -26,26 +24,12 @@ The `variant` prop controls the button's visual weight. Use `primary` for the ma
 screen, `secondary` for supporting actions, and `tertiary` for low-emphasis actions such as
 toolbar buttons.
 
-## Intent
+## Destructive
 
-Use the `intent` prop to convey semantic meaning with color.
+Set `intent='error'` on an action that deletes or can't be undone. It works with every variant.
 
-### Error
-
-<ComponentPreview name='button/intent-error'>
-  <ButtonIntentError />
-</ComponentPreview>
-
-### Warning
-
-<ComponentPreview name='button/intent-warning'>
-  <ButtonIntentWarning />
-</ComponentPreview>
-
-### Success
-
-<ComponentPreview name='button/intent-success'>
-  <ButtonIntentSuccess />
+<ComponentPreview name='button/destructive'>
+  <ButtonDestructive />
 </ComponentPreview>
 
 ## Disabled

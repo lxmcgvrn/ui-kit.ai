@@ -5,8 +5,6 @@ import { composeRenderProps, Button as RACButton, Link as RACLink } from 'react-
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
-import type { Intent } from './types/intent'
-
 import { Loader } from './loader'
 import { renderSlot, type SlotNode } from './types/slotted-node'
 
@@ -42,11 +40,8 @@ const buttonStyle = tv({
 })
 
 interface ButtonCommonProps {
-  /** Convey semantic meaning with color. */
-  intent?: Intent
-
-  /** Styles the button red, to denote a destructive action. */
-  isDestructive?: boolean
+  /** `error` colors the button red, for a destructive action. */
+  intent?: 'error'
 
   /** Square, fixed-size button for an icon. Pass `aria-label` when there is no text. */
   isIcon?: boolean
@@ -89,17 +84,7 @@ export interface ButtonProps extends ButtonCommonProps, RACButtonProps {
 }
 
 /** Performs an action on click, tap, or keypress. */
-export function Button({
-  intent,
-  isDestructive,
-  isIcon = false,
-  isPending,
-  ref,
-  slotLeft,
-  slotRight,
-  variant = 'primary',
-  ...props
-}: ButtonProps) {
+export function Button({ intent, isIcon = false, isPending, ref, slotLeft, slotRight, variant = 'primary', ...props }: ButtonProps) {
   return (
     <RACButton
       {...props}
