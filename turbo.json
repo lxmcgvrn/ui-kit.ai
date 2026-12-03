@@ -60,6 +60,10 @@
       "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/tsconfig.base.json"],
       "outputs": []
     },
+    "test:visual": {
+      "cache": false,
+      "dependsOn": ["^gen", "gen"]
+    },
     "smoke:pack": {
       "cache": false,
       "dependsOn": ["@ui-kit.ai/components#build"]

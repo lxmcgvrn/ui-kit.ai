@@ -18,7 +18,8 @@
     "fix:prettier": "prettier . --write",
     "preinstall": "node -e \"process.versions.node.startsWith('22.') || (console.error('ui-kit.ai needs Node 22, and this is ' + process.version + '. Run nvm use (see .nvmrc) and install again.'), process.exit(1))\"",
     "prepare": "git config core.hooksPath .githooks",
-    "smoke:pack": "turbo run smoke:pack"
+    "smoke:pack": "turbo run smoke:pack",
+    "test:visual": "turbo run test:visual"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -58,7 +59,8 @@
   },
   "msw": {
     "workerDirectory": [
-      "apps/docs/public"
+      "apps/docs/public",
+      "packages/examples/public"
     ]
   }
 }

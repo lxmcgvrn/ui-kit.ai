@@ -8,7 +8,7 @@ Every component has examples (286 across 74 components), and today they live in 
   - Co-locating them in the components package was rejected. The library would take on the examples' dependencies (MSW and React Query through the mocks, `zod`, `@hookform/resolvers`), its lint and type rules would apply to docs samples, and the examples would import the package from inside itself.
   - Keeping them in the docs app was rejected, because visual testing isn't the docs' job.
   - Next.js already imports `components`, `theme` and `mocks` from source, with no `transpilePackages` or aliases, so a fourth package needs nothing new.
-- **Stay as close to Vitest's guide as possible, with the least custom code.** One test file finds the examples with Vite's built-in `import.meta.glob`: no script walks the directories. Screenshots go where Vitest puts them by default: `packages/examples/__screenshots__/`, committed to git.
+- **Stay as close to Vitest's guide as possible, with the least custom code.** One test file finds the examples with Vite's built-in `import.meta.glob`: no script walks the directories. Screenshots go where Vitest puts them by default: `packages/examples/src/__screenshots__/`, committed to git.
 - **Vitest 4 first.** `toMatchScreenshot` doesn't exist in Vitest 3.0.8, which the repo uses today.
 - **Chromium only, run locally on macOS for now.** There are no GitHub Actions minutes left. Vitest names each reference by browser and platform (`<name>-chromium-darwin.png`), so the committed references are the macOS ones.
 - **Their own script, not part of `pnpm check`.** The guide runs visual tests as a separate project with its own script. Run `pnpm test:visual` before merging a change that could alter how components look.

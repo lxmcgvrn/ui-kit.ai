@@ -16,3 +16,6 @@ packages/mocks/src/generated
 # Docs app build output.
 apps/docs/.next
 apps/docs/out
+
+# Visual test failure captures.
+.vitest-attachments

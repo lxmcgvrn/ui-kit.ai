@@ -8,7 +8,9 @@
     "./*": "./src/*.tsx"
   },
   "scripts": {
-    "check:tsc": "tsc"
+    "check:tsc": "tsc",
+    "test:visual": "vitest run",
+    "test:visual:update": "vitest run --update"
   },
   "dependencies": {
     "@hookform/resolvers": "5.0.1",
@@ -19,13 +21,24 @@
     "lucide-react": "0.487.0",
     "react": "19.3.1",
     "react-aria-components": "1.10.1",
+    "react-dom": "19.3.1",
     "react-hook-form": "7.56.4",
     "react-stately": "3.39.0",
     "zod": "3.25.62"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "4.1.9",
     "@types/node": "22.15.17",
     "@types/react": "19.3.3",
-    "typescript": "5.5.4"
+    "@types/react-dom": "19.3.0",
+    "@ui-kit.ai/theme": "workspace:*",
+    "@vitejs/plugin-react": "4.3.4",
+    "@vitest/browser-playwright": "4.1.12",
+    "playwright": "1.62.1",
+    "tailwindcss": "4.1.6",
+    "tailwindcss-react-aria-components": "2.0.0",
+    "typescript": "5.5.4",
+    "vite": "6.2.2",
+    "vitest": "4.1.12"
   }
 }

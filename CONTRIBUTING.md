@@ -111,6 +111,24 @@ install from the tarball has no such safety net.
 The theme CSS is generated into `packages/theme/src/generated` and is not checked in. Turborepo's
 `gen` task runs before anything that needs it.
 
+### Visual tests
+
+Every example in `packages/examples/src` has a screenshot test. Run `pnpm test:visual` before you
+merge a change that could alter how a component looks. It is not part of `pnpm check`.
+
+The references are Chromium screenshots made on macOS, so run the tests on a Mac. They live in
+`packages/examples/src/__screenshots__/`, next to the test file, and are committed. A failed
+test writes the actual and diff images to `packages/examples/.vitest-attachments/`.
+
+If a change is meant to alter how an example looks, update the references and look at each
+changed image before you commit it:
+
+```sh
+pnpm --filter @ui-kit.ai/examples test:visual:update
+```
+
+A new example gets its test and its reference this way, with no other change.
+
 ### Adding a tool
 
 A tool is a package under `tools/<name>`: private, with a `bin`. Add it to the root

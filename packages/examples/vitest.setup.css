@@ -1,0 +1,18 @@
+/* The cascade the docs ship, without the docs' page styles. */
+@import 'tailwindcss';
+@import '@ui-kit.ai/components/style.css';
+
+@plugin 'tailwindcss-react-aria-components';
+
+@source '../components/src';
+@source './src';
+
+/* Stable screenshots: nothing moves. */
+*,
+*::before,
+*::after {
+  animation-delay: 0s !important;
+  animation-duration: 0s !important;
+  transition-delay: 0s !important;
+  transition-duration: 0s !important;
+}

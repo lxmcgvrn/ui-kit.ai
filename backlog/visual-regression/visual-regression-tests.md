@@ -1,6 +1,6 @@
 ---
 title: Screenshot every example with Vitest's visual regression tests
-status: todo
+status: done
 priority: p2
 type: test
 size: m
@@ -25,18 +25,18 @@ Read `packages/components/vitest.config.mjs` for how browser tests load the libr
    - serves MSW's `mockServiceWorker.js` from the package's `public/`, so examples that fetch get mock data.
 3. Add one test file, `src/examples.vrt.test.tsx`. It finds every example with `import.meta.glob`, and makes one test per example, named `<component>/<example>`. Each test renders the example in the package's provider, waits for `document.fonts.ready`, and calls `toMatchScreenshot` on the rendered example.
 4. Add `test:visual` and `test:visual:update` scripts (the second passes `--update`), and a root `pnpm test:visual` through Turbo. Keep both out of `pnpm check`.
-5. Generate the references on macOS, review them, and commit them under `packages/examples/__screenshots__/`.
+5. Generate the references on macOS, review them, and commit them under `packages/examples/src/__screenshots__/`.
 6. Add a short section to `CONTRIBUTING.md`: when to run `pnpm test:visual`, how to update the references, and that they are macOS references.
 
 ## Acceptance criteria
 
-- [ ] `pnpm test:visual` runs one test per example, and passes on macOS with the committed references.
-- [ ] There is one reference screenshot per example in `packages/examples/__screenshots__/`, named for Chromium on macOS.
-- [ ] Changing a component's color, for example `Button`'s background, fails that component's tests with a diff image. Revert the change afterwards.
-- [ ] A new example file gets a test with no other change.
-- [ ] The test code walks no directories itself: it finds examples with `import.meta.glob`.
-- [ ] `pnpm check` doesn't run the visual tests.
-- [ ] `CONTRIBUTING.md` explains running and updating the references.
+- [x] `pnpm test:visual` runs one test per example, and passes on macOS with the committed references.
+- [x] There is one reference screenshot per example in `packages/examples/src/__screenshots__/`, named for Chromium on macOS.
+- [x] Changing a component's color, for example `Button`'s background, fails that component's tests with a diff image. Revert the change afterwards.
+- [x] A new example file gets a test with no other change.
+- [x] The test code walks no directories itself: it finds examples with `import.meta.glob`.
+- [x] `pnpm check` doesn't run the visual tests.
+- [x] `CONTRIBUTING.md` explains running and updating the references.
 
 ## Out of scope
 
