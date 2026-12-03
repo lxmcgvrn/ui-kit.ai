@@ -2,7 +2,7 @@
 
 import type { SortDescriptor as RACSortDescriptor } from 'react-aria-components'
 
-import { useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { Button, Cell, Column, Row, Table, TableBody, TableHeader } from '@ui-kit.ai/components'
 import { listStocksOptions, type StockSortKey } from '@ui-kit.ai/mocks/sdk'
 import { useState } from 'react'
@@ -14,16 +14,17 @@ const SKELETON_ROWS = Array.from({ length: ROW_COUNT }, (_, index) => ({ id: `sk
 export default function TableSorting() {
   const [sortDescriptor, setSortDescriptor] = useState<RACSortDescriptor>({ column: 'id', direction: 'ascending' })
 
-  const { data, isError, isFetching, isPending, refetch } = useQuery(
-    listStocksOptions({
+  const { data, isError, isFetching, isPending, refetch } = useQuery({
+    ...listStocksOptions({
       query: {
         direction: sortDescriptor.direction === 'ascending' ? 'asc' : 'desc',
         pageSize: ROW_COUNT,
-        // Every sortable column's `id` is a `StockSortKey`.
         sort: sortDescriptor.column as StockSortKey,
       },
-    })
-  )
+    }),
+    // Keeps the last page while the next loads, so the pager's total holds.
+    placeholderData: keepPreviousData,
+  })
 
   const isLoading = isPending || (isError && isFetching)
 
