@@ -1,6 +1,6 @@
 ---
 title: Use Move icons for the top placements in the tooltip and popover examples
-status: todo
+status: done
 priority: p3
 type: docs
 size: xs
@@ -16,9 +16,9 @@ In both files, swap those three for `LucideMoveUp`, `LucideMoveUpLeft` and `Luci
 
 ## Acceptance criteria
 
-- [ ] Both files use `LucideMoveUp`, `LucideMoveUpLeft` and `LucideMoveUpRight` for the top placements.
-- [ ] Neither file imports any `LucideArrow*` icon.
-- [ ] `pnpm check` passes.
+- [x] Both files use `LucideMoveUp`, `LucideMoveUpLeft` and `LucideMoveUpRight` for the top placements.
+- [x] Neither file imports any `LucideArrow*` icon.
+- [x] `pnpm check` passes.
 
 ## Out of scope
 

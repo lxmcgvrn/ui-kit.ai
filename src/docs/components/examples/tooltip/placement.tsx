@@ -4,14 +4,14 @@ import type { ComponentProps, ComponentType } from 'react'
 
 import { Button, Tooltip, TooltipTrigger } from '@ui-kit.ai/components'
 import {
-  LucideArrowUp,
-  LucideArrowUpLeft,
-  LucideArrowUpRight,
   LucideMoveDown,
   LucideMoveDownLeft,
   LucideMoveDownRight,
   LucideMoveLeft,
   LucideMoveRight,
+  LucideMoveUp,
+  LucideMoveUpLeft,
+  LucideMoveUpRight,
 } from 'lucide-react'
 
 type Placement = ComponentProps<typeof Tooltip>['placement']
@@ -36,9 +36,9 @@ const PLACEMENT_ICONS = {
   'bottom right': LucideMoveDownRight,
   left: LucideMoveLeft,
   right: LucideMoveRight,
-  top: LucideArrowUp,
-  'top left': LucideArrowUpLeft,
-  'top right': LucideArrowUpRight,
+  top: LucideMoveUp,
+  'top left': LucideMoveUpLeft,
+  'top right': LucideMoveUpRight,
 } satisfies Record<KnownPlacement, ComponentType>
 
 export default function TooltipPlacement() {
