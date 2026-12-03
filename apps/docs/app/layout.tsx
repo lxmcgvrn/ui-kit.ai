@@ -9,6 +9,7 @@ import { QueryProvider } from '#components/providers/query-provider'
 import { UIKitRouterProvider } from '#components/providers/router-provider'
 import { SearchDialog } from '#components/search'
 import { DrawerThemeEditor } from '#components/theme-editor'
+import { ShikiProvider } from '@ui-kit.ai/components/shiki'
 import { ThemeProvider } from 'next-themes'
 
 export const metadata: Metadata = {
@@ -38,10 +39,12 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         >
           <UIKitRouterProvider>
             <QueryProvider>
-              {children}
-              {/* Mounted once, site-wide: they restore saved state and answer ⌘K. */}
-              <DrawerThemeEditor />
-              <SearchDialog />
+              <ShikiProvider>
+                {children}
+                {/* Mounted once, site-wide: they restore saved state and answer ⌘K. */}
+                <DrawerThemeEditor />
+                <SearchDialog />
+              </ShikiProvider>
             </QueryProvider>
           </UIKitRouterProvider>
         </ThemeProvider>

@@ -1,12 +1,19 @@
 ---
 title: CodeBlock
-description: A syntax-highlighted code block, built on react-syntax-highlighter.
+description: A frame for source code and command output. Set up highlighting once, then mark lines, stream code in, or flag a failure.
 ---
 
 import CodeBlockDefault from '#components/examples/code-block/default'
-import CodeBlockPython from '#components/examples/code-block/python'
-import CodeBlockRust from '#components/examples/code-block/rust'
-import CodeBlockTypeScript from '#components/examples/code-block/typescript'
+import CodeBlockDiff from '#components/examples/code-block/diff'
+import CodeBlockError from '#components/examples/code-block/error'
+import CodeBlockFloatingCopy from '#components/examples/code-block/floating-copy'
+import CodeBlockHighlightedLines from '#components/examples/code-block/highlighted-lines'
+import CodeBlockLineNumbers from '#components/examples/code-block/line-numbers'
+import CodeBlockShowMore from '#components/examples/code-block/show-more'
+import CodeBlockStreaming from '#components/examples/code-block/streaming'
+import CodeBlockTerminal from '#components/examples/code-block/terminal'
+import CodeBlockThemes from '#components/examples/code-block/themes'
+import CodeBlockWrap from '#components/examples/code-block/wrap'
 
 <ComponentPreview name='code-block/default'>
   <CodeBlockDefault />
@@ -15,37 +22,261 @@ import CodeBlockTypeScript from '#components/examples/code-block/typescript'
 ## Usage
 
 ```tsx
-import { CodeBlock } from '@ui-kit.ai/components'
+import { CodeBlock, CodeBlockBody, CodeBlockCopyButton, CodeBlockHeader, CodeBlockTitle } from '@ui-kit.ai/components'
 ```
 
-Pass the source as children and the language as `language`. Line numbers are shown by default —
-set `showLineNumbers={false}` to hide them. A copy button is rendered in the top right corner.
+```tsx
+<CodeBlock>
+  <CodeBlockHeader>
+    <CodeBlockTitle>fibonacci.ts</CodeBlockTitle>
+    <CodeBlockCopyButton />
+  </CodeBlockHeader>
+  <CodeBlockBody language='ts'>{source}</CodeBlockBody>
+</CodeBlock>
+```
 
-## Languages
+| Part                  | Role                                                                      |
+| --------------------- | ------------------------------------------------------------------------- |
+| `CodeBlock`           | The frame. Fills the width it's given, and takes an `intent`.             |
+| `CodeBlockHeader`     | A row above the code, for the title and any buttons.                      |
+| `CodeBlockTitle`      | A file name or label. Truncates when space runs out.                      |
+| `CodeBlockCopyButton` | Copies the code. Sits in the header, or floats over the body without one. |
+| `CodeBlockBody`       | The code: a string, or one `CodeBlockLine` per line.                      |
+| `CodeBlockLine`       | A single line, which can be highlighted, added or removed.                |
+| `CodeBlockFooter`     | A row below the code.                                                     |
 
-Any language supported by [Prism](https://prismjs.com) can be passed to `language`.
+Use only the parts you need. The body reads left to right on every page, since that's how code is
+written; the header and footer follow the page's direction.
 
-### TypeScript
+## Highlighting
 
-<ComponentPreview name='code-block/typescript'>
-  <CodeBlockTypeScript />
+The components render plain code until a highlighter is provided. Set one up once, near the root,
+and every code block below it picks it up.
+
+1. Add [Shiki](https://shiki.style). It's an optional peer dependency, so apps without
+   highlighting don't install it.
+
+   ```shell
+   pnpm add shiki
+   ```
+
+2. Put `ShikiProvider` around the app.
+
+   ```tsx title="app/layout.tsx"
+   import { ShikiProvider } from '@ui-kit.ai/components/shiki'
+   
+   export default function RootLayout({ children }: { children: React.ReactNode }) {
+     return (
+       <html lang='en'>
+         <body>
+           <ShikiProvider>{children}</ShikiProvider>
+         </body>
+       </html>
+     )
+   }
+   ```
+
+3. Give `CodeBlockBody` or `CodeInline` a `language`.
+
+That's the whole set-up. Code fences in [`Markdown`](/docs/components/markdown) and
+[`Chat`](/docs/components/chat) messages are covered too, with nothing passed to them.
+
+How the provider behaves:
+
+- A language's grammar is fetched the first time a block uses it. Until it arrives, and during the
+  server render, the code is plain text, so the page never waits on it.
+- Every grammar Shiki ships with is available, by name or alias in any case, plus `ansi` for
+  terminal output. A language it doesn't know renders as plain text instead of failing.
+- Lines longer than 2,000 characters, such as minified code, stay plain, so they can't flood the
+  page with elements.
+
+### Themes
+
+Colors come from GitHub's light and dark themes, and switch with the page's `color-scheme`. Pass
+any two of [Shiki's themes](https://shiki.style/themes) to `themes` to change them. Pass the same
+theme twice to use it in both schemes, which also halves the highlighting work. The nearest
+provider wins, so one page can mix themes.
+
+<ComponentPreview name='code-block/themes'>
+  <CodeBlockThemes />
 </ComponentPreview>
 
-### Python
+### Highlighting on the server
 
-<ComponentPreview name='code-block/python'>
-  <CodeBlockPython />
+In a server component, `await highlight(code, language)` returns the lines already colored. Pass
+them to `CodeBlockBody` as children. The page paints in color, ships no highlighter, and needs no
+provider. Themes go in a third argument, in the same shape as the provider's.
+
+```tsx
+import { CodeBlock, CodeBlockBody } from '@ui-kit.ai/components'
+import { highlight } from '@ui-kit.ai/components/shiki'
+
+export async function Snippet({ source }: { source: string }) {
+  return (
+    <CodeBlock>
+      <CodeBlockBody>{await highlight(source, 'ts')}</CodeBlockBody>
+    </CodeBlock>
+  )
+}
+```
+
+### Using another highlighter
+
+Shiki is only one option. The components read a function from `CodeHighlighterContext`: it takes
+the code and a language, and returns a node per line, or `undefined` while it's loading. Provide
+that function from your own component, and line numbers, line states and copying keep working.
+
+## Copying
+
+`CodeBlockCopyButton` copies the code exactly as written. Line numbers and diff markers never end
+up on the clipboard, and screen readers hear "Copied" once the copy lands.
+
+Put it in the header to sit beside the title. Without a header, put it straight inside `CodeBlock`
+and it floats in the top corner. It appears on hover and when focus moves into the block, and stays
+visible on touch screens, which can't hover.
+
+<ComponentPreview name='code-block/floating-copy'>
+  <CodeBlockFloatingCopy />
 </ComponentPreview>
 
-### Rust
+## Lines
 
-<ComponentPreview name='code-block/rust'>
-  <CodeBlockRust />
+To give a line a state, render the body as one `CodeBlockLine` per line. `useHighlightedLines`
+returns the highlighted lines to map over. Line numbers and diff markers are drawn in CSS, so
+selecting the code skips them too.
+
+### Highlighted lines
+
+Set `variant='highlighted'` on a `CodeBlockLine` to draw the eye to it, such as the lines a
+walkthrough refers to.
+
+<ComponentPreview name='code-block/highlighted-lines'>
+  <CodeBlockHighlightedLines />
+</ComponentPreview>
+
+### Diff
+
+Mark lines `variant='removed'` and `variant='added'` to show a change. Each gets a tint and a `−`
+or `+`, which screen readers announce as "removed" and "added".
+
+Highlight all the lines in one call, then map them. A line highlighted on its own would lose the
+context of the lines above it, such as an open string or comment.
+
+<ComponentPreview name='code-block/diff'>
+  <CodeBlockDiff />
+</ComponentPreview>
+
+### Line numbers
+
+`lineNumbers` numbers each line. For an extract from further down a file, `startLine` sets the
+first number, and the gutter widens to fit the longest one. Screen readers skip the numbers.
+
+<ComponentPreview name='code-block/line-numbers'>
+  <CodeBlockLineNumbers />
+</ComponentPreview>
+
+## Output
+
+Code blocks hold what programs print, too.
+
+### Errors
+
+`intent='error'` recolors the block from the theme's error tokens, for stack traces and failed
+commands.
+
+<ComponentPreview name='code-block/error'>
+  <CodeBlockError />
+</ComponentPreview>
+
+### Terminal colors
+
+With `language='ansi'`, color escape codes in command output become colored text. Without it,
+they print as raw characters. Under the provider, each line starts uncolored, so close a color on
+the line that opens it.
+
+<ComponentPreview name='code-block/terminal'>
+  <CodeBlockTerminal />
+</ComponentPreview>
+
+## Long code
+
+### Wrap
+
+A line wider than the block scrolls sideways. `wrap` breaks it onto the next row instead, even
+mid-word. Keep the setting in state to let readers switch it from the
+header.
+
+<ComponentPreview name='code-block/wrap'>
+  <CodeBlockWrap />
+</ComponentPreview>
+
+### Height
+
+The block grows with its code. A `max-h-*` class on `CodeBlockBody` caps it, and the code scrolls
+inside; the body takes keyboard focus when it overflows, so it scrolls with arrow keys too. Change
+the class from a button in `CodeBlockFooter` to expand it.
+
+<ComponentPreview name='code-block/show-more'>
+  <CodeBlockShowMore />
+</ComponentPreview>
+
+## Streaming
+
+For code that arrives a piece at a time, such as a model's reply, re-render with the longer string.
+Highlighting picks up where the previous line ended, so each update recolors only the line that
+grew, and React leaves the rest alone.
+
+<ComponentPreview name='code-block/streaming'>
+  <CodeBlockStreaming />
 </ComponentPreview>
 
 ## Props
 
+### CodeBlock
+
 <PropsTable
   name='CodeBlockProps'
+  path='../../packages/components/src/code-block.tsx'
+/>
+
+### CodeBlockHeader
+
+<PropsTable
+  name='CodeBlockHeaderProps'
+  path='../../packages/components/src/code-block.tsx'
+/>
+
+### CodeBlockTitle
+
+<PropsTable
+  name='CodeBlockTitleProps'
+  path='../../packages/components/src/code-block.tsx'
+/>
+
+### CodeBlockCopyButton
+
+<PropsTable
+  name='CodeBlockCopyButtonProps'
+  path='../../packages/components/src/code-block.tsx'
+/>
+
+### CodeBlockBody
+
+<PropsTable
+  name='CodeBlockBodyProps'
+  path='../../packages/components/src/code-block.tsx'
+/>
+
+### CodeBlockLine
+
+<PropsTable
+  name='CodeBlockLineProps'
+  path='../../packages/components/src/code-block.tsx'
+/>
+
+### CodeBlockFooter
+
+<PropsTable
+  name='CodeBlockFooterProps'
   path='../../packages/components/src/code-block.tsx'
 />

@@ -1,36 +1,31 @@
-import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
+import type { ReactNode } from 'react'
+
 import { twMerge } from 'tailwind-merge'
 
+import { joinLines, useHighlightedLines } from './code-highlighter'
+
 export interface CodeInlineProps {
-  /** The snippet of code to highlight. */
-  children: string
+  /** The snippet as a string, or tokens that are already highlighted. */
+  children: ReactNode
 
   /** Merged with the default inline code styles. */
   className?: string
 
-  /** Any language supported by [Prism](https://prismjs.com). */
-  language: string
+  /** Highlights a string child, under a provider such as `ShikiProvider`. */
+  language?: string
 }
 
-/** A syntax-highlighted inline code span. */
+/** A snippet of code inside a line of prose. It always reads left to right. */
 export function CodeInline({ children, className, language }: CodeInlineProps) {
-  if (!children) return null
+  const lines = useHighlightedLines(typeof children === 'string' ? children : '', language)
 
   return (
-    <SyntaxHighlighter
-      codeTagProps={{
-        className: twMerge('bg-tint text-hi-contrast rounded-sm px-1 py-0.25', className),
-        style: {
-          whiteSpace: 'unset',
-        },
-      }}
-      language={language}
-      PreTag='span'
-      useInlineStyles={false}
-      wrapLines={false}
+    <code
+      className={twMerge('bg-tint text-hi-contrast rounded-sm px-1 py-0.5', className)}
+      dir='ltr'
     >
-      {children.replace(/\n$/, '')}
-    </SyntaxHighlighter>
+      {typeof children === 'string' ? joinLines(lines) : children}
+    </code>
   )
 }
 CodeInline.displayName = 'CodeInline'

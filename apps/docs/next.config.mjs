@@ -6,7 +6,7 @@ const repoRoot = path.resolve(import.meta.dirname, '../..')
 /* Plugins go by name: Turbopack passes loader options as JSON. */
 const withMDX = createMDX({
   options: {
-    rehypePlugins: ['rehype-slug', path.resolve(import.meta.dirname, 'lib/rehype-code.mjs')],
+    rehypePlugins: ['rehype-slug', path.resolve(import.meta.dirname, 'lib/rehype-code-title.mjs')],
     remarkPlugins: ['remark-gfm', 'remark-frontmatter', ['remark-mdx-frontmatter', { name: 'metadata' }]],
   },
 })

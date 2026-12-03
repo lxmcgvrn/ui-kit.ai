@@ -33,6 +33,13 @@ const popoverStyles = tv({
   - tailwind-merge can't see the conflict: write `h-(--height-ui-element)`, not the theme utility `h-ui-element`.
   - Specificity: wrap a default that targets children in `:where()`, e.g. `[:where(&)_svg]:size-3`, so the child's own class wins.
 
+# Intents
+
+- An intent recolors a component from the theme. Its class (`error`, `success`, `warning`, `info`) remaps the theme's color tokens, so everything inside that uses a token follows. A component takes it as an `intent` prop and adds the class to its root.
+- Most components only need `error`: a destructive button, failed output in a code block. Type the prop `intent?: 'error'`, not the full `Intent` union. Consumers won't reach for a success button or a warning code block, and every extra option is API to document and maintain.
+- Take the full `Intent` union only where each intent means something to the reader: status displays like `Alert`, `Tag` and `TagGroup`, and `Meter`, which warns as a value climbs.
+- `Button` is the clearest case: there are destructive buttons, but no positive ones. `Button`, `LinkButton`, `ToggleButton`, `ProgressBar` and `CodeBlock` take only `error`.
+
 # Scrolling
 
 - Anything that scrolls inside a contained element (a popover's list, a dialog's body, a table, a code block) is a `ScrollArea`. Never put `overflow-auto` or `overflow-y-auto` on an element yourself.

@@ -1,6 +1,6 @@
 ---
 title: CodeInline
-description: A syntax-highlighted inline code component, built on react-syntax-highlighter.
+description: A snippet of code inside a line of prose. Highlighting is opt-in, with Shiki.
 ---
 
 import CodeInlineDefault from '#components/examples/code-inline/default'
@@ -18,12 +18,11 @@ import CodeInlineTypeScript from '#components/examples/code-inline/typescript'
 import { CodeInline } from '@ui-kit.ai/components'
 ```
 
-Use `CodeInline` for a short snippet inside a line of prose. Pass the snippet as children and the
-language as `language`.
+Use `CodeInline` for a short snippet inside a line of prose, and pass the snippet as children. It
+is highlighted the same way as [`CodeBlock`](/docs/components/code-block#highlighting): pass
+`language` inside a `ShikiProvider`, or pass the result of `highlight` on the server.
 
 ## Languages
-
-Any language supported by [Prism](https://prismjs.com) can be passed to `language`.
 
 ### TypeScript
 

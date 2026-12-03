@@ -1,12 +1,27 @@
 import type { MDXComponents } from 'mdx/types'
 import type { ComponentProps, ReactNode } from 'react'
 
-import { CodeBlock } from '#components/code-block'
 import { ComponentPreview } from '#components/component-preview'
 import { PropsTable } from '#components/props-table'
 import { ButtonThemeEditor } from '#components/theme-editor'
-import { CardDescription, CardHeader, CardLink, CardTitle, Heading, Link, Separator } from '@ui-kit.ai/components'
+import {
+  CardDescription,
+  CardHeader,
+  CardLink,
+  CardTitle,
+  CodeBlock,
+  CodeBlockBody,
+  CodeBlockCopyButton,
+  CodeBlockHeader,
+  CodeBlockTitle,
+  CodeInline,
+  Heading,
+  Link,
+  Separator,
+} from '@ui-kit.ai/components'
+import { highlight } from '@ui-kit.ai/components/shiki'
 import { LucideInfo, LucideTriangleAlert } from 'lucide-react'
+import { isValidElement } from 'react'
 import { tv } from 'tailwind-variants'
 
 const headingStyles = tv({
@@ -47,6 +62,7 @@ const mdxComponents: MDXComponents = {
       className='my-4 grid gap-3 sm:grid-cols-2'
     />
   ),
+  code: ({ children }: ComponentProps<'code'>) => <CodeInline>{children}</CodeInline>,
   ComponentPreview,
   h2: anchoredHeading(2),
   h3: anchoredHeading(3),
@@ -63,11 +79,7 @@ const mdxComponents: MDXComponents = {
       className='mb-4 list-decimal ps-6'
     />
   ),
-  pre: ({ title, ...props }: ComponentProps<'pre'>) => (
-    <CodeBlock title={title}>
-      <pre {...props} />
-    </CodeBlock>
-  ),
+  pre: CodeFence,
   PropsTable,
   table: (props) => (
     <table
@@ -139,5 +151,28 @@ function Card({ description, href, title }: { description: string; href: string;
         <CardDescription>{description}</CardDescription>
       </CardHeader>
     </CardLink>
+  )
+}
+
+/** A fence, highlighted on the server: `pre` holds one `code` naming the language. */
+async function CodeFence({ children, title }: ComponentProps<'pre'>) {
+  if (!isValidElement<ComponentProps<'code'>>(children)) return null
+
+  const language = /language-(\S+)/.exec(children.props.className ?? '')?.[1]
+  const { children: code } = children.props
+  const source = typeof code === 'string' ? code : ''
+
+  return (
+    <CodeBlock className='my-4'>
+      {title == null ? (
+        <CodeBlockCopyButton />
+      ) : (
+        <CodeBlockHeader>
+          <CodeBlockTitle>{title}</CodeBlockTitle>
+          <CodeBlockCopyButton />
+        </CodeBlockHeader>
+      )}
+      <CodeBlockBody>{language == null ? source : await highlight(source, language)}</CodeBlockBody>
+    </CodeBlock>
   )
 }

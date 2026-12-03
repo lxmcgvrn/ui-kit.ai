@@ -1,9 +1,8 @@
 import type { ReactNode } from 'react'
 
-import { CodeBlock } from '#components/code-block'
 import { DemoFrame } from '#components/demo-frame'
-import { codeOptions, highlighter } from '#lib/shiki.mjs'
-import { Card, Disclosure, DisclosureButton, DisclosurePanel } from '@ui-kit.ai/components'
+import { Card, CodeBlock, CodeBlockBody, CodeBlockCopyButton, Disclosure, DisclosureButton, DisclosurePanel } from '@ui-kit.ai/components'
+import { highlight } from '@ui-kit.ai/components/shiki'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 
@@ -20,7 +19,6 @@ export interface ComponentPreviewProps {
 /** A demo in a card, its source folded below; the HTML holds both. */
 export async function ComponentPreview({ children, name }: ComponentPreviewProps) {
   const source = await readFile(path.join(EXAMPLES_DIR, `${name}.tsx`), 'utf8')
-  const html = (await highlighter).codeToHtml(source.trim(), { ...codeOptions, lang: 'tsx' })
 
   return (
     <Card className='my-6'>
@@ -34,8 +32,9 @@ export async function ComponentPreview({ children, name }: ComponentPreviewProps
           </DisclosureButton>
         </div>
         <DisclosurePanel>
-          <CodeBlock className='my-0 rounded-none border-0 border-t'>
-            <div dangerouslySetInnerHTML={{ __html: html }} />
+          <CodeBlock className='rounded-none border-0 border-t'>
+            <CodeBlockCopyButton />
+            <CodeBlockBody>{await highlight(source.trim(), 'tsx')}</CodeBlockBody>
           </CodeBlock>
         </DisclosurePanel>
       </Disclosure>

@@ -24,7 +24,8 @@ This app is a workspace package. It reaches the library, the theme and the mocks
 - `components/examples/<component>/<variant>.tsx`: demos, each with `'use client'` and a default export. A page shows one with `<ComponentPreview name='<component>/<variant>'>`.
 - `<PropsTable name='<Component>Props' path='../../packages/components/src/<component>.tsx' />`: props read from the TypeScript source. It lists props declared in this library or React Aria; inherited React DOM attributes stay out.
 - `components/layout.tsx`: thin styled primitives for the page frame. `site-header.tsx`, `docs-page.tsx`, `table-of-contents.tsx`, `sidebar-nav.tsx` and `search.tsx` build on them.
-- `lib/`: `pages.ts` (page list from frontmatter), `props.ts` (TypeScript language service) and `shiki.mjs` (the one highlighter).
+- `lib/`: `pages.ts` (page list from frontmatter), `props.ts` (TypeScript language service) and `rehype-code-title.mjs` (a fence's `title="…"` onto its `pre`).
+- **Code:** highlight with `@ui-kit.ai/components/shiki`. Server components pass `await highlight(source, lang)` to the library's `CodeBlock` or `CodeInline`; client demos pass `language` and rely on the root layout's `ShikiProvider`.
 
 `CONTRIBUTING.md` has the steps for documenting a new component.
 
@@ -34,5 +35,5 @@ This app is a workspace package. It reaches the library, the theme and the mocks
 - **Tailwind sources:** `app/global.css` lists the library and theme source with explicit `@source` lines, because Tailwind doesn't scan outside the app. A new package that holds classes needs a line there.
 - **Styling:** use library components and theme tokens. Write Tailwind inline in `className`. `tv` slots are forbidden by lint; for conditional styling use one `tv` call with `variants`.
 - **Scrolling:** the page scrolls natively. Anything that scrolls inside a contained element, such as the sidebar, the table of contents, search results or a code block, uses the library's `ScrollArea`, never `overflow-auto`.
-- **Dev singletons:** keep the TypeScript service and the Shiki highlighter on `globalThis`. Next re-runs server modules after every edit, and rebuilding them is slow.
+- **Dev singletons:** keep the TypeScript service on `globalThis`. Next re-runs server modules after every edit, and rebuilding them is slow. Packages Next keeps external, such as Shiki, keep their state without it.
 - **Comments:** short one-line JSDoc, American English. `eslint-plugin-comment-slop` enforces length and wording.

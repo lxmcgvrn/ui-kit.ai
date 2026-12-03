@@ -13,20 +13,28 @@ const pkg = packageJson
 /** Externalize deps/peerDeps; devDeps are toolchain, guarded by smoke:pack. */
 const external = [...Object.keys(pkg.dependencies ?? {}), ...Object.keys(pkg.peerDependencies ?? {})].map((name) => new RegExp(`^${name}`))
 
+/** Modules a server component can import and call. */
+const SERVER_MODULES = ['src/shiki/index.ts', 'src/shiki/highlight.tsx', 'src/split-lines.ts']
+
 /** Vite config for building the published library bundle. */
 export default defineConfig({
   build: {
     emptyOutDir: true,
     lib: {
       cssFileName: 'style',
-      entry: [path.resolve(root, 'src/index.ts'), path.resolve(root, 'src/react-hook-form/index.ts')],
+      entry: [
+        path.resolve(root, 'src/index.ts'),
+        path.resolve(root, 'src/react-hook-form/index.ts'),
+        path.resolve(root, 'src/shiki/index.ts'),
+      ],
       fileName: (_, name) => `${name}.js`,
       formats: ['es'],
     },
     rollupOptions: {
       external,
       output: {
-        banner: '"use client";',
+        // `highlight()` runs in server components, so its modules stay unmarked.
+        banner: (chunk) => (SERVER_MODULES.some((file) => chunk.facadeModuleId?.endsWith(file) === true) ? '' : '"use client";'),
         preserveModules: true,
       },
     },

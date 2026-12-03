@@ -17,6 +17,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./react-hook-form": "./src/react-hook-form/index.ts",
+    "./shiki": "./src/shiki/index.ts",
     "./style.css": "./src/index.css",
     "./package.json": "./package.json"
   },
@@ -32,11 +33,9 @@
   },
   "dependencies": {
     "@react-stately/utils": "3.10.7",
-    "@types/react-syntax-highlighter": "15.5.13",
     "lucide-react": "0.487.0",
     "react-aria-components": "1.10.1",
     "react-markdown": "10.1.0",
-    "react-syntax-highlighter": "15.6.1",
     "remark-gfm": "4.0.1",
     "tailwind-merge": "3.3.0",
     "tailwind-variants": "1.0.0"
@@ -60,6 +59,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-hook-form": "7.56.4",
+    "shiki": "4.6.0",
     "tailwindcss": "4.1.6",
     "tailwindcss-react-aria-components": "2.0.0",
     "typescript": "5.5.4",
@@ -70,11 +70,15 @@
   "peerDependencies": {
     "react": "^19.0.0",
     "react-hook-form": "^7",
+    "shiki": "^4",
     "tailwindcss": "^4",
     "tailwindcss-react-aria-components": "^2"
   },
   "peerDependenciesMeta": {
     "react-hook-form": {
+      "optional": true
+    },
+    "shiki": {
       "optional": true
     }
   },
@@ -87,6 +91,10 @@
       "./react-hook-form": {
         "types": "./dist/react-hook-form/index.d.ts",
         "default": "./dist/react-hook-form/index.js"
+      },
+      "./shiki": {
+        "types": "./dist/shiki/index.d.ts",
+        "default": "./dist/shiki/index.js"
       },
       "./style.css": "./dist/style.css",
       "./package.json": "./package.json"

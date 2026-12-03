@@ -37,7 +37,23 @@ export {
 export { Chat, ChatMessage, type ChatMessageProps, type ChatProps } from './chat'
 export { Checkbox, type CheckboxProps } from './checkbox'
 export { CheckboxGroup, type CheckboxGroupProps } from './checkbox-group'
-export { CodeBlock, type CodeBlockProps } from './code-block'
+export {
+  CodeBlock,
+  CodeBlockBody,
+  type CodeBlockBodyProps,
+  CodeBlockCopyButton,
+  type CodeBlockCopyButtonProps,
+  CodeBlockFooter,
+  type CodeBlockFooterProps,
+  CodeBlockHeader,
+  type CodeBlockHeaderProps,
+  CodeBlockLine,
+  type CodeBlockLineProps,
+  type CodeBlockProps,
+  CodeBlockTitle,
+  type CodeBlockTitleProps,
+} from './code-block'
+export { type CodeHighlighter, CodeHighlighterContext, useHighlightedLines } from './code-highlighter'
 export { CodeInline, type CodeInlineProps } from './code-inline'
 export { ColorArea, type ColorAreaProps } from './color-area'
 export { ColorChannelFields, type ColorChannelFieldsProps } from './color-channel-fields'

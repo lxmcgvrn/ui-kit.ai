@@ -12,6 +12,8 @@ const root = import.meta.dirname
 function browserProject() {
   return {
     css: { postcss: { plugins: [tailwindcss()] } },
+    // Found mid-run, these reload the page and fail the test that imported them.
+    optimizeDeps: { include: ['react-dom/client', 'react-dom/server'] },
     plugins: [react()],
     test: {
       browser: {

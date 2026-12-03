@@ -47,8 +47,3 @@
 .dark {
   color-scheme: dark;
 }
-
-/* Inline code in prose; code blocks style their own. */
-:not(pre) > code {
-  @apply bg-tint text-hi-contrast rounded-sm px-1 py-0.5;
-}

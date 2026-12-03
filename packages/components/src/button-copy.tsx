@@ -14,7 +14,7 @@ export interface ButtonCopyProps extends Omit<ComponentProps<typeof Button>, 'ch
   getValue: () => string
 }
 
-/** Copies a value to the clipboard, and confirms it for a moment afterwards. */
+/** Copies a value to the clipboard, then confirms it on screen and aloud. */
 export function ButtonCopy({ getValue, ...props }: ButtonCopyProps) {
   const { confirmCopy, hasCopied } = useCopyConfirmation()
 
@@ -29,13 +29,22 @@ export function ButtonCopy({ getValue, ...props }: ButtonCopyProps) {
   }
 
   return (
-    <Button
-      {...props}
-      isIcon
-      onPress={() => void onPress()}
-    >
-      <AnimatedIconContainer>{hasCopied ? <LucideCheck /> : <LucideClipboard />}</AnimatedIconContainer>
-    </Button>
+    <>
+      <Button
+        {...props}
+        isIcon
+        onPress={() => void onPress()}
+      >
+        <AnimatedIconContainer>{hasCopied ? <LucideCheck /> : <LucideClipboard />}</AnimatedIconContainer>
+      </Button>
+      {/* Screen readers hear nothing from the icon swap, so say it. */}
+      <span
+        className='sr-only'
+        role='status'
+      >
+        {hasCopied ? 'Copied' : ''}
+      </span>
+    </>
   )
 }
 ButtonCopy.displayName = 'ButtonCopy'

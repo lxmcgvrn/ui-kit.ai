@@ -5,39 +5,28 @@ import ReactMarkdown, { type Components as ReactMarkdownComponents, type Options
 import remarkGfm from 'remark-gfm'
 import { twMerge } from 'tailwind-merge'
 
-import { Card, CardBody } from './card'
-import { CodeBlock } from './code-block'
+import { CodeBlock, CodeBlockBody, CodeBlockCopyButton } from './code-block'
 import { CodeInline } from './code-inline'
 import { Heading } from './heading'
 import { Link } from './link'
 
-function MarkdownCode({ children, className = '', node }: JSX.IntrinsicElements['code'] & { node?: Element | undefined }) {
-  if (node?.position == null || children == null || typeof children !== 'string') {
-    console.error('Could not parse code node', node)
-    return <>{children}</>
-  }
+/** A fence: `pre` holds one `code`, whose class names the language. */
+function MarkdownPre({ node }: JSX.IntrinsicElements['pre'] & { node?: Element | undefined }) {
+  const code = node?.children[0]
+  if (code?.type !== 'element') return null
 
-  const language: string = /language-(\w+)/.exec(className)?.[1] ?? 'plaintext'
-
-  if (node.position.start.line === node.position.end.line) {
-    return <CodeInline language={language}>{children}</CodeInline>
-  }
+  // `className` is a list, which `String` joins with commas.
+  const language = /language-([^\s,]+)/.exec(String(code.properties.className))?.[1]
+  const source = code.children.map((child) => (child.type === 'text' ? child.value : '')).join('')
 
   return (
-    <Card className='my-8'>
-      <CardBody>
-        <CodeBlock
-          className={className}
-          language={language}
-          showLineNumbers={false}
-        >
-          {children}
-        </CodeBlock>
-      </CardBody>
-    </Card>
+    <CodeBlock className='my-4'>
+      <CodeBlockCopyButton />
+      <CodeBlockBody language={language}>{source}</CodeBlockBody>
+    </CodeBlock>
   )
 }
-MarkdownCode.displayName = 'MarkdownCode'
+MarkdownPre.displayName = 'MarkdownPre'
 
 const COMPONENTS = {
   a({ children, href }) {
@@ -50,7 +39,7 @@ const COMPONENTS = {
       </Link>
     )
   },
-  code: MarkdownCode,
+  code: ({ children }) => <CodeInline>{children}</CodeInline>,
   h1: ({ node: _node, ...props }) => (
     <Heading
       {...props}
@@ -114,6 +103,7 @@ const COMPONENTS = {
       className={twMerge('my-4 list-outside list-decimal pl-4', props.className)}
     />
   ),
+  pre: MarkdownPre,
   ul: ({ node: _node, ...props }) => (
     <ul
       {...props}
