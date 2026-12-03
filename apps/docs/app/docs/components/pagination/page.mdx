@@ -1,0 +1,118 @@
+---
+title: Pagination
+description: Composable controls for moving through pages of items, with a summary, page buttons and first, previous, next and last buttons.
+---
+
+import PaginationFirstLast from '#components/examples/pagination/first-last'
+import PaginationPagesDemo from '#components/examples/pagination/pages'
+import PaginationPreviousNext from '#components/examples/pagination/previous-next'
+
+<ComponentPreview name='pagination/pages'>
+  <PaginationPagesDemo />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import {
+  Pagination,
+  PaginationFirst,
+  PaginationLast,
+  PaginationNext,
+  PaginationPages,
+  PaginationPrevious,
+  PaginationSummary,
+} from '@ui-kit.ai/components'
+```
+
+`Pagination` owns the page and renders a `nav` landmark labelled "Pagination". Compose the parts you want inside it: the children are the layout, so arrange them with your own markup and classes. Pass `total`, the number of items, and `pageSize` (default 10) so it can work out the pages.
+
+Pages count from 1. Use `page` and `onPageChange` to control the page, or `defaultPage` to let `Pagination` keep it. `Pagination` reports every change through `onPageChange`, and a controlled page only moves when you set it.
+
+It does not fetch or slice anything. Use the page and `pageSize` to request or slice your own data.
+
+## Previous and next
+
+The smallest set of controls: the summary, with a button for each direction. Each button is disabled when there is no page to step to.
+
+<ComponentPreview name='pagination/previous-next'>
+  <PaginationPreviousNext />
+</ComponentPreview>
+
+## Numbered pages
+
+`PaginationPages` renders a button for each page. The current page is filled and has `aria-current='page'`. The first and last page always show, and a run of pages left out becomes an ellipsis. `siblingCount` (default 1) sets how many pages show on each side of the current page. The list keeps its length as the page moves, so the buttons don't shift.
+
+<ComponentPreview name='pagination/pages'>
+  <PaginationPagesDemo />
+</ComponentPreview>
+
+## First and last
+
+`PaginationFirst` and `PaginationLast` jump to the ends, which helps with long lists.
+
+<ComponentPreview name='pagination/first-last'>
+  <PaginationFirstLast />
+</ComponentPreview>
+
+## Edge cases
+
+- With a `total` of 0 there are no pages: every button is disabled, `PaginationPages` renders nothing, and the summary reads "0 of 0". Show your own empty state if you need one.
+- A `page` outside the range (such as one left over after the total shrinks) is shown as the nearest page in it. `onPageChange` isn't called, so update your state if you need to match.
+
+## Labels and numbers
+
+The buttons carry English labels such as "Next page". Pass `aria-label` to replace one. Pass children to `PaginationSummary` to replace its text, or a function that builds it from the pagination state: `page`, `pageCount`, `pageSize`, `start`, `end` and `total`. The summary is a polite live region, so assistive technology announces the new range when the page changes. Numbers follow the locale of the app's `I18nProvider`.
+
+`getPageItems({ page, pageCount, siblingCount })` is the pure function behind `PaginationPages`. It returns the page numbers and the `'ellipsis-start'` and `'ellipsis-end'` markers, for building a layout of your own.
+
+## Props
+
+### Pagination
+
+<PropsTable
+  name='PaginationProps'
+  path='../../packages/components/src/pagination.tsx'
+/>
+
+### PaginationSummary
+
+<PropsTable
+  name='PaginationSummaryProps'
+  path='../../packages/components/src/pagination.tsx'
+/>
+
+### PaginationPages
+
+<PropsTable
+  name='PaginationPagesProps'
+  path='../../packages/components/src/pagination.tsx'
+/>
+
+### PaginationFirst
+
+<PropsTable
+  name='PaginationFirstProps'
+  path='../../packages/components/src/pagination.tsx'
+/>
+
+### PaginationPrevious
+
+<PropsTable
+  name='PaginationPreviousProps'
+  path='../../packages/components/src/pagination.tsx'
+/>
+
+### PaginationNext
+
+<PropsTable
+  name='PaginationNextProps'
+  path='../../packages/components/src/pagination.tsx'
+/>
+
+### PaginationLast
+
+<PropsTable
+  name='PaginationLastProps'
+  path='../../packages/components/src/pagination.tsx'
+/>

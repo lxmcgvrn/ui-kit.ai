@@ -1,6 +1,6 @@
 ---
 title: Add composable Pagination components
-status: todo
+status: done
 priority: p2
 type: feat
 size: m
@@ -27,13 +27,13 @@ Then add a standalone `pagination` docs page under `apps/docs/app/docs/component
 
 ## Acceptance criteria
 
-- [ ] `getPageItems` is tested for: few pages with no ellipsis, near the start, in the middle, near the end, and a single page.
-- [ ] Tests press `PaginationNext`, `PaginationPrevious`, `PaginationFirst` and `PaginationLast` and see the page change, and see them disabled at the bounds.
-- [ ] A test presses a page button and sees the page jump and `aria-current='page'` move.
-- [ ] A test shows a controlled `Pagination` calling `onPageChange` without changing page by itself.
-- [ ] The `Pagination` parts are exported from `index.ts`, and live in one module, `pagination.tsx`.
-- [ ] The `pagination` page builds, and its examples' source appears in the built HTML.
-- [ ] `pnpm check` and `pnpm build` pass.
+- [x] `getPageItems` is tested for: few pages with no ellipsis, near the start, in the middle, near the end, and a single page.
+- [x] Tests press `PaginationNext`, `PaginationPrevious`, `PaginationFirst` and `PaginationLast` and see the page change, and see them disabled at the bounds.
+- [x] A test presses a page button and sees the page jump and `aria-current='page'` move.
+- [x] A test shows a controlled `Pagination` calling `onPageChange` without changing page by itself.
+- [x] The `Pagination` parts are exported from `index.ts`, and live in one module, `pagination.tsx`.
+- [x] The `pagination` page builds, and its examples' source appears in the built HTML.
+- [x] `pnpm check` and `pnpm build` pass.
 
 ## Out of scope
 

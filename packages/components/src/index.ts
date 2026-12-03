@@ -140,6 +140,7 @@ export { FormSelect, type FormSelectProps } from './form-select'
 export { FormSubmitButton, type FormSubmitButtonProps } from './form-submit-button'
 export { FormSwitch, type FormSwitchProps } from './form-switch'
 export { FormTextField, type FormTextFieldProps } from './form-text-field'
+export { getPageItems, type GetPageItemsOptions, type PageItem } from './get-page-items'
 export { GridList, GridListItem, type GridListItemProps, type GridListProps } from './grid-list'
 export { Heading, type HeadingProps } from './heading'
 export { useKbd } from './hooks/use-kbd'
@@ -160,6 +161,23 @@ export {
   type NumberFieldIncrementButtonProps,
   type NumberFieldProps,
 } from './number-field'
+export {
+  Pagination,
+  PaginationFirst,
+  type PaginationFirstProps,
+  PaginationLast,
+  type PaginationLastProps,
+  PaginationNext,
+  type PaginationNextProps,
+  PaginationPages,
+  type PaginationPagesProps,
+  PaginationPrevious,
+  type PaginationPreviousProps,
+  type PaginationProps,
+  type PaginationState,
+  PaginationSummary,
+  type PaginationSummaryProps,
+} from './pagination'
 export { Popover, PopoverDialog, type PopoverDialogProps, type PopoverProps } from './popover'
 export { ProgressBar, type ProgressBarProps } from './progress-bar'
 export { Radio, RadioGroup, type RadioGroupProps, type RadioProps } from './radio-group'
