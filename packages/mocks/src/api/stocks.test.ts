@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'vitest'
 
-import type { StockWatchlistItem } from './stocks'
+import type { StockWatchlistItem } from '../generated'
 
-import { getStocksHandler, queryStocks } from './stocks'
+import { listStocksHandler, queryStocks } from './stocks'
 import { STOCKS } from './stocks-data'
 
 describe('queryStocks', () => {
@@ -88,8 +88,8 @@ describe('the dataset', () => {
 })
 
 async function request(query: string) {
-  const response = await getStocksHandler.run({
-    request: new Request(`http://localhost/stocks${query}`),
+  const response = await listStocksHandler.run({
+    request: new Request(`http://localhost/api/stocks${query}`),
     requestId: 'test',
     resolutionContext: { baseUrl: 'http://localhost' },
   })
@@ -97,7 +97,7 @@ async function request(query: string) {
   return response.response
 }
 
-describe('GET /stocks', () => {
+describe('GET /api/stocks', () => {
   test('answers a valid query with items and meta', async () => {
     const response = await request('?page=2&pageSize=5&sort=name&direction=desc')
     const body = (await response.json()) as { items: unknown[]; meta: unknown }

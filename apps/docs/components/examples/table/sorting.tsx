@@ -1,53 +1,31 @@
 'use client'
 
-import type { ListStockWatchlistItemsResponse, StockWatchlistItem } from '@ui-kit.ai/mocks'
 import type { SortDescriptor as RACSortDescriptor } from 'react-aria-components'
 
+import { useQuery } from '@tanstack/react-query'
 import { Button, Cell, Column, Row, Table, TableBody, TableHeader } from '@ui-kit.ai/components'
-import { useEffect, useState } from 'react'
+import { listStocksOptions, type StockSortKey } from '@ui-kit.ai/mocks/sdk'
+import { useState } from 'react'
 
 const ROW_COUNT = 6
 
 const SKELETON_ROWS = Array.from({ length: ROW_COUNT }, (_, index) => ({ id: `skeleton-${String(index)}` }))
 
-interface Result {
-  hasError: boolean
-  requestKey: string
-  stocks: StockWatchlistItem[]
-}
-
 export default function TableSorting() {
   const [sortDescriptor, setSortDescriptor] = useState<RACSortDescriptor>({ column: 'id', direction: 'ascending' })
-  const [attempt, setAttempt] = useState(0)
-  const [result, setResult] = useState<Result>()
 
-  const direction = sortDescriptor.direction === 'ascending' ? 'asc' : 'desc'
-  const query = `pageSize=${String(ROW_COUNT)}&sort=${String(sortDescriptor.column)}&direction=${direction}`
-  const requestKey = `${query}#${String(attempt)}`
+  const { data, isError, isFetching, isPending, refetch } = useQuery(
+    listStocksOptions({
+      query: {
+        direction: sortDescriptor.direction === 'ascending' ? 'asc' : 'desc',
+        pageSize: ROW_COUNT,
+        // Every sortable column's `id` is a `StockSortKey`.
+        sort: sortDescriptor.column as StockSortKey,
+      },
+    })
+  )
 
-  useEffect(() => {
-    const controller = new AbortController()
-
-    fetch(`/stocks?${query}`, { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error(`The request failed with ${String(response.status)}`)
-        return response.json() as Promise<ListStockWatchlistItemsResponse>
-      })
-      .then(({ items }) => {
-        setResult({ hasError: false, requestKey, stocks: items })
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setResult({ hasError: true, requestKey, stocks: [] })
-      })
-
-    return () => {
-      controller.abort()
-    }
-  }, [query, requestKey])
-
-  const current = result?.requestKey === requestKey ? result : undefined
-  const isLoading = current == null
-  const stocks = current?.stocks ?? []
+  const isLoading = isPending || (isError && isFetching)
 
   return (
     <Table
@@ -115,13 +93,13 @@ export default function TableSorting() {
         </TableBody>
       ) : (
         <TableBody
-          items={stocks}
+          items={data?.items ?? []}
           renderEmptyState={() => (
             <div className='flex flex-col items-center gap-3 p-6'>
               <span className='text-lo-contrast text-sm'>The stocks could not be loaded.</span>
               <Button
                 onPress={() => {
-                  setAttempt((current) => current + 1)
+                  void refetch()
                 }}
                 variant='secondary'
               >

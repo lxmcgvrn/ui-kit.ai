@@ -5,10 +5,13 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./browser": "./src/browser.ts",
+    "./sdk": "./src/sdk.ts",
     "./package.json": "./package.json"
   },
   "scripts": {
     "check:tsc": "tsc",
+    "gen": "openapi-ts",
     "test": "vitest run"
   },
   "dependencies": {
@@ -17,13 +20,17 @@
     "zod": "3.25.62"
   },
   "devDependencies": {
+    "@hey-api/openapi-ts": "0.97.3",
+    "@tanstack/react-query": "5.108.4",
     "@types/node": "22.15.17",
     "@types/react": "19.3.3",
+    "prettier": "3.5.3",
     "react": "19.3.1",
     "typescript": "5.5.4",
     "vitest": "3.0.8"
   },
   "peerDependencies": {
+    "@tanstack/react-query": "^5.0.0",
     "react": "^19.0.0"
   }
 }

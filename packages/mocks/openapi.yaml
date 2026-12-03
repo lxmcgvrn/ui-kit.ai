@@ -1,0 +1,121 @@
+openapi: 3.1.0
+info:
+  title: ui-kit.ai mock API
+  version: 1.0.0
+  description: The API the docs demos call. The mock service worker answers it in the browser, and MSW's Node server answers it in tests.
+servers:
+  - url: /api
+paths:
+  /stocks:
+    get:
+      operationId: listStocks
+      summary: List stocks on the watchlist
+      description: Filters, sorts and pages the watchlist the way a real server would.
+      tags: [stocks]
+      parameters:
+        - name: page
+          in: query
+          description: The 1-based page number.
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: pageSize
+          in: query
+          description: Rows per page. Anything above 100 is capped at 100.
+          schema:
+            type: integer
+            minimum: 1
+            default: 10
+        - name: search
+          in: query
+          description: Keeps the stocks with any field that contains this text, ignoring case.
+          schema:
+            type: string
+        - name: sort
+          in: query
+          description: The field to sort by. Ties sort by `id`.
+          schema:
+            $ref: '#/components/schemas/StockSortKey'
+        - name: direction
+          in: query
+          schema:
+            $ref: '#/components/schemas/SortDirection'
+      responses:
+        '200':
+          description: One page of stocks.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StockPage'
+        '400':
+          description: A query parameter is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+components:
+  schemas:
+    StockWatchlistItem:
+      type: object
+      required: [id, name, percent_change, price_close, price_high, price_open]
+      properties:
+        id:
+          type: string
+          description: The ticker.
+        name:
+          type: string
+        percent_change:
+          type: number
+        price_close:
+          type: number
+        price_high:
+          type: number
+        price_open:
+          type: number
+    StockSortKey:
+      type: string
+      enum: [id, name, percent_change, price_close, price_high, price_open]
+    SortDirection:
+      type: string
+      enum: [asc, desc]
+      default: asc
+    PageMeta:
+      type: object
+      required: [page, pageSize, total]
+      properties:
+        page:
+          type: integer
+        pageSize:
+          type: integer
+        total:
+          type: integer
+          description: How many stocks match, across every page.
+    StockPage:
+      type: object
+      required: [items, meta]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/StockWatchlistItem'
+        meta:
+          $ref: '#/components/schemas/PageMeta'
+    ValidationError:
+      type: object
+      required: [error, issues]
+      properties:
+        error:
+          type: string
+        issues:
+          type: array
+          items:
+            type: object
+            required: [message, path]
+            properties:
+              message:
+                type: string
+              path:
+                type: array
+                items:
+                  type: string

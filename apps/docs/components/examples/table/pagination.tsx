@@ -1,7 +1,6 @@
 'use client'
 
-import type { ListStockWatchlistItemsResponse, StockWatchlistItem } from '@ui-kit.ai/mocks'
-
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import {
   Button,
   Cell,
@@ -19,50 +18,23 @@ import {
   TableBody,
   TableHeader,
 } from '@ui-kit.ai/components'
-import { useEffect, useState } from 'react'
-
-interface Result {
-  hasError: boolean
-  requestKey: string
-  stocks: StockWatchlistItem[]
-}
+import { listStocksOptions } from '@ui-kit.ai/mocks/sdk'
+import { useState } from 'react'
 
 export default function TablePagination() {
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(10)
-  const [total, setTotal] = useState<number>()
-  const [attempt, setAttempt] = useState(0)
-  const [result, setResult] = useState<Result>()
 
-  const query = `page=${String(page)}&pageSize=${String(pageSize)}`
-  const requestKey = `${query}#${String(attempt)}`
+  const { data, isError, isFetching, isPending, isPlaceholderData, refetch } = useQuery({
+    ...listStocksOptions({ query: { page, pageSize } }),
+    // Keeps the last page while the next loads, so the pager's total holds.
+    placeholderData: keepPreviousData,
+  })
 
-  useEffect(() => {
-    const controller = new AbortController()
+  const total = data?.meta.total
+  const isLoading = isPending || isPlaceholderData || (isError && isFetching)
 
-    fetch(`/stocks?${query}`, { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error(`The request failed with ${String(response.status)}`)
-        return response.json() as Promise<ListStockWatchlistItemsResponse>
-      })
-      .then(({ items, meta }) => {
-        if (controller.signal.aborted) return
-        setTotal(meta.total)
-        setResult({ hasError: false, requestKey, stocks: items })
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setResult({ hasError: true, requestKey, stocks: [] })
-      })
-
-    return () => {
-      controller.abort()
-    }
-  }, [query, requestKey])
-
-  const current = result?.requestKey === requestKey ? result : undefined
-  const isLoading = current == null
-
-  // The last total stays while a page loads.
+  // One skeleton row for each row the page will have.
   const skeletonCount = total == null ? pageSize : Math.max(1, Math.min(pageSize, total - (page - 1) * pageSize))
   const skeletonRows = Array.from({ length: skeletonCount }, (_, index) => ({ id: `skeleton-${String(index)}` }))
 
@@ -102,13 +74,13 @@ export default function TablePagination() {
           </TableBody>
         ) : (
           <TableBody
-            items={current.stocks}
+            items={isError ? [] : data.items}
             renderEmptyState={() => (
               <div className='flex flex-col items-center gap-3 p-6'>
                 <span className='text-lo-contrast text-sm'>The stocks could not be loaded.</span>
                 <Button
                   onPress={() => {
-                    setAttempt((attempt) => attempt + 1)
+                    void refetch()
                   }}
                   variant='secondary'
                 >

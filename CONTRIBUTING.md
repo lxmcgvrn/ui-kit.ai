@@ -26,13 +26,13 @@ git at `.githooks`, whose pre-commit hook runs that lint and a Prettier check on
 
 `pnpm-workspace.yaml` lists three groups of packages.
 
-| Path                  | What it is                                                                                  |
-| --------------------- | ------------------------------------------------------------------------------------------- |
-| `apps/docs`           | The documentation site (Next.js and `@next/mdx`, static export to `apps/docs/out`).         |
-| `packages/components` | `@ui-kit.ai/components`, the published library, built with Vite. It has the browser tests.  |
-| `packages/theme`      | `@ui-kit.ai/theme`: the palette, the CSS generator and `themeCss`. Private.                 |
-| `packages/mocks`      | `@ui-kit.ai/mocks`: mock API handlers for the library's tests and the docs demos. Private.  |
-| `tools/*`             | Packages for managing the repo, each with a `bin`: `backlog`, `smoke-pack` and `docs-perf`. |
+| Path                  | What it is                                                                                       |
+| --------------------- | ------------------------------------------------------------------------------------------------ |
+| `apps/docs`           | The documentation site (Next.js and `@next/mdx`, static export to `apps/docs/out`).              |
+| `packages/components` | `@ui-kit.ai/components`, the published library, built with Vite. It has the browser tests.       |
+| `packages/theme`      | `@ui-kit.ai/theme`: the palette, the CSS generator and `themeCss`. Private.                      |
+| `packages/mocks`      | `@ui-kit.ai/mocks`: fixtures, and the demo API: its OpenAPI spec, SDK and MSW handlers. Private. |
+| `tools/*`             | Packages for managing the repo, each with a `bin`: `backlog`, `smoke-pack` and `docs-perf`.      |
 
 `backlog/` stays at the repo root as data, which the `backlog` tool reads.
 
@@ -47,6 +47,16 @@ How the packages relate:
 
 Inside the library, each component is a file, `packages/components/src/<component>.tsx`, with its
 test beside it. `hooks` and `types` are shared across components.
+
+The demo API is described once, in `packages/mocks/openapi.yaml`. The mocks package's `gen` task
+generates its types, a fetch SDK, Zod schemas and React Query options from it with Hey API, into the
+git-ignored `src/generated`. The package exports the SDK and query options as `@ui-kit.ai/mocks/sdk`,
+and its MSW handlers, typed and validated from the same spec, as `handlers`. To change the API,
+edit the spec, run `pnpm turbo run gen`, then update the handler.
+
+The docs app wraps every page in one React Query provider, and points the SDK at a `fetch` that
+starts the mock service worker on the first request (`@ui-kit.ai/mocks/browser`). Demos call
+`useQuery(listStocksOptions(...))` and know nothing about the mock.
 
 Every docs page is a static route, `apps/docs/app/docs/**/page.mdx`, and every demo lives under
 `apps/docs/components/examples`. The sidebar, search index and prev/next links read each page's

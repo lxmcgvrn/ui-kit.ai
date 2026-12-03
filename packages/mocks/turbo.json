@@ -1,0 +1,10 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "gen": {
+      "inputs": ["openapi.yaml", "openapi-ts.config.ts", "package.json", "$TURBO_ROOT$/.prettierrc"],
+      "outputs": ["src/generated/**"]
+    }
+  }
+}

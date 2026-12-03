@@ -6,6 +6,7 @@
       "inputs": ["backlog/**", "tools/backlog/**", "pnpm-workspace.yaml", "package.json"]
     },
     "//#check:eslint": {
+      "dependsOn": ["@ui-kit.ai/mocks#gen"],
       "inputs": [
         "$TURBO_ROOT$/**",
         "!$TURBO_ROOT$/.git/**",
@@ -14,7 +15,8 @@
         "!$TURBO_ROOT$/**/.next/**",
         "!$TURBO_ROOT$/**/out/**",
         "!$TURBO_ROOT$/**/.turbo/**",
-        "!$TURBO_ROOT$/packages/theme/src/generated/**"
+        "!$TURBO_ROOT$/packages/theme/src/generated/**",
+        "!$TURBO_ROOT$/packages/mocks/src/generated/**"
       ]
     },
     "//#check:prettier": {
@@ -26,7 +28,8 @@
         "!$TURBO_ROOT$/**/.next/**",
         "!$TURBO_ROOT$/**/out/**",
         "!$TURBO_ROOT$/**/.turbo/**",
-        "!$TURBO_ROOT$/packages/theme/src/generated/**"
+        "!$TURBO_ROOT$/packages/theme/src/generated/**",
+        "!$TURBO_ROOT$/packages/mocks/src/generated/**"
       ]
     },
     "//#check:tsc": {

@@ -1,4 +1,4 @@
-import type { StockWatchlistItem } from './stocks'
+import type { StockWatchlistItem } from '../generated'
 
 const SEED_ROWS: StockWatchlistItem[] = [
   {

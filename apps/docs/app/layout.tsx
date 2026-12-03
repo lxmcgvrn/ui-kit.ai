@@ -5,6 +5,7 @@ import '@fontsource-variable/inter'
 
 import './global.css'
 
+import { QueryProvider } from '#components/providers/query-provider'
 import { UIKitRouterProvider } from '#components/providers/router-provider'
 import { SearchDialog } from '#components/search'
 import { DrawerThemeEditor } from '#components/theme-editor'
@@ -36,10 +37,12 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           disableTransitionOnChange
         >
           <UIKitRouterProvider>
-            {children}
-            {/* Mounted once, site-wide: they restore saved state and answer ⌘K. */}
-            <DrawerThemeEditor />
-            <SearchDialog />
+            <QueryProvider>
+              {children}
+              {/* Mounted once, site-wide: they restore saved state and answer ⌘K. */}
+              <DrawerThemeEditor />
+              <SearchDialog />
+            </QueryProvider>
           </UIKitRouterProvider>
         </ThemeProvider>
       </body>

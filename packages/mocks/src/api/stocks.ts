@@ -1,44 +1,16 @@
 import { delay, http, HttpResponse } from 'msw'
-import { z } from 'zod'
 
+import type { ListStocksData, StockPage, StockWatchlistItem, ValidationError } from '../generated'
+
+import { zListStocksQuery } from '../generated/zod.gen'
+import { parseQuery } from './query'
 import { STOCKS } from './stocks-data'
 
-export interface ListStockWatchlistItemsResponse {
-  items: StockWatchlistItem[]
-  meta: {
-    page: number
-    pageSize: number
-    total: number
-  }
-}
-
-export interface QueryStocksParams {
-  direction?: SortDirection
-  /** 1-based page number. */
-  page?: number
-  /** Rows per page; capped at {@link MAX_PAGE_SIZE}. */
-  pageSize?: number
-  search?: string
-  sort?: StockSortKey
-}
-
-export type SortDirection = 'asc' | 'desc'
-
-export type StockSortKey = keyof StockWatchlistItem
-
-export interface StockWatchlistItem {
-  id: string
-  name: string
-  percent_change: number
-  price_close: number
-  price_high: number
-  price_open: number
-}
+/** The query `listStocks` takes, with every parameter optional. */
+export type QueryStocksParams = NonNullable<ListStocksData['query']>
 
 export const DEFAULT_PAGE_SIZE = 10
 export const MAX_PAGE_SIZE = 100
-
-const SORT_KEYS = ['id', 'name', 'percent_change', 'price_close', 'price_high', 'price_open'] as const satisfies StockSortKey[]
 
 /** Filters, sorts and slices the stocks the way a server would. */
 export function queryStocks({
@@ -47,7 +19,7 @@ export function queryStocks({
   pageSize = DEFAULT_PAGE_SIZE,
   search,
   sort,
-}: QueryStocksParams = {}): ListStockWatchlistItemsResponse {
+}: QueryStocksParams = {}): StockPage {
   const size = Math.min(pageSize, MAX_PAGE_SIZE)
   const needle = search?.toLowerCase() ?? ''
 
@@ -69,31 +41,23 @@ export function queryStocks({
   }
 }
 
-function compareStocks(a: StockWatchlistItem, b: StockWatchlistItem, sort: StockSortKey): number {
+function compareStocks(a: StockWatchlistItem, b: StockWatchlistItem, sort: keyof StockWatchlistItem): number {
   const left = a[sort]
   const right = b[sort]
   if (typeof left === 'number' && typeof right === 'number') return left - right
   return String(left).localeCompare(String(right), 'en')
 }
 
-const searchParamsSchema = z.object({
-  direction: z.enum(['asc', 'desc']).optional(),
-  page: z.coerce.number().int().min(1).optional(),
-  pageSize: z.coerce.number().int().min(1).optional(),
-  search: z.string().optional(),
-  sort: z.enum(SORT_KEYS).optional(),
-})
-
-export type GetStockWatchlistItemsData = z.input<typeof searchParamsSchema>
-
-export const getStocksHandler = http.get('/stocks', async ({ request }) => {
+/** Answers `GET /api/stocks` on any origin, validated by the spec. */
+export const listStocksHandler = http.get<never, never, StockPage | ValidationError>('*/api/stocks', async ({ request }) => {
   // A realistic, random latency in the browser; near-instant in Node tests.
   await delay()
 
-  const parsed = searchParamsSchema.safeParse(Object.fromEntries(new URL(request.url).searchParams))
+  const parsed = parseQuery(zListStocksQuery, new URL(request.url).searchParams)
 
   if (!parsed.success) {
-    return HttpResponse.json({ error: 'Invalid search params', issues: parsed.error.issues }, { status: 400 })
+    const issues = parsed.error.issues.map((issue) => ({ message: issue.message, path: issue.path.map(String) }))
+    return HttpResponse.json({ error: 'Invalid query parameters', issues }, { status: 400 })
   }
 
   return HttpResponse.json(queryStocks(parsed.data))
