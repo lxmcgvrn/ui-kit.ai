@@ -14,7 +14,7 @@ import { ColorTree } from '../src/docs/components/theme-editor/color-tree'
 import { toContrastReport } from '../src/docs/components/theme-editor/contrast-report'
 import { overrideAt, withoutIntentOverrides, withoutOverride, withOverride } from '../src/docs/components/theme-editor/overrides'
 
-/** A mid-tone seed the solver cannot satisfy, so the error icons show up. */
+/** A mid-tone seed the solver cannot meet, so the error icons show up. */
 const ORANGE = 'oklch(0.7 0.19 45)'
 
 /** Dark aimed away from light, with two of its tokens hand-picked. */
@@ -31,6 +31,20 @@ const AIMED: ThemeInput = {
 const ORANGE_SEEDED: ThemeInput = {
   colors: { ...DEFAULT_THEME.colors, default: ORANGE },
 }
+
+function TreeHarness({ input, scheme }: { input: ThemeInput; scheme: Scheme }) {
+  const controller = useHarnessController(input)
+
+  return (
+    <div className='w-[420px]'>
+      <ColorTree
+        controller={controller}
+        scheme={scheme}
+      />
+    </div>
+  )
+}
+TreeHarness.displayName = 'TreeHarness'
 
 /** The controller's surface, without the persistence the drawer wraps it in. */
 function useHarnessController(initial: ThemeInput): ThemeEditorController {
@@ -100,19 +114,6 @@ function useHarnessController(initial: ThemeInput): ThemeEditorController {
   }
 }
 
-function TreeHarness({ input, scheme }: { input: ThemeInput; scheme: Scheme }) {
-  const controller = useHarnessController(input)
-
-  return (
-    <div className='w-[420px]'>
-      <ColorTree
-        controller={controller}
-        scheme={scheme}
-      />
-    </div>
-  )
-}
-
 /** Swap in whatever needs eyeballing; this file is the whole harness. */
 const DEMOS: [name: string, demo: ComponentType<{ scheme: Scheme }>][] = [
   [
@@ -144,7 +145,7 @@ const DEMOS: [name: string, demo: ComponentType<{ scheme: Scheme }>][] = [
   ],
 ]
 
-/** `?from=N&to=M` renders a slice, so screenshots never need scrolling. */
+/** `from` and `to` params render a slice, so screenshots never need scrolling. */
 const params = new URLSearchParams(window.location.search)
 const from = Number(params.get('from') ?? 0)
 const to = Number(params.get('to') ?? DEMOS.length)
@@ -164,6 +165,7 @@ function Panel({ children, scheme }: { children: ReactNode; scheme: Scheme }) {
     </div>
   )
 }
+Panel.displayName = 'Panel'
 
 function Preview() {
   return (
@@ -187,6 +189,7 @@ function Preview() {
     </div>
   )
 }
+Preview.displayName = 'Preview'
 
 const container = document.getElementById('root')
 if (container == null) throw new Error('missing #root')
