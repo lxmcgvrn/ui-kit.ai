@@ -10,17 +10,19 @@ import type {
 } from 'react-aria-components'
 
 import { LucideArrowUp, LucideArrowUpDown } from 'lucide-react'
+import { useContext, useEffect, useEffectEvent, useRef } from 'react'
 import {
-  // ColumnResizer as RACColumnResizer,
   composeRenderProps,
   Button as RACButton,
   Cell as RACCell,
   Collection as RACCollection,
   Column as RACColumn,
+  ColumnResizer as RACColumnResizer,
   Group as RACGroup,
   Row as RACRow,
   Table as RACTable,
   TableBody as RACTableBody,
+  TableColumnResizeStateContext as RACTableColumnResizeStateContext,
   ResizableTableContainer as RACTableContainer,
   TableHeader as RACTableHeader,
   useTableOptions,
@@ -34,11 +36,26 @@ import { Skeleton } from './skeleton'
 
 const columnWrapperStyles = tv({
   base: [
+    'relative',
     'border-default border-b',
     '[&:focus-within]:z-20 [&:hover]:z-20',
     'text-lo-contrast hover:text-hi-contrast',
     'align-bottom',
     'cursor-default hover:cursor-pointer',
+  ],
+})
+
+const resizerStyles = tv({
+  // A wide hit area around a 1px line that shows on interaction.
+  base: [
+    'absolute inset-y-0 right-0 z-10',
+    'w-2',
+    'touch-none',
+    'resizable-left:cursor-w-resize resizable-right:cursor-e-resize cursor-col-resize',
+    'after:absolute after:inset-y-1 after:right-0 after:w-px',
+    'after:bg-transparent after:transition-colors',
+    'hover:after:bg-primary focus-visible:after:bg-primary resizing:after:bg-primary',
+    'resizing:after:w-0.5',
   ],
 })
 
@@ -154,10 +171,13 @@ Cell.displayName = 'Cell'
 export interface ColumnProps extends RACColumnProps {
   /** Horizontal alignment of the column's content. */
   alignment?: 'center' | 'end' | 'start'
+
+  /** Shows a resize handle; on by default inside a {@link ResizableTableContainer}. */
+  allowsResizing?: boolean
 }
 
-/** A column header, growing a sort control when the table allows sorting. */
-export function Column({ alignment, children, className, textValue, ...props }: ColumnProps) {
+/** A column header, with sort and resize controls when the table has them. */
+export function Column({ alignment, allowsResizing, children, className, textValue, ...props }: ColumnProps) {
   return (
     <RACColumn
       {...props}
@@ -183,13 +203,60 @@ export function Column({ alignment, children, className, textValue, ...props }: 
             {renderProps.allowsSorting ? <ColumnSortControl sortDirection={renderProps.sortDirection} /> : null}
           </RACGroup>
 
-          {/* {props.width != null && <RACColumnResizer className={resizerStyles()} />} */}
+          <ColumnResizeHandle
+            allowsResizing={allowsResizing}
+            startResize={() => {
+              renderProps.startResize()
+            }}
+          />
         </div>
       )}
     </RACColumn>
   )
 }
 Column.displayName = 'Column'
+
+interface ColumnResizeHandleProps {
+  allowsResizing: boolean | undefined
+  startResize: () => void
+}
+
+/** The resize handle, plus Alt+Enter on the column header for keyboard users. */
+function ColumnResizeHandle({ allowsResizing, startResize }: ColumnResizeHandleProps) {
+  const layoutState = useContext(RACTableColumnResizeStateContext)
+  const resizerRef = useRef<HTMLDivElement>(null)
+  const isResizable = allowsResizing ?? layoutState != null
+  const onStartResize = useEffectEvent(startResize)
+
+  useEffect(() => {
+    const header = resizerRef.current?.closest('th')
+    if (!header) return
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!event.altKey || event.key !== 'Enter') return
+      if (event.target instanceof Node && resizerRef.current?.contains(event.target) === true) return
+      // Stops the header's own Enter handling, which would sort the column.
+      event.stopPropagation()
+      event.preventDefault()
+      onStartResize()
+    }
+
+    header.addEventListener('keydown', onKeyDown)
+    return () => {
+      header.removeEventListener('keydown', onKeyDown)
+    }
+  }, [isResizable])
+
+  if (!isResizable) return null
+
+  return (
+    <RACColumnResizer
+      className={resizerStyles()}
+      ref={resizerRef}
+    />
+  )
+}
+ColumnResizeHandle.displayName = 'ColumnResizeHandle'
 
 function ColumnSortControl({ sortDirection }: { sortDirection: RACSortDirection | undefined }) {
   return (
@@ -296,6 +363,7 @@ export function TableHeader<TColumn extends object>({ ...props }: TableHeaderPro
       {allowsDragging && (
         <Column
           alignment='center'
+          allowsResizing={false}
           className='px-2'
           id='drag'
           textValue=''
@@ -306,6 +374,7 @@ export function TableHeader<TColumn extends object>({ ...props }: TableHeaderPro
       {selectionBehavior === 'toggle' ? (
         <Column
           alignment='center'
+          allowsResizing={false}
           id='selection'
           minWidth={32}
           width={32}

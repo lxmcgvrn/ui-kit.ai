@@ -1,11 +1,11 @@
 import type { SortDescriptor as RACSortDescriptor } from 'react-aria-components'
 
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import { userEvent } from '@vitest/browser/context'
 import { useState } from 'react'
 import { expect, test, vi } from 'vitest'
 
-import { Cell, Column, Row, Table, TableBody, TableHeader } from './table'
+import { Cell, Column, ResizableTableContainer, Row, Table, TableBody, TableHeader } from './table'
 
 const stocks = [
   { id: 'AAPL', name: 'Apple Inc.', price: 150 },
@@ -113,4 +113,142 @@ test('a column without allowsSorting does not call onSortChange', async () => {
   await userEvent.keyboard('{Enter}')
 
   expect(onSortChange).not.toHaveBeenCalled()
+})
+
+interface ResizableTableProps {
+  onResize?: () => void
+  onResizeEnd?: () => void
+}
+
+function ResizableTable({ onResize, onResizeEnd }: ResizableTableProps) {
+  return (
+    <ResizableTableContainer
+      onResize={onResize}
+      onResizeEnd={onResizeEnd}
+      style={{ width: 600 }}
+    >
+      <Table aria-label='Stocks'>
+        <TableHeader>
+          <Column
+            defaultWidth={300}
+            id='name'
+            isRowHeader
+            minWidth={100}
+          >
+            Name
+          </Column>
+          <Column
+            defaultWidth={150}
+            id='price'
+          >
+            Price
+          </Column>
+          <Column
+            allowsResizing={false}
+            id='code'
+            width={150}
+          >
+            Code
+          </Column>
+        </TableHeader>
+        <TableBody items={stocks}>
+          {(stock) => (
+            <Row id={stock.id}>
+              <Cell>{stock.name}</Cell>
+              <Cell>{stock.price}</Cell>
+              <Cell>{stock.id}</Cell>
+            </Row>
+          )}
+        </TableBody>
+      </Table>
+    </ResizableTableContainer>
+  )
+}
+ResizableTable.displayName = 'ResizableTable'
+
+function columnWidth(name: string) {
+  return getHeader(name).getBoundingClientRect().width
+}
+
+/** A resizable header's name also holds its resizer's label, so match the start. */
+function getHeader(name: string) {
+  return screen.getByRole('columnheader', { name: new RegExp(`^${name}`) })
+}
+
+test('Alt+Enter on a header starts a keyboard resize; arrows resize it and Enter ends it', async () => {
+  const onResize = vi.fn()
+  const onResizeEnd = vi.fn()
+  render(
+    <ResizableTable
+      onResize={onResize}
+      onResizeEnd={onResizeEnd}
+    />
+  )
+  const before = columnWidth('Name')
+
+  getHeader('Name').focus()
+  await userEvent.keyboard('{Alt>}{Enter}{/Alt}')
+  const resizer = within(getHeader('Name')).getByRole('slider')
+  await waitFor(() => {
+    expect(resizer).toHaveFocus()
+  })
+  await userEvent.keyboard('{ArrowRight}')
+  await userEvent.keyboard('{ArrowRight}')
+  await userEvent.keyboard('{Enter}')
+
+  expect(onResize).toHaveBeenCalled()
+  expect(onResizeEnd).toHaveBeenCalled()
+  expect(columnWidth('Name')).toBeGreaterThan(before)
+})
+
+test('Alt+Enter does not sort a sortable, resizable column', async () => {
+  const onSortChange = vi.fn()
+  render(
+    <ResizableTableContainer>
+      <Table
+        aria-label='Stocks'
+        onSortChange={onSortChange}
+      >
+        <TableHeader>
+          <Column
+            allowsSorting
+            id='name'
+            isRowHeader
+          >
+            Name
+          </Column>
+        </TableHeader>
+        <TableBody items={stocks}>
+          {(stock) => (
+            <Row id={stock.id}>
+              <Cell>{stock.name}</Cell>
+            </Row>
+          )}
+        </TableBody>
+      </Table>
+    </ResizableTableContainer>
+  )
+
+  getHeader('Name').focus()
+  await userEvent.keyboard('{Alt>}{Enter}{/Alt}')
+
+  expect(onSortChange).not.toHaveBeenCalled()
+})
+
+test('a column with allowsResizing false has no resizer', () => {
+  render(<ResizableTable />)
+
+  expect(within(getHeader('Code')).queryByRole('slider')).toBeNull()
+})
+
+test('every other column in a resizable container has a resizer without extra markup', () => {
+  render(<ResizableTable />)
+
+  expect(within(getHeader('Price')).queryByRole('slider')).not.toBeNull()
+})
+
+test('a table outside a resizable container has no resizers', () => {
+  renderSortableTable()
+
+  expect(screen.queryByRole('slider')).toBeNull()
 })

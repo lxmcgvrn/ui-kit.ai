@@ -1,6 +1,6 @@
 ---
 title: Restore column resizing on the table
-status: todo
+status: done
 priority: p2
 type: feat
 size: s
@@ -23,11 +23,11 @@ Read `backlog/table/README.md`, then `Column` and `ResizableTableContainer` in `
 
 ## Acceptance criteria
 
-- [ ] A test focuses a column's resizer and resizes it with the keyboard, and `onResize` and `onResizeEnd` fire with a changed width.
-- [ ] A test shows that a column that doesn't opt in has no resizer.
-- [ ] The commented-out resizer line is gone from `table.tsx`.
-- [ ] The resizing example's source appears in the built docs HTML.
-- [ ] `pnpm check` and `pnpm build` pass.
+- [x] A test focuses a column's resizer and resizes it with the keyboard, and `onResize` and `onResizeEnd` fire with a changed width.
+- [x] A test shows that a column that doesn't opt in has no resizer.
+- [x] The commented-out resizer line is gone from `table.tsx`.
+- [x] The resizing example's source appears in the built docs HTML.
+- [x] `pnpm check` and `pnpm build` pass.
 
 ## Out of scope
 

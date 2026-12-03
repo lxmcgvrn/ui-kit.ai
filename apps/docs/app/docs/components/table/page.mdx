@@ -5,6 +5,7 @@ description: Displays data in rows and columns, with keyboard navigation, select
 
 import TableDefault from '#components/examples/table/default'
 import TablePagination from '#components/examples/table/pagination'
+import TableResizing from '#components/examples/table/resizing'
 import TableSorting from '#components/examples/table/sorting'
 import TableWithCard from '#components/examples/table/with-card'
 
@@ -52,6 +53,25 @@ newer one.
   name='table/sorting'
 >
   <TableSorting />
+</ComponentPreview>
+
+## Resizing columns
+
+Wrap the `Table` in a `ResizableTableContainer`. The container is what measures the available
+width and tracks each column's size, so a table outside one cannot resize, and its columns render
+no resize handle.
+
+Inside the container every `Column` gets a handle on its trailing edge, with no extra markup.
+Set `allowsResizing={false}` on a column to keep it fixed, and give it a `width`. Size the rest
+with `defaultWidth`, `minWidth` and `maxWidth`, which take a number of pixels, a percentage or
+an `fr` unit. The container's `onResizeStart`, `onResize` and `onResizeEnd` report the widths,
+and a column's `width` makes its size controlled.
+
+Drag a handle with a pointer, or use the keyboard: focus a column header, press Alt+Enter to
+start resizing, then use the arrow keys to change the width and Enter or Escape to finish.
+
+<ComponentPreview name='table/resizing'>
+  <TableResizing />
 </ComponentPreview>
 
 ## Pagination
