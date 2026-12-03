@@ -1,6 +1,6 @@
 ---
 title: Serve llms.txt and llms-full.txt from the docs pages
-status: todo
+status: done
 priority: p2
 type: feat
 size: s
@@ -24,13 +24,13 @@ Read those three files, and the docs speed rules in `backlog/monorepo/README.md`
 
 ## Acceptance criteria
 
-- [ ] `pnpm build` writes `apps/docs/out/llms.txt` and `apps/docs/out/llms-full.txt`.
-- [ ] `grep -c '^- \[' apps/docs/out/llms.txt` equals `find apps/docs/app/docs -name page.mdx | wc -l`, so every page is listed, and each link is absolute.
-- [ ] `llms-full.txt` contains the source of an example, for example `function TooltipPlacement`, and contains no `<ComponentPreview` and no `import` line from the examples.
-- [ ] A new `page.mdx` appears in both files with no other change, because both read `getPages()`.
-- [ ] Neither route imports anything beyond `node:fs`, `node:path` and the pages helper.
-- [ ] `pnpm exec docs-perf` timings stay within noise of the baseline in `backlog/monorepo/README.md`.
-- [ ] `pnpm check` passes.
+- [x] `pnpm build` writes `apps/docs/out/llms.txt` and `apps/docs/out/llms-full.txt`.
+- [x] `grep -c '^- \[' apps/docs/out/llms.txt` equals `find apps/docs/app/docs -name page.mdx | wc -l`, so every page is listed, and each link is absolute.
+- [x] `llms-full.txt` contains the source of an example, for example `function TooltipPlacement`, and contains no `<ComponentPreview` and no `import` line from the examples.
+- [x] A new `page.mdx` appears in both files with no other change, because both read `getPages()`.
+- [x] Neither route imports anything beyond `node:fs`, `node:path` and the pages helper.
+- [x] `pnpm exec docs-perf` timings stay within noise of the baseline in `backlog/monorepo/README.md`.
+- [x] `pnpm check` passes.
 
 ## Out of scope
 
