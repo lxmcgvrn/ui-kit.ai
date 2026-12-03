@@ -2,6 +2,7 @@ import { LucideCheck, LucideCopy } from 'lucide-react'
 import { useCallback } from 'react'
 import { Prism as SyntaxHighlighter, type SyntaxHighlighterProps } from 'react-syntax-highlighter'
 
+import { AnimatedIconContainer } from './animated-icon-container'
 import { FieldButton } from './field-button'
 import { useCopyConfirmation } from './hooks/use-copy-confirmation'
 import { Tooltip, TooltipTrigger } from './tooltip'
@@ -45,7 +46,7 @@ export function CodeBlock({ showLineNumbers = true, ...props }: CodeBlockProps) 
           className='absolute -top-0.75 -right-0.75'
           onPress={() => void copyValue()}
         >
-          {hasCopied ? <LucideCheck /> : <LucideCopy />}
+          <AnimatedIconContainer>{hasCopied ? <LucideCheck /> : <LucideCopy />}</AnimatedIconContainer>
         </FieldButton>
         <Tooltip placement='top'>{hasCopied ? 'Copied' : 'Copy to clipboard'}</Tooltip>
       </TooltipTrigger>

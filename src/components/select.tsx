@@ -5,7 +5,7 @@ import type {
   SelectRenderProps as RACSelectRenderProps,
 } from 'react-aria-components'
 
-import { LucideChevronsUpDown } from 'lucide-react'
+import { LucideChevronDown, LucideChevronUp } from 'lucide-react'
 import { useContext, useMemo } from 'react'
 import {
   composeRenderProps,
@@ -22,6 +22,7 @@ import { tv } from 'tailwind-variants'
 
 import type { OptionsSchema } from './types/options'
 
+import { AnimatedIconContainer } from './animated-icon-container'
 import { OptionRenderer } from './options'
 import { Popover } from './popover'
 import { fieldVariants } from './styles/field-variants'
@@ -50,7 +51,7 @@ export interface SelectProps<T extends OptionsSchema<'listbox'> = OptionsSchema<
 
 /** Displays a collapsible list of options, of which the user picks one. */
 export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
-  children = SelectButton,
+  children = <SelectButton />,
   items,
   ref,
   showCheckmarkOnSelected = true,
@@ -98,9 +99,14 @@ export interface SelectButtonProps extends RACButtonProps {
 }
 
 /** Trigger for a {@link Select}; shows the selected item's text. */
-export function SelectButton({ isBorderless, slotLeft, slotRight = <LucideChevronsUpDown aria-hidden />, ...props }: SelectButtonProps) {
+export function SelectButton({ isBorderless, slotLeft, slotRight, ...props }: SelectButtonProps) {
   const state = useContext(RACSelectStateContext)
   const selectedItemProps = state?.selectedItem?.props as undefined | { icon?: SlotNode }
+  const chevron = state?.isOpen === true ? <LucideChevronUp aria-hidden /> : <LucideChevronDown aria-hidden />
+  const rightSlot = renderSlot(slotRight ?? chevron, {
+    className: 'text-placeholder [&:is(svg)]:size-3 [&:is(svg)]:shrink-0',
+    'data-slot': 'slot-right',
+  })
 
   return (
     <RACButton
@@ -122,10 +128,7 @@ export function SelectButton({ isBorderless, slotLeft, slotRight = <LucideChevro
       <RACSelectValue className={twMerge(['inline-flex flex-1 items-center gap-2', 'truncate', 'placeholder-shown:text-placeholder'])}>
         {({ selectedText }) => selectedText}
       </RACSelectValue>
-      {renderSlot(slotRight, {
-        className: 'text-placeholder [&:is(svg)]:size-3 [&:is(svg)]:shrink-0',
-        'data-slot': 'slot-right',
-      })}
+      {rightSlot == null ? null : <AnimatedIconContainer>{rightSlot}</AnimatedIconContainer>}
     </RACButton>
   )
 }

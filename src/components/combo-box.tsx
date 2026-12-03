@@ -1,7 +1,7 @@
 import type { ComponentProps, ForwardedRef, ReactNode } from 'react'
 import type { ButtonProps as RACButtonProps, ComboBoxProps as RACComboBoxProps } from 'react-aria-components'
 
-import { LucideChevronsUpDown } from 'lucide-react'
+import { LucideChevronDown, LucideChevronUp } from 'lucide-react'
 import { useContext, useMemo } from 'react'
 import {
   composeRenderProps,
@@ -15,6 +15,7 @@ import { twMerge } from 'tailwind-merge'
 
 import type { OptionsSchema } from './types/options'
 
+import { AnimatedIconContainer } from './animated-icon-container'
 import { FieldButton } from './field-button'
 import { FieldGroup } from './field-group'
 import { Input } from './input'
@@ -25,9 +26,13 @@ export interface ComboBoxButtonProps extends Omit<ComponentProps<typeof FieldBut
 
 /** Opens the ComboBox popover. ComboBox sets `onPress` and `isDisabled` for you. */
 export function ComboBoxButton(props: ComboBoxButtonProps) {
+  const state = useContext(RACComboBoxStateContext)
+
   return (
     <FieldButton {...props}>
-      <LucideChevronsUpDown aria-hidden />
+      <AnimatedIconContainer>
+        {state?.isOpen === true ? <LucideChevronUp aria-hidden /> : <LucideChevronDown aria-hidden />}
+      </AnimatedIconContainer>
     </FieldButton>
   )
 }

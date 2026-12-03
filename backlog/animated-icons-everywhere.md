@@ -1,6 +1,6 @@
 ---
 title: Use AnimatedIconContainer wherever an icon can change
-status: todo
+status: done
 priority: p2
 type: feat
 size: m
@@ -32,12 +32,12 @@ In `select.tsx` and `combo-box.tsx`, replace the `LucideChevronsUpDown` with `Lu
 
 ## Acceptance criteria
 
-- [ ] `SelectButton` and the combo box trigger show `LucideChevronDown` when closed and `LucideChevronUp` when open, and swap them through `AnimatedIconContainer`.
-- [ ] A test opens each one and checks the trigger's icon changes. It does not assert how the swap looks.
-- [ ] No component in `src/components` swaps between two icons with a ternary outside `AnimatedIconContainer`, other than the container's own file. A search for `? <Lucide` finds none.
-- [ ] Every candidate listed in Context is either converted or has a one-line reason for being left alone in the commit message.
-- [ ] Existing behaviour tests still pass. Any test added checks behaviour, not appearance (see `# Testing` in `src/components/AGENTS.md`).
-- [ ] `pnpm check` passes.
+- [x] `SelectButton` and the combo box trigger show `LucideChevronDown` when closed and `LucideChevronUp` when open, and swap them through `AnimatedIconContainer`.
+- [x] A test opens each one and checks the trigger's icon changes. It does not assert how the swap looks.
+- [x] No component in `src/components` swaps between two icons with a ternary outside `AnimatedIconContainer`, other than the container's own file. A search for `? <Lucide` finds none.
+- [x] Every candidate listed in Context is either converted or has a one-line reason for being left alone in the commit message.
+- [x] Existing behaviour tests still pass. Any test added checks behaviour, not appearance (see `# Testing` in `src/components/AGENTS.md`).
+- [x] `pnpm check` passes.
 
 ## Out of scope
 

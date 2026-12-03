@@ -28,6 +28,7 @@ import {
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
+import { AnimatedIconContainer } from './animated-icon-container'
 import { Checkbox } from './checkbox'
 import { Skeleton } from './skeleton'
 
@@ -202,7 +203,7 @@ function ColumnSortControl({ sortDirection }: { sortDirection: RACSortDirection 
         !sortDirection ? 'opacity-50' : null
       )}
     >
-      {sortDirection ? <LucideArrowUp aria-hidden /> : <LucideArrowUpDown aria-hidden />}
+      <AnimatedIconContainer>{sortDirection ? <LucideArrowUp aria-hidden /> : <LucideArrowUpDown aria-hidden />}</AnimatedIconContainer>
     </span>
   )
 }
