@@ -86,10 +86,9 @@ const searchParamsSchema = z.object({
 
 export type GetStockWatchlistItemsData = z.input<typeof searchParamsSchema>
 
-const getRandomNumber = (min: number, max: number): number => Math.floor(min + Math.random() * (max - min + 1))
-
 export const getStocksHandler = http.get('/stocks', async ({ request }) => {
-  await delay(getRandomNumber(300, 1200))
+  // A realistic, random latency in the browser; near-instant in Node tests.
+  await delay()
 
   const parsed = searchParamsSchema.safeParse(Object.fromEntries(new URL(request.url).searchParams))
 

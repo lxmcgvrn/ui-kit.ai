@@ -51,11 +51,11 @@ const columnWrapperStyles = tv({
 const resizerStyles = tv({
   // A wide hit area around a 1px line that shows on interaction.
   base: [
-    'absolute inset-y-0 right-0 z-10',
+    'absolute inset-y-0 end-0 z-10',
     'w-2',
     'touch-none',
     'resizable-left:cursor-w-resize resizable-right:cursor-e-resize cursor-col-resize',
-    'after:absolute after:inset-y-1 after:right-0 after:w-px',
+    'after:absolute after:inset-y-1 after:end-0 after:w-px',
     'after:bg-transparent after:transition-colors',
     'hover:after:bg-primary focus-visible:after:bg-primary resizing:after:bg-primary',
     'resizing:after:w-0.5',
