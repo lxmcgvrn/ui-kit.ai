@@ -39,7 +39,18 @@ Work the tickets in order. Run them on one dedicated branch, with no other work 
 
 ## Baselines
 
-Filled in by `monorepo-baseline`.
+Measured on 2026-12-03 at `31b6366b7`, on an Apple M4 Max (16 cores, 64 GB, macOS 26.2) with Node 22.14.0, and nothing else running. Command: `pnpm exec tsx scripts/docs-perf.ts --runs 3`, run three times in a row. Each number is the median of the three runs within the middle invocation; the last column shows the medians of all three invocations.
+
+| Metric                                                                  | Baseline | Three invocations      |
+| ----------------------------------------------------------------------- | -------- | ---------------------- |
+| Cold start: spawn `next dev` to first 200 on `/docs/components/tooltip` | 3.0 s    | 3.0 s, 3.0 s, 3.1 s    |
+| Warm page: median of 5 pages × 5 fetches                                | 44 ms    | 44 ms, 44 ms, 43 ms    |
+| Edit to render, component (`code-block.tsx`)                            | 114 ms   | 116 ms, 114 ms, 116 ms |
+| Edit to render, docs page (`tooltip/page.mdx`)                          | 155 ms   | 154 ms, 155 ms, 180 ms |
+| Production build: `pnpm build:docs`                                     | 8.6 s    | 11.3 s, 8.6 s, 8.7 s   |
+
+- Cold start is spawn to first 200 with a warm Turbopack cache. A truly cold start would mean deleting `.next`, which the rules above forbid.
+- The build is one sample per invocation. The first build after a source change runs about 30% slower while Next refills its build cache; once warm it repeats within 2%. Compare warm builds.
 
 ## Spike findings
 

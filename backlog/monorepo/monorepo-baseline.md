@@ -1,6 +1,6 @@
 ---
 title: Record the docs site's speed before the monorepo split
-status: todo
+status: done
 priority: p1
 type: chore
 size: s
@@ -28,11 +28,11 @@ Take the median of at least three runs for metrics 1 to 4. The script restores e
 
 ## Acceptance criteria
 
-- [ ] `pnpm exec tsx scripts/docs-perf.ts` prints one number per metric and exits 0.
-- [ ] After a run, `git status --short` shows nothing the script changed, including after a run interrupted with Ctrl-C.
-- [ ] `## Baselines` in `backlog/monorepo/README.md` holds a dated table with the five metrics.
-- [ ] Two runs in a row agree within about 20% on each metric. If one can't, the README says why.
-- [ ] `pnpm check` passes.
+- [x] `pnpm exec tsx scripts/docs-perf.ts` prints one number per metric and exits 0.
+- [x] After a run, `git status --short` shows nothing the script changed, including after a run interrupted with Ctrl-C.
+- [x] `## Baselines` in `backlog/monorepo/README.md` holds a dated table with the five metrics.
+- [x] Two runs in a row agree within about 20% on each metric. If one can't, the README says why.
+- [x] `pnpm check` passes.
 
 ## Out of scope
 
