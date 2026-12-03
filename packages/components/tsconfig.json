@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "preserve",
+    "lib": ["ES2022", "dom", "dom.iterable"],
+    "target": "ES2022",
+    "types": ["@testing-library/jest-dom", "node"]
+  },
+  "include": ["src/**/*", "vite.config.mjs", "vitest.browser.setup.ts", "vitest.config.mjs", "vitest.setup.ts"],
+  "exclude": ["dist", "node_modules"]
+}

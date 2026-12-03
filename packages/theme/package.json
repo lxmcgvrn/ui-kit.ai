@@ -1,0 +1,28 @@
+{
+  "name": "@ui-kit.ai/theme",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./generated/style.css": "./src/generated/style.css",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "check:tsc": "tsc",
+    "gen": "tsx src/gen-palette.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "culori": "4.0.1"
+  },
+  "devDependencies": {
+    "@types/culori": "4.0.0",
+    "@types/node": "22.15.17",
+    "csstype": "3.1.3",
+    "prettier": "3.5.3",
+    "tsx": "4.19.3",
+    "typescript": "5.5.4",
+    "vitest": "3.0.8"
+  }
+}

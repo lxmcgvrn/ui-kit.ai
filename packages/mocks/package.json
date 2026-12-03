@@ -1,0 +1,26 @@
+{
+  "name": "@ui-kit.ai/mocks",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "check:tsc": "tsc"
+  },
+  "dependencies": {
+    "lucide-react": "0.487.0",
+    "msw": "2.8.2",
+    "zod": "3.25.62"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "react": "19.3.1",
+    "typescript": "5.5.4"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

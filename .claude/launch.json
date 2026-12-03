@@ -10,7 +10,7 @@
     {
       "name": "component-preview",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["exec", "vite", "--config", "preview/vite.config.mjs", "--port", "5173"],
+      "runtimeArgs": ["--filter", "@ui-kit.ai/docs", "exec", "vite", "--config", "preview/vite.config.mjs", "--port", "5173"],
       "port": 5173
     }
   ]

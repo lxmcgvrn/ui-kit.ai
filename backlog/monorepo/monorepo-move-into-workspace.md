@@ -1,6 +1,6 @@
 ---
 title: Move the repo into a pnpm and Turborepo workspace
-status: todo
+status: done
 priority: p1
 type: refactor
 size: m
@@ -33,14 +33,14 @@ Where things go:
 
 ## Acceptance criteria
 
-- [ ] `pnpm install` succeeds and the lockfile is committed.
-- [ ] `grep -rn '"paths"' --include='tsconfig*.json' .` finds nothing outside `node_modules`, and no config aliases a workspace package.
-- [ ] `pnpm check` passes, and `pnpm build` builds the library and the static docs.
-- [ ] `pnpm dev` starts the docs app, and a docs page and an example render.
-- [ ] A props table for a component shows a prop declared in `react-aria-components`, for example `offset` on the tooltip page.
-- [ ] `pnpm smoke:pack` passes, and the tarball of `packages/components` has only `dist` and installs without `@ui-kit.ai/theme` or `@ui-kit.ai/mocks`.
-- [ ] `git log --follow` on a moved component file shows its history, and no `src/` directory remains at the repo root.
-- [ ] The Turbo `gen` task is cached on a second run.
+- [x] `pnpm install` succeeds and the lockfile is committed.
+- [x] `grep -rn '"paths"' --include='tsconfig*.json' .` finds nothing outside `node_modules`, and no config aliases a workspace package.
+- [x] `pnpm check` passes, and `pnpm build` builds the library and the static docs.
+- [x] `pnpm dev` starts the docs app, and a docs page and an example render.
+- [x] A props table for a component shows a prop declared in `react-aria-components`, for example `offset` on the tooltip page.
+- [x] `pnpm smoke:pack` passes, and the tarball of `packages/components` has only `dist` and installs without `@ui-kit.ai/theme` or `@ui-kit.ai/mocks`.
+- [x] `git log --follow` on a moved component file shows its history, and no `src/` directory remains at the repo root.
+- [x] The Turbo `gen` task is cached on a second run.
 
 ## Out of scope
 

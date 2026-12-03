@@ -1,0 +1,60 @@
+---
+title: Scroll Area
+description: A scrollable region with a thin scrollbar that appears when needed, and optional fades at its edges.
+---
+
+import ScrollAreaBothAxes from '#components/examples/scroll-area/both-axes'
+import ScrollAreaDefault from '#components/examples/scroll-area/default'
+import ScrollAreaHorizontal from '#components/examples/scroll-area/horizontal'
+import ScrollAreaShims from '#components/examples/scroll-area/shims'
+
+<ComponentPreview name='scroll-area/default'>
+  <ScrollAreaDefault />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { ScrollArea } from '@ui-kit.ai/components'
+```
+
+Give the area a size, such as `max-h-64`, and put the content inside. Scrolling stays native, so the wheel, touch, the keyboard, find in page and `scrollTo` all work as usual. Only the scrollbar is replaced: a thin bar that takes no space, fades in while you scroll or point at the edge, and fades out about a second later. Drag its thumb, or press the track to jump there.
+
+Put padding on the content, not on the `ScrollArea`.
+
+## Horizontal
+
+Set `orientation` to `horizontal` to scroll sideways. The content takes the width it needs.
+
+<ComponentPreview name='scroll-area/horizontal'>
+  <ScrollAreaHorizontal />
+</ComponentPreview>
+
+## Both axes
+
+Set `orientation` to `both` to scroll in both directions.
+
+<ComponentPreview name='scroll-area/both-axes'>
+  <ScrollAreaBothAxes />
+</ComponentPreview>
+
+## Shims
+
+Set `showShims` to fade the content at each edge that has more content past it. A fade grows as you scroll away from the start and shrinks as you near the end. The fades use scroll-driven animations, so browsers without support show none.
+
+Fades blend into `--scroll-area-shim-color`, which defaults to the base background. When the area sits on another surface, set the variable to match, as the card does here. `--scroll-area-shim-size` sets how far a fade reaches (default `2rem`).
+
+<ComponentPreview name='scroll-area/shims'>
+  <ScrollAreaShims />
+</ComponentPreview>
+
+## Accessibility
+
+An area with something to scroll and nothing focusable inside becomes a tab stop, so keyboard users can scroll it with the arrow keys. Give it an `aria-label` that says what it holds. An area that contains links or buttons adds no tab stop of its own. The custom scrollbar is hidden from assistive technology.
+
+## Props
+
+<PropsTable
+  name='ScrollAreaProps'
+  path='../../packages/components/src/scroll-area.tsx'
+/>

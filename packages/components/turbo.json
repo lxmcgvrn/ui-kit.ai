@@ -1,0 +1,24 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "check:tsc": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/tsconfig.base.json",
+        "$TURBO_ROOT$/packages/mocks/src/**",
+        "$TURBO_ROOT$/packages/theme/src/**",
+        "!$TURBO_ROOT$/packages/theme/src/generated/**"
+      ]
+    },
+    "test": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/tsconfig.base.json",
+        "$TURBO_ROOT$/packages/mocks/src/**",
+        "$TURBO_ROOT$/packages/theme/src/**",
+        "!$TURBO_ROOT$/packages/theme/src/generated/**"
+      ]
+    }
+  }
+}

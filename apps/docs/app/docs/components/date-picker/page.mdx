@@ -1,0 +1,73 @@
+---
+title: DatePicker
+description: Combines a date field with a calendar popover, letting users type a date or pick one from a grid.
+---
+
+import DatePickerClearable from '#components/examples/date-picker/clearable'
+import DatePickerDefault from '#components/examples/date-picker/default'
+import DatePickerDisabled from '#components/examples/date-picker/disabled'
+import DatePickerGranularity from '#components/examples/date-picker/granularity'
+import DatePickerInvalid from '#components/examples/date-picker/invalid'
+
+<ComponentPreview name='date-picker/default'>
+  <DatePickerDefault />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { DateInput, DatePicker, DatePickerButton, FieldGroup } from '@ui-kit.ai/components'
+```
+
+`DatePicker` is composed from parts: a `FieldGroup` draws the field border around a `DateInput` and
+a `DatePickerButton`, and that composition is the default child. `DatePicker` supplies the popover
+and the `Calendar` inside it.
+
+## Clearable
+
+Compose in a `FieldButtonClear` to let the user drop the date — `DatePicker` wires up the press,
+and hides the button while the field is empty.
+
+<ComponentPreview name='date-picker/clearable'>
+  <DatePickerClearable />
+</ComponentPreview>
+
+## Granularity
+
+The `granularity` prop adds time segments to the field. Use `hour`, `minute`, or `second`.
+
+<ComponentPreview name='date-picker/granularity'>
+  <DatePickerGranularity />
+</ComponentPreview>
+
+## Invalid
+
+The `isInvalid` prop applies the error styling to the field.
+
+<ComponentPreview name='date-picker/invalid'>
+  <DatePickerInvalid />
+</ComponentPreview>
+
+## Disabled
+
+The `isDisabled` prop will "gray out" the picker, and prevent focus and interaction.
+
+<ComponentPreview name='date-picker/disabled'>
+  <DatePickerDisabled />
+</ComponentPreview>
+
+## Props
+
+### DatePicker
+
+<PropsTable
+  name='DatePickerProps'
+  path='../../packages/components/src/date-picker.tsx'
+/>
+
+### DatePickerButton
+
+<PropsTable
+  name='DatePickerButtonProps'
+  path='../../packages/components/src/date-picker.tsx'
+/>

@@ -1,0 +1,34 @@
+# Docs site
+
+The documentation site for `@ui-kit.ai/components`: a **Next.js 16** app (App Router, Turbopack, MDX pages) that exports to static HTML in `out/`. Its demos import the library from `src/components` by source, so edits show up with no build step.
+
+## Next.js 16
+
+APIs differ from Next.js 15 and earlier. Before using a Next.js API, read the docs for the installed version in `node_modules/next/dist/docs/` (start at `llms.txt`), not from memory.
+
+## Commands
+
+Run from the repo root.
+
+- `pnpm dev`: generate the theme CSS, then serve the site at http://localhost:3000.
+- `pnpm build:docs`: build the static export. It is safe to run beside `pnpm dev`, which writes to `.next/dev`.
+- `pnpm check`: Prettier, ESLint, `tsc` for both projects, and Vitest.
+
+Never delete `.next`: it holds the running dev server's output. `next-env.d.ts`, `.next/` and `out/` are generated.
+
+## Layout
+
+- `app/docs/**/page.mdx`: one static route per page. Frontmatter needs `title` and `description`; the sidebar, search and pager read them. Do not add a dynamic `[...slug]` route: on Next 15 it made every dev navigation slow.
+- `components/examples/<component>/<variant>.tsx`: demos, each with `'use client'` and a default export. A page shows one with `<ComponentPreview name='<component>/<variant>'>`.
+- `<PropsTable name='<Component>Props' path='../../packages/components/src/<component>.tsx' />`: props read from the TypeScript source. It lists props declared in this library or React Aria; inherited React DOM attributes stay out.
+- `components/layout.tsx`: thin styled primitives for the page frame. `site-header.tsx`, `docs-page.tsx`, `table-of-contents.tsx`, `sidebar-nav.tsx` and `search.tsx` build on them.
+- `lib/`: `pages.ts` (page list from frontmatter), `props.ts` (TypeScript language service) and `shiki.mjs` (the one highlighter).
+
+`CONTRIBUTING.md` has the steps for documenting a new component.
+
+## Conventions
+
+- **Readable pages:** everything on a page, including demo source, must be in the server-rendered HTML so agents and crawlers can read it. Avoid content that only exists after client-side rendering, such as lazily mounted tabs.
+- **Styling:** use library components and theme tokens. Write Tailwind inline in `className`. `tv` slots are forbidden by lint; for conditional styling use one `tv` call with `variants`.
+- **Dev singletons:** keep the TypeScript service and the Shiki highlighter on `globalThis`. Next re-runs server modules after every edit, and rebuilding them is slow.
+- **Comments:** short one-line JSDoc, American English. `eslint-plugin-comment-slop` enforces length and wording.

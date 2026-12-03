@@ -1,0 +1,63 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "tasks": {
+    "//#check:backlog": {
+      "inputs": ["backlog/**", "scripts/backlog/**", "package.json"]
+    },
+    "//#check:eslint": {
+      "inputs": [
+        "$TURBO_ROOT$/**",
+        "!$TURBO_ROOT$/.git/**",
+        "!$TURBO_ROOT$/**/node_modules/**",
+        "!$TURBO_ROOT$/**/dist/**",
+        "!$TURBO_ROOT$/**/.next/**",
+        "!$TURBO_ROOT$/**/out/**",
+        "!$TURBO_ROOT$/**/.turbo/**",
+        "!$TURBO_ROOT$/packages/theme/src/generated/**"
+      ]
+    },
+    "//#check:prettier": {
+      "inputs": [
+        "$TURBO_ROOT$/**",
+        "!$TURBO_ROOT$/.git/**",
+        "!$TURBO_ROOT$/**/node_modules/**",
+        "!$TURBO_ROOT$/**/dist/**",
+        "!$TURBO_ROOT$/**/.next/**",
+        "!$TURBO_ROOT$/**/out/**",
+        "!$TURBO_ROOT$/**/.turbo/**",
+        "!$TURBO_ROOT$/packages/theme/src/generated/**"
+      ]
+    },
+    "//#check:tsc": {
+      "inputs": ["scripts/**", "tsconfig.json", "tsconfig.base.json", "eslint.config.mjs", "vitest.config.mjs"]
+    },
+    "//#test": {
+      "inputs": ["scripts/**", "vitest.config.mjs", "backlog/**"]
+    },
+    "build": {
+      "dependsOn": ["^gen", "gen"],
+      "env": ["NEXT_PUBLIC_*"],
+      "outputs": ["dist/**", "out/**", ".next/**", "!.next/cache/**", "!.next/dev/**"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/tsconfig.base.json",
+        "$TURBO_ROOT$/packages/theme/src/**",
+        "!$TURBO_ROOT$/packages/theme/src/generated/**"
+      ]
+    },
+    "check:tsc": {
+      "dependsOn": ["^gen", "gen"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/tsconfig.base.json"],
+      "outputs": []
+    },
+    "gen": {
+      "inputs": ["src/**", "!src/generated/**", "package.json", "$TURBO_ROOT$/.prettierrc"],
+      "outputs": ["src/generated/**"]
+    },
+    "test": {
+      "dependsOn": ["^gen", "gen"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/tsconfig.base.json"],
+      "outputs": []
+    }
+  }
+}

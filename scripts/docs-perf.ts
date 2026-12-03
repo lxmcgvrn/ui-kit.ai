@@ -5,8 +5,8 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import { parseArgs } from 'node:util'
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..')
-const DOCS_ROOT = path.join(REPO_ROOT, 'src/docs')
-const NEXT_BIN = path.join(REPO_ROOT, 'node_modules/.bin/next')
+const DOCS_ROOT = path.join(REPO_ROOT, 'apps/docs')
+const NEXT_BIN = path.join(DOCS_ROOT, 'node_modules/.bin/next')
 
 const DEFAULT_PORT = 3171
 const DEFAULT_RUNS = 3
@@ -35,14 +35,14 @@ interface EditTarget {
 
 const COMPONENT_EDIT: EditTarget = {
   anchor: "aria-label='Copy to clipboard",
-  file: 'src/components/code-block.tsx',
+  file: 'packages/components/src/code-block.tsx',
   label: 'edit to render, component',
   page: '/docs/components/code-block',
 }
 
 const MDX_EDIT: EditTarget = {
   anchor: 'The Tooltip can be composed',
-  file: 'src/docs/app/docs/components/tooltip/page.mdx',
+  file: 'apps/docs/app/docs/components/tooltip/page.mdx',
   label: 'edit to render, docs page',
   page: COLD_START_PAGE,
 }
@@ -151,7 +151,7 @@ async function main(): Promise<number> {
     return 0
   } catch (error) {
     if (error instanceof LockHeldError) {
-      console.error(`Another \`next dev\` holds the lock in src/docs; stop it yourself and rerun.\n${error.message}`)
+      console.error(`Another \`next dev\` holds the lock in apps/docs; stop it yourself and rerun.\n${error.message}`)
     } else {
       console.error(error)
     }

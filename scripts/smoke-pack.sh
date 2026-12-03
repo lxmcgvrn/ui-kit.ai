@@ -3,20 +3,21 @@
 # Pack the library exactly as it would be published, install the tarball into a
 # throwaway project and import it.
 #
-# This is the guard-rail for dependency drift: the repo is a single package, so
-# every tool in the tree shares one `node_modules` and a runtime import that
-# should have been a `dependency` will happily resolve during local development
-# even if it is only listed under `devDependencies`. A real install from the
-# tarball has no such safety net, so this catches it.
+# This is the guard-rail for dependency drift: in the workspace the library
+# imports its private sibling packages (`@ui-kit.ai/theme`, `@ui-kit.ai/mocks`)
+# and resolves anything a workspace link can reach, so a runtime import that
+# should have been a `dependency` can resolve during local development. A real
+# install from the tarball has no such safety net, so this catches it.
 #
 # Requires `pnpm build:lib` (or `pnpm build`) to have run first.
 
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PKG_NAME="$(node -p "require('$ROOT/package.json').name")"
+PKG_DIR="$ROOT/packages/components"
+PKG_NAME="$(node -p "require('$PKG_DIR/package.json').name")"
 
-if [ ! -f "$ROOT/dist/index.js" ]; then
+if [ ! -f "$PKG_DIR/dist/index.js" ]; then
     echo "smoke:pack: dist/index.js is missing — run 'pnpm build:lib' first." >&2
     exit 1
 fi
@@ -25,13 +26,34 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 echo "smoke:pack: packing $PKG_NAME"
-pnpm pack --pack-destination "$TMP" >/dev/null
+(cd "$PKG_DIR" && pnpm pack --pack-destination "$TMP" >/dev/null)
 
 TARBALL="$(find "$TMP" -maxdepth 1 -name '*.tgz' | head -n 1)"
 if [ -z "$TARBALL" ]; then
     echo "smoke:pack: 'pnpm pack' produced no tarball." >&2
     exit 1
 fi
+
+# Nothing but `dist` and the package metadata ships.
+UNEXPECTED="$(tar -tzf "$TARBALL" | grep -Ev '^package/(dist/|package\.json$|README|LICENSE)' || true)"
+if [ -n "$UNEXPECTED" ]; then
+    echo "smoke:pack: unexpected files in the tarball:" >&2
+    echo "$UNEXPECTED" >&2
+    exit 1
+fi
+
+# The private workspace packages must not be runtime requirements.
+tar -xzOf "$TARBALL" package/package.json | node -e "
+    const pkg = JSON.parse(require('node:fs').readFileSync(0, 'utf8'))
+    for (const field of ['dependencies', 'peerDependencies', 'optionalDependencies']) {
+        for (const name of ['@ui-kit.ai/theme', '@ui-kit.ai/mocks']) {
+            if (pkg[field]?.[name] !== undefined) {
+                console.error('smoke:pack: ' + field + ' lists ' + name)
+                process.exit(1)
+            }
+        }
+    }
+"
 
 CONSUMER="$TMP/consumer"
 mkdir -p "$CONSUMER"
@@ -49,6 +71,11 @@ for file in "dist/index.js" "dist/index.d.ts" "dist/style.css" "package.json"; d
         exit 1
     fi
 done
+
+if grep -rEq "@ui-kit\.ai/(theme|mocks)" "$INSTALLED/dist" --include='*.js' --include='*.d.ts'; then
+    echo "smoke:pack: the built output imports a private workspace package." >&2
+    exit 1
+fi
 
 echo "smoke:pack: resolving subpath exports"
 node --input-type=module -e "
@@ -74,11 +101,13 @@ node --input-type=module -e "
 # consumer never installs) resolves fine in this repo but breaks here.
 echo "smoke:pack: type-checking $PKG_NAME as a strict consumer"
 
+# ES2023: the newest `@internationalized/number` that react-aria-components
+# resolves to refers to `Intl.NumberRangeFormatPart`, which ES2022 lacks.
 cat > "$CONSUMER/tsconfig.json" <<'JSON'
 {
     "compilerOptions": {
         "jsx": "react-jsx",
-        "lib": ["DOM", "DOM.Iterable", "ES2022"],
+        "lib": ["DOM", "DOM.Iterable", "ES2023"],
         "module": "ESNext",
         "moduleResolution": "bundler",
         "noEmit": true,

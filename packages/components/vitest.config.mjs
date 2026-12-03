@@ -1,0 +1,57 @@
+import tailwindcss from '@tailwindcss/postcss'
+import react from '@vitejs/plugin-react'
+import path from 'node:path'
+import { configDefaults, defineConfig } from 'vitest/config'
+
+const root = import.meta.dirname
+
+/**
+ * Tests co-located with a component run in Chromium, on the shipped cascade.
+ * @returns {import('vitest/config').UserWorkspaceConfig} One `workspace` entry.
+ */
+function browserProject() {
+  return {
+    css: { postcss: { plugins: [tailwindcss()] } },
+    plugins: [react()],
+    test: {
+      browser: {
+        enabled: true,
+        headless: true,
+        instances: [{ browser: 'chromium' }],
+        provider: 'playwright',
+        screenshotFailures: false,
+      },
+      exclude: [...configDefaults.exclude, '**/__tests__/**'],
+      globals: true,
+      include: ['src/**/*.test.{js,cjs,mjs,ts,tsx}'],
+      name: 'browser',
+      root,
+      setupFiles: [path.resolve(root, 'vitest.browser.setup.ts')],
+    },
+  }
+}
+
+/**
+ * Legacy suites in `__tests__` directories run in jsdom.
+ * @returns {import('vitest/config').UserWorkspaceConfig} One `workspace` entry.
+ */
+function jsdomProject() {
+  return {
+    plugins: [react()],
+    test: {
+      environment: 'jsdom',
+      globals: true,
+      include: ['src/**/__tests__/*.test.{js,cjs,mjs,ts,tsx}'],
+      name: 'components',
+      root,
+      setupFiles: [path.resolve(root, 'vitest.setup.ts')],
+    },
+  }
+}
+
+export default defineConfig({
+  test: {
+    exclude: ['**/node_modules/**', '**/dist/**'],
+    workspace: [jsdomProject(), browserProject()],
+  },
+})

@@ -1,0 +1,275 @@
+@import '@ui-kit.ai/theme/generated/style.css';
+
+@theme {
+  --height-ui-element: 2rem;
+  --default-transition-duration: 50ms;
+
+  /* Sweeps `Skeleton`'s gradient across its double-width background. */
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes shimmer {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
+  }
+
+  /* sine */
+  --ease-in-sine: cubic-bezier(0.47, 0, 0.745, 0.715);
+  --ease-out-sine: cubic-bezier(0.39, 0.575, 0.565, 1);
+  --ease-in-out-sine: cubic-bezier(0.445, 0.05, 0.55, 0.95);
+
+  /* quad */
+  --ease-in-quad: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+  --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-in-out-quad: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+
+  /* cubic */
+  --ease-in-cubic: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  --ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-in-out-cubic: cubic-bezier(0.645, 0.045, 0.355, 1);
+
+  /* quart */
+  --ease-in-quart: cubic-bezier(0.895, 0.03, 0.685, 0.22);
+  --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-in-out-quart: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* quint */
+  --ease-in-quint: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-quint: cubic-bezier(0.86, 0, 0.07, 1);
+
+  /* expo */
+  --ease-in-expo: cubic-bezier(0.95, 0.05, 0.795, 0.035);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-in-out-expo: cubic-bezier(1, 0, 0, 1);
+
+  /* circ */
+  --ease-in-circ: cubic-bezier(0.6, 0.04, 0.98, 0.335);
+  --ease-out-circ: cubic-bezier(0.075, 0.82, 0.165, 1);
+  --ease-in-out-circ: cubic-bezier(0.785, 0.135, 0.15, 0.86);
+
+  /* back */
+  --ease-in-back: cubic-bezier(0.6, -0.28, 0.735, 0.045);
+  --ease-out-back: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-in-out-back: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/*
+ * Suppress the user-agent focus ring so the one below is the only ring that
+ * ever shows. Both selectors are weak on purpose (specificity 0-0-0 and 0-1-0),
+ * so a consuming app's own focus styles still win.
+ */
+* {
+  outline-color: transparent;
+  outline-width: 0;
+}
+
+:focus,
+[data-focus] {
+  outline: 0;
+}
+
+/*
+Apply a consistent focus ring to any focus-visible element,
+and to any focus-within element that has a focus-visible child.
+*/
+[data-focus-visible]:not(:is([aria-autocomplete='list'], [role='menuitem'], [role='listitem'])),
+[data-focus-within]:has([data-focus-visible]),
+[data-scroll-area]:focus-visible {
+  outline: 2px solid;
+  outline-color: var(--theme-default-bg-primary-hover);
+  outline-offset: 2px;
+}
+
+/*
+ * One ring per focus. A focused element inside a focus-tracking container
+ * defers its ring to the container; everything inside a `FieldGroup` defers to
+ * the group, and wrappers around a group defer down to it; a wrapper that only
+ * mirrors focus-visible state defers to the focused element inside it. These
+ * sit below the ring rules so they win at equal specificity, with the group
+ * exempted throughout so nothing swallows its ring.
+ */
+[data-focus-within] [data-focus-visible]:not([data-field-group]),
+[data-field-group] :is([data-focus-visible], [data-focus-within]),
+[data-focus-within]:has([data-field-group]),
+[data-focus-visible]:not([data-field-group], [data-focus-within]):has([data-focus-visible]) {
+  outline: 0;
+}
+
+/* Hide the user agent default clear button on search inputs — `SearchField`
+ * renders its own clear button. */
+[type='search']::-webkit-search-cancel-button,
+[type='search']::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Override cursor for all disabled elements. React Aria marks disabled
+ * elements with `aria-disabled` rather than `disabled` in many cases. */
+[disabled],
+[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+/* Re-usable class for thin scrollbars (e.g. dialog, dropdown, etc) */
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+/* Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/*
+ * `ScrollArea` shims fade in over the first stretch of scrolling and out over
+ * the last, driven by the area's own scroll position. Without support for
+ * scroll-driven animations they keep their base `opacity: 0`, so they never
+ * show at all.
+ */
+@keyframes scroll-area-shim-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scroll-area-shim-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  [data-scroll-area-shim] {
+    animation-fill-mode: both;
+    animation-timing-function: linear;
+  }
+
+  [data-scroll-area-shim$='-start'] {
+    animation-name: scroll-area-shim-in;
+    animation-range: 0 var(--scroll-area-shim-size, 2rem);
+  }
+
+  [data-scroll-area-shim$='-end'] {
+    animation-name: scroll-area-shim-out;
+    animation-range: calc(100% - var(--scroll-area-shim-size, 2rem)) 100%;
+  }
+
+  [data-scroll-area-shim^='block'] {
+    animation-timeline: scroll(nearest block);
+  }
+
+  [data-scroll-area-shim^='inline'] {
+    animation-timeline: scroll(nearest inline);
+  }
+}
+
+/*
+ * Syntax highlighting for `CodeBlock` / `CodeInline`.
+ *
+ * Both render through `react-syntax-highlighter` with `useInlineStyles={false}`,
+ * so the Prism token classes below are the only thing that colours them.
+ */
+
+.react-syntax-highlighter-line-number {
+  color: var(--theme-default-text-placeholder);
+}
+
+/**
+ * Tailwind CSS adaptation of GHColors primjs theme by Avi Aryan (http://aviaryan.in)
+ */
+code[class*='language-'],
+pre[class*='language-'] {
+  text-shadow: none !important;
+  white-space: pre !important;
+  text-align: left !important;
+  font-family: var(--font-mono) !important;
+  font-size: var(--text-sm) !important;
+  line-height: var(--text-xs--line-height) !important;
+  color: var(--theme-default-text-hi-contrast) !important;
+  direction: ltr !important;
+  word-spacing: normal !important;
+  word-break: normal !important;
+
+  -moz-tab-size: 4;
+  -o-tab-size: 4;
+  tab-size: 4;
+
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+  -ms-hyphens: none;
+  hyphens: none;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: var(--theme-default-text-placeholder);
+  font-style: italic;
+}
+.token.plain-text,
+.token.punctuation {
+  color: var(--theme-default-text-hi-contrast);
+}
+
+.token.class,
+.token.class-name,
+.token.function,
+.token.maybe-class-name,
+.token.parameter,
+.token.property,
+.token.pseudo-class,
+.token.selector,
+.token.tag {
+  color: var(--color-syntax-1);
+}
+
+.token.attr-value,
+.token.color,
+.token.imports,
+.token.unit {
+  color: var(--color-syntax-2);
+}
+
+.token.attr-name,
+.token.important,
+.token.interpolation-punctuation,
+.token.keyword,
+.token.module,
+.token.operator,
+.token.rule,
+.token.variable {
+  color: var(--color-syntax-3);
+}
+
+.token.number,
+.token.string {
+  color: var(--color-syntax-4);
+}
+
+.highlight-word {
+  display: inline-block;
+  color: var(--theme-default-text-hi-contrast);
+  background-color: var(--theme-default-bg-tint);
+}
+
+/* Global colors for highlighted text */
+::selection {
+  background: var(--theme-default-bg-primary);
+  color: var(--theme-default-text-accent);
+}

@@ -1,29 +1,11 @@
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "baseUrl": ".",
-    "jsx": "preserve",
-    "lib": ["ES2022", "dom", "dom.iterable"],
-    "paths": {
-      "@ui-kit.ai/components": ["./src/components/index.ts"],
-      "@ui-kit.ai/mocks": ["./src/mocks/index.ts"],
-      "@ui-kit.ai/theme": ["./src/theme/index.ts"]
-    },
+    "lib": ["ES2022"],
     "target": "ES2022",
-    "types": ["@testing-library/jest-dom", "node"]
+    "types": ["node"]
   },
-  "include": [
-    ".prettierrc.mjs",
-    "eslint.config.mjs",
-    "preview/**/*",
-    "scripts/**/*.ts",
-    "src/**/*",
-    "vite.config.mjs",
-    "vitest.browser.setup.ts",
-    "vitest.config.mjs",
-    "vitest.setup.ts"
-  ],
-  // The docs app is its own TypeScript project (`src/docs/tsconfig.json`),
-  // type-checked separately by `pnpm check:tsc`.
-  "exclude": ["node_modules", "dist", "src/docs"]
+  // Only the repo tooling lives here; every package type-checks itself.
+  "include": ["eslint.config.mjs", "scripts/**/*.ts", "vitest.config.mjs"],
+  "exclude": ["node_modules"]
 }
