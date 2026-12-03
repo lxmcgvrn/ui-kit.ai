@@ -1,6 +1,6 @@
 ---
 title: Move the docs examples into an examples package
-status: todo
+status: done
 priority: p2
 type: refactor
 size: m
@@ -30,12 +30,12 @@ Read the epic's `README.md`, then `packages/mocks/package.json` (the shape to co
 
 ## Acceptance criteria
 
-- [ ] `apps/docs/components/examples/` is gone, and `packages/examples/src/` holds all 286 examples at the same `<component>/<example>` paths.
-- [ ] `git log --follow` on a moved example shows its history from before the move.
-- [ ] `grep -rn "#components/examples" apps/docs` finds nothing.
-- [ ] `pnpm check` and `pnpm build:docs` pass.
-- [ ] Under `pnpm dev`, a docs page renders its demo, its "View code" source, and a demo that loads mock data.
-- [ ] `apps/docs/AGENTS.md` and `CONTRIBUTING.md` say examples live in `packages/examples`.
+- [x] `apps/docs/components/examples/` is gone, and `packages/examples/src/` holds all 286 examples at the same `<component>/<example>` paths.
+- [x] `git log --follow` on a moved example shows its history from before the move.
+- [x] `grep -rn "#components/examples" apps/docs` finds nothing.
+- [x] `pnpm check` and `pnpm build:docs` pass.
+- [x] Under `pnpm dev`, a docs page renders its demo, its "View code" source, and a demo that loads mock data.
+- [x] `apps/docs/AGENTS.md` and `CONTRIBUTING.md` say examples live in `packages/examples`.
 
 ## Out of scope
 

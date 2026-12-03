@@ -33,6 +33,7 @@
  * components reference.
  */
 @source '../../../packages/components/src';
+@source '../../../packages/examples/src';
 @source '../../../packages/theme/src';
 
 /*

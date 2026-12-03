@@ -5,11 +5,10 @@ import '@fontsource-variable/inter'
 
 import './global.css'
 
-import { QueryProvider } from '#components/providers/query-provider'
 import { UIKitRouterProvider } from '#components/providers/router-provider'
 import { SearchDialog } from '#components/search'
 import { DrawerThemeEditor } from '#components/theme-editor'
-import { ShikiProvider } from '@ui-kit.ai/components/shiki'
+import { ExamplesProviders } from '@ui-kit.ai/examples/providers'
 import { ThemeProvider } from 'next-themes'
 
 export const metadata: Metadata = {
@@ -38,14 +37,12 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           disableTransitionOnChange
         >
           <UIKitRouterProvider>
-            <QueryProvider>
-              <ShikiProvider>
-                {children}
-                {/* Mounted once, site-wide: they restore saved state and answer ⌘K. */}
-                <DrawerThemeEditor />
-                <SearchDialog />
-              </ShikiProvider>
-            </QueryProvider>
+            <ExamplesProviders>
+              {children}
+              {/* Mounted once, site-wide: they restore saved state and answer ⌘K. */}
+              <DrawerThemeEditor />
+              <SearchDialog />
+            </ExamplesProviders>
           </UIKitRouterProvider>
         </ThemeProvider>
       </body>

@@ -86,9 +86,6 @@ importers:
       '@hookform/resolvers':
         specifier: 5.0.1
         version: 5.0.1(react-hook-form@7.56.4(react@19.3.1))
-      '@internationalized/date':
-        specifier: 3.8.2
-        version: 3.8.2
       '@mdx-js/loader':
         specifier: 3.1.1
         version: 3.1.1
@@ -98,12 +95,12 @@ importers:
       '@tailwindcss/postcss':
         specifier: 4.1.9
         version: 4.1.9
-      '@tanstack/react-query':
-        specifier: 5.108.4
-        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
       '@ui-kit.ai/components':
         specifier: workspace:*
         version: link:../../packages/components
+      '@ui-kit.ai/examples':
+        specifier: workspace:*
+        version: link:../../packages/examples
       '@ui-kit.ai/mocks':
         specifier: workspace:*
         version: link:../../packages/mocks
@@ -140,12 +137,6 @@ importers:
       react-dom:
         specifier: 19.3.1
         version: 19.3.1(react@19.3.1)
-      react-hook-form:
-        specifier: 7.56.4
-        version: 7.56.4(react@19.3.1)
-      react-stately:
-        specifier: 3.39.0
-        version: 3.39.0(react@19.3.1)
       rehype-slug:
         specifier: 6.0.0
         version: 6.0.0
@@ -310,6 +301,52 @@ importers:
       vitest:
         specifier: 4.1.12
         version: 4.1.12(@types/node@22.15.17)(@vitest/browser-playwright@4.1.12)(jsdom@26.0.0)(msw@2.8.2(@types/node@22.15.17)(typescript@5.5.4))(vite@6.2.2(@types/node@22.15.17)(jiti@2.7.0)(lightningcss@1.30.1)(tsx@4.19.3)(yaml@2.9.1))
+
+  packages/examples:
+    dependencies:
+      '@hookform/resolvers':
+        specifier: 5.0.1
+        version: 5.0.1(react-hook-form@7.56.4(react@19.3.1))
+      '@internationalized/date':
+        specifier: 3.8.2
+        version: 3.8.2
+      '@tanstack/react-query':
+        specifier: 5.108.4
+        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
+      '@ui-kit.ai/components':
+        specifier: workspace:*
+        version: link:../components
+      '@ui-kit.ai/mocks':
+        specifier: workspace:*
+        version: link:../mocks
+      lucide-react:
+        specifier: 0.487.0
+        version: 0.487.0(react@19.3.1)
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      react-aria-components:
+        specifier: 1.10.1
+        version: 1.10.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react-hook-form:
+        specifier: 7.56.4
+        version: 7.56.4(react@19.3.1)
+      react-stately:
+        specifier: 3.39.0
+        version: 3.39.0(react@19.3.1)
+      zod:
+        specifier: 3.25.62
+        version: 3.25.62
+    devDependencies:
+      '@types/node':
+        specifier: 22.15.17
+        version: 22.15.17
+      '@types/react':
+        specifier: 19.3.3
+        version: 19.3.3
+      typescript:
+        specifier: 5.5.4
+        version: 5.5.4
 
   packages/mocks:
     dependencies:

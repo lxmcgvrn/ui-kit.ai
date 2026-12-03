@@ -16,12 +16,12 @@ Run from the repo root.
 
 Never delete `.next`: it holds the running dev server's output. `next-env.d.ts`, `.next/` and `out/` are generated.
 
-This app is a workspace package. It reaches the library, the theme and the mocks through their `package.json` `exports`, with no tsconfig `paths` or aliases. Its own aliases are `imports` entries: `#components/...` and `#lib/...`. `CONTRIBUTING.md` has the rules.
+This app is a workspace package. It reaches the library, the theme, the examples and the mocks through their `package.json` `exports`, with no tsconfig `paths` or aliases. Its own aliases are `imports` entries: `#components/...` and `#lib/...`. `CONTRIBUTING.md` has the rules.
 
 ## Layout
 
 - `app/docs/**/page.mdx`: one static route per page. Frontmatter needs `title` and `description`; the sidebar, search and pager read them. Do not add a dynamic `[...slug]` route: on Next 15 it made every dev navigation slow.
-- `components/examples/<component>/<variant>.tsx`: demos, each with `'use client'` and a default export. A page shows one with `<ComponentPreview name='<component>/<variant>'>`.
+- `packages/examples/src/<component>/<variant>.tsx`: demos, each with `'use client'` and a default export. They live in their own package, `@ui-kit.ai/examples`. A page imports one from `@ui-kit.ai/examples/<component>/<variant>` and shows it with `<ComponentPreview name='<component>/<variant>'>`.
 - `<PropsTable name='<Component>Props' path='../../packages/components/src/<component>.tsx' />`: props read from the TypeScript source. It lists props declared in this library or React Aria; inherited React DOM attributes stay out.
 - `components/layout.tsx`: thin styled primitives for the page frame. `site-header.tsx`, `docs-page.tsx`, `table-of-contents.tsx`, `sidebar-nav.tsx` and `search.tsx` build on them.
 - `lib/`: `pages.ts` (page list from frontmatter), `props.ts` (TypeScript language service) and `rehype-code-title.mjs` (a fence's `title="…"` onto its `pre`).

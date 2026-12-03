@@ -54,12 +54,12 @@ git-ignored `src/generated`. The package exports the SDK and query options as `@
 and its MSW handlers, typed and validated from the same spec, as `handlers`. To change the API,
 edit the spec, run `pnpm turbo run gen`, then update the handler.
 
-The docs app wraps every page in one React Query provider, and points the SDK at a `fetch` that
+The docs app wraps every page in one React Query provider (`@ui-kit.ai/examples/providers`), and points the SDK at a `fetch` that
 starts the mock service worker on the first request (`@ui-kit.ai/mocks/browser`). Demos call
 `useQuery(listStocksOptions(...))` and know nothing about the mock.
 
-Every docs page is a static route, `apps/docs/app/docs/**/page.mdx`, and every demo lives under
-`apps/docs/components/examples`. The sidebar, search index and prev/next links read each page's
+Every docs page is a static route, `apps/docs/app/docs/**/page.mdx`, and every demo lives in
+`packages/examples`. The sidebar, search index and prev/next links read each page's
 `title` and `description` frontmatter (`apps/docs/lib/pages.ts`). Leading pages are ordered there;
 the rest sort by URL.
 
@@ -119,14 +119,14 @@ library.
    declared directly above the component, with a doc comment on every member. That is what the
    props table is generated from. Prefer `interface X extends Y {}` over a type alias, and give any
    generic parameter a default (`<T extends object = object>`) so it can be resolved by bare name.
-2. Add demo files under `apps/docs/components/examples/<component>/<variant>.tsx`, each with
+2. Add demo files under `packages/examples/src/<component>/<variant>.tsx`, each with
    `'use client'` and a default export.
 3. Add the page at `apps/docs/app/docs/components/<component>/page.mdx` with `title` and
    `description` frontmatter. It joins the sidebar, search and pager on its own.
-4. Import each demo with the `#components` alias
-   (`import Demo from '#components/examples/<component>/<variant>'`) and wrap it in
-   `<ComponentPreview name='<component>/<variant>'>`, where `name` is the demo's path under the
-   examples root, without the extension.
+4. Import each demo from the examples package
+   (`import Demo from '@ui-kit.ai/examples/<component>/<variant>'`) and wrap it in
+   `<ComponentPreview name='<component>/<variant>'>`, where `name` is the demo's path under
+   `packages/examples/src`, without the extension.
 5. Render the props table with
    `<PropsTable name='<Component>Props' path='../../packages/components/src/<component>.tsx' />`.
    That path resolves from `apps/docs`, so it points at the library source. It lists props declared

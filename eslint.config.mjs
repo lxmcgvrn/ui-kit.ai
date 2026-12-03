@@ -280,7 +280,7 @@ export default [
     },
   },
   {
-    files: ['apps/docs/**/*.tsx'],
+    files: ['apps/docs/**/*.tsx', 'packages/examples/**/*.tsx'],
     rules: {
       'react/display-name': 'off',
     },

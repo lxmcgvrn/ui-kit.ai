@@ -1,0 +1,31 @@
+{
+  "name": "@ui-kit.ai/examples",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    "./*": "./src/*.tsx"
+  },
+  "scripts": {
+    "check:tsc": "tsc"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "5.0.1",
+    "@internationalized/date": "3.8.2",
+    "@tanstack/react-query": "5.108.4",
+    "@ui-kit.ai/components": "workspace:*",
+    "@ui-kit.ai/mocks": "workspace:*",
+    "lucide-react": "0.487.0",
+    "react": "19.3.1",
+    "react-aria-components": "1.10.1",
+    "react-hook-form": "7.56.4",
+    "react-stately": "3.39.0",
+    "zod": "3.25.62"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.17",
+    "@types/react": "19.3.3",
+    "typescript": "5.5.4"
+  }
+}
