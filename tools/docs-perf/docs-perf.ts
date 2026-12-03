@@ -36,7 +36,7 @@ interface EditTarget {
 }
 
 const COMPONENT_EDIT: EditTarget = {
-  anchor: "aria-label='Copy to clipboard",
+  anchor: "aria-label='Code",
   file: 'packages/components/src/components/code-block/code-block.tsx',
   label: 'edit to render, component',
   page: '/docs/components/code-block',
