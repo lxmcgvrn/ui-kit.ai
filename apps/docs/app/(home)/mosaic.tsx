@@ -13,7 +13,7 @@ import SkeletonDefault from '#components/examples/skeleton/default'
 import TableDefault from '#components/examples/table/default'
 import TabsDefault from '#components/examples/tabs/default'
 import TagDefault from '#components/examples/tag/default'
-import { ScrollArea } from '@ui-kit.ai/components'
+import { Card, ScrollArea } from '@ui-kit.ai/components'
 import Link from 'next/link'
 import { twMerge } from 'tailwind-merge'
 
@@ -132,7 +132,7 @@ export function Mosaic() {
 
 function Tile({ children, className, component, label }: TileProps) {
   return (
-    <section className={twMerge('border-default bg-base-raised flex flex-col overflow-hidden rounded-xl border', className)}>
+    <Card className={twMerge('flex flex-col', className)}>
       {/* Safe centring keeps oversized demos (the table) scrollable, not clipped. */}
       <ScrollArea
         className='min-h-36 flex-1 *:flex *:min-h-full'
@@ -146,6 +146,6 @@ function Tile({ children, className, component, label }: TileProps) {
       >
         {label}
       </Link>
-    </section>
+    </Card>
   )
 }

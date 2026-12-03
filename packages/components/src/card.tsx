@@ -4,6 +4,7 @@ import { composeRenderProps, Link as RACLink } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
 import { Heading } from './heading'
+import { cardStyles } from './styles/card'
 
 export interface CardProps extends HTMLProps<HTMLElement> {}
 
@@ -12,7 +13,7 @@ export function Card(props: CardProps) {
   return (
     <section
       {...props}
-      className={twMerge('border-default bg-base-raised relative overflow-hidden rounded-lg border shadow-xs', props.className)}
+      className={cardStyles({ className: props.className })}
     />
   )
 }
@@ -26,12 +27,7 @@ export function CardLink(props: CardLinkProps) {
     <RACLink
       {...props}
       className={composeRenderProps(props.className, (className) =>
-        twMerge(
-          'border-default bg-base-raised relative overflow-hidden rounded-lg border shadow-xs',
-          'transition-[border-color,box-shadow]',
-          'hover:border-field hover:shadow-md',
-          className
-        )
+        twMerge(cardStyles(), 'transition-[border-color,box-shadow]', 'hover:border-field hover:shadow-md', className)
       )}
     />
   )
