@@ -1,8 +1,12 @@
-import type { SortDescriptor as RACSortDescriptor } from 'react-aria-components'
+import type {
+  DroppableCollectionReorderEvent as RACDroppableCollectionReorderEvent,
+  SortDescriptor as RACSortDescriptor,
+} from 'react-aria-components'
 
 import { render, screen, waitFor, within } from '@testing-library/react'
 import { userEvent } from '@vitest/browser/context'
 import { useState } from 'react'
+import { useDragAndDrop } from 'react-aria-components'
 import { expect, test, vi } from 'vitest'
 
 import { Cell, Column, ResizableTableContainer, Row, Table, TableBody, TableHeader } from './table'
@@ -251,4 +255,80 @@ test('a table outside a resizable container has no resizers', () => {
   renderSortableTable()
 
   expect(screen.queryByRole('slider')).toBeNull()
+})
+
+interface ReorderTableProps {
+  allowsDragging?: boolean
+  onReorder?: (event: RACDroppableCollectionReorderEvent) => void
+}
+
+function ReorderTable({ allowsDragging = true, onReorder }: ReorderTableProps) {
+  const { dragAndDropHooks } = useDragAndDrop({
+    getItems: (keys) => [...keys].map((key) => ({ 'text/plain': String(key) })),
+    onReorder,
+  })
+
+  return (
+    <Table
+      aria-label='Stocks'
+      dragAndDropHooks={allowsDragging ? dragAndDropHooks : undefined}
+    >
+      <TableHeader>
+        <Column isRowHeader>Name</Column>
+      </TableHeader>
+      <TableBody items={stocks}>
+        {(stock) => (
+          <Row id={stock.id}>
+            <Cell>{stock.name}</Cell>
+          </Row>
+        )}
+      </TableBody>
+    </Table>
+  )
+}
+ReorderTable.displayName = 'ReorderTable'
+
+/** Tab into the table, then arrow from the row onto its drag handle. */
+async function focusFirstDragHandle() {
+  await userEvent.tab()
+  await userEvent.keyboard('{ArrowRight}')
+}
+
+test('a row moves with the keyboard: Enter on its handle, an arrow key, Enter', async () => {
+  const onReorder = vi.fn()
+  render(<ReorderTable onReorder={onReorder} />)
+
+  await focusFirstDragHandle()
+  await userEvent.keyboard('{Enter}')
+  await userEvent.keyboard('{ArrowDown}')
+  await userEvent.keyboard('{Enter}')
+
+  expect(onReorder).toHaveBeenCalledOnce()
+  const [event] = onReorder.mock.calls[0] as [RACDroppableCollectionReorderEvent]
+  expect([...event.keys]).toEqual(['AAPL'])
+  expect(event.target).toMatchObject({ dropPosition: 'after', key: 'MSFT', type: 'item' })
+})
+
+test('Escape cancels a keyboard drag without reordering', async () => {
+  const onReorder = vi.fn()
+  render(<ReorderTable onReorder={onReorder} />)
+
+  await focusFirstDragHandle()
+  await userEvent.keyboard('{Enter}')
+  await userEvent.keyboard('{ArrowDown}')
+  await userEvent.keyboard('{Escape}')
+
+  expect(onReorder).not.toHaveBeenCalled()
+})
+
+test('every row has a labelled drag handle when the table allows dragging', () => {
+  render(<ReorderTable />)
+
+  expect(screen.getAllByRole('button', { name: /drag/i })).toHaveLength(stocks.length)
+})
+
+test('a table without allowsDragging renders no drag handles', () => {
+  render(<ReorderTable allowsDragging={false} />)
+
+  expect(screen.queryByRole('button', { name: /drag/i })).toBeNull()
 })

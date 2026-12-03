@@ -1,6 +1,6 @@
 ---
 title: Finish drag-and-drop row reordering on the table
-status: todo
+status: done
 priority: p2
 type: feat
 size: s
@@ -23,11 +23,11 @@ Read `backlog/table/README.md`, then `Row` and `TableHeader` in `packages/compon
 
 ## Acceptance criteria
 
-- [ ] A test focuses a row's drag handle and moves the row with the keyboard (Enter, arrow key, Enter), and `onReorder` is called with the moved row's key and the target.
-- [ ] A test shows that a table without `allowsDragging` renders no drag handles.
-- [ ] `table.tsx` no longer contains the `≡` glyph.
-- [ ] The reordering example's source appears in the built docs HTML.
-- [ ] `pnpm check` and `pnpm build` pass.
+- [x] A test focuses a row's drag handle and moves the row with the keyboard (Enter, arrow key, Enter), and `onReorder` is called with the moved row's key and the target.
+- [x] A test shows that a table without `allowsDragging` renders no drag handles.
+- [x] `table.tsx` no longer contains the `≡` glyph.
+- [x] The reordering example's source appears in the built docs HTML.
+- [x] `pnpm check` and `pnpm build` pass.
 
 ## Out of scope
 

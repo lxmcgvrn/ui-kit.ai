@@ -5,6 +5,7 @@ description: Displays data in rows and columns, with keyboard navigation, select
 
 import TableDefault from '#components/examples/table/default'
 import TablePagination from '#components/examples/table/pagination'
+import TableReorder from '#components/examples/table/reorder'
 import TableResizing from '#components/examples/table/resizing'
 import TableSorting from '#components/examples/table/sorting'
 import TableWithCard from '#components/examples/table/with-card'
@@ -72,6 +73,21 @@ start resizing, then use the arrow keys to change the width and Enter or Escape 
 
 <ComponentPreview name='table/resizing'>
   <TableResizing />
+</ComponentPreview>
+
+## Reordering rows
+
+Pass `dragAndDropHooks` from React Aria's `useDragAndDrop` to the `Table` and every `Row` gains a
+drag handle in a leading column, with a line showing where the row will land. Supply `getItems`
+to describe what a drag carries, and `onReorder` to move the rows in your state. The rows here
+live in `useListData`, because reordering is a client interaction with no server involved.
+
+The handle is a button, so a keyboard user reaches it by pressing the right arrow from a row.
+Press Enter to start dragging, the arrow keys to choose where the row goes, and Enter to drop it,
+or Escape to cancel.
+
+<ComponentPreview name='table/reorder'>
+  <TableReorder />
 </ComponentPreview>
 
 ## Pagination

@@ -1,6 +1,7 @@
 import type {
   CellProps as RACCellProps,
   ColumnProps as RACColumnProps,
+  DropTarget as RACDropTarget,
   ResizableTableContainerProps as RACResizableTableContainerProps,
   RowProps as RACRowProps,
   SortDirection as RACSortDirection,
@@ -9,15 +10,15 @@ import type {
   TableProps as RACTableProps,
 } from 'react-aria-components'
 
-import { LucideArrowUp, LucideArrowUpDown } from 'lucide-react'
-import { useContext, useEffect, useEffectEvent, useRef } from 'react'
+import { LucideArrowUp, LucideArrowUpDown, LucideGripVertical } from 'lucide-react'
+import { useContext, useEffect, useEffectEvent, useMemo, useRef } from 'react'
 import {
   composeRenderProps,
-  Button as RACButton,
   Cell as RACCell,
   Collection as RACCollection,
   Column as RACColumn,
   ColumnResizer as RACColumnResizer,
+  DropIndicator as RACDropIndicator,
   Group as RACGroup,
   Row as RACRow,
   Table as RACTable,
@@ -25,12 +26,14 @@ import {
   TableColumnResizeStateContext as RACTableColumnResizeStateContext,
   ResizableTableContainer as RACTableContainer,
   TableHeader as RACTableHeader,
+  TableStateContext as RACTableStateContext,
   useTableOptions,
 } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
 import { AnimatedIconContainer } from './animated-icon-container'
+import { Button } from './button'
 import { Checkbox } from './checkbox'
 import { Skeleton } from './skeleton'
 
@@ -115,6 +118,19 @@ const rowStyles = tv({
     // selected styles
     'selected:select-none',
     'selected:bg-tint',
+    // drag styles
+    'dragging:opacity-50',
+  ],
+})
+
+const dropIndicatorStyles = tv({
+  // The row takes no height; a line on its leading edge shows where the drop lands.
+  base: [
+    '[&>td]:relative',
+    '[&>td]:after:absolute [&>td]:after:inset-x-0 [&>td]:after:top-0 [&>td]:after:z-10',
+    '[&>td]:after:h-0.5 [&>td]:after:-translate-y-1/2 [&>td]:after:rounded-full',
+    '[&>td]:after:bg-primary [&>td]:after:opacity-0',
+    'drop-target:[&>td]:after:opacity-100',
   ],
 })
 
@@ -304,7 +320,14 @@ export function Row<TColumn extends object>({ children, className, columns, id, 
           alignment='center'
           className='px-2'
         >
-          <RACButton slot='drag'>≡</RACButton>
+          <Button
+            className='size-6 cursor-grab px-0'
+            isIcon
+            slot='drag'
+            variant='tertiary'
+          >
+            <LucideGripVertical aria-hidden />
+          </Button>
         </Cell>
       )}
 
@@ -327,8 +350,28 @@ export interface TableProps extends RACTableProps {
   isCompact?: boolean
 }
 
-/** Rows and columns with keyboard navigation, selection, and sorting. */
-export function Table({ className, isCompact, ...props }: TableProps) {
+/** Skips the indicator React Aria asks for after the body, which crashes. */
+function TableDropIndicator({ target }: { target: RACDropTarget }) {
+  const state = useContext(RACTableStateContext)
+
+  if (target.type === 'item' && state?.collection.getItem(target.key)?.type !== 'item') return null
+
+  return (
+    <RACDropIndicator
+      className={dropIndicatorStyles()}
+      target={target}
+    />
+  )
+}
+TableDropIndicator.displayName = 'TableDropIndicator'
+
+/** Rows and columns users can sort, select and reorder. */
+export function Table({ className, dragAndDropHooks, isCompact, ...props }: TableProps) {
+  const styledHooks = useMemo(
+    () => dragAndDropHooks && { ...dragAndDropHooks, renderDropIndicator: dragAndDropHooks.renderDropIndicator ?? renderDropIndicator },
+    [dragAndDropHooks]
+  )
+
   return (
     <RACTable
       {...props}
@@ -339,9 +382,15 @@ export function Table({ className, isCompact, ...props }: TableProps) {
         )
       }
       data-compact={isCompact}
+      dragAndDropHooks={styledHooks}
     />
   )
 }
+
+function renderDropIndicator(target: RACDropTarget) {
+  return <TableDropIndicator target={target} />
+}
+
 Table.displayName = 'Table'
 
 export interface TableBodyProps<T extends object = object> extends RACTableBodyProps<T> {}
