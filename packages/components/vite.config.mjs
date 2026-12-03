@@ -19,7 +19,7 @@ export default defineConfig({
     emptyOutDir: true,
     lib: {
       cssFileName: 'style',
-      entry: [path.resolve(root, 'src/index.ts')],
+      entry: [path.resolve(root, 'src/index.ts'), path.resolve(root, 'src/react-hook-form/index.ts')],
       fileName: (_, name) => `${name}.js`,
       formats: ['es'],
     },
@@ -37,8 +37,9 @@ export default defineConfig({
   plugins: [
     react(),
     dts({
+      // `rollupTypes` rolls up one entry, leaving the subpath without types.
+      exclude: ['src/**/*.test.*', 'src/__tests__/**', 'src/test-helpers.ts'],
       insertTypesEntry: true,
-      rollupTypes: true,
       tsconfigPath: path.resolve(root, 'tsconfig.build.json'),
     }),
   ],

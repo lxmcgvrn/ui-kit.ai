@@ -1,42 +1,42 @@
 import { composeRenderProps } from 'react-aria-components'
 import { useController, useFormContext } from 'react-hook-form'
 
-import type { RadioGroupProps } from './radio-group'
+import type { CheckboxGroupProps } from '../checkbox-group'
 
-import { FieldError } from './field-error'
-import { RadioGroup } from './radio-group'
+import { CheckboxGroup } from '../checkbox-group'
+import { FieldError } from '../field-error'
 
-export interface FormRadioGroupProps extends RadioGroupProps {
+export interface FormCheckboxGroupProps extends CheckboxGroupProps {
   /** Field name in the surrounding `Form`. Required — throws when missing. */
   name?: string
 }
 
-/** Connects a `RadioGroup` to the surrounding `Form`. */
-export function FormRadioGroup({ children, ...props }: FormRadioGroupProps) {
-  if (props.name == null) throw new Error('FormRadioGroup requires a name prop')
+/** Connects a `CheckboxGroup` to the surrounding `Form`. */
+export function FormCheckboxGroup({ children, ...props }: FormCheckboxGroupProps) {
+  if (props.name == null) throw new Error('FormCheckboxGroup requires a name prop')
 
   const { control } = useFormContext()
 
   const { field, fieldState } = useController({
     control,
-    defaultValue: props.value ?? props.defaultValue ?? null,
+    defaultValue: props.value ?? props.defaultValue ?? [],
     name: props.name,
   })
 
   const { disabled: isDisabled, name, onBlur, onChange, ref } = field
   const { error, invalid } = fieldState
-  const value = (field.value ?? null) as null | string
+  const value = (field.value ?? []) as string[]
 
   return (
-    <RadioGroup
+    <CheckboxGroup
       {...props}
       isDisabled={isDisabled}
       isInvalid={invalid}
       name={name}
       onBlur={onBlur}
-      onChange={(v) => {
-        onChange(v)
-        props.onChange?.(v)
+      onChange={(k) => {
+        onChange(k)
+        props.onChange?.(k)
       }}
       ref={ref}
       validationBehavior='aria' // Let React Hook Form handle validation instead of the browser.
@@ -48,7 +48,7 @@ export function FormRadioGroup({ children, ...props }: FormRadioGroupProps) {
           <FieldError>{error?.message}</FieldError>
         </>
       ))}
-    </RadioGroup>
+    </CheckboxGroup>
   )
 }
-FormRadioGroup.displayName = 'FormRadioGroup'
+FormCheckboxGroup.displayName = 'FormCheckboxGroup'

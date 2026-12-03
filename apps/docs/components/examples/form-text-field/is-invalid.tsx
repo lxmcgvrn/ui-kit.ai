@@ -1,6 +1,7 @@
 'use client'
 
-import { FieldButtonClear, FieldGroup, Form, FormTextField, Input, Label } from '@ui-kit.ai/components'
+import { FieldButtonClear, FieldGroup, Input, Label } from '@ui-kit.ai/components'
+import { Form, FormTextField } from '@ui-kit.ai/components/react-hook-form'
 import { LucideAtSign } from 'lucide-react'
 
 export default function FormTextFieldIsInvalid() {

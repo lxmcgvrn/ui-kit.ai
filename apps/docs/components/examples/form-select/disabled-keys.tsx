@@ -1,6 +1,7 @@
 'use client'
 
-import { Description, Form, FormSelect, Label, SelectButton } from '@ui-kit.ai/components'
+import { Description, Label, SelectButton } from '@ui-kit.ai/components'
+import { Form, FormSelect } from '@ui-kit.ai/components/react-hook-form'
 import { getMockOptions } from '@ui-kit.ai/mocks'
 
 export default function FormSelectDisabledKeys() {

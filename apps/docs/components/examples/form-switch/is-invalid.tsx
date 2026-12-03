@@ -1,6 +1,6 @@
 'use client'
 
-import { Form, FormSwitch } from '@ui-kit.ai/components'
+import { Form, FormSwitch } from '@ui-kit.ai/components/react-hook-form'
 
 export default function FormSwitchIsInvalid() {
   return (

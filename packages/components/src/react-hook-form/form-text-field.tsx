@@ -4,9 +4,9 @@ import type { TextFieldRenderProps as RACTextFieldRenderProps } from 'react-aria
 import { composeRenderProps } from 'react-aria-components'
 import { useController, useFormContext } from 'react-hook-form'
 
-import { FieldError } from './field-error'
-import { Input } from './input'
-import { TextField } from './text-field'
+import { FieldError } from '../field-error'
+import { Input } from '../input'
+import { TextField } from '../text-field'
 
 /** `name` binds the field to `react-hook-form`; omitting it throws. */
 export interface FormTextFieldProps extends Omit<ComponentProps<typeof TextField>, 'children'> {

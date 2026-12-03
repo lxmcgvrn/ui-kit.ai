@@ -9,14 +9,10 @@ import {
   Description,
   FieldButtonClear,
   FieldGroup,
-  Form,
-  FormCheckboxGroup,
-  FormComboBox,
-  FormSubmitButton,
-  FormTextField,
   Input,
   Label,
 } from '@ui-kit.ai/components'
+import { Form, FormCheckboxGroup, FormComboBox, FormSubmitButton, FormTextField } from '@ui-kit.ai/components/react-hook-form'
 import { getMockOptions } from '@ui-kit.ai/mocks'
 import { LucideAtSign, LucideGlobe } from 'lucide-react'
 import { z } from 'zod'

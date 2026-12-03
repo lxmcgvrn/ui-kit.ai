@@ -1,8 +1,8 @@
 import { useController, useFormContext } from 'react-hook-form'
 
-import type { SwitchProps } from './switch'
+import type { SwitchProps } from '../switch'
 
-import { Switch } from './switch'
+import { Switch } from '../switch'
 
 export type FormSwitchProps = {
   /** Field name in the surrounding `Form`. Required — throws when missing. */

@@ -1,6 +1,7 @@
 'use client'
 
-import { Description, Form, FormRadioGroup, Label, Radio } from '@ui-kit.ai/components'
+import { Description, Label, Radio } from '@ui-kit.ai/components'
+import { Form, FormRadioGroup } from '@ui-kit.ai/components/react-hook-form'
 
 export default function FormRadioGroupDisabled() {
   return (

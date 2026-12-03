@@ -16,6 +16,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./react-hook-form": "./src/react-hook-form/index.ts",
     "./style.css": "./src/index.css",
     "./package.json": "./package.json"
   },
@@ -34,7 +35,6 @@
     "@types/react-syntax-highlighter": "15.5.13",
     "lucide-react": "0.487.0",
     "react-aria-components": "1.10.1",
-    "react-hook-form": "7.56.4",
     "react-markdown": "10.1.0",
     "react-syntax-highlighter": "15.6.1",
     "remark-gfm": "4.0.1",
@@ -59,6 +59,7 @@
     "playwright": "1.62.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-hook-form": "7.56.4",
     "tailwindcss": "4.1.6",
     "tailwindcss-react-aria-components": "2.0.0",
     "typescript": "5.5.4",
@@ -68,14 +69,24 @@
   },
   "peerDependencies": {
     "react": "^19.0.0",
+    "react-hook-form": "^7",
     "tailwindcss": "^4",
     "tailwindcss-react-aria-components": "^2"
+  },
+  "peerDependenciesMeta": {
+    "react-hook-form": {
+      "optional": true
+    }
   },
   "publishConfig": {
     "exports": {
       ".": {
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
+      },
+      "./react-hook-form": {
+        "types": "./dist/react-hook-form/index.d.ts",
+        "default": "./dist/react-hook-form/index.js"
       },
       "./style.css": "./dist/style.css",
       "./package.json": "./package.json"

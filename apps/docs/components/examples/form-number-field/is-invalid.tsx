@@ -1,14 +1,7 @@
 'use client'
 
-import {
-  FieldGroup,
-  Form,
-  FormNumberField,
-  Input,
-  Label,
-  NumberFieldDecrementButton,
-  NumberFieldIncrementButton,
-} from '@ui-kit.ai/components'
+import { FieldGroup, Input, Label, NumberFieldDecrementButton, NumberFieldIncrementButton } from '@ui-kit.ai/components'
+import { Form, FormNumberField } from '@ui-kit.ai/components/react-hook-form'
 
 export default function FormNumberFieldIsInvalid() {
   return (

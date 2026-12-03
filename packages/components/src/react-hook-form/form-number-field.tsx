@@ -4,9 +4,9 @@ import type { NumberFieldRenderProps as RACNumberFieldRenderProps } from 'react-
 import { composeRenderProps } from 'react-aria-components'
 import { useController, useFormContext } from 'react-hook-form'
 
-import { FieldError } from './field-error'
-import { Input } from './input'
-import { NumberField } from './number-field'
+import { FieldError } from '../field-error'
+import { Input } from '../input'
+import { NumberField } from '../number-field'
 
 /** `name` binds the field to `react-hook-form`; omitting it throws. */
 export interface FormNumberFieldProps extends Omit<ComponentProps<typeof NumberField>, 'children'> {

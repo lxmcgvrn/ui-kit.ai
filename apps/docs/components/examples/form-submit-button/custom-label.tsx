@@ -1,7 +1,8 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
-import { FieldButtonClear, FieldGroup, Form, FormSubmitButton, FormTextField, Input, Label } from '@ui-kit.ai/components'
+import { FieldButtonClear, FieldGroup, Input, Label } from '@ui-kit.ai/components'
+import { Form, FormSubmitButton, FormTextField } from '@ui-kit.ai/components/react-hook-form'
 import { LucideAtSign } from 'lucide-react'
 import { z } from 'zod'
 

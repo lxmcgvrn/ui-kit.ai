@@ -4,36 +4,38 @@ import type { Key as RACKey } from 'react-aria-components'
 import { composeRenderProps } from 'react-aria-components'
 import { useController, useFormContext } from 'react-hook-form'
 
-import type { OptionsSchema } from './types/options'
+import type { OptionsSchema } from '../types/options'
 
-import { FieldError } from './field-error'
-import { Select } from './select'
+import { ComboBox } from '../combo-box'
+import { FieldError } from '../field-error'
 
-export interface FormSelectProps<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>> extends ComponentProps<typeof Select<T>> {
+export interface FormComboBoxProps<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>
+  extends ComponentProps<typeof ComboBox<T>> {
   /** Field name in the surrounding `Form`. Required — throws when missing. */
   name?: string
 }
 
-/** Connects a `Select` to the surrounding `Form`. */
-export function FormSelect<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({ children, ...props }: FormSelectProps<T>) {
-  if (props.name == null) throw new Error('FormSelect requires a name prop')
+/** Connects a `ComboBox` to the surrounding `Form`. */
+export function FormComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({ children, ...props }: FormComboBoxProps<T>) {
+  if (props.name == null) throw new Error('FormComboBox requires a name prop')
 
   const { control } = useFormContext()
 
   const { field, fieldState } = useController({
     control,
     defaultValue: props.selectedKey ?? props.defaultSelectedKey,
+    disabled: props.isDisabled,
     name: props.name,
   })
 
-  const { disabled: isDisabled, name, onBlur, onChange, ref } = field
+  const { disabled, name, onBlur, onChange, ref } = field
   const { error, invalid } = fieldState
   const selectedKey = (field.value ?? '') as RACKey
 
   return (
-    <Select
+    <ComboBox
       {...props}
-      isDisabled={isDisabled}
+      isDisabled={disabled}
       isInvalid={invalid}
       name={name}
       onBlur={onBlur}
@@ -51,7 +53,7 @@ export function FormSelect<T extends OptionsSchema<'listbox'> = OptionsSchema<'l
           <FieldError>{error?.message}</FieldError>
         </>
       ))}
-    </Select>
+    </ComboBox>
   )
 }
-FormSelect.displayName = 'FormSelect'
+FormComboBox.displayName = 'FormComboBox'

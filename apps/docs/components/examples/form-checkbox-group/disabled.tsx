@@ -1,6 +1,7 @@
 'use client'
 
-import { Checkbox, Description, Form, FormCheckboxGroup, Label } from '@ui-kit.ai/components'
+import { Checkbox, Description, Label } from '@ui-kit.ai/components'
+import { Form, FormCheckboxGroup } from '@ui-kit.ai/components/react-hook-form'
 
 export default function FormCheckboxGroupDisabled() {
   return (

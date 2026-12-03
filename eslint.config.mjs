@@ -243,6 +243,30 @@ export default [
     },
   },
   {
+    // Optional peer dependency: the adapter folder imports it.
+    files: ['**/*.{ts,tsx,js,jsx,mjs,cjs}'],
+    ignores: ['packages/components/src/react-hook-form/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              message: 'react-hook-form is an optional peer dependency: import it inside packages/components/src/react-hook-form/.',
+              name: 'react-hook-form',
+            },
+          ],
+          patterns: [
+            {
+              message: 'react-hook-form is an optional peer dependency: import it inside packages/components/src/react-hook-form/.',
+              regex: '^react-hook-form/',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ['packages/components/src/test/**/*.tsx', '**/*.test.*'],
     rules: {
       'sonarjs/no-duplicate-string': 'off',

@@ -1,6 +1,6 @@
 ---
 title: Publish the React Hook Form components from a subpath
-status: todo
+status: done
 priority: p2
 type: feat
 size: m
@@ -26,13 +26,13 @@ Read `backlog/react-hook-form/README.md` for the decisions, then `packages/compo
 
 ## Acceptance criteria
 
-- [ ] `packages/components/src/index.ts` exports no `Form*` component, and `grep -rln "react-hook-form" packages/components/src` lists only files under `src/react-hook-form/`.
-- [ ] `react-hook-form` is an optional `peerDependency` (`^7`) and a `devDependency` of the library, and is gone from its `dependencies`.
-- [ ] The ESLint rule fails when a file outside the adapter folder imports `react-hook-form`.
-- [ ] `pnpm smoke:pack` passes, covering the install without `react-hook-form` and the install with it.
-- [ ] `dist/react-hook-form/index.js` exists, and the tarball has no second copy of a base component.
-- [ ] `pnpm check` and `pnpm build` pass, and a docs page with a form example renders under `pnpm dev`.
-- [ ] The commit message body starts with `BREAKING CHANGE:` and names the new import path, so release-please records it.
+- [x] `packages/components/src/index.ts` exports no `Form*` component, and `grep -rln "react-hook-form" packages/components/src` lists only files under `src/react-hook-form/`.
+- [x] `react-hook-form` is an optional `peerDependency` (`^7`) and a `devDependency` of the library, and is gone from its `dependencies`.
+- [x] The ESLint rule fails when a file outside the adapter folder imports `react-hook-form`.
+- [x] `pnpm smoke:pack` passes, covering the install without `react-hook-form` and the install with it.
+- [x] `dist/react-hook-form/index.js` exists, and the tarball has no second copy of a base component.
+- [x] `pnpm check` and `pnpm build` pass, and a docs page with a form example renders under `pnpm dev`.
+- [x] The commit message body starts with `BREAKING CHANGE:` and names the new import path, so release-please records it.
 
 ## Out of scope
 

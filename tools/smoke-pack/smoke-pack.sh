@@ -73,7 +73,7 @@ npm install --no-audit --no-fund --loglevel=error "$TARBALL" >/dev/null
 
 INSTALLED="$CONSUMER/node_modules/$PKG_NAME"
 
-for file in "dist/index.js" "dist/index.d.ts" "dist/style.css" "package.json"; do
+for file in "dist/index.js" "dist/index.d.ts" "dist/react-hook-form/index.js" "dist/react-hook-form/index.d.ts" "dist/style.css" "package.json"; do
     if [ ! -f "$INSTALLED/$file" ]; then
         echo "smoke:pack: '$file' is missing from the installed package." >&2
         exit 1
@@ -100,6 +100,25 @@ node --input-type=module -e "
         throw new Error('Expected a Button export from $PKG_NAME')
     }
 "
+
+# `react-hook-form` is an optional peer dependency: the install above left it
+# out, so the main entry has to import without it, and nothing outside the
+# subpath may reach for it.
+if [ -e "$CONSUMER/node_modules/react-hook-form" ]; then
+    echo "smoke:pack: react-hook-form was installed without being asked for." >&2
+    exit 1
+fi
+
+if grep -rl "react-hook-form" "$INSTALLED/dist" | grep -v "^$INSTALLED/dist/react-hook-form/"; then
+    echo "smoke:pack: a file outside dist/react-hook-form imports react-hook-form." >&2
+    exit 1
+fi
+
+# The subpath resolves to its own files, with no copy of a base component.
+if ls "$INSTALLED/dist/react-hook-form" | grep -Eq '^(input|text-field|select|button)\.'; then
+    echo "smoke:pack: dist/react-hook-form carries its own copy of a base component." >&2
+    exit 1
+fi
 
 # Type-check the tarball the way a strict consumer would.
 #
@@ -146,6 +165,34 @@ echo "smoke:pack: installing typescript + react types into the scratch project"
 npm install --no-audit --no-fund --loglevel=error \
     typescript@5 @types/react@19 >/dev/null
 
+./node_modules/.bin/tsc --project tsconfig.json
+
+echo "smoke:pack: installing react-hook-form next to the tarball"
+npm install --no-audit --no-fund --loglevel=error react-hook-form@7 >/dev/null
+
+echo "smoke:pack: importing $PKG_NAME/react-hook-form"
+node --input-type=module -e "
+    const mod = await import('$PKG_NAME/react-hook-form')
+    for (const name of ['Form', 'FormTextField']) {
+        if (typeof mod[name] !== 'function') {
+            throw new Error('Expected a ' + name + ' export from $PKG_NAME/react-hook-form')
+        }
+    }
+"
+
+cat > "$CONSUMER/consumer-react-hook-form.ts" <<TS
+import type { FormProps, FormTextFieldProps } from '$PKG_NAME/react-hook-form'
+
+import { Form, FormTextField } from '$PKG_NAME/react-hook-form'
+
+export const components = [Form, FormTextField]
+
+export type PublicProps = [FormProps, FormTextFieldProps]
+TS
+
+sed -i.bak 's#"include": \["consumer.ts"\]#"include": ["consumer.ts", "consumer-react-hook-form.ts"]#' tsconfig.json
+
+echo "smoke:pack: type-checking $PKG_NAME/react-hook-form as a strict consumer"
 ./node_modules/.bin/tsc --project tsconfig.json
 
 echo "smoke:pack: OK"

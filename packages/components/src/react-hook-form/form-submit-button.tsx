@@ -1,8 +1,8 @@
 import { useFormState } from 'react-hook-form'
 
-import type { ButtonProps } from './button'
+import type { ButtonProps } from '../button'
 
-import { Button } from './button'
+import { Button } from '../button'
 
 /** Disabled until the form is dirty; your `isDisabled` still applies. */
 export interface FormSubmitButtonProps extends ButtonProps {

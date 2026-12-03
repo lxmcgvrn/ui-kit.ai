@@ -1,15 +1,7 @@
 'use client'
 
-import {
-  ComboBoxButton,
-  ComboBoxFieldGroup,
-  ComboBoxInput,
-  Description,
-  FieldButtonClear,
-  Form,
-  FormComboBox,
-  Label,
-} from '@ui-kit.ai/components'
+import { ComboBoxButton, ComboBoxFieldGroup, ComboBoxInput, Description, FieldButtonClear, Label } from '@ui-kit.ai/components'
+import { Form, FormComboBox } from '@ui-kit.ai/components/react-hook-form'
 import { getMockOptions } from '@ui-kit.ai/mocks'
 import { LucideSearch } from 'lucide-react'
 

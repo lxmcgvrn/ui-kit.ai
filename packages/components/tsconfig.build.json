@@ -1,6 +1,7 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    "declarationMap": false,
     "jsx": "preserve",
     "lib": ["ES2022", "dom", "dom.iterable"],
     "target": "ES2022",

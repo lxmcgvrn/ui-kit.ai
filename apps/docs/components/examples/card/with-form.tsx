@@ -9,12 +9,10 @@ import {
   CardTitle,
   FieldButtonClear,
   FieldGroup,
-  Form,
-  FormSubmitButton,
-  FormTextField,
   Input,
   Label,
 } from '@ui-kit.ai/components'
+import { Form, FormSubmitButton, FormTextField } from '@ui-kit.ai/components/react-hook-form'
 
 export default function CardWithForm() {
   return (

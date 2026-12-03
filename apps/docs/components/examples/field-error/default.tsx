@@ -1,6 +1,7 @@
 'use client'
 
-import { Form, FormTextField, Input, Label } from '@ui-kit.ai/components'
+import { Input, Label } from '@ui-kit.ai/components'
+import { Form, FormTextField } from '@ui-kit.ai/components/react-hook-form'
 
 export default function FieldErrorDefault() {
   return (
