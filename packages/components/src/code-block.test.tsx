@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
-import { userEvent } from '@vitest/browser/context'
 import { Fragment } from 'react'
 import { expect, test, vi } from 'vitest'
+import { userEvent } from 'vitest/browser'
 
 import { CodeBlock, CodeBlockBody, CodeBlockCopyButton, CodeBlockLine } from './code-block'
 

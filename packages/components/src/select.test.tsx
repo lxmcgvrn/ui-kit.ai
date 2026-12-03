@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import { getMockOptions } from '@ui-kit.ai/mocks'
-import { userEvent } from '@vitest/browser/context'
 import { expect, test } from 'vitest'
+import { userEvent } from 'vitest/browser'
 
 import { Select, SelectButton } from './select'
 import { describeElement, ringedElements } from './test-helpers'

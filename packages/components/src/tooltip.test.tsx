@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react'
-import { userEvent } from '@vitest/browser/context'
 import { expect, test } from 'vitest'
+import { userEvent } from 'vitest/browser'
 
 import { Button } from './button'
 import { Tooltip, TooltipTrigger } from './tooltip'

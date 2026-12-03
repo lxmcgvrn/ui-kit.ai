@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/postcss'
 import react from '@vitejs/plugin-react'
+import { playwright } from '@vitest/browser-playwright'
 import path from 'node:path'
 import { configDefaults, defineConfig } from 'vitest/config'
 
@@ -7,7 +8,7 @@ const root = import.meta.dirname
 
 /**
  * Tests co-located with a component run in Chromium, on the shipped cascade.
- * @returns {import('vitest/config').UserWorkspaceConfig} One `workspace` entry.
+ * @returns {import('vitest/config').TestProjectInlineConfiguration} One `projects` entry.
  */
 function browserProject() {
   return {
@@ -22,7 +23,7 @@ function browserProject() {
         fileParallelism: false,
         headless: true,
         instances: [{ browser: 'chromium' }],
-        provider: 'playwright',
+        provider: playwright(),
         screenshotFailures: false,
       },
       exclude: [...configDefaults.exclude, '**/__tests__/**'],
@@ -38,7 +39,7 @@ function browserProject() {
 
 /**
  * Legacy suites in `__tests__` directories run in jsdom.
- * @returns {import('vitest/config').UserWorkspaceConfig} One `workspace` entry.
+ * @returns {import('vitest/config').TestProjectInlineConfiguration} One `projects` entry.
  */
 function jsdomProject() {
   return {
@@ -57,6 +58,6 @@ function jsdomProject() {
 export default defineConfig({
   test: {
     exclude: ['**/node_modules/**', '**/dist/**'],
-    workspace: [jsdomProject(), browserProject()],
+    projects: [jsdomProject(), browserProject()],
   },
 })

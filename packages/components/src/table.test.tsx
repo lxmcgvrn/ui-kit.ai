@@ -4,10 +4,10 @@ import type {
 } from 'react-aria-components'
 
 import { render, screen, waitFor, within } from '@testing-library/react'
-import { userEvent } from '@vitest/browser/context'
 import { useState } from 'react'
 import { useDragAndDrop } from 'react-aria-components'
 import { expect, test, vi } from 'vitest'
+import { userEvent } from 'vitest/browser'
 
 import { Cell, Column, Row, Table, TableBody, TableHeader } from './table'
 

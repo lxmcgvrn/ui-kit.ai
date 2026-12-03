@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react'
-import { userEvent } from '@vitest/browser/context'
 import { Profiler } from 'react'
 import { expect, test, vi } from 'vitest'
+import { userEvent } from 'vitest/browser'
 
 import { Button } from './button'
 import { ScrollArea } from './scroll-area'

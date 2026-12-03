@@ -1,6 +1,6 @@
 ---
 title: Upgrade Vitest to version 4
-status: todo
+status: done
 priority: p2
 type: chore
 size: m
@@ -22,10 +22,10 @@ Four packages run Vitest: `packages/components` (a Chromium browser project and 
 
 ## Acceptance criteria
 
-- [ ] Every package that runs Vitest pins the same 4.x version, and `pnpm ls vitest -r` shows no 3.x.
-- [ ] `grep -rn "@vitest/browser/context" packages apps tools` (skipping `node_modules`) finds nothing.
-- [ ] `packages/components/vitest.config.mjs` uses `test.projects` and the Playwright provider package.
-- [ ] `pnpm check` passes, with the same number of tests as before.
+- [x] Every package that runs Vitest pins the same 4.x version, and `pnpm ls vitest -r` shows no 3.x.
+- [x] `grep -rn "@vitest/browser/context" packages apps tools` (skipping `node_modules`) finds nothing.
+- [x] `packages/components/vitest.config.mjs` uses `test.projects` and the Playwright provider package.
+- [x] `pnpm check` passes, with the same number of tests as before.
 
 ## Out of scope
 

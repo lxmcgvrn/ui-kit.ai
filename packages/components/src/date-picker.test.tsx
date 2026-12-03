@@ -1,7 +1,7 @@
 import { parseDate } from '@internationalized/date'
 import { render, screen } from '@testing-library/react'
-import { userEvent } from '@vitest/browser/context'
 import { expect, test, vi } from 'vitest'
+import { userEvent } from 'vitest/browser'
 
 import { DateInput } from './date-field'
 import { DatePicker, DatePickerButton } from './date-picker'

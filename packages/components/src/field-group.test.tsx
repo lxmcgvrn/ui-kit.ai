@@ -2,8 +2,8 @@ import type { ReactElement } from 'react'
 
 import { render, screen } from '@testing-library/react'
 import { getMockOptions } from '@ui-kit.ai/mocks'
-import { userEvent } from '@vitest/browser/context'
 import { expect, test } from 'vitest'
+import { userEvent } from 'vitest/browser'
 
 import { ColorField } from './color-field'
 import { ColorFieldGroup, ColorFieldGroupClearButton } from './color-field-group'
