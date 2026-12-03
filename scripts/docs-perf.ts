@@ -93,7 +93,7 @@ async function collectMetrics(options: Options): Promise<Metric[]> {
 
   if (!options.skipBuild) {
     const build = await measureBuild()
-    metrics.push({ label: 'production build (pnpm build:docs)', samples: [build / MS_PER_SECOND], unit: 's' })
+    metrics.push({ label: 'production build (next build)', samples: [build / MS_PER_SECOND], unit: 's' })
   }
 
   return metrics
@@ -162,11 +162,11 @@ async function main(): Promise<number> {
   }
 }
 
-/** Wall time of `pnpm build:docs`, in milliseconds. */
+/** Wall time of the docs app's `next build`, bypassing Turbo's cache. */
 async function measureBuild(): Promise<number> {
   const startedAt = performance.now()
-  // eslint-disable-next-line sonarjs/no-os-command-from-path -- the ticket measures `pnpm build:docs` itself
-  const child = spawn('pnpm', ['build:docs'], { cwd: REPO_ROOT, detached: true, stdio: 'ignore' })
+  // eslint-disable-next-line sonarjs/no-os-command-from-path -- pnpm runs the docs app's own build script
+  const child = spawn('pnpm', ['--filter', '@ui-kit.ai/docs', 'build'], { cwd: REPO_ROOT, detached: true, stdio: 'ignore' })
   const cleanup = () => {
     killGroup(child, 'SIGKILL')
   }
@@ -175,7 +175,7 @@ async function measureBuild(): Promise<number> {
   try {
     const code = await new Promise<null | number>((resolve) => child.once('exit', resolve))
 
-    if (code !== 0) throw new Error(`pnpm build:docs exited with ${String(code)}`)
+    if (code !== 0) throw new Error(`next build exited with ${String(code)}`)
 
     return performance.now() - startedAt
   } finally {

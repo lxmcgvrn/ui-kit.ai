@@ -1,6 +1,6 @@
 ---
 title: Check the docs site's speed against the baseline
-status: todo
+status: done
 priority: p1
 type: test
 size: s
@@ -23,11 +23,11 @@ Also check that editing a component file in `packages/components/src` hot-reload
 
 ## Acceptance criteria
 
-- [ ] `## After the move` has a table of all five metrics with the change from baseline.
-- [ ] Each metric is within 20% of its baseline, or the README explains the cause and the ticket is blocked.
-- [ ] An edit to a component source file shows on a docs page that renders it, with no restart.
-- [ ] `pnpm build` produces the same set of pages as before the move.
-- [ ] `pnpm check` passes.
+- [x] `## After the move` has a table of all five metrics with the change from baseline.
+- [x] Each metric is within 20% of its baseline, or the README explains the cause and the ticket is blocked.
+- [x] An edit to a component source file shows on a docs page that renders it, with no restart.
+- [x] `pnpm build` produces the same set of pages as before the move.
+- [x] `pnpm check` passes.
 
 ## Out of scope
 

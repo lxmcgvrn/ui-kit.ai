@@ -226,4 +226,16 @@ With it both spellings return 49. Other `props.ts` changes: `path.resolve('../..
 
 ## After the move
 
-Filled in by `monorepo-docs-perf-check`.
+Measured on 2026-12-03 at `55058f476` (the move), same machine, Node 22.14.0, nothing else running: four invocations of `pnpm exec tsx scripts/docs-perf.ts --runs 3`. The script now times the docs app's own `next build` (`pnpm --filter @ui-kit.ai/docs build`), the same command `build:docs` ran before the move: through Turbo, `pnpm build:docs` is a cache hit that answers in 0.2 s.
+
+| Metric                    | Baseline | After the move, four invocations | Change | Pass |
+| ------------------------- | -------- | -------------------------------- | ------ | ---- |
+| Cold start                | 3.0 s    | 3.4 s, 3.4 s, 3.4 s, 3.4 s       | +12%   | Yes  |
+| Warm page                 | 44 ms    | 43 ms, 43 ms, 43 ms, 44 ms       | -2%    | Yes  |
+| Edit to render, component | 114 ms   | 113 ms, 114 ms, 115 ms, 117 ms   | +1%    | Yes  |
+| Edit to render, docs page | 155 ms   | 214 ms, 167 ms, 167 ms, 173 ms   | +10%   | Yes  |
+| Production build (warm)   | 8.6 s    | 8.2 s (11.7 s on the first)      | -5%    | Yes  |
+
+- Changes compare the median of the four invocations with the baseline. The docs-page edit is the noisiest metric: its first invocation (+38%) ran straight after `pnpm install`, and the control in the spike measurements shows the machine itself drifting by a similar amount.
+- An edit to `packages/components/src/empty-state.tsx` showed on `/docs/components/empty-state` through Fast Refresh, with no restart and no full page reload.
+- `pnpm build` exports all 87 routes the docs had before the move, the same `page.mdx` and `page.tsx` set, plus the two 404 pages.
