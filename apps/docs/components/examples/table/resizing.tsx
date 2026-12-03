@@ -14,9 +14,11 @@ export default function TableResizing() {
     <Table aria-label='Stocks'>
       <TableHeader>
         <Column
+          allowsResizing
+          defaultWidth='1fr'
           id='id'
           isRowHeader
-          width='1fr'
+          minWidth={80}
         >
           Code
         </Column>

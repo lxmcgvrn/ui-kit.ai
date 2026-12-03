@@ -49,16 +49,15 @@ const columnWrapperStyles = tv({
 })
 
 const resizerStyles = tv({
-  // A wide hit area around a 1px line that shows on interaction.
+  // A wide hit area around a small, always-visible bar.
   base: [
-    'absolute inset-y-0 end-0 z-10',
-    'w-2',
+    'absolute inset-y-0 end-0',
+    'flex w-3 items-center justify-center',
     'touch-none',
     'resizable-left:cursor-w-resize resizable-right:cursor-e-resize cursor-col-resize',
-    'after:absolute after:inset-y-1 after:end-0 after:w-px',
-    'after:bg-transparent after:transition-colors',
+    'after:h-4 after:w-0.5 after:rounded-sm',
+    'after:bg-(--theme-default-border-default) after:transition-colors',
     'hover:after:bg-primary focus-visible:after:bg-primary resizing:after:bg-primary',
-    'resizing:after:w-0.5',
   ],
 })
 
@@ -305,10 +304,11 @@ export function Row<TColumn extends object>({ children, className, columns, id, 
       {allowsDragging && (
         <Cell
           alignment='center'
-          className='px-2'
+          className='cursor-grab px-2'
         >
+          {/* React Aria turns off pointer events on the button, so the row drives its styles. */}
           <Button
-            className='size-6 cursor-grab px-0'
+            className='text-lo-contrast/50 group-[:hover]/row:text-lo-contrast size-6 px-0'
             isIcon
             slot='drag'
             variant='tertiary'
