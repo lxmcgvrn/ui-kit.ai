@@ -3,8 +3,8 @@ import type { Intent as ThemeIntent } from '@ui-kit.ai/theme'
 import { getMockOptions } from '@ui-kit.ai/mocks'
 import { expect, expectTypeOf, test } from 'vitest'
 
-import type { Intent } from '../types/intent'
-import type { OptionsSchema } from '../types/options'
+import type { Intent } from '../components/lib/types/intent'
+import type { OptionsSchema } from '../components/lib/types/options'
 
 /* Compile-time guards between packages that must not depend on each other. */
 

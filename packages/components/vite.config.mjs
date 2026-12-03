@@ -14,7 +14,7 @@ const pkg = packageJson
 const external = [...Object.keys(pkg.dependencies ?? {}), ...Object.keys(pkg.peerDependencies ?? {})].map((name) => new RegExp(`^${name}`))
 
 /** Modules a server component can import and call. */
-const SERVER_MODULES = ['src/shiki/index.ts', 'src/shiki/highlight.tsx', 'src/split-lines.ts']
+const SERVER_MODULES = ['src/shiki/index.ts', 'src/shiki/lib/highlight.tsx', 'src/components/lib/split-lines.ts']
 
 /** Vite config for building the published library bundle. */
 export default defineConfig({
@@ -23,7 +23,7 @@ export default defineConfig({
     lib: {
       cssFileName: 'style',
       entry: [
-        path.resolve(root, 'src/index.ts'),
+        path.resolve(root, 'src/components/index.ts'),
         path.resolve(root, 'src/react-hook-form/index.ts'),
         path.resolve(root, 'src/shiki/index.ts'),
       ],
@@ -46,8 +46,7 @@ export default defineConfig({
     react(),
     dts({
       // `rollupTypes` rolls up one entry, leaving the subpath without types.
-      exclude: ['src/**/*.test.*', 'src/__tests__/**', 'src/test-helpers.ts'],
-      insertTypesEntry: true,
+      exclude: ['src/**/*.test.*', 'src/__tests__/**', 'src/components/lib/test-helpers.ts'],
       tsconfigPath: path.resolve(root, 'tsconfig.build.json'),
     }),
   ],

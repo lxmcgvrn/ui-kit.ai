@@ -1,6 +1,6 @@
 ---
 title: Group the components source by entry point, one folder per component
-status: todo
+status: done
 priority: p2
 type: refactor
 size: m
@@ -41,14 +41,14 @@ Read first:
 
 ## Acceptance criteria
 
-- [ ] `src/` holds `components/`, `shiki/`, `react-hook-form/`, `__tests__/` and `AGENTS.md`, and nothing else.
-- [ ] Every component that an entry exports lives at `src/<entry>/<name>/<name>.tsx`, with its tests beside it. Apart from `index.ts` (and the root's `index.css`), an entry's folder holds only component folders and `lib/`.
-- [ ] Nothing in `src/components/` imports from `src/shiki/` or `src/react-hook-form/`.
-- [ ] `git log --follow` on a moved file, such as `src/components/button/button.tsx`, shows its history from before the move.
-- [ ] Each entry exports the same names as before: compare the `Object.keys` of each entry's import from before and after the move.
-- [ ] The published specifiers are unchanged (`.`, `./shiki`, `./react-hook-form`, `./style.css`), and `pnpm smoke:pack` passes.
-- [ ] `pnpm check` and `pnpm build` pass, and a docs component page renders its props table under `pnpm dev`.
-- [ ] The three docs files above describe the layout and the `lib/` convention.
+- [x] `src/` holds `components/`, `shiki/`, `react-hook-form/`, `__tests__/` and `AGENTS.md`, and nothing else.
+- [x] Every component that an entry exports lives at `src/<entry>/<name>/<name>.tsx`, with its tests beside it. Apart from `index.ts` (and the root's `index.css`), an entry's folder holds only component folders and `lib/`.
+- [x] Nothing in `src/components/` imports from `src/shiki/` or `src/react-hook-form/`.
+- [x] `git log --follow` on a moved file, such as `src/components/button/button.tsx`, shows its history from before the move.
+- [x] Each entry exports the same names as before: compare the `Object.keys` of each entry's import from before and after the move.
+- [x] The published specifiers are unchanged (`.`, `./shiki`, `./react-hook-form`, `./style.css`), and `pnpm smoke:pack` passes.
+- [x] `pnpm check` and `pnpm build` pass, and a docs component page renders its props table under `pnpm dev`.
+- [x] The three docs files above describe the layout and the `lib/` convention.
 
 ## Out of scope
 

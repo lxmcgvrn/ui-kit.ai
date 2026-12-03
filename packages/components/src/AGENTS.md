@@ -1,3 +1,11 @@
+# Layout
+
+- `src/` has one folder per entry point, each treated as a sub package: `components/` (the root entry, `.`, with `index.ts` and `index.css`), `shiki/` (`./shiki`) and `react-hook-form/` (`./react-hook-form`). `__tests__/` holds the legacy jsdom suites, and nothing else sits beside these.
+- Every component has a folder in its entry, named after it, with the module and its test: `components/button/button.tsx`, `components/button/button.test.tsx`. The entry's `index.ts` exports from these paths. Never add an `index.ts` to a component folder.
+- Supporting code goes in `lib/`. Code for one component sits in that component's `lib/`, such as `components/pagination/lib/get-page-items.ts`. Code shared by several components sits in its entry's `lib/`: `components/lib/` (with `hooks/`, `styles/` and `types/`), `shiki/lib/` and `react-hook-form/lib/`.
+- A sub package may import from `components/`. `components/` never imports from `shiki/` or `react-hook-form/`, tests included. Code that both need, such as `code-highlighter.ts`, lives in `components/lib/`.
+- Move files with `git mv`, so history follows them.
+
 # Transitions
 
 - For enter/exit and movement transitions, use `ease-out-expo` and `duration-500` unless there is a reason not to. The curve ramps up so steeply that 500ms is perceived as closer to 200-300ms.

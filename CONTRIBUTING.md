@@ -45,8 +45,16 @@ How the packages relate:
 - ESLint and Prettier run once from the root. `tsconfig.base.json` holds the shared compiler
   options, and each package's `tsconfig.json` extends it.
 
-Inside the library, each component is a file, `packages/components/src/<component>.tsx`, with its
-test beside it. `hooks` and `types` are shared across components.
+Inside the library, `packages/components/src` has one folder per entry point, each treated as a
+sub package: `components/` (the root entry, `.`, and `./style.css`), `shiki/` and
+`react-hook-form/`. Each entry has an `index.ts` and one folder per component, such as
+`components/button/button.tsx`, with its test beside it. There is no `index.ts` per component.
+
+Supporting code goes in `lib/`. Code for one component sits in that component's folder, such as
+`components/pagination/lib/get-page-items.ts`. Code shared by several components sits in its
+entry's `lib/`: `components/lib/` keeps `hooks/`, `styles/` and `types/`, and `shiki/lib/` holds
+`highlight.tsx`. A sub package may import from `components/`, and `components/` never imports from
+a sub package. The legacy suites stay in `src/__tests__/`.
 
 The demo API is described once, in `packages/mocks/openapi.yaml`. The mocks package's `gen` task
 generates its types, a fetch SDK, Zod schemas and React Query options from it with Hey API, into the
@@ -112,10 +120,10 @@ so ESLint can type-check it. A tool that looks for repo files finds the root by 
 
 ## Adding a component to the docs
 
-A page's MDX and its demos both live in the docs app; only the component source lives in the
-library.
+A page's MDX lives in the docs app, its demos in `packages/examples`, and the component source in
+the library.
 
-1. Export a `<Component>Props` **interface** from `packages/components/src/<component>.tsx`,
+1. Export a `<Component>Props` **interface** from `packages/components/src/components/<component>/<component>.tsx`,
    declared directly above the component, with a doc comment on every member. That is what the
    props table is generated from. Prefer `interface X extends Y {}` over a type alias, and give any
    generic parameter a default (`<T extends object = object>`) so it can be resolved by bare name.
@@ -128,7 +136,7 @@ library.
    `<ComponentPreview name='<component>/<variant>'>`, where `name` is the demo's path under
    `packages/examples/src`, without the extension.
 5. Render the props table with
-   `<PropsTable name='<Component>Props' path='../../packages/components/src/<component>.tsx' />`.
+   `<PropsTable name='<Component>Props' path='../../packages/components/src/components/<component>/<component>.tsx' />`.
    That path resolves from `apps/docs`, so it points at the library source. It lists props declared
    in the library or React Aria; inherited React DOM attributes stay on the type but out of the
    docs.

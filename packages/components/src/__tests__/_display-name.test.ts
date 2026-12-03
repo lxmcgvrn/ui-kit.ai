@@ -4,18 +4,30 @@ import { describe, expect, test } from 'vitest'
 
 const srcDir = path.join(__dirname, '..')
 
-/** Folders whose `.tsx` files are component modules. */
-const componentDirs = [srcDir, path.join(srcDir, 'react-hook-form')]
+/** The entries with component folders. */
+const componentEntryDirs = [path.join(srcDir, 'components'), path.join(srcDir, 'react-hook-form')]
 
-const componentEntries = componentDirs.flatMap((componentsDir) =>
+/** Each component's module, and the `.tsx` modules in `lib/`. */
+const componentFiles = componentEntryDirs.flatMap((entryDir) =>
   fs
-    .readdirSync(componentsDir, { withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name.endsWith('.tsx') && !entry.name.endsWith('.test.tsx'))
-    .map((entry) => ({
-      dir: path.relative(srcDir, path.join(componentsDir, path.basename(entry.name, '.tsx'))),
-      file: path.join(componentsDir, entry.name),
-    }))
+    .readdirSync(entryDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .flatMap((entry) => {
+      const folder = path.join(entryDir, entry.name)
+      if (entry.name === 'lib') {
+        return fs
+          .readdirSync(folder)
+          .filter((name) => name.endsWith('.tsx') && !name.endsWith('.test.tsx'))
+          .map((name) => path.join(folder, name))
+      }
+      return [path.join(folder, `${entry.name}.tsx`)]
+    })
 )
+
+const componentEntries = componentFiles.map((file) => ({
+  dir: path.relative(srcDir, file.replace(/\.tsx$/, '')),
+  file,
+}))
 
 describe('Named exports should have displayName', async () => {
   for (const { dir, file } of componentEntries) {

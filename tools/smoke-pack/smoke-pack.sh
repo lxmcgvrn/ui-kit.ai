@@ -25,8 +25,8 @@ done
 PKG_DIR="$ROOT/packages/components"
 PKG_NAME="$(node -p "require('$PKG_DIR/package.json').name")"
 
-if [ ! -f "$PKG_DIR/dist/index.js" ]; then
-    echo "smoke:pack: dist/index.js is missing — run 'pnpm build:lib' first." >&2
+if [ ! -f "$PKG_DIR/dist/components/index.js" ]; then
+    echo "smoke:pack: dist/components/index.js is missing — run 'pnpm build:lib' first." >&2
     exit 1
 fi
 
@@ -73,7 +73,7 @@ npm install --no-audit --no-fund --loglevel=error "$TARBALL" >/dev/null
 
 INSTALLED="$CONSUMER/node_modules/$PKG_NAME"
 
-for file in "dist/index.js" "dist/index.d.ts" "dist/react-hook-form/index.js" "dist/react-hook-form/index.d.ts" "dist/style.css" "package.json"; do
+for file in "dist/components/index.js" "dist/components/index.d.ts" "dist/react-hook-form/index.js" "dist/react-hook-form/index.d.ts" "dist/style.css" "package.json"; do
     if [ ! -f "$INSTALLED/$file" ]; then
         echo "smoke:pack: '$file' is missing from the installed package." >&2
         exit 1
@@ -115,7 +115,7 @@ if grep -rl "react-hook-form" "$INSTALLED/dist" | grep -v "^$INSTALLED/dist/reac
 fi
 
 # The subpath resolves to its own files, with no copy of a base component.
-if ls "$INSTALLED/dist/react-hook-form" | grep -Eq '^(input|text-field|select|button)\.'; then
+if ls "$INSTALLED/dist/react-hook-form" | grep -Eq '^(input|text-field|select|button)(\.|$)'; then
     echo "smoke:pack: dist/react-hook-form carries its own copy of a base component." >&2
     exit 1
 fi

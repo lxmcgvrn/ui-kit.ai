@@ -2,16 +2,22 @@ import fs from 'fs'
 import path from 'path'
 import { describe, expect, test } from 'vitest'
 
-const componentsDir = path.join(__dirname, '..')
+const componentsDir = path.join(__dirname, '..', 'components')
 
-/** Component modules are the top-level `.tsx` files. */
+/** Each component's module, and the `.tsx` modules in `lib/`. */
 const componentEntries = fs
   .readdirSync(componentsDir, { withFileTypes: true })
-  .filter((entry) => entry.isFile() && entry.name.endsWith('.tsx') && !entry.name.endsWith('.test.tsx'))
-  .map((entry) => ({
-    dir: path.basename(entry.name, '.tsx'),
-    file: path.join(componentsDir, entry.name),
-  }))
+  .filter((entry) => entry.isDirectory())
+  .flatMap((entry) => {
+    const folder = path.join(componentsDir, entry.name)
+    if (entry.name === 'lib') {
+      return fs
+        .readdirSync(folder)
+        .filter((name) => name.endsWith('.tsx') && !name.endsWith('.test.tsx'))
+        .map((name) => ({ dir: path.basename(name, '.tsx'), file: path.join(folder, name) }))
+    }
+    return [{ dir: entry.name, file: path.join(folder, `${entry.name}.tsx`) }]
+  })
 
 describe.skip('JSDoc comments for named exports', async () => {
   for (const { dir, file } of componentEntries) {
