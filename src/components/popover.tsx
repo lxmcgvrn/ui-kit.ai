@@ -31,7 +31,7 @@ const popoverStyles = tv({
     'placement-bottom:[--origin-y:calc(var(--spacing)_*_-1)]',
     'placement-left:[--origin-x:var(--spacing)]',
     // transition
-    'ease-out-expo transition-all duration-500 will-change-transform',
+    'ease-out-expo transition-[opacity,translate] duration-500 will-change-transform',
     'entering:opacity-0 entering:translate-y-(--origin-y) entering:translate-x-(--origin-x)',
     'exiting:opacity-0 exiting:translate-y-(--origin-y) exiting:translate-x-(--origin-x)',
     'exiting:pointer-events-none', // keeps content behind interactive during exit

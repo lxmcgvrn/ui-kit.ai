@@ -23,7 +23,7 @@ export type SwitchProps = Omit<RACSwitchProps, 'children'> & {
   )
 
 const switchContainerStyles = tv({
-  base: ['flex gap-3', 'items-center', '-mx-1 px-1', 'rounded-sm transition', 'group', 'hover:cursor-pointer disabled:cursor-not-allowed'],
+  base: ['flex gap-3', 'items-center', '-mx-1 px-1', 'rounded-sm', 'group', 'hover:cursor-pointer disabled:cursor-not-allowed'],
   variants: {
     isInvalid: {
       true: 'error',

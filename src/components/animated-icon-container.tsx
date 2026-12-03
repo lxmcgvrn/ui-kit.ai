@@ -12,7 +12,7 @@ const iconSlotStyles = tv({
   base: [
     'col-start-1 row-start-1',
     // transition
-    'ease-out-expo transition-all duration-750',
+    'ease-out-expo transition-[scale,opacity,filter] duration-750',
     'data-swapped:starting:scale-50 data-swapped:starting:opacity-0 data-swapped:starting:blur-[1px]',
     'exiting:delay-0 exiting:scale-50 exiting:opacity-0 exiting:blur-[1px]',
     'motion-reduce:transition-none',

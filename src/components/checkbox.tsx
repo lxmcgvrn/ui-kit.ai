@@ -26,7 +26,7 @@ const checkboxContainerStyles = tv({
     'flex gap-3',
     'items-center',
     '-mx-1 px-1',
-    'rounded-sm transition',
+    'rounded-sm',
     'group',
     '[[role=group]_&]:mb-1',
     '[[role=group]_&]:last-of-type:mb-2',

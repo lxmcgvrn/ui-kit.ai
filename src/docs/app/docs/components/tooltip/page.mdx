@@ -39,6 +39,14 @@ window edge.
   <TooltipPlacement />
 </ComponentPreview>
 
+## Moving between tooltips
+
+A tooltip that opens right after a nearby one, as you move across a row of buttons, appears faster
+and slides in from the side the last one was on, while the old one slides out toward it. They move
+along the line between the two triggers, so a row slides sideways and a column slides up or down,
+whatever the placement. Triggers more than about 120px apart, or a pause of half a second, start
+fresh. Try it across the placements above.
+
 ## Props
 
 <PropsTable

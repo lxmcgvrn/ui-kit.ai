@@ -45,7 +45,7 @@ const radioContainerStyles = tv({
     'flex gap-3',
     'items-center',
     '-mx-1 px-1',
-    'rounded-sm transition',
+    'rounded-sm',
     'group',
     '[[role=radiogroup]_&]:mb-1',
     '[[role=radiogroup]_&]:last-of-type:mb-2',

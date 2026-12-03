@@ -1,7 +1,7 @@
 import type { TooltipProps as RACTooltipProps, TooltipTriggerComponentProps as RACTooltipTriggerProps } from 'react-aria-components'
 
 import { LucideInfo } from 'lucide-react'
-import { type ForwardedRef } from 'react'
+import { type ForwardedRef, useRef } from 'react'
 import {
   composeRenderProps,
   OverlayArrow as RACOverlayArrow,
@@ -12,6 +12,7 @@ import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
 import { Button, type ButtonProps } from './button'
+import { useTooltipHandoff } from './hooks/use-tooltip-handoff'
 
 export interface TooltipInfoButtonProps extends Omit<ButtonProps, 'children' | 'isIcon' | 'variant'> {
   /** A ref forwarded to the underlying `&lt;button />` element. */
@@ -27,32 +28,51 @@ export interface TooltipTriggerProps extends RACTooltipTriggerProps {
   delay?: number
 }
 
+const tooltipTextStyles = tv({
+  base: [
+    'inline-flex items-center gap-1',
+    // transition: on a hand-off the text leans back a third of the slide
+    'ease-out-expo transition-transform duration-500 group-data-handoff:duration-200',
+    'group-entering:transition-none', // note: else it plays into the entering state and reverses
+    `group-entering:group-data-handoff:translate-x-[calc(var(--handoff-x)*-1/3)]
+    group-entering:group-data-handoff:translate-y-[calc(var(--handoff-y)*-1/3)]`,
+    `group-exiting:group-data-slide-out:translate-x-[calc(var(--exit-x)*-1/3)]
+    group-exiting:group-data-slide-out:translate-y-[calc(var(--exit-y)*-1/3)]`,
+  ],
+})
+
 const tooltipStyles = tv({
   base: [
-    [
-      'inline-flex items-center gap-1',
-      'px-2 py-1',
-      'text-sm',
-      'bg-[var(--theme-default-text-hi-contrast)] text-[var(--theme-default-bg-base-raised)]',
-      'group rounded-sm drop-shadow-sm',
-      // transform baseline for transitions
-      'translate-x-0 translate-y-0 [--origin-x:0] [--origin-y:0]',
-      // placement
-      'placement-top:[--origin-y:var(--spacing)]',
-      'placement-right:[--origin-x:calc(var(--spacing)_*_-1)]',
-      'placement-bottom:[--origin-y:calc(var(--spacing)_*_-1)]',
-      'placement-left:[--origin-x:var(--spacing)]',
-      // transition
-      'ease-out-expo transition-all duration-500 will-change-transform',
-      'entering:opacity-0 entering:translate-y-(--origin-y) entering:translate-x-(--origin-x)',
-      'exiting:opacity-0 exiting:translate-y-(--origin-y) exiting:translate-x-(--origin-x)',
-      'exiting:pointer-events-none', // keeps content behind interactive during exit
-    ],
+    'inline-flex items-center gap-1',
+    'px-2 py-1',
+    'text-sm',
+    'bg-[var(--theme-default-text-hi-contrast)] text-[var(--theme-default-bg-base-raised)]',
+    'group rounded-sm drop-shadow-sm',
+    // baseline for transitions
+    'translate-x-0 translate-y-0 blur-[0px] [--origin-x:0px] [--origin-y:0px]', // note: a base blur lets the filter animate beside the drop shadow
+    // placement
+    'placement-top:[--origin-y:var(--spacing)]',
+    'placement-right:[--origin-x:calc(var(--spacing)_*_-1)]',
+    'placement-bottom:[--origin-y:calc(var(--spacing)_*_-1)]',
+    'placement-left:[--origin-x:var(--spacing)]',
+    // transition
+    'ease-out-expo transition-[opacity,filter,translate,transform] duration-500 will-change-transform',
+    'data-handoff:duration-200',
+    // note: a hand-off slides along one axis, so it drops the placement offset
+    `entering:opacity-0 entering:blur-[1px] entering:translate-y-(--origin-y) entering:translate-x-(--origin-x)
+    entering:data-handoff:translate-x-(--handoff-x) entering:data-handoff:translate-y-(--handoff-y)`,
+    // note: a changed end value cancels RAC's awaited exit, so the slide sets once
+    `exiting:opacity-0 exiting:blur-[1px] exiting:translate-y-(--origin-y) exiting:translate-x-(--origin-x)
+    exiting:data-slide-out:[transform:translate(calc(var(--exit-x)_-_var(--origin-x)),calc(var(--exit-y)_-_var(--origin-y)))]`,
+    'exiting:pointer-events-none', // keeps content behind interactive during exit
   ],
 })
 
 /** A tooltip displays a description of an element on hover or focus. */
 export function Tooltip({ children, ...props }: TooltipProps) {
+  const tooltipRef = useRef<HTMLDivElement>(null)
+  useTooltipHandoff(tooltipRef)
+
   return (
     <RACTooltip
       {...props}
@@ -63,6 +83,7 @@ export function Tooltip({ children, ...props }: TooltipProps) {
         })
       )}
       offset={10}
+      ref={tooltipRef}
     >
       <RACOverlayArrow>
         <svg
@@ -76,7 +97,7 @@ export function Tooltip({ children, ...props }: TooltipProps) {
         </svg>
       </RACOverlayArrow>
 
-      {children}
+      <span className={tooltipTextStyles()}>{children}</span>
     </RACTooltip>
   )
 }

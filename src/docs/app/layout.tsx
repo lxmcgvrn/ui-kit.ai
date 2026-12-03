@@ -30,7 +30,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       // next-themes sets the theme class before React hydrates.
       suppressHydrationWarning
     >
-      <body className='relative flex min-h-screen flex-col antialiased'>
+      <body className='flex min-h-screen flex-col antialiased'>
         <ThemeProvider
           attribute='class'
           disableTransitionOnChange
