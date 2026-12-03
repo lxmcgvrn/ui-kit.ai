@@ -1,6 +1,6 @@
 ---
 title: Wire the table pagination example to the mock API
-status: todo
+status: done
 priority: p2
 type: docs
 size: s
@@ -22,11 +22,11 @@ Read `backlog/table/README.md`, `apps/docs/AGENTS.md` for the docs rules, the `t
 
 ## Acceptance criteria
 
-- [ ] The example imports `Pagination` parts from `@ui-kit.ai/components` and builds no pagination buttons by hand: `grep -n "LucideChevron" apps/docs/components/examples/table/pagination.tsx` finds nothing.
-- [ ] The example fetches from `/stocks`, and the table page marks its preview `mocks`.
-- [ ] The table page links to the `pagination` page.
-- [ ] The example's source appears in the built docs HTML (`apps/docs/out/docs/components/table.html`).
-- [ ] `pnpm check` and `pnpm build` pass.
+- [x] The example imports `Pagination` parts from `@ui-kit.ai/components` and builds no pagination buttons by hand: `grep -n "LucideChevron" apps/docs/components/examples/table/pagination.tsx` finds nothing.
+- [x] The example fetches from `/stocks`, and the table page marks its preview `mocks`.
+- [x] The table page links to the `pagination` page.
+- [x] The example's source appears in the built docs HTML (`apps/docs/out/docs/components/table.html`).
+- [x] `pnpm check` and `pnpm build` pass.
 
 ## Out of scope
 

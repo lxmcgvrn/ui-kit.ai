@@ -92,12 +92,26 @@ or Escape to cancel.
 
 ## Pagination
 
-The table does not paginate itself. Compose the controls you need underneath it — here a row
-count, a set of page `Button` elements, and a `Select` for the page size.
+The table does not paginate itself, and neither does the data: paging is a server concern, so the
+table shows the rows of one page and `Pagination` sits underneath it. This example holds `page`
+and `pageSize` in state and requests `/stocks` with both. The `total` comes from the response's
+`meta`, and `Pagination` works out the pages and the summary from it.
 
-<ComponentPreview name='table/pagination'>
+While a page loads, the table shows rows of `Cell` with `showSkeleton`, as many as the page will
+have, so the table keeps its height. The last known `total` stays in place meanwhile, and before the
+first response, when there is no total yet, the summary reads "Loading…" and the page size is
+disabled. An `AbortController` drops the response to a request the user has since replaced, so a
+stale response can't overwrite a newer one.
+
+<ComponentPreview
+  mocks
+  name='table/pagination'
+>
   <TablePagination />
 </ComponentPreview>
+
+See [Pagination](/docs/components/pagination) for the other compositions: previous and next only,
+first and last, and a fixed page size.
 
 ## Props
 
