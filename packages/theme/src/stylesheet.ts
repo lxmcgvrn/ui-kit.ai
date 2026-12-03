@@ -103,9 +103,6 @@ const SURFACE_PRIMARY: Block = {
   textShadow: 'var(--depth-text-shadow)',
 }
 
-/** Which intent paints `--color-syntax-1` through `--color-syntax-4`. */
-export const SYNTAX_INTENTS: readonly Intent[] = ['info', 'default', 'error', 'success']
-
 /** The whole stylesheet: theme tokens, the radius scale, and the intent utilities. */
 export function generateTheme(input: ThemeInput): GeneratedTheme {
   const theme = resolveTheme(input)
@@ -169,14 +166,6 @@ function remapUtility(intent: Intent): string {
   return utility(intent, varBlock(swaps))
 }
 
-function syntaxVars(palettes: Palettes): Block {
-  return varBlock(
-    SYNTAX_INTENTS.map(
-      (intent, index): VarEntry => [`--color-syntax-${String(index + 1)}`, lightDark(palettes[intent], 'text-lo-contrast')]
-    )
-  )
-}
-
 function themeBlock(theme: ResolvedTheme, palettes: Palettes): Block {
   return {
     // Drops Tailwind's own palette, leaving the theme tokens to stand alone.
@@ -184,7 +173,6 @@ function themeBlock(theme: ResolvedTheme, palettes: Palettes): Block {
     ...radiusVars(theme.radius),
     ...depthVars(theme.depth),
     ...tokenVars(palettes),
-    ...syntaxVars(palettes),
   }
 }
 

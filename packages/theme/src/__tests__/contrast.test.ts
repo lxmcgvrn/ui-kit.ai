@@ -9,7 +9,6 @@ import { apcaLc } from '../apca'
 import { APCA_TIERS, compromiseLc, CONTRAST_POLICY } from '../contrast'
 import { DEFAULT_SETTING, DEFAULT_THEME, generateTheme, INTENTS, PRESETS, THEME_SETTINGS, TOKENS } from '../index'
 import { intentPalettes, LC_SLACK, resolveTheme, SCHEMES } from '../palette'
-import { SYNTAX_INTENTS } from '../stylesheet'
 
 /** A mid-tone tan fill: no lightness left for the accent to run to. */
 const UNREACHABLE_SEED = '#B89A80'
@@ -22,8 +21,8 @@ const SOLVED_TOKENS = [...new Set(CONTRAST_POLICY.map(({ foreground }) => foregr
 
 const toOklch = converter('oklch')
 
-/** Every token of every intent, plus the syntax colors. */
-const EXPECTED_VAR_COUNT = INTENTS.length * TOKENS.length + SYNTAX_INTENTS.length
+/** Every token of every intent. */
+const EXPECTED_VAR_COUNT = INTENTS.length * TOKENS.length
 
 /** Each knob swept against the other's default — a cross-product buys nothing. */
 const SETTINGS = [
