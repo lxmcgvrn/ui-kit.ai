@@ -58,6 +58,21 @@ test('dragging the thumb scrolls the content', async () => {
   dropTarget.remove()
 })
 
+test('scrolling to the end moves the thumb to the end of its track', async () => {
+  const area = renderArea()
+  await waitFor(() => {
+    expect(findThumb(area)).not.toBeNull()
+  })
+  const thumb = getThumb(area)
+  const trackEnd = (thumb.parentElement ?? thumb).getBoundingClientRect().bottom
+
+  area.scrollTop = area.scrollHeight
+
+  await waitFor(() => {
+    expect(thumb.getBoundingClientRect().bottom).toBeCloseTo(trackEnd, 0)
+  })
+})
+
 test('arrow keys scroll a focused area that has no focusable content', async () => {
   const area = renderArea()
 
