@@ -1,6 +1,6 @@
 ---
 title: Wire up and document table sorting
-status: todo
+status: done
 priority: p2
 type: feat
 size: s
@@ -22,11 +22,11 @@ Read `backlog/table/README.md`, then `Column` and `ColumnSortControl` in `table.
 
 ## Acceptance criteria
 
-- [ ] A test presses a sortable header and sees `onSortChange` called with ascending, then descending on a second press.
-- [ ] A test does the same with the Enter key on a focused header.
-- [ ] A test shows that a column without `allowsSorting` does not call `onSortChange`.
-- [ ] The sorting example's source appears in the built docs HTML (`apps/docs/out/docs/components/table.html`).
-- [ ] `pnpm check` and `pnpm build` pass.
+- [x] A test presses a sortable header and sees `onSortChange` called with ascending, then descending on a second press.
+- [x] A test does the same with the Enter key on a focused header.
+- [x] A test shows that a column without `allowsSorting` does not call `onSortChange`.
+- [x] The sorting example's source appears in the built docs HTML (`apps/docs/out/docs/components/table.html`).
+- [x] `pnpm check` and `pnpm build` pass.
 
 ## Out of scope
 

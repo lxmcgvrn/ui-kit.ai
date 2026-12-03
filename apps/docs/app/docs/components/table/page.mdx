@@ -5,6 +5,7 @@ description: Displays data in rows and columns, with keyboard navigation, select
 
 import TableDefault from '#components/examples/table/default'
 import TablePagination from '#components/examples/table/pagination'
+import TableSorting from '#components/examples/table/sorting'
 import TableWithCard from '#components/examples/table/with-card'
 
 <ComponentPreview name='table/default'>
@@ -30,6 +31,27 @@ Wrap the table in a `Card` to give it a border and a raised surface.
 
 <ComponentPreview name='table/with-card'>
   <TableWithCard />
+</ComponentPreview>
+
+## Sorting
+
+Mark a `Column` with `allowsSorting` and give it an `id` that names the field it sorts by. The
+table doesn't sort rows itself: it reports the user's choice through `onSortChange`, and you
+hold the `sortDescriptor` in state and hand it back. Pressing a header, or pressing Enter on a
+focused one, sorts ascending first and descending on the next press, and the header's `aria-sort`
+follows.
+
+Because the app owns the order, sorting fits data that a server sorts. This example keeps the
+`sortDescriptor` in state, requests `/stocks` with `sort` and `direction`, and shows rows of
+`Cell` with `showSkeleton` while the request is in flight. An `AbortController` drops the
+response to a request the user has since replaced, so a slow, stale response can't overwrite a
+newer one.
+
+<ComponentPreview
+  mocks
+  name='table/sorting'
+>
+  <TableSorting />
 </ComponentPreview>
 
 ## Pagination
