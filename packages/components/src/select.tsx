@@ -70,7 +70,7 @@ export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listb
           <Popover className='min-w-(--trigger-width)'>
             <ScrollArea className='max-h-[inherit] [clip-path:inset(0_0_0_0_round_.25rem)]'>
               <RACListBox<T>
-                className='p-1 outline-none'
+                className='p-1'
                 items={items}
               >
                 {(props) => (

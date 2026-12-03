@@ -110,7 +110,7 @@ const tabStyles = tv({
     variant: {
       // The active tab wears the page color, back through the raised track.
       segmented: [
-        '!outline-offset-0',
+        'outline-offset-0',
         'rounded-sm border border-transparent',
         'transition-colors',
         // hover
@@ -122,7 +122,7 @@ const tabStyles = tv({
         'selected:border-default',
       ],
       underline: [
-        '!-outline-offset-4',
+        '-outline-offset-4',
         // selected
         'selected:border-[var(--theme-default-bg-primary)]',
         // horizontal
@@ -164,7 +164,7 @@ export function TabPanel(props: TabPanelProps) {
   return (
     <RACTabPanel
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge('flex-1 outline-0', className))}
+      className={composeRenderProps(props.className, (className) => twMerge('flex-1', className))}
     />
   )
 }

@@ -28,7 +28,7 @@ export function Tree<T extends object>({ className, expandIconPosition = 'left',
     <RACTree
       {...props}
       {...{ 'data-expand-icon-position': expandIconPosition }}
-      className={composeRenderProps(className, (className) => twMerge('flex flex-col gap-0.5 outline-0', className))}
+      className={composeRenderProps(className, (className) => twMerge('flex flex-col gap-0.5', className))}
     />
   )
 }

@@ -14,7 +14,7 @@ export function GridList<T extends object>({ className, ...props }: GridListProp
   return (
     <RACGridList
       {...props}
-      className={composeRenderProps(className, (className) => twMerge('flex flex-col gap-0.5 outline-0', className))}
+      className={composeRenderProps(className, (className) => twMerge('flex flex-col gap-0.5', className))}
     />
   )
 }

@@ -1,7 +1,6 @@
 import type { ListBoxProps as RACListBoxProps } from 'react-aria-components'
 
-import { composeRenderProps, ListBox as RACListBox } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
+import { ListBox as RACListBox } from 'react-aria-components'
 
 import type { OptionsSchema } from './types/options'
 
@@ -19,10 +18,7 @@ export function ListBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'list
   ...props
 }: ListBoxProps<T>) {
   return (
-    <RACListBox
-      {...props}
-      className={composeRenderProps(props.className, (className) => twMerge('outline-0', className))}
-    >
+    <RACListBox {...props}>
       {(props) => (
         <OptionRenderer
           {...props}

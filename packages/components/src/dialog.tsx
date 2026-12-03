@@ -55,7 +55,7 @@ const dialogStyles = tv({
     'group/dialog',
     'flex flex-col',
     'md:shadow-2xl',
-    '!outline-0',
+    'outline-0',
     'relative',
     'text-left',
     'bg-base',

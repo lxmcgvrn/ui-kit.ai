@@ -58,45 +58,50 @@
 }
 
 /*
- * Suppress the user-agent focus ring so the one below is the only ring that
- * ever shows. Both selectors are weak on purpose (specificity 0-0-0 and 0-1-0),
- * so a consuming app's own focus styles still win.
+ * Focus rings. They sit in the base layer so any utility overrides them, e.g.
+ * `-outline-offset-2` to inset a ring that its container would clip.
  */
-* {
-  outline-color: transparent;
-  outline-width: 0;
-}
+@layer base {
+  /*
+   * Suppress the user-agent focus ring so the one below is the only ring that
+   * ever shows.
+   */
+  * {
+    outline-color: transparent;
+    outline-width: 0;
+  }
 
-:focus,
-[data-focus] {
-  outline: 0;
-}
+  :focus,
+  [data-focus] {
+    outline: 0;
+  }
 
-/*
-Apply a consistent focus ring to any focus-visible element,
-and to any focus-within element that has a focus-visible child.
-*/
-[data-focus-visible]:not(:is([aria-autocomplete='list'], [role='menuitem'], [role='listitem'])),
-[data-focus-within]:has([data-focus-visible]),
-[data-scroll-area]:focus-visible {
-  outline: 2px solid;
-  outline-color: var(--theme-default-bg-primary-hover);
-  outline-offset: 2px;
-}
+  /*
+  Apply a consistent focus ring to any focus-visible element,
+  and to any focus-within element that has a focus-visible child.
+  */
+  [data-focus-visible]:not(:is([aria-autocomplete='list'], [role='menuitem'], [role='listitem'])),
+  [data-focus-within]:has([data-focus-visible]),
+  [data-scroll-area]:focus-visible {
+    outline: 2px solid;
+    outline-color: var(--theme-default-bg-primary-hover);
+    outline-offset: 2px;
+  }
 
-/*
- * One ring per focus. A focused element inside a focus-tracking container
- * defers its ring to the container; everything inside a `FieldGroup` defers to
- * the group, and wrappers around a group defer down to it; a wrapper that only
- * mirrors focus-visible state defers to the focused element inside it. These
- * sit below the ring rules so they win at equal specificity, with the group
- * exempted throughout so nothing swallows its ring.
- */
-[data-focus-within] [data-focus-visible]:not([data-field-group]),
-[data-field-group] :is([data-focus-visible], [data-focus-within]),
-[data-focus-within]:has([data-field-group]),
-[data-focus-visible]:not([data-field-group], [data-focus-within]):has([data-focus-visible]) {
-  outline: 0;
+  /*
+   * One ring per focus. A focused element inside a focus-tracking container
+   * defers its ring to the container; everything inside a `FieldGroup` defers to
+   * the group, and wrappers around a group defer down to it; a wrapper that only
+   * mirrors focus-visible state defers to the focused element inside it. These
+   * sit below the ring rules so they win at equal specificity, with the group
+   * exempted throughout so nothing swallows its ring.
+   */
+  [data-focus-within] [data-focus-visible]:not([data-field-group]),
+  [data-field-group] :is([data-focus-visible], [data-focus-within]),
+  [data-focus-within]:has([data-field-group]),
+  [data-focus-visible]:not([data-field-group], [data-focus-within]):has([data-focus-visible]) {
+    outline: 0;
+  }
 }
 
 /* Hide the user agent default clear button on search inputs — `SearchField`

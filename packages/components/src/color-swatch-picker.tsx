@@ -14,7 +14,7 @@ import { tv } from 'tailwind-variants'
 import { ColorSwatch } from './color-swatch'
 
 const pickerStyles = tv({
-  base: ['flex gap-2', 'outline-0'],
+  base: 'flex gap-2',
   variants: {
     layout: {
       grid: 'flex-row flex-wrap items-center',

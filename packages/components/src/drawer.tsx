@@ -47,7 +47,7 @@ const panelStyles = tv({
 })
 
 const dialogStyles = tv({
-  base: ['group/drawer', 'flex h-full flex-col', 'text-left', '!outline-0'],
+  base: ['group/drawer', 'flex h-full flex-col', 'text-left', 'outline-0'],
 })
 
 export interface DrawerProps

@@ -20,7 +20,7 @@ export function Menu<T extends OptionsSchema<'menu'>>({ showCheckmarkOnSelected 
     <ScrollArea className='max-h-[inherit] [clip-path:inset(0_0_0_0_round_.25rem)]'>
       <RACMenu
         {...props}
-        className={composeRenderProps(props.className, (className) => twMerge('p-1 outline-0', className))}
+        className={composeRenderProps(props.className, (className) => twMerge('p-1', className))}
       >
         {(renderProps) => (
           <OptionRenderer<'menu'>

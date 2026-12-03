@@ -8,7 +8,7 @@ export const collectionRowStyles = tv({
     'text-hi-contrast text-sm',
     'cursor-default select-none',
     'rounded-sm px-2 py-1',
-    'outline-0 -outline-offset-2',
+    '-outline-offset-2',
     'transition-colors',
     'forced-color-adjust-none',
     // disabled

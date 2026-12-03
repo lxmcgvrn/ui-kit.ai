@@ -374,10 +374,7 @@ export function Table({ className, dragAndDropHooks, isCompact, onResize, onResi
         <RACTable
           {...props}
           className={(rp) =>
-            twMerge(
-              'group/table w-full border-separate border-spacing-0 focus:outline-0',
-              typeof className === 'function' ? className(rp) : className
-            )
+            twMerge('group/table w-full border-separate border-spacing-0', typeof className === 'function' ? className(rp) : className)
           }
           data-compact={isCompact}
           dragAndDropHooks={styledHooks}

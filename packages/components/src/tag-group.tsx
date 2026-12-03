@@ -24,7 +24,6 @@ const tagGroupItemStyles = tv({
     'bg-tint/80 border-field text-lo-contrast',
     'cursor-default select-none',
     'transition-colors',
-    'outline outline-0',
     '[&_svg]:shrink-0 [:where(&)_svg]:size-3',
     // padding
     'px-3 py-1.5',
@@ -76,7 +75,7 @@ export function TagList<T extends object>({ className, ...props }: TagListProps<
     <RACTagList
       {...props}
       className={composeRenderProps(className, (className) =>
-        twMerge('flex flex-wrap items-center gap-1.5 outline-0', 'empty:text-lo-contrast empty:text-sm', className)
+        twMerge('flex flex-wrap items-center gap-1.5', 'empty:text-lo-contrast empty:text-sm', className)
       )}
     />
   )

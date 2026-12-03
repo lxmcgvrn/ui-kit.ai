@@ -112,7 +112,7 @@ export function ComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'lis
           >
             <ScrollArea className='max-h-[inherit] [clip-path:inset(0_0_0_0_round_.25rem)]'>
               <RACListBox<T>
-                className='p-1 outline-0'
+                className='p-1'
                 items={items}
                 renderEmptyState={renderEmptyState}
               >
