@@ -23,6 +23,11 @@
     { "section": "Continuous Integration", "type": "ci" }
   ],
   "packages": {
-    ".": { "always-update": true, "component": "@ui-kit.ai/components" }
+    "packages/components": {
+      "always-update": true,
+      "component": "@ui-kit.ai/components",
+      "include-component-in-tag": true,
+      "release-type": "node"
+    }
   }
 }

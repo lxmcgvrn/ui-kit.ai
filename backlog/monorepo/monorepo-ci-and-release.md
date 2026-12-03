@@ -1,6 +1,6 @@
 ---
 title: Update CI, release-please and the docs deploy for the monorepo
-status: todo
+status: done
 priority: p1
 type: chore
 size: s
@@ -29,12 +29,12 @@ You can't run GitHub Actions here. Prove each change by running the same command
 
 ## Acceptance criteria
 
-- [ ] Each workflow runs only commands that exist and work at the repo root, and the commands are the ones run locally to check them.
-- [ ] The docs deploy step's directory is `apps/docs/out`, and `pnpm build` produces it.
-- [ ] `release-please-config.json` and the manifest name `packages/components` with the same component name, and `CHANGELOG.md` lives there.
-- [ ] `pnpm --filter @ui-kit.ai/components pack` produces a tarball with `dist` only, and `pnpm smoke:pack` passes.
-- [ ] The commit message lists what only a real run on `main` can confirm.
-- [ ] `pnpm check` passes.
+- [x] Each workflow runs only commands that exist and work at the repo root, and the commands are the ones run locally to check them.
+- [x] The docs deploy step's directory is `apps/docs/out`, and `pnpm build` produces it.
+- [x] `release-please-config.json` and the manifest name `packages/components` with the same component name, and `CHANGELOG.md` lives there.
+- [x] `pnpm --dir packages/components pack` produces (`pnpm --filter ... pack` is not a pnpm 10 option) a tarball with `dist` only, and `pnpm smoke:pack` passes.
+- [x] The commit message lists what only a real run on `main` can confirm.
+- [x] `pnpm check` passes.
 
 ## Out of scope
 

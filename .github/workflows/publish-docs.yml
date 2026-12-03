@@ -37,10 +37,18 @@ jobs:
           cache-dependency-path: 'pnpm-lock.yaml'
 
       - name: Install dependencies
-        run: pnpm i
+        run: pnpm install --frozen-lockfile
+
+      - name: Cache Turborepo
+        uses: actions/cache@v4
+        with:
+          path: .turbo
+          key: turbo-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: |
+            turbo-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
 
       - name: Build
-        run: pnpm build
+        run: pnpm build:docs
 
       - name: Publish
         uses: cloudflare/pages-action@v1
@@ -48,6 +56,6 @@ jobs:
           apiToken: ${{ secrets.CF_PAGES_TOKEN }}
           accountId: ${{ secrets.CF_ACCOUNT_ID }}
           projectName: 'ui-kit-ai'
-          directory: 'src/docs/out'
+          directory: 'apps/docs/out'
           branch: 'main'
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
