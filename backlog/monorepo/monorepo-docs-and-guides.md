@@ -1,6 +1,6 @@
 ---
 title: Update the contributor docs and agent guides for the monorepo
-status: todo
+status: done
 priority: p2
 type: docs
 size: s
@@ -9,7 +9,7 @@ depends_on: [monorepo-ci-and-release]
 
 ## Context
 
-`CONTRIBUTING.md` describes a single-package repo, and several `AGENTS.md` files and comments point at `src/` paths that no longer exist. Read `CONTRIBUTING.md`, `README.md`, `packages/components/AGENTS.md` and `apps/docs/AGENTS.md` (moved from `src/components` and `src/docs`), `backlog/README.md`, and `backlog/monorepo/README.md` for the decisions to write down.
+`CONTRIBUTING.md` describes a single-package repo, and several `AGENTS.md` files and comments point at `src/` paths that no longer exist. Read `CONTRIBUTING.md`, `README.md`, `packages/components/src/AGENTS.md` and `apps/docs/AGENTS.md` (moved from the old `src/` layout), `backlog/README.md`, and `backlog/monorepo/README.md` for the decisions to write down.
 
 ## Work required
 
@@ -20,10 +20,10 @@ depends_on: [monorepo-ci-and-release]
 
 ## Acceptance criteria
 
-- [ ] `CONTRIBUTING.md` describes the monorepo layout and the rules above, and no longer says the repo is a single package.
-- [ ] `grep -rn 'src/components\|src/docs\|src/theme\|src/mocks' --include='*.md' --include='*.mdx' --include='*.mjs' --include='*.ts' --include='*.tsx' --include='*.json' .` finds nothing outside `node_modules`, the lockfile and the changelog.
-- [ ] The AGENTS files point at their new locations, and `backlog/README.md` shows the epic layout.
-- [ ] `pnpm check` passes.
+- [x] `CONTRIBUTING.md` describes the monorepo layout and the rules above, and no longer says the repo is a single package.
+- [x] `grep -rn 'src/\(components\|docs\|theme\|mocks\)' --include='*.md' --include='*.mdx' --include='*.mjs' --include='*.ts' --include='*.tsx' --include='*.json' .` finds nothing outside `node_modules`, the lockfile and the changelog.
+- [x] The AGENTS files point at their new locations, and `backlog/README.md` shows the epic layout.
+- [x] `pnpm check` passes.
 
 ## Out of scope
 

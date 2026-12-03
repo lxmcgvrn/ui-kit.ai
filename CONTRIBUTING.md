@@ -2,9 +2,8 @@
 
 ## Project Setup
 
-This repo is a **single npm package** — `@ui-kit.ai/components`. There is no workspace: one
-`package.json`, one lockfile, one `node_modules`. All tooling (ESLint, Prettier, TypeScript, Vite
-and Vitest) is configured once at the repo root.
+This repo is a pnpm and Turborepo workspace. Run `pnpm install` once at the root to install every
+package.
 
 ## Backlog
 
@@ -14,74 +13,113 @@ git at `.githooks`, whose pre-commit hook runs that lint and a Prettier check on
 
 ## Structure
 
-- `src/components` - Core UI components (this is what gets published, as `dist/`). Each component
-  is a self-contained folder holding only source: `index.tsx` and friends. `hooks`, `styles` and
-  `types` are shared across them
-- `src/theme` - Design tokens and the palette generator
-- `src/mocks` - Mock API handlers used by the docs demos
-- `src/docs` - Documentation site (Next.js + `@next/mdx`, static export to `src/docs/out`). Each
-  page is its own route, `src/docs/app/docs/**/page.mdx`, and every demo lives under
-  `src/docs/components/examples`
+`pnpm-workspace.yaml` lists three groups of packages.
 
-Every docs page is a static route, so the dev server compiles only the pages you visit and an edit
-recompiles only the pages it touches. Avoid a dynamic `[...slug]` route: in dev, Next re-imports a
-dynamic route in a fresh process on every request to call `generateStaticParams`.
+| Path                  | What it is                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------- |
+| `apps/docs`           | The documentation site (Next.js and `@next/mdx`, static export to `apps/docs/out`).         |
+| `packages/components` | `@ui-kit.ai/components`, the published library, built with Vite. It has the browser tests.  |
+| `packages/theme`      | `@ui-kit.ai/theme`: the palette, the CSS generator and `themeCss`. Private.                 |
+| `packages/mocks`      | `@ui-kit.ai/mocks`: mock API handlers for the library's tests and the docs demos. Private.  |
+| `tools/*`             | Packages for managing the repo, each with a `bin`: `backlog`, `smoke-pack` and `docs-perf`. |
 
-The sidebar, search index and prev/next links read each page's `title` and `description`
-frontmatter (`src/docs/lib/pages.ts`). Leading pages are ordered there; the rest sort by URL.
+`backlog/` stays at the repo root as data, which the `backlog` tool reads.
 
-The docs site imports the library by its published name (`@ui-kit.ai/components`,
-`@ui-kit.ai/theme`, `@ui-kit.ai/mocks`) so documentation snippets stay copy-pasteable, but those
-names are **aliased to source** — there is no build step between editing a component and seeing it
-in the docs. The aliases are declared in three places, and all three must agree:
+How the packages relate:
 
-- `tsconfig.json` (`compilerOptions.paths`)
-- `src/docs/tsconfig.json` (`compilerOptions.paths`, which Next reads for both Turbopack and webpack)
-- `vitest.config.mjs` (`resolve.alias`)
+- The docs app depends on the library, the theme and the mocks. The library depends on the theme
+  for its CSS and on the mocks for its tests. Only the library is published.
+- Every package keeps its own `package.json`, with every runtime import declared. A package never
+  reaches into another one by relative path.
+- ESLint and Prettier run once from the root. `tsconfig.base.json` holds the shared compiler
+  options, and each package's `tsconfig.json` extends it.
+
+Inside the library, each component is a file, `packages/components/src/<component>.tsx`, with its
+test beside it. `hooks` and `types` are shared across components.
+
+Every docs page is a static route, `apps/docs/app/docs/**/page.mdx`, and every demo lives under
+`apps/docs/components/examples`. The sidebar, search index and prev/next links read each page's
+`title` and `description` frontmatter (`apps/docs/lib/pages.ts`). Leading pages are ordered there;
+the rest sort by URL.
+
+### Rules
+
+- **No tsconfig `paths`, and no alias for a workspace package** in Vitest, Vite or Next config.
+  Packages resolve through the `exports` in their `package.json`. Aliases within one package use
+  `package.json` `imports`: the docs app writes `#components/...` and `#lib/...`, and the library
+  writes `#types/...`. Each `imports` entry lists every extension, because `tsc` does not probe
+  for them.
+- **Packages are just-in-time in dev.** The library, theme and mocks export TypeScript source, so
+  editing a component shows up in the docs with no build step in between. Only the library
+  publishes, and its `publishConfig` swaps `exports` to `dist` when it is packed.
+- **`apps/docs/app/global.css` keeps explicit `@source` lines** that point at the library and
+  theme source. Tailwind does not scan outside the app or follow symlinks, so a new package that
+  holds classes needs a line there.
+- **Never add a dynamic `[...slug]` docs route.** In dev, Next re-imports a dynamic route in a
+  fresh process on every request.
+- **Never `rm -rf .next` in `apps/docs`.** Someone may have `pnpm dev` running on it.
+- **Keep the props filter working.** A props table lists only props declared in this library or in
+  React Aria, so the `node_modules` skip in `apps/docs/lib/props.ts` must not hide a symlinked
+  workspace package.
+- **Use `git mv`** to move files, so history follows them.
 
 ## Development Workflow
 
-- `pnpm dev` - generate the theme CSS, then run the docs site at http://localhost:3000
-- `pnpm build` - build the library (`dist/`) and the docs export (`src/docs/out/`)
-- `pnpm check` - run every check (Prettier, ESLint, `tsc`, Vitest)
+- `pnpm dev` - generate the theme CSS, then run the docs site at http://localhost:3000. It runs
+  `next dev` directly, not through Turborepo
+- `pnpm build` - generate the theme, build the library (`packages/components/dist`) and the docs
+  export (`apps/docs/out`). Turborepo caches each task in `.turbo`
+- `pnpm check` - run every check: Prettier, ESLint, `tsc` in each package, the backlog lint and
+  each package's tests
 - `pnpm fix` - autofix formatting and lint issues
-- `pnpm gen:theme` - regenerate `src/theme/generated/style.css` (not checked in)
-- `pnpm smoke:pack` - pack the library, install the tarball into a scratch project and import it
+- `pnpm smoke:pack` - build the library, pack it, install the tarball into a scratch project, then
+  import and type-check it
 
-`smoke:pack` is the guard-rail for the published dependency list: because everything shares one
-`node_modules`, a runtime import that should be a `dependency` will resolve fine locally even if it
-is only a `devDependency`. Run `pnpm build` first — it needs `dist/`.
+`smoke:pack` is the guard-rail for the published dependency list. In the workspace a runtime
+import that should be a `dependency` resolves fine even if it is only a `devDependency`. A real
+install from the tarball has no such safety net.
+
+The theme CSS is generated into `packages/theme/src/generated` and is not checked in. Turborepo's
+`gen` task runs before anything that needs it.
+
+### Adding a tool
+
+A tool is a package under `tools/<name>`: private, with a `bin`. Add it to the root
+`devDependencies` as `workspace:*` so its bin is on the path, and give it its own `tsconfig.json`
+so ESLint can type-check it. A tool that looks for repo files finds the root by walking up to
+`pnpm-workspace.yaml`.
 
 ## Adding a component to the docs
 
-A page's MDX and its demos both live in the docs app; only the component source stays in
-`src/components`.
+A page's MDX and its demos both live in the docs app; only the component source lives in the
+library.
 
-1. Export a `<Component>Props` **interface** from `src/components/<component>.tsx`, declared
-   directly above the component, with a doc comment on every member — that is what the props table
-   is generated from. Prefer `interface X extends Y {}` over a type alias, and give any generic
-   parameter a default (`<T extends object = object>`) so it can be resolved by bare name.
-2. Add demo files under `src/docs/components/examples/<component>/<variant>.tsx`, each with
+1. Export a `<Component>Props` **interface** from `packages/components/src/<component>.tsx`,
+   declared directly above the component, with a doc comment on every member. That is what the
+   props table is generated from. Prefer `interface X extends Y {}` over a type alias, and give any
+   generic parameter a default (`<T extends object = object>`) so it can be resolved by bare name.
+2. Add demo files under `apps/docs/components/examples/<component>/<variant>.tsx`, each with
    `'use client'` and a default export.
-3. Add the page at `src/docs/app/docs/components/<component>/page.mdx` with `title` and
+3. Add the page at `apps/docs/app/docs/components/<component>/page.mdx` with `title` and
    `description` frontmatter. It joins the sidebar, search and pager on its own.
-4. Import each demo with the `@/` alias
-   (`import Demo from '@/components/examples/<component>/<variant>'`) and wrap it in
+4. Import each demo with the `#components` alias
+   (`import Demo from '#components/examples/<component>/<variant>'`) and wrap it in
    `<ComponentPreview name='<component>/<variant>'>`, where `name` is the demo's path under the
    examples root, without the extension.
 5. Render the props table with
-   `<PropsTable name='<Component>Props' path='../components/<component>.tsx' />` — that path
-   resolves from `src/docs`, so it points at the library source. It lists props declared in the
-   library or React Aria; inherited React DOM attributes stay on the type but out of the docs.
+   `<PropsTable name='<Component>Props' path='../../packages/components/src/<component>.tsx' />`.
+   That path resolves from `apps/docs`, so it points at the library source. It lists props declared
+   in the library or React Aria; inherited React DOM attributes stay on the type but out of the
+   docs.
 
 ## Commits and Releases
 
 - This project follows [Conventional Commits](https://www.conventionalcommits.org/)
 - Format: `type(scope): message` (e.g., `feat(button): add size variants`)
 - Automated releases are generated based on commit messages
-- The library and the docs share one package: use `docs:` or `chore:` for docs-only changes so
-  release-please does not bump (and publish) the library for them; reserve `fix:`/`feat:` for
-  changes to the published code
+- release-please tracks only `packages/components`, so a commit that touches only the docs, a tool
+  or the backlog does not bump the library. Docs-only commits no longer need a `docs:` prefix to
+  avoid a release
 
 ## Pull Request Process
 

@@ -2,7 +2,7 @@
 
 One markdown file per ticket, named by a lowercase slug: `tooltip-text-slide.md`. The slug is the ticket's id, and it is unique across the whole backlog.
 
-Related tickets can sit together in an **epic**: one directory directly under `backlog/`, such as `backlog/monorepo/`. Epics don't nest. An epic may have a `README.md` with its goal, decisions and findings, and it is not a ticket. Depending on a ticket never mentions its epic, so a ticket can move between directories. `pnpm check:backlog` lints every ticket, and the pre-commit hook runs it.
+Related tickets can sit together in an **epic**: one directory directly under `backlog/`, such as `backlog/monorepo/`. Epics don't nest. An epic may have a `README.md` with its goal, decisions and findings, and it is not a ticket. Depending on a ticket never mentions its epic, so a ticket can move between directories. `pnpm check:backlog` lints every ticket, and the pre-commit hook runs it. Both come from the `backlog` tool in `tools/backlog`, which finds `backlog/` from any directory.
 
 ## Template
 

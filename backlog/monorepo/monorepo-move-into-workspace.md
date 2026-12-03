@@ -11,11 +11,11 @@ depends_on: [monorepo-source-spike]
 
 This is the move itself. It can't land in pieces: a half-moved repo doesn't build, so the whole layout changes in one green commit. Keep it mechanical, and copy the working config from `## Spike findings` in `backlog/monorepo/README.md` instead of redesigning. If it still can't land as one commit, stop and split the ticket.
 
-Read `backlog/monorepo/README.md` for the target layout and decisions, then the root `package.json`, `vite.config.mjs`, `vitest.config.mjs`, `tsconfig*.json`, `eslint.config.mjs`, `tools/smoke-pack/smoke-pack.sh`, and `src/docs/next.config.mjs`.
+Read `backlog/monorepo/README.md` for the target layout and decisions, then the root `package.json`, `vite.config.mjs`, `vitest.config.mjs`, `tsconfig*.json`, `eslint.config.mjs`, `tools/smoke-pack/smoke-pack.sh`, and `apps/docs/next.config.mjs`.
 
 Where things go:
 
-- `src/components` to `packages/components/src`, `src/theme` to `packages/theme/src`, `src/mocks` to `packages/mocks/src`, `src/docs` to `apps/docs`.
+- The components, theme and mocks directories under `src/` move to `packages/<name>/src`, and the docs app moves to `apps/docs`.
 - `packages/components/src/index.css` imports the generated theme CSS, and `components/types/intent.ts` re-exports a type from the theme. The library therefore depends on the private theme package, and its build must bundle that CSS and type. The published tarball must not need `@ui-kit.ai/theme`.
 - `gen:theme` becomes the theme package's `gen` task, and its output stays git-ignored.
 

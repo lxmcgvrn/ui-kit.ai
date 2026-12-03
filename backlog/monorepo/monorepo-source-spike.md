@@ -11,12 +11,12 @@ depends_on: [monorepo-baseline]
 
 The whole epic depends on one claim: the docs app can read `@ui-kit.ai/components` source through a normal workspace link, with no tsconfig `paths` and no bundler alias, and an edit to a component still renders as fast as today. Turborepo calls this a just-in-time package: `exports` point at TypeScript source and there is no build. Its docs say such packages can't use `paths` and should use `package.json` `imports` for aliases within the package.
 
-Today the docs app uses `paths` for `@ui-kit.ai/*` and `@/*`, plus a Vitest alias, because `turbopack.resolveAlias` drops absolute paths and the package's own name otherwise resolves to a stale `dist/`. Read `backlog/monorepo/README.md`, `src/docs/next.config.mjs`, `src/docs/tsconfig.json`, `vitest.config.mjs` and the root `package.json`.
+Today the docs app uses `paths` for `@ui-kit.ai/*` and `@/*`, plus a Vitest alias, because `turbopack.resolveAlias` drops absolute paths and the package's own name otherwise resolves to a stale `dist/`. Read `backlog/monorepo/README.md`, `apps/docs/next.config.mjs`, `apps/docs/tsconfig.json`, `vitest.config.mjs` and the root `package.json`.
 
 Things the Turborepo docs don't answer, which this spike must:
 
 1. Does Next 16 with Turbopack compile a symlinked workspace package whose `exports` point at `.ts` and `.tsx` source? Is `transpilePackages` needed? Does an edit inside that package hot-reload as fast as an edit in the app?
-2. Does `package.json` `imports` (`#...`) work in Turbopack, in `.mdx` files, in TypeScript 5.5 and in the props-table language service (`src/docs/lib/props.ts`)?
+2. Does `package.json` `imports` (`#...`) work in Turbopack, in `.mdx` files, in TypeScript 5.5 and in the props-table language service (`apps/docs/lib/props.ts`)?
 3. Does `publishConfig.exports` swap `exports` to `dist` on `pnpm pack`, so the published tarball is right?
 4. Does Vitest browser mode resolve a workspace package, including its CSS, with no alias?
 5. Does Tailwind generate the right classes with an explicit `@source` that points at the package?

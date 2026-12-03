@@ -213,9 +213,9 @@ With it both spellings return 49. Other `props.ts` changes: `path.resolve('../..
 
 - **Workspace cycle.** `@ui-kit.ai/mocks` imports `OptionsSchema` from `@ui-kit.ai/components`, and the library's tests import `@ui-kit.ai/mocks`. `pnpm install` warns about the cyclic dependency, and Turborepo rejects cycles. Break it by moving the type into `@ui-kit.ai/mocks` or by importing it from the library's source in the tests only.
 - **Declare real dependencies.** Splitting `package.json` hides gaps: `@ui-kit.ai/mocks` imports `lucide-react` and failed with `Module not found` until it declared it. Each package needs every runtime import in its own manifest.
-- **Gitignore and ignore files.** `src/theme/generated`, `src/docs/.next`, `src/docs/out`, `src/docs/next-env.d.ts` and `src/docs/public/mockServiceWorker.js` appear in `.gitignore`, `.prettierignore` and `eslint.config.mjs`. The `msw.workerDirectory` entry in the root `package.json` also names `src/docs/public`.
+- **Gitignore and ignore files.** The theme's `generated` directory and the docs app's `.next`, `out`, `next-env.d.ts` and `public/mockServiceWorker.js` appear in `.gitignore`, `.prettierignore` and `eslint.config.mjs`. The `msw.workerDirectory` entry in the root `package.json` also names the docs app's `public` directory.
 - **`gen:theme` output moves** to `packages/theme/src/generated/style.css`. The docs and the browser tests both need it generated first.
-- **`preview/`** imports aliases (`@ui-kit.ai/components`, `@ui-kit.ai/theme`) and `../src/docs/...`. The spike deleted it; the move ticket must decide its fate.
+- **`preview/`** imports aliases (`@ui-kit.ai/components`, `@ui-kit.ai/theme`) and paths into the old docs directory. The spike deleted it; the move ticket must decide its fate.
 - **`tools/docs-perf/docs-perf.ts`** only needed three paths changed (`DOCS_ROOT`, `COMPONENT_EDIT.file`, `MDX_EDIT.file`); its `pnpm build:docs` needs a root script that runs the docs build.
 - **Tooling stays at the root in the spike.** ESLint, Prettier, `tsx` and `next` (for the `docs-perf` binary path) all resolved from the root `node_modules`; the spike didn't test per-package tool installs.
 - `pnpm install` printed `Ignored build scripts: @tailwindcss/oxide`; it is not in `onlyBuiltDependencies` today either, and nothing broke.

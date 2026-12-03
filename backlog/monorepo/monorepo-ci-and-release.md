@@ -13,7 +13,7 @@ Three workflows and the release config still assume one package at the repo root
 
 Facts to work from:
 
-- The docs deploy publishes `src/docs/out` to Cloudflare Pages with `cloudflare/pages-action`, so the deploy directory is set in the workflow, not in a dashboard.
+- The docs deploy publishes `apps/docs/out` to Cloudflare Pages with `cloudflare/pages-action`, so the deploy directory is set in the workflow, not in a dashboard.
 - release-please tracks one package at path `.`. It must track `packages/components` instead, and its changelog lives in that package, so a docs-only commit stops bumping the library.
 - Turborepo's own guides cover GitHub Actions and caching; `--affected` needs full git history.
 

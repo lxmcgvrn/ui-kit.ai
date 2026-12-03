@@ -11,7 +11,7 @@ depends_on: [monorepo-docs-and-guides]
 
 A new contributor clones the repo, runs `pnpm install`, then `pnpm check` and `pnpm dev`. Today that fails in three ways, none of them written down, and CI hides two of them:
 
-1. **Generated theme.** The browser test setup (`vitest.browser.css`) imports `src/components/index.css`, which needs the generated theme CSS. Nothing generates it before `pnpm check`, so every browser test file fails to load with `Failed to fetch dynamically imported module`. CI passes only because `.github/workflows/code-quality.yml` runs `pnpm build` (which runs `gen:theme`) before `pnpm check`.
+1. **Generated theme.** The browser test setup (`vitest.browser.css`) imports `packages/components/src/index.css`, which needs the generated theme CSS. Nothing generates it before `pnpm check`, so every browser test file fails to load with `Failed to fetch dynamically imported module`. CI passes only because `.github/workflows/code-quality.yml` runs `pnpm build` (which runs `gen:theme`) before `pnpm check`.
 2. **Playwright browser.** Vitest browser mode needs Playwright's Chromium for the pinned `playwright` version. Without it, the run dies with `browserType.launch: Executable doesn't exist`. CI has no explicit `playwright install` step, so find out why it passes there before choosing a fix.
 3. **Node version.** `.nvmrc` and `engines` say Node 22, but nothing enforces it. On a newer Node, `pnpm install` only warns, and later failures don't point back at the version.
 

@@ -8,7 +8,7 @@ size: xs
 
 ## Context
 
-The placement examples show one icon per direction. Five of the eight use the Lucide `Move*` icons, and the three top ones use `Arrow*` icons, so they look different from the rest. The two files are `src/docs/components/examples/tooltip/placement.tsx` and `src/docs/components/examples/popover/placement.tsx`. In each, the `top`, `top left` and `top right` entries of the icon map use `LucideArrowUp`, `LucideArrowUpLeft` and `LucideArrowUpRight`.
+The placement examples show one icon per direction. Five of the eight use the Lucide `Move*` icons, and the three top ones use `Arrow*` icons, so they look different from the rest. The two files are `apps/docs/components/examples/tooltip/placement.tsx` and `apps/docs/components/examples/popover/placement.tsx`. In each, the `top`, `top left` and `top right` entries of the icon map use `LucideArrowUp`, `LucideArrowUpLeft` and `LucideArrowUpRight`.
 
 ## Work required
 

@@ -1,6 +1,6 @@
 # Docs site
 
-The documentation site for `@ui-kit.ai/components`: a **Next.js 16** app (App Router, Turbopack, MDX pages) that exports to static HTML in `out/`. Its demos import the library from `src/components` by source, so edits show up with no build step.
+The documentation site for `@ui-kit.ai/components`: a **Next.js 16** app (App Router, Turbopack, MDX pages) that exports to static HTML in `out/`. Its demos import the library from `packages/components/src` by source, so edits show up with no build step.
 
 ## Next.js 16
 
@@ -12,9 +12,11 @@ Run from the repo root.
 
 - `pnpm dev`: generate the theme CSS, then serve the site at http://localhost:3000.
 - `pnpm build:docs`: build the static export. It is safe to run beside `pnpm dev`, which writes to `.next/dev`.
-- `pnpm check`: Prettier, ESLint, `tsc` for both projects, and Vitest.
+- `pnpm check`: Prettier, ESLint, `tsc` in each package, the backlog lint and every package's tests.
 
 Never delete `.next`: it holds the running dev server's output. `next-env.d.ts`, `.next/` and `out/` are generated.
+
+This app is a workspace package. It reaches the library, the theme and the mocks through their `package.json` `exports`, with no tsconfig `paths` or aliases. Its own aliases are `imports` entries: `#components/...` and `#lib/...`. `CONTRIBUTING.md` has the rules.
 
 ## Layout
 
@@ -29,6 +31,7 @@ Never delete `.next`: it holds the running dev server's output. `next-env.d.ts`,
 ## Conventions
 
 - **Readable pages:** everything on a page, including demo source, must be in the server-rendered HTML so agents and crawlers can read it. Avoid content that only exists after client-side rendering, such as lazily mounted tabs.
+- **Tailwind sources:** `app/global.css` lists the library and theme source with explicit `@source` lines, because Tailwind doesn't scan outside the app. A new package that holds classes needs a line there.
 - **Styling:** use library components and theme tokens. Write Tailwind inline in `className`. `tv` slots are forbidden by lint; for conditional styling use one `tv` call with `variants`.
 - **Dev singletons:** keep the TypeScript service and the Shiki highlighter on `globalThis`. Next re-runs server modules after every edit, and rebuilding them is slow.
 - **Comments:** short one-line JSDoc, American English. `eslint-plugin-comment-slop` enforces length and wording.

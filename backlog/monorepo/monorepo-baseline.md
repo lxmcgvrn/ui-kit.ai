@@ -8,7 +8,7 @@ size: s
 
 ## Context
 
-The split must not slow down the docs site. We spent a lot of effort making it fast to iterate on, and "fast" has no number written down yet, so nothing can tell us whether the split regressed it. Read `backlog/monorepo/README.md` first, then the docs `next.config.mjs` and `src/docs/AGENTS.md`.
+The split must not slow down the docs site. We spent a lot of effort making it fast to iterate on, and "fast" has no number written down yet, so nothing can tell us whether the split regressed it. Read `backlog/monorepo/README.md` first, then the docs `next.config.mjs` and `apps/docs/AGENTS.md`.
 
 Rough figures from earlier tuning, to sanity-check what you measure: warm pages answer in 50–170ms, an edit renders in 0.1–0.2s, a production build takes 17–25s. Measure with `curl` against a dev server started by the script. The Browser pane gets in the way if the user is clicking around.
 
@@ -18,7 +18,7 @@ The user often keeps their own `pnpm dev` running, and Next 16 refuses a second 
 
 Write `tools/docs-perf/docs-perf.ts`, runnable with `tsx` and with no new dependencies. It measures:
 
-1. **Cold start**: from spawning `next dev` in `src/docs` to the first 200 on `/docs/components/tooltip`.
+1. **Cold start**: from spawning `next dev` in `apps/docs` to the first 200 on `/docs/components/tooltip`.
 2. **Warm page**: the median over five fetches of five different pages, after each has been visited once.
 3. **Edit to render, component**: change a visible string in a component source file, then poll a page that renders it until the new string appears.
 4. **Edit to render, docs page**: the same for an `.mdx` page.
