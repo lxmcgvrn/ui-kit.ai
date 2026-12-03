@@ -195,7 +195,6 @@ export {
   type CellProps,
   Column,
   type ColumnProps,
-  ResizableTableContainer,
   Row,
   type RowProps,
   Table,

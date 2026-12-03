@@ -9,7 +9,7 @@ import { useState } from 'react'
 import { useDragAndDrop } from 'react-aria-components'
 import { expect, test, vi } from 'vitest'
 
-import { Cell, Column, ResizableTableContainer, Row, Table, TableBody, TableHeader } from './table'
+import { Cell, Column, Row, Table, TableBody, TableHeader } from './table'
 
 const stocks = [
   { id: 'AAPL', name: 'Apple Inc.', price: 150 },
@@ -126,14 +126,15 @@ interface ResizableTableProps {
 
 function ResizableTable({ onResize, onResizeEnd }: ResizableTableProps) {
   return (
-    <ResizableTableContainer
-      onResize={onResize}
-      onResizeEnd={onResizeEnd}
-      style={{ width: 600 }}
-    >
-      <Table aria-label='Stocks'>
+    <div style={{ width: 600 }}>
+      <Table
+        aria-label='Stocks'
+        onResize={onResize}
+        onResizeEnd={onResizeEnd}
+      >
         <TableHeader>
           <Column
+            allowsResizing
             defaultWidth={300}
             id='name'
             isRowHeader
@@ -142,13 +143,13 @@ function ResizableTable({ onResize, onResizeEnd }: ResizableTableProps) {
             Name
           </Column>
           <Column
+            allowsResizing
             defaultWidth={150}
             id='price'
           >
             Price
           </Column>
           <Column
-            allowsResizing={false}
             id='code'
             width={150}
           >
@@ -165,7 +166,7 @@ function ResizableTable({ onResize, onResizeEnd }: ResizableTableProps) {
           )}
         </TableBody>
       </Table>
-    </ResizableTableContainer>
+    </div>
   )
 }
 ResizableTable.displayName = 'ResizableTable'
@@ -208,29 +209,28 @@ test('Alt+Enter on a header starts a keyboard resize; arrows resize it and Enter
 test('Alt+Enter does not sort a sortable, resizable column', async () => {
   const onSortChange = vi.fn()
   render(
-    <ResizableTableContainer>
-      <Table
-        aria-label='Stocks'
-        onSortChange={onSortChange}
-      >
-        <TableHeader>
-          <Column
-            allowsSorting
-            id='name'
-            isRowHeader
-          >
-            Name
-          </Column>
-        </TableHeader>
-        <TableBody items={stocks}>
-          {(stock) => (
-            <Row id={stock.id}>
-              <Cell>{stock.name}</Cell>
-            </Row>
-          )}
-        </TableBody>
-      </Table>
-    </ResizableTableContainer>
+    <Table
+      aria-label='Stocks'
+      onSortChange={onSortChange}
+    >
+      <TableHeader>
+        <Column
+          allowsResizing
+          allowsSorting
+          id='name'
+          isRowHeader
+        >
+          Name
+        </Column>
+      </TableHeader>
+      <TableBody items={stocks}>
+        {(stock) => (
+          <Row id={stock.id}>
+            <Cell>{stock.name}</Cell>
+          </Row>
+        )}
+      </TableBody>
+    </Table>
   )
 
   getHeader('Name').focus()
@@ -239,22 +239,16 @@ test('Alt+Enter does not sort a sortable, resizable column', async () => {
   expect(onSortChange).not.toHaveBeenCalled()
 })
 
-test('a column with allowsResizing false has no resizer', () => {
+test('a column without allowsResizing has no resizer', () => {
   render(<ResizableTable />)
 
   expect(within(getHeader('Code')).queryByRole('slider')).toBeNull()
 })
 
-test('every other column in a resizable container has a resizer without extra markup', () => {
+test('a column with allowsResizing has a resizer without extra markup', () => {
   render(<ResizableTable />)
 
   expect(within(getHeader('Price')).queryByRole('slider')).not.toBeNull()
-})
-
-test('a table outside a resizable container has no resizers', () => {
-  renderSortableTable()
-
-  expect(screen.queryByRole('slider')).toBeNull()
 })
 
 interface ReorderTableProps {

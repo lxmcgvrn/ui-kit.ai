@@ -1,6 +1,6 @@
 'use client'
 
-import { Cell, Column, ResizableTableContainer, Row, Table, TableBody, TableHeader } from '@ui-kit.ai/components'
+import { Cell, Column, Row, Table, TableBody, TableHeader } from '@ui-kit.ai/components'
 
 const STOCKS = [
   { close: 720, high: 735, id: 'TSLA', name: 'Tesla Inc.', open: 710 },
@@ -11,61 +11,62 @@ const STOCKS = [
 
 export default function TableResizing() {
   return (
-    <ResizableTableContainer>
-      <Table aria-label='Stocks'>
-        <TableHeader>
-          <Column
-            allowsResizing={false}
-            id='id'
-            isRowHeader
-            width={96}
-          >
-            Code
-          </Column>
-          <Column
-            defaultWidth='2fr'
-            id='name'
-            minWidth={120}
-          >
-            Name
-          </Column>
-          <Column
-            alignment='end'
-            defaultWidth='1fr'
-            id='high'
-            minWidth={80}
-          >
-            High
-          </Column>
-          <Column
-            alignment='end'
-            defaultWidth='1fr'
-            id='open'
-            minWidth={80}
-          >
-            Open
-          </Column>
-          <Column
-            alignment='end'
-            defaultWidth='1fr'
-            id='close'
-            minWidth={80}
-          >
-            Close
-          </Column>
-        </TableHeader>
-        <TableBody items={STOCKS}>
-          {(stock) => (
-            <Row id={stock.id}>
-              <Cell>{stock.id}</Cell>
-              <Cell>{stock.name}</Cell>
-              <Cell alignment='end'>{stock.high.toFixed(2)}</Cell>
-              <Cell alignment='end'>{stock.open.toFixed(2)}</Cell>
-              <Cell alignment='end'>{stock.close.toFixed(2)}</Cell>
-            </Row>
-          )}
-        </TableBody>
-      </Table>
-    </ResizableTableContainer>
+    <Table aria-label='Stocks'>
+      <TableHeader>
+        <Column
+          id='id'
+          isRowHeader
+          width='1fr'
+        >
+          Code
+        </Column>
+        <Column
+          allowsResizing
+          defaultWidth='5fr'
+          id='name'
+          minWidth={120}
+        >
+          Name
+        </Column>
+        <Column
+          alignment='end'
+          allowsResizing
+          defaultWidth='2fr'
+          id='high'
+          minWidth={80}
+        >
+          High
+        </Column>
+        <Column
+          alignment='end'
+          allowsResizing
+          defaultWidth='2fr'
+          id='open'
+          minWidth={80}
+        >
+          Open
+        </Column>
+        <Column
+          alignment='end'
+          allowsResizing
+          defaultWidth='2fr'
+          id='close'
+          minWidth={80}
+        >
+          Close
+        </Column>
+      </TableHeader>
+      <TableBody items={STOCKS}>
+        {(stock) => (
+          <Row id={stock.id}>
+            <Cell>{stock.id}</Cell>
+            <Cell>{stock.name}</Cell>
+            <Cell alignment='end'>{stock.high.toFixed(2)}</Cell>
+            <Cell alignment='end'>{stock.open.toFixed(2)}</Cell>
+            <Cell alignment='end'>{stock.close.toFixed(2)}</Cell>
+          </Row>
+        )}
+      </TableBody>
+    </Table>
   )
 }

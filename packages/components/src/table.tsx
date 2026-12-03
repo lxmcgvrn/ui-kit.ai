@@ -10,7 +10,7 @@ import type {
   TableProps as RACTableProps,
 } from 'react-aria-components'
 
-import { LucideArrowUp, LucideArrowUpDown, LucideGripVertical } from 'lucide-react'
+import { LucideArrowDown, LucideArrowUp, LucideArrowUpDown, LucideGripVertical } from 'lucide-react'
 import { useContext, useEffect, useEffectEvent, useMemo, useRef } from 'react'
 import {
   composeRenderProps,
@@ -23,7 +23,6 @@ import {
   Row as RACRow,
   Table as RACTable,
   TableBody as RACTableBody,
-  TableColumnResizeStateContext as RACTableColumnResizeStateContext,
   ResizableTableContainer as RACTableContainer,
   TableHeader as RACTableHeader,
   TableStateContext as RACTableStateContext,
@@ -189,7 +188,7 @@ export interface ColumnProps extends RACColumnProps {
   /** Horizontal alignment of the column's content. */
   alignment?: 'center' | 'end' | 'start'
 
-  /** Shows a resize handle; on by default inside a {@link ResizableTableContainer}. */
+  /** Shows a resize handle on the column's trailing edge. */
   allowsResizing?: boolean
 }
 
@@ -240,9 +239,8 @@ interface ColumnResizeHandleProps {
 
 /** The resize handle, plus Alt+Enter on the column header for keyboard users. */
 function ColumnResizeHandle({ allowsResizing, startResize }: ColumnResizeHandleProps) {
-  const layoutState = useContext(RACTableColumnResizeStateContext)
   const resizerRef = useRef<HTMLDivElement>(null)
-  const isResizable = allowsResizing ?? layoutState != null
+  const isResizable = allowsResizing === true
   const onStartResize = useEffectEvent(startResize)
 
   useEffect(() => {
@@ -275,43 +273,22 @@ function ColumnResizeHandle({ allowsResizing, startResize }: ColumnResizeHandleP
 }
 ColumnResizeHandle.displayName = 'ColumnResizeHandle'
 
+const SORT_ICONS = {
+  ascending: <LucideArrowUp aria-hidden />,
+  descending: <LucideArrowDown aria-hidden />,
+  unsorted: <LucideArrowUpDown aria-hidden />,
+}
+
 function ColumnSortControl({ sortDirection }: { sortDirection: RACSortDirection | undefined }) {
   return (
-    <span
-      className={twMerge(
-        'flex items-center justify-center',
-        'size-3',
-        'transition-opacity',
-        'forced-colors:text-[ButtonText]',
-        sortDirection === 'descending' ? 'rotate-180' : null,
-        !sortDirection ? 'opacity-50' : null
-      )}
+    <AnimatedIconContainer
+      className={twMerge('[&_svg]:size-3', 'transition-opacity', 'forced-colors:text-[ButtonText]', !sortDirection ? 'opacity-50' : null)}
     >
-      <AnimatedIconContainer>{sortDirection ? <LucideArrowUp aria-hidden /> : <LucideArrowUpDown aria-hidden />}</AnimatedIconContainer>
-    </span>
+      {SORT_ICONS[sortDirection ?? 'unsorted']}
+    </AnimatedIconContainer>
   )
 }
 ColumnSortControl.displayName = 'ColumnSortControl'
-
-/** The scroll container a {@link Table} needs before columns can resize. */
-export function ResizableTableContainer({ children, onScroll, ...props }: RACResizableTableContainerProps) {
-  return (
-    <RACTableContainer
-      {...props}
-      className={twMerge('relative', 'w-full', props.className)}
-    >
-      {/* React Aria sizes the columns from the nearest scrolling ancestor: this. */}
-      <ScrollArea
-        className='h-full max-h-[inherit]'
-        onScroll={onScroll}
-        orientation='both'
-      >
-        {children}
-      </ScrollArea>
-    </RACTableContainer>
-  )
-}
-ResizableTableContainer.displayName = 'ResizableTableContainer'
 
 export interface RowProps<TColumn extends object = object> extends RACRowProps<TColumn> {}
 
@@ -355,7 +332,7 @@ export function Row<TColumn extends object>({ children, className, columns, id, 
 }
 Row.displayName = 'Row'
 
-export interface TableProps extends RACTableProps {
+export interface TableProps extends Pick<RACResizableTableContainerProps, 'onResize' | 'onResizeEnd' | 'onResizeStart'>, RACTableProps {
   /** Removes the table's outer horizontal padding. */
   isCompact?: boolean
 }
@@ -376,24 +353,37 @@ function TableDropIndicator({ target }: { target: RACDropTarget }) {
 TableDropIndicator.displayName = 'TableDropIndicator'
 
 /** Rows and columns users can sort, select and reorder. */
-export function Table({ className, dragAndDropHooks, isCompact, ...props }: TableProps) {
+export function Table({ className, dragAndDropHooks, isCompact, onResize, onResizeEnd, onResizeStart, ...props }: TableProps) {
   const styledHooks = useMemo(
     () => dragAndDropHooks && { ...dragAndDropHooks, renderDropIndicator: dragAndDropHooks.renderDropIndicator ?? renderDropIndicator },
     [dragAndDropHooks]
   )
 
   return (
-    <RACTable
-      {...props}
-      className={(rp) =>
-        twMerge(
-          'group/table w-full border-separate border-spacing-0 focus:outline-0',
-          typeof className === 'function' ? className(rp) : className
-        )
-      }
-      data-compact={isCompact}
-      dragAndDropHooks={styledHooks}
-    />
+    <RACTableContainer
+      className='relative w-full'
+      onResize={onResize}
+      onResizeEnd={onResizeEnd}
+      onResizeStart={onResizeStart}
+    >
+      {/* React Aria sizes the columns from the nearest scrolling ancestor: this. */}
+      <ScrollArea
+        className='h-full max-h-[inherit]'
+        orientation='both'
+      >
+        <RACTable
+          {...props}
+          className={(rp) =>
+            twMerge(
+              'group/table w-full border-separate border-spacing-0 focus:outline-0',
+              typeof className === 'function' ? className(rp) : className
+            )
+          }
+          data-compact={isCompact}
+          dragAndDropHooks={styledHooks}
+        />
+      </ScrollArea>
+    </RACTableContainer>
   )
 }
 
@@ -422,9 +412,9 @@ export function TableHeader<TColumn extends object>({ ...props }: TableHeaderPro
       {allowsDragging && (
         <Column
           alignment='center'
-          allowsResizing={false}
           className='px-2'
           id='drag'
+          minWidth={32}
           textValue=''
           width={32}
         />
@@ -433,7 +423,6 @@ export function TableHeader<TColumn extends object>({ ...props }: TableHeaderPro
       {selectionBehavior === 'toggle' ? (
         <Column
           alignment='center'
-          allowsResizing={false}
           id='selection'
           minWidth={32}
           width={32}

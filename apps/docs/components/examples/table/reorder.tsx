@@ -32,9 +32,19 @@ export default function TableReorder() {
       dragAndDropHooks={dragAndDropHooks}
     >
       <TableHeader>
-        <Column isRowHeader>Code</Column>
-        <Column>Name</Column>
-        <Column alignment='end'>Price</Column>
+        <Column
+          isRowHeader
+          width='1fr'
+        >
+          Code
+        </Column>
+        <Column width='5fr'>Name</Column>
+        <Column
+          alignment='end'
+          width='2fr'
+        >
+          Price
+        </Column>
       </TableHeader>
       <TableBody items={stocks.items}>
         {(stock) => (

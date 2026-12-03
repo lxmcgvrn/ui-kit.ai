@@ -7,11 +7,31 @@ export default function TableWithCard() {
     <Card>
       <Table aria-label='Table'>
         <TableHeader>
-          <Column isRowHeader>Code</Column>
-          <Column>Name</Column>
-          <Column alignment='end'>High</Column>
-          <Column alignment='end'>Open</Column>
-          <Column alignment='end'>Close</Column>
+          <Column
+            isRowHeader
+            width='1fr'
+          >
+            Code
+          </Column>
+          <Column width='5fr'>Name</Column>
+          <Column
+            alignment='end'
+            width='2fr'
+          >
+            High
+          </Column>
+          <Column
+            alignment='end'
+            width='2fr'
+          >
+            Open
+          </Column>
+          <Column
+            alignment='end'
+            width='2fr'
+          >
+            Close
+          </Column>
         </TableHeader>
         <TableBody>
           <Row>

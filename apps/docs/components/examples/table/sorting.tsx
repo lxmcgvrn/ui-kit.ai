@@ -39,12 +39,14 @@ export default function TableSorting() {
           allowsSorting
           id='id'
           isRowHeader
+          width='1fr'
         >
           Code
         </Column>
         <Column
           allowsSorting
           id='name'
+          width='5fr'
         >
           Name
         </Column>
@@ -52,6 +54,7 @@ export default function TableSorting() {
           alignment='end'
           allowsSorting
           id='price_high'
+          width='2fr'
         >
           High
         </Column>
@@ -59,6 +62,7 @@ export default function TableSorting() {
           alignment='end'
           allowsSorting
           id='price_open'
+          width='2fr'
         >
           Open
         </Column>
@@ -66,6 +70,7 @@ export default function TableSorting() {
           alignment='end'
           allowsSorting
           id='price_close'
+          width='2fr'
         >
           Close
         </Column>

@@ -44,10 +44,8 @@ focused one, sorts ascending first and descending on the next press, and the hea
 follows.
 
 Because the app owns the order, sorting fits data that a server sorts. This example keeps the
-`sortDescriptor` in state and passes `sort` and `direction` to `listStocksOptions`, the React
-Query options generated from the demo API's OpenAPI spec. While a request is in flight, the table
-shows rows of `Cell` with `showSkeleton`. React Query caches each order and keys every request by
-its query, so a slow, stale response can't overwrite a newer one.
+`sortDescriptor` in state and sends its column and direction with each request. While a request
+is in flight, the table shows rows of `Cell` with `showSkeleton`.
 
 <ComponentPreview name='table/sorting'>
   <TableSorting />
@@ -55,15 +53,13 @@ its query, so a slow, stale response can't overwrite a newer one.
 
 ## Resizing columns
 
-Wrap the `Table` in a `ResizableTableContainer`. The container is what measures the available
-width and tracks each column's size, so a table outside one cannot resize, and its columns render
-no resize handle.
+Set `allowsResizing` on a `Column` and it gets a handle on its trailing edge, with no extra
+markup. Columns are fixed unless they ask for one.
 
-Inside the container every `Column` gets a handle on its trailing edge, with no extra markup.
-Set `allowsResizing={false}` on a column to keep it fixed, and give it a `width`. Size the rest
-with `defaultWidth`, `minWidth` and `maxWidth`, which take a number of pixels, a percentage or
-an `fr` unit. The container's `onResizeStart`, `onResize` and `onResizeEnd` report the widths,
-and a column's `width` makes its size controlled.
+Every table measures its available width and sizes its own columns, so `width`, `defaultWidth`,
+`minWidth` and `maxWidth` work on any `Column`, resizable or not. Each takes a number of pixels,
+a percentage or an `fr` unit, and a column with none takes `1fr`. The table's `onResizeStart`,
+`onResize` and `onResizeEnd` report the widths, and a column's `width` makes its size controlled.
 
 Drag a handle with a pointer, or use the keyboard: focus a column header, press Alt+Enter to
 start resizing, then use the arrow keys to change the width and Enter or Escape to finish.
@@ -91,13 +87,13 @@ or Escape to cancel.
 
 The table does not paginate itself, and neither does the data: paging is a server concern, so the
 table shows the rows of one page and `Pagination` sits underneath it. This example holds `page`
-and `pageSize` in state and passes both to `listStocksOptions`. The `total` comes from the
-response's `meta`, and `Pagination` works out the pages and the summary from it.
+and `pageSize` in state and sends both with each request. The response carries the `total`, and
+`Pagination` works out the pages and the summary from it.
 
 While a page loads, the table shows rows of `Cell` with `showSkeleton`, as many as the page will
-have, so the table keeps its height. React Query's `keepPreviousData` keeps the last page as
-placeholder data meanwhile, so its `total` stays in place. Before the first response, when there is
-no total yet, the summary reads "Loading…" and the page size is disabled.
+have, so the table keeps its height. Keep the last `total` while the next page loads, so the
+summary holds still. Before the first response, when there is no total yet, the summary reads
+"Loading…" and the page size is disabled.
 
 <ComponentPreview name='table/pagination'>
   <TablePagination />
