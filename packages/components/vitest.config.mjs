@@ -16,6 +16,8 @@ function browserProject() {
     test: {
       browser: {
         enabled: true,
+        // Files share the page's real pointer and keyboard, so run them one at a time.
+        fileParallelism: false,
         headless: true,
         instances: [{ browser: 'chromium' }],
         provider: 'playwright',
