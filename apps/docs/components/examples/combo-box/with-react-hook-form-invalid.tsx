@@ -5,10 +5,11 @@ import { Form, FormComboBox } from '@ui-kit.ai/components/react-hook-form'
 import { getMockOptions } from '@ui-kit.ai/mocks'
 import { LucideSearch } from 'lucide-react'
 
-export default function FormComboBoxWithSections() {
+export default function ComboBoxWithReactHookFormInvalid() {
   return (
     <Form onSubmit={() => undefined}>
       <FormComboBox
+        isInvalid
         items={getMockOptions({ withIcon: true, withSections: true })}
         name='combobox'
       >

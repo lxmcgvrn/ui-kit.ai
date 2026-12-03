@@ -9,6 +9,8 @@ import SelectDefault from '#components/examples/select/default'
 import SelectDisabled from '#components/examples/select/disabled'
 import SelectDisabledKeys from '#components/examples/select/disabled-keys'
 import SelectInvalid from '#components/examples/select/invalid'
+import SelectWithReactHookForm from '#components/examples/select/with-react-hook-form'
+import SelectWithReactHookFormInvalid from '#components/examples/select/with-react-hook-form-invalid'
 
 <ComponentPreview name='select/default'>
   <SelectDefault />
@@ -81,4 +83,31 @@ The `disabledKeys` prop takes the `id` of each option that should be non-selecta
 <PropsTable
   name='SelectButtonProps'
   path='../../packages/components/src/select.tsx'
+/>
+
+## With React Hook Form
+
+```tsx
+import { Form, FormSelect } from '@ui-kit.ai/components/react-hook-form'
+```
+
+`FormSelect` registers itself with the surrounding `Form` under the `name` you give it, and renders a `FieldError` for you, so validation messages from `react-hook-form` appear without any extra wiring. Pass the options through `items`, as you would to `Select`. The `name` prop is required: the component throws without it.
+
+Install `react-hook-form` to use it: the [Form guide](/docs/components/form) covers the setup.
+
+<ComponentPreview name='select/with-react-hook-form'>
+  <SelectWithReactHookForm />
+</ComponentPreview>
+
+The `isInvalid` prop marks the field as failing validation. It is also marked invalid automatically whenever the form reports an error for it.
+
+<ComponentPreview name='select/with-react-hook-form-invalid'>
+  <SelectWithReactHookFormInvalid />
+</ComponentPreview>
+
+### FormSelect props
+
+<PropsTable
+  name='FormSelectProps'
+  path='../../packages/components/src/react-hook-form/form-select.tsx'
 />

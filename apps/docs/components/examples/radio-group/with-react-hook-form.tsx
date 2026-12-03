@@ -3,7 +3,7 @@
 import { Description, Label, Radio } from '@ui-kit.ai/components'
 import { Form, FormRadioGroup } from '@ui-kit.ai/components/react-hook-form'
 
-export default function FormRadioGroupDefault() {
+export default function RadioGroupWithReactHookForm() {
   return (
     <Form onSubmit={() => undefined}>
       <FormRadioGroup name='plan'>

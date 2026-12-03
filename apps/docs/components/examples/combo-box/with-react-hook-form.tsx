@@ -5,12 +5,11 @@ import { Form, FormComboBox } from '@ui-kit.ai/components/react-hook-form'
 import { getMockOptions } from '@ui-kit.ai/mocks'
 import { LucideSearch } from 'lucide-react'
 
-export default function FormComboBoxIsDisabled() {
+export default function ComboBoxWithReactHookForm() {
   return (
     <Form onSubmit={() => undefined}>
       <FormComboBox
-        isDisabled
-        items={getMockOptions({ withIcon: true, withSections: true })}
+        items={getMockOptions({ withIcon: true })}
         name='combobox'
       >
         <Label>This is a label for a field</Label>

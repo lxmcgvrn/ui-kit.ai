@@ -6,6 +6,8 @@ description: Lets a user select multiple items from a list of options.
 import CheckboxGroupDefault from '#components/examples/checkbox-group/default'
 import CheckboxGroupIsDisabled from '#components/examples/checkbox-group/is-disabled'
 import CheckboxGroupIsInvalid from '#components/examples/checkbox-group/is-invalid'
+import CheckboxGroupWithReactHookForm from '#components/examples/checkbox-group/with-react-hook-form'
+import CheckboxGroupWithReactHookFormInvalid from '#components/examples/checkbox-group/with-react-hook-form-invalid'
 
 <ComponentPreview name='checkbox-group/default'>
   <CheckboxGroupDefault />
@@ -41,4 +43,31 @@ The `isDisabled` prop grays out every checkbox in the group and prevents focus a
 <PropsTable
   name='CheckboxGroupProps'
   path='../../packages/components/src/checkbox-group.tsx'
+/>
+
+## With React Hook Form
+
+```tsx
+import { Form, FormCheckboxGroup } from '@ui-kit.ai/components/react-hook-form'
+```
+
+`FormCheckboxGroup` takes the same children as a `CheckboxGroup`, and registers itself with the surrounding `Form` under the `name` you give it. It renders a `FieldError` for you. The field's value is the array of selected `value`s. The `name` prop is required: the component throws without it.
+
+Install `react-hook-form` to use it: the [Form guide](/docs/components/form) covers the setup.
+
+<ComponentPreview name='checkbox-group/with-react-hook-form'>
+  <CheckboxGroupWithReactHookForm />
+</ComponentPreview>
+
+The `isInvalid` prop marks the field as failing validation. It is also marked invalid automatically whenever the form reports an error for it.
+
+<ComponentPreview name='checkbox-group/with-react-hook-form-invalid'>
+  <CheckboxGroupWithReactHookFormInvalid />
+</ComponentPreview>
+
+### FormCheckboxGroup props
+
+<PropsTable
+  name='FormCheckboxGroupProps'
+  path='../../packages/components/src/react-hook-form/form-checkbox-group.tsx'
 />

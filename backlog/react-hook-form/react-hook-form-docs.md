@@ -1,6 +1,6 @@
 ---
 title: Document the React Hook Form components on their base component pages
-status: todo
+status: done
 priority: p2
 type: docs
 size: m
@@ -22,12 +22,12 @@ Read `backlog/react-hook-form/README.md` for the decisions, `apps/docs/AGENTS.md
 
 ## Acceptance criteria
 
-- [ ] Each of the seven base pages has a "With React Hook Form" section with a rendering example and a props table.
-- [ ] `ls apps/docs/app/docs/components | grep '^form-'` prints nothing.
-- [ ] The `form` page covers `Form`, `FormSubmitButton`, `FormResetOnSubmit` and a working example with no form library.
-- [ ] `grep -rn "components/form-" apps/docs --include='*.mdx' --include='*.tsx'` finds nothing outside `out/`.
-- [ ] After `pnpm build`, `apps/docs/out/docs/components/text-field.html` contains the `react-hook-form` subpath import.
-- [ ] `pnpm check` and `pnpm build` pass.
+- [x] Each of the seven base pages has a "With React Hook Form" section with a rendering example and a props table.
+- [x] `ls apps/docs/app/docs/components | grep '^form-'` prints nothing.
+- [x] The `form` page covers `Form`, `FormSubmitButton`, `FormResetOnSubmit` and a working example with no form library.
+- [x] `grep -rn "components/form-" apps/docs --include='*.mdx' --include='*.tsx'` finds nothing outside `out/`.
+- [x] After `pnpm build`, `apps/docs/out/docs/components/text-field.html` contains the `react-hook-form` subpath import.
+- [x] `pnpm check` and `pnpm build` pass.
 
 ## Out of scope
 

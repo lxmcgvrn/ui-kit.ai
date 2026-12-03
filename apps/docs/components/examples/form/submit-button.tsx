@@ -12,7 +12,7 @@ const schema = z.object({
 
 type FieldValues = z.input<typeof schema>
 
-export default function FormSubmitButtonDefault() {
+export default function FormSubmitButtonExample() {
   return (
     <Form<FieldValues>
       className='flex flex-col'

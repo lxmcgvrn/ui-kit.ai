@@ -7,6 +7,8 @@ import TextFieldDefault from '#components/examples/text-field/default'
 import TextFieldDisabled from '#components/examples/text-field/disabled'
 import TextFieldInvalid from '#components/examples/text-field/invalid'
 import TextFieldReadOnly from '#components/examples/text-field/read-only'
+import TextFieldWithReactHookForm from '#components/examples/text-field/with-react-hook-form'
+import TextFieldWithReactHookFormInvalid from '#components/examples/text-field/with-react-hook-form-invalid'
 
 <ComponentPreview name='text-field/default'>
   <TextFieldDefault />
@@ -52,4 +54,31 @@ The `isReadOnly` prop keeps the field focusable and its value selectable, but pr
 <PropsTable
   name='TextFieldProps'
   path='../../packages/components/src/text-field.tsx'
+/>
+
+## With React Hook Form
+
+```tsx
+import { Form, FormTextField } from '@ui-kit.ai/components/react-hook-form'
+```
+
+`FormTextField` registers itself with the surrounding `Form` under the `name` you give it, and renders a `FieldError` for you, so validation messages from `react-hook-form` appear without any extra wiring. It takes the same props and children as `TextField`. The `name` prop is required: the component throws without it.
+
+Install `react-hook-form` to use it: the [Form guide](/docs/components/form) covers the setup.
+
+<ComponentPreview name='text-field/with-react-hook-form'>
+  <TextFieldWithReactHookForm />
+</ComponentPreview>
+
+The `isInvalid` prop marks the field as failing validation. It is also marked invalid automatically whenever the form reports an error for it.
+
+<ComponentPreview name='text-field/with-react-hook-form-invalid'>
+  <TextFieldWithReactHookFormInvalid />
+</ComponentPreview>
+
+### FormTextField props
+
+<PropsTable
+  name='FormTextFieldProps'
+  path='../../packages/components/src/react-hook-form/form-text-field.tsx'
 />

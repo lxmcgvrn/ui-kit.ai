@@ -3,7 +3,7 @@
 import { Checkbox, Description, Label } from '@ui-kit.ai/components'
 import { Form, FormCheckboxGroup } from '@ui-kit.ai/components/react-hook-form'
 
-export default function FormCheckboxGroupDefault() {
+export default function CheckboxGroupWithReactHookForm() {
   return (
     <Form onSubmit={() => undefined}>
       <FormCheckboxGroup name='preferences'>

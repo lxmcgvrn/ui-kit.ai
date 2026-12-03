@@ -3,7 +3,7 @@
 import { FieldGroup, Input, Label, NumberFieldDecrementButton, NumberFieldIncrementButton } from '@ui-kit.ai/components'
 import { Form, FormNumberField } from '@ui-kit.ai/components/react-hook-form'
 
-export default function FormNumberFieldDefault() {
+export default function NumberFieldWithReactHookForm() {
   return (
     <Form onSubmit={() => undefined}>
       <FormNumberField

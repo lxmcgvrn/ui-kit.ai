@@ -4,7 +4,7 @@ import { FieldButtonClear, FieldGroup, Input, Label } from '@ui-kit.ai/component
 import { Form, FormTextField } from '@ui-kit.ai/components/react-hook-form'
 import { LucideAtSign } from 'lucide-react'
 
-export default function FormTextFieldDefault() {
+export default function TextFieldWithReactHookForm() {
   return (
     <Form onSubmit={() => undefined}>
       <FormTextField name='email'>

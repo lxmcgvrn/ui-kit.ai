@@ -2,11 +2,11 @@
 
 import { Form, FormSwitch } from '@ui-kit.ai/components/react-hook-form'
 
-export default function FormSwitchIsInvalid() {
+export default function SwitchWithReactHookForm() {
   return (
     <Form onSubmit={() => undefined}>
       <FormSwitch
-        isInvalid
+        description='Optional description'
         label='This is the label'
         name='notifications'
       />

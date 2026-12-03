@@ -7,6 +7,8 @@ import RadioGroupDefault from '#components/examples/radio-group/default'
 import RadioGroupIsDisabled from '#components/examples/radio-group/is-disabled'
 import RadioGroupIsInvalid from '#components/examples/radio-group/is-invalid'
 import RadioGroupTextPositionLeft from '#components/examples/radio-group/text-position-left'
+import RadioGroupWithReactHookForm from '#components/examples/radio-group/with-react-hook-form'
+import RadioGroupWithReactHookFormInvalid from '#components/examples/radio-group/with-react-hook-form-invalid'
 
 <ComponentPreview name='radio-group/default'>
   <RadioGroupDefault />
@@ -60,4 +62,31 @@ The `isDisabled` prop grays out every radio in the group and prevents focus and 
 <PropsTable
   name='RadioProps'
   path='../../packages/components/src/radio-group.tsx'
+/>
+
+## With React Hook Form
+
+```tsx
+import { Form, FormRadioGroup } from '@ui-kit.ai/components/react-hook-form'
+```
+
+`FormRadioGroup` takes the same children as a `RadioGroup`, and registers itself with the surrounding `Form` under the `name` you give it. It renders a `FieldError` for you. The field's value is the `value` of the selected `Radio`, or `null` while nothing is selected. The `name` prop is required: the component throws without it.
+
+Install `react-hook-form` to use it: the [Form guide](/docs/components/form) covers the setup.
+
+<ComponentPreview name='radio-group/with-react-hook-form'>
+  <RadioGroupWithReactHookForm />
+</ComponentPreview>
+
+The `isInvalid` prop marks the field as failing validation. It is also marked invalid automatically whenever the form reports an error for it.
+
+<ComponentPreview name='radio-group/with-react-hook-form-invalid'>
+  <RadioGroupWithReactHookFormInvalid />
+</ComponentPreview>
+
+### FormRadioGroup props
+
+<PropsTable
+  name='FormRadioGroupProps'
+  path='../../packages/components/src/react-hook-form/form-radio-group.tsx'
 />

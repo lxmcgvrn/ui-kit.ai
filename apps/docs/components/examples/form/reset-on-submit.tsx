@@ -10,7 +10,7 @@ const schema = z.object({
 
 type FieldValues = z.infer<typeof schema>
 
-export default function FormResetOnSubmitDefault() {
+export default function FormResetOnSubmitExample() {
   return (
     <Form<FieldValues>
       onSubmit={async (data) => {

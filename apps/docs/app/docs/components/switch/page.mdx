@@ -8,6 +8,8 @@ import SwitchIsDisabled from '#components/examples/switch/is-disabled'
 import SwitchIsInvalid from '#components/examples/switch/is-invalid'
 import SwitchTextPositionLeft from '#components/examples/switch/text-position-left'
 import SwitchTextPositionRight from '#components/examples/switch/text-position-right'
+import SwitchWithReactHookForm from '#components/examples/switch/with-react-hook-form'
+import SwitchWithReactHookFormInvalid from '#components/examples/switch/with-react-hook-form-invalid'
 
 <ComponentPreview name='switch/default'>
   <SwitchDefault />
@@ -50,7 +52,7 @@ The `isDisabled` prop grays out the switch and prevents focus and interaction.
 ## Invalid
 
 The `isInvalid` prop applies the error styling. A switch has no validation state of its own, so
-pass it from whatever is validating the value — `FormSwitch` does this for you.
+pass it from whatever is validating the value. `FormSwitch` does this for you, as shown below.
 
 <ComponentPreview name='switch/is-invalid'>
   <SwitchIsInvalid />
@@ -61,4 +63,33 @@ pass it from whatever is validating the value — `FormSwitch` does this for you
 <PropsTable
   name='SwitchProps'
   path='../../packages/components/src/switch.tsx'
+/>
+
+## With React Hook Form
+
+```tsx
+import { Form, FormSwitch } from '@ui-kit.ai/components/react-hook-form'
+```
+
+`FormSwitch` takes the same props as a `Switch`, and registers itself with the surrounding `Form` under the `name` you give it. The form value is a `boolean`. The `name` prop is required: the component throws without it.
+
+Unlike the other adapters, `FormSwitch` renders no `FieldError`: a switch has no children to put one in. It marks itself invalid when the form reports an error for its field, so render the message yourself if you need one.
+
+Install `react-hook-form` to use it: the [Form guide](/docs/components/form) covers the setup.
+
+<ComponentPreview name='switch/with-react-hook-form'>
+  <SwitchWithReactHookForm />
+</ComponentPreview>
+
+The `isInvalid` prop marks the field as failing validation. It is also marked invalid automatically whenever the form reports an error for it.
+
+<ComponentPreview name='switch/with-react-hook-form-invalid'>
+  <SwitchWithReactHookFormInvalid />
+</ComponentPreview>
+
+### FormSwitch props
+
+<PropsTable
+  name='FormSwitchProps'
+  path='../../packages/components/src/react-hook-form/form-switch.tsx'
 />

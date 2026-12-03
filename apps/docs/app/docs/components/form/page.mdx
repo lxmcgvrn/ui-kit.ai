@@ -1,23 +1,34 @@
 ---
 title: Form
-description: Groups inputs into a submittable form, with support for field validation errors.
+description: Connects the base components to React Hook Form, and shows how to wire them to other form state by hand.
 ---
 
 import FormDefault from '#components/examples/form/default'
+import FormOtherState from '#components/examples/form/other-form-state'
+import FormResetOnSubmitExample from '#components/examples/form/reset-on-submit'
+import FormSubmitButtonCustomLabel from '#components/examples/form/submit-button-custom-label'
+import FormSubmitButtonExample from '#components/examples/form/submit-button'
 
 <ComponentPreview name='form/default'>
   <FormDefault />
 </ComponentPreview>
 
+## Installation
+
+The `Form` components live in a subpath of the package, and `react-hook-form` is an optional peer dependency of it. Install it next to the components when you use the subpath, and import from `@ui-kit.ai/components/react-hook-form`. The main entry never imports `react-hook-form`, so it stays out of your bundle otherwise.
+
+```sh
+npm install react-hook-form
+```
+
 ## Usage
 
 ```tsx
-import { Form } from '@ui-kit.ai/components/react-hook-form'
+import { Form, FormResetOnSubmit, FormSubmitButton } from '@ui-kit.ai/components/react-hook-form'
 ```
 
 `Form` wraps [`react-hook-form`](https://react-hook-form.com): it creates the form context that
-every `Form*` field component — `FormTextField`, `FormComboBox`, `FormCheckboxGroup`,
-`FormSelect`, `FormSubmitButton` — reads from, so fields only need a `name` to be connected.
+every `Form*` field component reads from, so fields only need a `name` to be connected. Each field adapter is documented on the page of the component it wraps, under "With React Hook Form": [`TextField`](/docs/components/text-field), [`NumberField`](/docs/components/number-field), [`Select`](/docs/components/select), [`ComboBox`](/docs/components/combo-box), [`RadioGroup`](/docs/components/radio-group), [`CheckboxGroup`](/docs/components/checkbox-group) and [`Switch`](/docs/components/switch).
 
 Pass the shape of your field values as a type param to get a correctly typed argument in the
 `onSubmit` and `onError` callbacks.
@@ -73,9 +84,48 @@ function SignUpForm() {
 }
 ```
 
-## Props
+### Form props
 
 <PropsTable
   name='FormProps'
   path='../../packages/components/src/react-hook-form/form.tsx'
 />
+
+## FormSubmitButton
+
+`FormSubmitButton` accepts every `Button` prop, and reads `react-hook-form`'s state to manage two of them itself: it stays disabled until the form is dirty, and shows a pending state while the form is submitting or validating. Type in the field below to see the button become enabled.
+
+<ComponentPreview name='form/submit-button'>
+  <FormSubmitButtonExample />
+</ComponentPreview>
+
+Children default to `Submit`. Pass your own to override the label.
+
+<ComponentPreview name='form/submit-button-custom-label'>
+  <FormSubmitButtonCustomLabel />
+</ComponentPreview>
+
+### FormSubmitButton props
+
+<PropsTable
+  name='FormSubmitButtonProps'
+  path='../../packages/components/src/react-hook-form/form-submit-button.tsx'
+/>
+
+## FormResetOnSubmit
+
+`FormResetOnSubmit` renders nothing. Drop it anywhere inside a `Form` and it clears every field once `onSubmit` resolves without throwing. Submit the form below to see the field empty itself. It takes no props.
+
+<ComponentPreview name='form/reset-on-submit'>
+  <FormResetOnSubmitExample />
+</ComponentPreview>
+
+## Other form state
+
+The base components do not need a form library. `TextField` and the other fields take `value`, `onChange` and `isInvalid`, and `FieldError` shows a message while the field is invalid, so plain React state is enough to control a field and validate it. Set `validationBehavior='aria'` so the browser does not run its own validation as well.
+
+The example keeps the value and a touched flag in `useState`, derives the error message from them, and passes `isInvalid` and the message to `FieldError`. Wire other form libraries the same way: pass the library's value to `value`, its change handler to `onChange`, and its error to `isInvalid` and `FieldError`.
+
+<ComponentPreview name='form/other-form-state'>
+  <FormOtherState />
+</ComponentPreview>

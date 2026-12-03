@@ -1,28 +1,28 @@
 'use client'
 
-import { Description, Label, Radio } from '@ui-kit.ai/components'
-import { Form, FormRadioGroup } from '@ui-kit.ai/components/react-hook-form'
+import { Checkbox, Description, Label } from '@ui-kit.ai/components'
+import { Form, FormCheckboxGroup } from '@ui-kit.ai/components/react-hook-form'
 
-export default function FormRadioGroupDisabled() {
+export default function CheckboxGroupWithReactHookFormInvalid() {
   return (
     <Form onSubmit={() => undefined}>
-      <FormRadioGroup
-        isDisabled
-        name='plan'
+      <FormCheckboxGroup
+        isInvalid
+        name='preferences'
       >
         <Label>This is a label for a field</Label>
-        <Radio
+        <Checkbox
           description='Optional description'
           label='Item A'
           value='item-a'
         />
-        <Radio
+        <Checkbox
           description='Optional description'
           label='Item B'
           value='item-b'
         />
         <Description>This is a description for a field</Description>
-      </FormRadioGroup>
+      </FormCheckboxGroup>
     </Form>
   )
 }

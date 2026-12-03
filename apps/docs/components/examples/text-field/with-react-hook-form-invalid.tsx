@@ -4,7 +4,7 @@ import { FieldButtonClear, FieldGroup, Input, Label } from '@ui-kit.ai/component
 import { Form, FormTextField } from '@ui-kit.ai/components/react-hook-form'
 import { LucideAtSign } from 'lucide-react'
 
-export default function FormTextFieldIsInvalid() {
+export default function TextFieldWithReactHookFormInvalid() {
   return (
     <Form onSubmit={() => undefined}>
       <FormTextField

@@ -9,6 +9,8 @@ import ComboBoxDisabled from '#components/examples/combo-box/disabled'
 import ComboBoxDisabledKeys from '#components/examples/combo-box/disabled-keys'
 import ComboBoxInvalid from '#components/examples/combo-box/invalid'
 import ComboBoxSections from '#components/examples/combo-box/sections'
+import ComboBoxWithReactHookForm from '#components/examples/combo-box/with-react-hook-form'
+import ComboBoxWithReactHookFormInvalid from '#components/examples/combo-box/with-react-hook-form-invalid'
 
 <ComponentPreview name='combo-box/default'>
   <ComboBoxDefault />
@@ -102,4 +104,31 @@ The `disabledKeys` prop takes the `id` of each option that should be non-selecta
 <PropsTable
   name='FieldButtonClearProps'
   path='../../packages/components/src/field-button-clear.tsx'
+/>
+
+## With React Hook Form
+
+```tsx
+import { Form, FormComboBox } from '@ui-kit.ai/components/react-hook-form'
+```
+
+`FormComboBox` registers itself with the surrounding `Form` under the `name` you give it, and renders a `FieldError` for you, so validation messages from `react-hook-form` appear without any extra wiring. Pass the options through `items`, as you would to `ComboBox`. The `name` prop is required: the component throws without it.
+
+Install `react-hook-form` to use it: the [Form guide](/docs/components/form) covers the setup.
+
+<ComponentPreview name='combo-box/with-react-hook-form'>
+  <ComboBoxWithReactHookForm />
+</ComponentPreview>
+
+The `isInvalid` prop marks the field as failing validation. It is also marked invalid automatically whenever the form reports an error for it.
+
+<ComponentPreview name='combo-box/with-react-hook-form-invalid'>
+  <ComboBoxWithReactHookFormInvalid />
+</ComponentPreview>
+
+### FormComboBox props
+
+<PropsTable
+  name='FormComboBoxProps'
+  path='../../packages/components/src/react-hook-form/form-combo-box.tsx'
 />

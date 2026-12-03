@@ -8,6 +8,8 @@ import NumberFieldDisabled from '#components/examples/number-field/disabled'
 import NumberFieldFormatOptions from '#components/examples/number-field/format-options'
 import NumberFieldInvalid from '#components/examples/number-field/invalid'
 import NumberFieldPasscode from '#components/examples/number-field/passcode'
+import NumberFieldWithReactHookForm from '#components/examples/number-field/with-react-hook-form'
+import NumberFieldWithReactHookFormInvalid from '#components/examples/number-field/with-react-hook-form-invalid'
 
 <ComponentPreview name='number-field/default'>
   <NumberFieldDefault />
@@ -80,4 +82,31 @@ The `isInvalid` prop applies the error styling to the field and its steppers.
 <PropsTable
   name='NumberFieldIncrementButtonProps'
   path='../../packages/components/src/number-field.tsx'
+/>
+
+## With React Hook Form
+
+```tsx
+import { Form, FormNumberField } from '@ui-kit.ai/components/react-hook-form'
+```
+
+`FormNumberField` registers itself with the surrounding `Form` under the `name` you give it, and renders a `FieldError` for you, so validation messages from `react-hook-form` appear without any extra wiring. It takes the same props and children as `NumberField`. The form value is a `number`, or `null` while the field is empty. The `name` prop is required: the component throws without it.
+
+Install `react-hook-form` to use it: the [Form guide](/docs/components/form) covers the setup.
+
+<ComponentPreview name='number-field/with-react-hook-form'>
+  <NumberFieldWithReactHookForm />
+</ComponentPreview>
+
+The `isInvalid` prop marks the field as failing validation. It is also marked invalid automatically whenever the form reports an error for it.
+
+<ComponentPreview name='number-field/with-react-hook-form-invalid'>
+  <NumberFieldWithReactHookFormInvalid />
+</ComponentPreview>
+
+### FormNumberField props
+
+<PropsTable
+  name='FormNumberFieldProps'
+  path='../../packages/components/src/react-hook-form/form-number-field.tsx'
 />
