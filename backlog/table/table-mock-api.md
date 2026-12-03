@@ -1,6 +1,6 @@
 ---
 title: Give the stocks mock API sorting, page size and enough rows to page
-status: todo
+status: done
 priority: p2
 type: chore
 size: s
@@ -22,11 +22,11 @@ Read `backlog/table/README.md` for the decisions (1-based pages, the mock serves
 
 ## Acceptance criteria
 
-- [ ] `queryStocks` has tests for: slicing a page, a short last page, a page past the end (empty `items`, correct `total`), `pageSize` over the cap, ascending and descending sort on a numeric and a string key, stable ties, and `search`, `sort` and `page` together.
-- [ ] The response `meta` has `page`, `pageSize` and `total`, and the response type matches what the handler returns.
-- [ ] A bad `page`, `pageSize`, `sort` or `direction` gives a 400 response and does not throw.
-- [ ] `grep -n "Math.random" packages/mocks/src/api/stocks.ts` finds only the delay.
-- [ ] `pnpm check` passes.
+- [x] `queryStocks` has tests for: slicing a page, a short last page, a page past the end (empty `items`, correct `total`), `pageSize` over the cap, ascending and descending sort on a numeric and a string key, stable ties, and `search`, `sort` and `page` together.
+- [x] The response `meta` has `page`, `pageSize` and `total`, and the response type matches what the handler returns.
+- [x] A bad `page`, `pageSize`, `sort` or `direction` gives a 400 response and does not throw.
+- [x] `grep -n "Math.random" packages/mocks/src/api/stocks.ts` finds only the delay.
+- [x] `pnpm check` passes.
 
 ## Out of scope
 

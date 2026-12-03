@@ -8,7 +8,8 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "check:tsc": "tsc"
+    "check:tsc": "tsc",
+    "test": "vitest run"
   },
   "dependencies": {
     "lucide-react": "0.487.0",
@@ -16,9 +17,11 @@
     "zod": "3.25.62"
   },
   "devDependencies": {
+    "@types/node": "22.15.17",
     "@types/react": "19.3.3",
     "react": "19.3.1",
-    "typescript": "5.5.4"
+    "typescript": "5.5.4",
+    "vitest": "3.0.8"
   },
   "peerDependencies": {
     "react": "^19.0.0"

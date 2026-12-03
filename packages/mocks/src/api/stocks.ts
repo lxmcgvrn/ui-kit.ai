@@ -1,24 +1,30 @@
 import { delay, http, HttpResponse } from 'msw'
 import { z } from 'zod'
 
-const getRandomNumber = (min = 0, max = 100): number => {
-  return Math.floor(min + Math.random() * (max - min + 1))
-}
+import { STOCKS } from './stocks-data'
 
 export interface ListStockWatchlistItemsResponse {
-  items: {
-    id: string
-    name: string
-    percent_change: number
-    price_close: number
-    price_high: number
-    price_open: number
-  }
+  items: StockWatchlistItem[]
   meta: {
-    perPage: number
+    page: number
+    pageSize: number
     total: number
   }
 }
+
+export interface QueryStocksParams {
+  direction?: SortDirection
+  /** 1-based page number. */
+  page?: number
+  /** Rows per page; capped at {@link MAX_PAGE_SIZE}. */
+  pageSize?: number
+  search?: string
+  sort?: StockSortKey
+}
+
+export type SortDirection = 'asc' | 'desc'
+
+export type StockSortKey = keyof StockWatchlistItem
 
 export interface StockWatchlistItem {
   id: string
@@ -29,184 +35,67 @@ export interface StockWatchlistItem {
   price_open: number
 }
 
-const PAGE_SIZE = 6
+export const DEFAULT_PAGE_SIZE = 10
+export const MAX_PAGE_SIZE = 100
 
-const DATA = [
-  {
-    id: 'AAPL',
-    name: 'Apple Inc.',
-    percent_change: 1.2,
-    price_close: 150.75,
-    price_high: 152.3,
-    price_open: 149.5,
-  },
-  {
-    id: 'MSFT',
-    name: 'Microsoft Corp.',
-    percent_change: -0.5,
-    price_close: 299.1,
-    price_high: 301.0,
-    price_open: 298.0,
-  },
-  {
-    id: 'AMZN',
-    name: 'Amazon.com Inc.',
-    percent_change: 0.8,
-    price_close: 3450.0,
-    price_high: 3475.0,
-    price_open: 3420.0,
-  },
-  {
-    id: 'GOOGL',
-    name: 'Alphabet Inc.',
-    percent_change: 1.5,
-    price_close: 2800.5,
-    price_high: 2825.0,
-    price_open: 2780.0,
-  },
-  {
-    id: 'TSLA',
-    name: 'Tesla Inc.',
-    percent_change: -2.1,
-    price_close: 720.0,
-    price_high: 735.0,
-    price_open: 710.0,
-  },
-  {
-    id: 'FB',
-    name: 'Facebook Inc.',
-    percent_change: 0.3,
-    price_close: 355.0,
-    price_high: 360.0,
-    price_open: 350.0,
-  },
-  {
-    id: 'NVDA',
-    name: 'NVIDIA Corp.',
-    percent_change: 2.0,
-    price_close: 220.0,
-    price_high: 225.0,
-    price_open: 215.0,
-  },
-  {
-    id: 'PYPL',
-    name: 'PayPal Holdings Inc.',
-    percent_change: -1.0,
-    price_close: 275.0,
-    price_high: 280.0,
-    price_open: 270.0,
-  },
-  {
-    id: 'NFLX',
-    name: 'Netflix Inc.',
-    percent_change: 1.8,
-    price_close: 590.0,
-    price_high: 600.0,
-    price_open: 580.0,
-  },
-  {
-    id: 'ADBE',
-    name: 'Adobe Inc.',
-    percent_change: 0.7,
-    price_close: 650.0,
-    price_high: 655.0,
-    price_open: 640.0,
-  },
-  {
-    id: 'INTC',
-    name: 'Intel Corp.',
-    percent_change: -0.4,
-    price_close: 55.0,
-    price_high: 56.0,
-    price_open: 54.5,
-  },
-  {
-    id: 'CSCO',
-    name: 'Cisco Systems Inc.',
-    percent_change: 1.1,
-    price_close: 60.0,
-    price_high: 61.0,
-    price_open: 59.0,
-  },
-  {
-    id: 'ORCL',
-    name: 'Oracle Corp.',
-    percent_change: 0.9,
-    price_close: 90.0,
-    price_high: 92.0,
-    price_open: 88.0,
-  },
-  {
-    id: 'CRM',
-    name: 'Salesforce.com Inc.',
-    percent_change: 1.4,
-    price_close: 250.0,
-    price_high: 255.0,
-    price_open: 245.0,
-  },
-  {
-    id: 'QCOM',
-    name: 'Qualcomm Inc.',
-    percent_change: -0.7,
-    price_close: 140.0,
-    price_high: 142.0,
-    price_open: 138.0,
-  },
-  {
-    id: 'AMD',
-    name: 'Advanced Micro Devices Inc.',
-    percent_change: 2.5,
-    price_close: 110.0,
-    price_high: 112.0,
-    price_open: 108.0,
-  },
-  {
-    id: 'IBM',
-    name: 'International Business Machines Corp.',
-    percent_change: -1.2,
-    price_close: 145.0,
-    price_high: 147.0,
-    price_open: 143.0,
-  },
-  {
-    id: 'UBER',
-    name: 'Uber Technologies Inc.',
-    percent_change: 0.6,
-    price_close: 45.0,
-    price_high: 46.0,
-    price_open: 44.0,
-  },
-] as const satisfies StockWatchlistItem[]
+const SORT_KEYS = ['id', 'name', 'percent_change', 'price_close', 'price_high', 'price_open'] as const satisfies StockSortKey[]
+
+/** Filters, sorts and slices the stocks the way a server would. */
+export function queryStocks({
+  direction = 'asc',
+  page = 1,
+  pageSize = DEFAULT_PAGE_SIZE,
+  search,
+  sort,
+}: QueryStocksParams = {}): ListStockWatchlistItemsResponse {
+  const size = Math.min(pageSize, MAX_PAGE_SIZE)
+  const needle = search?.toLowerCase() ?? ''
+
+  const matches =
+    needle === ''
+      ? [...STOCKS]
+      : STOCKS.filter((stock) => Object.values(stock).some((value) => String(value).toLowerCase().includes(needle)))
+
+  if (sort != null) {
+    const sign = direction === 'asc' ? 1 : -1
+    matches.sort((a, b) => sign * compareStocks(a, b, sort) || a.id.localeCompare(b.id, 'en'))
+  }
+
+  const start = (page - 1) * size
+
+  return {
+    items: matches.slice(start, start + size),
+    meta: { page, pageSize: size, total: matches.length },
+  }
+}
+
+function compareStocks(a: StockWatchlistItem, b: StockWatchlistItem, sort: StockSortKey): number {
+  const left = a[sort]
+  const right = b[sort]
+  if (typeof left === 'number' && typeof right === 'number') return left - right
+  return String(left).localeCompare(String(right), 'en')
+}
 
 const searchParamsSchema = z.object({
-  page: z.string().pipe(z.coerce.number()).optional().default('0'),
+  direction: z.enum(['asc', 'desc']).optional(),
+  page: z.coerce.number().int().min(1).optional(),
+  pageSize: z.coerce.number().int().min(1).optional(),
   search: z.string().optional(),
+  sort: z.enum(SORT_KEYS).optional(),
 })
 
 export type GetStockWatchlistItemsData = z.input<typeof searchParamsSchema>
 
+const getRandomNumber = (min: number, max: number): number => Math.floor(min + Math.random() * (max - min + 1))
+
 export const getStocksHandler = http.get('/stocks', async ({ request }) => {
   await delay(getRandomNumber(300, 1200))
 
-  const url = new URL(request.url)
+  const parsed = searchParamsSchema.safeParse(Object.fromEntries(new URL(request.url).searchParams))
 
-  const { page, search } = await searchParamsSchema.parseAsync(Object.fromEntries(url.searchParams.entries())).catch(() => {
-    throw new Error('Invalid search params')
-  })
-
-  let items: StockWatchlistItem[] = [...DATA]
-
-  if (search != null && search !== '') {
-    items = items.filter((i) => Object.values(i).some((e: number | string) => e.toString().toLowerCase().includes(search.toLowerCase())))
+  if (!parsed.success) {
+    return HttpResponse.json({ error: 'Invalid search params', issues: parsed.error.issues }, { status: 400 })
   }
 
-  const itemsInPage = items.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE)
-
-  return HttpResponse.json({
-    items: itemsInPage,
-    meta: {
-      perPage: PAGE_SIZE,
-      total: items.length,
-    },
-  })
+  return HttpResponse.json(queryStocks(parsed.data))
 })
