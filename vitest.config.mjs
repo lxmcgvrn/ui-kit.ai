@@ -68,6 +68,7 @@ export default defineConfig({
     exclude: ['**/node_modules/**', '**/dist/**', '**/.next/**'],
     passWithNoTests: true,
     workspace: [
+      project('scripts', 'node', ['scripts/**/*.test.ts']),
       project('theme', 'node', ['src/theme/**/*.test.{js,cjs,mjs,ts,tsx}']),
       project('components', 'jsdom', ['src/components/**/__tests__/*.test.{js,cjs,mjs,ts,tsx}', 'src/mocks/**/*.test.{js,cjs,mjs,ts,tsx}']),
       project('docs', 'jsdom', ['src/docs/**/*.test.{js,cjs,mjs,ts,tsx}']),

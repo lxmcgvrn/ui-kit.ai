@@ -6,6 +6,12 @@ This repo is a **single npm package** — `@ui-kit.ai/components`. There is no w
 `package.json`, one lockfile, one `node_modules`. All tooling (ESLint, Prettier, TypeScript, Vite
 and Vitest) is configured once at the repo root.
 
+## Backlog
+
+Planned work lives in `backlog/`, one markdown ticket per file. `pnpm check:backlog` lints them, and
+`backlog/README.md` has the format and the protocol for working through them. `pnpm install` points
+git at `.githooks`, whose pre-commit hook runs that lint and a Prettier check on staged files.
+
 ## Structure
 
 - `src/components` - Core UI components (this is what gets published, as `dist/`). Each component

@@ -26,10 +26,12 @@
     "dist"
   ],
   "scripts": {
+    "backlog:next": "tsx scripts/backlog/cli.ts next",
     "build": "pnpm build:lib && pnpm build:docs",
     "build:docs": "cd src/docs && next build",
     "build:lib": "pnpm gen:theme && vite build",
-    "check": "pnpm check:prettier && pnpm check:eslint && pnpm check:tsc && pnpm check:vitest",
+    "check": "pnpm check:prettier && pnpm check:eslint && pnpm check:tsc && pnpm check:backlog && pnpm check:vitest",
+    "check:backlog": "tsx scripts/backlog/cli.ts lint",
     "check:eslint": "eslint .",
     "check:prettier": "prettier . --check",
     "check:tsc": "tsc && tsc -p src/docs",
@@ -39,6 +41,7 @@
     "fix:eslint": "eslint . --fix",
     "fix:prettier": "prettier . --write",
     "gen:theme": "tsx src/theme/gen-palette.ts",
+    "prepare": "git config core.hooksPath .githooks",
     "prepublishOnly": "pnpm build:lib",
     "smoke:pack": "./scripts/smoke-pack.sh"
   },

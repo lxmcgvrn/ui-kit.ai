@@ -1,0 +1,10 @@
+#!/bin/sh
+# Fast checks only: the full `pnpm check` is for the author to run before committing.
+set -e
+
+pnpm check:backlog
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+if [ -n "$staged" ]; then
+  echo "$staged" | xargs pnpm exec prettier --check --ignore-unknown
+fi
