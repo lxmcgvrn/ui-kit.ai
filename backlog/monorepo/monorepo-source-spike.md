@@ -1,6 +1,6 @@
 ---
 title: Spike - consume workspace packages as source without aliases
-status: todo
+status: done
 priority: p1
 type: chore
 size: m
@@ -34,11 +34,11 @@ Remove the worktree when you are done. Don't commit spike code.
 
 ## Acceptance criteria
 
-- [ ] `## Spike findings` answers all six questions with evidence, and includes the working config snippets.
-- [ ] The measured numbers sit next to the baselines, and the README says go or no-go.
-- [ ] The spike used no tsconfig `paths` and no Vitest, Vite or Next alias for a workspace package.
-- [ ] The worktree is removed, and no spike code is committed.
-- [ ] `pnpm check` passes in the main checkout.
+- [x] `## Spike findings` answers all six questions with evidence, and includes the working config snippets.
+- [x] The measured numbers sit next to the baselines, and the README says go or no-go.
+- [x] The spike used no tsconfig `paths` and no Vitest, Vite or Next alias for a workspace package.
+- [x] The worktree is removed, and no spike code is committed.
+- [x] `pnpm check` passes in the main checkout.
 
 ## Out of scope
 
