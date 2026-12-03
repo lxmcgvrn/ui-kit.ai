@@ -1,12 +1,14 @@
 'use client'
 
+import type { Page } from '#lib/pages'
+
 import {
   Autocomplete,
   Button,
   Dialog,
   DialogModal,
   DialogModalOverlay,
-  FieldGroup,
+  EmptyState,
   Input,
   Kbd,
   ListBox,
@@ -14,19 +16,12 @@ import {
   SearchField,
 } from '@ui-kit.ai/components'
 import { LucideSearch } from 'lucide-react'
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { useFilter } from 'react-aria-components'
-
-export interface SearchEntry {
-  heading?: string
-  href: string
-  text: string
-  title: string
-}
 
 const listeners = new Set<() => void>()
 let isOpen = false
-let index: Promise<SearchEntry[]> | undefined
+let index: Promise<Page[]> | undefined
 
 /** Looks like a field; opens search. */
 export function SearchButton() {
@@ -75,6 +70,7 @@ export function SearchDialog() {
       <DialogModal>
         <Dialog
           aria-label='Search the docs'
+          className='md:h-[50vh]'
           width='md'
         >
           <SearchResults />
@@ -84,63 +80,61 @@ export function SearchDialog() {
   )
 }
 
-/** Every word must match somewhere in the page title, heading or text. */
+/** Matches page titles, which name the components, so the right page comes first. */
 function SearchResults() {
-  const [entries, setEntries] = useState<SearchEntry[]>([])
+  const [pages, setPages] = useState<null | Page[]>(null)
   const [query, setQuery] = useState('')
   const filter = useFilter({ sensitivity: 'base' })
 
   useEffect(() => {
-    index ??= fetch('/search.json').then((response) => response.json() as Promise<SearchEntry[]>)
-    void index.then(setEntries)
+    index ??= fetch('/search.json').then((response) => response.json() as Promise<Page[]>)
+    void index.then(setPages)
   }, [])
 
-  const items = useMemo(() => {
-    const words = query.trim().split(/\s+/).filter(Boolean)
-    const matches = entries.filter((entry) =>
-      words.every((word) => filter.contains(`${entry.title} ${entry.heading ?? ''} ${entry.text}`, word))
-    )
-
-    return matches.slice(0, 50).map((entry) => ({
-      children: entry.heading == null ? entry.title : `${entry.title} › ${entry.heading}`,
-      description: entry.text.trim().slice(0, 140),
-      href: entry.href,
-      id: entry.href,
-      textValue: entry.heading ?? entry.title,
-    }))
-  }, [entries, filter, query])
+  const items = (pages ?? [])
+    .filter((page) => filter.contains(page.title, query.trim()))
+    .map((page) => ({ description: page.description, href: page.href, id: page.href, textValue: page.title }))
 
   return (
     <Autocomplete
-      // Already filtered above, across the full text rather than `textValue`.
-      filter={() => true}
       inputValue={query}
       onInputChange={setQuery}
     >
       <SearchField
         aria-label='Search'
         autoFocus
-        className='p-2'
+        className='border-default shrink-0 border-b p-2'
       >
-        <FieldGroup>
-          <Input
-            icon={<LucideSearch />}
-            isBorderless
-            placeholder='Search the docs…'
-          />
-        </FieldGroup>
-      </SearchField>
-      <ScrollArea className='max-h-[60vh] p-2'>
-        <ListBox
-          aria-label='Results'
-          items={items}
-          onAction={() => {
-            setSearchOpen(false)
-          }}
-          renderEmptyState={() => <p className='p-4 text-center text-sm'>No results</p>}
-          showCheckmarkOnSelected={false}
+        <Input
+          icon={<LucideSearch />}
+          isBorderless
+          placeholder='Search the docs…'
         />
-      </ScrollArea>
+      </SearchField>
+
+      {pages != null && items.length === 0 ? (
+        <div
+          className='flex flex-1'
+          role='status'
+        >
+          <EmptyState
+            body='Try another component name.'
+            icon={<LucideSearch />}
+            title='No results'
+          />
+        </div>
+      ) : (
+        <ScrollArea className='min-h-0 flex-1 p-2'>
+          <ListBox
+            aria-label='Results'
+            items={items}
+            onAction={() => {
+              setSearchOpen(false)
+            }}
+            showCheckmarkOnSelected={false}
+          />
+        </ScrollArea>
+      )}
     </Autocomplete>
   )
 }
