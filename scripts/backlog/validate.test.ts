@@ -42,6 +42,26 @@ test('a file name that is not a lowercase slug is rejected', () => {
   expect(lint([ticket('First_Ticket.md')])).toHaveLength(1)
 })
 
+test('a ticket in an epic directory passes', () => {
+  expect(lint([ticket('monorepo/first.md')])).toEqual([])
+})
+
+test('a ticket nested deeper than an epic is rejected', () => {
+  expect(lint([ticket('monorepo/phase-one/first.md')])).toHaveLength(1)
+})
+
+test('an epic directory that is not a slug is rejected', () => {
+  expect(lint([ticket('Monorepo/first.md')])).toHaveLength(1)
+})
+
+test('a slug is unique across epics', () => {
+  expect(lint([ticket('one/first.md'), ticket('two/first.md')])).toHaveLength(1)
+})
+
+test('a ticket depends on another by slug, in any epic', () => {
+  expect(lint([ticket('one/first.md', { depends_on: '[second]' }), ticket('two/second.md')])).toEqual([])
+})
+
 test('an unknown frontmatter field is rejected', () => {
   expect(lint([ticket('first.md', { assignee: 'alex' })])).toHaveLength(1)
 })

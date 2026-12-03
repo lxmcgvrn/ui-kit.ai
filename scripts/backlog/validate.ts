@@ -3,7 +3,7 @@ import { z } from 'zod'
 
 /** A ticket file, as read from disk. */
 export interface Source {
-  /** The file name, such as `012-tooltip-text.md`. */
+  /** The path inside `backlog/`: `tooltip-text.md`, or `epic/tooltip-text.md`. */
   file: string
   text: string
 }
@@ -12,8 +12,10 @@ export interface Source {
 export interface Ticket {
   body: string
   data: Frontmatter
+  /** The epic directory the ticket sits in, if any. */
+  epic: null | string
   file: string
-  /** The file name without `.md`: what other tickets' `depends_on` names. */
+  /** The slug, unique across epics: what other tickets' `depends_on` names. */
   id: string
 }
 
@@ -24,7 +26,7 @@ export const HEADINGS = ['Context', 'Work required', 'Acceptance criteria', 'Out
 
 const PRIORITIES = ['p0', 'p1', 'p2', 'p3'] as const
 
-const FILE_NAME = /^([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 const frontmatter = z.strictObject({
   blocked_reason: z.string().min(1).optional(),
@@ -52,8 +54,8 @@ export function lint(sources: Source[]): string[] {
 
 /** A ticket, or the first thing wrong with its file. */
 export function parseTicket({ file, text }: Source): string | Ticket {
-  const match = FILE_NAME.exec(file)
-  if (match?.[1] == null) return 'file name must be a lowercase slug, like `tooltip-text-slide.md`'
+  const location = locate(file)
+  if (typeof location === 'string') return location
 
   const split = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text)
   if (split?.[1] == null || split[2] == null) return 'must start with a `---` frontmatter block'
@@ -71,7 +73,7 @@ export function parseTicket({ file, text }: Source): string | Ticket {
   const problem = checkStatus(parsed.data) ?? checkBody(split[2], parsed.data)
   if (problem != null) return problem
 
-  return { body: split[2], data: parsed.data, file, id: match[1] }
+  return { body: split[2], data: parsed.data, epic: location.epic, file, id: location.id }
 }
 
 /** The ticket to work on: one in progress, else the most urgent ready one. */
@@ -145,6 +147,21 @@ function dependsOnItself(start: Ticket, byId: Map<string, Ticket>): boolean {
   }
 
   return false
+}
+
+/** Where a ticket path sits, or what is wrong with it. Epics nest one level. */
+function locate(file: string): string | { epic: null | string; id: string } {
+  const parts = file.split('/')
+  const name = parts.at(-1) ?? ''
+  const id = name.endsWith('.md') ? name.slice(0, -3) : ''
+  if (!SLUG.test(id)) return 'file name must be a lowercase slug, like `tooltip-text-slide.md`'
+  if (parts.length === 1) return { epic: null, id }
+
+  const epic = parts[0] ?? ''
+  if (parts.length > 2 || !SLUG.test(epic))
+    return 'tickets sit in `backlog/` or in one lowercase-slug epic directory, with no deeper nesting'
+
+  return { epic, id }
 }
 
 function rank(ticket: Ticket): number {

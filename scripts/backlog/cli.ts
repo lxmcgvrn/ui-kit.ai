@@ -1,9 +1,16 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { type Dirent, readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
 
 import { lint, parseTicket, pickNext, type Source, type Ticket } from './validate'
 
 const DIRECTORY = path.resolve(import.meta.dirname, '../../backlog')
+
+/** The entries of a directory, without READMEs, in a stable order. */
+function list(directory: string): Dirent[] {
+  return readdirSync(directory, { withFileTypes: true })
+    .filter((entry) => entry.name !== 'README.md')
+    .sort((a, b) => a.name.localeCompare(b.name))
+}
 
 function main(command: string | undefined): number {
   const sources = readSources()
@@ -30,12 +37,20 @@ function main(command: string | undefined): number {
   return 1
 }
 
-/** Every file in `backlog/` but the README must be a ticket. */
+/** Every file in `backlog/`, or one epic down, is a ticket. READMEs are not. */
 function readSources(): Source[] {
-  return readdirSync(DIRECTORY)
-    .filter((file) => file !== 'README.md')
-    .sort((a, b) => a.localeCompare(b))
-    .map((file) => ({ file, text: file.endsWith('.md') ? readFileSync(path.join(DIRECTORY, file), 'utf8') : '' }))
+  return list(DIRECTORY).flatMap((entry) => {
+    if (!entry.isDirectory()) return [toSource(entry.name)]
+
+    return list(path.join(DIRECTORY, entry.name)).map((child) => toSource(`${entry.name}/${child.name}`))
+  })
+}
+
+/** A ticket path as a source. A directory reads as empty, which lint rejects. */
+function toSource(file: string): Source {
+  const location = path.join(DIRECTORY, file)
+
+  return { file, text: file.endsWith('.md') && statSync(location).isFile() ? readFileSync(location, 'utf8') : '' }
 }
 
 process.exitCode = main(process.argv[2])
