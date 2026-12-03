@@ -4,7 +4,7 @@ import type { Properties } from 'csstype'
 export type Block = CustomProperties & Declarations & NestedRules
 
 /** Custom properties are case-sensitive, so they skip the kebab-case fold. */
-type CustomProperties = Record<`--${string}`, number | string>
+type CustomProperties = Record<`--${string}`, number | readonly string[] | string>
 
 /** An array declares one property twice — a fallback, then the upgrade. */
 type Declarations = {

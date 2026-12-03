@@ -83,8 +83,9 @@ exports[`generateTheme at depth lots 1`] = `
     --color-syntax-4: light-dark(oklch(0.52 0.1021 170.73), oklch(0.85 0.0843 170.73));
 }
 @utility bg-* {
-    background-color: --value(--theme-default-bg-*, [color]);
-    background-color: --alpha(--value(--theme-default-bg-*, [color]) / calc(--modifier(integer) * 1%));
+    --bg: --value(--theme-default-bg-*, [color]);
+    --bg: --alpha(--value(--theme-default-bg-*, [color]) / calc(--modifier(integer) * 1%));
+    background-color: var(--bg);
 }
 @utility border-* {
     border-color: --value(--theme-default-border-*, [color]);
@@ -95,11 +96,14 @@ exports[`generateTheme at depth lots 1`] = `
     color: --alpha(--value(--theme-default-text-*, [color]) / calc(--modifier(integer) * 1%));
 }
 @utility surface-primary {
+    --bg: var(--theme-default-bg-primary);
     &[data-hovered] {
+        --bg: var(--theme-default-bg-primary-hover);
         background-color: var(--theme-default-bg-primary-hover);
         background-image: none;
     }
     &[data-pressed] {
+        --bg: var(--theme-default-bg-primary);
         background-color: var(--theme-default-bg-primary);
         background-image: linear-gradient(to bottom, var(--theme-default-bg-primary-hover) calc(var(--depth-gradient-alpha) * 100% - 100%), var(--theme-default-bg-primary) calc(var(--depth-gradient-alpha) * 100%));
     }
@@ -254,8 +258,9 @@ exports[`generateTheme at depth none 1`] = `
     --color-syntax-4: light-dark(oklch(0.52 0.1021 170.73), oklch(0.85 0.0843 170.73));
 }
 @utility bg-* {
-    background-color: --value(--theme-default-bg-*, [color]);
-    background-color: --alpha(--value(--theme-default-bg-*, [color]) / calc(--modifier(integer) * 1%));
+    --bg: --value(--theme-default-bg-*, [color]);
+    --bg: --alpha(--value(--theme-default-bg-*, [color]) / calc(--modifier(integer) * 1%));
+    background-color: var(--bg);
 }
 @utility border-* {
     border-color: --value(--theme-default-border-*, [color]);
@@ -266,11 +271,14 @@ exports[`generateTheme at depth none 1`] = `
     color: --alpha(--value(--theme-default-text-*, [color]) / calc(--modifier(integer) * 1%));
 }
 @utility surface-primary {
+    --bg: var(--theme-default-bg-primary);
     &[data-hovered] {
+        --bg: var(--theme-default-bg-primary-hover);
         background-color: var(--theme-default-bg-primary-hover);
         background-image: none;
     }
     &[data-pressed] {
+        --bg: var(--theme-default-bg-primary);
         background-color: var(--theme-default-bg-primary);
         background-image: linear-gradient(to bottom, var(--theme-default-bg-primary-hover) calc(var(--depth-gradient-alpha) * 100% - 100%), var(--theme-default-bg-primary) calc(var(--depth-gradient-alpha) * 100%));
     }
@@ -425,8 +433,9 @@ exports[`generateTheme at depth some 1`] = `
     --color-syntax-4: light-dark(oklch(0.52 0.1021 170.73), oklch(0.85 0.0843 170.73));
 }
 @utility bg-* {
-    background-color: --value(--theme-default-bg-*, [color]);
-    background-color: --alpha(--value(--theme-default-bg-*, [color]) / calc(--modifier(integer) * 1%));
+    --bg: --value(--theme-default-bg-*, [color]);
+    --bg: --alpha(--value(--theme-default-bg-*, [color]) / calc(--modifier(integer) * 1%));
+    background-color: var(--bg);
 }
 @utility border-* {
     border-color: --value(--theme-default-border-*, [color]);
@@ -437,11 +446,14 @@ exports[`generateTheme at depth some 1`] = `
     color: --alpha(--value(--theme-default-text-*, [color]) / calc(--modifier(integer) * 1%));
 }
 @utility surface-primary {
+    --bg: var(--theme-default-bg-primary);
     &[data-hovered] {
+        --bg: var(--theme-default-bg-primary-hover);
         background-color: var(--theme-default-bg-primary-hover);
         background-image: none;
     }
     &[data-pressed] {
+        --bg: var(--theme-default-bg-primary);
         background-color: var(--theme-default-bg-primary);
         background-image: linear-gradient(to bottom, var(--theme-default-bg-primary-hover) calc(var(--depth-gradient-alpha) * 100% - 100%), var(--theme-default-bg-primary) calc(var(--depth-gradient-alpha) * 100%));
     }
@@ -596,8 +608,9 @@ exports[`generateTheme at radius lots 1`] = `
     --color-syntax-4: light-dark(oklch(0.52 0.1021 170.73), oklch(0.85 0.0843 170.73));
 }
 @utility bg-* {
-    background-color: --value(--theme-default-bg-*, [color]);
-    background-color: --alpha(--value(--theme-default-bg-*, [color]) / calc(--modifier(integer) * 1%));
+    --bg: --value(--theme-default-bg-*, [color]);
+    --bg: --alpha(--value(--theme-default-bg-*, [color]) / calc(--modifier(integer) * 1%));
+    background-color: var(--bg);
 }
 @utility border-* {
     border-color: --value(--theme-default-border-*, [color]);
@@ -608,11 +621,14 @@ exports[`generateTheme at radius lots 1`] = `
     color: --alpha(--value(--theme-default-text-*, [color]) / calc(--modifier(integer) * 1%));
 }
 @utility surface-primary {
+    --bg: var(--theme-default-bg-primary);
     &[data-hovered] {
+        --bg: var(--theme-default-bg-primary-hover);
         background-color: var(--theme-default-bg-primary-hover);
         background-image: none;
     }
     &[data-pressed] {
+        --bg: var(--theme-default-bg-primary);
         background-color: var(--theme-default-bg-primary);
         background-image: linear-gradient(to bottom, var(--theme-default-bg-primary-hover) calc(var(--depth-gradient-alpha) * 100% - 100%), var(--theme-default-bg-primary) calc(var(--depth-gradient-alpha) * 100%));
     }
@@ -767,8 +783,9 @@ exports[`generateTheme at radius none 1`] = `
     --color-syntax-4: light-dark(oklch(0.52 0.1021 170.73), oklch(0.85 0.0843 170.73));
 }
 @utility bg-* {
-    background-color: --value(--theme-default-bg-*, [color]);
-    background-color: --alpha(--value(--theme-default-bg-*, [color]) / calc(--modifier(integer) * 1%));
+    --bg: --value(--theme-default-bg-*, [color]);
+    --bg: --alpha(--value(--theme-default-bg-*, [color]) / calc(--modifier(integer) * 1%));
+    background-color: var(--bg);
 }
 @utility border-* {
     border-color: --value(--theme-default-border-*, [color]);
@@ -779,11 +796,14 @@ exports[`generateTheme at radius none 1`] = `
     color: --alpha(--value(--theme-default-text-*, [color]) / calc(--modifier(integer) * 1%));
 }
 @utility surface-primary {
+    --bg: var(--theme-default-bg-primary);
     &[data-hovered] {
+        --bg: var(--theme-default-bg-primary-hover);
         background-color: var(--theme-default-bg-primary-hover);
         background-image: none;
     }
     &[data-pressed] {
+        --bg: var(--theme-default-bg-primary);
         background-color: var(--theme-default-bg-primary);
         background-image: linear-gradient(to bottom, var(--theme-default-bg-primary-hover) calc(var(--depth-gradient-alpha) * 100% - 100%), var(--theme-default-bg-primary) calc(var(--depth-gradient-alpha) * 100%));
     }
@@ -938,8 +958,9 @@ exports[`generateTheme at radius some 1`] = `
     --color-syntax-4: light-dark(oklch(0.52 0.1021 170.73), oklch(0.85 0.0843 170.73));
 }
 @utility bg-* {
-    background-color: --value(--theme-default-bg-*, [color]);
-    background-color: --alpha(--value(--theme-default-bg-*, [color]) / calc(--modifier(integer) * 1%));
+    --bg: --value(--theme-default-bg-*, [color]);
+    --bg: --alpha(--value(--theme-default-bg-*, [color]) / calc(--modifier(integer) * 1%));
+    background-color: var(--bg);
 }
 @utility border-* {
     border-color: --value(--theme-default-border-*, [color]);
@@ -950,11 +971,14 @@ exports[`generateTheme at radius some 1`] = `
     color: --alpha(--value(--theme-default-text-*, [color]) / calc(--modifier(integer) * 1%));
 }
 @utility surface-primary {
+    --bg: var(--theme-default-bg-primary);
     &[data-hovered] {
+        --bg: var(--theme-default-bg-primary-hover);
         background-color: var(--theme-default-bg-primary-hover);
         background-image: none;
     }
     &[data-pressed] {
+        --bg: var(--theme-default-bg-primary);
         background-color: var(--theme-default-bg-primary);
         background-image: linear-gradient(to bottom, var(--theme-default-bg-primary-hover) calc(var(--depth-gradient-alpha) * 100% - 100%), var(--theme-default-bg-primary) calc(var(--depth-gradient-alpha) * 100%));
     }
@@ -1109,8 +1133,9 @@ exports[`generateTheme at saturation lots 1`] = `
     --color-syntax-4: light-dark(oklch(0.52 0.1021 170.73), oklch(0.85 0.1476 170.73));
 }
 @utility bg-* {
-    background-color: --value(--theme-default-bg-*, [color]);
-    background-color: --alpha(--value(--theme-default-bg-*, [color]) / calc(--modifier(integer) * 1%));
+    --bg: --value(--theme-default-bg-*, [color]);
+    --bg: --alpha(--value(--theme-default-bg-*, [color]) / calc(--modifier(integer) * 1%));
+    background-color: var(--bg);
 }
 @utility border-* {
     border-color: --value(--theme-default-border-*, [color]);
@@ -1121,11 +1146,14 @@ exports[`generateTheme at saturation lots 1`] = `
     color: --alpha(--value(--theme-default-text-*, [color]) / calc(--modifier(integer) * 1%));
 }
 @utility surface-primary {
+    --bg: var(--theme-default-bg-primary);
     &[data-hovered] {
+        --bg: var(--theme-default-bg-primary-hover);
         background-color: var(--theme-default-bg-primary-hover);
         background-image: none;
     }
     &[data-pressed] {
+        --bg: var(--theme-default-bg-primary);
         background-color: var(--theme-default-bg-primary);
         background-image: linear-gradient(to bottom, var(--theme-default-bg-primary-hover) calc(var(--depth-gradient-alpha) * 100% - 100%), var(--theme-default-bg-primary) calc(var(--depth-gradient-alpha) * 100%));
     }
@@ -1280,8 +1308,9 @@ exports[`generateTheme at saturation none 1`] = `
     --color-syntax-4: light-dark(oklch(0.52 0.047 170.73), oklch(0.85 0.0295 170.73));
 }
 @utility bg-* {
-    background-color: --value(--theme-default-bg-*, [color]);
-    background-color: --alpha(--value(--theme-default-bg-*, [color]) / calc(--modifier(integer) * 1%));
+    --bg: --value(--theme-default-bg-*, [color]);
+    --bg: --alpha(--value(--theme-default-bg-*, [color]) / calc(--modifier(integer) * 1%));
+    background-color: var(--bg);
 }
 @utility border-* {
     border-color: --value(--theme-default-border-*, [color]);
@@ -1292,11 +1321,14 @@ exports[`generateTheme at saturation none 1`] = `
     color: --alpha(--value(--theme-default-text-*, [color]) / calc(--modifier(integer) * 1%));
 }
 @utility surface-primary {
+    --bg: var(--theme-default-bg-primary);
     &[data-hovered] {
+        --bg: var(--theme-default-bg-primary-hover);
         background-color: var(--theme-default-bg-primary-hover);
         background-image: none;
     }
     &[data-pressed] {
+        --bg: var(--theme-default-bg-primary);
         background-color: var(--theme-default-bg-primary);
         background-image: linear-gradient(to bottom, var(--theme-default-bg-primary-hover) calc(var(--depth-gradient-alpha) * 100% - 100%), var(--theme-default-bg-primary) calc(var(--depth-gradient-alpha) * 100%));
     }
@@ -1451,8 +1483,9 @@ exports[`generateTheme at saturation some 1`] = `
     --color-syntax-4: light-dark(oklch(0.52 0.1021 170.73), oklch(0.85 0.0843 170.73));
 }
 @utility bg-* {
-    background-color: --value(--theme-default-bg-*, [color]);
-    background-color: --alpha(--value(--theme-default-bg-*, [color]) / calc(--modifier(integer) * 1%));
+    --bg: --value(--theme-default-bg-*, [color]);
+    --bg: --alpha(--value(--theme-default-bg-*, [color]) / calc(--modifier(integer) * 1%));
+    background-color: var(--bg);
 }
 @utility border-* {
     border-color: --value(--theme-default-border-*, [color]);
@@ -1463,11 +1496,14 @@ exports[`generateTheme at saturation some 1`] = `
     color: --alpha(--value(--theme-default-text-*, [color]) / calc(--modifier(integer) * 1%));
 }
 @utility surface-primary {
+    --bg: var(--theme-default-bg-primary);
     &[data-hovered] {
+        --bg: var(--theme-default-bg-primary-hover);
         background-color: var(--theme-default-bg-primary-hover);
         background-image: none;
     }
     &[data-pressed] {
+        --bg: var(--theme-default-bg-primary);
         background-color: var(--theme-default-bg-primary);
         background-image: linear-gradient(to bottom, var(--theme-default-bg-primary-hover) calc(var(--depth-gradient-alpha) * 100% - 100%), var(--theme-default-bg-primary) calc(var(--depth-gradient-alpha) * 100%));
     }

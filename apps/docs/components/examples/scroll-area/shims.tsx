@@ -25,7 +25,7 @@ export default function ScrollAreaShims() {
         <CardBody>
           <ScrollArea
             aria-label='On a card'
-            className='h-32 [--scroll-area-shim-color:var(--theme-default-bg-base-raised)]'
+            className='h-32'
             showShims
           >
             <div className='space-y-2 text-base'>

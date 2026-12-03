@@ -42,7 +42,7 @@ Set `orientation` to `both` to scroll in both directions.
 
 Set `showShims` to fade the content at each edge that has more content past it. A fade grows as you scroll away from the start and shrinks as you near the end. The fades use scroll-driven animations, so browsers without support show none.
 
-Fades blend into `--scroll-area-shim-color`, which defaults to the base background. When the area sits on another surface, set the variable to match, as the card does here. `--scroll-area-shim-size` sets how far a fade reaches (default `2rem`).
+Fades blend into the nearest background set with a `bg-*` class, so they match whatever surface the area sits on, like the card here, with nothing to configure. `--scroll-area-shim-size` sets how far a fade reaches (default `2rem`).
 
 <ComponentPreview name='scroll-area/shims'>
   <ScrollAreaShims />

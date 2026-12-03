@@ -56,7 +56,8 @@ export const DEPTH_TREATMENTS: Record<ThemeSetting, DepthTreatment> = {
 
 /** The utility name Tailwind matches, and the property it paints. */
 const FUNCTIONAL_UTILITIES: readonly [name: string, block: Block][] = [
-  ['bg-*', { backgroundColor: tokenValue('bg') }],
+  // `--bg` names the fill for anything inside to match, like a scroll shim.
+  ['bg-*', { '--bg': tokenValue('bg'), backgroundColor: 'var(--bg)' }],
   ['border-*', { borderColor: tokenValue('border') }],
   ['text-*', { color: tokenValue('text') }],
 ]
@@ -78,12 +79,15 @@ const RIM = `color-mix(in oklab, ${fill('bg-primary')}, black 15%)`
 
 /** Every layer of the interactive primary fill, in one class. */
 const SURFACE_PRIMARY: Block = {
+  '--bg': fill('bg-primary'),
   // Hover goes flat: the surface lights up rather than lifting again.
   '&[data-hovered]': {
+    '--bg': fill('bg-primary-hover'),
     backgroundColor: fill('bg-primary-hover'),
     backgroundImage: 'none',
   },
   '&[data-pressed]': {
+    '--bg': fill('bg-primary'),
     backgroundColor: fill('bg-primary'),
     backgroundImage: gradient('bg-primary-hover', 'bg-primary'),
   },
