@@ -1,10 +1,12 @@
 import { type ChildProcess, spawn } from 'node:child_process'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { parseArgs } from 'node:util'
 
-const REPO_ROOT = path.resolve(import.meta.dirname, '..')
+const WORKSPACE_FILE = 'pnpm-workspace.yaml'
+
+const REPO_ROOT = findRepoRoot(import.meta.dirname)
 const DOCS_ROOT = path.join(REPO_ROOT, 'apps/docs')
 const NEXT_BIN = path.join(DOCS_ROOT, 'node_modules/.bin/next')
 
@@ -65,6 +67,16 @@ interface Options {
 }
 
 class LockHeldError extends Error {}
+
+/** Looks upward for the workspace file that marks the repo root. */
+function findRepoRoot(start: string): string {
+  const parent = path.dirname(start)
+
+  if (existsSync(path.join(start, WORKSPACE_FILE))) return start
+  if (parent === start) throw new Error(`No ${WORKSPACE_FILE} found above ${import.meta.dirname}.`)
+
+  return findRepoRoot(parent)
+}
 
 /** Sync cleanups: restore files, kill children. */
 const cleanups = new Set<() => void>()

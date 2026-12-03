@@ -5,7 +5,7 @@
     "target": "ES2022",
     "types": ["node"]
   },
-  // Only the repo tooling lives here; every package type-checks itself.
-  "include": ["eslint.config.mjs", "scripts/**/*.ts", "vitest.config.mjs"],
+  // Only the root config lives here; every package type-checks itself.
+  "include": ["eslint.config.mjs"],
   "exclude": ["node_modules"]
 }

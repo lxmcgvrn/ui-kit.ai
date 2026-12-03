@@ -1,0 +1,17 @@
+{
+  "name": "@ui-kit.ai/docs-perf",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "docs-perf": "./bin.mjs"
+  },
+  "scripts": {
+    "check:tsc": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.17",
+    "tsx": "4.19.3",
+    "typescript": "5.5.4"
+  }
+}

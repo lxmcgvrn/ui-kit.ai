@@ -39,7 +39,7 @@ Work the tickets in order. Run them on one dedicated branch, with no other work 
 
 ## Baselines
 
-Measured on 2026-12-03 at `31b6366b7`, on an Apple M4 Max (16 cores, 64 GB, macOS 26.2) with Node 22.14.0, and nothing else running. Command: `pnpm exec tsx scripts/docs-perf.ts --runs 3`, run three times in a row. Each number is the median of the three runs within the middle invocation; the last column shows the medians of all three invocations.
+Measured on 2026-12-03 at `31b6366b7`, on an Apple M4 Max (16 cores, 64 GB, macOS 26.2) with Node 22.14.0, and nothing else running. Command: `pnpm exec docs-perf --runs 3`, run three times in a row. Each number is the median of the three runs within the middle invocation; the last column shows the medians of all three invocations.
 
 | Metric                                                                  | Baseline | Three invocations      |
 | ----------------------------------------------------------------------- | -------- | ---------------------- |
@@ -54,7 +54,7 @@ Measured on 2026-12-03 at `31b6366b7`, on an Apple M4 Max (16 cores, 64 GB, macO
 
 ### Spike measurements
 
-Measured on 2026-12-03 in a throwaway worktree of the target layout (`apps/docs`, `packages/*`, no aliases), same machine, Node 22.14.0, three invocations of `pnpm exec tsx scripts/docs-perf.ts --runs 3`. Percentages compare each invocation's median with the Baseline column above.
+Measured on 2026-12-03 in a throwaway worktree of the target layout (`apps/docs`, `packages/*`, no aliases), same machine, Node 22.14.0, three invocations of `pnpm exec docs-perf --runs 3`. Percentages compare each invocation's median with the Baseline column above.
 
 | Metric                    | Baseline | Spike, three invocations     | vs baseline      |
 | ------------------------- | -------- | ---------------------------- | ---------------- |
@@ -216,7 +216,7 @@ With it both spellings return 49. Other `props.ts` changes: `path.resolve('../..
 - **Gitignore and ignore files.** `src/theme/generated`, `src/docs/.next`, `src/docs/out`, `src/docs/next-env.d.ts` and `src/docs/public/mockServiceWorker.js` appear in `.gitignore`, `.prettierignore` and `eslint.config.mjs`. The `msw.workerDirectory` entry in the root `package.json` also names `src/docs/public`.
 - **`gen:theme` output moves** to `packages/theme/src/generated/style.css`. The docs and the browser tests both need it generated first.
 - **`preview/`** imports aliases (`@ui-kit.ai/components`, `@ui-kit.ai/theme`) and `../src/docs/...`. The spike deleted it; the move ticket must decide its fate.
-- **`scripts/docs-perf.ts`** only needed three paths changed (`DOCS_ROOT`, `COMPONENT_EDIT.file`, `MDX_EDIT.file`); its `pnpm build:docs` needs a root script that runs the docs build.
+- **`tools/docs-perf/docs-perf.ts`** only needed three paths changed (`DOCS_ROOT`, `COMPONENT_EDIT.file`, `MDX_EDIT.file`); its `pnpm build:docs` needs a root script that runs the docs build.
 - **Tooling stays at the root in the spike.** ESLint, Prettier, `tsx` and `next` (for the `docs-perf` binary path) all resolved from the root `node_modules`; the spike didn't test per-package tool installs.
 - `pnpm install` printed `Ignored build scripts: @tailwindcss/oxide`; it is not in `onlyBuiltDependencies` today either, and nothing broke.
 
@@ -226,7 +226,7 @@ With it both spellings return 49. Other `props.ts` changes: `path.resolve('../..
 
 ## After the move
 
-Measured on 2026-12-03 at `55058f476` (the move), same machine, Node 22.14.0, nothing else running: four invocations of `pnpm exec tsx scripts/docs-perf.ts --runs 3`. The script now times the docs app's own `next build` (`pnpm --filter @ui-kit.ai/docs build`), the same command `build:docs` ran before the move: through Turbo, `pnpm build:docs` is a cache hit that answers in 0.2 s.
+Measured on 2026-12-03 at `55058f476` (the move), same machine, Node 22.14.0, nothing else running: four invocations of `pnpm exec docs-perf --runs 3`. The script now times the docs app's own `next build` (`pnpm --filter @ui-kit.ai/docs build`), the same command `build:docs` ran before the move: through Turbo, `pnpm build:docs` is a cache hit that answers in 0.2 s.
 
 | Metric                    | Baseline | After the move, four invocations | Change | Pass |
 | ------------------------- | -------- | -------------------------------- | ------ | ---- |

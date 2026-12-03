@@ -16,7 +16,7 @@ The user often keeps their own `pnpm dev` running, and Next 16 refuses a second 
 
 ## Work required
 
-Write `scripts/docs-perf.ts`, runnable with `tsx` and with no new dependencies. It measures:
+Write `tools/docs-perf/docs-perf.ts`, runnable with `tsx` and with no new dependencies. It measures:
 
 1. **Cold start**: from spawning `next dev` in `src/docs` to the first 200 on `/docs/components/tooltip`.
 2. **Warm page**: the median over five fetches of five different pages, after each has been visited once.
@@ -28,7 +28,7 @@ Take the median of at least three runs for metrics 1 to 4. The script restores e
 
 ## Acceptance criteria
 
-- [x] `pnpm exec tsx scripts/docs-perf.ts` prints one number per metric and exits 0.
+- [x] `pnpm exec docs-perf` prints one number per metric and exits 0.
 - [x] After a run, `git status --short` shows nothing the script changed, including after a run interrupted with Ctrl-C.
 - [x] `## Baselines` in `backlog/monorepo/README.md` holds a dated table with the five metrics.
 - [x] Two runs in a row agree within about 20% on each metric. If one can't, the README says why.

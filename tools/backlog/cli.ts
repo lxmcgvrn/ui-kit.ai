@@ -1,9 +1,22 @@
-import { type Dirent, readdirSync, readFileSync, statSync } from 'node:fs'
+import { type Dirent, existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
 
 import { lint, parseTicket, pickNext, type Source, type Ticket } from './validate'
 
-const DIRECTORY = path.resolve(import.meta.dirname, '../../backlog')
+const WORKSPACE_FILE = 'pnpm-workspace.yaml'
+
+/** The `backlog/` directory of this repo, wherever the command runs. */
+const DIRECTORY = path.join(findRepoRoot(import.meta.dirname), 'backlog')
+
+/** Looks upward for the workspace file that marks the repo root. */
+function findRepoRoot(start: string): string {
+  const parent = path.dirname(start)
+
+  if (existsSync(path.join(start, WORKSPACE_FILE))) return start
+  if (parent === start) throw new Error(`No ${WORKSPACE_FILE} found above ${import.meta.dirname}.`)
+
+  return findRepoRoot(parent)
+}
 
 /** The entries of a directory, without READMEs, in a stable order. */
 function list(directory: string): Dirent[] {
@@ -33,7 +46,7 @@ function main(command: string | undefined): number {
     return 0
   }
 
-  console.error('Usage: backlog.ts lint | next')
+  console.error('Usage: backlog lint | next')
   return 1
 }
 

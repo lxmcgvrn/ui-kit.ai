@@ -24,7 +24,7 @@ Things the Turborepo docs don't answer, which this spike must:
 
 ## Work required
 
-Do this in a throwaway git worktree, for example `git worktree add ../boondoggle-spike`, with a rough version of the final layout: move the components, theme, mocks and docs app into `packages/*` and `apps/docs`, add `pnpm-workspace.yaml`, and remove every `paths` and alias. Don't polish. Answer the six questions above, and re-run `scripts/docs-perf.ts` against the worktree.
+Do this in a throwaway git worktree, for example `git worktree add ../boondoggle-spike`, with a rough version of the final layout: move the components, theme, mocks and docs app into `packages/*` and `apps/docs`, add `pnpm-workspace.yaml`, and remove every `paths` and alias. Don't polish. Answer the six questions above, and re-run `tools/docs-perf/docs-perf.ts` against the worktree.
 
 Record in `## Spike findings` in `backlog/monorepo/README.md`: for each question, the answer, and the exact config that worked (the `exports`, `imports` and `publishConfig` blocks, the `next.config.mjs` changes, and the CSS `@source` lines), so `monorepo-move-into-workspace` can copy them. Add the measured numbers beside the baselines, and a go or no-go.
 

@@ -11,7 +11,7 @@ depends_on: [monorepo-source-spike]
 
 This is the move itself. It can't land in pieces: a half-moved repo doesn't build, so the whole layout changes in one green commit. Keep it mechanical, and copy the working config from `## Spike findings` in `backlog/monorepo/README.md` instead of redesigning. If it still can't land as one commit, stop and split the ticket.
 
-Read `backlog/monorepo/README.md` for the target layout and decisions, then the root `package.json`, `vite.config.mjs`, `vitest.config.mjs`, `tsconfig*.json`, `eslint.config.mjs`, `scripts/smoke-pack.sh`, and `src/docs/next.config.mjs`.
+Read `backlog/monorepo/README.md` for the target layout and decisions, then the root `package.json`, `vite.config.mjs`, `vitest.config.mjs`, `tsconfig*.json`, `eslint.config.mjs`, `tools/smoke-pack/smoke-pack.sh`, and `src/docs/next.config.mjs`.
 
 Where things go:
 
@@ -29,7 +29,7 @@ Where things go:
 6. Point `turbopack.root` and `outputFileTracingRoot` at the repo root.
 7. In `apps/docs/app/global.css`, import the library stylesheet through its package export, and keep explicit `@source` lines for `packages/components/src` and `packages/theme/src`.
 8. Update every `path='../components/...'` prop in the docs pages so the props tables still resolve, and keep `apps/docs/lib/props.ts` showing props declared in this library and in React Aria.
-9. Update `scripts/docs-perf.ts` and `scripts/smoke-pack.sh` for the new paths. They move to `tools/` in a later ticket.
+9. Update `tools/docs-perf/docs-perf.ts` and `tools/smoke-pack/smoke-pack.sh` for the new paths. They move to `tools/` in a later ticket.
 
 ## Acceptance criteria
 

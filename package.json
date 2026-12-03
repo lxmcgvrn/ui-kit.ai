@@ -3,12 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "backlog:next": "tsx scripts/backlog/cli.ts next",
+    "backlog:next": "backlog next",
     "build": "turbo run build",
     "build:docs": "turbo run build --filter=@ui-kit.ai/docs",
     "build:lib": "turbo run build --filter=@ui-kit.ai/components",
     "check": "turbo run //#check:prettier //#check:eslint check:tsc //#check:backlog test",
-    "check:backlog": "tsx scripts/backlog/cli.ts lint",
+    "check:backlog": "backlog lint",
     "check:eslint": "eslint .",
     "check:prettier": "prettier . --check",
     "check:tsc": "tsc",
@@ -17,12 +17,14 @@
     "fix:eslint": "eslint . --fix",
     "fix:prettier": "prettier . --write",
     "prepare": "git config core.hooksPath .githooks",
-    "smoke:pack": "./scripts/smoke-pack.sh",
-    "test": "vitest run"
+    "smoke:pack": "turbo run smoke:pack"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@types/node": "22.15.17",
+    "@ui-kit.ai/backlog": "workspace:*",
+    "@ui-kit.ai/docs-perf": "workspace:*",
+    "@ui-kit.ai/smoke-pack": "workspace:*",
     "eslint": "10.8.1",
     "eslint-config-prettier": "10.1.8",
     "eslint-plugin-comment-slop": "1.2.0",
@@ -38,13 +40,9 @@
     "prettier-plugin-packagejson": "2.5.10",
     "prettier-plugin-tailwindcss": "0.6.11",
     "tailwindcss": "4.1.6",
-    "tsx": "4.19.3",
     "turbo": "2.11.13",
     "typescript": "5.5.4",
-    "typescript-eslint": "8.67.0",
-    "vitest": "3.0.8",
-    "yaml": "2.9.1",
-    "zod": "3.25.62"
+    "typescript-eslint": "8.67.0"
   },
   "packageManager": "pnpm@10.6.3",
   "engines": {

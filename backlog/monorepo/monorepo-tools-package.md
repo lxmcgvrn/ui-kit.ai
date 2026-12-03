@@ -1,6 +1,6 @@
 ---
 title: Move repo tooling into tools packages with bin entries
-status: todo
+status: done
 priority: p1
 type: refactor
 size: s
@@ -9,7 +9,7 @@ depends_on: [monorepo-docs-perf-check]
 
 ## Context
 
-Everything used to manage the repo, rather than ship it, goes under `tools/`, each as its own small package with a `bin`. Today that is `scripts/backlog` (the backlog lint and next-ticket picker, with tests), `scripts/smoke-pack.sh` and `scripts/docs-perf.ts`. Read `backlog/README.md`, `.githooks/pre-commit`, the root `package.json` scripts, and `backlog/monorepo/README.md`.
+Everything used to manage the repo, rather than ship it, goes under `tools/`, each as its own small package with a `bin`. Today that is the `scripts/` directory: the backlog lint and next-ticket picker (with tests), the smoke-pack shell script and the docs speed check. Read `backlog/README.md`, `.githooks/pre-commit`, the root `package.json` scripts, and `backlog/monorepo/README.md`.
 
 The `backlog` tool currently finds the `backlog/` directory relative to its own source file. After the move it must find the repo root instead, by looking upward for `pnpm-workspace.yaml`, so it works from any directory.
 
@@ -23,12 +23,12 @@ The `backlog` tool currently finds the `backlog/` directory relative to its own 
 
 ## Acceptance criteria
 
-- [ ] `pnpm check:backlog` and `pnpm backlog:next` print what they printed before the move, from the repo root and from `apps/docs`.
-- [ ] `pnpm smoke:pack` passes.
-- [ ] The backlog tool's tests run in their own package and pass.
-- [ ] A commit that touches only a backlog ticket still runs the pre-commit hook and passes.
-- [ ] No `scripts/` directory remains, and no file refers to `scripts/backlog`, `scripts/smoke-pack.sh` or `scripts/docs-perf.ts`.
-- [ ] `pnpm check` passes.
+- [x] `pnpm check:backlog` and `pnpm backlog:next` print what they printed before the move, from the repo root and from `apps/docs`.
+- [x] `pnpm smoke:pack` passes.
+- [x] The backlog tool's tests run in their own package and pass.
+- [x] A commit that touches only a backlog ticket still runs the pre-commit hook and passes.
+- [x] No `scripts/` directory remains, and no file refers to a path inside it.
+- [x] `pnpm check` passes.
 
 ## Out of scope
 

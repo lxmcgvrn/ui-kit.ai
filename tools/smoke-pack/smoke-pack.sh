@@ -13,7 +13,15 @@
 
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# The repo root is the nearest parent holding pnpm-workspace.yaml.
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+while [ ! -f "$ROOT/pnpm-workspace.yaml" ]; do
+    if [ "$ROOT" = "/" ]; then
+        echo "smoke:pack: no pnpm-workspace.yaml found above this script." >&2
+        exit 1
+    fi
+    ROOT="$(dirname "$ROOT")"
+done
 PKG_DIR="$ROOT/packages/components"
 PKG_NAME="$(node -p "require('$PKG_DIR/package.json').name")"
 

@@ -1,0 +1,12 @@
+{
+  "name": "@ui-kit.ai/smoke-pack",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "smoke-pack": "./smoke-pack.sh"
+  },
+  "scripts": {
+    "smoke:pack": "smoke-pack"
+  }
+}

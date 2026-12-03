@@ -9,7 +9,7 @@ depends_on: [monorepo-move-into-workspace]
 
 ## Context
 
-The move is only a success if the docs site is as fast to iterate on as before. `monorepo-baseline` recorded the numbers and `scripts/docs-perf.ts` re-measures them. Read `backlog/monorepo/README.md`, especially `## Baselines` and `## Spike findings`.
+The move is only a success if the docs site is as fast to iterate on as before. `monorepo-baseline` recorded the numbers and `tools/docs-perf/docs-perf.ts` re-measures them. Read `backlog/monorepo/README.md`, especially `## Baselines` and `## Spike findings`.
 
 Likely causes if something regressed: the docs app compiling a symlinked package slower than local source, a broader file watcher scope, Tailwind scanning more files, the props-table language service resolving through the workspace, or Turbo's cache hashing adding start-up time to `pnpm dev`.
 
@@ -17,7 +17,7 @@ If another `next dev` holds the lock, don't kill it: set this ticket `blocked`.
 
 ## Work required
 
-Run `scripts/docs-perf.ts` and write the results under `## After the move` in `backlog/monorepo/README.md`, next to the baselines, with the percentage change for each metric. A metric within 20% of its baseline, or faster, passes. Fix any regression at its cause. If one resists a reasonable attempt, set the ticket `blocked` and write what you tried.
+Run `tools/docs-perf/docs-perf.ts` and write the results under `## After the move` in `backlog/monorepo/README.md`, next to the baselines, with the percentage change for each metric. A metric within 20% of its baseline, or faster, passes. Fix any regression at its cause. If one resists a reasonable attempt, set the ticket `blocked` and write what you tried.
 
 Also check that editing a component file in `packages/components/src` hot-reloads the docs page that uses it without a full reload, and that the docs production build output has no missing pages.
 
