@@ -2,7 +2,7 @@ import { type RefObject, useLayoutEffect, useState } from 'react'
 
 /** What a `ScrollArea` renders around its content. */
 export interface ScrollAreaState {
-  /** Whether the content holds an element that is already a tab stop. */
+  /** Whether the content holds a tab stop, or a widget that manages its own focus. */
   hasFocusableContent: boolean
   /** Whether there is more content than fits, per axis. */
   isScrollable: Record<ScrollAxis, boolean>
@@ -14,7 +14,7 @@ export type ScrollAxis = 'horizontal' | 'vertical'
 /** How long after the last scroll event the area still counts as scrolling. */
 const SCROLL_IDLE_MS = 100
 
-/** Elements a keyboard user can tab to. */
+/** Elements that let keyboard users reach the content without an extra tab stop. */
 const FOCUSABLE_SELECTOR = [
   'a[href]',
   'area[href]',
@@ -26,6 +26,11 @@ const FOCUSABLE_SELECTOR = [
   'iframe',
   '[contenteditable]:not([contenteditable="false"])',
   '[tabindex]:not([tabindex^="-"])',
+  // Composite widgets move focus among their own items.
+  '[role="grid"]',
+  '[role="listbox"]',
+  '[role="menu"]',
+  '[role="tree"]',
 ].join(',')
 
 /** Attributes whose change can add or remove a tab stop. */
@@ -54,7 +59,7 @@ export function useScrollArea(ref: RefObject<HTMLElement | null>, axes: ScrollAx
     let idleTimer: ReturnType<typeof setTimeout> | undefined
 
     const measure = () => {
-      writeViewportSize(container)
+      writeViewport(container)
       writeThumbMetrics(container, observedAxes)
       const next = readState(container, content, observedAxes)
       setState((previous) => (isSameState(previous, next) ? previous : next))
@@ -116,7 +121,11 @@ function writeThumbMetrics(container: HTMLElement, axes: ScrollAxis[]) {
   }
 }
 
-function writeViewportSize(container: HTMLElement) {
+/** Writes the visible box, and the padding the scrollbar overlay steps back over. */
+function writeViewport(container: HTMLElement) {
+  const { direction, paddingLeft, paddingRight, paddingTop } = getComputedStyle(container)
   container.style.setProperty('--scroll-area-viewport-width', `${String(container.clientWidth)}px`)
   container.style.setProperty('--scroll-area-viewport-height', `${String(container.clientHeight)}px`)
+  container.style.setProperty('--scroll-area-padding-block-start', paddingTop)
+  container.style.setProperty('--scroll-area-padding-inline-start', direction === 'rtl' ? paddingRight : paddingLeft)
 }

@@ -10,6 +10,7 @@ import {
   Input,
   Kbd,
   ListBox,
+  ScrollArea,
   SearchField,
 } from '@ui-kit.ai/components'
 import { LucideSearch } from 'lucide-react'
@@ -129,16 +130,17 @@ function SearchResults() {
           />
         </FieldGroup>
       </SearchField>
-      <ListBox
-        aria-label='Results'
-        className='max-h-[60vh] overflow-y-auto p-2'
-        items={items}
-        onAction={() => {
-          setSearchOpen(false)
-        }}
-        renderEmptyState={() => <p className='p-4 text-center text-sm'>No results</p>}
-        showCheckmarkOnSelected={false}
-      />
+      <ScrollArea className='max-h-[60vh] p-2'>
+        <ListBox
+          aria-label='Results'
+          items={items}
+          onAction={() => {
+            setSearchOpen(false)
+          }}
+          renderEmptyState={() => <p className='p-4 text-center text-sm'>No results</p>}
+          showCheckmarkOnSelected={false}
+        />
+      </ScrollArea>
     </Autocomplete>
   )
 }

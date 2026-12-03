@@ -1,4 +1,4 @@
-import { type ComponentProps, type PointerEvent, type RefObject, useRef } from 'react'
+import { type ComponentProps, type MouseEvent, type PointerEvent, type RefObject, useRef } from 'react'
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
@@ -24,10 +24,10 @@ const containerStyles = tv({
 
 const contentStyles = tv({
   variants: {
-    // Sticky overlays travel within their parent, so it must span the content.
+    // Spans wide content for the sticky overlay; text still wraps natively.
     orientation: {
-      both: 'w-max min-w-full',
-      horizontal: 'w-max min-w-full',
+      both: 'w-fit min-w-full',
+      horizontal: 'w-fit min-w-full',
       vertical: '',
     },
   },
@@ -130,7 +130,11 @@ export function ScrollArea({ children, orientation = 'vertical', ref, showShims 
           className='pointer-events-none sticky start-0 top-0 z-10 h-0 w-0 [--shim-color:var(--scroll-area-shim-color,var(--theme-default-bg-base))]
             [--shim-size:var(--scroll-area-shim-size,2rem)]'
         >
-          <div className='absolute start-0 top-0 h-(--scroll-area-viewport-height) w-(--scroll-area-viewport-width)'>
+          {/* Sticky offsets stop at the area's padding; step back over it to the edges. */}
+          <div
+            className='absolute -start-(--scroll-area-padding-inline-start) -top-(--scroll-area-padding-block-start) h-(--scroll-area-viewport-height)
+              w-(--scroll-area-viewport-width)'
+          >
             {showShims &&
               axes
                 .flatMap((axis) => SHIM_EDGES[axis])
@@ -169,6 +173,11 @@ interface ScrollbarProps {
 function edgeCoordinate(axis: ScrollAxis, box: DOMRect, isReversed: boolean) {
   if (axis === 'vertical') return box.top
   return isReversed ? box.right : box.left
+}
+
+/** Like a native scrollbar, pressing this one leaves focus in place. */
+function keepFocus(event: MouseEvent) {
+  event.preventDefault()
 }
 
 function measure(axis: ScrollAxis, element: HTMLElement) {
@@ -236,6 +245,7 @@ function Scrollbar({ axis, containerRef, hasCorner }: ScrollbarProps) {
     <div
       className={trackStyles({ axis, hasCorner })}
       data-scroll-area-track={axis}
+      onMouseDown={keepFocus}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       ref={trackRef}

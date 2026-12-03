@@ -20,6 +20,7 @@ import { tv } from 'tailwind-variants'
 
 import { Button } from './button'
 import { Heading } from './heading'
+import { ScrollArea, type ScrollAreaProps } from './scroll-area'
 
 const modalOverlayStyles = tv({
   base: [
@@ -117,12 +118,11 @@ export function DialogCloseButton(props: Omit<ComponentProps<typeof Button>, 'ar
 DialogCloseButton.displayName = 'DialogCloseButton'
 
 /** Wrapper to render scrollable content within the dialog. */
-export function DialogContent({ ref, ...props }: HTMLProps<HTMLDivElement>) {
+export function DialogContent(props: ScrollAreaProps) {
   return (
-    <div
+    <ScrollArea
       {...props}
       className={twMerge(
-        'scrollbar-thin overflow-y-auto',
         'text-base',
         'shrink grow',
         // padding
@@ -132,7 +132,6 @@ export function DialogContent({ ref, ...props }: HTMLProps<HTMLDivElement>) {
         props.className
       )}
       data-dialog-content
-      ref={ref}
     />
   )
 }

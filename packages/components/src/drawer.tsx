@@ -20,6 +20,7 @@ import { tv } from 'tailwind-variants'
 
 import { Button } from './button'
 import { Heading } from './heading'
+import { ScrollArea, type ScrollAreaProps } from './scroll-area'
 
 /* Transparent, like the dialog's: the page behind stays readable. */
 const overlayStyles = tv({
@@ -121,15 +122,14 @@ export function DrawerCloseButton(props: DrawerCloseButtonProps) {
 }
 DrawerCloseButton.displayName = 'DrawerCloseButton'
 
-export interface DrawerContentProps extends HTMLProps<HTMLDivElement> {}
+export interface DrawerContentProps extends ScrollAreaProps {}
 
 /** Wrapper to render scrollable content within the drawer. */
-export function DrawerContent({ ref, ...props }: DrawerContentProps) {
+export function DrawerContent(props: DrawerContentProps) {
   return (
-    <div
+    <ScrollArea
       {...props}
       className={twMerge(
-        'scrollbar-thin overflow-y-auto',
         'text-base',
         'shrink grow',
         // padding
@@ -139,7 +139,6 @@ export function DrawerContent({ ref, ...props }: DrawerContentProps) {
         props.className
       )}
       data-drawer-content
-      ref={ref}
     />
   )
 }

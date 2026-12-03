@@ -35,6 +35,7 @@ import { tv } from 'tailwind-variants'
 import { AnimatedIconContainer } from './animated-icon-container'
 import { Button } from './button'
 import { Checkbox } from './checkbox'
+import { ScrollArea } from './scroll-area'
 import { Skeleton } from './skeleton'
 
 const columnWrapperStyles = tv({
@@ -293,12 +294,21 @@ function ColumnSortControl({ sortDirection }: { sortDirection: RACSortDirection 
 ColumnSortControl.displayName = 'ColumnSortControl'
 
 /** The scroll container a {@link Table} needs before columns can resize. */
-export function ResizableTableContainer(props: RACResizableTableContainerProps) {
+export function ResizableTableContainer({ children, onScroll, ...props }: RACResizableTableContainerProps) {
   return (
     <RACTableContainer
       {...props}
-      className={twMerge('relative', 'w-full', 'scrollbar-thin overflow-auto', props.className)}
-    />
+      className={twMerge('relative', 'w-full', props.className)}
+    >
+      {/* React Aria sizes the columns from the nearest scrolling ancestor: this. */}
+      <ScrollArea
+        className='h-full max-h-[inherit]'
+        onScroll={onScroll}
+        orientation='both'
+      >
+        {children}
+      </ScrollArea>
+    </RACTableContainer>
   )
 }
 ResizableTableContainer.displayName = 'ResizableTableContainer'

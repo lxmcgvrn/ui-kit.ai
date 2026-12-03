@@ -114,11 +114,6 @@ and to any focus-within element that has a focus-visible child.
   cursor: not-allowed;
 }
 
-/* Re-usable class for thin scrollbars (e.g. dialog, dropdown, etc) */
-.scrollbar-thin {
-  scrollbar-width: thin;
-}
-
 /* Chrome, Safari and Opera */
 .no-scrollbar::-webkit-scrollbar {
   display: none;

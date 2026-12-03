@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 
-import { TopNav } from '@ui-kit.ai/components'
+import { ScrollArea, TopNav } from '@ui-kit.ai/components'
 import { twMerge } from 'tailwind-merge'
 
 /** The page frame: the header on top, the body below. */
@@ -54,14 +54,13 @@ export function LayoutPage({ className, ...props }: ComponentProps<'div'>) {
 }
 
 /** A sticky column under the header, shown from the `md` breakpoint up. */
-export function LayoutSidebar({ className, ...props }: ComponentProps<'aside'>) {
+export function LayoutSidebar({ children, className, ...props }: ComponentProps<'aside'>) {
   return (
     <aside
       {...props}
-      className={twMerge(
-        'bg-base sticky top-12 hidden h-[calc(100dvh-3rem)] w-64 shrink-0 flex-col gap-3 overflow-y-auto p-3 md:flex',
-        className
-      )}
-    />
+      className={twMerge('bg-base sticky top-12 hidden h-[calc(100dvh-3rem)] w-64 shrink-0 md:block', className)}
+    >
+      <ScrollArea className='h-full p-3'>{children}</ScrollArea>
+    </aside>
   )
 }

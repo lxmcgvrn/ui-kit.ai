@@ -33,5 +33,6 @@ This app is a workspace package. It reaches the library, the theme and the mocks
 - **Readable pages:** everything on a page, including demo source, must be in the server-rendered HTML so agents and crawlers can read it. Avoid content that only exists after client-side rendering, such as lazily mounted tabs.
 - **Tailwind sources:** `app/global.css` lists the library and theme source with explicit `@source` lines, because Tailwind doesn't scan outside the app. A new package that holds classes needs a line there.
 - **Styling:** use library components and theme tokens. Write Tailwind inline in `className`. `tv` slots are forbidden by lint; for conditional styling use one `tv` call with `variants`.
+- **Scrolling:** the page scrolls natively. Anything that scrolls inside a contained element, such as the sidebar, the table of contents, search results or a code block, uses the library's `ScrollArea`, never `overflow-auto`.
 - **Dev singletons:** keep the TypeScript service and the Shiki highlighter on `globalThis`. Next re-runs server modules after every edit, and rebuilding them is slow.
 - **Comments:** short one-line JSDoc, American English. `eslint-plugin-comment-slop` enforces length and wording.

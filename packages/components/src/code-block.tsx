@@ -5,6 +5,7 @@ import { Prism as SyntaxHighlighter, type SyntaxHighlighterProps } from 'react-s
 import { AnimatedIconContainer } from './animated-icon-container'
 import { FieldButton } from './field-button'
 import { useCopyConfirmation } from './hooks/use-copy-confirmation'
+import { ScrollArea } from './scroll-area'
 import { Tooltip, TooltipTrigger } from './tooltip'
 
 export interface CodeBlockProps extends SyntaxHighlighterProps {
@@ -31,15 +32,20 @@ export function CodeBlock({ showLineNumbers = true, ...props }: CodeBlockProps) 
 
   return (
     <div className='relative w-full'>
-      <SyntaxHighlighter
-        {...props}
-        PreTag={undefined}
-        showLineNumbers={showLineNumbers}
-        useInlineStyles={false}
-        wrapLines
+      <ScrollArea
+        aria-label='Code'
+        orientation='horizontal'
       >
-        {typeof props.children === 'string' ? props.children.trim() : props.children}
-      </SyntaxHighlighter>
+        <SyntaxHighlighter
+          {...props}
+          PreTag={undefined}
+          showLineNumbers={showLineNumbers}
+          useInlineStyles={false}
+          wrapLines
+        >
+          {typeof props.children === 'string' ? props.children.trim() : props.children}
+        </SyntaxHighlighter>
+      </ScrollArea>
       <TooltipTrigger>
         <FieldButton
           aria-label='Copy to clipboard'

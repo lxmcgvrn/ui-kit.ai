@@ -21,6 +21,7 @@ import { FieldGroup } from './field-group'
 import { Input } from './input'
 import { OptionRenderer } from './options'
 import { Popover } from './popover'
+import { ScrollArea } from './scroll-area'
 
 export interface ComboBoxButtonProps extends Omit<ComponentProps<typeof FieldButton>, 'children' | 'isDisabled' | 'onPress'> {}
 
@@ -109,19 +110,21 @@ export function ComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'lis
           <Popover
             className='w-[calc(var(--trigger-width)+var(--spacing))]' // Account for the margin on the combobox button
           >
-            <RACListBox<T>
-              className='max-h-[inherit] overflow-auto p-1 outline-0 [clip-path:inset(0_0_0_0_round_.25rem)]'
-              items={items}
-              renderEmptyState={renderEmptyState}
-            >
-              {(props) => (
-                <OptionRenderer
-                  {...props}
-                  showCheckmarkOnSelected={showCheckmarkOnSelected}
-                  type='listbox'
-                />
-              )}
-            </RACListBox>
+            <ScrollArea className='max-h-[inherit] [clip-path:inset(0_0_0_0_round_.25rem)]'>
+              <RACListBox<T>
+                className='p-1 outline-0'
+                items={items}
+                renderEmptyState={renderEmptyState}
+              >
+                {(props) => (
+                  <OptionRenderer
+                    {...props}
+                    showCheckmarkOnSelected={showCheckmarkOnSelected}
+                    type='listbox'
+                  />
+                )}
+              </RACListBox>
+            </ScrollArea>
           </Popover>
         </>
       ))}

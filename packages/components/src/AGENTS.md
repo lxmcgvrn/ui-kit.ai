@@ -23,6 +23,13 @@ const popoverStyles = tv({
 })
 ```
 
+# Scrolling
+
+- Anything that scrolls inside a contained element (a popover's list, a dialog's body, a table, a code block) is a `ScrollArea`. Never put `overflow-auto` or `overflow-y-auto` on an element yourself.
+- The page itself is the exception: it keeps the browser's own scrolling, so never wrap a page or app shell in a `ScrollArea`.
+- Padding can go on the `ScrollArea` itself. Give it `max-h-[inherit]` inside a popover, so that it takes the height React Aria allows.
+- When a React Aria collection (`Menu`, `ListBox`, `Table`) would be the scroll container, wrap it in a `ScrollArea` instead. React Aria scrolls the focused item into view through any scrolling ancestor.
+
 # Testing
 
 - Test behaviour: what happens on press, type, select or swap. Don't assert how it looks (sizes, positions, padding, colour, which classes apply). Appearance is tuned by eye, and later by snapshot tests.

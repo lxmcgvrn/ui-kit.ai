@@ -6,6 +6,7 @@ import { Menu as RACMenu, MenuTrigger as RACMenuTrigger } from 'react-aria-compo
 import type { OptionsSchema } from './types/options'
 
 import { OptionRenderer } from './options'
+import { ScrollArea } from './scroll-area'
 
 export interface MenuProps<T extends OptionsSchema<'menu'> = OptionsSchema<'menu'>>
   extends Omit<RACMenuProps<T>, 'children' | 'className'> {
@@ -16,18 +17,20 @@ export interface MenuProps<T extends OptionsSchema<'menu'> = OptionsSchema<'menu
 /** A menu displays a list of actions or options that a user can choose. */
 export function Menu<T extends OptionsSchema<'menu'>>({ showCheckmarkOnSelected = true, ...props }: MenuProps<T>) {
   return (
-    <RACMenu
-      {...props}
-      className='scrollbar-thin max-h-[inherit] overflow-auto p-1 outline outline-0 [clip-path:inset(0_0_0_0_round_.25rem)]'
-    >
-      {(renderProps) => (
-        <OptionRenderer<'menu'>
-          {...renderProps}
-          showCheckmarkOnSelected={showCheckmarkOnSelected}
-          type='menu'
-        />
-      )}
-    </RACMenu>
+    <ScrollArea className='max-h-[inherit] [clip-path:inset(0_0_0_0_round_.25rem)]'>
+      <RACMenu
+        {...props}
+        className='p-1 outline-0'
+      >
+        {(renderProps) => (
+          <OptionRenderer<'menu'>
+            {...renderProps}
+            showCheckmarkOnSelected={showCheckmarkOnSelected}
+            type='menu'
+          />
+        )}
+      </RACMenu>
+    </ScrollArea>
   )
 }
 Menu.displayName = 'Menu'

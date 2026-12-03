@@ -20,12 +20,12 @@ function getThumb(area: HTMLElement) {
   return thumb
 }
 
-function renderArea(content: React.ReactNode = tallContent) {
+function renderArea(content: React.ReactNode = tallContent, style: React.CSSProperties = areaSize) {
   render(
     <ScrollArea
       aria-label='Scrollable'
       data-testid='area'
-      style={areaSize}
+      style={style}
     >
       {content}
     </ScrollArea>
@@ -73,6 +73,31 @@ test('scrolling to the end moves the thumb to the end of its track', async () =>
   })
 })
 
+test('pressing the bottom of the track in a padded area scrolls towards the end', async () => {
+  const area = renderArea(tallContent, { ...areaSize, padding: 16 })
+  await waitFor(() => {
+    expect(findThumb(area)).not.toBeNull()
+  })
+
+  await userEvent.click(area, { position: { x: areaSize.width - 4, y: areaSize.height - 4 } })
+
+  expect(area.scrollTop).toBeGreaterThan(0)
+})
+
+test('pressing the scrollbar leaves focus where it was', async () => {
+  render(<Button>Outside</Button>)
+  const area = renderArea()
+  await waitFor(() => {
+    expect(findThumb(area)).not.toBeNull()
+  })
+  const button = screen.getByRole('button', { name: 'Outside' })
+  button.focus()
+
+  await userEvent.click(getThumb(area))
+
+  expect(button).toHaveFocus()
+})
+
 test('arrow keys scroll a focused area that has no focusable content', async () => {
   const area = renderArea()
 
@@ -99,6 +124,64 @@ test('an area that has focusable content adds no tab stop', async () => {
 
   expect(screen.getByRole('button', { name: 'Inside' })).toHaveFocus()
   expect(area).not.toHaveAttribute('tabindex')
+})
+
+test('an area holding a listbox adds no tab stop', async () => {
+  const area = renderArea(
+    <div
+      aria-label='Options'
+      role='listbox'
+      style={{ height: 1000 }}
+    />
+  )
+  await waitFor(() => {
+    expect(findThumb(area)).not.toBeNull()
+  })
+
+  expect(area).not.toHaveAttribute('tabindex')
+})
+
+test('an area revealed from a collapsed panel shows its scrollbar', async () => {
+  render(
+    <div
+      data-testid='panel'
+      hidden
+    >
+      <ScrollArea
+        aria-label='Scrollable'
+        data-testid='area'
+        style={areaSize}
+      >
+        {tallContent}
+      </ScrollArea>
+    </div>
+  )
+  await sleep(50)
+
+  screen.getByTestId('panel').hidden = false
+
+  await waitFor(() => {
+    expect(findThumb(screen.getByTestId('area'))).not.toBeNull()
+  })
+})
+
+test('text in an area that scrolls both ways wraps instead of scrolling sideways', async () => {
+  render(
+    <ScrollArea
+      aria-label='Scrollable'
+      data-testid='area'
+      orientation='both'
+      style={areaSize}
+    >
+      <p>{'A sentence long enough to wrap. '.repeat(10)}</p>
+    </ScrollArea>
+  )
+  const area = screen.getByTestId('area')
+
+  await waitFor(() => {
+    expect(area.scrollHeight).toBeGreaterThan(area.clientHeight)
+  })
+  expect(area.scrollWidth).toBe(area.clientWidth)
 })
 
 test('an area whose content fits renders no scrollbar thumb', async () => {

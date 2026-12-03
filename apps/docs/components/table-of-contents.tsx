@@ -1,6 +1,6 @@
 'use client'
 
-import { Disclosure, DisclosureButton, DisclosurePanel, Link } from '@ui-kit.ai/components'
+import { Disclosure, DisclosureButton, DisclosurePanel, Link, ScrollArea } from '@ui-kit.ai/components'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { tv } from 'tailwind-variants'
@@ -22,9 +22,11 @@ interface Heading {
 /** The contents in a sticky column beside the article, on wide screens. */
 export function TableOfContentsDesktop() {
   return (
-    <aside className='sticky top-22 hidden h-fit max-h-[calc(100dvh-8rem)] w-52 shrink-0 overflow-y-auto xl:block'>
-      <p className='text-hi-contrast mb-2 text-sm font-medium'>On this page</p>
-      <TableOfContents />
+    <aside className='sticky top-22 hidden h-fit w-52 shrink-0 xl:block'>
+      <ScrollArea className='max-h-[calc(100dvh-8rem)]'>
+        <p className='text-hi-contrast mb-2 text-sm font-medium'>On this page</p>
+        <TableOfContents />
+      </ScrollArea>
     </aside>
   )
 }

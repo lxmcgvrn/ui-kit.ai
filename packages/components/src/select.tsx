@@ -25,6 +25,7 @@ import type { OptionsSchema } from './types/options'
 import { AnimatedIconContainer } from './animated-icon-container'
 import { OptionRenderer } from './options'
 import { Popover } from './popover'
+import { ScrollArea } from './scroll-area'
 import { fieldVariants } from './styles/field-variants'
 import { renderSlot, type SlotNode } from './types/slotted-node'
 
@@ -67,18 +68,20 @@ export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listb
         <>
           <SelectButtons>{children}</SelectButtons>
           <Popover className='min-w-(--trigger-width)'>
-            <RACListBox<T>
-              className='max-h-[inherit] overflow-auto p-1 outline-none [clip-path:inset(0_0_0_0_round_.25rem)]'
-              items={items}
-            >
-              {(props) => (
-                <OptionRenderer
-                  {...props}
-                  showCheckmarkOnSelected={showCheckmarkOnSelected}
-                  type='listbox'
-                />
-              )}
-            </RACListBox>
+            <ScrollArea className='max-h-[inherit] [clip-path:inset(0_0_0_0_round_.25rem)]'>
+              <RACListBox<T>
+                className='p-1 outline-none'
+                items={items}
+              >
+                {(props) => (
+                  <OptionRenderer
+                    {...props}
+                    showCheckmarkOnSelected={showCheckmarkOnSelected}
+                    type='listbox'
+                  />
+                )}
+              </RACListBox>
+            </ScrollArea>
           </Popover>
         </>
       ))}

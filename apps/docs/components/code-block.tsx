@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react'
 
-import { ButtonCopy } from '@ui-kit.ai/components'
+import { ButtonCopy, ScrollArea } from '@ui-kit.ai/components'
 import { useRef } from 'react'
 import { twMerge } from 'tailwind-merge'
 
@@ -24,12 +24,14 @@ export function CodeBlock({ children, className, title }: CodeBlockProps) {
       {title == null ? null : (
         <figcaption className='border-default text-lo-contrast border-b px-4 py-2 font-mono text-xs'>{title}</figcaption>
       )}
-      <div
-        className='overflow-x-auto p-4 [&_pre]:!bg-transparent'
+      <ScrollArea
+        aria-label={title ?? 'Code'}
+        className='p-4 [&_pre]:!bg-transparent'
+        orientation='horizontal'
         ref={body}
       >
         {children}
-      </div>
+      </ScrollArea>
       <ButtonCopy
         aria-label='Copy code'
         className='absolute top-1 right-1'
