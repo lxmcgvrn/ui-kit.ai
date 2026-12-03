@@ -121,18 +121,6 @@ export function Pagination({
     </PaginationContext>
   )
 }
-
-/** Formats numbers for the locale the app (or its `I18nProvider`) runs in. */
-function useNumberFormat() {
-  const { locale } = useLocale()
-  return useMemo(() => new Intl.NumberFormat(locale), [locale])
-}
-
-function usePaginationContext(part: string) {
-  const context = use(PaginationContext)
-  if (context == null) throw new Error(`${part} must be rendered inside a Pagination`)
-  return context
-}
 Pagination.displayName = 'Pagination'
 
 export interface PaginationSummaryProps extends Omit<ComponentPropsWithoutRef<'span'>, 'children'> {
@@ -348,3 +336,15 @@ export function PaginationPageSize({ children, className, options = DEFAULT_PAGE
   )
 }
 PaginationPageSize.displayName = 'PaginationPageSize'
+
+/** Formats numbers for the locale the app (or its `I18nProvider`) runs in. */
+function useNumberFormat() {
+  const { locale } = useLocale()
+  return useMemo(() => new Intl.NumberFormat(locale), [locale])
+}
+
+function usePaginationContext(part: string) {
+  const context = use(PaginationContext)
+  if (context == null) throw new Error(`${part} must be rendered inside a Pagination`)
+  return context
+}
