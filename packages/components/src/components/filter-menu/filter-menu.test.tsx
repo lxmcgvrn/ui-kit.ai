@@ -202,6 +202,12 @@ test('a filter with no definition renders nothing', () => {
   expect(screen.queryByRole('group')).toBeNull()
 })
 
+test('a filter that names an item, not a group, renders nothing', () => {
+  render(<Filters defaultValue={[{ id: 'open', values: ['closed'] }]} />)
+
+  expect(screen.queryByRole('group')).toBeNull()
+})
+
 test('textValue labels the tag when an item has rich children', () => {
   render(
     <FilterMenu

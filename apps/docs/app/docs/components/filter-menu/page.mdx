@@ -47,7 +47,8 @@ so people can pick several values in a row.
 A `FilterGroup` takes an `id`, a `textValue` that names it in the menu and on its tags, and an
 optional `icon`. A `FilterGroupItem` takes the same props as a `MenuItem`. Its children label it in
 the menu, and text children label the tag too. When the children aren't plain text, set `textValue`
-for the tag.
+for the tag. Every `id` must be unique across the whole menu, groups and items alike, so two groups
+can't both offer `none`.
 
 A tag shows its group's icon, then its values in pick order: "Urgent, High". A new pick adds to the
 end, so the rest of the tag holds still. Press the tag to toggle values. Clearing the last value

@@ -85,20 +85,15 @@ export function FilterMenu({ children, onChange, value }: FilterMenuProps) {
 }
 FilterMenu.displayName = 'FilterMenu'
 
+/** Holds every `FilterGroup` and `FilterGroupItem`, each keyed by its `id`. */
 interface FilterCollection {
   [Symbol.iterator]: () => Iterator<FilterNode>
   getChildren: (key: RACKey) => Iterable<FilterNode>
-}
-
-interface FilterDefinition {
-  icon: ReactNode
-  id: string
-  label: string
-  options: FilterOption[]
+  getItem: (key: RACKey) => FilterNode | null
 }
 
 interface FilterMenuState {
-  filters: FilterDefinition[]
+  collection: FilterCollection
 
   /** Replaces the filter with the same `id`. Empty `values` removes it. */
   setFilter: (filter: FilterValue) => void
@@ -114,14 +109,7 @@ interface FilterNode {
   props?: { description?: ReactNode; icon?: ReactNode }
   rendered: ReactNode
   textValue: string
-}
-
-interface FilterOption {
-  children: ReactNode
-  description: ReactNode
-  icon: ReactNode
-  id: string
-  textValue: string
+  type: string
 }
 
 const FilterMenuStateContext = createContext<FilterMenuState | null>(null)
@@ -137,7 +125,6 @@ function FilterRow({ collection }: FilterRowProps) {
   if (menuProps == null) throw new Error('FilterRow must be inside a FilterMenu.')
   const { onChange, value } = menuProps
   const triggerRef = useRef<HTMLButtonElement>(null)
-  const filters = useMemo(() => toDefinitions(collection), [collection])
 
   const state = useMemo<FilterMenuState>(() => {
     const setFilter = (next: FilterValue) => {
@@ -147,8 +134,8 @@ function FilterRow({ collection }: FilterRowProps) {
       else onChange(isApplied ? value.map((filter) => (filter.id === next.id ? next : filter)) : [...value, next])
     }
 
-    return { filters, setFilter, triggerRef, value }
-  }, [filters, onChange, value])
+    return { collection, setFilter, triggerRef, value }
+  }, [collection, onChange, value])
 
   return (
     <FilterMenuStateContext value={state}>
@@ -224,7 +211,7 @@ AddFilterButton.displayName = 'AddFilterButton'
 
 /** Opens a menu with a submenu of values for each filter. */
 function AddFilterMenu() {
-  const { filters } = useFilterMenuState()
+  const { collection } = useFilterMenuState()
   const [isPicking, setIsPicking] = useState(false)
 
   const onOpenChange = (isOpen: boolean) => {
@@ -244,18 +231,18 @@ function AddFilterMenu() {
         shouldUpdatePosition={!isPicking}
       >
         <Menu aria-label='Filters'>
-          {filters.map((definition) => (
-            <SubmenuTrigger key={definition.id}>
+          {[...collection].map((group) => (
+            <SubmenuTrigger key={group.key}>
               <MenuItem
-                icon={definition.icon}
-                id={definition.id}
-                textValue={definition.label}
+                icon={group.props?.icon}
+                id={group.key}
+                textValue={group.textValue}
               >
-                {definition.label}
+                {group.textValue}
               </MenuItem>
               <Popover>
                 <FilterValuesMenu
-                  definition={definition}
+                  group={group}
                   onPicked={onPicked}
                 />
               </Popover>
@@ -281,7 +268,7 @@ const EXIT_MS = 1000
 
 /** A tag for each applied filter. Animates them in and out. */
 function FilterTags() {
-  const { filters, value } = useFilterMenuState()
+  const { collection, value } = useFilterMenuState()
   const [entries, setEntries] = useState(() => value.map((filter): FilterEntry => ({ filter, growsIn: false, isExiting: false })))
   const [renderedValue, setRenderedValue] = useState(value)
   const exitingIds = entries.flatMap((entry) => (entry.isExiting ? [entry.filter.id] : [])).join()
@@ -304,14 +291,15 @@ function FilterTags() {
 
   // A tag mounts with its element, so `useFitWidth` measures it on mount.
   return entries.map((entry) => {
-    const definition = filters.find((candidate) => candidate.id === entry.filter.id)
-    return definition == null ? null : (
+    const group = collection.getItem(entry.filter.id)
+    // Item ids share the collection's keys, so check the id names a group.
+    return group?.type === 'filter-group' ? (
       <FilterTag
-        definition={definition}
         entry={entry}
+        group={group}
         key={entry.filter.id}
       />
-    )
+    ) : null
   })
 }
 FilterTags.displayName = 'FilterTags'
@@ -332,12 +320,12 @@ const filterTagStyles = tv({
 })
 
 interface FilterTagProps {
-  definition: FilterDefinition
   entry: FilterEntry
+  group: FilterNode
 }
 
 /** Shows an applied filter as a tag. */
-function FilterTag({ definition, entry }: FilterTagProps) {
+function FilterTag({ entry, group }: FilterTagProps) {
   const { filter, growsIn, isExiting } = entry
   const tagRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLSpanElement>(null)
@@ -346,7 +334,7 @@ function FilterTag({ definition, entry }: FilterTagProps) {
   return (
     <div
       aria-hidden={isExiting || undefined}
-      aria-label={`${definition.label} filter`}
+      aria-label={`${group.textValue} filter`}
       className={filterTagStyles()}
       data-entering={growsIn || undefined}
       data-exiting={isExiting || undefined}
@@ -359,12 +347,12 @@ function FilterTag({ definition, entry }: FilterTagProps) {
         ref={contentRef}
       >
         <FilterTagValue
-          definition={definition}
           filter={filter}
+          group={group}
         />
         <FilterTagRemove
-          definition={definition}
           filter={filter}
+          group={group}
         />
       </span>
     </div>
@@ -373,8 +361,8 @@ function FilterTag({ definition, entry }: FilterTagProps) {
 FilterTag.displayName = 'FilterTag'
 
 interface FilterTagPartProps {
-  definition: FilterDefinition
   filter: FilterValue
+  group: FilterNode
 }
 
 const filterTagValueStyles = tv({
@@ -390,15 +378,17 @@ const filterTagValueStyles = tv({
 })
 
 /** The filter's icon and picked values. Opens a menu to change them. */
-function FilterTagValue({ definition, filter }: FilterTagPartProps) {
+function FilterTagValue({ filter, group }: FilterTagPartProps) {
+  const { collection } = useFilterMenuState()
+
   return (
     <MenuTrigger>
       <RACButton className={filterTagValueStyles()}>
-        {definition.icon}
-        <AnimatedText>{describeFilter(definition, filter)}</AnimatedText>
+        {group.props?.icon}
+        <AnimatedText>{describeFilter(collection, filter)}</AnimatedText>
       </RACButton>
       <Popover placement='bottom start'>
-        <FilterValuesMenu definition={definition} />
+        <FilterValuesMenu group={group} />
       </Popover>
     </MenuTrigger>
   )
@@ -417,7 +407,7 @@ const filterTagRemoveStyles = tv({
 })
 
 /** Removes the filter. */
-function FilterTagRemove({ definition, filter }: FilterTagPartProps) {
+function FilterTagRemove({ filter, group }: FilterTagPartProps) {
   const { setFilter, triggerRef } = useFilterMenuState()
 
   const onPress = () => {
@@ -428,7 +418,7 @@ function FilterTagRemove({ definition, filter }: FilterTagPartProps) {
 
   return (
     <RACButton
-      aria-label={`Remove ${definition.label} filter`}
+      aria-label={`Remove ${group.textValue} filter`}
       className={filterTagRemoveStyles()}
       onPress={onPress}
     >
@@ -439,27 +429,29 @@ function FilterTagRemove({ definition, filter }: FilterTagPartProps) {
 FilterTagRemove.displayName = 'FilterTagRemove'
 
 interface FilterValuesMenuProps {
-  definition: FilterDefinition
+  group: FilterNode
 
   /** Called after each pick. */
   onPicked?: () => void
 }
 
 /** Toggles a filter's values. The first pick adds it; clearing removes it. */
-function FilterValuesMenu({ definition, onPicked }: FilterValuesMenuProps) {
-  const { setFilter, value } = useFilterMenuState()
-  const filter = value.find((applied) => applied.id === definition.id)
+function FilterValuesMenu({ group, onPicked }: FilterValuesMenuProps) {
+  const { collection, setFilter, value } = useFilterMenuState()
+  const id = String(group.key)
+  const filter = value.find((applied) => applied.id === id)
+  const items = [...collection.getChildren(group.key)]
 
   // React Aria keeps earlier picks first, so a new pick adds to the end of the tag.
   const onSelectionChange = (keys: RACSelection) => {
-    setFilter({ id: definition.id, values: keys === 'all' ? definition.options.map((option) => option.id) : [...keys].map(String) })
+    setFilter({ id, values: [...(keys === 'all' ? items.map(toKey) : keys)].map(String) })
     onPicked?.()
   }
 
   return (
     <Menu
-      aria-label={definition.label}
-      items={definition.options}
+      aria-label={group.textValue}
+      items={items}
       onSelectionChange={onSelectionChange}
       selectedKeys={filter?.values ?? []}
       selectionMode='multiple'
@@ -471,11 +463,8 @@ function FilterValuesMenu({ definition, onPicked }: FilterValuesMenuProps) {
 FilterValuesMenu.displayName = 'FilterValuesMenu'
 
 /** The picked labels, in pick order. */
-function describeFilter(definition: FilterDefinition, filter: FilterValue) {
-  return filter.values
-    .flatMap((id) => definition.options.filter((option) => option.id === id))
-    .map((option) => option.textValue)
-    .join(', ')
+function describeFilter(collection: FilterCollection, filter: FilterValue) {
+  return filter.values.flatMap((id) => collection.getItem(id)?.textValue ?? []).join(', ')
 }
 
 function dropExiting(entries: FilterEntry[]) {
@@ -499,14 +488,14 @@ function reconcileEntries(entries: FilterEntry[], value: FilterValue[]): FilterE
   return [...kept, ...added]
 }
 
-function renderFilterOption(option: FilterOption) {
+function renderFilterOption(item: FilterNode) {
   return (
     <MenuItem
-      description={option.description}
-      icon={option.icon}
-      textValue={option.textValue}
+      description={item.props?.description}
+      icon={item.props?.icon}
+      textValue={item.textValue}
     >
-      {option.children}
+      {item.rendered}
     </MenuItem>
   )
 }
@@ -520,24 +509,8 @@ function renderNothing() {
   return null
 }
 
-/** Reads each `FilterGroup` and its items out of the collection. */
-function toDefinitions(collection: FilterCollection): FilterDefinition[] {
-  return [...collection].map((group) => ({
-    icon: group.props?.icon,
-    id: String(group.key),
-    label: group.textValue,
-    options: [...collection.getChildren(group.key)].map(toOption),
-  }))
-}
-
-function toOption(item: FilterNode): FilterOption {
-  return {
-    children: item.rendered,
-    description: item.props?.description,
-    icon: item.props?.icon,
-    id: String(item.key),
-    textValue: item.textValue,
-  }
+function toKey(node: FilterNode) {
+  return node.key
 }
 
 function useFilterMenuState() {
