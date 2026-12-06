@@ -62,21 +62,23 @@ function renderSortableTable() {
 
 test('pressing a sortable header sorts ascending, then descending on a second press', async () => {
   const onSortChange = renderSortableTable()
-  const header = screen.getByRole('columnheader', { name: 'Name' })
+  const label = screen.getByText('Name')
 
-  await userEvent.click(header)
+  await userEvent.click(label)
   expect(onSortChange).toHaveBeenLastCalledWith({ column: 'name', direction: 'ascending' })
 
-  await userEvent.click(header)
+  await userEvent.click(label)
   expect(onSortChange).toHaveBeenLastCalledWith({ column: 'name', direction: 'descending' })
 })
 
-test('pressing the header label itself sorts', async () => {
+test('pressing a sortable header outside its label does not sort', async () => {
   const onSortChange = renderSortableTable()
+  const header = screen.getByRole('columnheader', { name: 'Name' })
+  const { height, width } = header.getBoundingClientRect()
 
-  await userEvent.click(screen.getByText('Name'))
+  await userEvent.click(header, { force: true, position: { x: width - 4, y: height / 2 } })
 
-  expect(onSortChange).toHaveBeenCalledWith({ column: 'name', direction: 'ascending' })
+  expect(onSortChange).not.toHaveBeenCalled()
 })
 
 test('Enter on a focused sortable header sorts ascending, then descending', async () => {
@@ -104,17 +106,44 @@ test('aria-sort follows the sort direction', async () => {
   const header = screen.getByRole('columnheader', { name: 'Name' })
   expect(header).not.toHaveAttribute('aria-sort', 'ascending')
 
-  await userEvent.click(header)
+  await userEvent.click(screen.getByText('Name'))
   expect(header).toHaveAttribute('aria-sort', 'ascending')
 
-  await userEvent.click(header)
+  await userEvent.click(screen.getByText('Name'))
   expect(header).toHaveAttribute('aria-sort', 'descending')
+})
+
+test('an unsorted sortable header shows its sort icon only while hovered', async () => {
+  renderSortableTable()
+  const header = screen.getByRole('columnheader', { name: 'Name' })
+  expect(header.querySelector('svg')).toBeNull()
+
+  await userEvent.hover(screen.getByText('Name'))
+  expect(header.querySelector('svg')).not.toBeNull()
+
+  await userEvent.unhover(screen.getByText('Name'))
+  await waitFor(
+    () => {
+      expect(header.querySelector('svg')).toBeNull()
+    },
+    { timeout: 2000 }
+  )
+})
+
+test('keyboard focus on an unsorted sortable header shows its sort icon', async () => {
+  renderSortableTable()
+  const header = screen.getByRole('columnheader', { name: 'Name' })
+
+  await userEvent.tab()
+  await userEvent.keyboard('{ArrowUp}')
+
+  expect(header.querySelector('svg')).not.toBeNull()
 })
 
 test('a column without allowsSorting does not call onSortChange', async () => {
   const onSortChange = renderSortableTable()
 
-  await userEvent.click(screen.getByRole('columnheader', { name: 'Price' }))
+  await userEvent.click(screen.getByText('Price'))
   screen.getByRole('columnheader', { name: 'Price' }).focus()
   await userEvent.keyboard('{Enter}')
 

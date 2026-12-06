@@ -43,16 +43,17 @@ const columnWrapperStyles = tv({
     'group/column relative',
     'border-default border-b',
     '[&:focus-within]:z-20 [&:hover]:z-20',
-    'text-lo-contrast hover:text-hi-contrast',
+    'text-lo-contrast',
     'align-bottom',
-    'cursor-default hover:cursor-pointer',
+    // The label and resizer take the pointer, not the whole header.
+    'pointer-events-none',
   ],
 })
 
 const resizerStyles = tv({
   // A wide hit area, with a small, always-visible bar on the column's edge.
   base: [
-    'absolute inset-y-0 end-0',
+    'pointer-events-auto absolute inset-y-0 end-0',
     'flex w-3 items-center justify-end',
     'touch-none',
     'resizable-left:cursor-w-resize resizable-right:cursor-e-resize cursor-col-resize',
@@ -71,8 +72,7 @@ const columnStyles = tv({
     'group-first/column:pl-6 group-last/column:pr-6',
     'group-data-[compact]/table:group-first/column:pl-0 group-data-[compact]/table:group-last/column:pr-0',
     'font-semibold',
-    'flex flex-1 items-center gap-1',
-    '-outline-offset-2',
+    'flex flex-1 items-center',
   ],
   variants: {
     alignment: {
@@ -81,6 +81,39 @@ const columnStyles = tv({
       start: 'justify-start',
     },
   },
+})
+
+const columnLabelStyles = tv({
+  base: [
+    'pointer-events-auto inline-flex min-w-0 items-center gap-1',
+    // Margin cancels padding, so the text stays put.
+    '-mx-1 -my-0.5 rounded-md px-1 py-0.5',
+    '-outline-offset-2',
+  ],
+  compoundVariants: [
+    {
+      // Icon first, so it sits in the column's empty side.
+      alignment: 'end',
+      className: '-ms-6 -me-1 flex-row-reverse',
+      isSortable: true,
+    },
+  ],
+  variants: {
+    alignment: {
+      center: '',
+      end: '',
+      start: '',
+    },
+    isSortable: {
+      // -me-6 also cancels the icon and its gap.
+      true: ['-me-6', 'cursor-pointer', 'data-hovered:text-hi-contrast data-hovered:bg-tint data-focus-visible:bg-tint transition-colors'],
+    },
+  },
+})
+
+const sortIconStyles = tv({
+  // Sized while empty, so the label keeps its width.
+  base: ['size-4 [&_svg]:size-4', 'forced-colors:text-[ButtonText]'],
 })
 
 const cellStyles = tv({
@@ -215,22 +248,31 @@ export function Column({ alignment, allowsResizing, children, className, textVal
     >
       {(renderProps) => (
         <div className='flex items-center'>
-          <RACGroup
-            className={() =>
-              twMerge(
-                columnStyles({ alignment }),
-                typeof className === 'function' ? className({ ...renderProps, defaultClassName: '' }) : className
-              )
-            }
-            role='presentation'
-            tabIndex={-1}
+          <div
+            className={twMerge(
+              columnStyles({ alignment }),
+              typeof className === 'function' ? className({ ...renderProps, defaultClassName: '' }) : className
+            )}
           >
-            <span className='inline-flex items-center truncate'>
-              {composeRenderProps(children, (children) => children ?? textValue)(renderProps)}
-            </span>
-
-            {renderProps.allowsSorting ? <ColumnSortControl sortDirection={renderProps.sortDirection} /> : null}
-          </RACGroup>
+            {/* The header's focus target, and with sorting, its hover and press target. */}
+            <RACGroup
+              className={columnLabelStyles({ alignment, isSortable: renderProps.allowsSorting })}
+              role='presentation'
+              tabIndex={-1}
+            >
+              {({ isFocusVisible, isHovered }) => (
+                <>
+                  <span className='truncate'>{composeRenderProps(children, (children) => children ?? textValue)(renderProps)}</span>
+                  {renderProps.allowsSorting ? (
+                    <ColumnSortControl
+                      isRevealed={isHovered || isFocusVisible}
+                      sortDirection={renderProps.sortDirection}
+                    />
+                  ) : null}
+                </>
+              )}
+            </RACGroup>
+          </div>
 
           <ColumnResizeHandle
             allowsResizing={allowsResizing}
@@ -292,12 +334,16 @@ const SORT_ICONS = {
   unsorted: <LucideArrowUpDown aria-hidden />,
 }
 
-function ColumnSortControl({ sortDirection }: { sortDirection: RACSortDirection | undefined }) {
+interface ColumnSortControlProps {
+  /** Shows the icon while unsorted, as on hover and focus. */
+  isRevealed: boolean
+  sortDirection: RACSortDirection | undefined
+}
+
+function ColumnSortControl({ isRevealed, sortDirection }: ColumnSortControlProps) {
   return (
-    <AnimatedIconContainer
-      className={twMerge('[&_svg]:size-4', 'transition-opacity', 'forced-colors:text-[ButtonText]', !sortDirection ? 'opacity-50' : null)}
-    >
-      {SORT_ICONS[sortDirection ?? 'unsorted']}
+    <AnimatedIconContainer className={sortIconStyles()}>
+      {sortDirection != null || isRevealed ? SORT_ICONS[sortDirection ?? 'unsorted'] : null}
     </AnimatedIconContainer>
   )
 }
