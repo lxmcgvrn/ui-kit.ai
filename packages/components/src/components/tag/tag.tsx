@@ -1,4 +1,4 @@
-import type { HTMLProps, ReactNode, Ref } from 'react'
+import type { ComponentProps, Ref } from 'react'
 import type {
   ButtonProps as RACButtonProps,
   LinkProps as RACLinkProps,
@@ -8,6 +8,7 @@ import type {
 } from 'react-aria-components'
 
 import { LucideX } from 'lucide-react'
+import { Children, createContext, useContext } from 'react'
 import {
   composeRenderProps,
   Button as RACButton,
@@ -17,18 +18,113 @@ import {
   TagList as RACTagList,
 } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
+import { tv } from 'tailwind-variants'
 
 import type { Intent } from '../lib/types/intent'
 
-import { AnimatedCollection, renderAnimatedItem } from '../lib/animated-collection'
-import { tagContentStyles, tagRemoveStyles, tagStyles } from '../lib/styles/tag'
+import { AnimatedCollection } from '../lib/animated-collection'
+import { enterExitStyles } from '../lib/styles/transition'
 import { renderSlot, Slot, type SlotNode } from '../lib/types/slotted-node'
 
-export interface TagProps extends HTMLProps<HTMLDivElement>, TagCommonProps {
-  ref?: Ref<HTMLDivElement>
+/** The pill, shared by a `Tag` and a `TagGroupItem`. */
+const tagStyles = tv({
+  base: [
+    'inline-flex h-6 shrink-0 items-center',
+    'rounded-full border',
+    'text-sm font-medium',
+    // Clips a button or link to the pill. Unlike `hidden`, it never scrolls.
+    'overflow-clip',
+    // selected
+    'selected:surface-primary',
+    // disabled
+    'data-disabled:cursor-not-allowed data-disabled:opacity-50',
+    ...enterExitStyles,
+  ],
+  defaultVariants: {
+    isDashed: false,
+    variant: 'default',
+  },
+  variants: {
+    isDashed: {
+      false: 'border-solid',
+      true: 'border-dashed',
+    },
+    variant: {
+      // A group item responds itself. A tag responds through its button or link.
+      default: [
+        'bg-tint/80 border-field text-lo-contrast',
+        'data-hovered:bg-tint data-hovered:border-field-hover data-hovered:cursor-pointer',
+        'pressed:bg-tint',
+        '[&:has([data-tag-action][data-hovered])]:bg-tint [&:has([data-tag-action][data-hovered])]:border-field-hover',
+        '[&:has([data-tag-action][data-pressed])]:bg-tint',
+      ],
+      solid: 'surface-primary',
+    },
+  },
+})
+
+/** Pads the label and icons, or makes way for a button or link that pads itself. */
+const tagContentStyles = tv({
+  base: [
+    'flex h-full items-center gap-1.5',
+    'px-3',
+    '[&:has(>[data-slot=slot-left])]:ps-1.5',
+    '[&:has(>[data-slot=slot-right])]:pe-1.5',
+    '[&:has(>[data-tag-action])]:gap-0 [&:has(>[data-tag-action])]:px-0',
+    // Keeps a close button as far from the end as from the top and bottom.
+    '[&:has(>[data-tag-close])]:pe-0.75',
+    '[&_svg]:shrink-0 [:where(&)_svg]:size-4',
+  ],
+})
+
+/** Fills the tag. The tag shows its hover and press, and its focus ring. */
+const tagActionStyles = tv({
+  base: [
+    'flex h-full flex-1 items-center gap-1.5',
+    'px-3',
+    '[&:has(>[data-slot=slot-left])]:ps-1.5',
+    '[&:has(>[data-slot=slot-right])]:pe-1.5',
+    // Leaves a gap before a close button.
+    'not-last:pe-1.5',
+    'cursor-pointer disabled:cursor-not-allowed',
+  ],
+  variants: {
+    // Squares the tag off at its height, as `Button`'s `isIcon` does.
+    isIcon: {
+      true: 'gap-0 px-0.75 [&:has(>[data-slot=slot-left])]:ps-0.75',
+    },
+  },
+})
+
+const tagCloseStyles = tv({
+  base: [
+    'flex size-4 shrink-0 items-center justify-center',
+    'rounded-full',
+    'cursor-pointer opacity-60',
+    'transition-opacity hover:opacity-100',
+    // Insets the focus ring, which the tag would clip.
+    '-outline-offset-2',
+  ],
+})
+
+interface TagState {
+  /** The group has `onRemove`, so a close button shows. */
+  allowsRemoving: boolean
+
+  /** Inside a `TagGroupItem`, which removes through its group. */
+  isGroupItem: boolean
 }
 
-interface TagCommonProps {
+const TagContext = createContext<null | TagState>(null)
+TagContext.displayName = 'TagContext'
+
+const PLAIN_TAG: TagState = { allowsRemoving: false, isGroupItem: false }
+
+const GROUP_ITEM: TagState = { allowsRemoving: false, isGroupItem: true }
+
+const REMOVABLE_GROUP_ITEM: TagState = { allowsRemoving: true, isGroupItem: true }
+
+export interface TagProps extends ComponentProps<'div'> {
   /** Convey semantic meaning with color. */
   intent?: Intent
 
@@ -45,92 +141,123 @@ interface TagCommonProps {
   variant?: 'default' | 'solid'
 }
 
-/** Displays a short snippet of information. */
-export function Tag({ children, className, intent, isDashed, ref, slotLeft, slotRight, variant, ...props }: TagProps) {
+/**
+ * Holds a label, or a {@link TagButton} or {@link TagLink} and a close button.
+ * @remarks A plain `div`. With two controls, give it `role="group"` and `aria-label`.
+ */
+export function Tag({ children, className, intent, isDashed, slotLeft, slotRight, variant, ...props }: TagProps) {
   return (
     <div
       {...props}
       className={tagStyles({ className: twMerge(intent, className), isDashed, variant })}
-      ref={ref}
+      // The focus-ring rules in index.css key off this marker.
+      data-tag
     >
-      <TagContent
-        slotLeft={slotLeft}
-        slotRight={slotRight}
-      >
-        {children}
-      </TagContent>
+      <TagContext value={PLAIN_TAG}>
+        <div className={tagContentStyles()}>
+          {renderSlot(slotLeft, { 'data-slot': Slot.LEFT })}
+          {children}
+          {renderSlot(slotRight, { 'data-slot': Slot.RIGHT })}
+        </div>
+      </TagContext>
     </div>
   )
 }
 Tag.displayName = 'Tag'
 
-export interface TagButtonProps extends RACButtonProps, TagCommonProps {
+export interface TagButtonProps extends RACButtonProps {
   /** Squares the tag off for an icon. Pass `aria-label` when there is no text. */
   isIcon?: boolean
 
   ref?: Ref<HTMLButtonElement>
+
+  /** Decorative node (e.g. an icon) rendered on the left. */
+  slotLeft?: SlotNode
+
+  /** Decorative node (e.g. an icon) rendered on the right. */
+  slotRight?: SlotNode
 }
 
-/** A tag that performs an action when pressed. */
-export function TagButton({ children, className, intent, isDashed, isIcon, slotLeft, slotRight, variant, ...props }: TagButtonProps) {
+/** Fills a {@link Tag}, and performs an action when pressed. */
+export function TagButton({ children, className, isIcon, slotLeft, slotRight, ...props }: TagButtonProps) {
+  if (useTagState('TagButton').isGroupItem) throw new Error('A TagGroupItem takes `onAction`, not a TagButton.')
+
   return (
     <RACButton
       {...props}
-      className={composeRenderProps(className, (className) => tagStyles({ className: twMerge(intent, className), isDashed, variant }))}
+      className={composeRenderProps(className, (className) => tagActionStyles({ className, isIcon }))}
+      data-tag-action
     >
       {composeRenderProps(children, (children) => (
-        <TagContent
-          isIcon={isIcon}
-          slotLeft={slotLeft}
-          slotRight={slotRight}
-        >
+        <>
+          {renderSlot(slotLeft, { 'data-slot': Slot.LEFT })}
           {children}
-        </TagContent>
+          {renderSlot(slotRight, { 'data-slot': Slot.RIGHT })}
+        </>
       ))}
     </RACButton>
   )
 }
 TagButton.displayName = 'TagButton'
 
-export interface TagLinkProps extends RACLinkProps, TagCommonProps {
+export interface TagLinkProps extends RACLinkProps {
   ref?: Ref<HTMLAnchorElement>
+
+  /** Decorative node (e.g. an icon) rendered on the left. */
+  slotLeft?: SlotNode
+
+  /** Decorative node (e.g. an icon) rendered on the right. */
+  slotRight?: SlotNode
 }
 
-/** A tag that navigates somewhere. */
-export function TagLink({ children, className, intent, isDashed, slotLeft, slotRight, variant, ...props }: TagLinkProps) {
+/** Fills a {@link Tag}, and navigates somewhere when pressed. */
+export function TagLink({ children, className, slotLeft, slotRight, ...props }: TagLinkProps) {
+  if (useTagState('TagLink').isGroupItem) throw new Error('A TagGroupItem takes `href`, not a TagLink.')
+
   return (
     <RACLink
       {...props}
-      className={composeRenderProps(className, (className) => tagStyles({ className: twMerge(intent, className), isDashed, variant }))}
+      className={composeRenderProps(className, (className) => tagActionStyles({ className }))}
+      data-tag-action
     >
       {composeRenderProps(children, (children) => (
-        <TagContent
-          slotLeft={slotLeft}
-          slotRight={slotRight}
-        >
+        <>
+          {renderSlot(slotLeft, { 'data-slot': Slot.LEFT })}
           {children}
-        </TagContent>
+          {renderSlot(slotRight, { 'data-slot': Slot.RIGHT })}
+        </>
       ))}
     </RACLink>
   )
 }
 TagLink.displayName = 'TagLink'
 
-interface TagContentProps extends Pick<TagCommonProps, 'slotLeft' | 'slotRight'> {
-  children: ReactNode
-  isIcon?: boolean
+export interface TagCloseButtonProps extends Omit<RACButtonProps, 'children' | 'slot'> {
+  ref?: Ref<HTMLButtonElement>
 }
 
-function TagContent({ children, isIcon, slotLeft, slotRight }: TagContentProps) {
+/**
+ * Removes its tag. In a {@link TagGroupItem}, it calls the group's `onRemove`.
+ * @remarks In a {@link Tag}, pass `onPress` and an `aria-label` that names what goes.
+ */
+export function TagCloseButton({ className, ...props }: TagCloseButtonProps) {
+  const { allowsRemoving, isGroupItem } = useTagState('TagCloseButton')
+  if (isGroupItem && !allowsRemoving) return null
+
+  // In a group, React Aria labels the button and wires it to `onRemove`.
   return (
-    <span className={tagContentStyles({ isIcon })}>
-      {renderSlot(slotLeft, { 'data-slot': Slot.LEFT })}
-      {children}
-      {renderSlot(slotRight, { 'data-slot': Slot.RIGHT })}
-    </span>
+    <RACButton
+      aria-label={isGroupItem ? undefined : 'Remove'}
+      {...props}
+      className={composeRenderProps(className, (className) => tagCloseStyles({ className }))}
+      data-tag-close
+      slot={isGroupItem ? 'remove' : undefined}
+    >
+      <LucideX aria-hidden />
+    </RACButton>
   )
 }
-TagContent.displayName = 'TagContent'
+TagCloseButton.displayName = 'TagCloseButton'
 
 export interface TagGroupProps extends RACTagGroupProps {}
 
@@ -151,11 +278,11 @@ export interface TagListProps<T extends object = object> extends RACTagListProps
   ref?: Ref<HTMLDivElement>
 }
 
-const tagListStyles = 'relative flex flex-wrap items-center gap-1.5 data-empty:text-lo-contrast data-empty:text-sm'
+const tagListStyles = 'flex flex-wrap items-center gap-1.5 data-empty:text-lo-contrast data-empty:text-sm'
 
 /**
  * Holds the tags inside a {@link TagGroup}, wrapping them onto new lines.
- * @remarks Tags fade in as they arrive, and the rest close up as one leaves.
+ * @remarks Tags fade in as they arrive, and fade out as they leave.
  */
 export function TagList<T extends object>({ className, ...props }: TagListProps<T>) {
   return (
@@ -179,33 +306,45 @@ export interface TagGroupItemProps extends RACTagProps {
   slotLeft?: SlotNode
 }
 
-/** One tag within a {@link TagList}; grows a remove button alongside `onRemove`. */
+/**
+ * One tag in a {@link TagList}. A {@link TagCloseButton} lets people remove it.
+ * @remarks The close button shows while the group has `onRemove`.
+ */
 export function TagGroupItem({ children, className, intent, slotLeft, ...props }: TagGroupItemProps) {
-  const textValue = props.textValue ?? (typeof children === 'string' ? children : undefined)
+  const textValue = props.textValue ?? getTextValue(children)
 
   return (
     <RACTag
       {...props}
       className={composeRenderProps(className, (className) => tagStyles({ className: twMerge(intent, className) }))}
-      render={renderAnimatedItem}
       textValue={textValue}
     >
       {composeRenderProps(children, (children, { allowsRemoving }) => (
-        <span className={tagContentStyles()}>
-          {renderSlot(slotLeft, { 'data-slot': Slot.LEFT })}
-          {children}
-          {allowsRemoving ? (
-            <RACButton
-              className={tagRemoveStyles()}
-              data-slot={Slot.RIGHT}
-              slot='remove'
-            >
-              <LucideX aria-hidden />
-            </RACButton>
-          ) : null}
-        </span>
+        <TagContext value={allowsRemoving ? REMOVABLE_GROUP_ITEM : GROUP_ITEM}>
+          <div className={tagContentStyles()}>
+            {renderSlot(slotLeft, { 'data-slot': Slot.LEFT })}
+            {children}
+          </div>
+        </TagContext>
       ))}
     </RACTag>
   )
 }
 TagGroupItem.displayName = 'TagGroupItem'
+
+/** The text among `children`, which names the tag to assistive tech. */
+function getTextValue(children: TagGroupItemProps['children']) {
+  if (typeof children === 'function') return undefined
+  const text = Children.toArray(children).filter(isString).join('')
+  return text === '' ? undefined : text
+}
+
+function isString(child: unknown) {
+  return typeof child === 'string'
+}
+
+function useTagState(name: string) {
+  const state = useContext(TagContext)
+  if (state == null) throw new Error(`${name} must be inside a Tag or TagGroupItem.`)
+  return state
+}

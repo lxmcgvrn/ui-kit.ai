@@ -71,7 +71,7 @@ const columnStyles = tv({
     'p-2',
     'group-first/column:pl-6 group-last/column:pr-6',
     'group-data-[compact]/table:group-first/column:pl-0 group-data-[compact]/table:group-last/column:pr-0',
-    'font-semibold',
+    'font-normal',
     'flex flex-1 items-center',
   ],
   variants: {
@@ -113,7 +113,7 @@ const columnLabelStyles = tv({
 
 const sortIconStyles = tv({
   // Sized while empty, so the label keeps its width.
-  base: ['size-4 [&_svg]:size-4', 'forced-colors:text-[ButtonText]'],
+  base: ['size-3 [&_svg]:size-3', 'forced-colors:text-[ButtonText]'],
 })
 
 const cellStyles = tv({

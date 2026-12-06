@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { expect, test, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 
-import { TagButton, TagGroup, TagGroupItem, TagList } from './tag'
+import { Tag, TagButton, TagCloseButton, TagGroup, TagGroupItem, TagList } from './tag'
 
 interface Fruit {
   id: string
@@ -50,17 +50,59 @@ function Fruits({ defaultItems = FRUITS }: FruitsProps) {
 }
 
 function renderFruit(fruit: Fruit) {
-  return <TagGroupItem>{fruit.name}</TagGroupItem>
+  return (
+    <TagGroupItem>
+      {fruit.name}
+      <TagCloseButton />
+    </TagGroupItem>
+  )
 }
 Fruits.displayName = 'Fruits'
 
 test('a TagButton calls onPress', async () => {
   const onPress = vi.fn()
-  render(<TagButton onPress={onPress}>Clear</TagButton>)
+  render(
+    <Tag>
+      <TagButton onPress={onPress}>Clear</TagButton>
+    </Tag>
+  )
 
   await userEvent.click(screen.getByRole('button', { name: 'Clear' }))
 
   expect(onPress).toHaveBeenCalledOnce()
+})
+
+test('a TagButton outside a Tag throws', () => {
+  vi.spyOn(console, 'error').mockImplementation(noop)
+
+  expect(() => render(<TagButton>Clear</TagButton>)).toThrow('TagButton must be inside a Tag')
+})
+
+test('a TagCloseButton in a Tag calls onPress', async () => {
+  const onPress = vi.fn()
+  render(
+    <Tag>
+      Typography
+      <TagCloseButton
+        aria-label='Unfollow Typography'
+        onPress={onPress}
+      />
+    </Tag>
+  )
+
+  await userEvent.click(screen.getByRole('button', { name: 'Unfollow Typography' }))
+
+  expect(onPress).toHaveBeenCalledOnce()
+})
+
+test('a TagCloseButton hides while the group has no onRemove', () => {
+  render(
+    <TagGroup aria-label='Fruits'>
+      <TagList items={FRUITS}>{renderFruit}</TagList>
+    </TagGroup>
+  )
+
+  expect(screen.queryByRole('button', { name: /Remove/ })).toBeNull()
 })
 
 test('a removed tag leaves once its exit transition ends', async () => {
@@ -108,3 +150,7 @@ test('restoring a tag while it leaves keeps one tag', async () => {
   expect(screen.getAllByRole('row', { name: 'Apple' })).toHaveLength(1)
   expect(screen.getByRole('row', { name: 'Apple' })).not.toHaveAttribute('inert')
 })
+
+function noop() {
+  // Keeps React's error log out of the test output.
+}

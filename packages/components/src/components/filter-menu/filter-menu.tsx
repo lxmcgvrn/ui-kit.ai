@@ -1,27 +1,23 @@
-import type { ReactNode, Ref, RefObject } from 'react'
+import type { ComponentProps, ReactNode, RefObject } from 'react'
 import type { Key as RACKey, Selection as RACSelection } from 'react-aria-components'
 
-import { LucidePlus, LucideX } from 'lucide-react'
-import { LayoutGroup, motion, MotionConfig } from 'motion/react'
-import { createContext, useContext, useMemo, useRef, useState } from 'react'
+import { LucidePlus } from 'lucide-react'
+import { createContext, isValidElement, useContext, useMemo, useRef, useState } from 'react'
 import {
   createBranchComponent,
   createLeafComponent,
-  Button as RACButton,
   Collection as RACCollection,
   CollectionBuilder as RACCollectionBuilder,
 } from 'react-aria-components'
-import { tv } from 'tailwind-variants'
 
+import type { SlotNodeProps } from '../lib/types/slotted-node'
 import type { MenuItemProps } from '../menu/menu'
 
 import { AnimatedText } from '../animated-text/animated-text'
-import { AnimatedItem, AnimatedList } from '../lib/animated-collection'
-import { PILL_RADIUS, TRANSITION } from '../lib/motion'
-import { tagContentStyles, tagRemoveStyles, tagStyles } from '../lib/styles/tag'
+import { TransitionGroup } from '../lib/transition-group'
 import { Menu, MenuItem, MenuTrigger, SubmenuTrigger } from '../menu/menu'
 import { Popover } from '../popover/popover'
-import { TagButton } from '../tag/tag'
+import { Tag, TagButton, TagCloseButton } from '../tag/tag'
 
 export interface FilterGroupProps {
   /** The `FilterGroupItem`s people can pick. */
@@ -143,48 +139,26 @@ function FilterRow({ collection }: FilterRowProps) {
 
   return (
     <FilterMenuStateContext value={state}>
-      <MotionConfig
-        reducedMotion='user'
-        transition={TRANSITION}
-      >
-        {/* Animates the button along with the tags it follows. */}
-        <LayoutGroup>
-          <FilterTags />
-          <AddFilterMenu />
-        </LayoutGroup>
-      </MotionConfig>
+      <FilterTags />
+      <AddFilterMenu />
     </FilterMenuStateContext>
   )
 }
 FilterRow.displayName = 'FilterRow'
 
-const MotionTagButton = motion.create(TagButton)
-
-/** Opens the menu. Collapses to its icon once a filter applies. */
+/** Opens the menu. Always last in the row, and never changes size. */
 function AddFilterButton() {
-  const { triggerRef, value } = useFilterMenuState()
-  const isCollapsed = value.length > 0
+  const { triggerRef } = useFilterMenuState()
 
-  // `layout` scales the button. Content keeps its size and animates its position.
   return (
-    <MotionTagButton
-      aria-label='Add filter'
-      isDashed
-      isIcon={isCollapsed}
-      layout
-      ref={triggerRef}
-      slotLeft={
-        <motion.span layout='position'>
-          <LucidePlus />
-        </motion.span>
-      }
-      style={PILL_RADIUS}
-    >
-      <motion.span layout='position'>
-        {/* Fades the label back in, but not on mount. */}
-        <AnimatedText>{isCollapsed ? '' : 'Add filter'}</AnimatedText>
-      </motion.span>
-    </MotionTagButton>
+    <Tag isDashed>
+      <TagButton
+        ref={triggerRef}
+        slotLeft={<LucidePlus />}
+      >
+        Add filter
+      </TagButton>
+    </Tag>
   )
 }
 AddFilterButton.displayName = 'AddFilterButton'
@@ -240,7 +214,7 @@ function FilterTags() {
   const { collection, value } = useFilterMenuState()
 
   return (
-    <AnimatedList>
+    <TransitionGroup>
       {value.map((filter) => {
         const group = collection.getItem(filter.id)
         // Item ids share the collection's keys, so check the id names a group.
@@ -252,106 +226,49 @@ function FilterTags() {
           />
         ) : null
       })}
-    </AnimatedList>
+    </TransitionGroup>
   )
 }
 FilterTags.displayName = 'FilterTags'
 
-interface FilterTagProps {
-  filter: FilterValue
-  group: FilterNode
-
-  /** `popLayout` measures the leaving tag through it. */
-  ref?: Ref<HTMLDivElement>
-}
-
-/** Shows an applied filter as a tag. */
-function FilterTag({ filter, group, ref }: FilterTagProps) {
-  // Its values change its width, so `layout` animates size as well as position.
-  return (
-    <AnimatedItem
-      aria-label={`${group.textValue} filter`}
-      className={tagStyles()}
-      layout
-      ref={ref}
-      role='group'
-      style={PILL_RADIUS}
-    >
-      {/* The value button fills the start, so it takes the start padding. */}
-      <motion.span
-        className={tagContentStyles({ className: 'ps-0' })}
-        layout='position'
-      >
-        <FilterTagValue
-          filter={filter}
-          group={group}
-        />
-        <FilterTagRemove
-          filter={filter}
-          group={group}
-        />
-      </motion.span>
-    </AnimatedItem>
-  )
-}
-FilterTag.displayName = 'FilterTag'
-
-interface FilterTagPartProps {
+interface FilterTagProps extends ComponentProps<'div'> {
   filter: FilterValue
   group: FilterNode
 }
 
-const filterTagValueStyles = tv({
-  base: [
-    'inline-flex h-full items-center gap-1.5',
-    'rounded-s-full ps-1.5 pe-0.5',
-    'cursor-pointer',
-    // Insets the focus ring, which the tag would clip.
-    '-outline-offset-2',
-    'hover:bg-tint pressed:bg-tint transition-colors',
-  ],
-})
+/** Shows an applied filter as a tag. Its button opens a menu to change the values. */
+function FilterTag({ filter, group, ...props }: FilterTagProps) {
+  const { collection, setFilter, triggerRef } = useFilterMenuState()
+  const icon = group.props?.icon
 
-/** The filter's icon and picked values. Opens a menu to change them. */
-function FilterTagValue({ filter, group }: FilterTagPartProps) {
-  const { collection } = useFilterMenuState()
-
-  return (
-    <MenuTrigger>
-      <RACButton className={filterTagValueStyles()}>
-        {group.props?.icon}
-        <AnimatedText>{describeFilter(collection, filter)}</AnimatedText>
-      </RACButton>
-      <Popover placement='bottom start'>
-        <FilterValuesMenu group={group} />
-      </Popover>
-    </MenuTrigger>
-  )
-}
-FilterTagValue.displayName = 'FilterTagValue'
-
-/** Removes the filter. */
-function FilterTagRemove({ filter, group }: FilterTagPartProps) {
-  const { setFilter, triggerRef } = useFilterMenuState()
-
-  const onPress = () => {
+  const onRemove = () => {
     // The tag goes inert, so move focus first.
     triggerRef.current?.focus()
     setFilter({ id: filter.id, values: [] })
   }
 
   return (
-    <RACButton
-      aria-label={`Remove ${group.textValue} filter`}
-      className={tagRemoveStyles()}
-      data-slot='slot-right'
-      onPress={onPress}
+    <Tag
+      {...props}
+      aria-label={`${group.textValue} filter`}
+      role='group'
     >
-      <LucideX />
-    </RACButton>
+      <MenuTrigger>
+        <TagButton slotLeft={isValidElement<SlotNodeProps>(icon) ? icon : undefined}>
+          <AnimatedText>{describeFilter(collection, filter)}</AnimatedText>
+        </TagButton>
+        <Popover placement='bottom start'>
+          <FilterValuesMenu group={group} />
+        </Popover>
+      </MenuTrigger>
+      <TagCloseButton
+        aria-label={`Remove ${group.textValue} filter`}
+        onPress={onRemove}
+      />
+    </Tag>
   )
 }
-FilterTagRemove.displayName = 'FilterTagRemove'
+FilterTag.displayName = 'FilterTag'
 
 interface FilterValuesMenuProps {
   group: FilterNode

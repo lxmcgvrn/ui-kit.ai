@@ -10,6 +10,7 @@ import TagGroupRemovable from '@ui-kit.ai/examples/tag/group-removable'
 import TagSlotLeft from '@ui-kit.ai/examples/tag/slot-left'
 import TagSlotRight from '@ui-kit.ai/examples/tag/slot-right'
 import TagTagButton from '@ui-kit.ai/examples/tag/tag-button'
+import TagTagCloseButton from '@ui-kit.ai/examples/tag/tag-close-button'
 import TagTagLink from '@ui-kit.ai/examples/tag/tag-link'
 
 <ComponentPreview name='tag/default'>
@@ -19,18 +20,23 @@ import TagTagLink from '@ui-kit.ai/examples/tag/tag-link'
 ## Usage
 
 ```tsx
-import { Tag, TagButton, TagGroup, TagGroupItem, TagLink, TagList } from '@ui-kit.ai/components'
+import { Tag, TagButton, TagCloseButton, TagGroup, TagGroupItem, TagLink, TagList } from '@ui-kit.ai/components'
 ```
 
-Every tag looks the same. Pick the component by what the tag does:
+A `Tag` is the pill. On its own it shows a label. Put a control inside it to make it do something:
 
-- `Tag` shows a label, and does nothing when pressed.
-- `TagButton` performs an action when pressed.
-- `TagLink` navigates somewhere.
-- `TagGroupItem` sits in a `TagGroup`, which adds arrow-key navigation, selection and removal.
+- `TagButton` fills the tag, and performs an action when pressed.
+- `TagLink` fills the tag, and navigates somewhere.
+- `TagCloseButton` sits at the end, and removes the tag.
+
+The tag shows the hover and the focus ring for its button or link. These controls throw outside a
+`Tag` or `TagGroupItem`.
+
+A `TagGroupItem` is a `Tag` inside a `TagGroup`, which adds arrow-key navigation, selection and
+removal.
 
 `intent` colors a tag semantically, and `variant='solid'` fills it. `isDashed` gives it a dashed
-border.
+border. All three go on the `Tag`.
 
 ## Slots
 
@@ -52,8 +58,9 @@ border.
 
 ## TagButton
 
-Use `TagButton` when pressing the tag does something, such as clearing a set of overrides.
-`isIcon` squares it off around a single icon.
+Put a `TagButton` in a tag when pressing it does something, such as clearing a set of overrides.
+`isIcon` squares it off around a single icon. Icons go in its own `slotLeft` and `slotRight`, so
+they press with it.
 
 <ComponentPreview name='tag/tag-button'>
   <TagTagButton />
@@ -61,10 +68,23 @@ Use `TagButton` when pressing the tag does something, such as clearing a set of 
 
 ## TagLink
 
-Use `TagLink` when the tag leads to a page, such as every post with that topic.
+Put a `TagLink` in a tag when it leads to a page, such as every post with that topic.
 
 <ComponentPreview name='tag/tag-link'>
   <TagTagLink />
+</ComponentPreview>
+
+## TagCloseButton
+
+Add a `TagCloseButton` after the label, button or link. In a `Tag`, pass `onPress`, and an
+`aria-label` that names what goes, such as "Unfollow Typography".
+
+A `Tag` renders a plain `div`, with no role. Once it holds two controls, give it `role='group'` and
+an `aria-label`, so assistive tech announces them as one tag. The filter tags in a
+[FilterMenu](/docs/components/filter-menu) do this.
+
+<ComponentPreview name='tag/tag-close-button'>
+  <TagTagCloseButton />
 </ComponentPreview>
 
 ## Groups
@@ -86,11 +106,14 @@ Set `selectionMode` to `single` or `multiple` on the `TagGroup`. Selected tags f
 
 ### Removal
 
-Pass `onRemove` to the `TagGroup`, and each tag grows a remove button. Delete and Backspace remove
-the focused tag too.
+Pass `onRemove` to the `TagGroup`, and add a `TagCloseButton` to each `TagGroupItem`. The group
+labels it and wires it to `onRemove`, and it hides while the group has no `onRemove`. Delete and
+Backspace remove the focused tag too.
 
-Tags fade in as they arrive. When one leaves, it fades out while the rest slide over to close the
-gap. Removing the focused tag moves focus to its neighbour. `TagList` takes
+A `TagGroupItem` takes `onAction` and `href` for itself, so it holds no `TagButton` or `TagLink`.
+
+Tags fade in as they arrive and fade out as they leave, and the rest close the gap once one has
+gone. Removing the focused tag moves focus to its neighbour. `TagList` takes
 `renderEmptyState` for the moment the last tag has gone.
 
 <ComponentPreview name='tag/group-removable'>
@@ -125,6 +148,13 @@ gap. Removing the focused tag moves focus to its neighbour. `TagList` takes
 
 <PropsTable
   name='TagLinkProps'
+  path='../../packages/components/src/components/tag/tag.tsx'
+/>
+
+### TagCloseButton
+
+<PropsTable
+  name='TagCloseButtonProps'
   path='../../packages/components/src/components/tag/tag.tsx'
 />
 

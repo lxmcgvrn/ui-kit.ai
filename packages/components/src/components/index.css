@@ -82,6 +82,7 @@
   */
   [data-focus-visible]:not(:is([aria-autocomplete='list'], [role='menuitem'], [role='listitem'])),
   [data-focus-within]:has([data-focus-visible]),
+  [data-tag]:has([data-tag-action][data-focus-visible]),
   [data-scroll-area]:focus-visible {
     outline: 2px solid;
     outline-color: var(--theme-default-bg-primary-hover);
@@ -92,14 +93,16 @@
    * One ring per focus. A focused element inside a focus-tracking container
    * defers its ring to the container; everything inside a `FieldGroup` defers to
    * the group, and wrappers around a group defer down to it; a wrapper that only
-   * mirrors focus-visible state defers to the focused element inside it. These
+   * mirrors focus-visible state defers to the focused element inside it. A tag's
+   * button or link defers to the tag, which rings the whole pill. These
    * sit below the ring rules so they win at equal specificity, with the group
    * exempted throughout so nothing swallows its ring.
    */
   [data-focus-within] [data-focus-visible]:not([data-field-group]),
   [data-field-group] :is([data-focus-visible], [data-focus-within]),
   [data-focus-within]:has([data-field-group]),
-  [data-focus-visible]:not([data-field-group], [data-focus-within]):has([data-focus-visible]) {
+  [data-focus-visible]:not([data-field-group], [data-focus-within]):has([data-focus-visible]),
+  [data-tag-action][data-focus-visible] {
     outline: 0;
   }
 }

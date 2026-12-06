@@ -34,7 +34,6 @@
   "dependencies": {
     "@react-stately/utils": "3.12.1",
     "lucide-react": "0.487.0",
-    "motion": "15.0.1",
     "react-aria-components": "1.23.0",
     "react-markdown": "10.1.0",
     "remark-gfm": "4.0.1",

@@ -277,6 +277,8 @@ export {
   Tag,
   TagButton,
   type TagButtonProps,
+  TagCloseButton,
+  type TagCloseButtonProps,
   TagGroup,
   TagGroupItem,
   type TagGroupItemProps,

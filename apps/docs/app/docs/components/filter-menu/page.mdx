@@ -38,9 +38,8 @@ its values.
 ```
 
 `FilterMenu` renders no wrapper, so its tags flow into the parent's flex row. Put a search field or
-other controls in the same row, as above. An "Add filter" button ends the row, and shrinks to its icon
-once a filter applies. Its menu stays open, and holds its place as new tags push the button along,
-so people can pick several values in a row.
+other controls in the same row, as above. An "Add filter" button ends the row. Its menu stays open,
+and holds its place as new tags push the button along, so people can pick several values in a row.
 
 ## Groups and items
 
@@ -73,7 +72,7 @@ const value: FilterValue[] = [{ id: 'status', values: ['processing', 'shipped'] 
 
 The menu never filters your data: read `value` to filter rows, or to build a query in whatever shape
 your API takes. To lay out filters another way, build them from `Menu` and the [tag](/docs/components/tag)
-components instead. Filter tags share their look and transitions with a `TagList`.
+components instead. Each filter tag is a `Tag` holding a `TagButton` and a `TagCloseButton`.
 
 ## Props
 

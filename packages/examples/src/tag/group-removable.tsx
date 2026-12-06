@@ -1,6 +1,6 @@
 'use client'
 
-import { Label, TagGroup, TagGroupItem, TagList } from '@ui-kit.ai/components'
+import { Label, TagCloseButton, TagGroup, TagGroupItem, TagList } from '@ui-kit.ai/components'
 import { useState } from 'react'
 
 const FILTERS = [
@@ -23,7 +23,12 @@ export default function TagGroupRemovable() {
         items={filters}
         renderEmptyState={() => 'No filters applied.'}
       >
-        {(filter) => <TagGroupItem>{filter.name}</TagGroupItem>}
+        {(filter) => (
+          <TagGroupItem>
+            {filter.name}
+            <TagCloseButton />
+          </TagGroupItem>
+        )}
       </TagList>
     </TagGroup>
   )

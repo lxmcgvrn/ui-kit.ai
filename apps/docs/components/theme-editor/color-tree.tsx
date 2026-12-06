@@ -2,7 +2,7 @@
 
 import type { Intent, Scheme, Token } from '@ui-kit.ai/theme'
 
-import { Button, Label, TagButton, Tooltip, TooltipTrigger } from '@ui-kit.ai/components'
+import { Button, Label, Tag, TagButton, Tooltip, TooltipTrigger } from '@ui-kit.ai/components'
 import { formatOklch, INTENTS } from '@ui-kit.ai/theme'
 import { LucideChevronRight, LucideInfo } from 'lucide-react'
 import { useState } from 'react'
@@ -173,13 +173,15 @@ function IntentNode({ controller, intent, isExpanded, onToggle, scheme }: Intent
 
         {overrides === 0 ? null : (
           <TooltipTrigger>
-            <TagButton
-              onPress={() => {
-                controller.clearIntentOverrides(intent, scheme)
-              }}
-            >
-              +{overrides} overrides
-            </TagButton>
+            <Tag>
+              <TagButton
+                onPress={() => {
+                  controller.clearIntentOverrides(intent, scheme)
+                }}
+              >
+                +{overrides} overrides
+              </TagButton>
+            </Tag>
 
             <Tooltip>Clear overrides</Tooltip>
           </TooltipTrigger>
