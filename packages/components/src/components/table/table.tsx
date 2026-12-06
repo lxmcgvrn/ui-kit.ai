@@ -40,7 +40,7 @@ import { Skeleton } from '../skeleton/skeleton'
 
 const columnWrapperStyles = tv({
   base: [
-    'relative',
+    'group/column relative',
     'border-default border-b',
     '[&:focus-within]:z-20 [&:hover]:z-20',
     'text-lo-contrast hover:text-hi-contrast',
@@ -50,10 +50,10 @@ const columnWrapperStyles = tv({
 })
 
 const resizerStyles = tv({
-  // A wide hit area around a small, always-visible bar.
+  // A wide hit area, with a small, always-visible bar on the column's edge.
   base: [
     'absolute inset-y-0 end-0',
-    'flex w-3 items-center justify-center',
+    'flex w-3 items-center justify-end',
     'touch-none',
     'resizable-left:cursor-w-resize resizable-right:cursor-e-resize cursor-col-resize',
     'after:h-4 after:w-0.5 after:rounded-sm',
@@ -66,8 +66,10 @@ const columnStyles = tv({
   base: [
     'text-sm',
     'text-start',
-    'px-4 py-2',
-    'group-data-[compact]/table:first:pl-0 group-data-[compact]/table:last:pr-0',
+    // Wide at the table's edges, tight where columns meet.
+    'p-2',
+    'group-first/column:pl-6 group-last/column:pr-6',
+    'group-data-[compact]/table:group-first/column:pl-0 group-data-[compact]/table:group-last/column:pr-0',
     'font-semibold',
     'flex flex-1 items-center gap-1',
     '-outline-offset-2',
@@ -84,7 +86,9 @@ const columnStyles = tv({
 const cellStyles = tv({
   base: [
     'text-sm',
-    'px-4 py-2',
+    // Wide at the table's edges, tight where columns meet.
+    'p-2',
+    'first:pl-6 last:pr-6',
     'transition-colors',
     '-outline-offset-2',
     'group-data-[compact]/table:first:pl-0 group-data-[compact]/table:last:pr-0',
@@ -314,7 +318,7 @@ export function Row<TColumn extends object>({ children, className, columns, id, 
       {allowsDragging && (
         <Cell
           alignment='center'
-          className='cursor-grab px-2'
+          className='cursor-grab px-2 first:pl-2'
         >
           {/* React Aria turns off pointer events on the button, so the row drives its styles. */}
           <Button
@@ -331,7 +335,7 @@ export function Row<TColumn extends object>({ children, className, columns, id, 
       {selectionBehavior === 'toggle' && (
         <Cell
           alignment='center'
-          className='px-2'
+          className='px-2 first:pl-2'
         >
           <Checkbox slot='selection' />
         </Cell>
@@ -472,7 +476,7 @@ export function TableHeader<TColumn extends object>({ className, isSticky = fals
       {allowsDragging && (
         <Column
           alignment='center'
-          className='px-2'
+          className='px-2 group-first/column:pl-2'
           id='drag'
           minWidth={32}
           textValue=''
@@ -483,6 +487,7 @@ export function TableHeader<TColumn extends object>({ className, isSticky = fals
       {selectionBehavior === 'toggle' ? (
         <Column
           alignment='center'
+          className='px-2 group-first/column:pl-2'
           id='selection'
           minWidth={32}
           width={32}
