@@ -71,7 +71,7 @@ const tagContentStyles = tv({
     '[&:has(>[data-slot=slot-right])]:pe-1.5',
     '[&:has(>[data-tag-action])]:gap-0 [&:has(>[data-tag-action])]:px-0',
     // Keeps a close button as far from the end as from the top and bottom.
-    '[&:has(>[data-tag-close])]:pe-1.25',
+    '[&:has(>[data-tag-close])]:pe-1',
     '[&_svg]:shrink-0 [:where(&)_svg]:size-3.5',
   ],
 })
@@ -90,7 +90,7 @@ const tagActionStyles = tv({
   variants: {
     // Squares the tag off at its height, as `Button`'s `isIcon` does.
     isIcon: {
-      true: 'gap-0 px-1.25 [&:has(>[data-slot=slot-left])]:ps-1.25',
+      true: 'gap-0 px-1 [&:has(>[data-slot=slot-left])]:ps-1',
     },
   },
 })
