@@ -17,7 +17,7 @@
   `transition-opacity`, `transition-shadow`, `transition-transform`). Use
   `transition-[a,b]` only when Tailwind has no class for the property (`scale`,
   `filter`, `translate`), or its class covers more than you animate.
-- Never animate an unbounded width or translation: the longer the distance, the faster it looks. Jump to within a fixed step of the target, in the direction of travel, and animate only that step. Tags use 32px, through `useFitWidth`.
+- Never animate an unbounded width or translation: the longer the distance, the faster it looks. Jump to within a fixed step of the target, in the direction of travel, and animate only that step.
 - An item that collapses out of a row must end with zero footprint, or the row jumps when it unmounts. Width can't remove borders or padding, so cancel them with a negative margin, along with the gap after the item.
 - Never prefix the ease or duration with `entering:`. A transition runs on its end state's timing, so put them on the base style.
 - Group transition styles under one `// transition` comment in a single `tv` call: timing first, then all `entering:` styles on one line, then all `exiting:` styles on one line.

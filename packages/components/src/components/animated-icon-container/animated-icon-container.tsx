@@ -1,24 +1,10 @@
-import type { ReactElement, TransitionEvent } from 'react'
+import type { ReactElement } from 'react'
 
-import { useCallback, useEffect, useState } from 'react'
+import { AnimatePresence, motion, MotionConfig, useIsPresent } from 'motion/react'
+import { useState } from 'react'
 import { twMerge } from 'tailwind-merge'
-import { tv } from 'tailwind-variants'
 
-const containerStyles = tv({
-  base: 'inline-grid place-items-center',
-})
-
-const iconSlotStyles = tv({
-  base: [
-    'col-start-1 row-start-1',
-    // transition
-    'ease-out-expo transition-[scale,opacity,filter] duration-750',
-    // Fades to and from nothing; scales and blurs between icons.
-    'data-entered:starting:opacity-0 data-swapped:starting:scale-50 data-swapped:starting:blur-[1px]',
-    'exiting:delay-0 exiting:opacity-0 exiting:data-swapped:scale-50 exiting:data-swapped:blur-[1px]',
-    'motion-reduce:transition-none',
-  ],
-})
+import { ICON_TRANSITION } from '../lib/motion'
 
 export interface AnimatedIconContainerProps {
   /** The icon on show, or `null` for none. Change it and the swap animates. */
@@ -27,103 +13,92 @@ export interface AnimatedIconContainerProps {
   className?: string
 }
 
-interface IconSlot {
-  icon: null | ReactElement
-  id: number
-  /** It replaced another icon, rather than nothing. */
+/** Fades to and from nothing; scales and blurs between icons. */
+const ICON_VARIANTS = {
+  hidden: (isSwap: boolean) => (isSwap ? { filter: 'blur(1px)', opacity: 0, scale: 0.5 } : { opacity: 0 }),
+  shown: { filter: 'blur(0px)', opacity: 1, scale: 1 },
+}
+
+interface Shown {
+  /** The previous icon gave way to this one, rather than to nothing. */
   isSwap: boolean
+  key: null | string
 }
-
-interface IconSlotProps {
-  isExiting: boolean
-  isSwapped: boolean
-  onExited: (id: number) => void
-  slot: IconSlot
-}
-
-interface Swap {
-  current: IconSlot
-  exiting: IconSlot | null
-}
-
-/** Drops an outgoing icon when no transition event ever arrives to drop it. */
-const EXIT_FALLBACK_MS = 1000
 
 /** Animates between icons, in and out of the same cell, whenever its child changes. */
 export function AnimatedIconContainer({ children: icon, className }: AnimatedIconContainerProps) {
-  const [swap, setSwap] = useState<Swap>(() => ({ current: { icon, id: 0, isSwap: false }, exiting: null }))
+  const key = icon == null ? null : getIconKey(icon)
+  const [shown, setShown] = useState<Shown>({ isSwap: false, key })
 
-  if (isDifferentIcon(swap.current.icon, icon)) {
-    // Leaving `null` has nothing to exit, so an icon still on its way out stays.
-    const outgoing = swap.current.icon == null ? swap.exiting : swap.current
-    setSwap({ current: { icon, id: swap.current.id + 1, isSwap: outgoing != null }, exiting: outgoing })
+  if (shown.key !== key) {
+    setShown({ isSwap: shown.key != null && key != null, key })
   }
 
-  const onExited = useCallback((id: number) => {
-    setSwap((previous) => (previous.exiting?.id === id ? { ...previous, exiting: null } : previous))
-  }, [])
-
-  const current = { ...swap.current, icon }
-  const stack = [swap.exiting, current].filter((slot): slot is IconSlot => slot?.icon != null)
-
+  // A leaving icon reads `custom` from here, so it knows whether one replaces it.
   return (
-    <div className={twMerge(containerStyles(), className)}>
-      {stack.map((slot) => (
-        <IconSlotView
-          isExiting={slot.id !== current.id}
-          isSwapped={slot.id === current.id ? slot.isSwap : current.icon != null}
-          key={slot.id}
-          onExited={onExited}
-          slot={slot}
-        />
-      ))}
-    </div>
+    <MotionConfig
+      reducedMotion='user'
+      transition={ICON_TRANSITION}
+    >
+      <div className={twMerge('inline-grid place-items-center', className)}>
+        <AnimatePresence
+          custom={shown.isSwap}
+          initial={false}
+        >
+          {icon == null ? null : (
+            <IconSlot
+              isSwap={shown.isSwap}
+              key={key}
+            >
+              {icon}
+            </IconSlot>
+          )}
+        </AnimatePresence>
+      </div>
+    </MotionConfig>
   )
 }
 AnimatedIconContainer.displayName = 'AnimatedIconContainer'
 
-function IconSlotView({ isExiting, isSwapped, onExited, slot }: IconSlotProps) {
-  const { icon, id } = slot
+interface IconSlotProps {
+  children: ReactElement
+  isSwap: boolean
+}
 
-  useEffect(() => {
-    if (!isExiting) {
-      return
-    }
-
-    const timeout = setTimeout(() => {
-      onExited(id)
-    }, EXIT_FALLBACK_MS)
-
-    return () => {
-      clearTimeout(timeout)
-    }
-  }, [id, isExiting, onExited])
-
-  /* Finished or interrupted, either way the outgoing icon leaves. */
-  const onExitSettled = (event: TransitionEvent<HTMLDivElement>) => {
-    if (isExiting && event.target === event.currentTarget) {
-      onExited(id)
-    }
-  }
+function IconSlot({ children, isSwap }: IconSlotProps) {
+  const isPresent = useIsPresent()
 
   return (
-    <div
-      aria-hidden={isExiting || undefined}
-      className={iconSlotStyles()}
-      data-entered={id > 0 || undefined}
-      data-exiting={isExiting || undefined}
-      data-swapped={isSwapped || undefined}
-      // eslint-disable-next-line react/no-unknown-property -- React 19 event; the plugin's list lags.
-      onTransitionCancel={onExitSettled}
-      onTransitionEnd={onExitSettled}
+    <motion.div
+      animate='shown'
+      aria-hidden={!isPresent || undefined}
+      className='col-start-1 row-start-1'
+      custom={isSwap}
+      exit='hidden'
+      initial='hidden'
+      variants={ICON_VARIANTS}
     >
-      {icon}
-    </div>
+      {children}
+    </motion.div>
   )
 }
-IconSlotView.displayName = 'IconSlotView'
+IconSlot.displayName = 'IconSlot'
+
+const typeIds = new WeakMap<object, string>()
+let typeCount = 0
 
 /** A swap is a different element type, or the same type under a different key. */
-function isDifferentIcon(previous: null | ReactElement, next: null | ReactElement) {
-  return previous?.type !== next?.type || previous?.key !== next?.key
+function getIconKey(icon: ReactElement) {
+  return `${getTypeId(icon.type)}:${icon.key ?? ''}`
+}
+
+function getTypeId(type: ReactElement['type']) {
+  if (typeof type === 'string') return type
+  let id = typeIds.get(type)
+  if (id == null) {
+    typeCount += 1
+    id = String(typeCount)
+    typeIds.set(type, id)
+  }
+  return id
 }

@@ -89,8 +89,8 @@ Set `selectionMode` to `single` or `multiple` on the `TagGroup`. Selected tags f
 Pass `onRemove` to the `TagGroup`, and each tag grows a remove button. Delete and Backspace remove
 the focused tag too.
 
-Tags passed through `items` grow in as they arrive, and shrink away as they leave, closing the gap
-behind them. Removing the focused tag moves focus to its neighbour. `TagList` takes
+Tags fade in as they arrive. When one leaves, it fades out while the rest slide over to close the
+gap. Removing the focused tag moves focus to its neighbour. `TagList` takes
 `renderEmptyState` for the moment the last tag has gone.
 
 <ComponentPreview name='tag/group-removable'>

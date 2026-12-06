@@ -68,10 +68,10 @@ test('a removed tag leaves once its exit transition ends', async () => {
 
   await userEvent.click(screen.getByRole('button', { name: 'Remove Apple' }))
 
-  expect(screen.getByRole('row', { name: 'Apple' })).toHaveAttribute('data-exiting')
+  expect(document.querySelector('[data-key="apple"]')).toHaveAttribute('inert')
   await waitFor(
     () => {
-      expect(screen.queryByRole('row', { name: 'Apple' })).toBeNull()
+      expect(document.querySelector('[data-key="apple"]')).toBeNull()
     },
     { timeout: 2000 }
   )
@@ -95,7 +95,7 @@ test('removing the last tag from the keyboard focuses the list', async () => {
   await userEvent.keyboard('{Delete}')
 
   await waitFor(() => {
-    expect(document.activeElement).toBe(screen.getByRole('grid'))
+    expect(document.activeElement).toBe(screen.getByRole('group', { name: 'Fruits' }))
   })
 })
 
@@ -106,5 +106,5 @@ test('restoring a tag while it leaves keeps one tag', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Restore' }))
 
   expect(screen.getAllByRole('row', { name: 'Apple' })).toHaveLength(1)
-  expect(screen.getByRole('row', { name: 'Apple' })).not.toHaveAttribute('data-exiting')
+  expect(screen.getByRole('row', { name: 'Apple' })).not.toHaveAttribute('inert')
 })
