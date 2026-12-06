@@ -26,8 +26,9 @@ one. Each item takes its `id` from the data.
 <ListBox items={stations}>{(station) => <ListBoxItem>{station.name}</ListBoxItem>}</ListBox>
 ```
 
-A selected item shows a checkmark. An item with an `href` is a link, and marks the current page
-with its background instead, so a `ListBox` works as navigation too.
+With single selection, the selected item takes a background, which also marks the current page in a
+`ListBox` of links. With multiple selection, each item shows a
+checkbox on its right.
 
 `ListBox` has no border or background of its own, so it usually sits inside a container such as a
 `Popover`. Put it in the `Popover` of a `Select` or `ComboBox` to supply their options.

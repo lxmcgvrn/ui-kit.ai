@@ -3,6 +3,7 @@
 import './index.css'
 export { Alert, type AlertProps } from './alert/alert'
 export { AnimatedIconContainer, type AnimatedIconContainerProps } from './animated-icon-container/animated-icon-container'
+export { AnimatedText, type AnimatedTextProps } from './animated-text/animated-text'
 export { Autocomplete } from './autocomplete/autocomplete'
 export { Avatar, type AvatarProps } from './avatar/avatar'
 export { Breadcrumb, type BreadcrumbProps, Breadcrumbs, type BreadcrumbsProps } from './breadcrumbs/breadcrumbs'
@@ -145,6 +146,15 @@ export { FieldButton, type FieldButtonProps } from './field-button/field-button'
 export { FieldError, type FieldErrorProps } from './field-error/field-error'
 export { FieldGroup, type FieldGroupProps } from './field-group/field-group'
 export { FileTrigger, type FileTriggerProps } from './file-trigger/file-trigger'
+export {
+  FilterGroup,
+  FilterGroupItem,
+  type FilterGroupItemProps,
+  type FilterGroupProps,
+  FilterMenu,
+  type FilterMenuProps,
+  type FilterValue,
+} from './filter-menu/filter-menu'
 export { GridList, GridListItem, type GridListItemProps, type GridListProps } from './grid-list/grid-list'
 export { Heading, type HeadingProps } from './heading/heading'
 export { Input, type InputProps } from './input/input'

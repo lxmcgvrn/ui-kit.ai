@@ -51,3 +51,22 @@ test('typing a letter moves focus to a composed item', async () => {
 
   expect(document.activeElement?.textContent).toBe('Duplicate')
 })
+
+test('with multiple selection, an item’s checkbox follows it as it is selected and deselected', async () => {
+  render(
+    <Menu
+      aria-label='Columns'
+      selectionMode='multiple'
+    >
+      <MenuItem id='name'>Name</MenuItem>
+    </Menu>
+  )
+  const item = screen.getByRole('menuitemcheckbox', { name: 'Name' })
+  const checkbox = item.querySelector('[aria-hidden]')
+
+  await userEvent.click(item)
+  expect(checkbox).toHaveAttribute('data-selected')
+
+  await userEvent.click(item)
+  expect(checkbox).not.toHaveAttribute('data-selected')
+})

@@ -148,7 +148,8 @@ const rowStyles = tv({
     'text-hi-contrast disabled:text-placeholder',
     'transition-colors',
     // hover styles
-    'hover:bg-tint hover:select-none',
+    // Lighter than selected, so the two read apart.
+    'hover:bg-tint/50 hover:select-none',
     'hover:cursor-pointer hover:disabled:cursor-not-allowed',
     // pressed styles
     'pressed:bg-tint',
@@ -163,8 +164,8 @@ const rowStyles = tv({
 const tableHeaderStyles = tv({
   variants: {
     isSticky: {
-      // Paints the surface behind it, so rows scroll under an opaque header.
-      true: ['sticky top-0 z-10', 'bg-[color:var(--bg,var(--theme-default-bg-base))]'],
+      // Paints its container's surface, so rows scroll under an opaque header.
+      true: ['sticky top-0 z-10', 'bg-(--bg)'],
     },
   },
 })

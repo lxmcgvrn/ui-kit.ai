@@ -50,7 +50,8 @@ A `MenuItem` takes an `icon`, a `description` under the label and `intent='error
 destructive action, with the label as its children. Items and sections can sit side by side in one
 `Menu`, as the last item does here.
 
-A `MenuItem` shows a checkmark when it is selected, unless it is a link. Handle a picked action
+With single selection, the selected `MenuItem` takes a background. With multiple selection, each item shows a
+checkbox on its right. Handle a picked action
 with `onAction` on the `MenuItem`, or with `onAction` on the `Menu`, which receives the item's
 `id`.
 

@@ -13,6 +13,7 @@
     "check:prettier": "prettier . --check",
     "check:tsc": "tsc",
     "dev": "turbo run gen && pnpm --filter @ui-kit.ai/docs dev",
+    "dev:banking": "turbo run gen && pnpm --filter @ui-kit.ai/banking dev",
     "fix": "pnpm fix:prettier && pnpm fix:eslint",
     "fix:eslint": "eslint . --fix",
     "fix:prettier": "prettier . --write",
@@ -60,6 +61,7 @@
   "msw": {
     "workerDirectory": [
       "apps/docs/public",
+      "apps/banking/public",
       "packages/examples/public"
     ]
   }

@@ -40,6 +40,7 @@ const checkboxContainerStyles = tv({
 
 const boxStyles = tv({
   base: [
+    'group/box',
     'bg-base',
     'border-field border',
     'size-4',
@@ -48,13 +49,13 @@ const boxStyles = tv({
     // The step that stays square-shouldered: `sm` would round this to a circle.
     'rounded-xs',
     // disabled
-    'group-disabled:opacity-50',
+    'data-disabled:opacity-50',
     // hover
-    'group-hover:bg-tint',
-    'group-hover:border-field-hover',
+    'data-hovered:bg-tint',
+    'data-hovered:border-field-hover',
     // checked, either way
-    'group-selected:surface-primary',
-    'group-indeterminate:surface-primary',
+    'data-selected:surface-primary',
+    'data-indeterminate:surface-primary',
   ],
 })
 
@@ -64,10 +65,10 @@ const iconStyles = tv({
     'transition-colors',
     'stroke-transparent',
     // hover
-    'group-hover:stroke-[var(--theme-default-text-lo-contrast)]',
+    'group-data-hovered/box:stroke-[var(--theme-default-text-lo-contrast)]',
     'group-hover/row:stroke-[var(--theme-default-text-lo-contrast)]',
-    'group-selected:stroke-[var(--theme-default-text-accent)]',
-    'group-indeterminate:stroke-[var(--theme-default-text-accent)]',
+    'group-data-selected/box:stroke-[var(--theme-default-text-accent)]',
+    'group-data-indeterminate/box:stroke-[var(--theme-default-text-accent)]',
   ],
 })
 
@@ -111,19 +112,12 @@ export function Checkbox({
               />
             ) : null}
 
-            <div className={boxStyles()}>
-              {renderProps.isIndeterminate ? (
-                <LucideMinus
-                  aria-hidden
-                  className={iconStyles()}
-                />
-              ) : (
-                <LucideCheck
-                  aria-hidden
-                  className={iconStyles()}
-                />
-              )}
-            </div>
+            <CheckboxIndicator
+              isDisabled={renderProps.isDisabled}
+              isHovered={renderProps.isHovered}
+              isIndeterminate={renderProps.isIndeterminate}
+              isSelected={renderProps.isSelected}
+            />
 
             {textPosition === 'right' && label != null ? (
               <CheckboxLabel
@@ -138,6 +132,37 @@ export function Checkbox({
   )
 }
 Checkbox.displayName = 'Checkbox'
+
+export interface CheckboxIndicatorProps {
+  className?: string
+  isDisabled?: boolean
+  isHovered?: boolean
+  isIndeterminate?: boolean
+  isSelected?: boolean
+}
+
+/** The box alone, with no input, for controls that show selection as a checkbox. */
+export function CheckboxIndicator({
+  className,
+  isDisabled = false,
+  isHovered = false,
+  isIndeterminate = false,
+  isSelected = false,
+}: CheckboxIndicatorProps) {
+  return (
+    <div
+      aria-hidden
+      className={boxStyles({ className })}
+      data-disabled={isDisabled || undefined}
+      data-hovered={isHovered || undefined}
+      data-indeterminate={isIndeterminate || undefined}
+      data-selected={isSelected || undefined}
+    >
+      {isIndeterminate ? <LucideMinus className={iconStyles()} /> : <LucideCheck className={iconStyles()} />}
+    </div>
+  )
+}
+CheckboxIndicator.displayName = 'CheckboxIndicator'
 
 function CheckboxLabel({ description, label }: { description?: string; label: string }) {
   return (

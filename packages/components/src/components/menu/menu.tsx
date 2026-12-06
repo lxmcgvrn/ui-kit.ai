@@ -8,7 +8,7 @@ import type {
   SubmenuTriggerProps as RACSubmenuTriggerProps,
 } from 'react-aria-components'
 
-import { LucideCheck, LucideChevronRight } from 'lucide-react'
+import { LucideChevronRight } from 'lucide-react'
 import {
   composeRenderProps,
   Header as RACHeader,
@@ -21,11 +21,13 @@ import {
 } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
+import { CheckboxIndicator } from '../checkbox/checkbox'
 import {
   optionDescriptionStyles,
+  optionEndStyles,
   optionIconStyles,
-  optionIndicatorStyles,
   optionLabelStyles,
+  optionListStyles,
   optionSectionHeaderStyles,
   optionSectionStyles,
   optionsScrollAreaStyles,
@@ -45,7 +47,7 @@ export function Menu<T extends object>(props: MenuProps<T>) {
     <ScrollArea className={optionsScrollAreaStyles()}>
       <RACMenu
         {...props}
-        className={composeRenderProps(props.className, (className) => twMerge('p-1', className))}
+        className={composeRenderProps(props.className, (className) => optionListStyles({ className }))}
       />
     </ScrollArea>
   )
@@ -66,19 +68,28 @@ export interface MenuItemProps<T extends object = object> extends Omit<RACMenuIt
 }
 
 /**
- * An action or option in a `Menu`. Shows a checkmark while selected.
- * @remarks A link marks the current page with its background instead.
+ * An action or option in a `Menu`, selected with a background or a checkbox.
+ * @remarks Single selection shows the background; `multiple`, the checkbox.
  */
 export function MenuItem<T extends object>({ children, description, icon, intent, ...props }: MenuItemProps<T>) {
   return (
     <RACMenuItem
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge(optionStyles({ intent }), className))}
+      className={composeRenderProps(props.className, (className, { selectionMode }) =>
+        twMerge(optionStyles({ intent, selectionMode }), className)
+      )}
       textValue={props.textValue ?? (typeof children === 'string' ? children : undefined)}
     >
-      {({ hasSubmenu, isSelected }) => (
+      {({ hasSubmenu, isDisabled, isHovered, isSelected, selectionMode }) => (
         <>
-          {icon == null ? null : <span className={optionIconStyles()}>{icon}</span>}
+          {icon == null ? null : (
+            <span
+              className={optionIconStyles()}
+              data-option-icon
+            >
+              {icon}
+            </span>
+          )}
           <span className={optionTextStyles()}>
             <RACText
               className={optionLabelStyles()}
@@ -95,8 +106,22 @@ export function MenuItem<T extends object>({ children, description, icon, intent
               </RACText>
             )}
           </span>
-          {isSelected && props.href == null ? <LucideCheck className={optionIndicatorStyles()} /> : null}
-          {hasSubmenu ? <LucideChevronRight className={optionIndicatorStyles()} /> : null}
+          {hasSubmenu || selectionMode === 'multiple' ? (
+            <span
+              className={optionEndStyles()}
+              data-option-end
+            >
+              {hasSubmenu ? (
+                <LucideChevronRight />
+              ) : (
+                <CheckboxIndicator
+                  isDisabled={isDisabled}
+                  isHovered={isHovered}
+                  isSelected={isSelected}
+                />
+              )}
+            </span>
+          ) : null}
         </>
       )}
     </RACMenuItem>

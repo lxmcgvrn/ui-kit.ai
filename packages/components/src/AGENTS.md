@@ -10,12 +10,15 @@
 
 - For enter/exit and movement transitions, use `ease-out-expo` and `duration-500` unless there is a reason not to. The curve ramps up so steeply that 500ms is perceived as closer to 200-300ms.
 - Colour transitions for interaction states (hover, press) keep the 50ms theme default: write `transition-colors`, with no ease or duration.
+- Content that appears or disappears only fades. Scale and blur are for one piece of content swapping for another, like an icon changing. `AnimatedIconContainer` does both: give it `null` to show nothing.
 - Never use `transition-all` or a bare `transition`: they animate every
   property, including `left`/`right`/`top`/`bottom` and `width`/`height` so a resize slides the element. Name
   what changes. Prefer Tailwind's own class (`transition-colors`,
   `transition-opacity`, `transition-shadow`, `transition-transform`). Use
   `transition-[a,b]` only when Tailwind has no class for the property (`scale`,
   `filter`, `translate`), or its class covers more than you animate.
+- Never animate an unbounded width or translation: the longer the distance, the faster it looks. Jump to within a fixed step of the target, in the direction of travel, and animate only that step. Filter tags use 16px.
+- An item that collapses out of a row must end with zero footprint, or the row jumps when it unmounts. Width can't remove borders or padding, so cancel them with a negative margin, along with the gap after the item.
 - Never prefix the ease or duration with `entering:`. A transition runs on its end state's timing, so put them on the base style.
 - Group transition styles under one `// transition` comment in a single `tv` call: timing first, then all `entering:` styles on one line, then all `exiting:` styles on one line.
 

@@ -10,7 +10,7 @@ import { Loader } from '../loader/loader'
 
 const buttonStyle = tv({
   base: [
-    'rounded-sm',
+    'rounded-lg',
     'border',
     'inline-flex shrink-0 items-center justify-center gap-1.5',
     'h-(--height-ui-element)',

@@ -1,0 +1,54 @@
+---
+title: AnimatedText
+description: Fades in the part of a string that changed, and holds the rest still.
+---
+
+import AnimatedTextDefault from '@ui-kit.ai/examples/animated-text/default'
+import AnimatedTextReplace from '@ui-kit.ai/examples/animated-text/replace'
+
+<ComponentPreview name='animated-text/default'>
+  <AnimatedTextDefault />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { AnimatedText } from '@ui-kit.ai/components'
+```
+
+Pass a string as the only child. When the string changes, the text up to the first character that
+differs stays put, and everything after it fades in. Text that only grows, like a list people add
+to, moves nothing on screen: the new words appear at the end.
+
+```tsx
+<AnimatedText>{`Packed: ${gear.join(', ')}`}</AnimatedText>
+```
+
+The first render shows its text at once. Only later changes animate, so a page never fades in on
+load.
+
+## Changes mid-string
+
+A change can land anywhere. The text after it fades in again, even the parts that match the old
+string, so nothing visible jumps sideways as the string reflows. Below, each day shares only its
+first letter with the next.
+
+<ComponentPreview name='animated-text/replace'>
+  <AnimatedTextReplace />
+</ComponentPreview>
+
+A part that has faded in keeps its place on later changes, so it never fades twice. Pass the same
+string again and nothing happens.
+
+## Layout
+
+`AnimatedText` renders a `span` and keeps spaces as written, so it sits inside a sentence, a label
+or a button. It never sizes itself. To animate the width of whatever holds it, as filter tags do,
+transition that element. Under `prefers-reduced-motion`, new text appears at once.
+
+## Props
+
+<PropsTable
+  name='AnimatedTextProps'
+  path='../../packages/components/src/components/animated-text/animated-text.tsx'
+/>

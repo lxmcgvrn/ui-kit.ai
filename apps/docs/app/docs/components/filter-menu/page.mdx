@@ -1,0 +1,104 @@
+---
+title: FilterMenu
+description: Builds a row of filters people add from a menu and edit in place, one tag per filter.
+---
+
+import FilterMenuApplied from '@ui-kit.ai/examples/filter-menu/applied'
+import FilterMenuDefault from '@ui-kit.ai/examples/filter-menu/default'
+
+<ComponentPreview name='filter-menu/default'>
+  <FilterMenuDefault />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { FilterGroup, FilterGroupItem, FilterMenu } from '@ui-kit.ai/components'
+```
+
+Describe what people can filter by, once, as children. Each `FilterGroup` is a property, such as
+"Status", and each `FilterGroupItem` inside it is a value people can pick. `FilterMenu` builds the
+rest from them: a tag for each applied filter, a menu to add more, and a menu on each tag to change
+its values.
+
+```tsx
+<FilterMenu
+  onChange={setValue}
+  value={value}
+>
+  <FilterGroup
+    icon={<LucidePackage />}
+    id='status'
+    textValue='Status'
+  >
+    <FilterGroupItem id='processing'>Processing</FilterGroupItem>
+    <FilterGroupItem id='shipped'>Shipped</FilterGroupItem>
+  </FilterGroup>
+</FilterMenu>
+```
+
+`FilterMenu` renders no wrapper, so its tags flow into the parent's flex row. Put a search field or
+other controls in the same row, as above. With no filters, an "Add filter" tag stands in for the
+menu button and turns into the first filter. The menu stays open as people pick, so they can pick
+several values in a row.
+
+## Groups and items
+
+A `FilterGroup` takes an `id`, a `textValue` that names it in the menu and on its tags, and an
+optional `icon`. A `FilterGroupItem` takes the same props as a `MenuItem`. Its children label it in
+the menu, and text children label the tag too. When the children aren't plain text, set `textValue`
+for the tag.
+
+A tag shows its group's icon, then its values in pick order: "Urgent, High". A new pick adds to the
+end, so the rest of the tag holds still. Press the tag to toggle values. Clearing the last value
+removes the filter, and so does its remove button.
+
+<ComponentPreview name='filter-menu/applied'>
+  <FilterMenuApplied />
+</ComponentPreview>
+
+## Value
+
+A filter menu is always controlled. Keep `value` in state and pass the setter as `onChange`, which
+receives the whole next list after each change.
+
+`value` holds the filters that apply right now, oldest first. Each `FilterValue` names a group by
+`id` and lists the picked item ids as `values`, in the order people picked them. A row matches a
+filter when it has any of its values. A filter whose `id` matches no group renders nothing.
+
+```ts
+const value: FilterValue[] = [{ id: 'status', values: ['processing', 'shipped'] }]
+```
+
+The menu never filters your data: read `value` to filter rows, or to build a query in whatever shape
+your API takes. To lay out filters another way, build them from `Menu` instead.
+
+## Props
+
+### FilterMenu
+
+<PropsTable
+  name='FilterMenuProps'
+  path='../../packages/components/src/components/filter-menu/filter-menu.tsx'
+/>
+
+### FilterGroup
+
+<PropsTable
+  name='FilterGroupProps'
+  path='../../packages/components/src/components/filter-menu/filter-menu.tsx'
+/>
+
+### FilterGroupItem
+
+<PropsTable
+  name='FilterGroupItemProps'
+  path='../../packages/components/src/components/filter-menu/filter-menu.tsx'
+/>
+
+### FilterValue
+
+<PropsTable
+  name='FilterValue'
+  path='../../packages/components/src/components/filter-menu/filter-menu.tsx'
+/>

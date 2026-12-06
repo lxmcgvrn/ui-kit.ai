@@ -6,7 +6,6 @@ import type {
   ListBoxSectionProps as RACListBoxSectionProps,
 } from 'react-aria-components'
 
-import { LucideCheck } from 'lucide-react'
 import {
   composeRenderProps,
   Header as RACHeader,
@@ -17,11 +16,13 @@ import {
 } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
+import { CheckboxIndicator } from '../checkbox/checkbox'
 import {
   optionDescriptionStyles,
+  optionEndStyles,
   optionIconStyles,
-  optionIndicatorStyles,
   optionLabelStyles,
+  optionListStyles,
   optionSectionHeaderStyles,
   optionSectionStyles,
   optionsScrollAreaStyles,
@@ -41,7 +42,7 @@ export function ListBox<T extends object>(props: ListBoxProps<T>) {
     <ScrollArea className={optionsScrollAreaStyles()}>
       <RACListBox
         {...props}
-        className={composeRenderProps(props.className, (className) => twMerge('p-1', className))}
+        className={composeRenderProps(props.className, (className) => optionListStyles({ className }))}
       />
     </ScrollArea>
   )
@@ -62,22 +63,31 @@ export interface ListBoxItemProps<T extends object = object> extends Omit<RACLis
 }
 
 /**
- * An option in a `ListBox`. Shows a checkmark while selected.
- * @remarks A link marks the current page with its background instead.
+ * An option in a `ListBox`, selected with a background or a checkbox.
+ * @remarks Single selection shows the background; `multiple`, the checkbox.
  */
 export function ListBoxItem<T extends object>(props: ListBoxItemProps<T>) {
-  const { children, description, href, icon, intent } = props
+  const { children, description, icon, intent } = props
 
   return (
     <RACListBoxItem
       // Passes `icon` on too, so `SelectButton` can show the picked option's icon.
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge(optionStyles({ intent }), className))}
+      className={composeRenderProps(props.className, (className, { selectionMode }) =>
+        twMerge(optionStyles({ intent, selectionMode }), className)
+      )}
       textValue={props.textValue ?? (typeof children === 'string' ? children : undefined)}
     >
-      {({ isSelected }) => (
+      {({ isDisabled, isHovered, isSelected, selectionMode }) => (
         <>
-          {icon == null ? null : <span className={optionIconStyles()}>{icon}</span>}
+          {icon == null ? null : (
+            <span
+              className={optionIconStyles()}
+              data-option-icon
+            >
+              {icon}
+            </span>
+          )}
           <span className={optionTextStyles()}>
             <RACText
               className={optionLabelStyles()}
@@ -94,7 +104,18 @@ export function ListBoxItem<T extends object>(props: ListBoxItemProps<T>) {
               </RACText>
             )}
           </span>
-          {isSelected && href == null ? <LucideCheck className={optionIndicatorStyles()} /> : null}
+          {selectionMode === 'multiple' ? (
+            <span
+              className={optionEndStyles()}
+              data-option-end
+            >
+              <CheckboxIndicator
+                isDisabled={isDisabled}
+                isHovered={isHovered}
+                isSelected={isSelected}
+              />
+            </span>
+          ) : null}
         </>
       )}
     </RACListBoxItem>
