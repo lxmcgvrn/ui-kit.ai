@@ -35,8 +35,8 @@ The tag shows the hover and the focus ring for its button or link. These control
 A `TagGroupItem` is a `Tag` inside a `TagGroup`, which adds arrow-key navigation, selection and
 removal.
 
-`intent` colors a tag semantically, and `variant='solid'` fills it. `isDashed` gives it a dashed
-border. All three go on the `Tag`.
+`intent` colors a tag semantically. `variant` sets its look: `outlined` by default, `dashed`, or
+`filled`. Both go on the `Tag`.
 
 ## Slots
 
@@ -76,11 +76,13 @@ Put a `TagLink` in a tag when it leads to a page, such as every post with that t
 
 ## TagCloseButton
 
-Add a `TagCloseButton` after the label, button or link. In a `Tag`, pass `onPress`, and an
-`aria-label` that names what goes, such as "Unfollow Typography".
+Add a `TagCloseButton` after the label, button or link, and pass it `onPress`. It's labelled
+"Remove", and its tooltip shows the same label. Pass `aria-label` for another verb, such as
+"Unfollow", and the tooltip follows.
 
 A `Tag` renders a plain `div`, with no role. Once it holds two controls, give it `role='group'` and
-an `aria-label`, so assistive tech announces them as one tag. The filter tags in a
+an `aria-label`, so assistive tech announces them as one tag. The group's label says what the close
+button removes, so the button's own label stays short. The filter tags in a
 [FilterMenu](/docs/components/filter-menu) do this.
 
 <ComponentPreview name='tag/tag-close-button'>
@@ -102,7 +104,7 @@ move between its tags.
 ### Selection
 
 Set `selectionMode` to `single` or `multiple` on the `TagGroup`. Selected tags fill in, matching
-`variant='solid'`.
+`variant='filled'`.
 
 ### Removal
 

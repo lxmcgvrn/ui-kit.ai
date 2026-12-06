@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import { useState } from 'react'
 import { expect, test, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
@@ -121,7 +121,7 @@ test('clearing the last value removes the filter', async () => {
 test('the remove button removes the filter', async () => {
   render(<Filters defaultValue={[OPEN_FILTER]} />)
 
-  await userEvent.click(screen.getByRole('button', { name: 'Remove Status filter' }))
+  await userEvent.click(getRemoveButton('Status filter'))
 
   await waitFor(() => {
     expect(screen.queryByRole('group')).toBeNull()
@@ -162,7 +162,7 @@ test('closing the menu focuses the Add filter button', async () => {
 test('removing a filter from the keyboard focuses the Add filter button', async () => {
   render(<Filters defaultValue={[OPEN_FILTER, HIGH_FILTER]} />)
 
-  screen.getByRole('button', { name: 'Remove Status filter' }).focus()
+  getRemoveButton('Status filter').focus()
   await userEvent.keyboard('{Enter}')
 
   await waitFor(() => {
@@ -188,7 +188,7 @@ test('resetting the value removes every tag', async () => {
 test('re-adding a filter while its tag leaves keeps one tag', async () => {
   render(<Filters defaultValue={[OPEN_FILTER, HIGH_FILTER]} />)
 
-  await userEvent.click(screen.getByRole('button', { name: 'Remove Status filter' }))
+  await userEvent.click(getRemoveButton('Status filter'))
   await pick('Status', 'Open')
 
   await waitFor(() => {
@@ -230,3 +230,8 @@ test('textValue labels the tag when an item has rich children', () => {
 
   expect(screen.getByRole('button', { name: 'Me' })).toBeDefined()
 })
+
+/** A filter tag's close button, which takes its context from the tag's group label. */
+function getRemoveButton(tag: string) {
+  return within(screen.getByRole('group', { name: tag })).getByRole('button', { name: 'Remove' })
+}

@@ -25,6 +25,16 @@ import type { Intent } from '../lib/types/intent'
 import { AnimatedCollection } from '../lib/animated-collection'
 import { enterExitStyles } from '../lib/styles/transition'
 import { renderSlot, Slot, type SlotNode } from '../lib/types/slotted-node'
+import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
+
+/** No fill until hovered, on the item itself or on a tag's button or link. */
+const outlinedStyles = [
+  'border-field text-lo-contrast',
+  'data-hovered:bg-tint data-hovered:border-field-hover data-hovered:cursor-pointer',
+  'pressed:bg-tint',
+  '[&:has([data-tag-action][data-hovered])]:bg-tint [&:has([data-tag-action][data-hovered])]:border-field-hover',
+  '[&:has([data-tag-action][data-pressed])]:bg-tint',
+]
 
 /** The pill, shared by a `Tag` and a `TagGroupItem`. */
 const tagStyles = tv({
@@ -41,24 +51,13 @@ const tagStyles = tv({
     ...enterExitStyles,
   ],
   defaultVariants: {
-    isDashed: false,
-    variant: 'default',
+    variant: 'outlined',
   },
   variants: {
-    isDashed: {
-      false: 'border-solid',
-      true: 'border-dashed',
-    },
     variant: {
-      // A group item responds itself. A tag responds through its button or link.
-      default: [
-        'bg-tint/80 border-field text-lo-contrast',
-        'data-hovered:bg-tint data-hovered:border-field-hover data-hovered:cursor-pointer',
-        'pressed:bg-tint',
-        '[&:has([data-tag-action][data-hovered])]:bg-tint [&:has([data-tag-action][data-hovered])]:border-field-hover',
-        '[&:has([data-tag-action][data-pressed])]:bg-tint',
-      ],
-      solid: 'surface-primary',
+      dashed: [outlinedStyles, 'border-dashed'],
+      filled: 'surface-primary',
+      outlined: [outlinedStyles, 'border-solid'],
     },
   },
 })
@@ -72,8 +71,8 @@ const tagContentStyles = tv({
     '[&:has(>[data-slot=slot-right])]:pe-1.5',
     '[&:has(>[data-tag-action])]:gap-0 [&:has(>[data-tag-action])]:px-0',
     // Keeps a close button as far from the end as from the top and bottom.
-    '[&:has(>[data-tag-close])]:pe-0.75',
-    '[&_svg]:shrink-0 [:where(&)_svg]:size-4',
+    '[&:has(>[data-tag-close])]:pe-1.25',
+    '[&_svg]:shrink-0 [:where(&)_svg]:size-3.5',
   ],
 })
 
@@ -91,19 +90,19 @@ const tagActionStyles = tv({
   variants: {
     // Squares the tag off at its height, as `Button`'s `isIcon` does.
     isIcon: {
-      true: 'gap-0 px-0.75 [&:has(>[data-slot=slot-left])]:ps-0.75',
+      true: 'gap-0 px-1.25 [&:has(>[data-slot=slot-left])]:ps-1.25',
     },
   },
 })
 
 const tagCloseStyles = tv({
   base: [
-    'flex size-4 shrink-0 items-center justify-center',
+    'flex size-3.5 shrink-0 items-center justify-center',
     'rounded-full',
     'cursor-pointer opacity-60',
     'transition-opacity hover:opacity-100',
-    // Insets the focus ring, which the tag would clip.
-    '-outline-offset-2',
+    // Rings the button's own edge, which the tag would clip beyond.
+    'outline-offset-0',
   ],
 })
 
@@ -128,28 +127,25 @@ export interface TagProps extends ComponentProps<'div'> {
   /** Convey semantic meaning with color. */
   intent?: Intent
 
-  /** Adds an optional dashed border to the tag. */
-  isDashed?: boolean
-
   /** Decorative node (e.g. an icon) rendered on the left. */
   slotLeft?: SlotNode
 
   /** Decorative node (e.g. an icon) rendered on the right. */
   slotRight?: SlotNode
 
-  /** The visual appearance of the tag. */
-  variant?: 'default' | 'solid'
+  /** An outline, a dashed outline, or a fill. */
+  variant?: 'dashed' | 'filled' | 'outlined'
 }
 
 /**
  * Holds a label, or a {@link TagButton} or {@link TagLink} and a close button.
  * @remarks A plain `div`. With two controls, give it `role="group"` and `aria-label`.
  */
-export function Tag({ children, className, intent, isDashed, slotLeft, slotRight, variant, ...props }: TagProps) {
+export function Tag({ children, className, intent, slotLeft, slotRight, variant, ...props }: TagProps) {
   return (
     <div
       {...props}
-      className={tagStyles({ className: twMerge(intent, className), isDashed, variant })}
+      className={tagStyles({ className: twMerge(intent, className), variant })}
       // The focus-ring rules in index.css key off this marker.
       data-tag
     >
@@ -232,29 +228,35 @@ export function TagLink({ children, className, slotLeft, slotRight, ...props }: 
 }
 TagLink.displayName = 'TagLink'
 
+const REMOVE_LABEL = 'Remove'
+
 export interface TagCloseButtonProps extends Omit<RACButtonProps, 'children' | 'slot'> {
   ref?: Ref<HTMLButtonElement>
 }
 
 /**
  * Removes its tag. In a {@link TagGroupItem}, it calls the group's `onRemove`.
- * @remarks In a {@link Tag}, pass `onPress` and an `aria-label` that names what goes.
+ * @remarks Labelled "Remove", and its tooltip shows the label. The tag says what goes.
  */
-export function TagCloseButton({ className, ...props }: TagCloseButtonProps) {
+export function TagCloseButton({ 'aria-label': label, className, ...props }: TagCloseButtonProps) {
   const { allowsRemoving, isGroupItem } = useTagState('TagCloseButton')
   if (isGroupItem && !allowsRemoving) return null
 
-  // In a group, React Aria labels the button and wires it to `onRemove`.
+  // In a group, React Aria labels the button "Remove" and the tag's text.
   return (
-    <RACButton
-      aria-label={isGroupItem ? undefined : 'Remove'}
-      {...props}
-      className={composeRenderProps(className, (className) => tagCloseStyles({ className }))}
-      data-tag-close
-      slot={isGroupItem ? 'remove' : undefined}
-    >
-      <LucideX aria-hidden />
-    </RACButton>
+    <TooltipTrigger delay={0}>
+      <RACButton
+        {...props}
+        aria-label={isGroupItem ? label : (label ?? REMOVE_LABEL)}
+        className={composeRenderProps(className, (className) => tagCloseStyles({ className }))}
+        data-tag-close
+        slot={isGroupItem ? 'remove' : undefined}
+      >
+        <LucideX aria-hidden />
+      </RACButton>
+
+      <Tooltip placement='top'>{label ?? REMOVE_LABEL}</Tooltip>
+    </TooltipTrigger>
   )
 }
 TagCloseButton.displayName = 'TagCloseButton'

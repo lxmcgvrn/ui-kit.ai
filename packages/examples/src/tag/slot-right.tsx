@@ -24,7 +24,7 @@ export default function TagSlotRight() {
           intent={intent}
           key={`${intent ?? 'default'}-solid`}
           slotRight={<LucideCircleDot />}
-          variant='solid'
+          variant='filled'
         >
           {intent ?? 'default'}
         </Tag>

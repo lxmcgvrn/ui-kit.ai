@@ -151,7 +151,7 @@ function AddFilterButton() {
   const { triggerRef } = useFilterMenuState()
 
   return (
-    <Tag isDashed>
+    <Tag variant='dashed'>
       <TagButton
         ref={triggerRef}
         slotLeft={<LucidePlus />}
@@ -261,10 +261,7 @@ function FilterTag({ filter, group, ...props }: FilterTagProps) {
           <FilterValuesMenu group={group} />
         </Popover>
       </MenuTrigger>
-      <TagCloseButton
-        aria-label={`Remove ${group.textValue} filter`}
-        onPress={onRemove}
-      />
+      <TagCloseButton onPress={onRemove} />
     </Tag>
   )
 }

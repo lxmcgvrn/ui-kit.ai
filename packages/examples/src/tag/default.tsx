@@ -21,7 +21,7 @@ export default function TagDefault() {
           className='capitalize'
           intent={intent}
           key={`${intent ?? 'default'}-solid`}
-          variant='solid'
+          variant='filled'
         >
           {intent ?? 'default'}
         </Tag>

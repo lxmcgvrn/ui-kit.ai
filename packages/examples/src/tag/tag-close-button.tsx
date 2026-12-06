@@ -22,7 +22,7 @@ export default function TagTagCloseButton() {
         >
           <TagLink href={`#${topic}`}>{topic}</TagLink>
           <TagCloseButton
-            aria-label={`Unfollow ${topic}`}
+            aria-label='Unfollow'
             onPress={() => {
               unfollow(topic)
             }}

@@ -83,14 +83,11 @@ test('a TagCloseButton in a Tag calls onPress', async () => {
   render(
     <Tag>
       Typography
-      <TagCloseButton
-        aria-label='Unfollow Typography'
-        onPress={onPress}
-      />
+      <TagCloseButton onPress={onPress} />
     </Tag>
   )
 
-  await userEvent.click(screen.getByRole('button', { name: 'Unfollow Typography' }))
+  await userEvent.click(screen.getByRole('button', { name: 'Remove' }))
 
   expect(onPress).toHaveBeenCalledOnce()
 })

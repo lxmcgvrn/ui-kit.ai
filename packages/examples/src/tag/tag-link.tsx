@@ -21,7 +21,7 @@ export default function TagTagLink() {
           className='capitalize'
           intent={intent}
           key={`${intent ?? 'default'}-solid`}
-          variant='solid'
+          variant='filled'
         >
           <TagLink href='#'>{intent ?? 'default'}</TagLink>
         </Tag>
