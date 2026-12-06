@@ -3,23 +3,61 @@ import type { SearchFieldProps as RACSearchFieldProps } from 'react-aria-compone
 import { LucideX } from 'lucide-react'
 import { type ComponentProps, type ForwardedRef, forwardRef } from 'react'
 import { composeRenderProps, SearchField as RACSearchField } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
+import { tv } from 'tailwind-variants'
 
 import { FieldButton } from '../field-button/field-button'
+import { FieldGroup } from '../field-group/field-group'
 import { Input } from '../input/input'
 import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
 
+const searchFieldStyles = tv({
+  base: 'group group/search-field relative w-full',
+  variants: {
+    isCollapsible: {
+      true: [
+        // transition
+        'ease-out-expo transition-[width] duration-500 motion-reduce:transition-none',
+        // Not `not-focus-within:`, which the React Aria plugin breaks.
+        '[&[data-empty]:not(:focus-within)]:w-(--height-ui-element)',
+      ],
+    },
+  },
+})
+
+const searchFieldGroupStyles = tv({
+  // Collapsed, the frame fades away, and the field reads as an icon button.
+  base: [
+    'group-[[data-collapsible][data-empty]:not(:focus-within)]/search-field:border-transparent',
+    'group-[[data-collapsible][data-empty]:not(:focus-within)]/search-field:bg-transparent',
+    'group-[[data-collapsible][data-empty]:not(:focus-within)]/search-field:hover:bg-tint',
+    'group-[[data-collapsible][data-empty]:not(:focus-within)]/search-field:[:where(&)_input]:cursor-pointer',
+  ],
+})
+
 export interface SearchFieldProps extends RACSearchFieldProps {
+  /**
+   * Collapses to its icon while empty and unfocused. Give it a width to open to.
+   * @remarks Compose a `SearchFieldGroup` and an `Input` with an `icon`.
+   */
+  isCollapsible?: boolean
   ref?: ForwardedRef<HTMLInputElement>
 }
 
 /** A search field allows a user to enter and clear a search query. */
 export const SearchField = forwardRef(
-  ({ children = <Input />, ...props }: Omit<SearchFieldProps, 'ref'>, ref: ForwardedRef<HTMLInputElement>) => {
+  ({ children = <Input />, isCollapsible = false, ...props }: Omit<SearchFieldProps, 'ref'>, ref: ForwardedRef<HTMLInputElement>) => {
     return (
       <RACSearchField
         {...props}
-        className={composeRenderProps(props.className, (className) => twMerge('group relative w-full', className))}
+        className={composeRenderProps(props.className, (className) => searchFieldStyles({ className, isCollapsible }))}
+        data-collapsible={isCollapsible || undefined}
+        onKeyDown={(event) => {
+          // React Aria clears on Escape; once it's empty, Escape blurs, so it collapses.
+          if (isCollapsible && event.key === 'Escape' && event.target instanceof HTMLInputElement && event.target.value === '') {
+            event.target.blur()
+          }
+          props.onKeyDown?.(event)
+        }}
         ref={ref}
       >
         {children}
@@ -37,7 +75,7 @@ export function SearchFieldClearButton(props: SearchFieldClearButtonProps) {
     <TooltipTrigger delay={0}>
       <FieldButton
         {...props}
-        className='group-empty:invisible'
+        className='group-empty/search-field:invisible'
         slot='clear'
       >
         <LucideX aria-hidden />
@@ -48,3 +86,16 @@ export function SearchFieldClearButton(props: SearchFieldClearButtonProps) {
   )
 }
 SearchFieldClearButton.displayName = 'SearchFieldClearButton'
+
+export interface SearchFieldGroupProps extends ComponentProps<typeof FieldGroup> {}
+
+/** The `FieldGroup` for a `SearchField`; its frame fades while collapsed. */
+export function SearchFieldGroup(props: SearchFieldGroupProps) {
+  return (
+    <FieldGroup
+      {...props}
+      className={composeRenderProps(props.className, (className) => searchFieldGroupStyles({ className }))}
+    />
+  )
+}
+SearchFieldGroup.displayName = 'SearchFieldGroup'

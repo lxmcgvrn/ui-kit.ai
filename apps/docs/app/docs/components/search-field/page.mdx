@@ -3,6 +3,7 @@ title: SearchField
 description: Allows a user to enter and clear a search query.
 ---
 
+import SearchFieldCollapsible from '@ui-kit.ai/examples/search-field/collapsible'
 import SearchFieldCustomWidth from '@ui-kit.ai/examples/search-field/custom-width'
 import SearchFieldDefault from '@ui-kit.ai/examples/search-field/default'
 import SearchFieldDefaultValue from '@ui-kit.ai/examples/search-field/default-value'
@@ -55,12 +56,33 @@ The field fills its container by default. Pass a `className` to constrain it.
   <SearchFieldCustomWidth />
 </ComponentPreview>
 
+## Collapsible
+
+With `isCollapsible`, the field shrinks to its icon while it is empty and unfocused, for toolbars
+short on room. Pressing the icon or tabbing to it opens the field, and `Escape` on an empty field
+closes it again. A query keeps it open, so a search in effect stays visible.
+
+Compose a `SearchFieldGroup` in place of `FieldGroup`, so the frame fades as the field collapses,
+and give the `Input` an `icon`. Set a width, such as `w-xs`, for the field to open to: it animates
+between two fixed widths, not to `w-full`.
+
+<ComponentPreview name='search-field/collapsible'>
+  <SearchFieldCollapsible />
+</ComponentPreview>
+
 ## Props
 
 ### SearchField
 
 <PropsTable
   name='SearchFieldProps'
+  path='../../packages/components/src/components/search-field/search-field.tsx'
+/>
+
+### SearchFieldGroup
+
+<PropsTable
+  name='SearchFieldGroupProps'
   path='../../packages/components/src/components/search-field/search-field.tsx'
 />
 

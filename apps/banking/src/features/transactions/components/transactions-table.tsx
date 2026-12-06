@@ -2,7 +2,6 @@ import {
   Cell,
   Column,
   EmptyState,
-  FieldGroup,
   type FilterValue,
   Input,
   Pagination,
@@ -16,6 +15,7 @@ import {
   Row,
   SearchField,
   SearchFieldClearButton,
+  SearchFieldGroup,
   Table,
   TableBody,
   TableHeader,
@@ -94,18 +94,19 @@ export function TransactionsTable() {
         />
         <SearchField
           aria-label='Search transactions'
-          className='ml-auto max-w-xs'
+          className='ml-auto w-[10rem]'
+          isCollapsible
           onChange={onSearchChange}
           value={search}
         >
-          <FieldGroup>
+          <SearchFieldGroup>
             <Input
               icon={<LucideSearch />}
               isBorderless
               placeholder='Search...'
             />
             <SearchFieldClearButton />
-          </FieldGroup>
+          </SearchFieldGroup>
         </SearchField>
       </div>
 

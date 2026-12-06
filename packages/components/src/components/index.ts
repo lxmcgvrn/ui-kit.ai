@@ -224,7 +224,14 @@ export { ProgressBar, type ProgressBarProps } from './progress-bar/progress-bar'
 export { Radio, RadioGroup, type RadioGroupProps, type RadioProps } from './radio-group/radio-group'
 export { RangeCalendar, type RangeCalendarProps } from './range-calendar/range-calendar'
 export { ScrollArea, type ScrollAreaProps } from './scroll-area/scroll-area'
-export { SearchField, SearchFieldClearButton, type SearchFieldClearButtonProps, type SearchFieldProps } from './search-field/search-field'
+export {
+  SearchField,
+  SearchFieldClearButton,
+  type SearchFieldClearButtonProps,
+  SearchFieldGroup,
+  type SearchFieldGroupProps,
+  type SearchFieldProps,
+} from './search-field/search-field'
 export { Select, SelectButton, type SelectButtonProps, type SelectProps } from './select/select'
 export { Separator, type SeparatorProps } from './separator/separator'
 export { Skeleton, type SkeletonProps } from './skeleton/skeleton'
