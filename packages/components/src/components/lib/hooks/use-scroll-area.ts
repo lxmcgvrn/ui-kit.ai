@@ -1,4 +1,4 @@
-import { type RefObject, useLayoutEffect, useState } from 'react'
+import { type RefObject, useCallback, useLayoutEffect, useState } from 'react'
 
 /** What a `ScrollArea` renders around its content. */
 export interface ScrollAreaState {
@@ -35,6 +35,9 @@ const FOCUSABLE_SELECTOR = [
 
 /** Attributes whose change can add or remove a tab stop. */
 const FOCUS_ATTRIBUTES = ['contenteditable', 'disabled', 'href', 'tabindex']
+
+/** Where a sticky element writes its height; `ScrollArea`'s overlay reads it. */
+const INSET_BLOCK_START = '--scroll-area-inset-block-start'
 
 /** The scroll container properties that describe each axis. */
 export const SCROLL_PROPERTIES = {
@@ -91,6 +94,31 @@ export function useScrollArea(ref: RefObject<HTMLElement | null>, axes: ScrollAx
   }, [ref, axesKey])
 
   return state
+}
+
+/** A ref that starts its scroll area's shims and scrollbar below a sticky element. */
+export function useScrollAreaInset(isEnabled: boolean) {
+  return useCallback(
+    (element: HTMLElement | null) => {
+      // Skips nodes outside the DOM, like React Aria's hidden collection.
+      if (!isEnabled || !(element instanceof HTMLElement)) return
+      const scrollArea = element.closest<HTMLElement>('[data-scroll-area]')
+      if (!scrollArea) return
+
+      const writeInset = () => {
+        scrollArea.style.setProperty(INSET_BLOCK_START, `${String(element.offsetHeight)}px`)
+      }
+      writeInset()
+      const observer = new ResizeObserver(writeInset)
+      observer.observe(element)
+
+      return () => {
+        observer.disconnect()
+        scrollArea.style.removeProperty(INSET_BLOCK_START)
+      }
+    },
+    [isEnabled]
+  )
 }
 
 function isSameState(a: ScrollAreaState, b: ScrollAreaState) {

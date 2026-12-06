@@ -7,6 +7,8 @@ import TableDefault from '@ui-kit.ai/examples/table/default'
 import TablePagination from '@ui-kit.ai/examples/table/pagination'
 import TableReorder from '@ui-kit.ai/examples/table/reorder'
 import TableResizing from '@ui-kit.ai/examples/table/resizing'
+import TableRowActionDrawer from '@ui-kit.ai/examples/table/row-action-drawer'
+import TableScrolling from '@ui-kit.ai/examples/table/scrolling'
 import TableSorting from '@ui-kit.ai/examples/table/sorting'
 import TableWithCard from '@ui-kit.ai/examples/table/with-card'
 
@@ -102,6 +104,35 @@ summary holds still. Before the first response, when there is no total yet, the 
 See [Pagination](/docs/components/pagination) for the other compositions: previous and next only,
 first and last, and a fixed page size.
 
+## Scrolling
+
+Every table scrolls inside its own [ScrollArea](/docs/components/scroll-area). To size or configure
+it, wrap the table in a `TableScrollArea`, which takes the same props as `ScrollArea`. Cap its
+height with a class such as `max-h-80`, or give it `min-h-0 flex-1` to fill a flex column. Add
+`showShims` to fade the rows out at any edge with more content past it.
+
+Set `isSticky` on the `TableHeader` to keep the columns in view while the rows scroll. The header
+measures itself, so the shims and scrollbar start below it.
+
+<ComponentPreview name='table/scrolling'>
+  <TableScrolling />
+</ComponentPreview>
+
+### Tables opened from a row
+
+A `TableScrollArea` scrolls the one table it wraps. A table opened from a row, such as one in a
+drawer that a row action opens, gets a scroll area of its own, so you can size and configure it
+separately. Here each stock's "View trades" button opens a drawer, where a `TableScrollArea` with
+`min-h-0 flex-1` fills the space under the header.
+
+<ComponentPreview name='table/row-action-drawer'>
+  <TableRowActionDrawer />
+</ComponentPreview>
+
+The same holds for a table placed straight in a cell, but prefer a drawer or dialog for related
+records. A table is a grid that users move through with the arrow keys, and a grid inside another
+grid's cell is hard to navigate with a keyboard or a screen reader.
+
 ## Props
 
 ### Table
@@ -115,6 +146,13 @@ first and last, and a fixed page size.
 
 <PropsTable
   name='TableHeaderProps'
+  path='../../packages/components/src/components/table/table.tsx'
+/>
+
+### TableScrollArea
+
+<PropsTable
+  name='TableScrollAreaProps'
   path='../../packages/components/src/components/table/table.tsx'
 />
 

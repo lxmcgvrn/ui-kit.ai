@@ -9,7 +9,9 @@ import { useDragAndDrop } from 'react-aria-components'
 import { expect, test, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 
-import { Cell, Column, Row, Table, TableBody, TableHeader } from './table'
+import { Button } from '../button/button'
+import { Dialog, DialogModal, DialogModalOverlay, DialogTrigger } from '../dialog/dialog'
+import { Cell, Column, Row, Table, TableBody, TableHeader, TableScrollArea } from './table'
 
 const stocks = [
   { id: 'AAPL', name: 'Apple Inc.', price: 150 },
@@ -325,4 +327,152 @@ test('a table without allowsDragging renders no drag handles', () => {
   render(<ReorderTable allowsDragging={false} />)
 
   expect(screen.queryByRole('button', { name: /drag/i })).toBeNull()
+})
+
+function renderHeader(isSticky?: boolean) {
+  render(
+    <Table aria-label='Stocks'>
+      <TableHeader isSticky={isSticky}>
+        <Column isRowHeader>Name</Column>
+      </TableHeader>
+      <TableBody items={stocks}>
+        {(stock) => (
+          <Row id={stock.id}>
+            <Cell>{stock.name}</Cell>
+          </Row>
+        )}
+      </TableBody>
+    </Table>
+  )
+  const header = screen.getAllByRole('rowgroup')[0]
+  if (header == null) throw new Error('missing header rowgroup')
+  return getComputedStyle(header).position
+}
+
+test('the header scrolls with the rows by default', () => {
+  expect(renderHeader()).toBe('static')
+})
+
+test('isSticky pins the header to the top of the scroll area', () => {
+  expect(renderHeader(true)).toBe('sticky')
+})
+
+function renderInScrollArea({ isSticky = false, showShims = false } = {}) {
+  const { container } = render(
+    <TableScrollArea showShims={showShims}>
+      <Table aria-label='Stocks'>
+        <TableHeader isSticky={isSticky}>
+          <Column isRowHeader>Name</Column>
+        </TableHeader>
+        <TableBody items={stocks}>
+          {(stock) => (
+            <Row id={stock.id}>
+              <Cell>{stock.name}</Cell>
+            </Row>
+          )}
+        </TableBody>
+      </Table>
+    </TableScrollArea>
+  )
+  return container
+}
+
+test('a Table inside a TableScrollArea skips its own scroll area', () => {
+  expect(renderInScrollArea().querySelectorAll('[data-scroll-area]')).toHaveLength(1)
+})
+
+test('TableScrollArea passes showShims to its scroll area', () => {
+  expect(renderInScrollArea({ showShims: true }).querySelector('[data-scroll-area-shim]')).not.toBeNull()
+})
+
+test('a sticky header insets its scroll area by its own height', () => {
+  const container = renderInScrollArea({ isSticky: true })
+  const header = screen.getAllByRole('rowgroup')[0]
+  const scrollArea = container.querySelector<HTMLElement>('[data-scroll-area]')
+  expect(scrollArea?.style.getPropertyValue('--scroll-area-inset-block-start')).toBe(`${String(header?.offsetHeight)}px`)
+})
+
+test('a table in a dialog opened from a row gets its own scroll area', async () => {
+  render(
+    <Table aria-label='Stocks'>
+      <TableHeader>
+        <Column isRowHeader>Name</Column>
+        <Column>Trades</Column>
+      </TableHeader>
+      <TableBody items={stocks}>
+        {(stock) => (
+          <Row id={stock.id}>
+            <Cell>{stock.name}</Cell>
+            <Cell>
+              <DialogTrigger>
+                <Button>View trades</Button>
+                <DialogModalOverlay>
+                  <DialogModal>
+                    <Dialog>
+                      <Table aria-label='Trades'>
+                        <TableHeader>
+                          <Column isRowHeader>Date</Column>
+                        </TableHeader>
+                        <TableBody>
+                          <Row>
+                            <Cell>2026-12-01</Cell>
+                          </Row>
+                        </TableBody>
+                      </Table>
+                    </Dialog>
+                  </DialogModal>
+                </DialogModalOverlay>
+              </DialogTrigger>
+            </Cell>
+          </Row>
+        )}
+      </TableBody>
+    </Table>
+  )
+
+  const [viewTrades] = screen.getAllByRole('button', { name: 'View trades' })
+  if (viewTrades == null) throw new Error('missing trigger')
+  await userEvent.click(viewTrades)
+  const trades = await screen.findByRole('grid', { name: 'Trades' })
+
+  expect(screen.getByRole('dialog').contains(trades.closest('[data-scroll-area]'))).toBe(true)
+})
+
+test('a Table inside a TableScrollArea still reports its resizes', async () => {
+  const onResizeEnd = vi.fn()
+  render(
+    <TableScrollArea>
+      <Table
+        aria-label='Stocks'
+        onResizeEnd={onResizeEnd}
+      >
+        <TableHeader>
+          <Column
+            allowsResizing
+            isRowHeader
+          >
+            Name
+          </Column>
+          <Column>Price</Column>
+        </TableHeader>
+        <TableBody items={stocks}>
+          {(stock) => (
+            <Row id={stock.id}>
+              <Cell>{stock.name}</Cell>
+              <Cell>{stock.price}</Cell>
+            </Row>
+          )}
+        </TableBody>
+      </Table>
+    </TableScrollArea>
+  )
+
+  getHeader('Name').focus()
+  await userEvent.keyboard('{Alt>}{Enter}{/Alt}')
+  await waitFor(() => {
+    expect(within(getHeader('Name')).getByRole('slider')).toHaveFocus()
+  })
+  await userEvent.keyboard('{ArrowRight}{Enter}')
+
+  expect(onResizeEnd).toHaveBeenCalled()
 })

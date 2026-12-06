@@ -220,6 +220,8 @@ export {
   TableHeader,
   type TableHeaderProps,
   type TableProps,
+  TableScrollArea,
+  type TableScrollAreaProps,
 } from './table/table'
 export {
   Tab,

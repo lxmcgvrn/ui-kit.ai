@@ -11,7 +11,7 @@ import type {
 } from 'react-aria-components'
 
 import { LucideArrowDown, LucideArrowUp, LucideArrowUpDown, LucideGripVertical } from 'lucide-react'
-import { useContext, useEffect, useEffectEvent, useMemo, useRef } from 'react'
+import { createContext, useCallback, useContext, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef } from 'react'
 import {
   composeRenderProps,
   Cell as RACCell,
@@ -20,10 +20,10 @@ import {
   ColumnResizer as RACColumnResizer,
   DropIndicator as RACDropIndicator,
   Group as RACGroup,
+  ResizableTableContainer as RACResizableTableContainer,
   Row as RACRow,
   Table as RACTable,
   TableBody as RACTableBody,
-  ResizableTableContainer as RACTableContainer,
   TableHeader as RACTableHeader,
   TableStateContext as RACTableStateContext,
   useTableOptions,
@@ -34,7 +34,8 @@ import { tv } from 'tailwind-variants'
 import { AnimatedIconContainer } from '../animated-icon-container/animated-icon-container'
 import { Button } from '../button/button'
 import { Checkbox } from '../checkbox/checkbox'
-import { ScrollArea } from '../scroll-area/scroll-area'
+import { useScrollAreaInset } from '../lib/hooks/use-scroll-area'
+import { ScrollArea, type ScrollAreaProps } from '../scroll-area/scroll-area'
 import { Skeleton } from '../skeleton/skeleton'
 
 const columnWrapperStyles = tv({
@@ -120,6 +121,15 @@ const rowStyles = tv({
     // drag styles
     'dragging:opacity-50',
   ],
+})
+
+const tableHeaderStyles = tv({
+  variants: {
+    isSticky: {
+      // Paints the surface behind it, so rows scroll under an opaque header.
+      true: ['sticky top-0 z-10', 'bg-[color:var(--bg,var(--theme-default-bg-base))]'],
+    },
+  },
 })
 
 const dropIndicatorStyles = tv({
@@ -332,10 +342,16 @@ export function Row<TColumn extends object>({ children, className, columns, id, 
 }
 Row.displayName = 'Row'
 
-export interface TableProps extends Pick<RACResizableTableContainerProps, 'onResize' | 'onResizeEnd' | 'onResizeStart'>, RACTableProps {
+export interface TableProps extends RACTableProps, ResizeHandlers {
   /** Removes the table's outer horizontal padding. */
   isCompact?: boolean
 }
+
+type ResizeHandlers = Pick<RACResizableTableContainerProps, 'onResize' | 'onResizeEnd' | 'onResizeStart'>
+
+/** Hands a table's resize handlers to the scroll area that measures its columns. */
+const TableScrollAreaContext = createContext<((handlers: ResizeHandlers) => void) | null>(null)
+TableScrollAreaContext.displayName = 'TableScrollAreaContext'
 
 /** Skips the indicator React Aria asks for after the body, which crashes. */
 function TableDropIndicator({ target }: { target: RACDropTarget }) {
@@ -353,34 +369,15 @@ function TableDropIndicator({ target }: { target: RACDropTarget }) {
 TableDropIndicator.displayName = 'TableDropIndicator'
 
 /** Rows and columns users can sort, select and reorder. */
-export function Table({ className, dragAndDropHooks, isCompact, onResize, onResizeEnd, onResizeStart, ...props }: TableProps) {
-  const styledHooks = useMemo(
-    () => dragAndDropHooks && { ...dragAndDropHooks, renderDropIndicator: dragAndDropHooks.renderDropIndicator ?? renderDropIndicator },
-    [dragAndDropHooks]
-  )
+export function Table(props: TableProps) {
+  const isInScrollArea = useContext(TableScrollAreaContext) != null
+
+  if (isInScrollArea) return <TableInner {...props} />
 
   return (
-    <RACTableContainer
-      className='relative w-full'
-      onResize={onResize}
-      onResizeEnd={onResizeEnd}
-      onResizeStart={onResizeStart}
-    >
-      {/* React Aria sizes the columns from the nearest scrolling ancestor: this. */}
-      <ScrollArea
-        className='h-full max-h-[inherit]'
-        orientation='both'
-      >
-        <RACTable
-          {...props}
-          className={(rp) =>
-            twMerge('group/table w-full border-separate border-spacing-0', typeof className === 'function' ? className(rp) : className)
-          }
-          data-compact={isCompact}
-          dragAndDropHooks={styledHooks}
-        />
-      </ScrollArea>
-    </RACTableContainer>
+    <TableScrollArea>
+      <TableInner {...props} />
+    </TableScrollArea>
   )
 }
 
@@ -390,6 +387,64 @@ function renderDropIndicator(target: RACDropTarget) {
 
 Table.displayName = 'Table'
 
+function TableInner({ className, dragAndDropHooks, isCompact, onResize, onResizeEnd, onResizeStart, ...props }: TableProps) {
+  const setResizeHandlers = useContext(TableScrollAreaContext)
+  const styledHooks = useMemo(
+    () => dragAndDropHooks && { ...dragAndDropHooks, renderDropIndicator: dragAndDropHooks.renderDropIndicator ?? renderDropIndicator },
+    [dragAndDropHooks]
+  )
+
+  useLayoutEffect(() => {
+    setResizeHandlers?.({ onResize, onResizeEnd, onResizeStart })
+  }, [setResizeHandlers, onResize, onResizeEnd, onResizeStart])
+
+  // Cleared, so a table in a dialog opened from a row gets its own scroll area.
+  return (
+    <TableScrollAreaContext value={null}>
+      <RACTable
+        {...props}
+        className={composeRenderProps(className, (className) => twMerge('group/table w-full border-separate border-spacing-0', className))}
+        data-compact={isCompact}
+        dragAndDropHooks={styledHooks}
+      />
+    </TableScrollAreaContext>
+  )
+}
+TableInner.displayName = 'TableInner'
+
+export interface TableScrollAreaProps extends ScrollAreaProps {}
+
+/** The scroll area around a {@link Table}; wrap one to size or configure it. */
+export function TableScrollArea({ children, className, orientation = 'both', ...props }: TableScrollAreaProps) {
+  const resizeHandlers = useRef<ResizeHandlers>({})
+  const setResizeHandlers = useCallback((handlers: ResizeHandlers) => {
+    resizeHandlers.current = handlers
+  }, [])
+
+  const onResize: ResizeHandlers['onResize'] = (widths) => resizeHandlers.current.onResize?.(widths)
+  const onResizeEnd: ResizeHandlers['onResizeEnd'] = (widths) => resizeHandlers.current.onResizeEnd?.(widths)
+  const onResizeStart: ResizeHandlers['onResizeStart'] = (widths) => resizeHandlers.current.onResizeStart?.(widths)
+
+  return (
+    <RACResizableTableContainer
+      className={twMerge('relative w-full', className)}
+      onResize={onResize}
+      onResizeEnd={onResizeEnd}
+      onResizeStart={onResizeStart}
+    >
+      {/* React Aria sizes the columns from the nearest scrolling ancestor: this. */}
+      <ScrollArea
+        {...props}
+        className='h-full max-h-[inherit]'
+        orientation={orientation}
+      >
+        <TableScrollAreaContext value={setResizeHandlers}>{children}</TableScrollAreaContext>
+      </ScrollArea>
+    </RACResizableTableContainer>
+  )
+}
+TableScrollArea.displayName = 'TableScrollArea'
+
 export interface TableBodyProps<T extends object = object> extends RACTableBodyProps<T> {}
 
 /** Holds the {@link Row}s; takes `renderEmptyState` for the empty case. */
@@ -398,14 +453,22 @@ export function TableBody<T extends object>(props: TableBodyProps<T>) {
 }
 TableBody.displayName = 'TableBody'
 
-export interface TableHeaderProps<TColumn extends object = object> extends RACTableHeaderProps<TColumn> {}
+export interface TableHeaderProps<TColumn extends object = object> extends RACTableHeaderProps<TColumn> {
+  /** Pins the header to the top of the table's scroll area. */
+  isSticky?: boolean
+}
 
 /** Holds the {@link Column}s, adding drag and selection columns as needed. */
-export function TableHeader<TColumn extends object>({ ...props }: TableHeaderProps<TColumn>) {
+export function TableHeader<TColumn extends object>({ className, isSticky = false, ...props }: TableHeaderProps<TColumn>) {
   const { allowsDragging, selectionBehavior, selectionMode } = useTableOptions()
+  const insetRef = useScrollAreaInset(isSticky)
 
   return (
-    <RACTableHeader {...props}>
+    <RACTableHeader
+      {...props}
+      className={composeRenderProps(className, (className) => twMerge(tableHeaderStyles({ isSticky }), className))}
+      ref={insetRef}
+    >
       {allowsDragging && (
         <Column
           alignment='center'
