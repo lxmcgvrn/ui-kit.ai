@@ -12,7 +12,7 @@ export function TransactionsRoute() {
     <>
       <div className='mt-4 flex justify-between px-6'>
         <Heading
-          className='text-2xl'
+          className='text-xl'
           level={1}
         >
           Transactions
@@ -28,7 +28,7 @@ export function TransactionsRoute() {
           </Button>
           <Button>
             <PlusIcon />
-            New Transaction
+            New
           </Button>
         </div>
       </div>

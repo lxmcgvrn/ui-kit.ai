@@ -22,5 +22,12 @@ const STATE_INTENTS: Record<TransactionState, TagProps['intent']> = {
 }
 
 export function TransactionStateTag({ state }: { state: TransactionState }) {
-  return <Tag intent={STATE_INTENTS[state]}>{TRANSACTION_STATE_LABELS[state]}</Tag>
+  return (
+    <Tag
+      intent={STATE_INTENTS[state]}
+      variant='tinted'
+    >
+      {TRANSACTION_STATE_LABELS[state]}
+    </Tag>
+  )
 }

@@ -35,9 +35,14 @@ import { TRANSACTION_TYPE_LABELS, TransactionStateTag } from './transaction-stat
 
 const DEFAULT_SORT: TransactionSort = { column: 'created_at', direction: 'descending' }
 
+const PAGE_SIZE_OPTIONS = [25, 50, 100]
+
+// Enough rows to scroll on first load.
+const DEFAULT_PAGE_SIZE = 25
+
 export function TransactionsTable() {
   const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState(10)
+  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE)
   const [search, setSearch] = useState('')
   const [filters, setFilters] = useState<FilterValue[]>([])
   const [sort, setSort] = useState(DEFAULT_SORT)
@@ -208,22 +213,26 @@ export function TransactionsTable() {
       </TableScrollArea>
 
       <Pagination
-        className='mb-4 justify-between px-4'
+        className='mb-4 grid grid-cols-3 px-4'
         onPageChange={setPage}
         onPageSizeChange={setPageSize}
         page={page}
         pageSize={pageSize}
         total={total ?? 0}
       >
-        <PaginationSummary>{total == null ? 'Loading…' : undefined}</PaginationSummary>
-        <div className='flex items-center gap-1'>
+        <PaginationSummary className='justify-self-start'>{total == null ? 'Loading…' : undefined}</PaginationSummary>
+        <div className='flex items-center gap-1 justify-self-center'>
           <PaginationFirst />
           <PaginationPrevious />
           <PaginationPages />
           <PaginationNext />
           <PaginationLast />
         </div>
-        <PaginationPageSize isDisabled={total == null} />
+        <PaginationPageSize
+          className='justify-self-end'
+          isDisabled={total == null}
+          options={PAGE_SIZE_OPTIONS}
+        />
       </Pagination>
     </div>
   )

@@ -27,13 +27,20 @@ import { enterExitStyles } from '../lib/styles/transition'
 import { renderSlot, Slot, type SlotNode } from '../lib/types/slotted-node'
 import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
 
-/** No fill until hovered, on the item itself or on a tag's button or link. */
-const outlinedStyles = [
-  'border-field text-lo-contrast',
-  'data-hovered:bg-tint data-hovered:border-field-hover data-hovered:cursor-pointer',
+/** Tints on hover and press, on the item itself or on a tag's button or link. */
+const tintOnHoverStyles = [
+  'text-lo-contrast',
+  'data-hovered:bg-tint data-hovered:cursor-pointer',
   'pressed:bg-tint',
-  '[&:has([data-tag-action][data-hovered])]:bg-tint [&:has([data-tag-action][data-hovered])]:border-field-hover',
+  '[&:has([data-tag-action][data-hovered])]:bg-tint',
   '[&:has([data-tag-action][data-pressed])]:bg-tint',
+]
+
+/** No fill until hovered. */
+const outlinedStyles = [
+  tintOnHoverStyles,
+  'border-field data-hovered:border-field-hover',
+  '[&:has([data-tag-action][data-hovered])]:border-field-hover',
 ]
 
 /** The pill, shared by a `Tag` and a `TagGroupItem`. */
@@ -58,6 +65,8 @@ const tagStyles = tv({
       dashed: [outlinedStyles, 'border-dashed'],
       filled: 'surface-primary',
       outlined: [outlinedStyles, 'border-solid'],
+      // Keeps a clear border, so it sizes like the others.
+      tinted: [tintOnHoverStyles, 'bg-tint/80 border-transparent'],
     },
   },
 })
@@ -133,8 +142,8 @@ export interface TagProps extends ComponentProps<'div'> {
   /** Decorative node (e.g. an icon) rendered on the right. */
   slotRight?: SlotNode
 
-  /** An outline, a dashed outline, or a fill. */
-  variant?: 'dashed' | 'filled' | 'outlined'
+  /** An outline, a dashed outline, a fill, or a soft tint. */
+  variant?: 'dashed' | 'filled' | 'outlined' | 'tinted'
 }
 
 /**

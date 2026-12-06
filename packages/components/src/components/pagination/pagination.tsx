@@ -246,7 +246,7 @@ interface PaginationIconButtonProps extends PaginationButtonProps {
 function PaginationIconButton({ children, icon, isAtBound, isDisabled, onPress, onStep, ...props }: PaginationIconButtonProps) {
   return (
     <Button
-      variant='secondary'
+      variant='tertiary'
       {...props}
       isDisabled={isAtBound || isDisabled}
       isIcon
@@ -287,7 +287,7 @@ export function PaginationPages({ className, siblingCount = 1, ...props }: Pagin
               onPress={() => {
                 setPage(item)
               }}
-              variant={item === page ? 'primary' : 'secondary'}
+              variant={item === page ? 'secondary' : 'tertiary'}
             >
               {format.format(item)}
             </Button>

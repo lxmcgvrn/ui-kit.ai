@@ -26,6 +26,16 @@ export default function TagDefault() {
           {intent ?? 'default'}
         </Tag>
       ))}
+      {INTENTS.map((intent) => (
+        <Tag
+          className='capitalize'
+          intent={intent}
+          key={`${intent ?? 'default'}-tinted`}
+          variant='tinted'
+        >
+          {intent ?? 'default'}
+        </Tag>
+      ))}
     </div>
   )
 }
