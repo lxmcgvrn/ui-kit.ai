@@ -2,7 +2,7 @@ import type { ReactNode, RefObject } from 'react'
 import type { Key as RACKey, Selection as RACSelection } from 'react-aria-components'
 
 import { LucidePlus, LucideX } from 'lucide-react'
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { createContext, useContext, useMemo, useRef, useState } from 'react'
 import {
   createBranchComponent,
   createLeafComponent,
@@ -12,12 +12,16 @@ import {
 } from 'react-aria-components'
 import { tv } from 'tailwind-variants'
 
+import type { ExitingItem } from '../lib/hooks/use-exiting-items'
 import type { MenuItemProps } from '../menu/menu'
 
 import { AnimatedText } from '../animated-text/animated-text'
+import { useExitingItems } from '../lib/hooks/use-exiting-items'
+import { useFitWidth } from '../lib/hooks/use-fit-width'
+import { tagContentStyles, tagRemoveStyles, tagStyles } from '../lib/styles/tag'
 import { Menu, MenuItem, MenuTrigger, SubmenuTrigger } from '../menu/menu'
 import { Popover } from '../popover/popover'
-import { useFitWidth } from './lib/use-fit-width'
+import { TagButton } from '../tag/tag'
 
 export interface FilterGroupProps {
   /** The `FilterGroupItem`s people can pick. */
@@ -146,65 +150,23 @@ function FilterRow({ collection }: FilterRowProps) {
 }
 FilterRow.displayName = 'FilterRow'
 
-/** Lays the content out at its natural width, for `useFitWidth` to measure. */
-const contentStyles = tv({ base: 'flex h-full w-max shrink-0 items-center' })
-
-const addFilterContentStyles = tv({
-  extend: contentStyles,
-  variants: {
-    // Squares the button off at the field height, as `Button`'s `isIcon` does.
-    isIcon: {
-      false: 'px-2.5',
-      true: 'px-1.75',
-    },
-  },
-})
-
-const addFilterButtonStyles = tv({
-  base: [
-    'inline-flex h-(--height-ui-element) shrink-0 items-center',
-    'border-field bg-base rounded-full border border-dashed',
-    // Clips the label as it collapses. Unlike `hidden`, it never scrolls to focus.
-    'overflow-clip',
-    'text-lo-contrast text-sm font-medium',
-    'hover:bg-tint pressed:bg-tint cursor-pointer',
-    '[&_svg]:shrink-0 [:where(&)_svg]:size-4',
-    // transition
-    'ease-out-expo transition-[width] duration-500',
-    'motion-reduce:transition-none',
-  ],
-})
-
-const addFilterLabelStyles = tv({
-  variants: {
-    isIcon: {
-      false: 'ps-1.5 pe-0.5',
-    },
-  },
-})
-
 /** Opens the menu. Collapses to its icon once a filter applies. */
 function AddFilterButton() {
   const { triggerRef, value } = useFilterMenuState()
-  const contentRef = useRef<HTMLSpanElement>(null)
   const isCollapsed = value.length > 0
-  useFitWidth({ contentRef, ref: triggerRef })
+  useFitWidth({ ref: triggerRef })
 
   return (
-    <RACButton
+    <TagButton
       aria-label='Add filter'
-      className={addFilterButtonStyles()}
+      isDashed
+      isIcon={isCollapsed}
       ref={triggerRef}
+      slotLeft={<LucidePlus />}
     >
-      <span
-        className={addFilterContentStyles({ isIcon: isCollapsed })}
-        ref={contentRef}
-      >
-        <LucidePlus />
-        {/* Fades the label back in, but not on mount. */}
-        <AnimatedText className={addFilterLabelStyles({ isIcon: isCollapsed })}>{isCollapsed ? '' : 'Add filter'}</AnimatedText>
-      </span>
-    </RACButton>
+      {/* Fades the label back in, but not on mount. */}
+      <AnimatedText>{isCollapsed ? '' : 'Add filter'}</AnimatedText>
+    </TagButton>
   )
 }
 AddFilterButton.displayName = 'AddFilterButton'
@@ -255,78 +217,34 @@ function AddFilterMenu() {
 }
 AddFilterMenu.displayName = 'AddFilterMenu'
 
-interface FilterEntry {
-  filter: FilterValue
-
-  /** Grows in from nothing on mount, rather than mounting in place. */
-  growsIn: boolean
-  isExiting: boolean
-}
-
-/** Outlasts the exit transition, so a tag unmounts once it takes no space. */
-const EXIT_MS = 1000
-
 /** A tag for each applied filter. Animates them in and out. */
 function FilterTags() {
   const { collection, value } = useFilterMenuState()
-  const [entries, setEntries] = useState(() => value.map((filter): FilterEntry => ({ filter, growsIn: false, isExiting: false })))
-  const [renderedValue, setRenderedValue] = useState(value)
-  const exitingIds = entries.flatMap((entry) => (entry.isExiting ? [entry.filter.id] : [])).join()
-
-  if (renderedValue !== value) {
-    setRenderedValue(value)
-    setEntries(reconcileEntries(entries, value))
-  }
-
-  // Drops exiting tags once they take no space. Each new exit restarts the wait.
-  useEffect(() => {
-    if (exitingIds === '') return
-    const timeout = setTimeout(() => {
-      setEntries(dropExiting)
-    }, EXIT_MS)
-    return () => {
-      clearTimeout(timeout)
-    }
-  }, [exitingIds])
+  const entries = useExitingItems(value, getFilterId)
 
   // A tag mounts with its element, so `useFitWidth` measures it on mount.
   return entries.map((entry) => {
-    const group = collection.getItem(entry.filter.id)
+    const group = collection.getItem(entry.id)
     // Item ids share the collection's keys, so check the id names a group.
     return group?.type === 'filter-group' ? (
       <FilterTag
         entry={entry}
         group={group}
-        key={entry.filter.id}
+        key={entry.id}
       />
     ) : null
   })
 }
 FilterTags.displayName = 'FilterTags'
 
-const filterTagStyles = tv({
-  base: [
-    'inline-flex h-(--height-ui-element) shrink-0 items-center',
-    'border-field rounded-full border',
-    // Clips inside the rounded border. Unlike `hidden`, it never scrolls to focus.
-    'overflow-clip',
-    'text-lo-contrast text-sm font-medium',
-    // transition
-    'ease-out-expo transition-[width,margin-inline-end,opacity,filter] duration-500',
-    'entering:starting:opacity-0 entering:starting:blur-[1px]',
-    'exiting:opacity-0 exiting:blur-[1px]',
-    'motion-reduce:transition-none',
-  ],
-})
-
 interface FilterTagProps {
-  entry: FilterEntry
+  entry: ExitingItem<FilterValue>
   group: FilterNode
 }
 
-/** Shows an applied filter as a tag. */
+/** Shows an applied filter as a tag, with the same transitions as a `TagList`. */
 function FilterTag({ entry, group }: FilterTagProps) {
-  const { filter, growsIn, isExiting } = entry
+  const { growsIn, isExiting, item: filter } = entry
   const tagRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLSpanElement>(null)
   useFitWidth({ contentRef, growsIn, isCollapsed: isExiting, ref: tagRef })
@@ -335,15 +253,16 @@ function FilterTag({ entry, group }: FilterTagProps) {
     <div
       aria-hidden={isExiting || undefined}
       aria-label={`${group.textValue} filter`}
-      className={filterTagStyles()}
+      className={tagStyles()}
       data-entering={growsIn || undefined}
       data-exiting={isExiting || undefined}
       inert={isExiting}
       ref={tagRef}
       role='group'
     >
+      {/* The value button fills the start, so it takes the start padding. */}
       <span
-        className={contentStyles()}
+        className={tagContentStyles({ className: 'ps-0' })}
         ref={contentRef}
       >
         <FilterTagValue
@@ -368,12 +287,11 @@ interface FilterTagPartProps {
 const filterTagValueStyles = tv({
   base: [
     'inline-flex h-full items-center gap-1.5',
-    'rounded-s-full ps-2.5 pe-1',
+    'rounded-s-full ps-1.5 pe-0.5',
     'cursor-pointer',
     // Insets the focus ring, which the tag would clip.
     '-outline-offset-2',
     'hover:bg-tint pressed:bg-tint transition-colors',
-    '[&_svg]:shrink-0 [:where(&)_svg]:size-4',
   ],
 })
 
@@ -395,17 +313,6 @@ function FilterTagValue({ filter, group }: FilterTagPartProps) {
 }
 FilterTagValue.displayName = 'FilterTagValue'
 
-const filterTagRemoveStyles = tv({
-  base: [
-    'inline-flex h-full items-center',
-    'rounded-e-full ps-1 pe-2.5',
-    'hover:text-hi-contrast cursor-pointer transition-colors',
-    // Insets the focus ring, which the tag would clip.
-    '-outline-offset-2',
-    '[&_svg]:shrink-0 [:where(&)_svg]:size-4',
-  ],
-})
-
 /** Removes the filter. */
 function FilterTagRemove({ filter, group }: FilterTagPartProps) {
   const { setFilter, triggerRef } = useFilterMenuState()
@@ -419,7 +326,8 @@ function FilterTagRemove({ filter, group }: FilterTagPartProps) {
   return (
     <RACButton
       aria-label={`Remove ${group.textValue} filter`}
-      className={filterTagRemoveStyles()}
+      className={tagRemoveStyles()}
+      data-slot='slot-right'
       onPress={onPress}
     >
       <LucideX />
@@ -467,25 +375,8 @@ function describeFilter(collection: FilterCollection, filter: FilterValue) {
   return filter.values.flatMap((id) => collection.getItem(id)?.textValue ?? []).join(', ')
 }
 
-function dropExiting(entries: FilterEntry[]) {
-  return entries.filter((entry) => !entry.isExiting)
-}
-
-/** Marks filters gone from `value` as exiting, and appends new ones to grow in. */
-function reconcileEntries(entries: FilterEntry[], value: FilterValue[]): FilterEntry[] {
-  const byId = new Map(value.map((filter) => [filter.id, filter]))
-
-  const kept = entries.map((entry): FilterEntry => {
-    const filter = byId.get(entry.filter.id)
-    if (filter == null) return entry.isExiting ? entry : { ...entry, isExiting: true }
-    return filter === entry.filter && !entry.isExiting ? entry : { ...entry, filter, isExiting: false }
-  })
-
-  const added = value
-    .filter((filter) => !entries.some((entry) => entry.filter.id === filter.id))
-    .map((filter): FilterEntry => ({ filter, growsIn: true, isExiting: false }))
-
-  return [...kept, ...added]
+function getFilterId(filter: FilterValue) {
+  return filter.id
 }
 
 function renderFilterOption(item: FilterNode) {

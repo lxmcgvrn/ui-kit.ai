@@ -266,8 +266,20 @@ export {
   type TabsProps,
   type TabsVariant,
 } from './tabs/tabs'
-export { TagGroup, TagGroupItem, type TagGroupItemProps, type TagGroupProps, TagList, type TagListProps } from './tag-group/tag-group'
-export { Tag, TagButton, type TagButtonProps, TagLink, type TagLinkProps, type TagProps } from './tag/tag'
+export {
+  Tag,
+  TagButton,
+  type TagButtonProps,
+  TagGroup,
+  TagGroupItem,
+  type TagGroupItemProps,
+  type TagGroupProps,
+  TagLink,
+  type TagLinkProps,
+  TagList,
+  type TagListProps,
+  type TagProps,
+} from './tag/tag'
 export { TextArea, type TextAreaProps } from './text-area/text-area'
 export { TextField, type TextFieldProps } from './text-field/text-field'
 export { TimeField, type TimeFieldProps } from './time-field/time-field'

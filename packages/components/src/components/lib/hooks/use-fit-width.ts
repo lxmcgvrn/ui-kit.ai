@@ -6,8 +6,8 @@ import { useCallback, useLayoutEffect, useRef } from 'react'
 const CLAMPED_DISTANCE = 32
 
 interface FitWidthOptions {
-  /** Sits directly inside the element, at its natural width. */
-  contentRef: RefObject<HTMLElement | null>
+  /** Sits inside the element at its natural width. Defaults to its first child. */
+  contentRef?: RefObject<HTMLElement | null>
 
   /** Grows in from nothing on mount. */
   growsIn?: boolean
@@ -28,7 +28,7 @@ export function useFitWidth({ contentRef, growsIn = false, isCollapsed = false, 
 
   const fit = useCallback(() => {
     const element = ref.current
-    const content = contentRef.current
+    const content = readContent(ref, contentRef)
     if (element == null || content == null) return
 
     // Borders stay at zero width, so the margin cancels them with the gap.
@@ -50,7 +50,7 @@ export function useFitWidth({ contentRef, growsIn = false, isCollapsed = false, 
 
   useLayoutEffect(() => {
     fit()
-    const content = contentRef.current
+    const content = readContent(ref, contentRef)
     if (content == null) return
 
     // Reports content resizes before paint, from text changes to web fonts.
@@ -59,7 +59,7 @@ export function useFitWidth({ contentRef, growsIn = false, isCollapsed = false, 
     return () => {
       observer.disconnect()
     }
-  }, [contentRef, fit])
+  }, [contentRef, fit, ref])
 }
 
 /** Sets the width without a transition. */
@@ -72,6 +72,10 @@ function jumpTo(element: HTMLElement, width: number) {
 
 function px(value: number) {
   return `${String(value)}px`
+}
+
+function readContent(ref: RefObject<HTMLElement | null>, contentRef?: RefObject<HTMLElement | null>) {
+  return contentRef?.current ?? ref.current?.firstElementChild ?? null
 }
 
 function readGap(element: HTMLElement) {

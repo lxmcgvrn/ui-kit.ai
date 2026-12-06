@@ -1,9 +1,12 @@
 ---
 title: Tag
-description: Displays a short snippet of information, usually as part of a group of tags.
+description: Short labels, shown on their own or in a group people can select from and remove.
 ---
 
 import TagDefault from '@ui-kit.ai/examples/tag/default'
+import TagGroupDefault from '@ui-kit.ai/examples/tag/group-default'
+import TagGroupIntents from '@ui-kit.ai/examples/tag/group-intents'
+import TagGroupRemovable from '@ui-kit.ai/examples/tag/group-removable'
 import TagSlotLeft from '@ui-kit.ai/examples/tag/slot-left'
 import TagSlotRight from '@ui-kit.ai/examples/tag/slot-right'
 import TagTagButton from '@ui-kit.ai/examples/tag/tag-button'
@@ -16,19 +19,24 @@ import TagTagLink from '@ui-kit.ai/examples/tag/tag-link'
 ## Usage
 
 ```tsx
-import { Tag, TagButton, TagLink } from '@ui-kit.ai/components'
+import { Tag, TagButton, TagGroup, TagGroupItem, TagLink, TagList } from '@ui-kit.ai/components'
 ```
 
-`Tag` is presentational — it renders a `<div>` and is not interactive. Use the `intent` prop to
-convey semantic meaning with color, and the `variant` prop to switch between the default tinted
-appearance and a `solid` one.
+Every tag looks the same. Pick the component by what the tag does:
+
+- `Tag` shows a label, and does nothing when pressed.
+- `TagButton` performs an action when pressed.
+- `TagLink` navigates somewhere.
+- `TagGroupItem` sits in a `TagGroup`, which adds arrow-key navigation, selection and removal.
+
+`intent` colors a tag semantically, and `variant='solid'` fills it. `isDashed` gives it a dashed
+border.
 
 ## Slots
 
 ### Slot (left)
 
-The `slotLeft` prop accepts a react node rendered on the left side. This will slightly reduce the
-left padding to maintain visual balance.
+`slotLeft` takes a decorative node, such as an icon, and trims the padding beside it.
 
 <ComponentPreview name='tag/slot-left'>
   <TagSlotLeft />
@@ -36,8 +44,7 @@ left padding to maintain visual balance.
 
 ### Slot (right)
 
-The `slotRight` prop accepts a react node rendered on the right side. This will slightly reduce
-the right padding to maintain visual balance.
+`slotRight` does the same on the other side.
 
 <ComponentPreview name='tag/slot-right'>
   <TagSlotRight />
@@ -45,8 +52,8 @@ the right padding to maintain visual balance.
 
 ## TagButton
 
-`TagButton` renders the same appearance as a button, adding hover and pressed states. Use it when
-pressing a tag performs an action, such as removing a filter.
+Use `TagButton` when pressing the tag does something, such as clearing a set of overrides.
+`isIcon` squares it off around a single icon.
 
 <ComponentPreview name='tag/tag-button'>
   <TagTagButton />
@@ -54,10 +61,48 @@ pressing a tag performs an action, such as removing a filter.
 
 ## TagLink
 
-`TagLink` renders the same appearance as a link. Use it when a tag navigates somewhere.
+Use `TagLink` when the tag leads to a page, such as every post with that topic.
 
 <ComponentPreview name='tag/tag-link'>
   <TagTagLink />
+</ComponentPreview>
+
+## Groups
+
+A `TagGroup` holds a `TagList`, which holds one `TagGroupItem` per tag. Pass the tags as data
+through `items`, or write them out as children. The group is one stop in the tab order: arrow keys
+move between its tags.
+
+`TagGroup` renders no label of its own. Put a `Label` inside it, or give it an `aria-label`.
+
+<ComponentPreview name='tag/group-default'>
+  <TagGroupDefault />
+</ComponentPreview>
+
+### Selection
+
+Set `selectionMode` to `single` or `multiple` on the `TagGroup`. Selected tags fill in, matching
+`variant='solid'`.
+
+### Removal
+
+Pass `onRemove` to the `TagGroup`, and each tag grows a remove button. Delete and Backspace remove
+the focused tag too.
+
+Tags passed through `items` grow in as they arrive, and shrink away as they leave, closing the gap
+behind them. Removing the focused tag moves focus to its neighbour. `TagList` takes
+`renderEmptyState` for the moment the last tag has gone.
+
+<ComponentPreview name='tag/group-removable'>
+  <TagGroupRemovable />
+</ComponentPreview>
+
+### Intents
+
+`intent` and `slotLeft` work on a `TagGroupItem` as they do on a `Tag`.
+
+<ComponentPreview name='tag/group-intents'>
+  <TagGroupIntents />
 </ComponentPreview>
 
 ## Props
@@ -80,5 +125,26 @@ pressing a tag performs an action, such as removing a filter.
 
 <PropsTable
   name='TagLinkProps'
+  path='../../packages/components/src/components/tag/tag.tsx'
+/>
+
+### TagGroup
+
+<PropsTable
+  name='TagGroupProps'
+  path='../../packages/components/src/components/tag/tag.tsx'
+/>
+
+### TagList
+
+<PropsTable
+  name='TagListProps'
+  path='../../packages/components/src/components/tag/tag.tsx'
+/>
+
+### TagGroupItem
+
+<PropsTable
+  name='TagGroupItemProps'
   path='../../packages/components/src/components/tag/tag.tsx'
 />
