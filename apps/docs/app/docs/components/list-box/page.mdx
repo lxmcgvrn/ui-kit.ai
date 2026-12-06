@@ -14,16 +14,32 @@ import ListBoxSections from '@ui-kit.ai/examples/list-box/sections'
 ## Usage
 
 ```tsx
-import { ListBox } from '@ui-kit.ai/components'
+import { ListBox, ListBoxItem } from '@ui-kit.ai/components'
 ```
 
-Options are passed as data through the `items` prop rather than as children. `ListBox` renders the
-list only — it has no border or background of its own, so it is normally placed inside a container
-such as a `Popover`. It also backs the option lists inside `Select` and `ComboBox`.
+Write each option as a `ListBoxItem` child, with its label as children. It takes an `icon`, a
+`description` under the label and `intent='error'` for a destructive option. For options you hold
+as data, pass them as `items` and give `ListBox` a function that returns a `ListBoxItem` for each
+one. Each item takes its `id` from the data.
+
+```tsx
+<ListBox items={stations}>{(station) => <ListBoxItem>{station.name}</ListBoxItem>}</ListBox>
+```
+
+A selected item shows a checkmark. An item with an `href` is a link, and marks the current page
+with its background instead, so a `ListBox` works as navigation too.
+
+`ListBox` has no border or background of its own, so it usually sits inside a container such as a
+`Popover`. Put it in the `Popover` of a `Select` or `ComboBox` to supply their options.
 
 ## Sections
 
-Options can be grouped by nesting them under a section entry in `items`.
+```tsx
+import { Collection, ListBoxSection, ListBoxSectionHeader } from '@ui-kit.ai/components'
+```
+
+Group options in a `ListBoxSection` that starts with a `ListBoxSectionHeader`. To render a
+section's options from data, wrap them in a `Collection`.
 
 <ComponentPreview name='list-box/sections'>
   <ListBoxSections />
@@ -39,7 +55,30 @@ The `disabledKeys` prop takes the `id` of each option that should be non-selecta
 
 ## Props
 
+### ListBox
+
 <PropsTable
   name='ListBoxProps'
+  path='../../packages/components/src/components/list-box/list-box.tsx'
+/>
+
+### ListBoxItem
+
+<PropsTable
+  name='ListBoxItemProps'
+  path='../../packages/components/src/components/list-box/list-box.tsx'
+/>
+
+### ListBoxSection
+
+<PropsTable
+  name='ListBoxSectionProps'
+  path='../../packages/components/src/components/list-box/list-box.tsx'
+/>
+
+### ListBoxSectionHeader
+
+<PropsTable
+  name='ListBoxSectionHeaderProps'
   path='../../packages/components/src/components/list-box/list-box.tsx'
 />

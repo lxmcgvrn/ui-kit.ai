@@ -32,16 +32,16 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@react-stately/utils": "3.10.7",
+    "@react-stately/utils": "3.12.1",
     "lucide-react": "0.487.0",
-    "react-aria-components": "1.10.1",
+    "react-aria-components": "1.23.0",
     "react-markdown": "10.1.0",
     "remark-gfm": "4.0.1",
     "tailwind-merge": "3.3.0",
     "tailwind-variants": "1.0.0"
   },
   "devDependencies": {
-    "@internationalized/date": "3.8.2",
+    "@internationalized/date": "3.12.4",
     "@tailwindcss/postcss": "4.1.9",
     "@testing-library/jest-dom": "6.6.3",
     "@testing-library/react": "16.3.0",

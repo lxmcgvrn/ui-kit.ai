@@ -12,7 +12,6 @@ import {
   Button as RACButton,
   ButtonContext as RACButtonContext,
   DEFAULT_SLOT as RACDEFAULT_SLOT,
-  ListBox as RACListBox,
   Select as RACSelect,
   SelectStateContext as RACSelectStateContext,
   SelectValue as RACSelectValue,
@@ -20,14 +19,9 @@ import {
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
-import type { OptionsSchema } from '../lib/types/options'
-
 import { AnimatedIconContainer } from '../animated-icon-container/animated-icon-container'
-import { OptionRenderer } from '../lib/options'
 import { fieldVariants } from '../lib/styles/field-variants'
 import { renderSlot, type SlotNode } from '../lib/types/slotted-node'
-import { Popover } from '../popover/popover'
-import { ScrollArea } from '../scroll-area/scroll-area'
 
 const selectButtonStyles = tv({
   base: [
@@ -41,23 +35,15 @@ const selectButtonStyles = tv({
   extend: fieldVariants,
 })
 
-export interface SelectProps<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>> extends RACSelectProps<T> {
-  /** The options rendered in the select's listbox. */
-  items?: Iterable<T>
+export interface SelectProps<T extends object = object> extends RACSelectProps<T> {
   ref?: ForwardedRef<HTMLDivElement>
-
-  /** When `true`, Select renders a checkmark next to the selected option. */
-  showCheckmarkOnSelected?: boolean
 }
 
-/** Displays a collapsible list of options, of which the user picks one. */
-export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
-  children = <SelectButton />,
-  items,
-  ref,
-  showCheckmarkOnSelected = true,
-  ...props
-}: SelectProps<T>) {
+/**
+ * Displays a collapsible list of options, of which the user picks one.
+ * @remarks Compose a `SelectButton`, then a `Popover` holding a `ListBox`.
+ */
+export function Select<T extends object>({ children, ref, ...props }: SelectProps<T>) {
   return (
     <RACSelect
       {...props}
@@ -65,25 +51,7 @@ export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listb
       ref={ref}
     >
       {composeRenderProps<ReactNode, RACSelectRenderProps & { defaultChildren: ReactNode }, ReactNode>(children, (children) => (
-        <>
-          <SelectButtons>{children}</SelectButtons>
-          <Popover className='min-w-(--trigger-width)'>
-            <ScrollArea className='max-h-[inherit] [clip-path:inset(0_0_0_0_round_.25rem)]'>
-              <RACListBox<T>
-                className='p-1'
-                items={items}
-              >
-                {(props) => (
-                  <OptionRenderer
-                    {...props}
-                    showCheckmarkOnSelected={showCheckmarkOnSelected}
-                    type='listbox'
-                  />
-                )}
-              </RACListBox>
-            </ScrollArea>
-          </Popover>
-        </>
+        <SelectButtons>{children}</SelectButtons>
       ))}
     </RACSelect>
   )
@@ -104,10 +72,11 @@ export interface SelectButtonProps extends RACButtonProps {
 /** Trigger for a {@link Select}; shows the selected item's text. */
 export function SelectButton({ isBorderless, slotLeft, slotRight, ...props }: SelectButtonProps) {
   const state = useContext(RACSelectStateContext)
-  const selectedItemProps = state?.selectedItem?.props as undefined | { icon?: SlotNode }
+  // `ListBoxItem` passes its `icon` on to the collection node.
+  const selectedItemProps = state?.selectedItems[0]?.props as undefined | { icon?: SlotNode }
   const chevron = state?.isOpen === true ? <LucideChevronUp aria-hidden /> : <LucideChevronDown aria-hidden />
   const rightSlot = renderSlot(slotRight ?? chevron, {
-    className: 'text-placeholder [&:is(svg)]:size-3 [&:is(svg)]:shrink-0',
+    className: 'text-placeholder [&:is(svg)]:size-4 [&:is(svg)]:shrink-0',
     'data-slot': 'slot-right',
   })
 
@@ -125,7 +94,7 @@ export function SelectButton({ isBorderless, slotLeft, slotRight, ...props }: Se
       data-variant-borderless={isBorderless}
     >
       {renderSlot(selectedItemProps?.icon ?? slotLeft, {
-        className: 'text-placeholder [&:is(svg)]:size-3 [&:is(svg)]:shrink-0',
+        className: 'text-placeholder [&:is(svg)]:size-4 [&:is(svg)]:shrink-0',
         'data-slot': 'slot-left',
       })}
       <RACSelectValue className={twMerge(['inline-flex flex-1 items-center gap-2', 'truncate', 'placeholder-shown:text-placeholder'])}>
@@ -147,7 +116,7 @@ SelectButtons.displayName = 'SelectButtons'
 function useSelectButtons() {
   const state = useContext(RACSelectStateContext)
   const trigger = useContext(RACButtonContext)
-  const isEmpty = state?.selectedKey == null
+  const isEmpty = state == null || state.selectedItems.length === 0
 
   return useMemo(() => {
     /* RAC hands the trigger its props through ButtonContext plain, never as slots. */
@@ -158,7 +127,7 @@ function useSelectButtons() {
         clear: {
           'data-empty': isEmpty || undefined,
           isDisabled: isEmpty || triggerProps.isDisabled === true,
-          onPress: () => state?.setSelectedKey(null),
+          onPress: () => state?.setValue(null),
         },
         [RACDEFAULT_SLOT]: triggerProps,
       },

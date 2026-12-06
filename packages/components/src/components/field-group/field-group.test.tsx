@@ -17,10 +17,26 @@ import { FieldButtonCopy } from '../field-button-copy/field-button-copy'
 import { FieldButtonVisibility } from '../field-button-visibility/field-button-visibility'
 import { Input } from '../input/input'
 import { describeElement, ringedElements } from '../lib/test-helpers'
+import { ListBox, ListBoxItem } from '../list-box/list-box'
 import { NumberField, NumberFieldDecrementButton, NumberFieldIncrementButton } from '../number-field/number-field'
+import { Popover } from '../popover/popover'
 import { SearchField, SearchFieldClearButton } from '../search-field/search-field'
 import { TextField } from '../text-field/text-field'
 import { FieldGroup } from './field-group'
+
+/** Renders the options the combo box holds. */
+function Options() {
+  return (
+    <Popover>
+      <ListBox>{renderOption}</ListBox>
+    </Popover>
+  )
+}
+Options.displayName = 'Options'
+
+function renderOption(option: { textValue: string }) {
+  return <ListBoxItem>{option.textValue}</ListBoxItem>
+}
 
 /** Every composition that embeds a focusable control in a `FieldGroup`. */
 const GROUPED_FIELDS: [string, ReactElement][] = [
@@ -115,6 +131,7 @@ const GROUPED_FIELDS: [string, ReactElement][] = [
         <FieldButtonClear />
         <ComboBoxButton />
       </ComboBoxFieldGroup>
+      <Options />
     </ComboBox>,
   ],
   [

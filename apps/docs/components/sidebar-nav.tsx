@@ -2,7 +2,7 @@
 
 import type { Page } from '#lib/pages'
 
-import { ListBox } from '@ui-kit.ai/components'
+import { Collection, ListBox, ListBoxItem, ListBoxSection, ListBoxSectionHeader } from '@ui-kit.ai/components'
 import { usePathname } from 'next/navigation'
 
 const COMPONENTS = '/docs/components/'
@@ -11,28 +11,30 @@ const COMPONENTS = '/docs/components/'
 export function SidebarNav({ pages }: { pages: Page[] }) {
   const pathname = usePathname()
 
-  const items = [
-    ...pages.filter((page) => !page.href.startsWith(COMPONENTS)).map(toItem),
-    {
-      id: 'components',
-      items: pages.filter((page) => page.href.startsWith(COMPONENTS)).map(toItem),
-      textValue: 'Components',
-    },
-  ]
-
   return (
     <ListBox
       aria-label='Documentation'
       disallowEmptySelection
-      items={items}
       selectedKeys={[pathname]}
       selectionMode='single'
-      showCheckmarkOnSelected={false}
-    />
+    >
+      <Collection items={pages.filter((page) => !page.href.startsWith(COMPONENTS))}>{renderPage}</Collection>
+      <ListBoxSection id='components'>
+        <ListBoxSectionHeader>Components</ListBoxSectionHeader>
+        <Collection items={pages.filter((page) => page.href.startsWith(COMPONENTS))}>{renderPage}</Collection>
+      </ListBoxSection>
+    </ListBox>
   )
 }
 
 /** A page as a list row that links to it. */
-function toItem(page: Page) {
-  return { href: page.href, id: page.href, textValue: page.title }
+function renderPage(page: Page) {
+  return (
+    <ListBoxItem
+      href={page.href}
+      id={page.href}
+    >
+      {page.title}
+    </ListBoxItem>
+  )
 }

@@ -1,15 +1,19 @@
-import type { SwitchProps as RACSwitchProps } from 'react-aria-components'
+import type { SwitchButtonProps as RACSwitchButtonProps, SwitchFieldProps as RACSwitchFieldProps } from 'react-aria-components'
 
-import { composeRenderProps, Switch as RACSwitch } from 'react-aria-components'
+import { composeRenderProps, SwitchButton as RACSwitchButton, SwitchField as RACSwitchField } from 'react-aria-components'
 import { tv } from 'tailwind-variants'
 
 import { Description } from '../description/description'
 import { Label } from '../label/label'
 
-export type SwitchProps = Omit<RACSwitchProps, 'children'> & {
-  /** Applies the error styling. RAC's `Switch` has no validation of its own. */
-  isInvalid?: boolean
-} & (
+export type SwitchProps = Omit<
+  RACSwitchFieldProps,
+  'children' | 'className' | 'isInvalid' | 'isRequired' | 'render' | 'style' | 'validate' | 'validationBehavior'
+> &
+  Pick<RACSwitchButtonProps, 'className' | 'onHoverChange' | 'onHoverEnd' | 'onHoverStart' | 'render' | 'style'> & {
+    /** Applies the error styling. Skips validation and `aria-invalid`. */
+    isInvalid?: boolean
+  } & (
     | {
         description?: string
         label: string
@@ -61,36 +65,54 @@ const thumbStyles = tv({
 })
 
 /** Toggles a single value on or off. */
-export function Switch({ description, isInvalid, label, textPosition = 'right', ...props }: SwitchProps) {
+export function Switch({
+  className,
+  description,
+  isInvalid,
+  label,
+  onHoverChange,
+  onHoverEnd,
+  onHoverStart,
+  render,
+  style,
+  textPosition = 'right',
+  ...props
+}: SwitchProps) {
   return (
-    <RACSwitch
-      {...props}
-      className={composeRenderProps(props.className, (className, renderProps) =>
-        switchContainerStyles({
-          ...renderProps,
-          className,
-          isInvalid,
-        })
-      )}
-    >
-      {textPosition === 'left' && label != null ? (
-        <SwitchLabel
-          description={description}
-          label={label}
-        />
-      ) : null}
+    <RACSwitchField {...props}>
+      <RACSwitchButton
+        className={composeRenderProps(className, (className, renderProps) =>
+          switchContainerStyles({
+            ...renderProps,
+            className,
+            isInvalid,
+          })
+        )}
+        onHoverChange={onHoverChange}
+        onHoverEnd={onHoverEnd}
+        onHoverStart={onHoverStart}
+        render={render}
+        style={style}
+      >
+        {textPosition === 'left' && label != null ? (
+          <SwitchLabel
+            description={description}
+            label={label}
+          />
+        ) : null}
 
-      <div className={trackStyles()}>
-        <div className={thumbStyles()} />
-      </div>
+        <div className={trackStyles()}>
+          <div className={thumbStyles()} />
+        </div>
 
-      {textPosition === 'right' && label != null ? (
-        <SwitchLabel
-          description={description}
-          label={label}
-        />
-      ) : null}
-    </RACSwitch>
+        {textPosition === 'right' && label != null ? (
+          <SwitchLabel
+            description={description}
+            label={label}
+          />
+        ) : null}
+      </RACSwitchButton>
+    </RACSwitchField>
   )
 }
 Switch.displayName = 'Switch'

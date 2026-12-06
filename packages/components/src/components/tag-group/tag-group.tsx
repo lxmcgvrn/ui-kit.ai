@@ -24,7 +24,7 @@ const tagGroupItemStyles = tv({
     'bg-tint/80 border-field text-lo-contrast',
     'cursor-default select-none',
     'transition-colors',
-    '[&_svg]:shrink-0 [:where(&)_svg]:size-3',
+    '[&_svg]:shrink-0 [:where(&)_svg]:size-4',
     // padding
     'px-3 py-1.5',
     '[&:has([data-slot=slot-left])]:pl-1.5',

@@ -11,9 +11,12 @@ import {
   FieldGroup,
   Input,
   Label,
+  ListBox,
+  ListBoxItem,
+  Popover,
 } from '@ui-kit.ai/components'
 import { Form, FormCheckboxGroup, FormComboBox, FormSubmitButton, FormTextField } from '@ui-kit.ai/components/react-hook-form'
-import { getMockOptions } from '@ui-kit.ai/mocks'
+import { getMockOptions, type MockOption } from '@ui-kit.ai/mocks'
 import { LucideAtSign, LucideGlobe } from 'lucide-react'
 import { z } from 'zod'
 
@@ -57,7 +60,7 @@ export default function FormDefault() {
 
       <FormComboBox
         className='mb-4'
-        items={getMockOptions()}
+        defaultItems={getMockOptions()}
         name='country_of_residence'
       >
         <Label>Country of residence</Label>
@@ -70,6 +73,9 @@ export default function FormDefault() {
           <FieldButtonClear />
           <ComboBoxButton />
         </ComboBoxFieldGroup>
+        <Popover>
+          <ListBox>{renderOption}</ListBox>
+        </Popover>
       </FormComboBox>
 
       <FormCheckboxGroup
@@ -101,4 +107,8 @@ export default function FormDefault() {
       <FormSubmitButton />
     </Form>
   )
+}
+
+function renderOption(option: MockOption) {
+  return <ListBoxItem icon={option.icon}>{option.textValue}</ListBoxItem>
 }

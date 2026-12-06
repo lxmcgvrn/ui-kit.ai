@@ -5,9 +5,25 @@ import { assert, expect, it, vi } from 'vitest'
 import { Button } from '../../components/button/button'
 import { ComboBoxInput } from '../../components/combo-box/combo-box'
 import { Label } from '../../components/label/label'
+import { ListBox, ListBoxItem } from '../../components/list-box/list-box'
+import { Popover } from '../../components/popover/popover'
 import { FormResetOnSubmit } from '../form-reset-on-submit/form-reset-on-submit'
 import { Form } from '../form/form'
 import { FormComboBox } from './form-combo-box'
+
+/** Renders the options the combo box holds. */
+function Options() {
+  return (
+    <Popover>
+      <ListBox>{renderOption}</ListBox>
+    </Popover>
+  )
+}
+Options.displayName = 'Options'
+
+function renderOption(option: { textValue: string }) {
+  return <ListBoxItem>{option.textValue}</ListBoxItem>
+}
 
 it('submits form with `Form.ComboBox`', async () => {
   const user = userEvent.setup()
@@ -21,6 +37,7 @@ it('submits form with `Form.ComboBox`', async () => {
       >
         <Label>ComboBox</Label>
         <ComboBoxInput />
+        <Options />
       </FormComboBox>
       <Button type='submit'>Submit</Button>
     </Form>
@@ -54,6 +71,7 @@ it('`Form.ComboBox` clears when reset after submission', async () => {
       >
         <Label>ComboBox</Label>
         <ComboBoxInput />
+        <Options />
       </FormComboBox>
       <Button type='submit'>Submit</Button>
     </Form>
@@ -99,6 +117,7 @@ it('handles `defaultValues` prop passed to `Form` correctly with `Form.ComboBox`
       >
         <Label>ComboBox</Label>
         <ComboBoxInput />
+        <Options />
       </FormComboBox>
       <Button type='submit'>Submit</Button>
     </Form>
@@ -113,7 +132,7 @@ it('handles `defaultValues` prop passed to `Form` correctly with `Form.ComboBox`
   expect(onSubmit).toHaveBeenCalledWith({ combobox: 'abc123' }, expect.anything())
 })
 
-it('handles `selectedKey` prop passed to `Form.ComboBox`', async () => {
+it('handles `value` prop passed to `Form.ComboBox`', async () => {
   const user = userEvent.setup()
   const onSubmit = vi.fn().mockImplementation(() => null)
 
@@ -122,10 +141,11 @@ it('handles `selectedKey` prop passed to `Form.ComboBox`', async () => {
       <FormComboBox
         items={[{ id: 'abc123', textValue: 'abc123' }]}
         name='combobox'
-        selectedKey='abc123'
+        value='abc123'
       >
         <Label>ComboBox</Label>
         <ComboBoxInput />
+        <Options />
       </FormComboBox>
       <Button type='submit'>Submit</Button>
     </Form>
@@ -140,19 +160,20 @@ it('handles `selectedKey` prop passed to `Form.ComboBox`', async () => {
   expect(onSubmit).toHaveBeenCalledWith({ combobox: 'abc123' }, expect.anything())
 })
 
-it('handles `defaultSelectedKey` prop passed to `Form.ComboBox`', async () => {
+it('handles `defaultValue` prop passed to `Form.ComboBox`', async () => {
   const user = userEvent.setup()
   const onSubmit = vi.fn().mockImplementation(() => null)
 
   const { getByLabelText, getByText } = render(
     <Form onSubmit={onSubmit}>
       <FormComboBox
-        defaultSelectedKey='abc123'
+        defaultValue='abc123'
         items={[{ id: 'abc123', textValue: 'abc123' }]}
         name='combobox'
       >
         <Label>ComboBox</Label>
         <ComboBoxInput />
+        <Options />
       </FormComboBox>
       <Button type='submit'>Submit</Button>
     </Form>
@@ -184,6 +205,7 @@ it('Filters with typeahead when filtering', async () => {
       >
         <Label>ComboBox</Label>
         <ComboBoxInput />
+        <Options />
       </FormComboBox>
       <Button type='submit'>Submit</Button>
     </Form>
@@ -220,11 +242,12 @@ it("Clearing combobox doesn't throw", async () => {
           { id: 'p2', textValue: 'Medium' },
           { id: 'p3', textValue: 'Low' },
         ]}
-        defaultSelectedKey={'p0'}
+        defaultValue={'p0'}
         name='combobox'
       >
         <Label>ComboBox</Label>
         <ComboBoxInput />
+        <Options />
       </FormComboBox>
       <Button type='submit'>Submit</Button>
     </Form>

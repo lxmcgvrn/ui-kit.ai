@@ -1,13 +1,14 @@
-import type { CheckboxProps as RACCheckboxProps } from 'react-aria-components'
+import type { CheckboxButtonProps as RACCheckboxButtonProps, CheckboxFieldProps as RACCheckboxFieldProps } from 'react-aria-components'
 
 import { LucideCheck, LucideMinus } from 'lucide-react'
-import { composeRenderProps, Checkbox as RACCheckbox } from 'react-aria-components'
+import { composeRenderProps, CheckboxButton as RACCheckboxButton, CheckboxField as RACCheckboxField } from 'react-aria-components'
 import { tv } from 'tailwind-variants'
 
 import { Description } from '../description/description'
 import { Label } from '../label/label'
 
-export type CheckboxProps = Omit<RACCheckboxProps, 'children'> &
+export type CheckboxProps = Omit<RACCheckboxFieldProps, 'children' | 'className' | 'render' | 'style'> &
+  Pick<RACCheckboxButtonProps, 'className' | 'onHoverChange' | 'onHoverEnd' | 'onHoverStart' | 'render' | 'style'> &
   (
     | {
         description?: string
@@ -21,6 +22,10 @@ export type CheckboxProps = Omit<RACCheckboxProps, 'children'> &
       }
   )
 
+const checkboxFieldStyles = tv({
+  base: ['[[role=group]_&]:mb-1', '[[role=group]_&]:last-of-type:mb-2'],
+})
+
 const checkboxContainerStyles = tv({
   base: [
     'flex gap-3',
@@ -28,8 +33,6 @@ const checkboxContainerStyles = tv({
     '-mx-1 px-1',
     'rounded-sm',
     'group',
-    '[[role=group]_&]:mb-1',
-    '[[role=group]_&]:last-of-type:mb-2',
     'hover:cursor-pointer disabled:cursor-not-allowed',
     'invalid:error',
   ],
@@ -69,49 +72,69 @@ const iconStyles = tv({
 })
 
 /** Marks an individual item as selected. */
-export function Checkbox({ description, label, textPosition = 'right', ...props }: CheckboxProps) {
+export function Checkbox({
+  className,
+  description,
+  label,
+  onHoverChange,
+  onHoverEnd,
+  onHoverStart,
+  render,
+  style,
+  textPosition = 'right',
+  ...props
+}: CheckboxProps) {
   return (
-    <RACCheckbox
+    <RACCheckboxField
       {...props}
-      className={composeRenderProps(props.className, (className, renderProps) =>
-        checkboxContainerStyles({
-          ...renderProps,
-          className,
-        })
-      )}
+      className={checkboxFieldStyles()}
     >
-      {(renderProps) => (
-        <>
-          {textPosition === 'left' && label != null ? (
-            <CheckboxLabel
-              description={description}
-              label={label}
-            />
-          ) : null}
-
-          <div className={boxStyles()}>
-            {renderProps.isIndeterminate ? (
-              <LucideMinus
-                aria-hidden
-                className={iconStyles()}
+      <RACCheckboxButton
+        className={composeRenderProps(className, (className, renderProps) =>
+          checkboxContainerStyles({
+            ...renderProps,
+            className,
+          })
+        )}
+        onHoverChange={onHoverChange}
+        onHoverEnd={onHoverEnd}
+        onHoverStart={onHoverStart}
+        render={render}
+        style={style}
+      >
+        {(renderProps) => (
+          <>
+            {textPosition === 'left' && label != null ? (
+              <CheckboxLabel
+                description={description}
+                label={label}
               />
-            ) : (
-              <LucideCheck
-                aria-hidden
-                className={iconStyles()}
-              />
-            )}
-          </div>
+            ) : null}
 
-          {textPosition === 'right' && label != null ? (
-            <CheckboxLabel
-              description={description}
-              label={label}
-            />
-          ) : null}
-        </>
-      )}
-    </RACCheckbox>
+            <div className={boxStyles()}>
+              {renderProps.isIndeterminate ? (
+                <LucideMinus
+                  aria-hidden
+                  className={iconStyles()}
+                />
+              ) : (
+                <LucideCheck
+                  aria-hidden
+                  className={iconStyles()}
+                />
+              )}
+            </div>
+
+            {textPosition === 'right' && label != null ? (
+              <CheckboxLabel
+                description={description}
+                label={label}
+              />
+            ) : null}
+          </>
+        )}
+      </RACCheckboxButton>
+    </RACCheckboxField>
   )
 }
 Checkbox.displayName = 'Checkbox'

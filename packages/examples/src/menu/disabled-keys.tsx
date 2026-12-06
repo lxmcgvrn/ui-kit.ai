@@ -1,7 +1,7 @@
 'use client'
 
-import { Button, Menu, MenuTrigger, Popover } from '@ui-kit.ai/components'
-import { getMockOptions } from '@ui-kit.ai/mocks'
+import { Button, Collection, Menu, MenuItem, MenuSection, MenuSectionHeader, MenuTrigger, Popover } from '@ui-kit.ai/components'
+import { getMockOptions, type MockOption, type MockOptionsSection } from '@ui-kit.ai/mocks'
 import { LucideMenu } from 'lucide-react'
 
 export default function MenuDisabledKeys() {
@@ -22,8 +22,23 @@ export default function MenuDisabledKeys() {
             withIcon: true,
             withSections: true,
           })}
-        />
+        >
+          {renderSection}
+        </Menu>
       </Popover>
     </MenuTrigger>
+  )
+}
+
+function renderOption(option: MockOption) {
+  return <MenuItem icon={option.icon}>{option.textValue}</MenuItem>
+}
+
+function renderSection(section: MockOptionsSection) {
+  return (
+    <MenuSection id={section.id}>
+      <MenuSectionHeader>{section.textValue}</MenuSectionHeader>
+      <Collection items={section.items}>{renderOption}</Collection>
+    </MenuSection>
   )
 }

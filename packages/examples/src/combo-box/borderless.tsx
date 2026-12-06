@@ -1,13 +1,27 @@
 'use client'
 
-import { ComboBox, ComboBoxButton, ComboBoxFieldGroup, ComboBoxInput, Description, FieldButtonClear, Label } from '@ui-kit.ai/components'
-import { getMockOptions } from '@ui-kit.ai/mocks'
+import {
+  Collection,
+  ComboBox,
+  ComboBoxButton,
+  ComboBoxFieldGroup,
+  ComboBoxInput,
+  Description,
+  FieldButtonClear,
+  Label,
+  ListBox,
+  ListBoxItem,
+  ListBoxSection,
+  ListBoxSectionHeader,
+  Popover,
+} from '@ui-kit.ai/components'
+import { getMockOptions, type MockOption, type MockOptionsSection } from '@ui-kit.ai/mocks'
 import { LucideSearch } from 'lucide-react'
 
 export default function ComboBoxBorderless() {
   return (
     <ComboBox
-      items={getMockOptions({
+      defaultItems={getMockOptions({
         withIcon: true,
         withSections: true,
       })}
@@ -23,6 +37,22 @@ export default function ComboBoxBorderless() {
         <ComboBoxButton />
       </ComboBoxFieldGroup>
       <Description>This is a description for a field</Description>
+      <Popover>
+        <ListBox>{renderSection}</ListBox>
+      </Popover>
     </ComboBox>
+  )
+}
+
+function renderOption(option: MockOption) {
+  return <ListBoxItem icon={option.icon}>{option.textValue}</ListBoxItem>
+}
+
+function renderSection(section: MockOptionsSection) {
+  return (
+    <ListBoxSection id={section.id}>
+      <ListBoxSectionHeader>{section.textValue}</ListBoxSectionHeader>
+      <Collection items={section.items}>{renderOption}</Collection>
+    </ListBoxSection>
   )
 }

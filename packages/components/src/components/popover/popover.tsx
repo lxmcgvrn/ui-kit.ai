@@ -30,6 +30,9 @@ const popoverStyles = tv({
     'placement-right:[--origin-x:calc(var(--spacing)_*_-1)]',
     'placement-bottom:[--origin-y:calc(var(--spacing)_*_-1)]',
     'placement-left:[--origin-x:var(--spacing)]',
+    // width, for a list under a field
+    'data-[trigger=Select]:min-w-(--trigger-width)',
+    'data-[trigger=ComboBox]:w-[calc(var(--trigger-width)+var(--spacing))]', // spans the field's end margin
     // transition
     'ease-out-expo transition-[opacity,translate] duration-500 will-change-transform',
     'entering:opacity-0 entering:translate-y-(--origin-y) entering:translate-x-(--origin-x)',

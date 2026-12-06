@@ -1,6 +1,5 @@
 'use client'
 
-import type { OptionsSchema } from '@ui-kit.ai/components'
 import type { LucideIcon } from 'lucide-react'
 import type { ComponentType } from 'react'
 import type { Color as RACColor } from 'react-aria-components'
@@ -15,6 +14,9 @@ import {
   ColorWheel,
   Input,
   Label,
+  ListBox,
+  ListBoxItem,
+  Popover,
   Select,
   SelectButton,
   Tab,
@@ -54,11 +56,6 @@ const FIELD_LABEL = 'mb-0.5'
 
 /** Tall enough for the widest input, so switching tabs never resizes the popover. */
 const INPUT_HEIGHT = 'flex min-h-52 items-center'
-
-const MODE_ITEMS: OptionsSchema<'listbox'>[] = COLOR_MODES.map((mode) => ({
-  id: mode,
-  textValue: mode === 'hex' ? 'Hex' : mode.toUpperCase(),
-}))
 
 /** One track each, in the order the picker has always listed them. */
 const SLIDER_CHANNELS = ['hue', 'saturation', 'lightness'] as const
@@ -187,16 +184,27 @@ export function ColorPickerPanel({ hasAlpha, onChange, value }: ColorPickerPanel
       <div className={twMerge('flex items-end gap-1.5', COMPACT)}>
         <Select
           className='w-20 shrink-0'
-          items={MODE_ITEMS}
-          onSelectionChange={(key) => {
+          onChange={(key) => {
             const picked = COLOR_MODES.find((candidate) => candidate === key)
 
             if (picked != null) remember({ mode: picked })
           }}
-          selectedKey={mode}
+          value={mode}
         >
           <Label className={FIELD_LABEL}>Mode</Label>
           <SelectButton />
+          <Popover>
+            <ListBox>
+              {COLOR_MODES.map((colorMode) => (
+                <ListBoxItem
+                  id={colorMode}
+                  key={colorMode}
+                >
+                  {colorMode === 'hex' ? 'Hex' : colorMode.toUpperCase()}
+                </ListBoxItem>
+              ))}
+            </ListBox>
+          </Popover>
         </Select>
 
         {mode === 'hex' ? (

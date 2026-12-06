@@ -39,7 +39,7 @@ const popoverStyles = tv({
 - Never use `!` to beat a default. If a host class doesn't win, fix the default instead:
   - Merge order: put `className` last.
   - tailwind-merge can't see the conflict: write `h-(--height-ui-element)`, not the theme utility `h-ui-element`.
-  - Specificity: wrap a default that targets children in `:where()`, e.g. `[:where(&)_svg]:size-3`, so the child's own class wins.
+  - Specificity: wrap a default that targets children in `:where()`, e.g. `[:where(&)_svg]:size-4`, so the child's own class wins.
 
 # Intents
 

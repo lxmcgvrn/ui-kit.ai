@@ -36,7 +36,7 @@ export const collectionRowButtonStyles = tv({
     'size-4 rounded-sm',
     'text-lo-contrast',
     'cursor-pointer',
-    '[&_svg]:shrink-0 [:where(&)_svg]:size-3',
+    '[&_svg]:shrink-0 [:where(&)_svg]:size-4',
     // hover
     'hover:text-hi-contrast',
   ],

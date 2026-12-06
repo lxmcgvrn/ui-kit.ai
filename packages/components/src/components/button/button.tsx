@@ -20,7 +20,7 @@ const buttonStyle = tv({
     'px-4 py-2',
     '[&:has([data-slot=slot-left])]:pl-3',
     '[&:has([data-slot=slot-right])]:pr-3',
-    '[&_svg]:shrink-0 [:where(&)_svg]:size-3',
+    '[&_svg]:shrink-0 [:where(&)_svg]:size-4',
     'disabled:cursor-not-allowed',
     'disabled:opacity-50',
   ],

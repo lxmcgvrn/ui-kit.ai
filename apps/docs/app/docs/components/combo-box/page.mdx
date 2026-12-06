@@ -19,18 +19,31 @@ import ComboBoxWithReactHookFormInvalid from '@ui-kit.ai/examples/combo-box/with
 ## Usage
 
 ```tsx
-import { ComboBox, ComboBoxButton, ComboBoxFieldGroup, ComboBoxInput, FieldButtonClear } from '@ui-kit.ai/components'
+import {
+  ComboBox,
+  ComboBoxButton,
+  ComboBoxFieldGroup,
+  ComboBoxInput,
+  FieldButtonClear,
+  ListBox,
+  ListBoxItem,
+  Popover,
+} from '@ui-kit.ai/components'
 ```
 
 `ComboBox` is composed from parts. `ComboBoxFieldGroup` wraps the trigger row and measures it so
 the popover matches its width, `ComboBoxInput` filters the options as the user types,
 `FieldButtonClear` appears once an option is selected, and `ComboBoxButton` toggles the popover.
 
-Options are passed as data through the `items` prop rather than as children.
+Pass the options to `ComboBox` as `defaultItems`, and it filters them as people type. Its
+`Popover` holds a `ListBox` with a function that returns a `ListBoxItem` for each option left. To
+filter the options yourself, pass `items` instead. Read and set the picked option's `id` with
+`value` and `onChange`. Put `renderEmptyState` on the `ListBox` for when nothing matches.
 
 ## Sections
 
-Options can be grouped by nesting them under a section entry in `items`.
+Group options in a `ListBoxSection` that starts with a `ListBoxSectionHeader`, as in a
+[`ListBox`](/docs/components/list-box#sections).
 
 <ComponentPreview name='combo-box/sections'>
   <ComboBoxSections />

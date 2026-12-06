@@ -19,7 +19,7 @@ export function FieldButton({ excludeFromTabOrder = true, ...props }: FieldButto
       {...props}
       className={composeRenderProps(props.className, (className) =>
         twMerge(
-          'size-6',
+          'size-6 px-0',
           'align-middle',
           'text-placeholder',
           'group-invalid:error',

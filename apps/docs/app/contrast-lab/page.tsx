@@ -1,6 +1,7 @@
+import type { MockOption } from '@ui-kit.ai/mocks'
 import type { Preset } from '@ui-kit.ai/theme'
 
-import { Button, ListBox } from '@ui-kit.ai/components'
+import { Button, ListBox, ListBoxItem } from '@ui-kit.ai/components'
 import { getMockOptions } from '@ui-kit.ai/mocks'
 import { generateTheme, PRESETS } from '@ui-kit.ai/theme'
 
@@ -42,12 +43,18 @@ function PresetRow({ preset }: { preset: Preset }) {
               defaultSelectedKeys={['apple']}
               items={getMockOptions({ withIcon: true })}
               selectionMode='single'
-            />
+            >
+              {renderOption}
+            </ListBox>
           </div>
         ))}
       </div>
     </section>
   )
+}
+
+function renderOption(option: MockOption) {
+  return <ListBoxItem icon={option.icon}>{option.textValue}</ListBoxItem>
 }
 
 /* The editor's runtime transform, scoped to a class instead of `:root`. */

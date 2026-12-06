@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 
 import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen } from 'lucide-react'
 
-/** A leaf, structurally what the library's listbox and menu items accept. */
+/** An option, rendered as a `ListBoxItem` or `MenuItem`. */
 export interface MockOption {
   icon?: ReactNode
   id: string
@@ -11,7 +11,7 @@ export interface MockOption {
 
 export type MockOptionsSchema = MockOption | MockOptionsSection
 
-/** A group of leaves; the library's section schema, structurally. */
+/** A group of options, rendered as a section with a header. */
 export interface MockOptionsSection {
   id: string
   items: MockOption[]
@@ -46,6 +46,8 @@ const getItems = ({ withIcon }: Options) => ({
   },
 })
 
+export function getMockOptions(options: Options & { withSections: true }): MockOptionsSection[]
+export function getMockOptions(options?: Options & { withSections?: false }): MockOption[]
 export function getMockOptions(options: Options = {}): MockOptionsSchema[] {
   const { apple, banana, carrot, spinach } = getItems(options)
 

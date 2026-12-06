@@ -295,7 +295,7 @@ const SORT_ICONS = {
 function ColumnSortControl({ sortDirection }: { sortDirection: RACSortDirection | undefined }) {
   return (
     <AnimatedIconContainer
-      className={twMerge('[&_svg]:size-3', 'transition-opacity', 'forced-colors:text-[ButtonText]', !sortDirection ? 'opacity-50' : null)}
+      className={twMerge('[&_svg]:size-4', 'transition-opacity', 'forced-colors:text-[ButtonText]', !sortDirection ? 'opacity-50' : null)}
     >
       {SORT_ICONS[sortDirection ?? 'unsorted']}
     </AnimatedIconContainer>

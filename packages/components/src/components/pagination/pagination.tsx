@@ -9,6 +9,8 @@ import { twMerge } from 'tailwind-merge'
 import { Button, type ButtonProps } from '../button/button'
 import { Label } from '../label/label'
 import { i18n } from '../lib/i18n'
+import { ListBox, ListBoxItem } from '../list-box/list-box'
+import { Popover } from '../popover/popover'
 import { Select, SelectButton, type SelectProps } from '../select/select'
 import { getPageItems } from './lib/get-page-items'
 
@@ -305,8 +307,7 @@ export function PaginationPages({ className, siblingCount = 1, ...props }: Pagin
 }
 PaginationPages.displayName = 'PaginationPages'
 
-export interface PaginationPageSizeProps
-  extends Omit<SelectProps, 'children' | 'defaultSelectedKey' | 'items' | 'onSelectionChange' | 'selectedKey' | 'selectionMode'> {
+export interface PaginationPageSizeProps extends Omit<SelectProps, 'children' | 'defaultValue' | 'onChange' | 'selectionMode' | 'value'> {
   /** Replaces the label text "Rows per page". */
   children?: ReactNode
 
@@ -324,14 +325,25 @@ export function PaginationPageSize({ children, className, options = DEFAULT_PAGE
     <Select
       {...props}
       className={composeRenderProps(className, (className) => twMerge('flex w-auto items-center gap-2', className))}
-      items={sizes.map((size) => ({ id: String(size), textValue: format.format(size) }))}
-      onSelectionChange={(key) => {
+      onChange={(key) => {
         setPageSize(Number(key))
       }}
-      selectedKey={String(state.pageSize)}
+      value={String(state.pageSize)}
     >
       <Label className='mb-0 whitespace-nowrap'>{children ?? i18n.pagination.pageSize}</Label>
       <SelectButton className='w-auto min-w-20' />
+      <Popover>
+        <ListBox>
+          {sizes.map((size) => (
+            <ListBoxItem
+              id={String(size)}
+              key={size}
+            >
+              {format.format(size)}
+            </ListBoxItem>
+          ))}
+        </ListBox>
+      </Popover>
     </Select>
   )
 }

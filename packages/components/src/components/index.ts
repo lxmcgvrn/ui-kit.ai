@@ -152,12 +152,34 @@ export { Kbd, type KbdProps } from './kbd/kbd'
 export { Label, type LabelProps } from './label/label'
 export { type CodeHighlighter, CodeHighlighterContext, useHighlightedLines } from './lib/code-highlighter'
 export { useKbd } from './lib/hooks/use-kbd'
-export { type OptionsSchema } from './lib/types/options'
 export { Link, type LinkProps } from './link/link'
-export { ListBox, type ListBoxProps } from './list-box/list-box'
+export {
+  ListBox,
+  ListBoxItem,
+  type ListBoxItemProps,
+  type ListBoxProps,
+  ListBoxSection,
+  ListBoxSectionHeader,
+  type ListBoxSectionHeaderProps,
+  type ListBoxSectionProps,
+} from './list-box/list-box'
 export { Loader, type LoaderProps } from './loader/loader'
 export { Markdown, type MarkdownProps } from './markdown/markdown'
-export { Menu, MenuDecorativeSection, type MenuProps, MenuTrigger, type MenuTriggerProps } from './menu/menu'
+export {
+  Menu,
+  MenuDecorativeSection,
+  MenuItem,
+  type MenuItemProps,
+  type MenuProps,
+  MenuSection,
+  MenuSectionHeader,
+  type MenuSectionHeaderProps,
+  type MenuSectionProps,
+  MenuTrigger,
+  type MenuTriggerProps,
+  SubmenuTrigger,
+  type SubmenuTriggerProps,
+} from './menu/menu'
 export { Meter, type MeterProps } from './meter/meter'
 export {
   NumberField,
@@ -252,4 +274,4 @@ export {
 } from './tooltip/tooltip'
 export { TopNav, type TopNavProps } from './top-nav/top-nav'
 export { Tree, TreeItem, type TreeItemProps, type TreeProps } from './tree/tree'
-export { RouterProvider } from 'react-aria-components'
+export { Collection, RouterProvider } from 'react-aria-components'

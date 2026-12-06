@@ -4,10 +4,24 @@ import { assert, expect, it, vi } from 'vitest'
 
 import { Button } from '../../components/button/button'
 import { Label } from '../../components/label/label'
+import { ListBox, ListBoxItem } from '../../components/list-box/list-box'
+import { Popover } from '../../components/popover/popover'
 import { SelectButton } from '../../components/select/select'
 import { FormResetOnSubmit } from '../form-reset-on-submit/form-reset-on-submit'
 import { Form } from '../form/form'
 import { FormSelect } from './form-select'
+
+/** The one option the select offers. */
+function Options() {
+  return (
+    <Popover>
+      <ListBox>
+        <ListBoxItem id='abc123'>abc123</ListBoxItem>
+      </ListBox>
+    </Popover>
+  )
+}
+Options.displayName = 'Options'
 
 it('submits form with `FormSelect`', async () => {
   const user = userEvent.setup()
@@ -15,12 +29,10 @@ it('submits form with `FormSelect`', async () => {
 
   const { getAllByRole, getByLabelText, getByRole, getByText } = render(
     <Form onSubmit={onSubmit}>
-      <FormSelect
-        items={[{ id: 'abc123', textValue: 'abc123' }]}
-        name='select'
-      >
+      <FormSelect name='select'>
         <Label>Select</Label>
         <SelectButton />
+        <Options />
       </FormSelect>
       <Button type='submit'>Submit</Button>
     </Form>
@@ -50,12 +62,10 @@ it('`FormSelect` clears when reset after submission', async () => {
   const { getAllByRole, getByLabelText, getByRole, getByText } = render(
     <Form onSubmit={onSubmit}>
       <FormResetOnSubmit />
-      <FormSelect
-        items={[{ id: 'abc123', textValue: 'abc123' }]}
-        name='select'
-      >
+      <FormSelect name='select'>
         <Label>Select</Label>
         <SelectButton />
+        <Options />
       </FormSelect>
       <Button type='submit'>Submit</Button>
     </Form>
@@ -97,12 +107,10 @@ it('handles `defaultValues` prop passed to `Form` correctly with `FormSelect`', 
         },
       }}
     >
-      <FormSelect
-        items={[{ id: 'abc123', textValue: 'abc123' }]}
-        name='select'
-      >
+      <FormSelect name='select'>
         <Label>Select</Label>
         <SelectButton />
+        <Options />
       </FormSelect>
       <Button type='submit'>Submit</Button>
     </Form>
@@ -117,19 +125,19 @@ it('handles `defaultValues` prop passed to `Form` correctly with `FormSelect`', 
   expect(onSubmit).toHaveBeenCalledWith({ select: 'abc123' }, expect.anything())
 })
 
-it('handles `selectedKey` prop passed to `FormSelect`', async () => {
+it('handles `value` prop passed to `FormSelect`', async () => {
   const user = userEvent.setup()
   const onSubmit = vi.fn().mockImplementation(() => null)
 
   const { getByLabelText, getByText } = render(
     <Form onSubmit={onSubmit}>
       <FormSelect
-        items={[{ id: 'abc123', textValue: 'abc123' }]}
         name='select'
-        selectedKey='abc123'
+        value='abc123'
       >
         <Label>Select</Label>
         <SelectButton />
+        <Options />
       </FormSelect>
       <Button type='submit'>Submit</Button>
     </Form>
@@ -144,19 +152,19 @@ it('handles `selectedKey` prop passed to `FormSelect`', async () => {
   expect(onSubmit).toHaveBeenCalledWith({ select: 'abc123' }, expect.anything())
 })
 
-it('handles `defaultSelectedKey` prop passed to `FormSelect`', async () => {
+it('handles `defaultValue` prop passed to `FormSelect`', async () => {
   const user = userEvent.setup()
   const onSubmit = vi.fn().mockImplementation(() => null)
 
   const { getByLabelText, getByText } = render(
     <Form onSubmit={onSubmit}>
       <FormSelect
-        defaultSelectedKey='abc123'
-        items={[{ id: 'abc123', textValue: 'abc123' }]}
+        defaultValue='abc123'
         name='select'
       >
         <Label>Select</Label>
         <SelectButton />
+        <Options />
       </FormSelect>
       <Button type='submit'>Submit</Button>
     </Form>

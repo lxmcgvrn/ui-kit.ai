@@ -12,6 +12,7 @@ import {
   Input,
   Kbd,
   ListBox,
+  ListBoxItem,
   ScrollArea,
   SearchField,
 } from '@ui-kit.ai/components'
@@ -80,6 +81,19 @@ export function SearchDialog() {
   )
 }
 
+/** A page as a result row that links to it. */
+function renderResult(page: Page) {
+  return (
+    <ListBoxItem
+      description={page.description}
+      href={page.href}
+      id={page.href}
+    >
+      {page.title}
+    </ListBoxItem>
+  )
+}
+
 /** Matches page titles, which name the components, so the right page comes first. */
 function SearchResults() {
   const [pages, setPages] = useState<null | Page[]>(null)
@@ -91,9 +105,7 @@ function SearchResults() {
     void index.then(setPages)
   }, [])
 
-  const items = (pages ?? [])
-    .filter((page) => filter.contains(page.title, query.trim()))
-    .map((page) => ({ description: page.description, href: page.href, id: page.href, textValue: page.title }))
+  const items = (pages ?? []).filter((page) => filter.contains(page.title, query.trim()))
 
   return (
     <Autocomplete
@@ -131,8 +143,9 @@ function SearchResults() {
             onAction={() => {
               setSearchOpen(false)
             }}
-            showCheckmarkOnSelected={false}
-          />
+          >
+            {renderResult}
+          </ListBox>
         </ScrollArea>
       )}
     </Autocomplete>

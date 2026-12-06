@@ -9,19 +9,13 @@ import {
   ComboBox as RACComboBox,
   ComboBoxStateContext as RACComboBoxStateContext,
   DEFAULT_SLOT as RACDEFAULT_SLOT,
-  ListBox as RACListBox,
 } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
-
-import type { OptionsSchema } from '../lib/types/options'
 
 import { AnimatedIconContainer } from '../animated-icon-container/animated-icon-container'
 import { FieldButton } from '../field-button/field-button'
 import { FieldGroup } from '../field-group/field-group'
 import { Input } from '../input/input'
-import { OptionRenderer } from '../lib/options'
-import { Popover } from '../popover/popover'
-import { ScrollArea } from '../scroll-area/scroll-area'
 
 export interface ComboBoxButtonProps extends Omit<ComponentProps<typeof FieldButton>, 'children' | 'isDisabled' | 'onPress'> {}
 
@@ -51,52 +45,43 @@ export interface ComboBoxInputProps extends ComponentProps<typeof Input> {
   ref?: ForwardedRef<HTMLInputElement>
 }
 
-/** The fields {@link ComboBoxInput} reads off the selected option's value. */
-interface SelectedOptionValue {
+/** The props {@link ComboBoxInput} reads off the selected `ListBoxItem`. */
+interface SelectedItemProps {
   icon?: ComboBoxInputProps['icon']
-  name?: string
 }
 
 /** Text input for a ComboBox; toggles the popover on click. */
 export const ComboBoxInput = ({ ref, ...props }: ComboBoxInputProps) => {
   const state = useContext(RACComboBoxStateContext)
 
-  const selected = state?.selectedItem?.value as SelectedOptionValue | undefined
+  const selected = state?.selectedItems[0]
+  const selectedProps = selected?.props as SelectedItemProps | undefined
 
   return (
     <Input
       {...props}
-      defaultValue={selected?.name ?? props.defaultValue}
-      icon={selected?.icon ?? props.icon}
+      defaultValue={selected?.textValue ?? props.defaultValue}
+      icon={selectedProps?.icon ?? props.icon}
       onClick={(e) => {
         state?.toggle(null, 'focus')
         props.onClick?.(e)
       }}
-      placeholder={selected?.name ?? props.placeholder ?? ''}
+      placeholder={selected?.textValue ?? props.placeholder ?? ''}
       ref={ref}
     />
   )
 }
 ComboBoxInput.displayName = 'ComboBoxInput'
 
-export interface ComboBoxProps<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>
-  extends Pick<ComponentProps<typeof RACListBox>, 'renderEmptyState'>,
-    RACComboBoxProps<T> {
+export interface ComboBoxProps<T extends object = object> extends RACComboBoxProps<T> {
   ref?: ForwardedRef<HTMLDivElement>
-
-  /** When `true`, ComboBox renders a checkmark next to the selected option. */
-  showCheckmarkOnSelected?: boolean
 }
 
-/** A text input plus listbox, letting users filter options by typing. */
-export function ComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
-  children,
-  items,
-  ref,
-  renderEmptyState,
-  showCheckmarkOnSelected = true,
-  ...props
-}: ComboBoxProps<T>) {
+/**
+ * A text input plus listbox, letting users filter options by typing.
+ * @remarks Compose a `ComboBoxFieldGroup`, then a `Popover` holding a `ListBox`.
+ */
+export function ComboBox<T extends object>({ children, ref, ...props }: ComboBoxProps<T>) {
   return (
     <RACComboBox<T>
       {...props}
@@ -104,29 +89,7 @@ export function ComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'lis
       ref={ref}
     >
       {composeRenderProps(children, (children) => (
-        <>
-          <ComboBoxButtons>{children}</ComboBoxButtons>
-
-          <Popover
-            className='w-[calc(var(--trigger-width)+var(--spacing))]' // Account for the margin on the combobox button
-          >
-            <ScrollArea className='max-h-[inherit] [clip-path:inset(0_0_0_0_round_.25rem)]'>
-              <RACListBox<T>
-                className='p-1'
-                items={items}
-                renderEmptyState={renderEmptyState}
-              >
-                {(props) => (
-                  <OptionRenderer
-                    {...props}
-                    showCheckmarkOnSelected={showCheckmarkOnSelected}
-                    type='listbox'
-                  />
-                )}
-              </RACListBox>
-            </ScrollArea>
-          </Popover>
-        </>
+        <ComboBoxButtons>{children}</ComboBoxButtons>
       ))}
     </RACComboBox>
   )
@@ -156,7 +119,7 @@ function useComboBoxButtons() {
           isDisabled: isEmpty || triggerProps.isDisabled === true,
           onPress: () => {
             state?.setInputValue('')
-            state?.setSelectedKey(null)
+            state?.setValue(null)
           },
         },
         [RACDEFAULT_SLOT]: triggerProps,

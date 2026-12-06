@@ -1,7 +1,16 @@
 import type { ForwardedRef } from 'react'
-import type { RadioGroupProps as RACRadioGroupProps, RadioProps as RACRadioProps } from 'react-aria-components'
+import type {
+  RadioButtonProps as RACRadioButtonProps,
+  RadioFieldProps as RACRadioFieldProps,
+  RadioGroupProps as RACRadioGroupProps,
+} from 'react-aria-components'
 
-import { composeRenderProps, Radio as RACRadio, RadioGroup as RACRadioGroup } from 'react-aria-components'
+import {
+  composeRenderProps,
+  RadioButton as RACRadioButton,
+  RadioField as RACRadioField,
+  RadioGroup as RACRadioGroup,
+} from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
@@ -26,7 +35,8 @@ export const RadioGroup = ({ ref, ...props }: RadioGroupProps) => {
 }
 RadioGroup.displayName = 'RadioGroup'
 
-export type RadioProps = Omit<RACRadioProps, 'children'> &
+export type RadioProps = Omit<RACRadioFieldProps, 'children' | 'className' | 'render' | 'style'> &
+  Pick<RACRadioButtonProps, 'className' | 'onHoverChange' | 'onHoverEnd' | 'onHoverStart' | 'render' | 'style'> &
   (
     | {
         description?: string
@@ -40,6 +50,10 @@ export type RadioProps = Omit<RACRadioProps, 'children'> &
       }
   )
 
+const radioFieldStyles = tv({
+  base: ['[[role=radiogroup]_&]:mb-1', '[[role=radiogroup]_&]:last-of-type:mb-2'],
+})
+
 const radioContainerStyles = tv({
   base: [
     'flex gap-3',
@@ -47,8 +61,6 @@ const radioContainerStyles = tv({
     '-mx-1 px-1',
     'rounded-sm',
     'group',
-    '[[role=radiogroup]_&]:mb-1',
-    '[[role=radiogroup]_&]:last-of-type:mb-2',
     'hover:cursor-pointer disabled:cursor-not-allowed',
     'invalid:error',
   ],
@@ -86,35 +98,55 @@ const dotStyles = tv({
 })
 
 /** A single option within a {@link RadioGroup}. */
-export function Radio({ description, label, textPosition = 'right', ...props }: RadioProps) {
+export function Radio({
+  className,
+  description,
+  label,
+  onHoverChange,
+  onHoverEnd,
+  onHoverStart,
+  render,
+  style,
+  textPosition = 'right',
+  ...props
+}: RadioProps) {
   return (
-    <RACRadio
+    <RACRadioField
       {...props}
-      className={composeRenderProps(props.className, (className, renderProps) =>
-        radioContainerStyles({
-          ...renderProps,
-          className,
-        })
-      )}
+      className={radioFieldStyles()}
     >
-      {textPosition === 'left' && label != null ? (
-        <RadioLabel
-          description={description}
-          label={label}
-        />
-      ) : null}
+      <RACRadioButton
+        className={composeRenderProps(className, (className, renderProps) =>
+          radioContainerStyles({
+            ...renderProps,
+            className,
+          })
+        )}
+        onHoverChange={onHoverChange}
+        onHoverEnd={onHoverEnd}
+        onHoverStart={onHoverStart}
+        render={render}
+        style={style}
+      >
+        {textPosition === 'left' && label != null ? (
+          <RadioLabel
+            description={description}
+            label={label}
+          />
+        ) : null}
 
-      <div className={circleStyles()}>
-        <div className={dotStyles()} />
-      </div>
+        <div className={circleStyles()}>
+          <div className={dotStyles()} />
+        </div>
 
-      {textPosition === 'right' && label != null ? (
-        <RadioLabel
-          description={description}
-          label={label}
-        />
-      ) : null}
-    </RACRadio>
+        {textPosition === 'right' && label != null ? (
+          <RadioLabel
+            description={description}
+            label={label}
+          />
+        ) : null}
+      </RACRadioButton>
+    </RACRadioField>
   )
 }
 Radio.displayName = 'Radio'

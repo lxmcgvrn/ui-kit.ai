@@ -108,7 +108,7 @@ export function TooltipInfoButton({ ref, ...props }: TooltipInfoButtonProps) {
   return (
     <Button
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge('size-6', className))}
+      className={composeRenderProps(props.className, (className) => twMerge('size-6 px-0', className))}
       isIcon
       ref={ref}
       variant='tertiary'

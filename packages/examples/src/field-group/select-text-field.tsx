@@ -1,6 +1,6 @@
 'use client'
 
-import { FieldGroup, Input, Select, SelectButton, TextField } from '@ui-kit.ai/components'
+import { FieldGroup, Input, ListBox, ListBoxItem, Popover, Select, SelectButton, TextField } from '@ui-kit.ai/components'
 
 export default function FieldGroupSelectTextField() {
   return (
@@ -8,24 +8,15 @@ export default function FieldGroupSelectTextField() {
       <Select
         aria-label='Country'
         className='border-r-mid border-r'
-        items={[
-          {
-            id: 'ireland',
-            textValue: 'Ireland',
-          },
-          {
-            id: 'united-kingdom',
-            textValue: 'United Kingdom',
-          },
-        ]}
         name='country'
       >
-        {(rp) => (
-          <SelectButton
-            {...rp}
-            isBorderless
-          />
-        )}
+        <SelectButton isBorderless />
+        <Popover>
+          <ListBox>
+            <ListBoxItem id='ireland'>Ireland</ListBoxItem>
+            <ListBoxItem id='united-kingdom'>United Kingdom</ListBoxItem>
+          </ListBox>
+        </Popover>
       </Select>
 
       <TextField aria-label='City'>

@@ -19,12 +19,22 @@ import SelectWithReactHookFormInvalid from '@ui-kit.ai/examples/select/with-reac
 ## Usage
 
 ```tsx
-import { Select, SelectButton } from '@ui-kit.ai/components'
+import { ListBox, ListBoxItem, Popover, Select, SelectButton } from '@ui-kit.ai/components'
 ```
 
-Options are passed as data through the `items` prop rather than as children. `SelectButton`
-triggers the popover and renders the selected option's text value — it is the default child, so it
-only needs to be written out when the select is composed with a `Label` or `Description`.
+`Select` is composed from parts. `SelectButton` opens the list and shows the picked option, with
+its icon. Its options are a `ListBox` of `ListBoxItem`s inside a `Popover`, which sizes itself to
+the button. Read and set the picked option's `id` with `value` and `onChange`.
+
+```tsx
+<Select>
+  <Label>Departure station</Label>
+  <SelectButton />
+  <Popover>
+    <ListBox items={stations}>{(station) => <ListBoxItem>{station.name}</ListBoxItem>}</ListBox>
+  </Popover>
+</Select>
+```
 
 ## Clearable
 
