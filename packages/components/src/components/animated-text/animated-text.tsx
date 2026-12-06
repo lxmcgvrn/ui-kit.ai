@@ -5,7 +5,7 @@ import { tv } from 'tailwind-variants'
 const segmentStyles = tv({
   base: [
     // transition
-    'ease-out-expo transition-[opacity,filter] duration-750',
+    'ease-out-expo transition-[opacity,filter] duration-1000',
     'data-added:starting:opacity-0 data-added:starting:blur-[1px]',
     'motion-reduce:transition-none',
   ],

@@ -1,9 +1,9 @@
 import type { RefObject } from 'react'
 
-import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
+import { useCallback, useLayoutEffect, useRef } from 'react'
 
 /** How far each resize animates, so every label resizes at the same speed. */
-const WIDTH_STEP_PX = 16
+const CLAMPED_DISTANCE = 32
 
 interface FitWidthOptions {
   /** Sits directly inside the element, at its natural width. */
@@ -20,7 +20,7 @@ interface FitWidthOptions {
 }
 
 /**
- * Sizes an element to fit its content, and animates the last 16px of each resize.
+ * Sizes an element to fit its content, animating up to {@link CLAMPED_DISTANCE}.
  * @remarks Collapsing also closes the parent's gap with a negative margin.
  */
 export function useFitWidth({ contentRef, growsIn = false, isCollapsed = false, ref }: FitWidthOptions) {
@@ -50,13 +50,10 @@ export function useFitWidth({ contentRef, growsIn = false, isCollapsed = false, 
 
   useLayoutEffect(() => {
     fit()
-  })
-
-  // Catches resizes no commit here caused, like a web font loading.
-  useEffect(() => {
     const content = contentRef.current
     if (content == null) return
 
+    // Reports content resizes before paint, from text changes to web fonts.
     const observer = new ResizeObserver(fit)
     observer.observe(content)
     return () => {
@@ -82,9 +79,9 @@ function readGap(element: HTMLElement) {
   return parent == null ? 0 : Number.parseFloat(getComputedStyle(parent).columnGap) || 0
 }
 
-/** Jumps to within 16px of the target, then transitions the rest. */
+/** Jumps to {@link CLAMPED_DISTANCE} short of the target, then transitions. */
 function resize(element: HTMLElement, from: number, target: number) {
   const distance = target - from
-  jumpTo(element, Math.abs(distance) > WIDTH_STEP_PX ? target - Math.sign(distance) * WIDTH_STEP_PX : from)
+  jumpTo(element, Math.abs(distance) > CLAMPED_DISTANCE ? target - Math.sign(distance) * CLAMPED_DISTANCE : from)
   element.style.width = px(target)
 }

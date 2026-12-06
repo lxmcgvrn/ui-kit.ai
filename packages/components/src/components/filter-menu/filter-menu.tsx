@@ -1,8 +1,8 @@
 import type { ReactNode, RefObject } from 'react'
-import type { Key as RACKey, PressEvent as RACPressEvent, Selection as RACSelection } from 'react-aria-components'
+import type { Key as RACKey, Selection as RACSelection } from 'react-aria-components'
 
 import { LucidePlus, LucideX } from 'lucide-react'
-import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import {
   createBranchComponent,
   createLeafComponent,
@@ -12,8 +12,7 @@ import {
 } from 'react-aria-components'
 import { tv } from 'tailwind-variants'
 
-import type { MenuItemProps, MenuProps } from '../menu/menu'
-import type { PopoverProps } from '../popover/popover'
+import type { MenuItemProps } from '../menu/menu'
 
 import { AnimatedText } from '../animated-text/animated-text'
 import { Menu, MenuItem, MenuTrigger, SubmenuTrigger } from '../menu/menu'
@@ -99,22 +98,13 @@ interface FilterDefinition {
 }
 
 interface FilterMenuState {
-  closeMenu: () => void
-
-  /** The empty pill, which turns into the first tag and keeps its menu in place. */
-  emptyAnchorRef: RefObject<HTMLDivElement | null>
   filters: FilterDefinition[]
-  menu: MenuState
-
-  /** The plus button, which takes focus as tags go. */
-  moreRef: RefObject<HTMLButtonElement | null>
-  openMenu: (anchor: MenuState['anchor'], autoFocus?: MenuState['autoFocus']) => void
-
-  /** The empty pill's button, which takes focus back when the last filter goes. */
-  pillRef: RefObject<HTMLButtonElement | null>
 
   /** Replaces the filter with the same `id`. Empty `values` removes it. */
   setFilter: (filter: FilterValue) => void
+
+  /** The "Add filter" button, which takes focus as tags go. */
+  triggerRef: RefObject<HTMLButtonElement | null>
   value: FilterValue[]
 }
 
@@ -134,15 +124,6 @@ interface FilterOption {
   textValue: string
 }
 
-/** Where the filter menu opened, and how it focuses. */
-interface MenuState {
-  anchor: 'empty' | 'more'
-
-  /** Set by the empty pill. The plus button's `MenuTrigger` sets its own. */
-  autoFocus?: MenuProps['autoFocus']
-  isOpen: boolean
-}
-
 const FilterMenuStateContext = createContext<FilterMenuState | null>(null)
 FilterMenuStateContext.displayName = 'FilterMenuStateContext'
 
@@ -150,33 +131,24 @@ interface FilterRowProps {
   collection: FilterCollection
 }
 
-/** The tags and the plus button, built from the `FilterGroup` collection. */
+/** The tags and the "Add filter" button, built from the `FilterGroup` collection. */
 function FilterRow({ collection }: FilterRowProps) {
   const menuProps = useContext(FilterMenuPropsContext)
   if (menuProps == null) throw new Error('FilterRow must be inside a FilterMenu.')
   const { onChange, value } = menuProps
-  const [menu, setMenu] = useState<MenuState>({ anchor: 'more', isOpen: false })
-  const emptyAnchorRef = useRef<HTMLDivElement>(null)
-  const moreRef = useRef<HTMLButtonElement>(null)
-  const pillRef = useRef<HTMLButtonElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
   const filters = useMemo(() => toDefinitions(collection), [collection])
-
-  const openMenu = useCallback((anchor: MenuState['anchor'], autoFocus?: MenuState['autoFocus']) => {
-    setMenu({ anchor, autoFocus, isOpen: true })
-  }, [])
-
-  // Keeps the anchor, so the menu leaves from where it opened.
-  const closeMenu = useCallback(() => {
-    setMenu((current) => ({ ...current, isOpen: false }))
-  }, [])
 
   const state = useMemo<FilterMenuState>(() => {
     const setFilter = (next: FilterValue) => {
-      onChange(next.values.length === 0 ? value.filter((filter) => filter.id !== next.id) : upsertFilter(value, next))
+      const others = value.filter((filter) => filter.id !== next.id)
+      const isApplied = others.length < value.length
+      if (next.values.length === 0) onChange(others)
+      else onChange(isApplied ? value.map((filter) => (filter.id === next.id ? next : filter)) : [...value, next])
     }
 
-    return { closeMenu, emptyAnchorRef, filters, menu, moreRef, openMenu, pillRef, setFilter, value }
-  }, [closeMenu, filters, menu, onChange, openMenu, value])
+    return { filters, setFilter, triggerRef, value }
+  }, [filters, onChange, value])
 
   return (
     <FilterMenuStateContext value={state}>
@@ -187,44 +159,91 @@ function FilterRow({ collection }: FilterRowProps) {
 }
 FilterRow.displayName = 'FilterRow'
 
+/** Lays the content out at its natural width, for `useFitWidth` to measure. */
+const contentStyles = tv({ base: 'flex h-full w-max shrink-0 items-center' })
+
+const addFilterContentStyles = tv({
+  extend: contentStyles,
+  variants: {
+    // Squares the button off at the field height, as `Button`'s `isIcon` does.
+    isIcon: {
+      false: 'px-2.5',
+      true: 'px-1.75',
+    },
+  },
+})
+
+const addFilterButtonStyles = tv({
+  base: [
+    'inline-flex h-(--height-ui-element) shrink-0 items-center',
+    'border-field bg-base rounded-full border border-dashed',
+    // Clips the label as it collapses. Unlike `hidden`, it never scrolls to focus.
+    'overflow-clip',
+    'text-lo-contrast text-sm font-medium',
+    'hover:bg-tint pressed:bg-tint cursor-pointer',
+    '[&_svg]:shrink-0 [:where(&)_svg]:size-4',
+    // transition
+    'ease-out-expo transition-[width] duration-500',
+    'motion-reduce:transition-none',
+  ],
+})
+
+const addFilterLabelStyles = tv({
+  variants: {
+    isIcon: {
+      false: 'ps-1.5 pe-0.5',
+    },
+  },
+})
+
+/** Opens the menu. Collapses to its icon once a filter applies. */
+function AddFilterButton() {
+  const { triggerRef, value } = useFilterMenuState()
+  const contentRef = useRef<HTMLSpanElement>(null)
+  const isCollapsed = value.length > 0
+  useFitWidth({ contentRef, ref: triggerRef })
+
+  return (
+    <RACButton
+      aria-label='Add filter'
+      className={addFilterButtonStyles()}
+      ref={triggerRef}
+    >
+      <span
+        className={addFilterContentStyles({ isIcon: isCollapsed })}
+        ref={contentRef}
+      >
+        <LucidePlus />
+        {/* Fades the label back in, but not on mount. */}
+        <AnimatedText className={addFilterLabelStyles({ isIcon: isCollapsed })}>{isCollapsed ? '' : 'Add filter'}</AnimatedText>
+      </span>
+    </RACButton>
+  )
+}
+AddFilterButton.displayName = 'AddFilterButton'
+
 /** Opens a menu with a submenu of values for each filter. */
 function AddFilterMenu() {
-  const { closeMenu, emptyAnchorRef, filters, menu, moreRef, openMenu, pillRef, value } = useFilterMenuState()
+  const { filters } = useFilterMenuState()
   const [isPicking, setIsPicking] = useState(false)
 
   const onOpenChange = (isOpen: boolean) => {
-    if (isOpen) {
-      openMenu('more')
-      return
-    }
-    closeMenu()
-    setIsPicking(false)
+    if (!isOpen) setIsPicking(false)
   }
 
   const onPicked = () => {
     setIsPicking(true)
   }
 
-  // Lands on whichever of the pill and the plus still shows.
-  const restoreFocus: RestoreFocus = ({ defaultTarget }) => (value.length > 0 ? moreRef : pillRef).current ?? defaultTarget
-
   return (
-    <MenuTrigger
-      isOpen={menu.isOpen}
-      onOpenChange={onOpenChange}
-    >
+    <MenuTrigger onOpenChange={onOpenChange}>
       <AddFilterButton />
       {/* Holds still once people pick, so items stay under the pointer as tags shift. */}
       <Popover
         placement='bottom start'
-        restoreFocus={restoreFocus}
         shouldUpdatePosition={!isPicking}
-        triggerRef={menu.anchor === 'empty' ? emptyAnchorRef : undefined}
       >
-        <Menu
-          aria-label='Filters'
-          autoFocus={menu.autoFocus}
-        >
+        <Menu aria-label='Filters'>
           {filters.map((definition) => (
             <SubmenuTrigger key={definition.id}>
               <MenuItem
@@ -249,331 +268,109 @@ function AddFilterMenu() {
 }
 AddFilterMenu.displayName = 'AddFilterMenu'
 
-type RestoreFocus = Extract<NonNullable<PopoverProps['restoreFocus']>, (details: never) => unknown>
-
-const addFilterButtonStyles = tv({
-  base: [
-    'bg-base inline-flex h-(--height-ui-element) shrink-0 cursor-pointer items-center rounded-full border border-transparent px-1.75',
-    'text-lo-contrast hover:bg-tint pressed:bg-tint',
-    '[&_svg]:shrink-0 [:where(&)_svg]:size-4',
-    // transition
-    'ease-out-expo transition-[opacity,filter,scale,display] transition-discrete duration-750',
-    'entering:starting:scale-50 entering:starting:opacity-0 entering:starting:blur-[1px]',
-    'data-hidden:hidden data-hidden:scale-50 data-hidden:opacity-0 data-hidden:blur-[1px]',
-    'motion-reduce:transition-none',
-  ],
-  variants: {
-    // A menu opened from the empty pill presses this button too; it shouldn't look it.
-    isPressedHidden: {
-      true: 'pressed:bg-base',
-    },
-  },
-})
-
-/** A plus button that hides while the empty pill shows. */
-function AddFilterButton() {
-  const { menu, moreRef, value } = useFilterMenuState()
-  const isHidden = value.length === 0
-  // Fades in each time it shows again, but not on mount.
-  const [hasHidden, setHasHidden] = useState(isHidden)
-
-  if (isHidden && !hasHidden) setHasHidden(true)
-
-  return (
-    <RACButton
-      aria-label='Add filter'
-      className={addFilterButtonStyles({ isPressedHidden: menu.anchor === 'empty' })}
-      data-entering={hasHidden || undefined}
-      data-hidden={isHidden || undefined}
-      // Out of reach while it fades away.
-      inert={isHidden}
-      ref={moreRef}
-    >
-      <LucidePlus />
-    </RACButton>
-  )
-}
-AddFilterButton.displayName = 'AddFilterButton'
-
-/** Stands in for a filter while the tag shows the empty pill. */
-const EMPTY_FILTER: FilterValue = { id: '', values: [] }
-
-interface FilterTagsState {
-  entries: FilterEntry[]
-
-  pillCount: number
-
-  /** True when the pill appears beside tags still leaving, so it grows in. */
-  pillGrowsIn: boolean
-
-  /** The empty pill's key. The first tag takes it, so the pill becomes that tag. */
-  pillKey: string
-}
-
-/** A tag for each applied filter, or the empty pill. Animates them in and out. */
-function FilterTags() {
-  const { value } = useFilterMenuState()
-  const [state, setState] = useState<FilterTagsState>(() => ({
-    entries: value.map(toSettledEntry),
-    pillCount: 0,
-    pillGrowsIn: false,
-    pillKey: toPillKey(0),
-  }))
-  const [renderedValue, setRenderedValue] = useState(value)
-  const exitingKeys = state.entries.flatMap((entry) => (entry.isExiting ? [entry.key] : [])).join()
-
-  if (renderedValue !== value) {
-    setRenderedValue(value)
-    setState(reconcileEntries(state, value))
-  }
-
-  // Drops exiting tags once they take no space. Each new exit restarts the wait.
-  useEffect(() => {
-    if (exitingKeys === '') return
-    const timeout = setTimeout(() => {
-      setState(dropExiting)
-    }, EXIT_MS)
-    return () => {
-      clearTimeout(timeout)
-    }
-  }, [exitingKeys])
-
-  const hasPill = !state.entries.some((entry) => !entry.isExiting)
-  const pill: FilterEntry = { filter: EMPTY_FILTER, growsIn: state.pillGrowsIn, isExiting: false, key: state.pillKey }
-
-  // One array, so the pill and the first tag share a key and an element.
-  return [...state.entries, ...(hasPill ? [pill] : [])].map((entry) => (
-    <FilterTag
-      entry={entry}
-      key={entry.key}
-    />
-  ))
-}
-FilterTags.displayName = 'FilterTags'
-
 interface FilterEntry {
   filter: FilterValue
 
   /** Grows in from nothing on mount, rather than mounting in place. */
   growsIn: boolean
   isExiting: boolean
-  key: string
 }
 
-/** Outlasts every exit transition, so content unmounts once it's gone. */
+/** Outlasts the exit transition, so a tag unmounts once it takes no space. */
 const EXIT_MS = 1000
 
-/** Lays the content out at its natural width, for `useFitWidth` to measure. */
-const contentStyles = tv({ base: 'flex h-full w-max shrink-0 items-center' })
+/** A tag for each applied filter. Animates them in and out. */
+function FilterTags() {
+  const { filters, value } = useFilterMenuState()
+  const [entries, setEntries] = useState(() => value.map((filter): FilterEntry => ({ filter, growsIn: false, isExiting: false })))
+  const [renderedValue, setRenderedValue] = useState(value)
+  const exitingIds = entries.flatMap((entry) => (entry.isExiting ? [entry.filter.id] : [])).join()
 
-/** Fades content in once its tag has swapped with the empty pill. */
-const enterStyles = tv({
-  base: [
-    // transition
-    'ease-out-expo transition-[opacity,filter,scale] duration-750',
-    'in-data-swapped:starting:opacity-0 in-data-swapped:starting:blur-[1px]',
-    'motion-reduce:transition-none',
-  ],
-  variants: {
-    effect: {
-      icon: 'in-data-swapped:starting:scale-50',
-      text: '',
-    },
-  },
-})
+  if (renderedValue !== value) {
+    setRenderedValue(value)
+    setEntries(reconcileEntries(entries, value))
+  }
 
-/** Holds the look a tag left where it stood, and fades it out. */
-const leavingStyles = tv({
-  base: [
-    'pointer-events-none absolute inset-y-0 start-0 flex w-max items-center',
-    'opacity-0 blur-[1px]',
-    // transition
-    'ease-out-expo transition-[opacity,filter] duration-750',
-    'starting:opacity-100 starting:blur-[0px]',
-    'motion-reduce:transition-none',
-  ],
-})
+  // Drops exiting tags once they take no space. Each new exit restarts the wait.
+  useEffect(() => {
+    if (exitingIds === '') return
+    const timeout = setTimeout(() => {
+      setEntries(dropExiting)
+    }, EXIT_MS)
+    return () => {
+      clearTimeout(timeout)
+    }
+  }, [exitingIds])
+
+  // A tag mounts with its element, so `useFitWidth` measures it on mount.
+  return entries.map((entry) => {
+    const definition = filters.find((candidate) => candidate.id === entry.filter.id)
+    return definition == null ? null : (
+      <FilterTag
+        definition={definition}
+        entry={entry}
+        key={entry.filter.id}
+      />
+    )
+  })
+}
+FilterTags.displayName = 'FilterTags'
 
 const filterTagStyles = tv({
   base: [
-    'relative inline-flex h-(--height-ui-element) shrink-0 items-center',
+    'inline-flex h-(--height-ui-element) shrink-0 items-center',
     'border-field rounded-full border',
     // Clips inside the rounded border. Unlike `hidden`, it never scrolls to focus.
     'overflow-clip',
     'text-lo-contrast text-sm font-medium',
     // transition
-    'ease-out-expo transition-[width,margin-inline-end,opacity,filter,background-color] duration-500',
+    'ease-out-expo transition-[width,margin-inline-end,opacity,filter] duration-500',
     'entering:starting:opacity-0 entering:starting:blur-[1px]',
     'exiting:opacity-0 exiting:blur-[1px]',
     'motion-reduce:transition-none',
   ],
-  variants: {
-    isEmpty: {
-      true: 'bg-base border-dashed',
-    },
-  },
 })
 
 interface FilterTagProps {
+  definition: FilterDefinition
   entry: FilterEntry
 }
 
-interface TagLook {
-  filter: FilterValue
-
-  /** True once the tag has swapped with the empty pill. */
-  isSwappedIn: boolean
-
-  /** The look the tag left, fading where it stood. */
-  leaving: FilterValue | null
-}
-
-/** Shows an applied filter, or the empty pill, as a tag. */
-function FilterTag({ entry }: FilterTagProps) {
-  const { emptyAnchorRef, filters, pillRef } = useFilterMenuState()
+/** Shows an applied filter as a tag. */
+function FilterTag({ definition, entry }: FilterTagProps) {
   const { filter, growsIn, isExiting } = entry
-  const isEmpty = filter === EMPTY_FILTER
   const tagRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLSpanElement>(null)
-  const [look, setLook] = useState<TagLook>({ filter, isSwappedIn: false, leaving: null })
   useFitWidth({ contentRef, growsIn, isCollapsed: isExiting, ref: tagRef })
-  const definition = filters.find((candidate) => candidate.id === filter.id)
-
-  if (look.filter !== filter) {
-    const isSwap = (look.filter === EMPTY_FILTER) !== isEmpty
-    setLook(isSwap ? { filter, isSwappedIn: true, leaving: look.filter } : { ...look, filter })
-  }
-
-  // Keeps the menu's anchor on this element after the pill turns into a tag.
-  const setTagRef = useCallback(
-    (element: HTMLDivElement | null) => {
-      tagRef.current = element
-      if (isEmpty && element != null) emptyAnchorRef.current = element
-    },
-    [emptyAnchorRef, isEmpty]
-  )
-
-  // Removing the last filter unmounts the focused remove button, so focus the pill.
-  useLayoutEffect(() => {
-    if (isEmpty && look.isSwappedIn && (document.activeElement == null || document.activeElement === document.body))
-      pillRef.current?.focus()
-  }, [isEmpty, look.isSwappedIn, pillRef])
-
-  useEffect(() => {
-    if (look.leaving == null) return
-    const timeout = setTimeout(() => {
-      setLook((current) => ({ ...current, leaving: null }))
-    }, EXIT_MS)
-    return () => {
-      clearTimeout(timeout)
-    }
-  }, [look.leaving])
-
-  if (!isEmpty && definition == null) return null
 
   return (
     <div
       aria-hidden={isExiting || undefined}
-      aria-label={definition == null ? undefined : `${definition.label} filter`}
-      className={filterTagStyles({ isEmpty })}
+      aria-label={`${definition.label} filter`}
+      className={filterTagStyles()}
       data-entering={growsIn || undefined}
       data-exiting={isExiting || undefined}
       inert={isExiting}
-      ref={setTagRef}
-      role={isEmpty ? undefined : 'group'}
+      ref={tagRef}
+      role='group'
     >
       <span
         className={contentStyles()}
-        data-swapped={look.isSwappedIn || undefined}
         ref={contentRef}
       >
-        <FilterTagContent
+        <FilterTagValue
+          definition={definition}
           filter={filter}
-          pillRef={pillRef}
+        />
+        <FilterTagRemove
+          definition={definition}
+          filter={filter}
         />
       </span>
-      {look.leaving == null ? null : (
-        <span
-          aria-hidden
-          className={leavingStyles()}
-          inert
-        >
-          <FilterTagContent filter={look.leaving} />
-        </span>
-      )}
     </div>
   )
 }
 FilterTag.displayName = 'FilterTag'
-
-interface FilterTagContentProps {
-  filter: FilterValue
-  pillRef?: RefObject<HTMLButtonElement | null>
-}
-
-/** The empty pill's button, or the filter's value and remove buttons. */
-function FilterTagContent({ filter, pillRef }: FilterTagContentProps) {
-  const { filters } = useFilterMenuState()
-  const definition = filters.find((candidate) => candidate.id === filter.id)
-
-  if (filter === EMPTY_FILTER) return <EmptyPillButton ref={pillRef} />
-  if (definition == null) return null
-
-  return (
-    <>
-      <FilterTagValue
-        definition={definition}
-        filter={filter}
-      />
-      <FilterTagRemove
-        definition={definition}
-        filter={filter}
-      />
-    </>
-  )
-}
-FilterTagContent.displayName = 'FilterTagContent'
-
-const emptyPillButtonStyles = tv({
-  base: [
-    'inline-flex h-full items-center rounded-full ps-2.5 pe-3',
-    'cursor-pointer',
-    // Insets the focus ring, which the tag would clip.
-    '-outline-offset-2',
-    'hover:bg-tint pressed:bg-tint transition-colors',
-    '[&_svg]:shrink-0 [:where(&)_svg]:size-4',
-  ],
-})
-
-interface EmptyPillButtonProps {
-  ref?: RefObject<HTMLButtonElement | null>
-}
-
-/** Opens the filter menu while no filter applies. */
-function EmptyPillButton({ ref }: EmptyPillButtonProps) {
-  const { menu, openMenu } = useFilterMenuState()
-
-  // From the keyboard, focuses the first item, as `MenuTrigger` does.
-  const onPress = (event: RACPressEvent) => {
-    openMenu('empty', event.pointerType === 'keyboard' || event.pointerType === 'virtual' ? 'first' : true)
-  }
-
-  return (
-    <RACButton
-      aria-expanded={menu.isOpen && menu.anchor === 'empty'}
-      aria-haspopup='menu'
-      className={emptyPillButtonStyles()}
-      onPress={onPress}
-      ref={ref}
-    >
-      <span className={enterStyles({ className: 'flex', effect: 'icon' })}>
-        <LucidePlus />
-      </span>
-      <span className={enterStyles({ className: 'ps-1.5', effect: 'text' })}>Add filter</span>
-    </RACButton>
-  )
-}
-EmptyPillButton.displayName = 'EmptyPillButton'
 
 interface FilterTagPartProps {
   definition: FilterDefinition
@@ -597,10 +394,8 @@ function FilterTagValue({ definition, filter }: FilterTagPartProps) {
   return (
     <MenuTrigger>
       <RACButton className={filterTagValueStyles()}>
-        {definition.icon == null ? null : <span className={enterStyles({ className: 'flex', effect: 'icon' })}>{definition.icon}</span>}
-        <span className={enterStyles({ effect: 'text' })}>
-          <AnimatedText>{describeFilter(definition, filter)}</AnimatedText>
-        </span>
+        {definition.icon}
+        <AnimatedText>{describeFilter(definition, filter)}</AnimatedText>
       </RACButton>
       <Popover placement='bottom start'>
         <FilterValuesMenu definition={definition} />
@@ -623,11 +418,11 @@ const filterTagRemoveStyles = tv({
 
 /** Removes the filter. */
 function FilterTagRemove({ definition, filter }: FilterTagPartProps) {
-  const { moreRef, setFilter, value } = useFilterMenuState()
+  const { setFilter, triggerRef } = useFilterMenuState()
 
   const onPress = () => {
-    // The tag goes inert, so move focus first. The last tag turns into the pill.
-    if (value.length > 1) moreRef.current?.focus()
+    // The tag goes inert, so move focus first.
+    triggerRef.current?.focus()
     setFilter({ id: filter.id, values: [] })
   }
 
@@ -637,9 +432,7 @@ function FilterTagRemove({ definition, filter }: FilterTagPartProps) {
       className={filterTagRemoveStyles()}
       onPress={onPress}
     >
-      <span className={enterStyles({ className: 'flex', effect: 'icon' })}>
-        <LucideX />
-      </span>
+      <LucideX />
     </RACButton>
   )
 }
@@ -685,50 +478,25 @@ function describeFilter(definition: FilterDefinition, filter: FilterValue) {
     .join(', ')
 }
 
-function dropExiting(state: FilterTagsState): FilterTagsState {
-  return { ...state, entries: state.entries.filter((entry) => !entry.isExiting) }
+function dropExiting(entries: FilterEntry[]) {
+  return entries.filter((entry) => !entry.isExiting)
 }
 
-/**
- * Marks filters gone from `value` as exiting and appends new ones.
- * @remarks The pill hands its key to the first tag, and the last tag hands it back.
- */
-function reconcileEntries(state: FilterTagsState, value: FilterValue[]): FilterTagsState {
+/** Marks filters gone from `value` as exiting, and appends new ones to grow in. */
+function reconcileEntries(entries: FilterEntry[], value: FilterValue[]): FilterEntry[] {
   const byId = new Map(value.map((filter) => [filter.id, filter]))
-  const liveCount = state.entries.filter((entry) => !entry.isExiting).length
-  // The last tag turns back into the pill, so it leaves without exiting.
-  const turnsIntoPill = value.length === 0 && liveCount === 1
-  let { pillCount, pillKey } = state
-  let canTakePill = liveCount === 0
 
-  const kept = state.entries.flatMap((entry): FilterEntry[] => {
+  const kept = entries.map((entry): FilterEntry => {
     const filter = byId.get(entry.filter.id)
-    if (filter == null) {
-      if (entry.isExiting) return [entry]
-      if (!turnsIntoPill) return [{ ...entry, isExiting: true }]
-      pillKey = entry.key
-      return []
-    }
-    return [filter === entry.filter && !entry.isExiting ? entry : { ...entry, filter, isExiting: false }]
+    if (filter == null) return entry.isExiting ? entry : { ...entry, isExiting: true }
+    return filter === entry.filter && !entry.isExiting ? entry : { ...entry, filter, isExiting: false }
   })
 
   const added = value
-    .filter((filter) => !state.entries.some((entry) => entry.filter.id === filter.id))
-    .map((filter): FilterEntry => {
-      if (!canTakePill) return { filter, growsIn: true, isExiting: false, key: filter.id }
-      canTakePill = false
-      const key = pillKey
-      pillCount += 1
-      pillKey = toPillKey(pillCount)
-      return { filter, growsIn: false, isExiting: false, key }
-    })
+    .filter((filter) => !entries.some((entry) => entry.filter.id === filter.id))
+    .map((filter): FilterEntry => ({ filter, growsIn: true, isExiting: false }))
 
-  return {
-    entries: [...kept, ...added],
-    pillCount,
-    pillGrowsIn: value.length === 0 && !turnsIntoPill && liveCount > 0,
-    pillKey,
-  }
+  return [...kept, ...added]
 }
 
 function renderFilterOption(option: FilterOption) {
@@ -770,21 +538,6 @@ function toOption(item: FilterNode): FilterOption {
     id: String(item.key),
     textValue: item.textValue,
   }
-}
-
-/** Keys the empty pill apart from any filter `id`. */
-function toPillKey(count: number) {
-  return `filter-menu:pill:${String(count)}`
-}
-
-function toSettledEntry(filter: FilterValue): FilterEntry {
-  return { filter, growsIn: false, isExiting: false, key: filter.id }
-}
-
-/** Replaces the filter with the same `id`, or appends it. */
-function upsertFilter(value: FilterValue[], next: FilterValue) {
-  const isApplied = value.some((filter) => filter.id === next.id)
-  return isApplied ? value.map((filter) => (filter.id === next.id ? next : filter)) : [...value, next]
 }
 
 function useFilterMenuState() {

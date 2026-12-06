@@ -128,7 +128,7 @@ test('the remove button removes the filter', async () => {
   })
 })
 
-test('the keyboard opens the empty pill menu on its first item', async () => {
+test('the keyboard opens the menu on its first item', async () => {
   render(<Filters />)
 
   screen.getByRole('button', { name: 'Add filter' }).focus()
@@ -147,7 +147,7 @@ test('the keyboard opens the empty pill menu on its first item', async () => {
   })
 })
 
-test('closing a menu opened from the empty pill focuses the plus button', async () => {
+test('closing the menu focuses the Add filter button', async () => {
   render(<Filters />)
 
   await pick('Status', 'Open')
@@ -159,7 +159,7 @@ test('closing a menu opened from the empty pill focuses the plus button', async 
   })
 })
 
-test('removing a filter from the keyboard focuses the plus button', async () => {
+test('removing a filter from the keyboard focuses the Add filter button', async () => {
   render(<Filters defaultValue={[OPEN_FILTER, HIGH_FILTER]} />)
 
   screen.getByRole('button', { name: 'Remove Status filter' }).focus()
@@ -170,19 +170,7 @@ test('removing a filter from the keyboard focuses the plus button', async () => 
   })
 })
 
-test('removing the last filter focuses the empty pill', async () => {
-  render(<Filters defaultValue={[OPEN_FILTER]} />)
-
-  await userEvent.click(screen.getByRole('button', { name: 'Remove Status filter' }))
-
-  // The plus fades out inert, so the focused "Add filter" is the pill.
-  await waitFor(() => {
-    expect(document.activeElement).toHaveAccessibleName('Add filter')
-  })
-  expect(document.activeElement?.closest('[inert]')).toBeNull()
-})
-
-test('resetting the value removes every tag and brings the pill back', async () => {
+test('resetting the value removes every tag', async () => {
   render(<Filters defaultValue={[OPEN_FILTER, HIGH_FILTER]} />)
 
   await userEvent.click(screen.getByRole('button', { name: 'Clear' }))
@@ -195,7 +183,6 @@ test('resetting the value removes every tag and brings the pill back', async () 
     },
     { timeout: 2000 }
   )
-  expect(screen.getAllByRole('button', { name: 'Add filter' })).toHaveLength(1)
 })
 
 test('re-adding a filter while its tag leaves keeps one tag', async () => {
