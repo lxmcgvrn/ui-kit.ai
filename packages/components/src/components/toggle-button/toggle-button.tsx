@@ -8,7 +8,7 @@ import { tv } from 'tailwind-variants'
 
 import type { ToggleButtonVariant } from '../toggle-button-group/toggle-button-group'
 
-import { renderSlot, Slot, type SlotNode } from '../lib/types/slotted-node'
+import { getIconSideProps, renderSlot, Slot, type SlotNode } from '../lib/types/slotted-node'
 import { ToggleGroupStyleContext } from '../toggle-button-group/toggle-button-group'
 
 /** Matches `Button`, with the resting look reserved for the unselected state. */
@@ -22,8 +22,8 @@ const toggleButtonStyles = tv({
     'cursor-pointer',
     'transition-colors',
     'px-4 py-2',
-    '[&:has([data-slot=slot-left])]:pl-3',
-    '[&:has([data-slot=slot-right])]:pr-3',
+    // Keeps an icon as far from the side as from the top and bottom.
+    'data-icon-left:pl-2 data-icon-right:pr-2',
     '[&_svg]:shrink-0 [:where(&)_svg]:size-4',
     'disabled:cursor-not-allowed',
     'disabled:opacity-50',
@@ -123,6 +123,7 @@ export function ToggleButton({ intent, isIcon = false, ref, slotLeft, slotRight,
           className
         )
       )}
+      {...getIconSideProps({ children: props.children, slotLeft, slotRight })}
       ref={ref}
     >
       {composeRenderProps(props.children, (children) => (

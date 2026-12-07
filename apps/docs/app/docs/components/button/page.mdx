@@ -71,6 +71,12 @@ the right padding to maintain visual balance.
   <ButtonSlotRight />
 </ComponentPreview>
 
+<Callout type='warn'>
+  An icon passed as a child, before or after the label, gets the same padding. This works, but prefer the slot props. The button guesses
+  from its children: it treats any element at either end of a text label as an icon, and can't see one beside a label wrapped in an element
+  or a render function.
+</Callout>
+
 ## Props
 
 <PropsTable

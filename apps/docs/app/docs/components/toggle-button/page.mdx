@@ -44,6 +44,9 @@ Set `isIcon` for a square button, and `slotLeft` / `slotRight` to sit an icon be
 
 <Callout type='warn'>Set an `aria-label` to give the button an accessible name when you do this.</Callout>
 
+An icon passed as a child beside the label gets the same padding as a slot, but prefer the slot
+props: the button only guesses at icons among its children.
+
 <ComponentPreview name='toggle-button/icon'>
   <ToggleButtonIcon />
 </ComponentPreview>

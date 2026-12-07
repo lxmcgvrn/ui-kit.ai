@@ -26,10 +26,7 @@ export function TransactionsRoute() {
           >
             <EllipsisIcon />
           </Button>
-          <Button>
-            <PlusIcon />
-            New
-          </Button>
+          <Button slotLeft={<PlusIcon />}>New</Button>
         </div>
       </div>
       <TransactionsTable />

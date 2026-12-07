@@ -5,7 +5,7 @@ import { composeRenderProps, Button as RACButton, Link as RACLink } from 'react-
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
-import { renderSlot, type SlotNode } from '../lib/types/slotted-node'
+import { getIconSideProps, renderSlot, type SlotNode } from '../lib/types/slotted-node'
 import { Loader } from '../loader/loader'
 
 const buttonStyle = tv({
@@ -18,8 +18,8 @@ const buttonStyle = tv({
     'cursor-pointer',
     'transition-colors',
     'px-4 py-2',
-    '[&:has([data-slot=slot-left])]:pl-3',
-    '[&:has([data-slot=slot-right])]:pr-3',
+    // Keeps an icon as far from the side as from the top and bottom.
+    'data-icon-left:pl-2 data-icon-right:pr-2',
     '[&_svg]:shrink-0 [:where(&)_svg]:size-4',
     'disabled:cursor-not-allowed',
     'disabled:opacity-50',
@@ -99,6 +99,7 @@ export function Button({ intent, isIcon = false, isPending, ref, slotLeft, slotR
           className
         )
       )}
+      {...getIconSideProps({ children: props.children, slotLeft, slotRight })}
       isPending={isPending}
       ref={ref}
     >
@@ -136,6 +137,7 @@ export const LinkButton = ({ intent, isIcon, ref, slotLeft, slotRight, variant, 
           className
         )
       )}
+      {...getIconSideProps({ children: props.children, slotLeft, slotRight })}
       ref={ref}
     >
       {(renderProps) => (

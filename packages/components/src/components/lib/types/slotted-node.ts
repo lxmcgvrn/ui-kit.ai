@@ -1,6 +1,6 @@
-import type { HTMLAttributes, ReactElement } from 'react'
+import type { HTMLAttributes, ReactElement, ReactNode } from 'react'
 
-import { cloneElement } from 'react'
+import { Children, cloneElement, isValidElement } from 'react'
 import { twMerge } from 'tailwind-merge'
 
 export enum Slot {
@@ -12,6 +12,26 @@ export type SlotNode = ReactElement<SlotNodeProps>
 
 export type SlotNodeProps = HTMLAttributes<HTMLElement> & Record<`data-${string}`, unknown>
 
+interface IconSideOptions {
+  children: unknown
+  slotLeft?: SlotNode
+  slotRight?: SlotNode
+}
+
+/**
+ * Marks each side holding an icon: a slot, or an element beside text.
+ * @remarks Style the sides with `data-icon-left:` and `data-icon-right:`.
+ */
+export function getIconSideProps({ children, slotLeft, slotRight }: IconSideOptions) {
+  const nodes = typeof children === 'function' ? [] : Children.toArray(children as ReactNode)
+  const hasText = nodes.some(isText)
+
+  return {
+    'data-icon-left': slotLeft != null || (hasText && isValidElement(nodes[0])) || undefined,
+    'data-icon-right': slotRight != null || (hasText && isValidElement(nodes.at(-1))) || undefined,
+  }
+}
+
 export function renderSlot(node: SlotNode | undefined, props: SlotNodeProps) {
   if (!node) return null
 
@@ -21,4 +41,8 @@ export function renderSlot(node: SlotNode | undefined, props: SlotNodeProps) {
     ...slotProps,
     className: twMerge(slotClassName, node.props.className),
   })
+}
+
+function isText(node: unknown) {
+  return typeof node === 'string' || typeof node === 'number'
 }
