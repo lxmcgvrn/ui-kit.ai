@@ -1,6 +1,14 @@
 import type { Currency, TransactionDirection } from '~/types/api'
 
-const dateTime = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short' })
+/** Day first, with a 24-hour time: "07/12/26, 14:05". */
+const dateTime = new Intl.DateTimeFormat('en-GB', {
+  day: '2-digit',
+  hour: '2-digit',
+  hourCycle: 'h23',
+  minute: '2-digit',
+  month: '2-digit',
+  year: '2-digit',
+})
 
 export function formatDateTime(iso: string) {
   return dateTime.format(new Date(iso))
