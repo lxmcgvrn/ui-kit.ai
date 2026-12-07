@@ -127,7 +127,7 @@ export function ScrollArea({ children, orientation = 'vertical', ref, showShims 
         {/* Sticky and zero-sized, so it follows the viewport without taking up space. */}
         <div
           aria-hidden
-          className='pointer-events-none sticky start-0 top-0 z-10 h-0 w-0 [--shim-color:var(--bg,var(--theme-default-bg-base))]
+          className='pointer-events-none sticky start-0 top-0 z-10 h-0 w-0 [--shim-color:var(--bg,var(--surface-1))]
             [--shim-size:var(--scroll-area-shim-size,2rem)]'
         >
           {/* Steps back over the area's padding, then down past any sticky header. */}

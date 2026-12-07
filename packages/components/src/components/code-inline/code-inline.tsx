@@ -21,7 +21,7 @@ export function CodeInline({ children, className, language }: CodeInlineProps) {
 
   return (
     <code
-      className={twMerge('bg-tint text-hi-contrast rounded-sm px-1 py-0.5', className)}
+      className={twMerge('bg-tint-1 text-accent-12 rounded-sm px-1 py-0.5', className)}
       dir='ltr'
     >
       {typeof children === 'string' ? joinLines(lines) : children}

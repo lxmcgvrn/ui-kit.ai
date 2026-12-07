@@ -24,7 +24,7 @@ export function RangeCalendar<T extends RACDateValue = RACDateValue>({
   return (
     <RACRangeCalendar<T>
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge('group text-hi-contrast w-fit', className))}
+      className={composeRenderProps(props.className, (className) => twMerge('group text-accent-12 w-fit', className))}
       ref={ref}
     >
       {children}

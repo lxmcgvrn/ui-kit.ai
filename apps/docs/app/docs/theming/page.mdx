@@ -1,152 +1,202 @@
 ---
 title: Theming
-description: A design-token based theming system, with a live editor built into the site.
+description: Color scales, an accent that intents recolor, four stacked surfaces, and a theme you can replace.
 ---
 
-@ui-kit.ai uses a **design token** based theming system to provide a consistent look and feel
-across components. The theme is customizable, allowing you to adjust colors to match your brand
-or personal preferences.
+import ThemingSurfaces from '@ui-kit.ai/examples/theming/surfaces'
 
-The theme is implemented in Tailwind using custom CSS variables. This enables powerful extra
-functionality, like the **intent API**.
+Components paint from color scales. `@ui-kit.ai/components/style.css` registers each scale with
+Tailwind and holds no color values. A **theme** is a stylesheet that sets the scales as CSS
+variables on `:root`.
 
-## Theme editor
+## The default theme
 
-The theme editor lives in the site nav — the palette button, on every page. Pick a preset or mix
-your own seed colors, turn the style knobs, and the entire site re-themes as you type. Your
-theme is kept in this browser until you reset it, and **Copy CSS** hands you a stylesheet that
-overrides the one shipped in `@ui-kit.ai/components/style.css`.
+The library's own theme is a second, opt-in file. Import it after the stylesheet:
 
-<ButtonThemeEditor />
-
-Generate the same CSS at build time with the `@ui-kit.ai/theme` API:
-
-```ts title="generate-theme.ts"
-import { themeCss } from '@ui-kit.ai/theme'
-
-const css = themeCss({
-  colors: {
-    default: '#3E63DD',
-    error: '#E54666',
-    info: '#3E63DD',
-    success: '#29A383',
-    warning: '#FFC53D',
-  },
-  depth: 'some',
-  radius: 'some',
-  saturation: 'some',
-})
+```css title="global.css"
+@import 'tailwindcss';
+@import '@ui-kit.ai/components/style.css';
+@import '@ui-kit.ai/components/theme.css';
 ```
 
-## Depth
+It fills the scales from [Radix Colors](https://www.radix-ui.com/colors): **sand** for
+`neutral`, and red, amber, grass and blue for `red`, `amber`, `green` and `blue`. Leave the
+import out, and the components render without color until you set the variables yourself.
 
-`depth` sets how far interactive surfaces lift off the page. It is optional, and
-defaults to `some`.
+## Scales
 
-| Depth  | Look                                                          |
-| ------ | ------------------------------------------------------------- |
-| `none` | Flat: small elements drop their shadow. Overlays keep theirs. |
-| `some` | The default — a soft shadow under buttons, fields and cards.  |
-| `lots` | Adds a lit top edge and a soft gradient to every accent fill. |
+A scale is twelve steps of one hue, from `1`, the faintest, to `12`, the strongest. Each scale
+also has twelve alpha steps, `a1` to `a12`: the same colors as translucent values, so they
+tint whatever sits behind them.
 
-## Radius
+| Scale     | Variables                               | Default     |
+| --------- | --------------------------------------- | ----------- |
+| `neutral` | `--neutral-1` to `-12`, `-a1` to `-a12` | Radix sand  |
+| `red`     | `--red-1` to `-12`, `-a1` to `-a12`     | Radix red   |
+| `amber`   | `--amber-1` to `-12`, `-a1` to `-a12`   | Radix amber |
+| `green`   | `--green-1` to `-12`, `-a1` to `-a12`   | Radix grass |
+| `blue`    | `--blue-1` to `-12`, `-a1` to `-a12`    | Radix blue  |
 
-`radius` sets how far corners round, by the scale of the thing wearing them. Turning it up
-pills the controls and leaves the surfaces around them in proportion. It is optional, and
-defaults to `some`.
+Every step is a Tailwind color, so every color utility takes it: `text-neutral-11`,
+`border-neutral-a4`, `fill-red-9`, `ring-blue-8`, `from-amber-a3`, and each with an opacity
+modifier.
 
-| Radius | Look                                                         |
-| ------ | ------------------------------------------------------------ |
-| `none` | Square: every step collapses to zero.                        |
-| `some` | The default — Tailwind's own scale, from `xs` through `4xl`. |
-| `lots` | Buttons and fields go pill; cards and dialogs round a shade. |
+Steps have jobs. Radix designs each one for a role, and the components stay close to that, with
+two departures: borders run fainter, and solids sit at the far end of the scale.
 
-## Saturation
+| Steps | Radix designs them for | The components use them for                                               |
+| ----- | ---------------------- | ------------------------------------------------------------------------- |
+| 1–2   | Backgrounds            | Surfaces, and the text on a solid (`1`).                                  |
+| 3–5   | Interactive fills      | The tints: a resting fill, its hover, and pressed or selected.            |
+| 6–8   | Borders                | Fainter steps: `a4` for a separator, `a5` for a control, `a6` on hover.   |
+| 9–10  | Solids                 | Placeholder and disabled text (`10`). Solids use `12` instead.            |
+| 11–12 | Text                   | `11` for body text and labels, `12` for headings, values and solid fills. |
 
-`saturation` sets how much of the seed color bleeds into the backgrounds, borders and body
-text derived from it. Accent fills and tints keep the seed as mixed. It is optional, and
-defaults to `some`.
+Borders use the alpha steps, so one value sits well on any surface. Fills use the
+[tints](#tints): opaque steps, picked by the surface underneath. A filled element rests on
+`bg-tint-1` and deepens to `bg-tint-2` on hover. A clear one, such as a table row or a tertiary
+button, takes `bg-tint-1` on hover and `bg-tint-2` when pressed or selected. Reach for the next
+step before an opacity modifier: `bg-neutral-a3`, not `bg-neutral-a2/50`.
 
-| Saturation | Look                                                      |
-| ---------- | --------------------------------------------------------- |
-| `none`     | Near-grey surfaces, with a hint of the seed left in them. |
-| `some`     | The default — surfaces carry a clear tint of the seed.    |
-| `lots`     | Surfaces and body text lean hard into the seed's hue.     |
+## Accent and intents
 
-## Intent API
+There is a sixth scale, `accent`, and it is the one components paint with. By default each
+`--accent-*` variable points at the matching `--neutral-*` step, so the library is monochrome.
 
-The intent API allows using color to communicate semantic meaning in the UI. All colors may be
-overridden using the intent API, though it is recommended to use this feature sparingly to
-preserve meaning.
+An intent class points accent at another scale, for the element and everything inside it:
 
-Most components accept an `intent` prop, which swaps the `--theme-default-*` tokens for the
-tokens of the given intent:
+| Class     | Accent becomes |
+| --------- | -------------- |
+| `error`   | `red`          |
+| `warning` | `amber`        |
+| `success` | `green`        |
+| `info`    | `blue`         |
 
-| Intent      | Usage                                                |
-| ----------- | ---------------------------------------------------- |
-| `undefined` | The default, neutral palette.                        |
-| `info`      | Informational, non-blocking messaging.               |
-| `success`   | Confirmation that an action succeeded.               |
-| `warning`   | Something needs attention, but is not yet a failure. |
-| `error`     | A failure, or a destructive action.                  |
+```tsx
+<div className='warning bg-tint-1 border-accent-a4 text-accent-11 rounded-lg border p-3'>The export skips 14 archived invoices.</div>
+```
 
-## Background color
-
-The available background colors are an intentionally limited set of colors focusing on the
-following use cases:
-
-- **Backgrounds**: Page backgrounds, and raised elements.
-- **Tints**: Used primarily for communicating selection state within menus & lists.
-- **Accent**: Used for emphasis, primarily on buttons and other interactive elements.
-
-| Token                              | Utility            |
-| ---------------------------------- | ------------------ |
-| `--theme-default-bg-base`          | `bg-base`          |
-| `--theme-default-bg-base-raised`   | `bg-base-raised`   |
-| `--theme-default-bg-tint`          | `bg-tint`          |
-| `--theme-default-bg-primary`       | `bg-primary`       |
-| `--theme-default-bg-primary-hover` | `bg-primary-hover` |
-
-## Text
-
-The available text colors are also quite limited:
-
-- **Accent**: Engineered to have a suitable contrast ratio against the accent background color.
-- **Placeholder**: Suitable for placeholders in form fields.
-- **Lo contrast**: Used for secondary text, such as descriptions and labels.
-- **Hi contrast**: Used for primary text, such as headings and body text.
-
-| Token                              | Utility            |
-| ---------------------------------- | ------------------ |
-| `--theme-default-text-hi-contrast` | `text-hi-contrast` |
-| `--theme-default-text-lo-contrast` | `text-lo-contrast` |
-| `--theme-default-text-placeholder` | `text-placeholder` |
-| `--theme-default-text-accent`      | `text-accent`      |
-
-## Border
-
-The available border colors are also quite limited:
-
-- **Default**: Used for subtle borders, such as in cards and panels.
-- **Field**: Used for form field borders.
-- **Field hover**: The hover state of a form field border.
-
-| Token                                | Utility              |
-| ------------------------------------ | -------------------- |
-| `--theme-default-border-default`     | `border-default`     |
-| `--theme-default-border-field`       | `border-field`       |
-| `--theme-default-border-field-hover` | `border-field-hover` |
+Most components take the class from an `intent` prop. In your own markup, paint with `accent-*`
+where the color should follow an intent, and with `neutral-*` where it must not. Placeholder
+text, the focus ring and text selection are neutral for that reason.
 
 ## Surfaces
 
-The `bg-*`, `text-*` and `border-*` utilities each paint one property. An interactive accent
-fill needs several of them at once, plus whatever the current `depth` adds, so it gets a single
-utility instead:
+Four opaque surfaces stack from the page toward the reader. They are the one set of colors
+with names of their own, because the step each one needs differs between modes. Each level is
+lighter than the one behind it, in light mode and in dark mode, so depth reads the same way in
+both.
 
-`surface-primary` paints the accent fill, its gradient, `text-accent`, the letterpress and the
-depth shadows, and moves through its hover and pressed states off React Aria's `data-hovered`
-and `data-pressed` attributes.
+| Utility        | What it is                                             | Light  | Dark   |
+| -------------- | ------------------------------------------------------ | ------ | ------ |
+| `bg-surface-1` | The page, an app shell, a sidebar.                     | sand 3 | sand 1 |
+| `bg-surface-2` | A card, a main panel, a drawer.                        | sand 2 | sand 2 |
+| `bg-surface-3` | A surface inside a card: a code block, an inset panel. | sand 1 | sand 3 |
+| `bg-surface-4` | An overlay: a popover, a menu, a dialog.               | white  | sand 4 |
 
-`Button`, `Tag` and `Checkbox` are built on it, and it follows the intent API like every other
-utility. Reach for the plain `bg-primary` when you want the color alone — a swatch, say — and
-`surface-primary` when the element is something the user presses.
+Pick a surface by counting what sits behind it, and step up one level each time you nest. A
+drawer is `surface-2`, so a panel inside it is `surface-3`. Surfaces stay neutral inside an
+intent.
+
+Shadows carry part of the lift. The shadow scale (`shadow-xs` to `shadow-2xl`) is fixed, and
+takes its tint from `--shadow-color`. That variable's alpha sets how strong the shadows are.
+
+## Tints
+
+A control can sit on any surface: a field on a card, a menu row on an overlay. Its
+tints are one and two scale steps away from the surface it sits on: darker in light
+mode, lighter in dark mode. Each `bg-surface-*` marks its level, and the tint picks its step
+from that.
+
+The same controls on each surface: a field, a list with a selected row, a button and a tag. Hover
+them to see the second step. The last row is destructive, so its tints come from red.
+
+<ComponentPreview name='theming/surfaces'>
+  <ThemingSurfaces />
+</ComponentPreview>
+
+| Utility     | Used for                                                                                |
+| ----------- | --------------------------------------------------------------------------------------- |
+| `bg-tint-1` | A filled control at rest. A clear one's hover, keyboard focus or drop target.           |
+| `bg-tint-2` | A filled control's hover. A clear one's pressed or selected state, or the current page. |
+
+Every subtle fill in the library uses them: buttons, tags, fields, checkboxes and list rows,
+and quiet fills such as an `Alert` or `CodeInline`. A filled control rests on `bg-tint-1` and
+deepens to `bg-tint-2` on hover. Inside an intent, the tints use the same steps of its scale:
+a destructive menu item hovers on red, one step off the surface like any other item.
+
+```tsx
+<nav className='bg-surface-1'>
+  <a className='hover:bg-tint-1 aria-[current=page]:bg-tint-2'>Cash forecast</a>
+</nav>
+```
+
+## Solids
+
+A solid fill is `bg-accent-12` under `text-accent-1`. There is no separate brand color. Step 12
+is the darkest neutral in light mode and the lightest in dark mode, so a primary button inverts
+with the mode. Inside an intent the same pair gives a deep fill of that hue: an error button is
+`red-12` with `red-1` text.
+
+The `solid` utility bundles the pair with a small shadow and its states: `bg-accent-12/90` on
+hover, back to `accent-12` when pressed. `Button`, `Tag`, `Checkbox`, `RadioGroup` and `Switch`
+use it. Use `bg-accent-12` alone for something nobody presses, such as a progress fill.
+
+## The `--bg` variable
+
+Every `bg-*` color utility also sets `--bg` to the color it paints. Children inherit it, so
+they can match the surface they sit on without knowing which one it is. `ScrollArea` fades its
+edges into `--bg`, and a sticky `Table` header paints itself with it.
+
+```tsx
+<div className='bg-surface-2'>
+  <header className='sticky top-0 bg-(--bg)'>Unreconciled entries</header>
+</div>
+```
+
+## Light and dark
+
+Every value in the default theme is a `light-dark()` pair, which follows `color-scheme`. Set
+`color-scheme: light dark` to follow the system, or pin it from your own toggle as
+[Installation](/docs/installation#light--dark-mode) shows.
+
+## Injecting your own scales
+
+A scale is twenty-four variables, and any palette can fill them. To change part of the default
+theme, import it and set a scale after it. This swaps the neutrals for olive:
+
+```css title="theme.css"
+:root {
+  --neutral-1: light-dark(#fcfdfc, #111210);
+  --neutral-2: light-dark(#f8faf8, #181917);
+  --neutral-3: light-dark(#eff1ef, #212220);
+  --neutral-4: light-dark(#e7e9e7, #282a27);
+  --neutral-5: light-dark(#dfe2df, #2f312e);
+  --neutral-6: light-dark(#d7dad7, #383a36);
+  --neutral-7: light-dark(#cccfcc, #454843);
+  --neutral-8: light-dark(#b9bcb8, #5c625b);
+  --neutral-9: light-dark(#898e87, #687066);
+  --neutral-10: light-dark(#7f847d, #767d74);
+  --neutral-11: light-dark(#60655f, #afb5ad);
+  --neutral-12: light-dark(#1d211c, #eceeec);
+
+  --neutral-a1: light-dark(#00550003, #00000000);
+  --neutral-a2: light-dark(#00490007, #f1f2f008);
+  --neutral-a3: light-dark(#00200010, #f4f5f312);
+  --neutral-a4: light-dark(#00160018, #f3fef21a);
+  --neutral-a5: light-dark(#00180020, #f2fbf122);
+  --neutral-a6: light-dark(#00140028, #f4faed2c);
+  --neutral-a7: light-dark(#000f0033, #f2fced3b);
+  --neutral-a8: light-dark(#040f0047, #edfdeb57);
+  --neutral-a9: light-dark(#050f0078, #ebfde766);
+  --neutral-a10: light-dark(#040e0082, #f0fdec74);
+  --neutral-a11: light-dark(#020a00a0, #f6fef4b0);
+  --neutral-a12: light-dark(#010600e3, #fdfffded);
+}
+```
+
+The surfaces, their tints and the shadow tint read `--neutral-*`, and accent follows neutral,
+so that one scale recolors the whole library. Set the scales on `:root`.
+
+To replace the default theme, skip its import and set everything it does: the five scales and
+`--shadow-color`.

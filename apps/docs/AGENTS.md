@@ -10,13 +10,13 @@ APIs differ from Next.js 15 and earlier. Before using a Next.js API, read the do
 
 Run from the repo root.
 
-- `pnpm dev`: generate the theme CSS, then serve the site at http://localhost:3000.
+- `pnpm dev`: generate the default theme, then serve the site at http://localhost:3000.
 - `pnpm build:docs`: build the static export. It is safe to run beside `pnpm dev`, which writes to `.next/dev`.
 - `pnpm check`: Prettier, ESLint, `tsc` in each package, the backlog lint and every package's tests.
 
 Never delete `.next`: it holds the running dev server's output. `next-env.d.ts`, `.next/` and `out/` are generated.
 
-This app is a workspace package. It reaches the library, the theme, the examples and the mocks through their `package.json` `exports`, with no tsconfig `paths` or aliases. Its own aliases are `imports` entries: `#components/...` and `#lib/...`. `CONTRIBUTING.md` has the rules.
+This app is a workspace package. It reaches the library, the examples and the mocks through their `package.json` `exports`, with no tsconfig `paths` or aliases. Its own aliases are `imports` entries: `#components/...` and `#lib/...`. `CONTRIBUTING.md` has the rules.
 
 ## Layout
 
@@ -32,8 +32,8 @@ This app is a workspace package. It reaches the library, the theme, the examples
 ## Conventions
 
 - **Readable pages:** everything on a page, including demo source, must be in the server-rendered HTML so agents and crawlers can read it. Avoid content that only exists after client-side rendering, such as lazily mounted tabs.
-- **Tailwind sources:** `app/global.css` lists the library and theme source with explicit `@source` lines, because Tailwind doesn't scan outside the app. A new package that holds classes needs a line there.
-- **Styling:** use library components and theme tokens. Write Tailwind inline in `className`. `tv` slots are forbidden by lint; for conditional styling use one `tv` call with `variants`.
+- **Tailwind sources:** `app/global.css` lists the library and examples source with explicit `@source` lines, because Tailwind doesn't scan outside the app. A new package that holds classes needs a line there.
+- **Styling:** use library components and the theme's color scales. Write Tailwind inline in `className`. `tv` slots are forbidden by lint; for conditional styling use one `tv` call with `variants`.
 - **Scrolling:** the page scrolls natively. Anything that scrolls inside a contained element, such as the sidebar, the table of contents, search results or a code block, uses the library's `ScrollArea`, never `overflow-auto`.
 - **Dev singletons:** keep the TypeScript service on `globalThis`. Next re-runs server modules after every edit, and rebuilding them is slow. Packages Next keeps external, such as Shiki, keep their state without it.
 - **Comments:** short one-line JSDoc, American English. `eslint-plugin-comment-slop` enforces length and wording.

@@ -9,7 +9,7 @@ const link = tv({
   base: 'block py-1 text-sm no-underline',
   variants: {
     depth: { 2: '', 3: 'ps-3' },
-    isActive: { false: '', true: 'text-hi-contrast' },
+    isActive: { false: '', true: 'text-accent-12' },
   },
 })
 
@@ -24,7 +24,7 @@ export function TableOfContentsDesktop() {
   return (
     <aside className='sticky top-22 hidden h-fit w-52 shrink-0 xl:block'>
       <ScrollArea className='max-h-[calc(100dvh-8rem)]'>
-        <p className='text-hi-contrast mb-2 text-sm font-medium'>On this page</p>
+        <p className='text-accent-12 mb-2 text-sm font-medium'>On this page</p>
         <TableOfContents />
       </ScrollArea>
     </aside>

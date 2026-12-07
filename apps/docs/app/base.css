@@ -17,7 +17,7 @@
 }
 
 :root {
-  @apply bg-base text-lo-contrast;
+  @apply bg-surface-1 text-accent-11;
 
   overscroll-behavior: none; /* Prevents scroll chaining */
 
@@ -43,7 +43,7 @@ p:not(:last-child) {
 
 strong {
   font-weight: 500;
-  color: var(--theme-default-text-hi-contrast);
+  color: var(--accent-12);
 }
 
 .code,

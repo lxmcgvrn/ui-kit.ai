@@ -18,7 +18,7 @@ export default function AnimatedTextReplace() {
       >
         Next day
       </Button>
-      <p className='text-hi-contrast text-sm'>
+      <p className='text-accent-12 text-sm'>
         <AnimatedText>{FORECAST[day] ?? ''}</AnimatedText>
       </p>
     </div>

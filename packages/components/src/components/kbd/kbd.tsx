@@ -15,7 +15,7 @@ export function Kbd(props: KbdProps) {
         'text-xs font-medium whitespace-nowrap',
         'px-1',
         'rounded-sm border border-b-2',
-        'border-default',
+        'border-accent-a4',
         'bg-current/10 text-current/80',
         props.className
       )}

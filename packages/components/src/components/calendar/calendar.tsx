@@ -32,11 +32,11 @@ const calendarCellStyles = tv({
     'cursor-pointer select-none',
     'forced-color-adjust-none',
     'transition-colors',
-    'hover:bg-tint',
-    'pressed:bg-tint',
-    'outside-month:text-placeholder',
-    'unavailable:text-placeholder unavailable:cursor-default unavailable:line-through',
-    'disabled:text-placeholder disabled:cursor-not-allowed',
+    'hover:bg-tint-1',
+    'pressed:bg-tint-2',
+    'outside-month:text-neutral-10',
+    'unavailable:text-neutral-10 unavailable:cursor-default unavailable:line-through',
+    'disabled:text-neutral-10 disabled:cursor-not-allowed',
     'invalid:error',
   ],
   defaultVariants: {
@@ -45,16 +45,16 @@ const calendarCellStyles = tv({
   },
   variants: {
     isRange: {
-      false: ['rounded-sm', 'selected:bg-primary selected:text-accent'],
+      false: ['rounded-sm', 'selected:bg-accent-12 selected:text-accent-1'],
       true: [
         'rounded-none',
-        'selected:bg-tint',
-        'selection-start:bg-primary selection-start:text-accent selection-start:rounded-s-sm',
-        'selection-end:bg-primary selection-end:text-accent selection-end:rounded-e-sm',
+        'selected:bg-tint-2',
+        'selection-start:bg-accent-12 selection-start:text-accent-1 selection-start:rounded-s-sm',
+        'selection-end:bg-accent-12 selection-end:text-accent-1 selection-end:rounded-e-sm',
       ],
     },
     isToday: {
-      true: 'bg-tint font-medium',
+      true: 'bg-tint-1 hover:bg-tint-2 font-medium',
     },
   },
 })
@@ -77,7 +77,7 @@ export function Calendar<T extends RACDateValue = RACDateValue>({
   return (
     <RACCalendar<T>
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge('group text-hi-contrast w-fit', className))}
+      className={composeRenderProps(props.className, (className) => twMerge('group text-accent-12 w-fit', className))}
       ref={ref}
     >
       {children}
@@ -124,7 +124,7 @@ export function CalendarGrid({ ref, ...props }: CalendarGridProps) {
       ref={ref}
     >
       <RACCalendarGridHeader>
-        {(day) => <RACCalendarHeaderCell className='text-lo-contrast size-8 text-xs font-medium'>{day}</RACCalendarHeaderCell>}
+        {(day) => <RACCalendarHeaderCell className='text-accent-11 size-8 text-xs font-medium'>{day}</RACCalendarHeaderCell>}
       </RACCalendarGridHeader>
       <RACCalendarGridBody>{(date) => <CalendarCell date={date} />}</RACCalendarGridBody>
     </RACCalendarGrid>
@@ -149,7 +149,7 @@ export function CalendarHeader(props: CalendarHeaderProps) {
         <LucideChevronLeft aria-hidden />
       </Button>
 
-      <RACHeading className='text-hi-contrast flex-1 text-center text-sm font-medium' />
+      <RACHeading className='text-accent-12 flex-1 text-center text-sm font-medium' />
 
       <Button
         isIcon

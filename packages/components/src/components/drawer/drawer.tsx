@@ -22,7 +22,7 @@ import { Button } from '../button/button'
 import { Heading } from '../heading/heading'
 import { ScrollArea, type ScrollAreaProps } from '../scroll-area/scroll-area'
 
-/* Transparent, like the dialog's: the page behind stays readable. */
+/* Transparent: the page behind stays readable. */
 const overlayStyles = tv({
   base: ['fixed inset-0 z-50', 'h-dvh w-dvw', 'exiting:pointer-events-none'],
 })
@@ -31,8 +31,8 @@ const panelStyles = tv({
   base: [
     'fixed inset-y-0',
     'h-dvh w-full sm:w-96',
-    'bg-base text-hi-contrast',
-    'border-default shadow-2xl',
+    'bg-surface-2 text-accent-12',
+    'border-accent-a4 shadow-2xl',
     'forced-colors:bg-[Canvas]',
     // transition
     'ease-out-expo transition-transform duration-500',

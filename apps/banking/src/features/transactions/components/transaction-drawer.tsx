@@ -62,9 +62,9 @@ export function TransactionDrawer({ transactionId }: { transactionId: string | u
 
 function Detail({ children, label }: { children: ReactNode; label: string }) {
   return (
-    <div className='border-default flex min-h-12 items-center justify-between gap-4 border-b py-2 text-sm'>
-      <dt className='text-lo-contrast'>{label}</dt>
-      <dd className='text-hi-contrast text-end'>{children}</dd>
+    <div className='border-accent-a4 flex min-h-12 items-center justify-between gap-4 border-b py-2 text-sm'>
+      <dt className='text-accent-11'>{label}</dt>
+      <dd className='text-accent-12 text-end'>{children}</dd>
     </div>
   )
 }
@@ -77,7 +77,7 @@ function EndpointDetail({ endpoint, money }: { endpoint: Endpoint; money: Money 
         {endpoint.kind === 'account' ? <CurrencyIcon currency={money.currency} /> : null}
         {endpoint.name}
       </div>
-      <span className='text-lo-contrast text-xs tabular-nums'>{endpoint.iban}</span>
+      <span className='text-accent-11 text-xs tabular-nums'>{endpoint.iban}</span>
     </div>
   )
 }

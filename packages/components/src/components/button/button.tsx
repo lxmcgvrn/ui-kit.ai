@@ -32,9 +32,9 @@ const buttonStyle = tv({
       true: 'aspect-square w-(--height-ui-element) px-2 [&_svg]:mx-auto',
     },
     variant: {
-      primary: 'surface-primary',
-      secondary: ['shadow-xs', 'border-field text-lo-contrast bg-transparent', 'hover:bg-tint', 'pressed:bg-tint'],
-      tertiary: ['text-lo-contrast border-transparent bg-transparent', 'hover:bg-tint', 'pressed:bg-tint'],
+      primary: 'solid',
+      secondary: ['shadow-xs', 'border-accent-a5 text-accent-11 bg-tint-1', 'hover:bg-tint-2', 'pressed:bg-tint-2'],
+      tertiary: ['text-accent-11 border-transparent bg-transparent', 'hover:bg-tint-1', 'pressed:bg-tint-2'],
     },
   },
 })

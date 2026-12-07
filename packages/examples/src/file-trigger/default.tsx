@@ -15,7 +15,7 @@ export default function FileTriggerDefault() {
       >
         <Button>Select a file</Button>
       </FileTrigger>
-      {file != null ? <span className='text-lo-contrast text-sm'>{file}</span> : null}
+      {file != null ? <span className='text-accent-11 text-sm'>{file}</span> : null}
     </div>
   )
 }

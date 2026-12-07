@@ -1,4 +1,3 @@
-import { ButtonThemeEditor } from '#components/theme-editor'
 import { GITHUB_URL } from '#lib/site'
 import { FieldButtonCopy, FieldGroup, Heading, Input, LinkButton, TextField } from '@ui-kit.ai/components'
 import { LucideChevronRight } from 'lucide-react'
@@ -52,10 +51,7 @@ export default function HomePage() {
           </TextField>
         </div>
 
-        <div className='mb-4 flex flex-wrap items-end justify-between gap-3'>
-          <p className='mb-0 text-sm'>Every tile below is a live component. Pick a color, watch them all follow.</p>
-          <ButtonThemeEditor />
-        </div>
+        <p className='mb-4 text-sm'>Every tile below is a live component.</p>
 
         <Mosaic />
       </div>

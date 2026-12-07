@@ -43,9 +43,22 @@ const popoverStyles = tv({
   - tailwind-merge can't see the conflict: write `h-(--height-ui-element)`, not the theme utility `h-ui-element`.
   - Specificity: wrap a default that targets children in `:where()`, e.g. `[:where(&)_svg]:size-4`, so the child's own class wins.
 
+# Color
+
+- Colors come from scales: `neutral`, `red`, `amber`, `green`, `blue` and `accent`. Each has steps `1` to `12` and alpha steps `a1` to `a12`, and every Tailwind color utility takes them: `text-accent-11`, `border-accent-a4`.
+- Paint with `accent-*`. Accent is neutral by default, and an intent class points it at another scale. Use `neutral-*` for a part that must stay neutral inside an intent: placeholder and disabled text (`text-neutral-10`), the focus ring, a tooltip.
+- Surfaces are opaque, numbered from the back, and each is lighter than the one behind it in both modes: `bg-surface-1` (the page, an app shell), `bg-surface-2` (a card, a drawer), `bg-surface-3` (a surface nested in a card, such as a code block), `bg-surface-4` (a popover, menu or dialog). They are the only colors with names of their own.
+- Fills are translucent, so they sit on any surface. A resting fill (a field, a tinted tag, a track) is `bg-accent-a2`, `a3` on hover and `a4` when pressed. A clear element (a row, a tertiary button) is `a2` on hover, `a3` when pressed and `a4` when selected or current.
+- Borders: `border-accent-a4` for separators and the edges of surfaces, `a5` for controls, `a6` for a control's hover and focus.
+- Text: `text-accent-12` for headings and values, `text-accent-11` for body text and labels.
+- A solid is `bg-accent-12` with `text-accent-1`. The `solid` utility adds the shadow, `bg-accent-12/90` on hover, and the pressed state.
+- Every `bg-*` color utility also sets `--bg`, which scroll shims and sticky headers read to match their surface.
+- Reach for the next step before an opacity modifier. Keep a modifier for a see-through layer, such as a dialog's backdrop.
+- The stylesheet holds no color values. `src/theme/theme.ts` fills the scales from Radix Colors, as the opt-in default theme.
+
 # Intents
 
-- An intent recolors a component from the theme. Its class (`error`, `success`, `warning`, `info`) remaps the theme's color tokens, so everything inside that uses a token follows. A component takes it as an `intent` prop and adds the class to its root.
+- An intent recolors a component. Its class (`error`, `success`, `warning`, `info`) points the accent scale at red, green, amber or blue, so everything inside that paints with `accent-*` follows. A component takes it as an `intent` prop and adds the class to its root.
 - Most components only need `error`: a destructive button, failed output in a code block. Type the prop `intent?: 'error'`, not the full `Intent` union. Consumers won't reach for a success button or a warning code block, and every extra option is API to document and maintain.
 - Take the full `Intent` union only where each intent means something to the reader: status displays like `Alert`, `Tag` and `TagGroup`, and `Meter`, which warns as a value climbs.
 - `Button` is the clearest case: there are destructive buttons, but no positive ones. `Button`, `LinkButton`, `ToggleButton`, `ProgressBar` and `CodeBlock` take only `error`.

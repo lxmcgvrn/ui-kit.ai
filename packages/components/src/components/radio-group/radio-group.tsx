@@ -68,8 +68,8 @@ const radioContainerStyles = tv({
 
 const circleStyles = tv({
   base: [
-    'bg-base',
-    'border-field border',
+    'bg-tint-1',
+    'border-accent-a5 border',
     'size-4',
     'transition-colors',
     'flex flex-shrink-0 items-center justify-center',
@@ -77,10 +77,10 @@ const circleStyles = tv({
     // disabled
     'group-disabled:opacity-50',
     // hover
-    'group-hover:bg-tint',
-    'group-hover:border-field-hover',
+    'group-hover:bg-tint-2',
+    'group-hover:border-accent-a6',
     // checked
-    'group-selected:surface-primary',
+    'group-selected:solid',
   ],
 })
 
@@ -91,9 +91,9 @@ const dotStyles = tv({
     'transition-colors',
     'bg-transparent',
     // hover
-    'group-hover:bg-[var(--theme-default-text-lo-contrast)]',
+    'group-hover:bg-accent-11',
     // checked
-    'group-selected:bg-[var(--theme-default-text-accent)]',
+    'group-selected:bg-accent-1',
   ],
 })
 
@@ -154,7 +154,7 @@ Radio.displayName = 'Radio'
 function RadioLabel({ description, label }: { description?: string; label: string }) {
   return (
     <div>
-      <Label className='text-hi-contrast mb-0 flex items-center gap-1'>{label}</Label>
+      <Label className='text-accent-12 mb-0 flex items-center gap-1'>{label}</Label>
       {description != null ? <Description className='!mt-0'>{description}</Description> : null}
     </div>
   )

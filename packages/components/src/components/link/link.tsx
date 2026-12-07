@@ -12,7 +12,7 @@ export function Link(props: LinkProps) {
       {...props}
       className={composeRenderProps(props.className, (className) =>
         twMerge(
-          'text-lo-contrast hover:text-hi-contrast hover:decoration-none underline decoration-dotted transition-colors hover:no-underline',
+          'text-accent-11 hover:text-accent-12 hover:decoration-none underline decoration-dotted transition-colors hover:no-underline',
           className
         )
       )}

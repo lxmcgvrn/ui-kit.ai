@@ -7,20 +7,20 @@ export const optionStyles = tv({
     // Columns come from the list, so every item lines up.
     'grid grid-cols-[var(--option-icon-column)_minmax(0,1fr)_var(--option-end-column)] items-center',
     'cursor-default',
-    'text-hi-contrast text-sm',
+    'text-accent-12 text-sm',
     'rounded-md select-none',
     'px-2 py-1',
     'mb-px',
     '-outline-offset-2',
     'forced-color-adjust-none',
     // disabled
-    'disabled:text-placeholder',
+    'disabled:text-neutral-10',
     // hover
-    'hover:bg-tint',
+    'hover:bg-tint-1',
     // focus
-    'focus:bg-tint',
+    'focus:bg-tint-1',
     // pressed
-    'pressed:bg-tint',
+    'pressed:bg-tint-2',
   ],
   variants: {
     intent: {
@@ -30,7 +30,7 @@ export const optionStyles = tv({
       multiple: '',
       none: '',
       // With `multiple`, a checkbox shows selection instead.
-      single: 'selected:bg-tint',
+      single: 'selected:bg-tint-2',
     },
   },
 })
@@ -39,7 +39,7 @@ export const optionStyles = tv({
 export const optionIconStyles = tv({
   base: [
     'col-start-1 flex size-4 items-center justify-center',
-    'text-lo-contrast',
+    'text-accent-11',
     'pointer-events-none',
     '[&_svg]:shrink-0 [:where(&)_svg]:size-4',
   ],
@@ -51,11 +51,11 @@ export const optionTextStyles = tv({ base: 'col-start-2 truncate' })
 export const optionLabelStyles = tv({ base: 'flex items-center gap-1 truncate font-normal' })
 
 export const optionDescriptionStyles = tv({
-  base: 'text-lo-contrast group-focus/option:text-hi-contrast block truncate text-sm font-normal',
+  base: 'text-accent-11 group-focus/option:text-accent-12 block truncate text-sm font-normal',
 })
 
 /** The checkbox or submenu chevron at the end of an item. */
-export const optionEndStyles = tv({ base: 'text-lo-contrast col-start-3 flex justify-self-end [:where(&)_svg]:size-4' })
+export const optionEndStyles = tv({ base: 'text-accent-11 col-start-3 flex justify-self-end [:where(&)_svg]:size-4' })
 
 /** A `Menu` or `ListBox`. An item's icon or end control opens a column for all. */
 export const optionListStyles = tv({
@@ -70,7 +70,7 @@ export const optionListStyles = tv({
 export const optionSectionStyles = tv({ base: 'mb-2 last:mb-0' })
 
 export const optionSectionHeaderStyles = tv({
-  base: 'text-lo-contrast mt-3 mb-1.5 px-1.5 text-xs font-medium tracking-wide uppercase',
+  base: 'text-accent-11 mt-3 mb-1.5 px-1.5 text-xs font-medium tracking-wide uppercase',
 })
 
 /** Fits the list to a popover's height, and scrolls past it. */

@@ -46,12 +46,7 @@ const FORM_OPTIONS = {
 export function CreateTransactionDialog() {
   return (
     <DialogTrigger>
-      <Button
-        slotLeft={<LucidePlus />}
-        variant='secondary'
-      >
-        New payment
-      </Button>
+      <Button slotLeft={<LucidePlus />}>New payment</Button>
       <DialogModalOverlay>
         <DialogModal>
           <Dialog width='md'>{({ close }) => <CreateTransactionForm onCreated={close} />}</Dialog>

@@ -29,13 +29,13 @@ const dateInputStyles = tv({
 
 const dateSegmentStyles = tv({
   base: [
-    'rounded-xs px-0.5',
+    'rounded-sm px-0.5',
     'tabular-nums caret-transparent',
     'forced-color-adjust-none',
-    'type-literal:text-placeholder type-literal:px-0',
-    'placeholder-shown:text-placeholder',
-    'focus:bg-primary focus:text-accent',
-    'disabled:text-placeholder',
+    'type-literal:text-neutral-10 type-literal:px-0',
+    'placeholder-shown:text-neutral-10',
+    'focus:bg-accent-12 focus:text-accent-1',
+    'disabled:text-neutral-10',
   ],
 })
 

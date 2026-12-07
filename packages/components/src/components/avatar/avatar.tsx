@@ -27,7 +27,7 @@ export function getInitials(name?: string) {
 getInitials.displayName = 'getInitials'
 
 const avatarStyles = tv({
-  base: 'accent bg-tint border-default color-tint-fg text-md flex size-12 shrink-0 items-center justify-center uppercase',
+  base: 'bg-tint-1 border-accent-a4 text-md flex size-12 shrink-0 items-center justify-center uppercase',
   variants: {
     variant: {
       circle: 'rounded-full',

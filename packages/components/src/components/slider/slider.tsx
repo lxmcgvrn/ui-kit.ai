@@ -39,7 +39,7 @@ const trackStyles = tv({
 })
 
 const railStyles = tv({
-  base: ['bg-tint', 'absolute', 'rounded-full'],
+  base: ['bg-tint-1', 'absolute', 'rounded-full'],
   variants: {
     orientation: {
       horizontal: 'inset-x-0 top-1/2 h-1 -translate-y-1/2',
@@ -49,7 +49,7 @@ const railStyles = tv({
 })
 
 const fillStyles = tv({
-  base: ['bg-primary', 'absolute', 'rounded-full'],
+  base: ['bg-accent-12', 'absolute', 'rounded-full'],
   variants: {
     orientation: {
       horizontal: 'top-1/2 h-1 -translate-y-1/2',
@@ -60,14 +60,14 @@ const fillStyles = tv({
 
 const thumbStyles = tv({
   base: [
-    'bg-base',
-    'border-field border',
+    'bg-surface-4',
+    'border-accent-a5 border',
     'size-4',
     'rounded-full',
     'shadow-xs',
     'transition-colors',
     'dragging:cursor-grabbing cursor-grab',
-    'hover:border-field-hover',
+    'hover:border-accent-a6',
     'disabled:cursor-not-allowed disabled:opacity-50',
   ],
   variants: {
@@ -79,7 +79,7 @@ const thumbStyles = tv({
 })
 
 const outputStyles = tv({
-  base: ['text-lo-contrast text-sm font-medium tabular-nums'],
+  base: ['text-accent-11 text-sm font-medium tabular-nums'],
 })
 
 /** Runs from the track start to the single thumb, or between two thumbs. */

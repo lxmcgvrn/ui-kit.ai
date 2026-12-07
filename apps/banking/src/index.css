@@ -1,18 +1,14 @@
 @import 'tailwindcss';
 @import '@ui-kit.ai/components/style.css';
+@import '@ui-kit.ai/components/theme.css';
 
 @plugin 'tailwindcss-react-aria-components';
 
 @source '../../../packages/components/src';
 @source '.';
 
-@theme {
-  --color-black: #000;
-  --color-white: #fff;
-}
-
 :root {
-  @apply bg-base text-lo-contrast;
+  @apply bg-surface-1 text-accent-11;
 
   color-scheme: light dark;
   font-family: 'Inter Variable', sans-serif;

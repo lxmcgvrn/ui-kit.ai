@@ -27,7 +27,7 @@ const itemStyles = tv({
   base: [
     'rounded-sm',
     'cursor-pointer',
-    'outline-offset-2 outline-(--theme-default-bg-primary)',
+    'outline-neutral-12 outline-offset-2',
     'selected:outline-2',
     'disabled:cursor-not-allowed disabled:opacity-50',
     'forced-colors:selected:outline-[Highlight]',

@@ -15,8 +15,8 @@
         "!$TURBO_ROOT$/**/.next/**",
         "!$TURBO_ROOT$/**/out/**",
         "!$TURBO_ROOT$/**/.turbo/**",
-        "!$TURBO_ROOT$/packages/theme/src/generated/**",
-        "!$TURBO_ROOT$/packages/mocks/src/generated/**"
+        "!$TURBO_ROOT$/packages/mocks/src/generated/**",
+        "!$TURBO_ROOT$/**/*.gen.*"
       ]
     },
     "//#check:prettier": {
@@ -28,8 +28,8 @@
         "!$TURBO_ROOT$/**/.next/**",
         "!$TURBO_ROOT$/**/out/**",
         "!$TURBO_ROOT$/**/.turbo/**",
-        "!$TURBO_ROOT$/packages/theme/src/generated/**",
-        "!$TURBO_ROOT$/packages/mocks/src/generated/**"
+        "!$TURBO_ROOT$/packages/mocks/src/generated/**",
+        "!$TURBO_ROOT$/**/*.gen.*"
       ]
     },
     "//#check:tsc": {
@@ -39,12 +39,7 @@
       "dependsOn": ["^gen", "gen"],
       "env": ["NEXT_PUBLIC_*"],
       "outputs": ["dist/**", "out/**", ".next/**", "!.next/cache/**", "!.next/dev/**"],
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        "$TURBO_ROOT$/tsconfig.base.json",
-        "$TURBO_ROOT$/packages/theme/src/**",
-        "!$TURBO_ROOT$/packages/theme/src/generated/**"
-      ]
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/tsconfig.base.json"]
     },
     "check:tsc": {
       "dependsOn": ["^gen", "gen"],
@@ -52,8 +47,8 @@
       "outputs": []
     },
     "gen": {
-      "inputs": ["src/**", "!src/generated/**", "package.json", "$TURBO_ROOT$/.prettierrc"],
-      "outputs": ["src/generated/**"]
+      "inputs": ["src/**", "!src/generated/**", "!src/**/*.gen.*", "package.json", "$TURBO_ROOT$/.prettierrc"],
+      "outputs": ["src/generated/**", "src/**/*.gen.*"]
     },
     "test": {
       "dependsOn": ["^gen", "gen"],

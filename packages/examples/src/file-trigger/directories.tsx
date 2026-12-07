@@ -16,7 +16,7 @@ export default function FileTriggerDirectories() {
       >
         <Button variant='secondary'>Select a folder</Button>
       </FileTrigger>
-      {count > 0 ? <span className='text-lo-contrast text-sm'>{count} files selected</span> : null}
+      {count > 0 ? <span className='text-accent-11 text-sm'>{count} files selected</span> : null}
     </div>
   )
 }

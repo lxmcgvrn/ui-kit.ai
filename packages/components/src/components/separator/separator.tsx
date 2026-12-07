@@ -4,7 +4,7 @@ import { Separator as RACSeparator } from 'react-aria-components'
 import { tv } from 'tailwind-variants'
 
 const separatorStyles = tv({
-  base: 'border-default shrink-0 border-0',
+  base: 'border-accent-a4 shrink-0 border-0',
   defaultVariants: {
     orientation: 'horizontal',
   },

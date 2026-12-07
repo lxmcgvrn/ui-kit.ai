@@ -24,6 +24,6 @@ function toAmountClassName(transaction: Pick<Transaction, 'kind' | 'state'>, cla
 }
 
 function toAmountColor({ kind, state }: Pick<Transaction, 'kind' | 'state'>) {
-  if (!isTransactionComplete(state)) return 'text-placeholder'
-  return getFlow(kind) === 'in' ? 'success text-lo-contrast' : undefined
+  if (!isTransactionComplete(state)) return 'text-neutral-10'
+  return getFlow(kind) === 'in' ? 'success text-accent-11' : undefined
 }

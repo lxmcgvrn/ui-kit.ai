@@ -19,7 +19,7 @@ export default function GridListMultipleSelection() {
       {(recipient) => (
         <GridListItem textValue={recipient.name}>
           <span className='truncate'>{recipient.name}</span>
-          <span className='text-lo-contrast truncate'>{recipient.email}</span>
+          <span className='text-accent-11 truncate'>{recipient.email}</span>
         </GridListItem>
       )}
     </GridList>

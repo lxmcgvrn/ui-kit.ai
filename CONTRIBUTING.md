@@ -30,7 +30,6 @@ git at `.githooks`, whose pre-commit hook runs that lint and a Prettier check on
 | --------------------- | ------------------------------------------------------------------------------------------------ |
 | `apps/docs`           | The documentation site (Next.js and `@next/mdx`, static export to `apps/docs/out`).              |
 | `packages/components` | `@ui-kit.ai/components`, the published library, built with Vite. It has the browser tests.       |
-| `packages/theme`      | `@ui-kit.ai/theme`: the palette, the CSS generator and `themeCss`. Private.                      |
 | `packages/mocks`      | `@ui-kit.ai/mocks`: fixtures, and the demo API: its OpenAPI spec, SDK and MSW handlers. Private. |
 | `tools/*`             | Packages for managing the repo, each with a `bin`: `backlog`, `smoke-pack` and `docs-perf`.      |
 
@@ -38,8 +37,8 @@ git at `.githooks`, whose pre-commit hook runs that lint and a Prettier check on
 
 How the packages relate:
 
-- The docs app depends on the library, the theme and the mocks. The library depends on the theme
-  for its CSS and on the mocks for its tests. Only the library is published.
+- The docs app depends on the library and the mocks. The library depends on the mocks for its
+  tests. Only the library is published.
 - Every package keeps its own `package.json`, with every runtime import declared. A package never
   reaches into another one by relative path.
 - ESLint and Prettier run once from the root. `tsconfig.base.json` holds the shared compiler
@@ -78,11 +77,11 @@ the rest sort by URL.
   `package.json` `imports`: the docs app writes `#components/...` and `#lib/...`, and the library
   writes `#types/...`. Each `imports` entry lists every extension, because `tsc` does not probe
   for them.
-- **Packages are just-in-time in dev.** The library, theme and mocks export TypeScript source, so
+- **Packages are just-in-time in dev.** The library and mocks export TypeScript source, so
   editing a component shows up in the docs with no build step in between. Only the library
   publishes, and its `publishConfig` swaps `exports` to `dist` when it is packed.
 - **`apps/docs/app/global.css` keeps explicit `@source` lines** that point at the library and
-  theme source. Tailwind does not scan outside the app or follow symlinks, so a new package that
+  examples source. Tailwind does not scan outside the app or follow symlinks, so a new package that
   holds classes needs a line there.
 - **Never add a dynamic `[...slug]` docs route.** In dev, Next re-imports a dynamic route in a
   fresh process on every request.
@@ -108,8 +107,8 @@ the rest sort by URL.
 import that should be a `dependency` resolves fine even if it is only a `devDependency`. A real
 install from the tarball has no such safety net.
 
-The theme CSS is generated into `packages/theme/src/generated` and is not checked in. Turborepo's
-`gen` task runs before anything that needs it.
+The default theme, `packages/components/src/theme/theme.gen.css`, is generated from Radix Colors
+and is not checked in. Turborepo's `gen` task runs before anything that needs it.
 
 ### Visual tests
 

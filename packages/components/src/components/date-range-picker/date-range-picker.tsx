@@ -87,7 +87,7 @@ export function DateRangePickerInput(props: DateRangePickerInputProps) {
       />
       <span
         aria-hidden
-        className='text-placeholder text-sm'
+        className='text-neutral-10 text-sm'
       >
         –
       </span>

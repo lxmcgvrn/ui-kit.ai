@@ -42,7 +42,7 @@ const tabListStyles = tv({
   compoundVariants: [
     {
       // The rule runs on past the last tab, to the edge of the list.
-      class: 'after:border-default after:grow after:border-b after:content-[""]',
+      class: 'after:border-accent-a4 after:grow after:border-b after:content-[""]',
       orientation: 'horizontal',
       variant: 'underline',
     },
@@ -56,8 +56,8 @@ const tabListStyles = tv({
       vertical: 'flex-col items-start',
     },
     variant: {
-      // The raised track the active tab cuts through.
-      segmented: 'bg-base-raised w-fit gap-1 rounded-md p-0.5',
+      // A recessed track, which the active tab lifts off.
+      segmented: 'bg-surface-1 border-accent-a4 w-fit gap-1 rounded-md border p-0.5',
       underline: '',
     },
   },
@@ -87,19 +87,19 @@ TabList.displayName = 'TabList'
 const tabStyles = tv({
   base: [
     'px-4 py-1.5',
-    'text-lo-contrast text-sm whitespace-nowrap',
+    'text-accent-11 text-sm whitespace-nowrap',
     'font-medium',
     'flex items-center',
     'cursor-pointer',
     // pressed
-    'pressed:text-lo-contrast',
+    'pressed:text-accent-11',
     // hover
-    'hover:text-hi-contrast',
+    'hover:text-accent-12',
     // selected
-    'selected:text-hi-contrast',
+    'selected:text-accent-12',
     // disabled
-    'disabled:text-placeholder',
-    'disabled:selected:text-lo-contrast forced-color-adjust-none',
+    'disabled:text-neutral-10',
+    'disabled:selected:text-accent-11 forced-color-adjust-none',
     // vertical
     'group-orientation-vertical/tabs:w-full',
   ],
@@ -108,29 +108,29 @@ const tabStyles = tv({
   },
   variants: {
     variant: {
-      // The active tab wears the page color, back through the raised track.
+      // The active tab lifts two surfaces off the track.
       segmented: [
         'outline-offset-0',
         'rounded-sm border border-transparent',
         'transition-colors',
         // hover
-        'hover:bg-tint',
+        'hover:bg-tint-1',
         // pressed
-        'pressed:bg-tint',
+        'pressed:bg-tint-2',
         // selected
-        'selected:bg-base',
-        'selected:border-default',
+        'selected:bg-surface-3 selected:shadow-xs',
+        'selected:border-accent-a4',
       ],
       underline: [
         '-outline-offset-4',
         // selected
-        'selected:border-[var(--theme-default-bg-primary)]',
+        'selected:border-accent-12',
         // horizontal
         'group-orientation-horizontal/tabs:border-b',
-        'group-orientation-horizontal/tabs:border-default',
+        'group-orientation-horizontal/tabs:border-accent-a4',
         // vertical
         'group-orientation-vertical/tabs:border-r',
-        'group-orientation-vertical/tabs:border-default',
+        'group-orientation-vertical/tabs:border-accent-a4',
       ],
     },
   },

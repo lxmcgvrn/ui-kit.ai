@@ -43,12 +43,12 @@ export function EmptyState({ actions, body, className, icon = <LucideInfo />, ti
     <div className={twMerge('text-center text-balance', 'w-full', 'p-6', 'flex flex-col items-center justify-center', className)}>
       {renderSlot(icon, {
         'aria-hidden': true,
-        className: 'text-lo-contrast mb-4 block size-8 [&>*]:stroke-[1.5]',
+        className: 'text-accent-11 mb-4 block size-8 [&>*]:stroke-[1.5]',
         role: 'img',
       })}
 
       <Heading
-        className='text-hi-contrast mb-1 text-base'
+        className='text-accent-12 mb-1 text-base'
         level={2}
       >
         {title}

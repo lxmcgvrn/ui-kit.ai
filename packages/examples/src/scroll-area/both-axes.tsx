@@ -6,13 +6,13 @@ export default function ScrollAreaBothAxes() {
   return (
     <ScrollArea
       aria-label='Grid'
-      className='border-default h-64 w-full max-w-md rounded-lg border'
+      className='border-accent-a4 h-64 w-full max-w-md rounded-lg border'
       orientation='both'
     >
       <div className='grid grid-cols-[repeat(12,6rem)] gap-2 p-2'>
         {Array.from({ length: 144 }, (_, index) => (
           <div
-            className='bg-tint text-lo-contrast flex h-16 items-center justify-center rounded-md text-sm'
+            className='bg-tint-1 text-accent-11 flex h-16 items-center justify-center rounded-md text-sm'
             key={index}
           >
             {index + 1}

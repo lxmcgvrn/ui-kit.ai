@@ -14,7 +14,7 @@ interface TransactionEndpointProps {
 /** Our account as a chip, or theirs as name and IBAN, fading once it overflows. */
 export function TransactionEndpoint({ endpoint, money }: TransactionEndpointProps) {
   return (
-    <FadeTruncate className='text-hi-contrast'>
+    <FadeTruncate className='text-accent-12'>
       {endpoint.kind === 'account' ? (
         <Tag
           // A size up from a slot icon, so it sits 2px nearer the edge to stay concentric.
@@ -26,7 +26,7 @@ export function TransactionEndpoint({ endpoint, money }: TransactionEndpointProp
       ) : (
         <>
           {endpoint.name}
-          <span className='text-lo-contrast ms-2 text-xs tabular-nums'>{maskIban(endpoint.iban)}</span>
+          <span className='text-accent-11 ms-2 text-xs tabular-nums'>{maskIban(endpoint.iban)}</span>
         </>
       )}
     </FadeTruncate>

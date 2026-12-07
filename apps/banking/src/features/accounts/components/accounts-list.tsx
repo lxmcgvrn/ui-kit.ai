@@ -54,8 +54,8 @@ function AccountCard({ account }: { account: Account }) {
         <CardDescription>{account.currency}</CardDescription>
       </CardHeader>
       <CardBody className='flex flex-col gap-2'>
-        <div className='text-hi-contrast text-2xl'>{formatMoney(account.balance, account.currency)}</div>
-        <div className='text-lo-contrast flex items-center justify-between gap-2 text-xs'>
+        <div className='text-accent-12 text-2xl'>{formatMoney(account.balance, account.currency)}</div>
+        <div className='text-accent-11 flex items-center justify-between gap-2 text-xs'>
           {account.iban}
           <ButtonCopy
             aria-label='Copy IBAN'

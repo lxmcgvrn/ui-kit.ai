@@ -4,9 +4,9 @@
 # throwaway project and import it.
 #
 # This is the guard-rail for dependency drift: in the workspace the library
-# imports its private sibling packages (`@ui-kit.ai/theme`, `@ui-kit.ai/mocks`)
-# and resolves anything a workspace link can reach, so a runtime import that
-# should have been a `dependency` can resolve during local development. A real
+# imports its private sibling package (`@ui-kit.ai/mocks`) and resolves anything
+# a workspace link can reach, so a runtime import that should have been a
+# `dependency` can resolve during local development. A real
 # install from the tarball has no such safety net, so this catches it.
 #
 # Requires `pnpm build:lib` (or `pnpm build`) to have run first.
@@ -54,7 +54,7 @@ fi
 tar -xzOf "$TARBALL" package/package.json | node -e "
     const pkg = JSON.parse(require('node:fs').readFileSync(0, 'utf8'))
     for (const field of ['dependencies', 'peerDependencies', 'optionalDependencies']) {
-        for (const name of ['@ui-kit.ai/theme', '@ui-kit.ai/mocks']) {
+        for (const name of ['@ui-kit.ai/mocks']) {
             if (pkg[field]?.[name] !== undefined) {
                 console.error('smoke:pack: ' + field + ' lists ' + name)
                 process.exit(1)
@@ -73,14 +73,14 @@ npm install --no-audit --no-fund --loglevel=error "$TARBALL" >/dev/null
 
 INSTALLED="$CONSUMER/node_modules/$PKG_NAME"
 
-for file in "dist/components/index.js" "dist/components/index.d.ts" "dist/react-hook-form/index.js" "dist/react-hook-form/index.d.ts" "dist/style.css" "package.json"; do
+for file in "dist/components/index.js" "dist/components/index.d.ts" "dist/react-hook-form/index.js" "dist/react-hook-form/index.d.ts" "dist/style.css" "dist/theme.css" "package.json"; do
     if [ ! -f "$INSTALLED/$file" ]; then
         echo "smoke:pack: '$file' is missing from the installed package." >&2
         exit 1
     fi
 done
 
-if grep -rEq "@ui-kit\.ai/(theme|mocks)" "$INSTALLED/dist" --include='*.js' --include='*.d.ts'; then
+if grep -rEq "@ui-kit\.ai/mocks" "$INSTALLED/dist" --include='*.js' --include='*.d.ts'; then
     echo "smoke:pack: the built output imports a private workspace package." >&2
     exit 1
 fi
@@ -90,6 +90,7 @@ node --input-type=module -e "
     import { createRequire } from 'node:module'
     const require = createRequire('$CONSUMER/index.js')
     require.resolve('$PKG_NAME/style.css')
+    require.resolve('$PKG_NAME/theme.css')
     require.resolve('$PKG_NAME/package.json')
 "
 

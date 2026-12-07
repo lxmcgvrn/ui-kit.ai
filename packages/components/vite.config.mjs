@@ -1,4 +1,5 @@
 import react from '@vitejs/plugin-react'
+import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { defineConfig } from 'vite'
 import dts from 'vite-plugin-dts'
@@ -44,9 +45,16 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    {
+      // The opt-in default theme ships beside `style.css`, as its own file.
+      generateBundle() {
+        this.emitFile({ fileName: 'theme.css', source: readFileSync(path.resolve(root, 'src/theme/theme.gen.css'), 'utf8'), type: 'asset' })
+      },
+      name: 'emit-default-theme',
+    },
     dts({
       // `rollupTypes` rolls up one entry, leaving the subpath without types.
-      exclude: ['src/**/*.test.*', 'src/__tests__/**', 'src/components/lib/test-helpers.ts'],
+      exclude: ['src/**/*.test.*', 'src/__tests__/**', 'src/components/lib/test-helpers.ts', 'src/theme/**'],
       tsconfigPath: path.resolve(root, 'tsconfig.build.json'),
     }),
   ],

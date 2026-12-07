@@ -29,7 +29,7 @@ export function TransactionsRoute() {
           </Button>
           <Button
             slotLeft={<LucideArrowDownToLine />}
-            variant='tertiary'
+            variant='secondary'
           >
             Report
           </Button>

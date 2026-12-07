@@ -10,7 +10,7 @@ const RECENT_FILES = [
 
 export default function FadeTruncateDefault() {
   return (
-    <ul className='border-default text-hi-contrast flex w-64 max-w-full min-w-32 resize-x flex-col gap-2 overflow-hidden rounded-md border p-3 text-sm'>
+    <ul className='border-accent-a4 text-accent-12 flex w-64 max-w-full min-w-32 resize-x flex-col gap-2 overflow-hidden rounded-md border p-3 text-sm'>
       {RECENT_FILES.map((path) => (
         <li key={path}>
           <FadeTruncate>{path}</FadeTruncate>

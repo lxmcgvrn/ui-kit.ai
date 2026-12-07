@@ -27,7 +27,7 @@ const modalOverlayStyles = tv({
     'fixed inset-0 z-50',
     'h-dvh w-dvw',
     'flex items-center justify-center text-center',
-    'bg-base/50',
+    'bg-surface-1/50',
     // transition
     'ease-out-expo transition-opacity duration-400',
     'entering:opacity-0',
@@ -58,7 +58,7 @@ const dialogStyles = tv({
     'outline-0',
     'relative',
     'text-left',
-    'bg-base',
+    'bg-surface-4',
     // height
     'h-dvh max-h-dvh md:h-[unset]',
     'w-full max-w-[100dvw]',
@@ -66,7 +66,7 @@ const dialogStyles = tv({
     'rounded-none md:rounded-lg',
     // `border-none`, not `border-0`: `index.css`'s `.border` wins otherwise.
     'sm:max-sm:border-none',
-    'border-default border',
+    'border-accent-a4 border',
     '[[data-placement]>&]:p-4',
   ],
   variants: {

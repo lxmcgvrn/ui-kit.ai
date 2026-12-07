@@ -20,9 +20,9 @@ export interface PopoverProps extends Omit<RACPopoverProps, 'children'> {
 
 const popoverStyles = tv({
   base: [
-    'bg-base-raised rounded-lg',
-    'text-hi-contrast shadow-2xl forced-colors:bg-[Canvas]',
-    'border-default border',
+    'bg-surface-4 rounded-lg',
+    'text-accent-12 shadow-lg forced-colors:bg-[Canvas]',
+    'border-accent-a4 border',
     // transform baseline for transitions
     'translate-x-0 translate-y-0 [--origin-x:0] [--origin-y:0]',
     // placement
@@ -61,9 +61,8 @@ export function Popover({ children, className, showArrow, ...props }: PopoverPro
       {(showArrow ?? false) && (
         <RACOverlayArrow className='group'>
           <svg
-            className='group-placement-left:-rotate-90 group-placement-right:rotate-90 group-placement-bottom:rotate-180 block
-              fill-(--theme-default-bg-base-raised) stroke-(--theme-default-border-default) stroke-1 forced-colors:fill-[Canvas]
-              forced-colors:stroke-[ButtonBorder]'
+            className='group-placement-left:-rotate-90 group-placement-right:rotate-90 group-placement-bottom:rotate-180 fill-surface-4 stroke-accent-a4 block
+              stroke-1 forced-colors:fill-[Canvas] forced-colors:stroke-[ButtonBorder]'
             height={12}
             viewBox='0 0 12 12'
             width={12}

@@ -27,7 +27,7 @@ export function CardLink(props: CardLinkProps) {
     <RACLink
       {...props}
       className={composeRenderProps(props.className, (className) =>
-        twMerge(cardStyles(), 'transition-[border-color,box-shadow]', 'hover:border-field hover:shadow-md', className)
+        twMerge(cardStyles(), 'transition-[border-color,box-shadow]', 'hover:border-accent-a5 hover:shadow-md', className)
       )}
     />
   )
@@ -72,7 +72,7 @@ export function CardDescription({ children, ...props }: CardDescriptionProps) {
   return (
     <span
       {...props}
-      className={twMerge('text-lo-contrast mb-0 truncate text-base', props.className)}
+      className={twMerge('text-accent-11 mb-0 truncate text-base', props.className)}
       slot='description'
     >
       {children}

@@ -52,9 +52,9 @@ export function RootRoute() {
       navigate={navigate}
       useHref={useHref}
     >
-      <div className='bg-tint/50 flex h-dvh'>
+      <div className='flex h-dvh'>
         <aside className='flex w-60 shrink-0 flex-col gap-4 p-3'>
-          <div className='text-hi-contrast flex items-center gap-2 px-2 py-1 font-semibold'>
+          <div className='text-accent-12 flex items-center gap-2 px-2 py-1 font-semibold'>
             <LucideLandmark className='size-5' />
             Acme Treasury
           </div>

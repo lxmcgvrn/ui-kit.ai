@@ -1,6 +1,7 @@
 /* The cascade the components ship with, for the browser test project. */
 @import 'tailwindcss';
 @import './src/components/index.css';
+@import './src/theme/theme.gen.css';
 
 @plugin 'tailwindcss-react-aria-components';
 

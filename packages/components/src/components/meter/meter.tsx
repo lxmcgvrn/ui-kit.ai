@@ -37,7 +37,7 @@ export function Meter({ intent, label, ref, ...props }: MeterProps) {
           {label == null ? null : (
             <div className='flex items-baseline justify-between gap-2'>
               <Label>{label}</Label>
-              <span className='text-lo-contrast mb-1 text-sm'>{renderProps.valueText}</span>
+              <span className='text-accent-11 mb-1 text-sm'>{renderProps.valueText}</span>
             </div>
           )}
 

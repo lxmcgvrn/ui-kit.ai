@@ -37,7 +37,7 @@ const switchContainerStyles = tv({
 
 const trackStyles = tv({
   base: [
-    'bg-tint',
+    'bg-tint-1',
     'h-4 w-7',
     'px-0.5',
     'transition-colors',
@@ -46,7 +46,7 @@ const trackStyles = tv({
     // disabled
     'group-disabled:opacity-50',
     // checked
-    'group-selected:surface-primary',
+    'group-selected:solid',
   ],
 })
 
@@ -55,12 +55,12 @@ const thumbStyles = tv({
     'size-3',
     'rounded-full',
     'ease-out-expo transition-transform duration-500',
-    'bg-[var(--theme-default-text-lo-contrast)]',
+    'bg-accent-11',
     // hover
-    'group-hover:bg-[var(--theme-default-text-hi-contrast)]',
+    'group-hover:bg-accent-12',
     // checked
     'group-selected:translate-x-3',
-    'group-selected:bg-[var(--theme-default-text-accent)]',
+    'group-selected:bg-accent-1',
   ],
 })
 
@@ -120,7 +120,7 @@ Switch.displayName = 'Switch'
 function SwitchLabel({ description, label }: { description?: string; label: string }) {
   return (
     <div>
-      <Label className='text-hi-contrast mb-0 flex items-center gap-1'>{label}</Label>
+      <Label className='text-accent-12 mb-0 flex items-center gap-1'>{label}</Label>
       {description != null ? <Description className='!mt-0'>{description}</Description> : null}
     </div>
   )

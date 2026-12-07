@@ -2,6 +2,7 @@
 
 /* The library stylesheet, straight from source — same order as the docs app. */
 @import '@ui-kit.ai/components/style.css';
+@import '@ui-kit.ai/components/theme.css';
 
 @plugin 'tailwindcss-react-aria-components';
 @source '../../../packages/components/src';

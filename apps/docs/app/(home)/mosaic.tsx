@@ -141,7 +141,7 @@ function Tile({ children, className, component, label }: TileProps) {
         <div className='flex flex-1 items-center-safe justify-center-safe p-4 md:p-6'>{children}</div>
       </ScrollArea>
       <Link
-        className={'border-default text-lo-contrast hover:text-hi-contrast border-t px-4 py-2 text-xs transition-colors'}
+        className={'border-accent-a4 text-accent-11 hover:text-accent-12 border-t px-4 py-2 text-xs transition-colors'}
         href={`/docs/components/${component}`}
       >
         {label}

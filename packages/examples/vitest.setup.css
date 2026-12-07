@@ -1,6 +1,7 @@
 /* The cascade the docs ship, without the docs' page styles. */
 @import 'tailwindcss';
 @import '@ui-kit.ai/components/style.css';
+@import '@ui-kit.ai/components/theme.css';
 
 @plugin 'tailwindcss-react-aria-components';
 

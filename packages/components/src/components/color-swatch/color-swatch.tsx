@@ -10,7 +10,7 @@ import { checkerboard } from '../lib/styles/checkerboard'
 const CHECK_SIZE = '8px'
 
 const colorSwatchStyles = tv({
-  base: ['inline-block', 'size-8', 'rounded-sm', 'border-default border', 'shadow-sm'],
+  base: ['inline-block', 'size-8', 'rounded-sm', 'border-accent-a4 border', 'shadow-sm'],
 })
 
 export interface ColorSwatchProps extends RACColorSwatchProps {}

@@ -30,7 +30,7 @@ export function CodeBlock({ className, intent, ...props }: CodeBlockProps) {
         {...props}
         className={twMerge(
           cardStyles(),
-          'text-hi-contrast text-sm',
+          'bg-surface-3 text-accent-12 text-sm',
           // Fills its slot in any layout, so long lines scroll instead of widening it.
           'w-full min-w-0',
           // A copy button placed straight in the block floats, and shows on hover or focus.
@@ -53,7 +53,7 @@ export function CodeBlockHeader({ className, ...props }: CodeBlockHeaderProps) {
   return (
     <figcaption
       {...props}
-      className={twMerge('border-default text-lo-contrast flex min-h-10 items-center gap-1 border-b ps-4 pe-1.5', className)}
+      className={twMerge('border-accent-a4 text-accent-11 flex min-h-10 items-center gap-1 border-b ps-4 pe-1.5', className)}
     />
   )
 }
@@ -180,17 +180,17 @@ const lineStyles = tv({
     'min-h-[1lh] align-top',
     '[counter-increment:line]',
     // Generated, so numbers and markers stay out of copies and selections.
-    'after:text-placeholder after:absolute after:start-4 after:w-[calc(var(--code-digits)*1ch)] after:text-end',
+    'after:text-neutral-10 after:absolute after:start-4 after:w-[calc(var(--code-digits)*1ch)] after:text-end',
     // Hidden from screen readers, which would read a number before every line.
     'in-data-line-numbers:after:content-[counter(line)_/_""]',
-    'before:text-lo-contrast before:absolute before:start-[calc(1rem+var(--code-numbers))]',
+    'before:text-accent-11 before:absolute before:start-[calc(1rem+var(--code-numbers))]',
   ],
   variants: {
     variant: {
-      added: 'success bg-tint before:content-["+"_/_"added"]',
+      added: 'success bg-tint-1 before:content-["+"_/_"added"]',
       default: '',
-      highlighted: 'bg-tint',
-      removed: 'error bg-tint before:content-["−"_/_"removed"]',
+      highlighted: 'bg-tint-1',
+      removed: 'error bg-tint-1 before:content-["−"_/_"removed"]',
     },
   },
 })
@@ -227,7 +227,7 @@ export function CodeBlockFooter({ className, ...props }: CodeBlockFooterProps) {
   return (
     <div
       {...props}
-      className={twMerge('border-default flex items-center gap-1 border-t p-1.5', className)}
+      className={twMerge('border-accent-a4 flex items-center gap-1 border-t p-1.5', className)}
     />
   )
 }

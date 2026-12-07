@@ -1,4 +1,4 @@
-@import '@ui-kit.ai/theme/generated/style.css';
+@import './tokens.css';
 
 @theme {
   --height-ui-element: 2rem;
@@ -85,7 +85,7 @@
   [data-tag]:has([data-tag-action][data-focus-visible]),
   [data-scroll-area]:focus-visible {
     outline: 2px solid;
-    outline-color: var(--theme-default-bg-primary-hover);
+    outline-color: var(--neutral-12);
     outline-offset: 2px;
   }
 
@@ -212,8 +212,7 @@
   }
 }
 
-/* Global colors for highlighted text */
+/* Highlighted text: a neutral wash that leaves the text its own color. */
 ::selection {
-  background: var(--theme-default-bg-primary);
-  color: var(--theme-default-text-accent);
+  background-color: var(--neutral-a5);
 }

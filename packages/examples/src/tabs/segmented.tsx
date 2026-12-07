@@ -39,7 +39,7 @@ export default function TabsSegmented() {
 
 function PanelContent() {
   return (
-    <div className='bg-base-raised border-default w-full rounded-lg border border-dashed p-4'>
+    <div className='bg-surface-2 border-accent-a4 w-full rounded-lg border border-dashed p-4'>
       <div className='mb-4 flex items-center justify-start gap-2'>
         <Skeleton className='size-10 rounded-full' />
         <Skeleton className='h-6 w-24 rounded-sm' />

@@ -43,6 +43,6 @@ function toBoxClassName(className: string | undefined) {
 
 function toDotClassName(state: TransactionState) {
   const intent = TRANSACTION_STATE_INTENTS[state]
-  const color = intent == null ? 'text-placeholder' : `${intent} text-lo-contrast`
+  const color = intent == null ? 'text-neutral-10' : `${intent} text-accent-11`
   return `${color} size-2 rounded-full bg-current`
 }

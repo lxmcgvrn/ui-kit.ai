@@ -30,17 +30,17 @@ const toggleButtonStyles = tv({
   ],
   compoundVariants: [
     {
-      class: 'surface-primary',
+      class: 'solid',
       isSelected: false,
       variant: 'primary',
     },
     {
-      class: ['shadow-xs', 'border-field text-lo-contrast bg-transparent', 'hover:bg-tint', 'pressed:bg-tint'],
+      class: ['shadow-xs', 'border-accent-a5 text-accent-11 bg-tint-1', 'hover:bg-tint-2', 'pressed:bg-tint-2'],
       isSelected: false,
       variant: 'secondary',
     },
     {
-      class: ['text-lo-contrast border-transparent bg-transparent', 'hover:bg-tint', 'pressed:bg-tint'],
+      class: ['text-accent-11 border-transparent bg-transparent', 'hover:bg-tint-1', 'pressed:bg-tint-2'],
       isSelected: false,
       variant: 'tertiary',
     },
@@ -58,13 +58,11 @@ const toggleButtonStyles = tv({
         // The focus ring has to clear the neighbour it overlaps.
         'focus-visible:z-10',
         // horizontal
-        'group-orientation-horizontal/toggle-group:-ml-px',
-        'group-orientation-horizontal/toggle-group:first:ml-0',
+        'group-orientation-horizontal/toggle-group:not-first:border-l-0',
         'group-orientation-horizontal/toggle-group:first:rounded-l-sm',
         'group-orientation-horizontal/toggle-group:last:rounded-r-sm',
         // vertical
-        'group-orientation-vertical/toggle-group:-mt-px',
-        'group-orientation-vertical/toggle-group:first:mt-0',
+        'group-orientation-vertical/toggle-group:not-first:border-t-0',
         'group-orientation-vertical/toggle-group:first:rounded-t-sm',
         'group-orientation-vertical/toggle-group:last:rounded-b-sm',
       ],
@@ -75,7 +73,7 @@ const toggleButtonStyles = tv({
     isSelected: {
       false: '',
       // Sits in rather than on: tinted, ruled, and unlifted.
-      true: ['border-field text-hi-contrast bg-tint', 'hover:bg-tint', 'pressed:bg-tint', 'shadow-none'],
+      true: ['border-accent-a5 text-accent-12 bg-tint-2', 'shadow-none'],
     },
     variant: {
       primary: '',

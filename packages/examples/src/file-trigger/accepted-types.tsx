@@ -23,7 +23,7 @@ export default function FileTriggerAcceptedTypes() {
           Select images
         </Button>
       </FileTrigger>
-      <span className='text-lo-contrast text-sm'>{files.join(', ')}</span>
+      <span className='text-accent-11 text-sm'>{files.join(', ')}</span>
     </div>
   )
 }

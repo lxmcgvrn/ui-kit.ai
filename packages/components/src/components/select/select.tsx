@@ -76,7 +76,7 @@ export function SelectButton({ isBorderless, slotLeft, slotRight, ...props }: Se
   const selectedItemProps = state?.selectedItems[0]?.props as undefined | { icon?: SlotNode }
   const chevron = state?.isOpen === true ? <LucideChevronUp aria-hidden /> : <LucideChevronDown aria-hidden />
   const rightSlot = renderSlot(slotRight ?? chevron, {
-    className: 'text-placeholder [&:is(svg)]:size-4 [&:is(svg)]:shrink-0',
+    className: 'text-neutral-10 [&:is(svg)]:size-4 [&:is(svg)]:shrink-0',
     'data-slot': 'slot-right',
   })
 
@@ -94,10 +94,10 @@ export function SelectButton({ isBorderless, slotLeft, slotRight, ...props }: Se
       data-variant-borderless={isBorderless}
     >
       {renderSlot(selectedItemProps?.icon ?? slotLeft, {
-        className: 'text-placeholder [&:is(svg)]:size-4 [&:is(svg)]:shrink-0',
+        className: 'text-neutral-10 [&:is(svg)]:size-4 [&:is(svg)]:shrink-0',
         'data-slot': 'slot-left',
       })}
-      <RACSelectValue className={twMerge(['inline-flex flex-1 items-center gap-2', 'truncate', 'placeholder-shown:text-placeholder'])}>
+      <RACSelectValue className={twMerge(['inline-flex flex-1 items-center gap-2', 'truncate', 'placeholder-shown:text-neutral-10'])}>
         {({ selectedText }) => selectedText}
       </RACSelectValue>
       {rightSlot == null ? null : <AnimatedIconContainer>{rightSlot}</AnimatedIconContainer>}

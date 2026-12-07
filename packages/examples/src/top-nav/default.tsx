@@ -8,26 +8,26 @@ export default function TopNavDefault() {
     <TopNav>
       <div className='flex items-center gap-6'>
         <Link
-          className='text-hi-contrast hover:text-lo-contrast flex items-center gap-1 font-semibold transition-colors'
+          className='text-accent-12 hover:text-accent-11 flex items-center gap-1 font-semibold transition-colors'
           href='/'
         >
           ❖ ui-kit.ai
         </Link>
         <div className='flex items-center gap-4'>
           <Link
-            className='text-hi-contrast hover:text-lo-contrast text-sm transition-colors'
+            className='text-accent-12 hover:text-accent-11 text-sm transition-colors'
             href='#'
           >
             Docs
           </Link>
           <Link
-            className='text-hi-contrast hover:text-lo-contrast text-sm transition-colors'
+            className='text-accent-12 hover:text-accent-11 text-sm transition-colors'
             href='#'
           >
             Components
           </Link>
           <Link
-            className='text-hi-contrast hover:text-lo-contrast text-sm transition-colors'
+            className='text-accent-12 hover:text-accent-11 text-sm transition-colors'
             href='#'
           >
             Theme

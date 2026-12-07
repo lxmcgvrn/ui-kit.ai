@@ -41,9 +41,9 @@ import { Skeleton } from '../skeleton/skeleton'
 const columnWrapperStyles = tv({
   base: [
     'group/column relative',
-    'border-default border-b',
+    'border-accent-a4 border-b',
     '[&:focus-within]:z-20 [&:hover]:z-20',
-    'text-lo-contrast',
+    'text-accent-11',
     'align-bottom',
     // The label and resizer take the pointer, not the whole header.
     'pointer-events-none',
@@ -60,8 +60,8 @@ const resizerStyles = tv({
     'touch-none',
     'resizable-left:cursor-w-resize resizable-right:cursor-e-resize cursor-col-resize',
     'after:h-4 after:w-0.5 after:rounded-sm',
-    'after:bg-(--theme-default-border-default) after:transition-colors',
-    'hover:after:bg-primary focus-visible:after:bg-primary resizing:after:bg-primary',
+    'after:bg-accent-a4 after:transition-colors',
+    'hover:after:bg-accent-12 focus-visible:after:bg-accent-12 resizing:after:bg-accent-12',
   ],
 })
 
@@ -108,7 +108,11 @@ const columnLabelStyles = tv({
     },
     isSortable: {
       // -me-6 also cancels the icon and its gap.
-      true: ['-me-6', 'cursor-pointer', 'data-hovered:text-hi-contrast data-hovered:bg-tint data-focus-visible:bg-tint transition-colors'],
+      true: [
+        '-me-6',
+        'cursor-pointer',
+        'data-hovered:text-accent-12 data-hovered:bg-tint-1 data-focus-visible:bg-tint-1 transition-colors',
+      ],
     },
   },
 })
@@ -128,7 +132,7 @@ const cellStyles = tv({
     '-outline-offset-2',
     'group-data-[compact]/table:first:pl-0 group-data-[compact]/table:last:pr-0',
     // border styles
-    'border-default border-b group-last/row:border-b-0',
+    'border-accent-a4 border-b group-last/row:border-b-0',
   ],
   defaultVariants: {
     alignment: 'start',
@@ -147,17 +151,16 @@ const rowStyles = tv({
     'group/row',
     'w-full',
     'relative -outline-offset-2',
-    'text-hi-contrast disabled:text-placeholder',
+    'text-accent-12 disabled:text-neutral-10',
     'transition-colors',
     // hover styles
-    // Lighter than selected, so the two read apart.
-    'hover:bg-tint/50 hover:select-none',
+    'hover:bg-tint-1 hover:select-none',
     'hover:cursor-pointer hover:disabled:cursor-not-allowed',
     // pressed styles
-    'pressed:bg-tint',
+    'pressed:bg-tint-2',
     // selected styles
     'selected:select-none',
-    'selected:bg-tint',
+    'selected:bg-tint-2',
     // drag styles
     'dragging:opacity-50',
   ],
@@ -178,7 +181,7 @@ const dropIndicatorStyles = tv({
     '[&>td]:relative',
     '[&>td]:after:absolute [&>td]:after:inset-x-0 [&>td]:after:top-0 [&>td]:after:z-10',
     '[&>td]:after:h-0.5 [&>td]:after:-translate-y-1/2 [&>td]:after:rounded-full',
-    '[&>td]:after:bg-primary [&>td]:after:opacity-0',
+    '[&>td]:after:bg-accent-12 [&>td]:after:opacity-0',
     'drop-target:[&>td]:after:opacity-100',
   ],
 })
@@ -371,7 +374,7 @@ export function Row<TColumn extends object>({ children, className, columns, id, 
         >
           {/* React Aria turns off pointer events on the button, so the row drives its styles. */}
           <Button
-            className='text-lo-contrast/50 group-[:hover]/row:text-lo-contrast size-6 px-0'
+            className='text-neutral-10 group-[:hover]/row:text-accent-11 size-6 px-0'
             isIcon
             slot='drag'
             variant='tertiary'

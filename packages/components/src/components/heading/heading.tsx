@@ -28,7 +28,7 @@ export function Heading({ level = 3, ...props }: HeadingProps) {
   return (
     <RACHeading
       {...props}
-      className={twMerge(heading({ level }), 'text-hi-contrast mb-4', props.className)}
+      className={twMerge(heading({ level }), 'text-accent-12 mb-4', props.className)}
       level={level}
     />
   )

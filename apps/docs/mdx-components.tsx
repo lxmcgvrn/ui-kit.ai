@@ -3,7 +3,6 @@ import type { ComponentProps, ReactNode } from 'react'
 
 import { ComponentPreview } from '#components/component-preview'
 import { PropsTable } from '#components/props-table'
-import { ButtonThemeEditor } from '#components/theme-editor'
 import {
   CardDescription,
   CardHeader,
@@ -35,7 +34,7 @@ const headingStyles = tv({
 })
 
 const calloutStyles = tv({
-  base: 'border-default bg-tint my-4 flex gap-3 rounded-lg border p-3 text-sm [&_p]:mb-0',
+  base: 'border-accent-a4 bg-accent-a2 my-4 flex gap-3 rounded-lg border p-3 text-sm [&_p]:mb-0',
   defaultVariants: { type: 'info' },
   variants: {
     // Intent classes recolor the border and text from the theme.
@@ -53,7 +52,6 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
 
 const mdxComponents: MDXComponents = {
   a: ({ children, href }: ComponentProps<'a'>) => <Link href={href}>{children}</Link>,
-  ButtonThemeEditor,
   Callout,
   Card,
   Cards: (props) => (
@@ -90,13 +88,13 @@ const mdxComponents: MDXComponents = {
   td: (props) => (
     <td
       {...props}
-      className='border-default border-b px-2 py-1.5'
+      className='border-accent-a4 border-b px-2 py-1.5'
     />
   ),
   th: (props) => (
     <th
       {...props}
-      className='border-default text-hi-contrast border-b px-2 py-1.5 text-start font-medium'
+      className='border-accent-a4 text-accent-12 border-b px-2 py-1.5 text-start font-medium'
     />
   ),
   ul: (props) => (
@@ -135,7 +133,7 @@ function Callout({ children, title, type }: { children: ReactNode; title?: strin
     <div className={calloutStyles({ type })}>
       <Icon className='mt-0.5 size-4 shrink-0' />
       <div>
-        {title == null ? null : <p className='text-hi-contrast mb-1 font-medium'>{title}</p>}
+        {title == null ? null : <p className='text-accent-12 mb-1 font-medium'>{title}</p>}
         {children}
       </div>
     </div>

@@ -47,7 +47,7 @@ function NodeItem({ node }: { node: Node }) {
         <span className='flex items-center gap-1.5'>
           <LucideFolder
             aria-hidden
-            className='text-lo-contrast size-4'
+            className='text-accent-11 size-4'
           />
           {node.name}
         </span>

@@ -58,7 +58,7 @@ export function LayoutSidebar({ children, className, ...props }: ComponentProps<
   return (
     <aside
       {...props}
-      className={twMerge('bg-base sticky top-12 hidden h-[calc(100dvh-3rem)] w-64 shrink-0 md:block', className)}
+      className={twMerge('bg-surface-1 sticky top-12 hidden h-[calc(100dvh-3rem)] w-64 shrink-0 md:block', className)}
     >
       <ScrollArea
         className='h-full p-3'

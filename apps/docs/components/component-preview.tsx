@@ -20,7 +20,7 @@ export async function ComponentPreview({ children, name }: ComponentPreviewProps
     <Card className='my-6'>
       <DemoFrame>{children}</DemoFrame>
 
-      <Disclosure className='border-default border-t'>
+      <Disclosure className='border-accent-a4 border-t'>
         <div className='p-1'>
           <DisclosureButton>
             <span className='group-expanded:hidden'>View code</span>

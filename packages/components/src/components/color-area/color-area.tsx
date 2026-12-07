@@ -7,7 +7,7 @@ import { tv } from 'tailwind-variants'
 import { colorThumbStyles } from '../lib/styles/color-thumb'
 
 const colorAreaStyles = tv({
-  base: ['size-48', 'rounded-sm', 'border-default border', 'disabled:opacity-50'],
+  base: ['size-48', 'rounded-sm', 'border-accent-a4 border', 'disabled:opacity-50'],
 })
 
 export interface ColorAreaProps extends Omit<RACColorAreaProps, 'children'> {}

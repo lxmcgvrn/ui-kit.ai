@@ -41,21 +41,20 @@ const checkboxContainerStyles = tv({
 const boxStyles = tv({
   base: [
     'group/box',
-    'bg-base',
-    'border-field border',
+    'bg-tint-1',
+    'border-accent-a5 border',
     'size-4',
     'transition-colors',
     'flex flex-shrink-0 items-center justify-center',
-    // The step that stays square-shouldered: `sm` would round this to a circle.
-    'rounded-xs',
+    'rounded-sm',
     // disabled
     'data-disabled:opacity-50',
     // hover
-    'data-hovered:bg-tint',
-    'data-hovered:border-field-hover',
+    'data-hovered:bg-tint-2',
+    'data-hovered:border-accent-a6',
     // checked, either way
-    'data-selected:surface-primary',
-    'data-indeterminate:surface-primary',
+    'data-selected:solid',
+    'data-indeterminate:solid',
   ],
 })
 
@@ -65,10 +64,10 @@ const iconStyles = tv({
     'transition-colors',
     'stroke-transparent',
     // hover
-    'group-data-hovered/box:stroke-[var(--theme-default-text-lo-contrast)]',
-    'group-hover/row:stroke-[var(--theme-default-text-lo-contrast)]',
-    'group-data-selected/box:stroke-[var(--theme-default-text-accent)]',
-    'group-data-indeterminate/box:stroke-[var(--theme-default-text-accent)]',
+    'group-data-hovered/box:stroke-accent-11',
+    'group-hover/row:stroke-accent-11',
+    'group-data-selected/box:stroke-accent-1',
+    'group-data-indeterminate/box:stroke-accent-1',
   ],
 })
 
@@ -167,7 +166,7 @@ CheckboxIndicator.displayName = 'CheckboxIndicator'
 function CheckboxLabel({ description, label }: { description?: string; label: string }) {
   return (
     <div>
-      <Label className='text-hi-contrast mb-0 flex items-center gap-1'>{label}</Label>
+      <Label className='text-accent-12 mb-0 flex items-center gap-1'>{label}</Label>
       {description != null ? <Description className='!mt-0'>{description}</Description> : null}
     </div>
   )

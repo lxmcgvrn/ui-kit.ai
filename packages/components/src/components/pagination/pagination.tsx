@@ -145,7 +145,7 @@ export function PaginationSummary({ children, className, ...props }: PaginationS
       aria-atomic
       aria-live='polite'
       {...props}
-      className={twMerge('text-lo-contrast text-sm tabular-nums', className)}
+      className={twMerge('text-accent-11 text-sm tabular-nums', className)}
     >
       {typeof children === 'function' ? children(state) : (children ?? text)}
     </span>
@@ -295,7 +295,7 @@ export function PaginationPages({ className, siblingCount = 1, ...props }: Pagin
         ) : (
           <li
             aria-hidden
-            className='text-placeholder w-(--height-ui-element) text-center text-sm select-none'
+            className='text-neutral-10 w-(--height-ui-element) text-center text-sm select-none'
             key={item}
           >
             &hellip;

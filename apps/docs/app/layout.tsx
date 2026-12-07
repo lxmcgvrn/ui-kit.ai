@@ -7,7 +7,6 @@ import './global.css'
 
 import { UIKitRouterProvider } from '#components/providers/router-provider'
 import { SearchDialog } from '#components/search'
-import { DrawerThemeEditor } from '#components/theme-editor'
 import { ExamplesProviders } from '@ui-kit.ai/examples/providers'
 import { ThemeProvider } from 'next-themes'
 
@@ -39,8 +38,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           <UIKitRouterProvider>
             <ExamplesProviders>
               {children}
-              {/* Mounted once, site-wide: they restore saved state and answer ⌘K. */}
-              <DrawerThemeEditor />
+              {/* Mounted once, site-wide, to answer ⌘K. */}
               <SearchDialog />
             </ExamplesProviders>
           </UIKitRouterProvider>

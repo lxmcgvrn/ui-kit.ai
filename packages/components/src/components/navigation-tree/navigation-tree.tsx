@@ -25,15 +25,17 @@ const navigationTreeItemStyles = tv({
     'group/nav-item',
     'flex h-7 items-center',
     'rounded-md',
-    'text-lo-contrast font-medium',
+    'text-accent-11 font-medium',
     'cursor-default select-none',
     '-outline-offset-2',
     'transition-colors',
     'forced-color-adjust-none',
     // hover
-    'hover:bg-tint',
+    'hover:bg-tint-1',
+    // pressed
+    'pressed:bg-tint-2',
     // disabled
-    'disabled:text-placeholder',
+    'disabled:text-neutral-10',
   ],
   defaultVariants: {
     variant: 'item',
@@ -41,12 +43,12 @@ const navigationTreeItemStyles = tv({
   variants: {
     variant: {
       // Folds a group of items under a small label, and parts it from the rows above.
-      category: ['text-placeholder text-xs', 'not-first:mt-4'],
+      category: ['text-neutral-10 text-xs', 'not-first:mt-4'],
       item: [
         'text-sm',
-        'data-current:bg-tint data-current:text-hi-contrast',
+        'data-current:bg-tint-2 data-current:text-accent-12',
         // A folded parent stands in for the current page it hides.
-        'data-[current-ancestor]:not-expanded:text-hi-contrast',
+        'data-[current-ancestor]:not-expanded:text-accent-12',
       ],
     },
   },
@@ -126,7 +128,7 @@ export function NavigationTreeItem<T extends object>({
               <span className='truncate'>{title}</span>
               {/* Without a link of its own, the row folds, so the chevron sits by the title. */}
               {hasChildItems && !hasLink ? <NavigationTreeChevron /> : null}
-              {slotRight == null ? null : <span className='text-lo-contrast ms-auto text-xs tabular-nums'>{slotRight}</span>}
+              {slotRight == null ? null : <span className='text-accent-11 ms-auto text-xs tabular-nums'>{slotRight}</span>}
             </RACLink>
             {hasChildItems && hasLink ? (
               <RACButton
@@ -149,7 +151,7 @@ function NavigationTreeChevron() {
   return (
     <LucideChevronDown
       aria-hidden
-      className='text-placeholder ease-out-expo group-not-expanded/nav-item:-rotate-90 size-3.5 shrink-0 transition-transform duration-500'
+      className='text-neutral-10 ease-out-expo group-not-expanded/nav-item:-rotate-90 size-3.5 shrink-0 transition-transform duration-500'
     />
   )
 }

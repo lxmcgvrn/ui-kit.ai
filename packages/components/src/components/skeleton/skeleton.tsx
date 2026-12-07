@@ -13,8 +13,8 @@ export function Skeleton(props: SkeletonProps) {
         'animate-shimmer',
         'h-4 max-w-full',
         'rounded-sm',
-        'bg-tint bg-linear-to-r bg-size-[200%_100%]',
-        'from-(--theme-default-bg-tint) via-(--theme-default-bg-base-raised) to-(--theme-default-bg-tint)',
+        'bg-tint-1 bg-linear-to-r bg-size-[200%_100%]',
+        'via-accent-a3 from-transparent to-transparent',
         props.className
       )}
     />

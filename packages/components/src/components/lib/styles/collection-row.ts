@@ -5,27 +5,27 @@ export const collectionRowStyles = tv({
   base: [
     'group/row',
     'flex items-center gap-2',
-    'text-hi-contrast text-sm',
+    'text-accent-12 text-sm',
     'cursor-default select-none',
     'rounded-sm px-2 py-1',
     '-outline-offset-2',
     'transition-colors',
     'forced-color-adjust-none',
     // disabled
-    'disabled:text-placeholder',
+    'disabled:text-neutral-10',
     // hover
-    'hover:bg-tint',
+    'hover:bg-tint-1',
     // focus
-    'focus-visible:bg-tint',
+    'focus-visible:bg-tint-1',
     // pressed
-    'pressed:bg-tint',
+    'pressed:bg-tint-2',
     // selected
-    'selected:bg-tint',
+    'selected:bg-tint-2',
     // current page, for rows that navigate
-    'data-current:bg-tint',
+    'data-current:bg-tint-2',
     // drag and drop
     'dragging:opacity-50',
-    'drop-target:bg-tint',
+    'drop-target:bg-tint-1',
   ],
 })
 
@@ -34,10 +34,10 @@ export const collectionRowButtonStyles = tv({
   base: [
     'flex shrink-0 items-center justify-center',
     'size-4 rounded-sm',
-    'text-lo-contrast',
+    'text-accent-11',
     'cursor-pointer',
     '[&_svg]:shrink-0 [:where(&)_svg]:size-4',
     // hover
-    'hover:text-hi-contrast',
+    'hover:text-accent-12',
   ],
 })

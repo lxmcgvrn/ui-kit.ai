@@ -9,7 +9,7 @@ export default function ScrollAreaShims() {
     <div className='flex w-full flex-wrap gap-4'>
       <ScrollArea
         aria-label='On the page'
-        className='border-default h-48 min-w-64 flex-1 rounded-lg border'
+        className='border-accent-a4 h-48 min-w-64 flex-1 rounded-lg border'
         showShims
       >
         <div className='space-y-2 p-4 text-base'>

@@ -19,9 +19,9 @@ export function Breadcrumb({ className, id, ...props }: BreadcrumbProps) {
     >
       <RACLink
         {...props}
-        className={props.href != null ? 'text-lo-contrast hover:text-hi-contrast underline decoration-dotted' : 'text-placeholder'}
+        className={props.href != null ? 'text-accent-11 hover:text-accent-12 underline decoration-dotted' : 'text-neutral-10'}
       />
-      {props.href != null && <LucideChevronRight className='text-hi-contrast size-4' />}
+      {props.href != null && <LucideChevronRight className='text-accent-12 size-4' />}
     </RACBreadcrumb>
   )
 }
