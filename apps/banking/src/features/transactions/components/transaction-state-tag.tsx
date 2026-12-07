@@ -2,6 +2,8 @@ import { Tag, type TagProps } from '@ui-kit.ai/components'
 
 import type { TransactionState, TransactionType } from '~/types/api'
 
+import { TransactionStateIcon } from './transaction-state-icon'
+
 export const TRANSACTION_STATE_LABELS: Record<TransactionState, string> = {
   completed: 'Completed',
   failed: 'Failed',
@@ -25,6 +27,7 @@ export function TransactionStateTag({ state }: { state: TransactionState }) {
   return (
     <Tag
       intent={STATE_INTENTS[state]}
+      slotLeft={<TransactionStateIcon state={state} />}
       variant='tinted'
     >
       {TRANSACTION_STATE_LABELS[state]}

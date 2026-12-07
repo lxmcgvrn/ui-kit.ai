@@ -16,10 +16,12 @@ const FILTER_GROUPS = (
       <FilterGroupItem id='closed'>Closed</FilterGroupItem>
     </FilterGroup>
     <FilterGroup
-      id='priority'
-      textValue='Priority'
+      id='due'
+      selectionMode='single'
+      textValue='Due'
     >
-      <FilterGroupItem id='high'>High</FilterGroupItem>
+      <FilterGroupItem id='today'>Today</FilterGroupItem>
+      <FilterGroupItem id='this-week'>This week</FilterGroupItem>
     </FilterGroup>
   </>
 )
@@ -31,7 +33,7 @@ interface FiltersProps {
 function Filters({ defaultValue = [] }: FiltersProps) {
   const [value, setValue] = useState(defaultValue)
 
-  const onClear = () => {
+  const onReset = () => {
     setValue([])
   }
 
@@ -44,10 +46,10 @@ function Filters({ defaultValue = [] }: FiltersProps) {
         {FILTER_GROUPS}
       </FilterMenu>
       <button
-        onClick={onClear}
+        onClick={onReset}
         type='button'
       >
-        Clear
+        Reset
       </button>
     </>
   )
@@ -59,34 +61,60 @@ const EVEN_UNDER_MENU = { hidden: true }
 
 const OPEN_FILTER: FilterValue = { id: 'status', values: ['open'] }
 
-const HIGH_FILTER: FilterValue = { id: 'priority', values: ['high'] }
+const TODAY_FILTER: FilterValue = { id: 'due', values: ['today'] }
 
-/** Opens the trigger's menu and picks a value from a filter's submenu. */
-async function pick(filter: string, option: string) {
-  await userEvent.click(screen.getByRole('button', { name: 'Add filter' }))
-  await userEvent.click(await screen.findByRole('menuitem', { name: filter }))
-  await userEvent.click(await screen.findByRole('menuitemcheckbox', { name: option }))
+/** Opens a pill and picks a value. Pick one, and the menu lists radios. */
+async function pick(group: string, option: string, role: 'menuitemcheckbox' | 'menuitemradio' = 'menuitemcheckbox') {
+  await userEvent.click(screen.getByRole('button', { name: group }))
+  await userEvent.click(await screen.findByRole(role, { name: option }))
 }
 
-test('the trigger menu stays open while people pick several values', async () => {
+test('each group shows as a pill', () => {
+  render(<Filters />)
+
+  expect(screen.getByRole('button', { name: 'Status' })).toBeDefined()
+  expect(screen.getByRole('button', { name: 'Due' })).toBeDefined()
+})
+
+test('the menu stays open while people pick several values', async () => {
   render(<Filters />)
 
   await pick('Status', 'Open')
   await userEvent.click(await screen.findByRole('menuitemcheckbox', { name: 'Closed' }))
 
   await waitFor(() => {
-    expect(screen.getByRole('button', { ...EVEN_UNDER_MENU, name: 'Open, Closed' })).toBeDefined()
+    expect(screen.getByRole('button', { ...EVEN_UNDER_MENU, name: 'Status: Open, Closed' })).toBeDefined()
   })
 })
 
-test('the tag lists values in pick order', async () => {
-  render(<Filters defaultValue={[{ id: 'status', values: ['closed'] }]} />)
+test('a single-selection group closes its menu on pick', async () => {
+  render(<Filters />)
 
-  await userEvent.click(screen.getByRole('button', { name: 'Closed' }))
-  await userEvent.click(await screen.findByRole('menuitemcheckbox', { name: 'Open' }))
+  await pick('Due', 'Today', 'menuitemradio')
 
   await waitFor(() => {
-    expect(screen.getByRole('button', { ...EVEN_UNDER_MENU, name: 'Closed, Open' })).toBeDefined()
+    expect(screen.queryByRole('menu')).toBeNull()
+  })
+  expect(screen.getByRole('button', { name: 'Due: Today' })).toBeDefined()
+})
+
+test('a single-selection group swaps its value', async () => {
+  render(<Filters defaultValue={[TODAY_FILTER]} />)
+
+  await pick('Due: Today', 'This week', 'menuitemradio')
+
+  await waitFor(() => {
+    expect(screen.getByRole('button', { name: 'Due: This week' })).toBeDefined()
+  })
+})
+
+test('the pill lists values in pick order', async () => {
+  render(<Filters defaultValue={[{ id: 'status', values: ['closed'] }]} />)
+
+  await pick('Status: Closed', 'Open')
+
+  await waitFor(() => {
+    expect(screen.getByRole('button', { ...EVEN_UNDER_MENU, name: 'Status: Closed, Open' })).toBeDefined()
   })
 })
 
@@ -95,7 +123,7 @@ test('onChange receives the whole next list', async () => {
   render(
     <FilterMenu
       onChange={onChange}
-      value={[HIGH_FILTER]}
+      value={[TODAY_FILTER]}
     >
       {FILTER_GROUPS}
     </FilterMenu>
@@ -103,18 +131,17 @@ test('onChange receives the whole next list', async () => {
 
   await pick('Status', 'Open')
 
-  expect(onChange).toHaveBeenLastCalledWith([HIGH_FILTER, OPEN_FILTER])
+  expect(onChange).toHaveBeenLastCalledWith([TODAY_FILTER, OPEN_FILTER])
 })
 
 test('clearing the last value removes the filter', async () => {
   render(<Filters defaultValue={[OPEN_FILTER]} />)
 
-  await userEvent.click(screen.getByRole('button', { name: 'Open' }))
-  await userEvent.click(await screen.findByRole('menuitemcheckbox', { name: 'Open' }))
+  await pick('Status: Open', 'Open')
   await userEvent.keyboard('{Escape}')
 
   await waitFor(() => {
-    expect(screen.queryByRole('group')).toBeNull()
+    expect(screen.getByRole('button', { name: 'Status' })).toBeDefined()
   })
 })
 
@@ -124,19 +151,26 @@ test('the remove button removes the filter', async () => {
   await userEvent.click(getRemoveButton('Status filter'))
 
   await waitFor(() => {
-    expect(screen.queryByRole('group')).toBeNull()
+    expect(screen.getByRole('button', { name: 'Status' })).toBeDefined()
   })
 })
 
-test('the keyboard opens the menu on its first item', async () => {
+test('removing a filter from the keyboard focuses its pill', async () => {
+  render(<Filters defaultValue={[OPEN_FILTER, TODAY_FILTER]} />)
+
+  getRemoveButton('Status filter').focus()
+  await userEvent.keyboard('{Enter}')
+
+  await waitFor(() => {
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Status' }))
+  })
+})
+
+test('the keyboard opens a pill on its first value', async () => {
   render(<Filters />)
 
-  screen.getByRole('button', { name: 'Add filter' }).focus()
+  screen.getByRole('button', { name: 'Status' }).focus()
   await userEvent.keyboard('{Enter}')
-  await waitFor(() => {
-    expect(document.activeElement).toHaveAccessibleName('Status')
-  })
-  await userEvent.keyboard('{ArrowRight}')
   await waitFor(() => {
     expect(document.activeElement).toHaveAccessibleName('Open')
   })
@@ -147,68 +181,29 @@ test('the keyboard opens the menu on its first item', async () => {
   })
 })
 
-test('closing the menu focuses the Add filter button', async () => {
-  render(<Filters />)
+test('resetting the value empties every pill', async () => {
+  render(<Filters defaultValue={[OPEN_FILTER, TODAY_FILTER]} />)
 
-  await pick('Status', 'Open')
-  // The first closes the submenu.
-  await userEvent.keyboard('{Escape}{Escape}')
-
-  await waitFor(() => {
-    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Add filter' }))
-  })
-})
-
-test('removing a filter from the keyboard focuses the Add filter button', async () => {
-  render(<Filters defaultValue={[OPEN_FILTER, HIGH_FILTER]} />)
-
-  getRemoveButton('Status filter').focus()
-  await userEvent.keyboard('{Enter}')
-
-  await waitFor(() => {
-    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Add filter' }))
-  })
-})
-
-test('resetting the value removes every tag', async () => {
-  render(<Filters defaultValue={[OPEN_FILTER, HIGH_FILTER]} />)
-
-  await userEvent.click(screen.getByRole('button', { name: 'Clear' }))
+  await userEvent.click(screen.getByRole('button', { name: 'Reset' }))
 
   expect(screen.queryByRole('group')).toBeNull()
-  // Leaving tags unmount after their exit transition.
-  await waitFor(
-    () => {
-      expect(document.querySelector('[role="group"]')).toBeNull()
-    },
-    { timeout: 2000 }
-  )
+  expect(screen.getByRole('button', { name: 'Status' })).toBeDefined()
+  expect(screen.getByRole('button', { name: 'Due' })).toBeDefined()
 })
 
-test('re-adding a filter while its tag leaves keeps one tag', async () => {
-  render(<Filters defaultValue={[OPEN_FILTER, HIGH_FILTER]} />)
-
-  await userEvent.click(getRemoveButton('Status filter'))
-  await pick('Status', 'Open')
-
-  await waitFor(() => {
-    expect(screen.getAllByRole('group', { ...EVEN_UNDER_MENU, name: 'Status filter' })).toHaveLength(1)
-  })
-})
-
-test('a filter with no definition renders nothing', () => {
+test('a filter with no definition shows nothing', () => {
   render(<Filters defaultValue={[{ id: 'unknown', values: ['x'] }]} />)
 
   expect(screen.queryByRole('group')).toBeNull()
 })
 
-test('a filter that names an item, not a group, renders nothing', () => {
+test('a filter that names an item, not a group, shows nothing', () => {
   render(<Filters defaultValue={[{ id: 'open', values: ['closed'] }]} />)
 
   expect(screen.queryByRole('group')).toBeNull()
 })
 
-test('textValue labels the tag when an item has rich children', () => {
+test('textValue labels the pill when an item has rich children', () => {
   render(
     <FilterMenu
       onChange={vi.fn()}
@@ -228,10 +223,10 @@ test('textValue labels the tag when an item has rich children', () => {
     </FilterMenu>
   )
 
-  expect(screen.getByRole('button', { name: 'Me' })).toBeDefined()
+  expect(screen.getByRole('button', { name: 'Owner: Me' })).toBeDefined()
 })
 
-/** A filter tag's close button, which takes its context from the tag's group label. */
-function getRemoveButton(tag: string) {
-  return within(screen.getByRole('group', { name: tag })).getByRole('button', { name: 'Remove' })
+/** An active pill's close button. The pill's group label gives it context. */
+function getRemoveButton(pill: string) {
+  return within(screen.getByRole('group', { name: pill })).getByRole('button', { name: 'Remove' })
 }

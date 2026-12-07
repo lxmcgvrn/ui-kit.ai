@@ -1,7 +1,7 @@
 'use client'
 
 import { FilterGroup, FilterGroupItem, FilterMenu, type FilterValue } from '@ui-kit.ai/components'
-import { LucideCalendarClock, LucideFlag, LucideRepeat, LucideSignal, LucideSignalHigh, LucideSignalLow, LucideZap } from 'lucide-react'
+import { LucideCalendarClock, LucideSignal, LucideSignalHigh, LucideSignalLow, LucideZap } from 'lucide-react'
 import { useState } from 'react'
 
 const URGENT_WORK: FilterValue[] = [
@@ -19,7 +19,6 @@ export default function FilterMenuApplied() {
         value={value}
       >
         <FilterGroup
-          icon={<LucideFlag />}
           id='priority'
           textValue='Priority'
         >
@@ -49,8 +48,8 @@ export default function FilterMenuApplied() {
           </FilterGroupItem>
         </FilterGroup>
         <FilterGroup
-          icon={<LucideRepeat />}
           id='cycle'
+          selectionMode='single'
           textValue='Cycle'
         >
           <FilterGroupItem

@@ -29,15 +29,16 @@ A `Tag` is the pill. On its own it shows a label. Put a control inside it to mak
 - `TagLink` fills the tag, and navigates somewhere.
 - `TagCloseButton` sits at the end, and removes the tag.
 
-The tag shows the hover and the focus ring for its button or link. These controls throw outside a
-`Tag` or `TagGroupItem`.
+Hovering a button or link tints the whole tag, close button included, and the tag shows its
+focus ring. These controls throw outside a `Tag` or `TagGroupItem`.
 
 A `TagGroupItem` is a `Tag` inside a `TagGroup`, which adds arrow-key navigation, selection and
 removal.
 
 `intent` colors a tag semantically. `variant` sets its look: `outlined` by default, `dashed`,
-`filled`, or `tinted`, a soft fill with no outline that suits dense rows such as table cells. Both
-go on the `Tag`.
+`filled`, or `tinted`, a soft fill with no outline that suits dense rows such as table cells.
+`size` is `md` by default, and `lg` matches a `Button`'s height, for a toolbar. All three go on the
+`Tag`.
 
 ## Slots
 
@@ -83,8 +84,8 @@ Add a `TagCloseButton` after the label, button or link, and pass it `onPress`. I
 
 A `Tag` renders a plain `div`, with no role. Once it holds two controls, give it `role='group'` and
 an `aria-label`, so assistive tech announces them as one tag. The group's label says what the close
-button removes, so the button's own label stays short. The filter tags in a
-[FilterMenu](/docs/components/filter-menu) do this.
+button removes, so the button's own label stays short. A [FilterMenu](/docs/components/filter-menu)
+pill does this once a value applies.
 
 <ComponentPreview name='tag/tag-close-button'>
   <TagTagCloseButton />

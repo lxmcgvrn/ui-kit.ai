@@ -1,6 +1,6 @@
 ---
 title: FilterMenu
-description: Builds a row of filters people add from a menu and edit in place, one tag per filter.
+description: A row of pills, one per property people can filter by, each with a menu of values.
 ---
 
 import FilterMenuApplied from '@ui-kit.ai/examples/filter-menu/applied'
@@ -17,9 +17,8 @@ import { FilterGroup, FilterGroupItem, FilterMenu } from '@ui-kit.ai/components'
 ```
 
 Describe what people can filter by, once, as children. Each `FilterGroup` is a property, such as
-"Status", and each `FilterGroupItem` inside it is a value people can pick. `FilterMenu` builds the
-rest from them: a tag for each applied filter, a menu to add more, and a menu on each tag to change
-its values.
+"Status", and each `FilterGroupItem` inside it is a value people can pick. `FilterMenu` shows a pill
+for each group, which opens a menu of its values.
 
 ```tsx
 <FilterMenu
@@ -27,7 +26,6 @@ its values.
   value={value}
 >
   <FilterGroup
-    icon={<LucidePackage />}
     id='status'
     textValue='Status'
   >
@@ -37,21 +35,26 @@ its values.
 </FilterMenu>
 ```
 
-`FilterMenu` renders no wrapper, so its tags flow into the parent's flex row. Put a search field or
-other controls in the same row, as above. An "Add filter" button ends the row. Its menu stays open,
-and holds its place as new tags push the button along, so people can pick several values in a row.
+`FilterMenu` renders no wrapper, so its pills flow into the parent's flex row. Put a search field or
+other controls in the same row, as above. The pills stay put whether or not a filter applies, so
+people always find a property in the same place.
 
 ## Groups and items
 
-A `FilterGroup` takes an `id`, a `textValue` that names it in the menu and on its tags, and an
-optional `icon`. A `FilterGroupItem` takes the same props as a `MenuItem`. Its children label it in
-the menu, and text children label the tag too. When the children aren't plain text, set `textValue`
-for the tag. Every `id` must be unique across the whole menu, groups and items alike, so two groups
-can't both offer `none`.
+A `FilterGroup` takes an `id` and a `textValue` that names its pill and menu. People pick any number
+of its values, and its menu stays open as they do. Set `selectionMode='single'` for a property that
+takes one value at a time, such as a date range: picking one replaces the last, and closes the menu.
 
-A tag shows its group's icon, then its values in pick order: "Urgent, High". A new pick adds to the
-end, so the rest of the tag holds still. Press the tag to toggle values. Clearing the last value
-removes the filter, and so does its remove button.
+A `FilterGroupItem` takes the same props as a `MenuItem`. Its children label it in the menu, and
+text children label the pill too. When the children aren't plain text, set `textValue` for the pill.
+Every `id` must be unique across the whole menu, groups and items alike, so two groups can't both
+offer `none`.
+
+An idle pill has a dashed outline, and shows its group's name and a chevron. Once a value applies,
+the outline turns solid and the pill lists the values in pick order, after the name: "Priority:
+Urgent, High". A new pick adds to the end, so the rest of the pill holds still. Clearing the last
+value empties the pill again, and so does its remove button. Each pill matches a `Button`'s height,
+so it lines up with one in a toolbar.
 
 <ComponentPreview name='filter-menu/applied'>
   <FilterMenuApplied />
@@ -71,8 +74,9 @@ const value: FilterValue[] = [{ id: 'status', values: ['processing', 'shipped'] 
 ```
 
 The menu never filters your data: read `value` to filter rows, or to build a query in whatever shape
-your API takes. To lay out filters another way, build them from `Menu` and the [tag](/docs/components/tag)
-components instead. Each filter tag is a `Tag` holding a `TagButton` and a `TagCloseButton`.
+your API takes. To lay out filters another way, build them from `Menu` and the
+[tag](/docs/components/tag) components instead. Each pill is a `Tag` holding a `TagButton`, and a
+`TagCloseButton` once a value applies.
 
 ## Props
 

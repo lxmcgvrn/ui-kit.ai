@@ -91,7 +91,7 @@ export function TransactionsTable() {
     )
 
   return (
-    <div className='flex min-h-0 flex-1 flex-col gap-4'>
+    <div className='mt-4 flex min-h-0 flex-1 flex-col gap-4'>
       <div className='flex flex-wrap items-center gap-2 px-6'>
         <TransactionFilters
           onChange={onFiltersChange}
@@ -99,8 +99,7 @@ export function TransactionsTable() {
         />
         <SearchField
           aria-label='Search transactions'
-          className='ml-auto w-[10rem]'
-          isCollapsible
+          className='ml-auto w-[12rem]'
           onChange={onSearchChange}
           value={search}
         >

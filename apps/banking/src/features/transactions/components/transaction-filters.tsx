@@ -1,24 +1,23 @@
 import { FilterGroup, FilterGroupItem, FilterMenu, type FilterValue } from '@ui-kit.ai/components'
-import {
-  LucideArrowLeftRight,
-  LucideCircleCheck,
-  LucideCircleDashed,
-  LucideCircleDot,
-  LucideCircleX,
-  LucideCoins,
-  LucideCreditCard,
-  LucideRepeat,
-  LucideShapes,
-} from 'lucide-react'
+import { LucideArrowLeftRight, LucideCoins, LucideCreditCard, LucideRepeat } from 'lucide-react'
 
+import type { TransactionDateRange } from '~/types/api'
+
+import { TransactionStateIcon } from './transaction-state-icon'
 import { TRANSACTION_STATE_LABELS, TRANSACTION_TYPE_LABELS } from './transaction-state-tag'
+
+const DATE_RANGE_LABELS: Record<TransactionDateRange, string> = {
+  'last-30-days': 'Last 30 days',
+  'last-7-days': 'Last 7 days',
+  'last-90-days': 'Last 90 days',
+}
 
 interface TransactionFiltersProps {
   onChange: (value: FilterValue[]) => void
   value: FilterValue[]
 }
 
-/** Filters transactions by state and type. */
+/** Filters transactions by state, type and date. */
 export function TransactionFilters({ onChange, value }: TransactionFiltersProps) {
   return (
     <FilterMenu
@@ -26,31 +25,29 @@ export function TransactionFilters({ onChange, value }: TransactionFiltersProps)
       value={value}
     >
       <FilterGroup
-        icon={<LucideCircleDot />}
         id='state'
         textValue='State'
       >
         <FilterGroupItem
-          icon={<LucideCircleDashed />}
+          icon={<TransactionStateIcon state='pending' />}
           id='pending'
         >
           {TRANSACTION_STATE_LABELS.pending}
         </FilterGroupItem>
         <FilterGroupItem
-          icon={<LucideCircleCheck />}
+          icon={<TransactionStateIcon state='completed' />}
           id='completed'
         >
           {TRANSACTION_STATE_LABELS.completed}
         </FilterGroupItem>
         <FilterGroupItem
-          icon={<LucideCircleX />}
+          icon={<TransactionStateIcon state='failed' />}
           id='failed'
         >
           {TRANSACTION_STATE_LABELS.failed}
         </FilterGroupItem>
       </FilterGroup>
       <FilterGroup
-        icon={<LucideShapes />}
         id='type'
         textValue='Type'
       >
@@ -78,6 +75,15 @@ export function TransactionFilters({ onChange, value }: TransactionFiltersProps)
         >
           {TRANSACTION_TYPE_LABELS.exchange}
         </FilterGroupItem>
+      </FilterGroup>
+      <FilterGroup
+        id='date'
+        selectionMode='single'
+        textValue='Date'
+      >
+        <FilterGroupItem id='last-7-days'>{DATE_RANGE_LABELS['last-7-days']}</FilterGroupItem>
+        <FilterGroupItem id='last-30-days'>{DATE_RANGE_LABELS['last-30-days']}</FilterGroupItem>
+        <FilterGroupItem id='last-90-days'>{DATE_RANGE_LABELS['last-90-days']}</FilterGroupItem>
       </FilterGroup>
     </FilterMenu>
   )

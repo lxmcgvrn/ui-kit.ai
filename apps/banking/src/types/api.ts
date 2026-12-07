@@ -28,6 +28,9 @@ export interface Transaction {
   type: TransactionType
 }
 
+/** How far back a date filter reaches. */
+export type TransactionDateRange = 'last-7-days' | 'last-30-days' | 'last-90-days'
+
 export type TransactionDirection = 'credit' | 'debit'
 
 /** Sorts transactions by one field, in either direction. */

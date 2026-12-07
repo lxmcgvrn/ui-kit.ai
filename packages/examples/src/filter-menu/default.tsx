@@ -14,10 +14,8 @@ import {
   LucideCircleDashed,
   LucideCircleX,
   LucideGlobe,
-  LucidePackage,
   LucidePackageCheck,
   LucideSearch,
-  LucideShoppingBag,
   LucideSmartphone,
   LucideStore,
   LucideTruck,
@@ -34,7 +32,6 @@ export default function FilterMenuDefault() {
         value={value}
       >
         <FilterGroup
-          icon={<LucidePackage />}
           id='status'
           textValue='Status'
         >
@@ -64,7 +61,6 @@ export default function FilterMenuDefault() {
           </FilterGroupItem>
         </FilterGroup>
         <FilterGroup
-          icon={<LucideShoppingBag />}
           id='channel'
           textValue='Channel'
         >

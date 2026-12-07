@@ -1,8 +1,8 @@
-import type { ComponentProps, ReactNode, RefObject } from 'react'
+import type { ReactNode } from 'react'
 import type { Key as RACKey, Selection as RACSelection } from 'react-aria-components'
 
-import { LucidePlus } from 'lucide-react'
-import { createContext, isValidElement, useContext, useMemo, useRef, useState } from 'react'
+import { LucideChevronDown } from 'lucide-react'
+import { createContext, useContext, useMemo, useRef } from 'react'
 import {
   createBranchComponent,
   createLeafComponent,
@@ -10,12 +10,10 @@ import {
   CollectionBuilder as RACCollectionBuilder,
 } from 'react-aria-components'
 
-import type { SlotNodeProps } from '../lib/types/slotted-node'
 import type { MenuItemProps } from '../menu/menu'
 
 import { AnimatedText } from '../animated-text/animated-text'
-import { TransitionGroup } from '../lib/transition-group'
-import { Menu, MenuItem, MenuTrigger, SubmenuTrigger } from '../menu/menu'
+import { Menu, MenuItem, MenuTrigger } from '../menu/menu'
 import { Popover } from '../popover/popover'
 import { Tag, TagButton, TagCloseButton } from '../tag/tag'
 
@@ -23,11 +21,11 @@ export interface FilterGroupProps {
   /** The `FilterGroupItem`s people can pick. */
   children: ReactNode
 
-  /** Decorative icon, shown in the menu and on the tag. */
-  icon?: ReactNode
-
   /** Matches the `id` of a filter in the `FilterMenu` value. */
   id: string
+
+  /** Lets people pick any number of values, or one. Defaults to `multiple`. */
+  selectionMode?: 'multiple' | 'single'
 
   /** Names the property, e.g. "State". */
   textValue: string
@@ -46,7 +44,7 @@ export interface FilterValue {
 export const FilterGroup = createBranchComponent<unknown, FilterGroupProps, HTMLElement>('filter-group', renderNothing)
 
 export interface FilterGroupItemProps extends Pick<MenuItemProps, 'description' | 'icon' | 'textValue'> {
-  /** The value's label in the menu. Text children also label the tag. */
+  /** The value's label in the menu. Text children also label the pill. */
   children: ReactNode
 
   /** Matches an entry in a filter's `values`. */
@@ -60,7 +58,7 @@ export interface FilterMenuProps {
   /** The `FilterGroup`s people can filter by. */
   children: ReactNode
 
-  /** Receives the next filters after each add, change or removal. */
+  /** Receives the next filters after each change or removal. */
   onChange: (value: FilterValue[]) => void
 
   /** The applied filters, oldest first. */
@@ -71,15 +69,15 @@ const FilterMenuPropsContext = createContext<null | Omit<FilterMenuProps, 'child
 FilterMenuPropsContext.displayName = 'FilterMenuPropsContext'
 
 /**
- * A tag for each applied filter, and a menu to add more.
- * @remarks Renders no wrapper, so the tags flow into the parent's flex row.
+ * A pill for each `FilterGroup`, which opens a menu of its values.
+ * @remarks Renders no wrapper, so the pills flow into the parent's flex row.
  */
 export function FilterMenu({ children, onChange, value }: FilterMenuProps) {
   const props = useMemo(() => ({ onChange, value }), [onChange, value])
 
   return (
     <FilterMenuPropsContext value={props}>
-      <RACCollectionBuilder content={<RACCollection>{children}</RACCollection>}>{renderFilterRow}</RACCollectionBuilder>
+      <RACCollectionBuilder content={<RACCollection>{children}</RACCollection>}>{renderFilterPills}</RACCollectionBuilder>
     </FilterMenuPropsContext>
   )
 }
@@ -97,16 +95,13 @@ interface FilterMenuState {
 
   /** Replaces the filter with the same `id`. Empty `values` removes it. */
   setFilter: (filter: FilterValue) => void
-
-  /** The "Add filter" button, which takes focus as tags go. */
-  triggerRef: RefObject<HTMLButtonElement | null>
   value: FilterValue[]
 }
 
 /** The parts of a React Aria collection node the menu reads. */
 interface FilterNode {
   key: RACKey
-  props?: { description?: ReactNode; icon?: ReactNode }
+  props?: { description?: ReactNode; icon?: ReactNode; selectionMode?: FilterGroupProps['selectionMode'] }
   rendered: ReactNode
   textValue: string
   type: string
@@ -115,16 +110,15 @@ interface FilterNode {
 const FilterMenuStateContext = createContext<FilterMenuState | null>(null)
 FilterMenuStateContext.displayName = 'FilterMenuStateContext'
 
-interface FilterRowProps {
+interface FilterPillsProps {
   collection: FilterCollection
 }
 
-/** The tags and the "Add filter" button, built from the `FilterGroup` collection. */
-function FilterRow({ collection }: FilterRowProps) {
+/** A pill for each group, in the order you write them. */
+function FilterPills({ collection }: FilterPillsProps) {
   const menuProps = useContext(FilterMenuPropsContext)
-  if (menuProps == null) throw new Error('FilterRow must be inside a FilterMenu.')
+  if (menuProps == null) throw new Error('FilterPills must be inside a FilterMenu.')
   const { onChange, value } = menuProps
-  const triggerRef = useRef<HTMLButtonElement>(null)
 
   const state = useMemo<FilterMenuState>(() => {
     const setFilter = (next: FilterValue) => {
@@ -134,172 +128,99 @@ function FilterRow({ collection }: FilterRowProps) {
       else onChange(isApplied ? value.map((filter) => (filter.id === next.id ? next : filter)) : [...value, next])
     }
 
-    return { collection, setFilter, triggerRef, value }
+    return { collection, setFilter, value }
   }, [collection, onChange, value])
 
   return (
     <FilterMenuStateContext value={state}>
-      <FilterTags />
-      <AddFilterMenu />
+      {[...collection].map((group) => (
+        <FilterPill
+          group={group}
+          key={group.key}
+        />
+      ))}
     </FilterMenuStateContext>
   )
 }
-FilterRow.displayName = 'FilterRow'
+FilterPills.displayName = 'FilterPills'
 
-/** Opens the menu. Always last in the row, and never changes size. */
-function AddFilterButton() {
-  const { triggerRef } = useFilterMenuState()
-
-  return (
-    <Tag variant='dashed'>
-      <TagButton
-        ref={triggerRef}
-        slotLeft={<LucidePlus />}
-      >
-        Add filter
-      </TagButton>
-    </Tag>
-  )
-}
-AddFilterButton.displayName = 'AddFilterButton'
-
-/** Opens a menu with a submenu of values for each filter. */
-function AddFilterMenu() {
-  const { collection } = useFilterMenuState()
-  const [isPicking, setIsPicking] = useState(false)
-
-  const onOpenChange = (isOpen: boolean) => {
-    if (!isOpen) setIsPicking(false)
-  }
-
-  const onPicked = () => {
-    setIsPicking(true)
-  }
-
-  return (
-    <MenuTrigger onOpenChange={onOpenChange}>
-      <AddFilterButton />
-      {/* Holds still once people pick, so items stay under the pointer as tags shift. */}
-      <Popover
-        placement='bottom start'
-        shouldUpdatePosition={!isPicking}
-      >
-        <Menu aria-label='Filters'>
-          {[...collection].map((group) => (
-            <SubmenuTrigger key={group.key}>
-              <MenuItem
-                icon={group.props?.icon}
-                id={group.key}
-                textValue={group.textValue}
-              >
-                {group.textValue}
-              </MenuItem>
-              <Popover>
-                <FilterValuesMenu
-                  group={group}
-                  onPicked={onPicked}
-                />
-              </Popover>
-            </SubmenuTrigger>
-          ))}
-        </Menu>
-      </Popover>
-    </MenuTrigger>
-  )
-}
-AddFilterMenu.displayName = 'AddFilterMenu'
-
-/** A tag for each applied filter. Animates them in and out. */
-function FilterTags() {
-  const { collection, value } = useFilterMenuState()
-
-  return (
-    <TransitionGroup>
-      {value.map((filter) => {
-        const group = collection.getItem(filter.id)
-        // Item ids share the collection's keys, so check the id names a group.
-        return group?.type === 'filter-group' ? (
-          <FilterTag
-            filter={filter}
-            group={group}
-            key={filter.id}
-          />
-        ) : null
-      })}
-    </TransitionGroup>
-  )
-}
-FilterTags.displayName = 'FilterTags'
-
-interface FilterTagProps extends ComponentProps<'div'> {
-  filter: FilterValue
+interface FilterPillProps {
   group: FilterNode
 }
 
-/** Shows an applied filter as a tag. Its button opens a menu to change the values. */
-function FilterTag({ filter, group, ...props }: FilterTagProps) {
-  const { collection, setFilter, triggerRef } = useFilterMenuState()
-  const icon = group.props?.icon
+/** Names its group, dashed, until a value applies. Then lists the values. */
+function FilterPill({ group }: FilterPillProps) {
+  const { collection, setFilter, value } = useFilterMenuState()
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const id = String(group.key)
+  const filter = value.find((applied) => applied.id === id)
 
   const onRemove = () => {
-    // The tag goes inert, so move focus first.
-    triggerRef.current?.focus()
-    setFilter({ id: filter.id, values: [] })
+    // The close button goes, so hand focus to the pill's own button.
+    buttonRef.current?.focus()
+    setFilter({ id, values: [] })
   }
 
+  // One shape in both states, so the trigger and its open menu survive a pick.
   return (
     <Tag
-      {...props}
-      aria-label={`${group.textValue} filter`}
-      role='group'
+      aria-label={filter == null ? undefined : `${group.textValue} filter`}
+      role={filter == null ? undefined : 'group'}
+      size='lg'
+      variant={filter == null ? 'dashed' : 'outlined'}
     >
       <MenuTrigger>
-        <TagButton slotLeft={isValidElement<SlotNodeProps>(icon) ? icon : undefined}>
-          <AnimatedText>{describeFilter(collection, filter)}</AnimatedText>
+        <TagButton
+          ref={buttonRef}
+          slotRight={filter == null ? <LucideChevronDown /> : undefined}
+        >
+          {filter == null ? (
+            group.textValue
+          ) : (
+            <>
+              {group.textValue}: <AnimatedText className='text-hi-contrast'>{describeFilter(collection, filter)}</AnimatedText>
+            </>
+          )}
         </TagButton>
-        <Popover placement='bottom start'>
-          <FilterValuesMenu group={group} />
-        </Popover>
+        <FilterValuesPopover group={group} />
       </MenuTrigger>
-      <TagCloseButton onPress={onRemove} />
+      {filter == null ? null : <TagCloseButton onPress={onRemove} />}
     </Tag>
   )
 }
-FilterTag.displayName = 'FilterTag'
+FilterPill.displayName = 'FilterPill'
 
-interface FilterValuesMenuProps {
+interface FilterValuesPopoverProps {
   group: FilterNode
-
-  /** Called after each pick. */
-  onPicked?: () => void
 }
 
-/** Toggles a filter's values. The first pick adds it; clearing removes it. */
-function FilterValuesMenu({ group, onPicked }: FilterValuesMenuProps) {
+/** Toggles a group's values. The first pick applies it; clearing removes it. */
+function FilterValuesPopover({ group }: FilterValuesPopoverProps) {
   const { collection, setFilter, value } = useFilterMenuState()
   const id = String(group.key)
   const filter = value.find((applied) => applied.id === id)
   const items = [...collection.getChildren(group.key)]
 
-  // React Aria keeps earlier picks first, so a new pick adds to the end of the tag.
+  // React Aria keeps earlier picks first, so a new pick adds to the end of the pill.
   const onSelectionChange = (keys: RACSelection) => {
     setFilter({ id, values: [...(keys === 'all' ? items.map(toKey) : keys)].map(String) })
-    onPicked?.()
   }
 
   return (
-    <Menu
-      aria-label={group.textValue}
-      items={items}
-      onSelectionChange={onSelectionChange}
-      selectedKeys={filter?.values ?? []}
-      selectionMode='multiple'
-    >
-      {renderFilterOption}
-    </Menu>
+    <Popover placement='bottom start'>
+      <Menu
+        aria-label={group.textValue}
+        items={items}
+        onSelectionChange={onSelectionChange}
+        selectedKeys={filter?.values ?? []}
+        selectionMode={group.props?.selectionMode ?? 'multiple'}
+      >
+        {renderFilterOption}
+      </Menu>
+    </Popover>
   )
 }
-FilterValuesMenu.displayName = 'FilterValuesMenu'
+FilterValuesPopover.displayName = 'FilterValuesPopover'
 
 /** The picked labels, in pick order. */
 function describeFilter(collection: FilterCollection, filter: FilterValue) {
@@ -318,8 +239,8 @@ function renderFilterOption(item: FilterNode) {
   )
 }
 
-function renderFilterRow(collection: FilterCollection) {
-  return <FilterRow collection={collection} />
+function renderFilterPills(collection: FilterCollection) {
+  return <FilterPills collection={collection} />
 }
 
 /** `FilterGroup` and `FilterGroupItem` describe the collection, and render nothing. */

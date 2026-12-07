@@ -1,5 +1,5 @@
 import { Button, Heading } from '@ui-kit.ai/components'
-import { EllipsisIcon, PlusIcon } from 'lucide-react'
+import { LucideArrowDownToLine, LucideEllipsis } from 'lucide-react'
 import { useParams } from 'react-router'
 
 import { TransactionDrawer } from '~/features/transactions/components/transaction-drawer'
@@ -10,9 +10,9 @@ export function TransactionsRoute() {
 
   return (
     <>
-      <div className='mt-4 flex justify-between px-6'>
+      <div className='mt-4 flex items-center justify-between px-6'>
         <Heading
-          className='text-xl'
+          className='mb-0 text-2xl'
           level={1}
         >
           Transactions
@@ -22,11 +22,16 @@ export function TransactionsRoute() {
           <Button
             aria-label='More actions'
             isIcon
+            variant='tertiary'
+          >
+            <LucideEllipsis />
+          </Button>
+          <Button
+            slotLeft={<LucideArrowDownToLine />}
             variant='secondary'
           >
-            <EllipsisIcon />
+            Report
           </Button>
-          <Button slotLeft={<PlusIcon />}>New</Button>
         </div>
       </div>
       <TransactionsTable />

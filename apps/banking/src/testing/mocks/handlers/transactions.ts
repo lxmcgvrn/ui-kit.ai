@@ -1,6 +1,6 @@
 import { delay, http, HttpResponse } from 'msw'
 
-import type { Page, Transaction, TransactionSortKey } from '~/types/api'
+import type { Page, Transaction, TransactionDateRange, TransactionSortKey } from '~/types/api'
 
 import { createTransactionInputSchema } from '~/features/transactions/api/create-transaction'
 
@@ -15,6 +15,15 @@ const SORT_VALUES: Record<TransactionSortKey, (txn: Transaction) => number | str
   type: (txn) => txn.type,
 }
 
+const DAY = 86_400_000
+
+/** The days each date filter reaches back. */
+const DATE_RANGE_DAYS: Record<TransactionDateRange, number> = {
+  'last-30-days': 30,
+  'last-7-days': 7,
+  'last-90-days': 90,
+}
+
 export const transactionsHandlers = [
   http.get('/api/transactions', async ({ request }) => {
     await delay()
@@ -27,6 +36,7 @@ export const transactionsHandlers = [
       (txn) =>
         matchesList(params, 'state', txn.state) &&
         matchesList(params, 'type', txn.type) &&
+        matchesDateRange(params, txn.created_at) &&
         (txn.reference.toLowerCase().includes(search) || txn.counterparty.toLowerCase().includes(search))
     )
     sortTransactions(matches, params)
@@ -69,6 +79,13 @@ export const transactionsHandlers = [
 function compare(a: number | string, b: number | string) {
   if (typeof a === 'number' && typeof b === 'number') return a - b
   return String(a).localeCompare(String(b))
+}
+
+/** Matches a transaction made within the `date` filter's range, if there is one. */
+function matchesDateRange(params: URLSearchParams, createdAt: string) {
+  const range = params.get('date')
+  if (range == null || !(range in DATE_RANGE_DAYS)) return true
+  return Date.parse(createdAt) >= Date.now() - DATE_RANGE_DAYS[range as TransactionDateRange] * DAY
 }
 
 /** Matches any of the comma-separated `key` values; no param matches all. */
