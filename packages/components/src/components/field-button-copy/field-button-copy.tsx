@@ -1,6 +1,6 @@
 import type { PressEvent as RACPressEvent } from 'react-aria-components'
 
-import { LucideCheck, LucideClipboard } from 'lucide-react'
+import { LucideCheck, LucideCopy } from 'lucide-react'
 import { ButtonContext as RACButtonContext, useSlottedContext } from 'react-aria-components'
 
 import { AnimatedIconContainer } from '../animated-icon-container/animated-icon-container'
@@ -34,7 +34,7 @@ export function FieldButtonCopy(props: FieldButtonCopyProps) {
         onPress={(event) => void onPress(event)}
         slot={null}
       >
-        <AnimatedIconContainer>{hasCopied ? <LucideCheck /> : <LucideClipboard />}</AnimatedIconContainer>
+        <AnimatedIconContainer>{hasCopied ? <LucideCheck /> : <LucideCopy />}</AnimatedIconContainer>
       </FieldButton>
 
       <Tooltip placement='top'>{hasCopied ? 'Copied' : 'Copy to clipboard'}</Tooltip>

@@ -38,15 +38,20 @@ const schema = createTransactionInputSchema.extend({
 type FieldValues = z.infer<typeof schema>
 
 const FORM_OPTIONS = {
-  defaultValues: { account_id: '', counterparty: '', reference: '' },
+  defaultValues: { account_id: '', beneficiary: { iban: '', name: '' }, external_reference: '' },
   resolver: zodResolver(schema),
 }
 
-/** Opens a dialog to pay someone from one of the accounts. */
+/** Opens a dialog to pay an account at another bank from one of the accounts. */
 export function CreateTransactionDialog() {
   return (
     <DialogTrigger>
-      <Button slotLeft={<LucidePlus />}>New transaction</Button>
+      <Button
+        slotLeft={<LucidePlus />}
+        variant='secondary'
+      >
+        New payment
+      </Button>
       <DialogModalOverlay>
         <DialogModal>
           <Dialog width='md'>{({ close }) => <CreateTransactionForm onCreated={close} />}</Dialog>
@@ -77,7 +82,7 @@ function CreateTransactionForm({ onCreated }: { onCreated: () => void }) {
   return (
     <>
       <DialogHeader>
-        <DialogTitle>New transaction</DialogTitle>
+        <DialogTitle>New payment</DialogTitle>
         <DialogCloseButton />
       </DialogHeader>
       <Form<FieldValues>
@@ -91,7 +96,7 @@ function CreateTransactionForm({ onCreated }: { onCreated: () => void }) {
               className='mb-4'
               icon={<LucideAlertTriangle />}
               intent='error'
-              text='The transaction could not be created. Try again.'
+              text='The payment could not be created. Try again.'
             />
           ) : null}
           <FormSelect
@@ -107,9 +112,16 @@ function CreateTransactionForm({ onCreated }: { onCreated: () => void }) {
           </FormSelect>
           <FormTextField
             className='mb-4'
-            name='counterparty'
+            name='beneficiary.name'
           >
-            <Label>Payee</Label>
+            <Label>Beneficiary</Label>
+            <Input />
+          </FormTextField>
+          <FormTextField
+            className='mb-4'
+            name='beneficiary.iban'
+          >
+            <Label>Beneficiary IBAN</Label>
             <Input />
           </FormTextField>
           <FormNumberField
@@ -120,7 +132,7 @@ function CreateTransactionForm({ onCreated }: { onCreated: () => void }) {
             <Label>Amount</Label>
             <Input />
           </FormNumberField>
-          <FormTextField name='reference'>
+          <FormTextField name='external_reference'>
             <Label>Reference</Label>
             <Input />
           </FormTextField>

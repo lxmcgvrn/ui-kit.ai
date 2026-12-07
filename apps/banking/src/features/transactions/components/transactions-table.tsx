@@ -22,16 +22,22 @@ import {
   type TableProps,
   TableScrollArea,
 } from '@ui-kit.ai/components'
-import { LucideSearch, LucideSearchX } from 'lucide-react'
-import { useDeferredValue, useState } from 'react'
+import { LucideArrowRight, LucideSearch, LucideSearchX } from 'lucide-react'
+import { useDeferredValue, useMemo, useState } from 'react'
+import { useLocation, useSearchParams } from 'react-router'
 
 import type { TransactionSort, TransactionSortKey } from '~/types/api'
 
 import { useTransactions } from '~/features/transactions/api/get-transactions'
-import { formatDateTime, formatMoney } from '~/utils/format'
+import { readFilterParams, toFilterParams } from '~/features/transactions/lib/filter-params'
+import { formatDay, formatMoney, formatTime } from '~/utils/format'
 
+import { TransactionAmount } from './transaction-amount'
+import { TransactionEndpoint } from './transaction-endpoint'
 import { TransactionFilters } from './transaction-filters'
-import { TRANSACTION_TYPE_LABELS, TransactionStateTag } from './transaction-state-tag'
+import { TransactionReference } from './transaction-reference'
+import { isTransactionComplete } from './transaction-state-dot'
+import { TransactionStateTag } from './transaction-state-tag'
 
 const DEFAULT_SORT: TransactionSort = { column: 'created_at', direction: 'descending' }
 
@@ -44,9 +50,19 @@ export function TransactionsTable() {
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE)
   const [search, setSearch] = useState('')
-  const [filters, setFilters] = useState<FilterValue[]>([])
   const [sort, setSort] = useState(DEFAULT_SORT)
   const deferredSearch = useDeferredValue(search)
+  // Filters live in the URL, so a link can open a filtered view.
+  const [searchParams, setSearchParams] = useSearchParams()
+  const { search: query } = useLocation()
+  const filters = useMemo(() => readFilterParams(searchParams), [searchParams])
+  const [pagedQuery, setPagedQuery] = useState(query)
+
+  // New filters, from the menu or a link, start again from the first page.
+  if (pagedQuery !== query) {
+    setPagedQuery(query)
+    setPage(1)
+  }
 
   const { data, isError, isFetching, isPending, isPlaceholderData } = useTransactions({
     filters,
@@ -69,8 +85,7 @@ export function TransactionsTable() {
   }
 
   const onFiltersChange = (next: FilterValue[]) => {
-    setFilters(next)
-    setPage(1)
+    setSearchParams(toFilterParams(next))
   }
 
   const onSortChange: NonNullable<TableProps['onSortChange']> = ({ column, direction }) => {
@@ -128,27 +143,33 @@ export function TransactionsTable() {
             <Column
               allowsResizing
               allowsSorting
-              defaultWidth={200}
+              defaultWidth={152}
               id='created_at'
             >
-              Date
+              Created at
             </Column>
             <Column
               allowsResizing
               allowsSorting
-              defaultWidth='1fr'
-              id='counterparty'
+              defaultWidth={176}
+              id='external_reference'
               isRowHeader
             >
-              Counterparty
+              Reference
             </Column>
             <Column
               allowsResizing
-              allowsSorting
-              defaultWidth={128}
-              id='type'
+              defaultWidth='1fr'
+              id='from'
             >
-              Type
+              From
+            </Column>
+            <Column
+              allowsResizing
+              defaultWidth='1fr'
+              id='to'
+            >
+              To
             </Column>
             <Column
               allowsResizing
@@ -161,7 +182,7 @@ export function TransactionsTable() {
             <Column
               alignment='end'
               allowsSorting
-              defaultWidth={128}
+              defaultWidth={160}
               id='amount'
             >
               Amount
@@ -171,6 +192,7 @@ export function TransactionsTable() {
             <TableBody items={skeletonRows}>
               {(row) => (
                 <Row id={row.id}>
+                  <Cell showSkeleton />
                   <Cell showSkeleton />
                   <Cell showSkeleton />
                   <Cell showSkeleton />
@@ -189,21 +211,46 @@ export function TransactionsTable() {
             >
               {(txn) => (
                 <Row
-                  href={`/transactions/${txn.id}`}
+                  href={`/transactions/${txn.id}${query}`}
                   id={txn.id}
                 >
-                  <Cell className='text-lo-contrast'>{formatDateTime(txn.created_at)}</Cell>
+                  <Cell className='text-lo-contrast whitespace-nowrap tabular-nums'>
+                    {formatDay(txn.created_at)}, <span className='text-placeholder'>{formatTime(txn.created_at)}</span>
+                  </Cell>
                   <Cell>
-                    <div className='flex flex-col'>
-                      <div>{txn.counterparty}</div>
-                      <div className='text-lo-contrast text-xs'>{txn.reference}</div>
+                    <TransactionReference reference={txn.external_reference} />
+                  </Cell>
+                  <Cell>
+                    {/* Pinned to the end, so the name fades before the arrow. */}
+                    <div className='flex items-center gap-2'>
+                      <TransactionEndpoint
+                        endpoint={txn.from}
+                        money={txn.debit}
+                      />
+                      <LucideArrowRight
+                        aria-hidden
+                        className='text-placeholder ms-auto size-4 shrink-0'
+                      />
                     </div>
                   </Cell>
-                  <Cell>{TRANSACTION_TYPE_LABELS[txn.type]}</Cell>
+                  <Cell>
+                    <TransactionEndpoint
+                      endpoint={txn.to}
+                      money={txn.credit}
+                    />
+                  </Cell>
                   <Cell>
                     <TransactionStateTag state={txn.state} />
                   </Cell>
-                  <Cell alignment='end'>{formatMoney(txn.amount, txn.currency, txn.direction)}</Cell>
+                  <Cell alignment='end'>
+                    <TransactionAmount
+                      className='font-medium tabular-nums'
+                      transaction={txn}
+                    />
+                    {txn.kind === 'fx' && isTransactionComplete(txn.state) ? (
+                      <div className='text-lo-contrast text-xs tabular-nums'>→ {formatMoney(txn.credit.amount, txn.credit.currency)}</div>
+                    ) : null}
+                  </Cell>
                 </Row>
               )}
             </TableBody>

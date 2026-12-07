@@ -60,6 +60,31 @@ so it lines up with one in a toolbar.
   <FilterMenuApplied />
 </ComponentPreview>
 
+## Custom values
+
+Some values don't fit a list, such as a span of dates someone types in. Give an item `onAction`, and
+picking it runs that in place of a pick and closes the menu, so you can open a dialog. Once people
+confirm, add the item's `id` to `value` yourself, keep what they chose in your own state, and pass a
+`textValue` that describes it. The pill reads that label, and picking the item again reopens the
+dialog.
+
+```tsx
+<FilterGroup
+  id='due'
+  selectionMode='single'
+  textValue='Due'
+>
+  <FilterGroupItem id='this-week'>This week</FilterGroupItem>
+  <FilterGroupItem
+    id='custom'
+    onAction={openDueDialog}
+    textValue={dueRange == null ? 'Pick dates' : formatRange(dueRange)}
+  >
+    Pick dates…
+  </FilterGroupItem>
+</FilterGroup>
+```
+
 ## Value
 
 A filter menu is always controlled. Keep `value` in state and pass the setter as `onChange`, which

@@ -51,9 +51,11 @@ const columnWrapperStyles = tv({
 })
 
 const resizerStyles = tv({
-  // A wide hit area, with a small, always-visible bar on the column's edge.
+  // A wide hit area, and a small edge bar that shows on header hover.
   base: [
     'pointer-events-auto absolute inset-y-0 end-0',
+    'opacity-0 transition-opacity',
+    'resizing:opacity-100 group-focus-within/column:opacity-100 group-hover/column:opacity-100',
     'flex w-3 items-center justify-end',
     'touch-none',
     'resizable-left:cursor-w-resize resizable-right:cursor-e-resize cursor-col-resize',

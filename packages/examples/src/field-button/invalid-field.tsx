@@ -1,7 +1,7 @@
 'use client'
 
 import { FieldButton } from '@ui-kit.ai/components'
-import { LucideClipboardCopy, LucideEye, LucideX } from 'lucide-react'
+import { LucideCopy, LucideEye, LucideX } from 'lucide-react'
 
 export default function FieldButtonInvalidField() {
   return (
@@ -14,7 +14,7 @@ export default function FieldButtonInvalidField() {
           <LucideEye />
         </FieldButton>
         <FieldButton aria-label='Copy to clipboard'>
-          <LucideClipboardCopy />
+          <LucideCopy />
         </FieldButton>
       </div>
     </div>

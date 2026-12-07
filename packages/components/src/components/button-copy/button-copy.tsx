@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 
-import { LucideCheck, LucideClipboard } from 'lucide-react'
+import { LucideCheck, LucideCopy } from 'lucide-react'
 
 import { AnimatedIconContainer } from '../animated-icon-container/animated-icon-container'
 import { Button } from '../button/button'
@@ -35,7 +35,7 @@ export function ButtonCopy({ getValue, ...props }: ButtonCopyProps) {
         isIcon
         onPress={() => void onPress()}
       >
-        <AnimatedIconContainer>{hasCopied ? <LucideCheck /> : <LucideClipboard />}</AnimatedIconContainer>
+        <AnimatedIconContainer>{hasCopied ? <LucideCheck /> : <LucideCopy />}</AnimatedIconContainer>
       </Button>
       {/* Screen readers hear nothing from the icon swap, so say it. */}
       <span

@@ -181,6 +181,37 @@
   }
 }
 
+/*
+ * `FadeTruncate` fades its text out at the end, where `truncate` would draw an
+ * ellipsis. A scroll timeline applies the mask, and it runs only while the
+ * text overflows, so text that fits shows in full. A mask, unlike a painted
+ * overlay, matches any background, a see-through tint included. Without
+ * scroll-driven animations it falls back to the ellipsis.
+ */
+@keyframes fade-truncate {
+  from,
+  to {
+    mask-image: linear-gradient(var(--fade-truncate-direction, to right), #000 calc(100% - var(--fade-truncate-size, 2rem)), transparent);
+  }
+}
+
+[data-fade-truncate]:dir(rtl) {
+  --fade-truncate-direction: to left;
+}
+
+@supports (animation-timeline: scroll()) {
+  [data-fade-truncate] {
+    animation: fade-truncate linear both;
+    animation-timeline: scroll(self inline);
+  }
+}
+
+@supports not (animation-timeline: scroll()) {
+  [data-fade-truncate] {
+    text-overflow: ellipsis;
+  }
+}
+
 /* Global colors for highlighted text */
 ::selection {
   background: var(--theme-default-bg-primary);

@@ -1,7 +1,7 @@
 'use client'
 
 import { FieldButton } from '@ui-kit.ai/components'
-import { LucideClipboardCopy, LucideEye, LucideX } from 'lucide-react'
+import { LucideCopy, LucideEye, LucideX } from 'lucide-react'
 
 export default function FieldButtonDisabled() {
   return (
@@ -22,7 +22,7 @@ export default function FieldButtonDisabled() {
         aria-label='Copy to clipboard'
         isDisabled
       >
-        <LucideClipboardCopy />
+        <LucideCopy />
       </FieldButton>
     </div>
   )

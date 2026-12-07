@@ -1,34 +1,33 @@
-import { Tag, type TagProps } from '@ui-kit.ai/components'
+import { Tag } from '@ui-kit.ai/components'
 
-import type { TransactionState, TransactionType } from '~/types/api'
+import type { TransactionKind, TransactionState } from '~/types/api'
 
-import { TransactionStateIcon } from './transaction-state-icon'
+import { TRANSACTION_STATE_INTENTS, TransactionStateDot } from './transaction-state-dot'
 
 export const TRANSACTION_STATE_LABELS: Record<TransactionState, string> = {
-  completed: 'Completed',
+  booked: 'Booked',
+  created: 'Created',
+  executed: 'Executed',
   failed: 'Failed',
-  pending: 'Pending',
+  held: 'Held',
+  settled: 'Settled',
+  submitted: 'Submitted',
 }
 
-export const TRANSACTION_TYPE_LABELS: Record<TransactionType, string> = {
-  card: 'Card',
-  direct_debit: 'Direct debit',
-  exchange: 'Exchange',
-  transfer: 'Transfer',
+export const TRANSACTION_KIND_LABELS: Record<TransactionKind, string> = {
+  fx: 'Conversion',
+  internal: 'Internal',
+  pay_in: 'Payment in',
+  pay_out: 'Payment out',
+  return: 'Returned',
 }
 
-const STATE_INTENTS: Record<TransactionState, TagProps['intent']> = {
-  completed: 'success',
-  failed: 'error',
-  pending: 'warning',
-}
-
+/** An outlined pill in the state's color, led by its dot. */
 export function TransactionStateTag({ state }: { state: TransactionState }) {
   return (
     <Tag
-      intent={STATE_INTENTS[state]}
-      slotLeft={<TransactionStateIcon state={state} />}
-      variant='tinted'
+      intent={TRANSACTION_STATE_INTENTS[state]}
+      slotLeft={<TransactionStateDot state={state} />}
     >
       {TRANSACTION_STATE_LABELS[state]}
     </Tag>

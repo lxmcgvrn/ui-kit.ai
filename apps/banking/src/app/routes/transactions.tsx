@@ -2,6 +2,7 @@ import { Button, Heading } from '@ui-kit.ai/components'
 import { LucideArrowDownToLine, LucideEllipsis } from 'lucide-react'
 import { useParams } from 'react-router'
 
+import { CreateTransactionDialog } from '~/features/transactions/components/create-transaction-dialog'
 import { TransactionDrawer } from '~/features/transactions/components/transaction-drawer'
 import { TransactionsTable } from '~/features/transactions/components/transactions-table'
 
@@ -28,10 +29,11 @@ export function TransactionsRoute() {
           </Button>
           <Button
             slotLeft={<LucideArrowDownToLine />}
-            variant='secondary'
+            variant='tertiary'
           >
             Report
           </Button>
+          <CreateTransactionDialog />
         </div>
       </div>
       <TransactionsTable />

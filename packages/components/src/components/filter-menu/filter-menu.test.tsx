@@ -226,6 +226,63 @@ test('textValue labels the pill when an item has rich children', () => {
   expect(screen.getByRole('button', { name: 'Owner: Me' })).toBeDefined()
 })
 
+test('an action item runs its action in place of a pick', async () => {
+  const onAction = vi.fn()
+  const onChange = vi.fn()
+  render(
+    <FilterMenu
+      onChange={onChange}
+      value={[]}
+    >
+      <FilterGroup
+        id='due'
+        selectionMode='single'
+        textValue='Due'
+      >
+        <FilterGroupItem id='today'>Today</FilterGroupItem>
+        <FilterGroupItem
+          id='custom'
+          onAction={onAction}
+        >
+          Custom date
+        </FilterGroupItem>
+      </FilterGroup>
+    </FilterMenu>
+  )
+
+  await pick('Due', 'Custom date', 'menuitemradio')
+
+  expect(onAction).toHaveBeenCalledOnce()
+  expect(onChange).not.toHaveBeenCalled()
+  await waitFor(() => {
+    expect(screen.queryByRole('menu')).toBeNull()
+  })
+})
+
+test('an applied action item labels the pill with its textValue', () => {
+  render(
+    <FilterMenu
+      onChange={vi.fn()}
+      value={[{ id: 'due', values: ['custom'] }]}
+    >
+      <FilterGroup
+        id='due'
+        textValue='Due'
+      >
+        <FilterGroupItem
+          id='custom'
+          onAction={vi.fn()}
+          textValue='1–5 May'
+        >
+          Custom date
+        </FilterGroupItem>
+      </FilterGroup>
+    </FilterMenu>
+  )
+
+  expect(screen.getByRole('button', { name: 'Due: 1–5 May' })).toBeDefined()
+})
+
 /** An active pill's close button. The pill's group label gives it context. */
 function getRemoveButton(pill: string) {
   return within(screen.getByRole('group', { name: pill })).getByRole('button', { name: 'Remove' })

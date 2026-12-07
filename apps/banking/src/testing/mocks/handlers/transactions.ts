@@ -1,27 +1,31 @@
 import { delay, http, HttpResponse } from 'msw'
 
-import type { Page, Transaction, TransactionDateRange, TransactionSortKey } from '~/types/api'
+import type { Page, Transaction, TransactionDatePreset, TransactionSortKey } from '~/types/api'
 
 import { createTransactionInputSchema } from '~/features/transactions/api/create-transaction'
+import { getFlow } from '~/features/transactions/lib/get-flow'
 
-import { db } from '../db'
+import { db, toOwnEndpoint } from '../db'
 
-/** The value each sort key orders by. Amounts sort by sign, then size. */
+/** The value each sort key orders by. Money out sorts below money in. */
 const SORT_VALUES: Record<TransactionSortKey, (txn: Transaction) => number | string> = {
-  amount: (txn) => (txn.direction === 'credit' ? txn.amount : -txn.amount),
-  counterparty: (txn) => txn.counterparty,
+  amount: (txn) => (getFlow(txn.kind) === 'out' ? -txn.debit.amount : txn.debit.amount),
   created_at: (txn) => txn.created_at,
+  external_reference: (txn) => txn.external_reference,
   state: (txn) => txn.state,
-  type: (txn) => txn.type,
 }
 
-const DAY = 86_400_000
+const HOUR = 3_600_000
 
-/** The days each date filter reaches back. */
-const DATE_RANGE_DAYS: Record<TransactionDateRange, number> = {
-  'last-30-days': 30,
-  'last-7-days': 7,
-  'last-90-days': 90,
+const DAY = 24 * HOUR
+
+/** How far back each date preset reaches. */
+const DATE_PRESET_SPANS: Record<TransactionDatePreset, number> = {
+  'last-30-days': 30 * DAY,
+  'last-7-days': 7 * DAY,
+  'last-90-days': 90 * DAY,
+  'last-day': DAY,
+  'last-hour': HOUR,
 }
 
 export const transactionsHandlers = [
@@ -35,9 +39,9 @@ export const transactionsHandlers = [
     const matches = db.transactions.filter(
       (txn) =>
         matchesList(params, 'state', txn.state) &&
-        matchesList(params, 'type', txn.type) &&
-        matchesDateRange(params, txn.created_at) &&
-        (txn.reference.toLowerCase().includes(search) || txn.counterparty.toLowerCase().includes(search))
+        matchesList(params, 'kind', txn.kind) &&
+        matchesDate(params, txn.created_at) &&
+        getSearchText(txn).includes(search)
     )
     sortTransactions(matches, params)
 
@@ -58,18 +62,23 @@ export const transactionsHandlers = [
     const parsed = createTransactionInputSchema.safeParse(await request.json())
     if (!parsed.success) return HttpResponse.json(parsed.error.flatten(), { status: 400 })
 
-    const account = db.accounts.find((acc) => acc.id === parsed.data.account_id)
+    const { account_id, amount, beneficiary, external_reference } = parsed.data
+    const account = db.accounts.find((acc) => acc.id === account_id)
     if (account == null) return HttpResponse.json({ formErrors: ['Unknown account'] }, { status: 400 })
 
-    account.balance -= parsed.data.amount
+    account.balance -= amount
+    const money = { amount, currency: account.currency }
     const transaction: Transaction = {
-      ...parsed.data,
       created_at: new Date().toISOString(),
-      currency: account.currency,
-      direction: 'debit',
+      credit: money,
+      debit: money,
+      external_reference,
+      from: toOwnEndpoint(account),
       id: `txn_${(1001 + db.transactions.length).toString()}`,
-      state: 'pending',
-      type: 'transfer',
+      kind: 'pay_out',
+      purpose: 'none',
+      state: 'created',
+      to: { iban: beneficiary.iban, kind: 'external', name: beneficiary.name },
     }
     db.transactions.unshift(transaction)
     return HttpResponse.json(transaction, { status: 201 })
@@ -81,11 +90,21 @@ function compare(a: number | string, b: number | string) {
   return String(a).localeCompare(String(b))
 }
 
-/** Matches a transaction made within the `date` filter's range, if there is one. */
-function matchesDateRange(params: URLSearchParams, createdAt: string) {
-  const range = params.get('date')
-  if (range == null || !(range in DATE_RANGE_DAYS)) return true
-  return Date.parse(createdAt) >= Date.now() - DATE_RANGE_DAYS[range as TransactionDateRange] * DAY
+/** The reference and the names at both ends, in lower case. */
+function getSearchText(txn: Transaction) {
+  return [txn.external_reference, txn.from.name, txn.to.name].join(' ').toLowerCase()
+}
+
+/** Matches a `date` preset, or a custom `start..end` range of days. */
+function matchesDate(params: URLSearchParams, createdAt: string) {
+  const date = params.get('date')
+  const created = Date.parse(createdAt)
+  if (date == null) return true
+  if (date in DATE_PRESET_SPANS) return created >= Date.now() - DATE_PRESET_SPANS[date as TransactionDatePreset]
+
+  const [start = '', end = ''] = date.split('..')
+  // `end` is a whole day, so the range runs to the start of the next.
+  return created >= Date.parse(start) && created < Date.parse(end) + DAY
 }
 
 /** Matches any of the comma-separated `key` values; no param matches all. */

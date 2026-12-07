@@ -39,7 +39,8 @@ const outlinedStyles = [
   'text-lo-contrast',
   'data-hovered:bg-tint/50 data-hovered:cursor-pointer has-[[data-hovered]]:bg-tint/50',
   'pressed:bg-tint has-[[data-pressed]]:bg-tint',
-  'border-field data-hovered:border-field-hover has-[[data-hovered]]:border-field-hover',
+  // Half a field's border, so a column of tags sits close to plain text.
+  'border-field/50 data-hovered:border-field-hover/50 has-[[data-hovered]]:border-field-hover/50',
 ]
 
 /** The pill, shared by a `Tag` and a `TagGroupItem`. */
@@ -77,7 +78,7 @@ const tagStyles = tv({
     variant: {
       dashed: [outlinedStyles, 'border-dashed'],
       filled: 'surface-primary',
-      outlined: [outlinedStyles, 'bg-base', 'border-solid', 'shadow-xs'],
+      outlined: [outlinedStyles, 'bg-base', 'border-solid'],
       // Keeps a clear border, so it sizes like the others.
       tinted: [tintOnHoverStyles, 'bg-tint/80 border-transparent'],
     },

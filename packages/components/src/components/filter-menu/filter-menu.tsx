@@ -49,6 +49,12 @@ export interface FilterGroupItemProps extends Pick<MenuItemProps, 'description' 
 
   /** Matches an entry in a filter's `values`. */
   id: string
+
+  /**
+   * Runs in place of a pick, and closes the menu, e.g. to ask for a custom value.
+   * @remarks Apply the item's `id` yourself, and label it with `textValue`.
+   */
+  onAction?: () => void
 }
 
 /** A value a `FilterGroup` offers. */
@@ -101,7 +107,12 @@ interface FilterMenuState {
 /** The parts of a React Aria collection node the menu reads. */
 interface FilterNode {
   key: RACKey
-  props?: { description?: ReactNode; icon?: ReactNode; selectionMode?: FilterGroupProps['selectionMode'] }
+  props?: {
+    description?: ReactNode
+    icon?: ReactNode
+    onAction?: () => void
+    selectionMode?: FilterGroupProps['selectionMode']
+  }
   rendered: ReactNode
   textValue: string
   type: string
@@ -165,6 +176,8 @@ function FilterPill({ group }: FilterPillProps) {
   return (
     <Tag
       aria-label={filter == null ? undefined : `${group.textValue} filter`}
+      // Lifts an applied filter off the page.
+      className={filter == null ? undefined : 'shadow-xs'}
       role={filter == null ? undefined : 'group'}
       size='lg'
       variant={filter == null ? 'dashed' : 'outlined'}
@@ -203,7 +216,13 @@ function FilterValuesPopover({ group }: FilterValuesPopoverProps) {
 
   // React Aria keeps earlier picks first, so a new pick adds to the end of the pill.
   const onSelectionChange = (keys: RACSelection) => {
-    setFilter({ id, values: [...(keys === 'all' ? items.map(toKey) : keys)].map(String) })
+    const values = [...(keys === 'all' ? items.map(toKey) : keys)].map(String)
+    const previous = filter?.values ?? []
+    const toggled = values.find((value) => !previous.includes(value)) ?? previous.find((value) => !values.includes(value))
+    const onAction = toggled == null ? undefined : collection.getItem(toggled)?.props?.onAction
+
+    if (onAction == null) setFilter({ id, values })
+    else onAction()
   }
 
   return (
@@ -232,6 +251,7 @@ function renderFilterOption(item: FilterNode) {
     <MenuItem
       description={item.props?.description}
       icon={item.props?.icon}
+      shouldCloseOnSelect={item.props?.onAction == null ? undefined : true}
       textValue={item.textValue}
     >
       {item.rendered}

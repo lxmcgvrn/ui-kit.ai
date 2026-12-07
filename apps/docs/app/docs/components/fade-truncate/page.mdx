@@ -1,0 +1,44 @@
+---
+title: FadeTruncate
+description: Keeps text to one line, and fades it out at the end where truncate would draw an ellipsis.
+---
+
+import FadeTruncateDefault from '@ui-kit.ai/examples/fade-truncate/default'
+
+<ComponentPreview name='fade-truncate/default'>
+  <FadeTruncateDefault />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { FadeTruncate } from '@ui-kit.ai/components'
+```
+
+Wrap text that has to fit one line, such as a file path or an account number. It works like
+Tailwind's `truncate`, but the last characters fade out in place of an ellipsis, so people still
+read where the text was heading. Drag the corner of the list above: as it widens, more of each path
+shows, and a path that fits stops fading.
+
+```tsx
+<FadeTruncate>{file.path}</FadeTruncate>
+```
+
+The text stays whole in the page, so copying it, searching it and screen readers get all of it.
+
+## Layout
+
+`FadeTruncate` renders a block `span` that fills its parent's width, and clips there. In a flex row,
+give it room to shrink: the parent, or the item it sits in, needs `min-w-0`, or it grows to fit the
+text. Set `--fade-truncate-size` to change how far the fade runs, `2rem` by default.
+
+The fade is a mask on the text, not a shape drawn over it, so it suits any background, including a
+row's hover or selected tint. It needs scroll-driven animations; browsers without them draw an
+ellipsis instead.
+
+## Props
+
+<PropsTable
+  name='FadeTruncateProps'
+  path='../../packages/components/src/components/fade-truncate/fade-truncate.tsx'
+/>

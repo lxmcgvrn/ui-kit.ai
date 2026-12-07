@@ -1,0 +1,68 @@
+---
+title: NavigationTree
+description: Nested links for a sidebar, which fold into categories and mark the current page.
+---
+
+import NavigationTreeDefault from '@ui-kit.ai/examples/navigation-tree/default'
+
+<ComponentPreview name='navigation-tree/default'>
+  <NavigationTreeDefault />
+</ComponentPreview>
+
+## Usage
+
+```tsx
+import { NavigationTree, NavigationTreeItem } from '@ui-kit.ai/components'
+```
+
+Wrap the tree in a `nav` landmark, and set `selectedRoute` to the current path. The item whose
+`href` matches it becomes the current page: it tints, and screen readers hear `aria-current`. Links
+go through your router once it is wired up with `RouterProvider`.
+
+```tsx
+<NavigationTree
+  aria-label='Studio'
+  selectedRoute={pathname}
+>
+  <NavigationTreeItem
+    href='/today'
+    icon={<LucideSunrise />}
+    id='today'
+    title='Today'
+  />
+</NavigationTree>
+```
+
+## Categories
+
+`variant='category'` labels a group of items in small type, with a chevron that folds them. Its
+items sit flush with the items above it, so categories split a long sidebar without pushing it
+rightwards. Start them open with `defaultExpandedKeys`.
+
+## Nesting
+
+Nest items in an item to fold them under it. Each level indents by an icon and its gap, so a child's
+icon lines up under its parent's title. A parent without an `href` folds when pressed; a parent with
+one navigates, and grows a separate chevron button to fold. While a folded parent hides the current
+page, its title darkens, so people still see where they are.
+
+## Counts
+
+`slotRight` puts static content at the end of a row, such as an unread count. The whole row is the
+link, so keep buttons out of it.
+
+## Props
+
+### NavigationTree
+
+<PropsTable
+  name='NavigationTreeProps'
+  path='../../packages/components/src/components/navigation-tree/navigation-tree.tsx'
+/>
+
+### NavigationTreeItem
+
+<PropsTable
+  name='NavigationTreeItemProps'
+  path='../../packages/components/src/components/navigation-tree/navigation-tree.tsx'
+/>

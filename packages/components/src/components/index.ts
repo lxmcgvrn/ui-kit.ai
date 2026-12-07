@@ -139,6 +139,7 @@ export {
 } from './drawer/drawer'
 export { DropZone, DropZoneLabel, type DropZoneLabelProps, type DropZoneProps } from './drop-zone/drop-zone'
 export { EmptyState, type EmptyStateProps } from './empty-state/empty-state'
+export { FadeTruncate, type FadeTruncateProps } from './fade-truncate/fade-truncate'
 export { FieldButtonClear, type FieldButtonClearProps } from './field-button-clear/field-button-clear'
 export { FieldButtonCopy, type FieldButtonCopyProps } from './field-button-copy/field-button-copy'
 export { FieldButtonVisibility, type FieldButtonVisibilityProps } from './field-button-visibility/field-button-visibility'
@@ -191,6 +192,12 @@ export {
   type SubmenuTriggerProps,
 } from './menu/menu'
 export { Meter, type MeterProps } from './meter/meter'
+export {
+  NavigationTree,
+  NavigationTreeItem,
+  type NavigationTreeItemProps,
+  type NavigationTreeProps,
+} from './navigation-tree/navigation-tree'
 export {
   NumberField,
   NumberFieldDecrementButton,
