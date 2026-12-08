@@ -20,9 +20,8 @@ import {
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
-import type { Intent } from '../../lib/types/intent'
-
 import { AnimatedCollection } from '../../lib/animated-collection'
+import { type Intent, intentClass } from '../../lib/types/intent'
 import { renderSlot, Slot, type SlotNode } from '../../lib/types/slotted-node'
 import { enterExitStyles } from '../../styles/transition'
 import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
@@ -61,7 +60,7 @@ export function Tag({ children, className, intent, isEmpty, size, slotLeft, slot
       data-tag
     >
       <TagContext value='tag'>
-        <div className={tagContentStyles({ className: intent })}>
+        <div className={tagContentStyles({ className: intentClass(intent) })}>
           {renderSlot(slotLeft, { 'data-slot': Slot.LEFT })}
           {children}
           {renderSlot(slotRight, { 'data-slot': Slot.RIGHT })}
@@ -352,7 +351,7 @@ export function TagGroupItem({ children, className, intent, size, slotLeft, ...p
     >
       {composeRenderProps(children, (children, { allowsRemoving }) => (
         <TagContext value={allowsRemoving ? 'removable-group-item' : 'group-item'}>
-          <div className={tagContentStyles({ className: intent })}>
+          <div className={tagContentStyles({ className: intentClass(intent) })}>
             {renderSlot(slotLeft, { 'data-slot': Slot.LEFT })}
             {children}
           </div>

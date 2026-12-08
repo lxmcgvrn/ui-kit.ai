@@ -7,6 +7,7 @@ import { tv } from 'tailwind-variants'
 import type { ButtonCopyProps } from '../button-copy/button-copy'
 
 import { joinLines, useHighlightedLines } from '../../lib/code-highlighter'
+import { intentClass } from '../../lib/types/intent'
 import { cardStyles } from '../../styles/card'
 import { ButtonCopy } from '../button-copy/button-copy'
 import { ScrollArea } from '../scroll-area/scroll-area'
@@ -37,7 +38,7 @@ export function CodeBlock({ className, intent, ...props }: CodeBlockProps) {
           '[&>button]:absolute [&>button]:end-1.5 [&>button]:top-1.5 [&>button]:z-20',
           '[&>button]:opacity-0 [&>button]:transition-opacity',
           'focus-within:[&>button]:opacity-100 hover:[&>button]:opacity-100 pointer-coarse:[&>button]:opacity-100',
-          intent,
+          intentClass(intent),
           className
         )}
       />

@@ -406,22 +406,34 @@
  * Opaque fills for a row: one and two accent steps off its surface, darker in
  * light, lighter in dark. They read accent where they paint, so they follow
  * an intent on the row or above it.
+ *
+ * The steps resolve on any element with a tint or solid class, whatever its
+ * variant, so each variant's rule only points at them.
  */
+@layer base {
+  [class*='bg-tint-'],
+  [class*='solid'] {
+    --tint-1-on-1: var(--surface-is-1) light-dark(var(--accent-4), var(--accent-2));
+    --tint-1-on-2: var(--surface-is-2) var(--accent-3);
+    --tint-1-on-3: var(--surface-is-3) light-dark(var(--accent-2), var(--accent-4));
+    --tint-1-on-4: var(--surface-is-4) light-dark(var(--accent-1), var(--accent-5));
+    --tint-1: var(--tint-1-on-1, var(--tint-1-on-2, var(--tint-1-on-3, var(--tint-1-on-4))));
+    --tint-2-on-1: var(--surface-is-1) light-dark(var(--accent-5), var(--accent-3));
+    --tint-2-on-2: var(--surface-is-2) var(--accent-4);
+    --tint-2-on-3: var(--surface-is-3) light-dark(var(--accent-3), var(--accent-5));
+    --tint-2-on-4: var(--surface-is-4) light-dark(var(--accent-2), var(--accent-6));
+    --tint-2: var(--tint-2-on-1, var(--tint-2-on-2, var(--tint-2-on-3, var(--tint-2-on-4))));
+    --solid-hovered: color-mix(in oklab, var(--accent-12) 90%, transparent);
+  }
+}
+
 @utility bg-tint-1 {
-  --tint-on-1: var(--surface-is-1) light-dark(var(--accent-4), var(--accent-2));
-  --tint-on-2: var(--surface-is-2) var(--accent-3);
-  --tint-on-3: var(--surface-is-3) light-dark(var(--accent-2), var(--accent-4));
-  --tint-on-4: var(--surface-is-4) light-dark(var(--accent-1), var(--accent-5));
-  --bg: var(--tint-on-1, var(--tint-on-2, var(--tint-on-3, var(--tint-on-4))));
+  --bg: var(--tint-1);
   background-color: var(--bg);
 }
 
 @utility bg-tint-2 {
-  --tint-on-1: var(--surface-is-1) light-dark(var(--accent-5), var(--accent-3));
-  --tint-on-2: var(--surface-is-2) var(--accent-4);
-  --tint-on-3: var(--surface-is-3) light-dark(var(--accent-3), var(--accent-5));
-  --tint-on-4: var(--surface-is-4) light-dark(var(--accent-2), var(--accent-6));
-  --bg: var(--tint-on-1, var(--tint-on-2, var(--tint-on-3, var(--tint-on-4))));
+  --bg: var(--tint-2);
   background-color: var(--bg);
 }
 
@@ -434,7 +446,7 @@
   color: var(--accent-1);
 
   &[data-hovered] {
-    --bg: color-mix(in oklab, var(--accent-12) 90%, transparent);
+    --bg: var(--solid-hovered);
     background-color: var(--bg);
   }
 

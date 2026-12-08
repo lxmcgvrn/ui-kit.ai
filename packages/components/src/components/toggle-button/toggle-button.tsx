@@ -8,6 +8,7 @@ import { tv } from 'tailwind-variants'
 
 import type { ToggleButtonVariant } from '../toggle-button-group/toggle-button-group'
 
+import { intentClass } from '../../lib/types/intent'
 import { getIconSideProps, renderSlot, Slot, type SlotNode } from '../../lib/types/slotted-node'
 import { ToggleGroupStyleContext } from '../toggle-button-group/toggle-button-group'
 
@@ -45,7 +46,7 @@ export function ToggleButton({ intent, isIcon, ref, slotLeft, slotRight, variant
             isSelected: renderProps.isSelected,
             variant: variant ?? group?.variant,
           }),
-          intent,
+          intentClass(intent),
           className
         )
       )}

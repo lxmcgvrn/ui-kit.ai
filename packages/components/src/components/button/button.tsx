@@ -5,6 +5,7 @@ import { composeRenderProps, Button as RACButton, Link as RACLink } from 'react-
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
+import { intentClass } from '../../lib/types/intent'
 import { getIconSideProps, renderSlot, Slot, type SlotNode } from '../../lib/types/slotted-node'
 import { Loader } from '../loader/loader'
 
@@ -21,7 +22,9 @@ export function Button({ intent, isIcon, isPending, ref, slotLeft, slotRight, va
   return (
     <RACButton
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge(buttonStyle({ isIcon, variant }), intent, className))}
+      className={composeRenderProps(props.className, (className) =>
+        twMerge(buttonStyle({ isIcon, variant }), intentClass(intent), className)
+      )}
       {...getIconSideProps({ children: props.children, slotLeft, slotRight })}
       isPending={isPending}
       ref={ref}
@@ -107,7 +110,9 @@ export function LinkButton({ intent, isIcon, ref, slotLeft, slotRight, variant, 
   return (
     <RACLink
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge(buttonStyle({ isIcon, variant }), intent, className))}
+      className={composeRenderProps(props.className, (className) =>
+        twMerge(buttonStyle({ isIcon, variant }), intentClass(intent), className)
+      )}
       {...getIconSideProps({ children: props.children, slotLeft, slotRight })}
       ref={ref}
     >

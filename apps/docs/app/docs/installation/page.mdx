@@ -26,14 +26,15 @@ Tailwind:
 @import '../node_modules/@ui-kit.ai/components/dist/theme.css';
 
 @plugin "tailwindcss-react-aria-components";
-@source "../node_modules/@ui-kit.ai/components/dist";
+@source "../node_modules/@ui-kit.ai/components/dist/**/*.js";
 ```
 
 `style.css` holds the components' utilities, and `theme.css` is the default theme that colors
 them. [Theming](/docs/theming) covers how to write your own in its place.
 
 <Callout title='Why the @source directives?'>
-  Components ship pre-compiled, so Tailwind has to scan the published `dist` output to generate the utility classes they reference.
+  Components ship pre-compiled, so Tailwind has to scan the published JavaScript to generate the utility classes they reference. The glob
+  skips the type declarations, whose JSDoc Tailwind would read as class names.
 </Callout>
 
 ## Light & dark mode

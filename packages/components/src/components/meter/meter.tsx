@@ -4,8 +4,7 @@ import type { MeterProps as RACMeterProps } from 'react-aria-components'
 import { composeRenderProps, Meter as RACMeter } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
-import type { Intent } from '../../lib/types/intent'
-
+import { type Intent, intentClass } from '../../lib/types/intent'
 import { fillVariants, trackVariants } from '../../styles/track-variants'
 import { Label } from '../label/label'
 
@@ -24,7 +23,7 @@ export function Meter({ intent, label, ref, ...props }: MeterProps) {
   return (
     <RACMeter
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge('flex w-full flex-col', intent, className))}
+      className={composeRenderProps(props.className, (className) => twMerge('flex w-full flex-col', intentClass(intent), className))}
       ref={ref}
     >
       {composeRenderProps(props.children, (children, renderProps) => (

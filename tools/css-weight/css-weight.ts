@@ -1,16 +1,16 @@
 import { compile, optimize } from '@tailwindcss/node'
 import { Scanner } from '@tailwindcss/oxide'
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { parseArgs } from 'node:util'
 import { brotliCompressSync, gzipSync } from 'node:zlib'
+import { build } from 'vite'
 
 const PACKAGE_ROOT = path.resolve(import.meta.dirname, '../../packages/components')
 const BASELINE_FILE = path.join(import.meta.dirname, 'baseline.json')
 
-/** The package's public entries, as `exports` in its package.json lists them. */
-const ENTRIES = ['src/components/index.ts', 'src/react-hook-form/index.ts', 'src/shiki/index.ts']
-const COMPONENTS_BARREL = 'src/components/index.ts'
+const COMPONENTS_BARREL = 'components/index.js'
 
 /** What a consumer's stylesheet holds, per the installation docs. */
 const STYLESHEET = `
@@ -20,7 +20,6 @@ const STYLESHEET = `
 @plugin 'tailwindcss-react-aria-components';
 `
 
-const SOURCE_EXTENSIONS = ['.ts', '.tsx', '/index.ts', '/index.tsx']
 const RELATIVE_SPECIFIER = /['"](\.{1,2}\/[^'"]+)['"]/g
 
 interface Weight {
@@ -34,11 +33,11 @@ interface Baseline {
   components: Record<string, Weight>
   /** Preflight, theme variables and keyframes: paid with no component in use. */
   fixed: Weight
-  /** Every module the public entries reach. */
+  /** Every JS file in the build, as the installation docs' `@source` reads it. */
   library: Weight
 }
 
-/** Minified CSS a consumer ships for these source files. */
+/** Minified CSS a consumer ships for these built files. */
 async function measure(files: string[]): Promise<Weight> {
   // A fresh compiler each time: `build` keeps every candidate it has seen.
   const compiler = await compile(STYLESHEET, { base: PACKAGE_ROOT, onDependency: () => undefined })
@@ -60,8 +59,8 @@ function reach(file: string, seen = new Set<string>()): Set<string> {
   seen.add(file)
 
   for (const specifier of relativeSpecifiers(file)) {
-    const target = resolveModule(path.resolve(path.dirname(file), specifier))
-    if (target !== undefined) reach(target, seen)
+    const target = path.resolve(path.dirname(file), specifier)
+    if (target.endsWith('.js') && existsSync(target)) reach(target, seen)
   }
 
   return seen
@@ -72,19 +71,15 @@ function relativeSpecifiers(file: string): string[] {
   return [...readFileSync(file, 'utf8').matchAll(RELATIVE_SPECIFIER)].flatMap(([, specifier]) => specifier ?? [])
 }
 
-function resolveModule(stem: string): string | undefined {
-  return SOURCE_EXTENSIONS.map((extension) => stem + extension).find((candidate) => existsSync(candidate))
-}
-
 /** The modules each component folder in the barrel exports, by folder name. */
-function componentEntries(): Map<string, string[]> {
-  const barrel = path.join(PACKAGE_ROOT, COMPONENTS_BARREL)
+function componentEntries(outDir: string): Map<string, string[]> {
+  const barrel = path.join(outDir, COMPONENTS_BARREL)
   const entries = new Map<string, string[]>()
 
   for (const specifier of relativeSpecifiers(barrel)) {
     const [folder = ''] = specifier.split('/').slice(1)
-    const file = resolveModule(path.resolve(path.dirname(barrel), specifier))
-    if (specifier.startsWith('./') && file !== undefined) entries.set(folder, [...(entries.get(folder) ?? []), file])
+    const file = path.resolve(path.dirname(barrel), specifier)
+    if (specifier.startsWith('./') && existsSync(file)) entries.set(folder, [...(entries.get(folder) ?? []), file])
   }
 
   return entries
@@ -96,16 +91,30 @@ function reachAll(files: string[]): string[] {
   return [...seen]
 }
 
+/** Builds the library into a scratch folder, leaving `dist` alone. */
+async function buildLibrary(): Promise<string> {
+  const outDir = mkdtempSync(path.join(tmpdir(), 'css-weight-'))
+  await build({ build: { outDir }, configFile: path.join(PACKAGE_ROOT, 'vite.config.mjs'), logLevel: 'error', root: PACKAGE_ROOT })
+  return outDir
+}
+
 async function measureAll(): Promise<Baseline> {
-  const fixed = await measure([])
-  const library = await measure(reachAll(ENTRIES.map((entry) => path.join(PACKAGE_ROOT, entry))))
-  const components: Record<string, Weight> = {}
+  const outDir = await buildLibrary()
 
-  for (const [name, files] of [...componentEntries()].sort(([a], [b]) => a.localeCompare(b))) {
-    components[name] = subtract(await measure(reachAll(files)), fixed)
+  try {
+    const fixed = await measure([])
+    const scripts = (readdirSync(outDir, { recursive: true }) as string[]).filter((file) => file.endsWith('.js'))
+    const library = await measure(scripts.map((file) => path.join(outDir, file)))
+    const components: Record<string, Weight> = {}
+
+    for (const [name, files] of [...componentEntries(outDir)].sort(([a], [b]) => a.localeCompare(b))) {
+      components[name] = subtract(await measure(reachAll(files)), fixed)
+    }
+
+    return { components, fixed, library }
+  } finally {
+    rmSync(outDir, { force: true, recursive: true })
   }
-
-  return { components, fixed, library }
 }
 
 function subtract(weight: Weight, base: Weight): Weight {

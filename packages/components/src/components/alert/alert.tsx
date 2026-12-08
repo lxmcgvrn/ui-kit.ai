@@ -1,9 +1,9 @@
 import { LucideInfo } from 'lucide-react'
 import { twMerge } from 'tailwind-merge'
 
-import type { Intent } from '../../lib/types/intent'
 import type { ActionNodes } from './lib/action-nodes'
 
+import { type Intent, intentClass } from '../../lib/types/intent'
 import { renderSlot } from '../../lib/types/slotted-node'
 import { renderActionNodes } from './lib/action-nodes'
 
@@ -28,7 +28,7 @@ export function Alert({ actions, className, icon = <LucideInfo />, intent, text 
     <div
       className={twMerge(
         'border-accent-a4 bg-tint-1 text-accent-11 flex w-full items-center gap-3 rounded-lg border p-2 pl-3 shadow-xs',
-        intent,
+        intentClass(intent),
         className
       )}
     >

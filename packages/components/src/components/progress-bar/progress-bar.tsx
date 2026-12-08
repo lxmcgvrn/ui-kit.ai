@@ -4,6 +4,7 @@ import type { ProgressBarProps as RACProgressBarProps } from 'react-aria-compone
 import { composeRenderProps, ProgressBar as RACProgressBar } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
+import { intentClass } from '../../lib/types/intent'
 import { fillVariants, trackVariants } from '../../styles/track-variants'
 import { Label } from '../label/label'
 
@@ -22,7 +23,7 @@ export function ProgressBar({ intent, label, ref, ...props }: ProgressBarProps) 
   return (
     <RACProgressBar
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge('flex w-full flex-col', intent, className))}
+      className={composeRenderProps(props.className, (className) => twMerge('flex w-full flex-col', intentClass(intent), className))}
       ref={ref}
     >
       {composeRenderProps(props.children, (children, renderProps) => (

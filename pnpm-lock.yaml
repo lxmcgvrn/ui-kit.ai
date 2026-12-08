@@ -512,6 +512,9 @@ importers:
       '@tailwindcss/oxide':
         specifier: 4.1.9
         version: 4.1.9
+      vite:
+        specifier: 6.2.2
+        version: 6.2.2(@types/node@22.15.17)(jiti@2.7.0)(lightningcss@1.30.1)(tsx@4.19.3)(yaml@2.9.1)
     devDependencies:
       '@types/node':
         specifier: 22.15.17

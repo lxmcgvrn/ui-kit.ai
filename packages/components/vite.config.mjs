@@ -1,6 +1,7 @@
 import react from '@vitejs/plugin-react'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
+import ts from 'typescript'
 import { defineConfig } from 'vite'
 import dts from 'vite-plugin-dts'
 
@@ -16,6 +17,38 @@ const external = [...Object.keys(pkg.dependencies ?? {}), ...Object.keys(pkg.pee
 
 /** Modules a server component can import and call. */
 const SERVER_MODULES = ['src/shiki/index.ts', 'src/shiki/lib/highlight.tsx', 'src/lib/split-lines.ts']
+
+/**
+ * Drops source comments, so Tailwind reads no prose as classes in `dist`.
+ * @returns {import('vite').Plugin} The plugin.
+ */
+function stripComments() {
+  return {
+    apply: 'build',
+    enforce: 'pre',
+    name: 'strip-comments',
+    transform(code, id) {
+      if (!/\/src\/.+\.tsx?$/.test(id)) return
+      const source = ts.createSourceFile(id, code, ts.ScriptTarget.Latest, false, id.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
+      /** @type {Map<number, number>} */
+      const comments = new Map()
+      /** @param {ts.Node} node A node, or a token: a comment can sit before a closing bracket. */
+      const visit = (node) => {
+        for (const range of [
+          ...(ts.getLeadingCommentRanges(code, node.pos) ?? []),
+          ...(ts.getTrailingCommentRanges(code, node.end) ?? []),
+        ]) {
+          comments.set(range.pos, range.end)
+        }
+        for (const child of node.getChildren(source)) visit(child)
+      }
+      visit(source)
+      // Types keep their JSDoc: the declaration build reads the source files itself.
+      const ranges = [...comments].sort(([a], [b]) => b - a)
+      return { code: ranges.reduce((text, [pos, end]) => `${text.slice(0, pos)} ${text.slice(end)}`, code), map: null }
+    },
+  }
+}
 
 /** Vite config for building the published library bundle. */
 export default defineConfig({
@@ -44,6 +77,7 @@ export default defineConfig({
     'import.meta.vitest': 'undefined',
   },
   plugins: [
+    stripComments(),
     react(),
     {
       // The opt-in default theme ships beside `style.css`, as its own file.

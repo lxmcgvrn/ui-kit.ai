@@ -7,7 +7,14 @@
     },
     "//#check:css-weight": {
       "dependsOn": ["@ui-kit.ai/components#gen"],
-      "inputs": ["packages/components/src/**", "packages/components/package.json", "tools/css-weight/**", "pnpm-lock.yaml"]
+      "inputs": [
+        "packages/components/src/**",
+        "packages/components/package.json",
+        "packages/components/vite.config.mjs",
+        "packages/components/tsconfig*.json",
+        "tools/css-weight/**",
+        "pnpm-lock.yaml"
+      ]
     },
     "//#check:eslint": {
       "dependsOn": ["@ui-kit.ai/mocks#gen"],

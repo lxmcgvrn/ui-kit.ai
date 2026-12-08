@@ -106,10 +106,11 @@ the rest sort by URL.
 
 - `pnpm update:css-weight` - measure the CSS the library ships and write the baseline
 
-`check:css-weight` compiles the stylesheet a consumer writes, with Tailwind scanning only the
-library's modules, and compares its minified size with `tools/css-weight/baseline.json`. It
-reports a fixed cost (preflight and theme) and each component's utilities on top. Any change fails
-the check, so every CSS weight change shows up in review: update the baseline and commit it.
+`check:css-weight` builds the library and compiles the stylesheet a consumer writes, with Tailwind
+scanning the build's JS as the installation docs' `@source` does. It compares the minified size
+with `tools/css-weight/baseline.json`, and reports a fixed cost (preflight and theme) and each
+component's utilities on top. Any change fails the check, so every CSS weight change shows up in
+review: update the baseline and commit it.
 
 `smoke:pack` is the guard-rail for the published dependency list. In the workspace a runtime
 import that should be a `dependency` resolves fine even if it is only a `devDependency`. A real
