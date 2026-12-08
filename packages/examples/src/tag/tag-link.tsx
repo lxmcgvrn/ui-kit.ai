@@ -2,28 +2,14 @@
 
 import { Tag, TagLink } from '@ui-kit.ai/components'
 
-const INTENTS = [undefined, 'success', 'warning', 'error'] as const
+const TOPICS = ['Typography', 'Color theory', 'Motion design']
 
 export default function TagTagLink() {
   return (
-    <div className='grid grid-cols-4 gap-4'>
-      {INTENTS.map((intent) => (
-        <Tag
-          className='capitalize'
-          intent={intent}
-          key={`${intent ?? 'default'}-default`}
-        >
-          <TagLink href='#'>{intent ?? 'default'}</TagLink>
-        </Tag>
-      ))}
-      {INTENTS.map((intent) => (
-        <Tag
-          className='capitalize'
-          intent={intent}
-          key={`${intent ?? 'default'}-solid`}
-          variant='filled'
-        >
-          <TagLink href='#'>{intent ?? 'default'}</TagLink>
+    <div className='flex flex-wrap gap-1.5'>
+      {TOPICS.map((topic) => (
+        <Tag key={topic}>
+          <TagLink href={`#${topic}`}>{topic}</TagLink>
         </Tag>
       ))}
     </div>

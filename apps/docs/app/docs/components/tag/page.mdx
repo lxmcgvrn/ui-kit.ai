@@ -4,9 +4,12 @@ description: Short labels, shown on their own or in a group people can select fr
 ---
 
 import TagDefault from '@ui-kit.ai/examples/tag/default'
+import TagEmpty from '@ui-kit.ai/examples/tag/empty'
 import TagGroupDefault from '@ui-kit.ai/examples/tag/group-default'
 import TagGroupIntents from '@ui-kit.ai/examples/tag/group-intents'
 import TagGroupRemovable from '@ui-kit.ai/examples/tag/group-removable'
+import TagIntents from '@ui-kit.ai/examples/tag/intents'
+import TagSizes from '@ui-kit.ai/examples/tag/sizes'
 import TagSlotLeft from '@ui-kit.ai/examples/tag/slot-left'
 import TagSlotRight from '@ui-kit.ai/examples/tag/slot-right'
 import TagTagButton from '@ui-kit.ai/examples/tag/tag-button'
@@ -35,9 +38,33 @@ focus ring. These controls throw outside a `Tag` or `TagGroupItem`.
 A `TagGroupItem` is a `Tag` inside a `TagGroup`, which adds arrow-key navigation, selection and
 removal.
 
-`intent` colors a tag semantically. `variant` sets its look: `outlined` by default, `dashed`,
-`filled`, or `tinted`, a soft fill with no outline that suits dense rows such as table cells.
-Both go on the `Tag`.
+Every tag has the same neutral fill, so a column of tags stays calm.
+
+## Sizes
+
+`size` is `md` by default. Use `sm` in table cells, and `lg` beside a `Button`, to match its height.
+
+<ComponentPreview name='tag/sizes'>
+  <TagSizes />
+</ComponentPreview>
+
+## Intents
+
+`intent` colors the icons in a tag's slots, and leaves the pill neutral. A tag with an intent needs
+an icon, or the intent shows nowhere.
+
+<ComponentPreview name='tag/intents'>
+  <TagIntents />
+</ComponentPreview>
+
+## Empty
+
+`isEmpty` makes a tag dashed and clear, for a tag that holds no value yet. An idle
+[FilterMenu](/docs/components/filter-menu) pill uses it.
+
+<ComponentPreview name='tag/empty'>
+  <TagEmpty />
+</ComponentPreview>
 
 ## Slots
 
@@ -104,8 +131,7 @@ move between its tags.
 
 ### Selection
 
-Set `selectionMode` to `single` or `multiple` on the `TagGroup`. Selected tags fill in, matching
-`variant='filled'`.
+Set `selectionMode` to `single` or `multiple` on the `TagGroup`. Selected tags turn solid.
 
 ### Removal
 
@@ -125,7 +151,7 @@ gone. Removing the focused tag moves focus to its neighbour. `TagList` takes
 
 ### Intents
 
-`intent` and `slotLeft` work on a `TagGroupItem` as they do on a `Tag`.
+`intent`, `size` and `slotLeft` work on a `TagGroupItem` as they do on a `Tag`.
 
 <ComponentPreview name='tag/group-intents'>
   <TagGroupIntents />

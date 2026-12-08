@@ -18,7 +18,7 @@ function SurfaceStack() {
       <div className='flex items-center gap-2'>
         <Button>Send</Button>
         <Button variant='secondary'>Cancel</Button>
-        <Tag variant='tinted'>Draft</Tag>
+        <Tag>Draft</Tag>
       </div>
       <div className='bg-surface-3 border-accent-a4 rounded-lg border p-3 text-sm'>Surface 3, nested in the card</div>
       <div className='bg-surface-4 border-accent-a4 rounded-lg border p-3 text-sm shadow-lg'>Surface 4, in front of them all</div>

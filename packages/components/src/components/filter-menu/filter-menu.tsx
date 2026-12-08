@@ -176,10 +176,9 @@ function FilterPill({ group }: FilterPillProps) {
   return (
     <Tag
       aria-label={filter == null ? undefined : `${group.textValue} filter`}
-      // Lifts an applied filter off the page.
-      className={filter == null ? undefined : 'bg-surface-4 shadow-xs'}
+      isEmpty={filter == null}
       role={filter == null ? undefined : 'group'}
-      variant={filter == null ? 'dashed' : 'outlined'}
+      size='lg'
     >
       <MenuTrigger>
         <TagButton
@@ -190,7 +189,7 @@ function FilterPill({ group }: FilterPillProps) {
             group.textValue
           ) : (
             <>
-              {group.textValue}: <AnimatedText className='text-accent-12'>{describeFilter(collection, filter)}</AnimatedText>
+              <span className='text-neutral-11'>{group.textValue}:</span> <AnimatedText>{describeFilter(collection, filter)}</AnimatedText>
             </>
           )}
         </TagButton>

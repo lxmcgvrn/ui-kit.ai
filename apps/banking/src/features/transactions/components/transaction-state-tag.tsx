@@ -1,8 +1,8 @@
-import { Tag } from '@ui-kit.ai/components'
+import { Tag, type TagProps } from '@ui-kit.ai/components'
 
 import type { TransactionKind, TransactionState } from '~/types/api'
 
-import { TRANSACTION_STATE_INTENTS, TransactionStateDot } from './transaction-state-dot'
+import { TransactionStateDot } from './transaction-state-dot'
 
 export const TRANSACTION_STATE_LABELS: Record<TransactionState, string> = {
   booked: 'Booked',
@@ -22,11 +22,16 @@ export const TRANSACTION_KIND_LABELS: Record<TransactionKind, string> = {
   return: 'Returned',
 }
 
-/** An outlined pill in the state's color, led by its dot. */
-export function TransactionStateTag({ state }: { state: TransactionState }) {
+interface TransactionStateTagProps {
+  size?: TagProps['size']
+  state: TransactionState
+}
+
+/** A neutral pill led by a dot in the state's color. */
+export function TransactionStateTag({ size, state }: TransactionStateTagProps) {
   return (
     <Tag
-      intent={TRANSACTION_STATE_INTENTS[state]}
+      size={size}
       slotLeft={<TransactionStateDot state={state} />}
     >
       {TRANSACTION_STATE_LABELS[state]}

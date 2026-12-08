@@ -214,8 +214,8 @@ export function TransactionsTable() {
                   href={`/transactions/${txn.id}${query}`}
                   id={txn.id}
                 >
-                  <Cell className='text-accent-11 whitespace-nowrap tabular-nums'>
-                    {formatDay(txn.created_at)}, <span className='text-neutral-10'>{formatTime(txn.created_at)}</span>
+                  <Cell className='text-neutral-11 whitespace-nowrap tabular-nums'>
+                    {formatDay(txn.created_at)}, {formatTime(txn.created_at)}
                   </Cell>
                   <Cell>
                     <TransactionReference reference={txn.external_reference} />
@@ -229,7 +229,7 @@ export function TransactionsTable() {
                       />
                       <LucideArrowRight
                         aria-hidden
-                        className='text-neutral-10 ms-auto size-4 shrink-0'
+                        className='text-neutral-11 ms-auto size-4 shrink-0'
                       />
                     </div>
                   </Cell>
@@ -240,7 +240,10 @@ export function TransactionsTable() {
                     />
                   </Cell>
                   <Cell>
-                    <TransactionStateTag state={txn.state} />
+                    <TransactionStateTag
+                      size='sm'
+                      state={txn.state}
+                    />
                   </Cell>
                   <Cell alignment='end'>
                     <TransactionAmount
@@ -248,7 +251,7 @@ export function TransactionsTable() {
                       transaction={txn}
                     />
                     {txn.kind === 'fx' && isTransactionComplete(txn.state) ? (
-                      <div className='text-accent-11 text-xs tabular-nums'>→ {formatMoney(txn.credit.amount, txn.credit.currency)}</div>
+                      <div className='text-neutral-12 text-xs tabular-nums'>→ {formatMoney(txn.credit.amount, txn.credit.currency)}</div>
                     ) : null}
                   </Cell>
                 </Row>

@@ -1,34 +1,8 @@
 'use client'
 
 import { Tag } from '@ui-kit.ai/components'
-import { LucideCircleDot } from 'lucide-react'
-
-const INTENTS = [undefined, 'success', 'warning', 'error'] as const
+import { LucidePaperclip } from 'lucide-react'
 
 export default function TagSlotLeft() {
-  return (
-    <div className='grid grid-cols-4 gap-4'>
-      {INTENTS.map((intent) => (
-        <Tag
-          className='capitalize'
-          intent={intent}
-          key={`${intent ?? 'default'}-default`}
-          slotLeft={<LucideCircleDot />}
-        >
-          {intent ?? 'default'}
-        </Tag>
-      ))}
-      {INTENTS.map((intent) => (
-        <Tag
-          className='capitalize'
-          intent={intent}
-          key={`${intent ?? 'default'}-solid`}
-          slotLeft={<LucideCircleDot />}
-          variant='filled'
-        >
-          {intent ?? 'default'}
-        </Tag>
-      ))}
-    </div>
-  )
+  return <Tag slotLeft={<LucidePaperclip />}>3 receipts</Tag>
 }

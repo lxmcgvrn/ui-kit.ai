@@ -6,7 +6,7 @@ export function TransactionReference({ reference }: { reference: string }) {
 
   return (
     <div className='flex min-w-0 items-center gap-1'>
-      <FadeTruncate className='text-accent-11 w-auto tabular-nums'>{reference}</FadeTruncate>
+      <FadeTruncate className='text-neutral-12 w-auto tabular-nums'>{reference}</FadeTruncate>
       <ButtonCopy
         aria-label='Copy reference'
         className='size-6 opacity-0 transition-opacity group-hover/row:opacity-100 focus-visible:opacity-100'

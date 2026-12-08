@@ -58,7 +58,7 @@ function SurfaceCard({ surface }: { surface: Surface }) {
         </ListBox>
         <div className='flex flex-wrap items-center gap-2'>
           <Button variant='secondary'>Export</Button>
-          <Tag variant='tinted'>Draft</Tag>
+          <Tag>Draft</Tag>
         </div>
       </div>
     </Card>

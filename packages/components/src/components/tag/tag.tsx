@@ -27,44 +27,19 @@ import { enterExitStyles } from '../lib/styles/transition'
 import { renderSlot, Slot, type SlotNode } from '../lib/types/slotted-node'
 import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
 
-/** A resting fill, deeper while people hover or press the tag or its control. */
-const tintedStyles = [
-  'text-accent-11 bg-tint-1 border-transparent',
-  'data-hovered:bg-tint-2 data-hovered:cursor-pointer has-[[data-hovered]]:bg-tint-2',
-  'pressed:bg-tint-2 has-[[data-pressed]]:bg-tint-2',
-]
-
-/** The separator border, so a column of tags sits close to plain text. */
-const borderStyles = 'border-accent-a4 data-hovered:border-accent-a5 has-[[data-hovered]]:border-accent-a5'
-
-/** A faint opaque fill, so a hovered row never shows through the pill. */
-const outlinedStyles = [
-  'text-accent-11 bg-tint-1 border-solid',
-  'data-hovered:bg-tint-2 data-hovered:cursor-pointer has-[[data-hovered]]:bg-tint-2',
-  'pressed:bg-tint-2 has-[[data-pressed]]:bg-tint-2',
-  borderStyles,
-]
-
-/** A clear pill, tinted while people hover or press the tag or its control. */
-const dashedStyles = [
-  'text-accent-11 border-dashed bg-transparent',
-  'data-hovered:bg-tint-1 data-hovered:cursor-pointer has-[[data-hovered]]:bg-tint-1',
-  'pressed:bg-tint-2 has-[[data-pressed]]:bg-tint-2',
-  borderStyles,
-]
-
-/** The pill, shared by a `Tag` and a `TagGroupItem`. */
+/** The pill, shared by a `Tag` and a `TagGroupItem`. Neutral, whatever its intent. */
 const tagStyles = tv({
   base: [
     'inline-flex shrink-0 items-center',
-    'rounded-full border',
-    'text-sm font-medium',
+    'rounded-full border border-transparent',
+    'text-accent-12 bg-tint-1 font-medium',
     // Clips a button or link to the pill. Unlike `hidden`, it never scrolls.
     'overflow-clip',
-    // Its parts read these, so an icon sits as far in from the side as the top.
-    'h-6',
-    '[--tag-padding:--spacing(2)] [--tag-slot-padding:--spacing(1.5)]',
-    '[--tag-close-gap:--spacing(0.75)] [--tag-inset:--spacing(1)]',
+    // hover and press
+    'data-hovered:bg-tint-2 has-[[data-hovered]]:bg-tint-2 data-hovered:cursor-pointer',
+    'pressed:bg-tint-2 has-[[data-pressed]]:bg-tint-2',
+    // A hovered row takes tint 1, so a tag in it steps up to stay apart.
+    '[[role=row]:hover_&]:bg-tint-2',
     // selected
     'selected:solid',
     // disabled
@@ -72,15 +47,21 @@ const tagStyles = tv({
     ...enterExitStyles,
   ],
   defaultVariants: {
-    variant: 'outlined',
+    size: 'md',
   },
   variants: {
-    variant: {
-      dashed: dashedStyles,
-      filled: 'solid',
-      outlined: outlinedStyles,
-      // Keeps a clear border, so it sizes like the others.
-      tinted: tintedStyles,
+    isEmpty: {
+      true: [
+        'border-accent-a7 border-dashed bg-transparent',
+        'data-hovered:bg-tint-1 has-[[data-hovered]]:bg-tint-1 [[role=row]:hover_&]:bg-transparent',
+      ],
+    },
+    // Its parts read these, so an icon sits as far in from the side as the top.
+    size: {
+      // Matches a `Button`'s height.
+      lg: 'h-(--height-ui-element) text-sm [--tag-gap:--spacing(1.5)] [--tag-icon:--spacing(4)] [--tag-inset:--spacing(2)] [--tag-padding:--spacing(3)]',
+      md: 'h-6 text-xs [--tag-gap:--spacing(1)] [--tag-icon:--spacing(3)] [--tag-inset:--spacing(1.5)] [--tag-padding:--spacing(2)]',
+      sm: 'h-5 text-xs [--tag-gap:--spacing(1)] [--tag-icon:--spacing(3)] [--tag-inset:--spacing(1)] [--tag-padding:--spacing(1.5)]',
     },
   },
 })
@@ -88,26 +69,28 @@ const tagStyles = tv({
 /** Pads the label and icons, or makes way for a button or link that pads itself. */
 const tagContentStyles = tv({
   base: [
-    'flex h-full items-center gap-1.5',
+    'flex h-full items-center gap-(--tag-gap)',
     'px-(--tag-padding)',
-    '[&:has(>[data-slot=slot-left])]:ps-(--tag-slot-padding)',
-    '[&:has(>[data-slot=slot-right])]:pe-(--tag-slot-padding)',
+    '[&:has(>[data-slot=slot-left])]:ps-(--tag-inset)',
+    '[&:has(>[data-slot=slot-right])]:pe-(--tag-inset)',
     '[&:has(>[data-tag-action])]:gap-0 [&:has(>[data-tag-action])]:px-0',
     // Keeps a close button as far from the end as from the top and bottom.
     '[&:has(>[data-tag-close])]:pe-(--tag-inset)',
-    '[&_svg]:shrink-0 [:where(&)_svg]:size-3.5',
+    '[&_svg]:shrink-0 [:where(&)_svg]:size-(--tag-icon)',
+    // The intent class sits here, so it colors the icons and leaves the pill neutral.
+    '[:where(&)_[data-slot]]:text-accent-11',
   ],
 })
 
 /** Fills the tag. The tag tints, and shows the focus ring. */
 const tagActionStyles = tv({
   base: [
-    'flex h-full flex-1 items-center gap-1.5',
+    'flex h-full flex-1 items-center gap-(--tag-gap)',
     'px-(--tag-padding)',
-    '[&:has(>[data-slot=slot-left])]:ps-(--tag-slot-padding)',
-    '[&:has(>[data-slot=slot-right])]:pe-(--tag-slot-padding)',
+    '[&:has(>[data-slot=slot-left])]:ps-(--tag-inset)',
+    '[&:has(>[data-slot=slot-right])]:pe-(--tag-inset)',
     // Leaves a gap before a close button.
-    'not-last:pe-(--tag-close-gap)',
+    'not-last:pe-1',
     'cursor-pointer disabled:cursor-not-allowed',
   ],
   variants: {
@@ -120,7 +103,7 @@ const tagActionStyles = tv({
 
 const tagCloseStyles = tv({
   base: [
-    'flex size-3.5 shrink-0 items-center justify-center',
+    'flex size-(--tag-icon) shrink-0 items-center justify-center',
     'rounded-full',
     'cursor-pointer opacity-60',
     'transition-opacity hover:opacity-100',
@@ -140,6 +123,8 @@ interface TagState {
 const TagContext = createContext<null | TagState>(null)
 TagContext.displayName = 'TagContext'
 
+type TagSize = 'lg' | 'md' | 'sm'
+
 const PLAIN_TAG: TagState = { allowsRemoving: false, isGroupItem: false }
 
 const GROUP_ITEM: TagState = { allowsRemoving: false, isGroupItem: true }
@@ -147,33 +132,36 @@ const GROUP_ITEM: TagState = { allowsRemoving: false, isGroupItem: true }
 const REMOVABLE_GROUP_ITEM: TagState = { allowsRemoving: true, isGroupItem: true }
 
 export interface TagProps extends ComponentProps<'div'> {
-  /** Convey semantic meaning with color. */
+  /** Colors the icons in its slots. The pill stays neutral. */
   intent?: Intent
+
+  /** Dashed and clear, for a tag that holds no value yet, such as an idle filter. */
+  isEmpty?: boolean
+
+  /** `sm` for table cells, `md` by default, `lg` to sit beside a `Button`. */
+  size?: TagSize
 
   /** Decorative node (e.g. an icon) rendered on the left. */
   slotLeft?: SlotNode
 
   /** Decorative node (e.g. an icon) rendered on the right. */
   slotRight?: SlotNode
-
-  /** An outline, a dashed outline, a fill, or a soft tint. */
-  variant?: 'dashed' | 'filled' | 'outlined' | 'tinted'
 }
 
 /**
  * Holds a label, or a {@link TagButton} or {@link TagLink} and a close button.
  * @remarks A plain `div`. With two controls, give it `role="group"` and `aria-label`.
  */
-export function Tag({ children, className, intent, slotLeft, slotRight, variant, ...props }: TagProps) {
+export function Tag({ children, className, intent, isEmpty, size, slotLeft, slotRight, ...props }: TagProps) {
   return (
     <div
       {...props}
-      className={tagStyles({ className: twMerge(intent, className), variant })}
+      className={tagStyles({ className, isEmpty, size })}
       // The focus-ring rules in index.css key off this marker.
       data-tag
     >
       <TagContext value={PLAIN_TAG}>
-        <div className={tagContentStyles()}>
+        <div className={tagContentStyles({ className: intent })}>
           {renderSlot(slotLeft, { 'data-slot': Slot.LEFT })}
           {children}
           {renderSlot(slotRight, { 'data-slot': Slot.RIGHT })}
@@ -322,10 +310,13 @@ export function TagList<T extends object>({ className, ...props }: TagListProps<
 TagList.displayName = 'TagList'
 
 export interface TagGroupItemProps extends RACTagProps {
-  /** Convey semantic meaning with color. */
+  /** Colors the icon in its slot. The pill stays neutral. */
   intent?: Intent
 
   ref?: Ref<HTMLDivElement>
+
+  /** `sm` for table cells, `md` by default, `lg` to sit beside a `Button`. */
+  size?: TagSize
 
   /** Decorative node (e.g. an icon) rendered on the left. */
   slotLeft?: SlotNode
@@ -335,18 +326,18 @@ export interface TagGroupItemProps extends RACTagProps {
  * One tag in a {@link TagList}. A {@link TagCloseButton} lets people remove it.
  * @remarks The close button shows while the group has `onRemove`.
  */
-export function TagGroupItem({ children, className, intent, slotLeft, ...props }: TagGroupItemProps) {
+export function TagGroupItem({ children, className, intent, size, slotLeft, ...props }: TagGroupItemProps) {
   const textValue = props.textValue ?? getTextValue(children)
 
   return (
     <RACTag
       {...props}
-      className={composeRenderProps(className, (className) => tagStyles({ className: twMerge(intent, className) }))}
+      className={composeRenderProps(className, (className) => tagStyles({ className, size }))}
       textValue={textValue}
     >
       {composeRenderProps(children, (children, { allowsRemoving }) => (
         <TagContext value={allowsRemoving ? REMOVABLE_GROUP_ITEM : GROUP_ITEM}>
-          <div className={tagContentStyles()}>
+          <div className={tagContentStyles({ className: intent })}>
             {renderSlot(slotLeft, { 'data-slot': Slot.LEFT })}
             {children}
           </div>
