@@ -46,6 +46,7 @@ const popoverStyles = tv({
 # Color
 
 - Colors come from scales: `neutral`, `red`, `amber`, `green`, `blue` and `accent`. Each has steps `1` to `12` and alpha steps `a1` to `a12`, and every Tailwind color utility takes them: `text-accent-11`, `border-accent-a4`.
+- `black` has alpha steps only, `a1` to `a12`, and they don't change with the mode. Overlays use them, so they always darken what they cover: a modal's backdrop is `bg-black-a4`.
 - Paint with `accent-*`. Accent is neutral by default, and an intent class points it at another scale. Use `neutral-*` for a part that must stay neutral inside an intent: placeholder and disabled text (`text-neutral-10`), the focus ring, a tooltip.
 - Surfaces are opaque, numbered from the back, and each is lighter than the one behind it in both modes: `bg-surface-1` (the page, an app shell), `bg-surface-2` (a card, a drawer), `bg-surface-3` (a surface nested in a card, such as a code block), `bg-surface-4` (a popover, menu or dialog). They are the only colors with names of their own.
 - Fills are translucent, so they sit on any surface. A resting fill (a field, a tinted tag, a track) is `bg-accent-a2`, `a3` on hover and `a4` when pressed. A clear element (a row, a tertiary button) is `a2` on hover, `a3` when pressed and `a4` when selected or current.

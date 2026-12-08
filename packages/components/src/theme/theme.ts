@@ -40,6 +40,12 @@ function scale(name: string, source: string): Scale {
   return { name, source, steps }
 }
 
+/** Radix black alpha: the same in both modes, so an overlay always darkens. */
+const BLACK = STEPS.map((index) => ({
+  name: `a${index.toString()}`,
+  value: radix.blackA[`blackA${index.toString()}` as keyof typeof radix.blackA],
+}))
+
 const SCALES: Scale[] = [
   scale('neutral', 'sand'),
   scale('red', 'red'),
@@ -53,4 +59,4 @@ const source = readFileSync(path.join(directory, 'theme.hbs'), 'utf8')
 // eslint-disable-next-line sonarjs/disabled-auto-escaping -- The output is CSS, which has no HTML to escape.
 const template = Handlebars.compile(source, { noEscape: true })
 
-writeFileSync(path.join(directory, 'theme.gen.css'), template({ darkShadow: radix.blackA.blackA12, scales: SCALES }))
+writeFileSync(path.join(directory, 'theme.gen.css'), template({ black: BLACK, scales: SCALES }))

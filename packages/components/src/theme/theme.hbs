@@ -10,6 +10,11 @@
 {{/each}}
 
 {{/each}}
+  /* `black`: Radix black alpha, the same in both modes, so an overlay always darkens. */
+{{#each black}}
+  --black-{{name}}: {{value}};
+{{/each}}
+
   /* The shadows' tint. Its alpha sets how strong they are. */
-  --shadow-color: light-dark(var(--neutral-a9), {{darkShadow}});
+  --shadow-color: light-dark(var(--neutral-a9), var(--black-a12));
 }

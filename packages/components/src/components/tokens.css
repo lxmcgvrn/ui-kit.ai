@@ -191,6 +191,20 @@
   --color-blue-a10: var(--blue-a10);
   --color-blue-a11: var(--blue-a11);
   --color-blue-a12: var(--blue-a12);
+
+  /* Alpha only, and the same in both modes, so an overlay darkens what it covers. */
+  --color-black-a1: var(--black-a1);
+  --color-black-a2: var(--black-a2);
+  --color-black-a3: var(--black-a3);
+  --color-black-a4: var(--black-a4);
+  --color-black-a5: var(--black-a5);
+  --color-black-a6: var(--black-a6);
+  --color-black-a7: var(--black-a7);
+  --color-black-a8: var(--black-a8);
+  --color-black-a9: var(--black-a9);
+  --color-black-a10: var(--black-a10);
+  --color-black-a11: var(--black-a11);
+  --color-black-a12: var(--black-a12);
 }
 
 @layer base {

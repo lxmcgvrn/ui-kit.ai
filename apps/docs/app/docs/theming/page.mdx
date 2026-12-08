@@ -36,6 +36,10 @@ tint whatever sits behind them.
 | `amber`   | `--amber-1` to `-12`, `-a1` to `-a12`   | Radix amber |
 | `green`   | `--green-1` to `-12`, `-a1` to `-a12`   | Radix grass |
 | `blue`    | `--blue-1` to `-12`, `-a1` to `-a12`    | Radix blue  |
+| `black`   | `--black-a1` to `-a12`                  | Radix black |
+
+`black` has only alpha steps, and they're the same in light and dark mode. Overlays use them, so
+they always darken what they cover: a modal's backdrop is `bg-black-a4`.
 
 Every step is a Tailwind color, so every color utility takes it: `text-neutral-11`,
 `border-neutral-a4`, `fill-red-9`, `ring-blue-8`, `from-amber-a3`, and each with an opacity
@@ -198,5 +202,5 @@ theme, import it and set a scale after it. This swaps the neutrals for olive:
 The surfaces, their tints and the shadow tint read `--neutral-*`, and accent follows neutral,
 so that one scale recolors the whole library. Set the scales on `:root`.
 
-To replace the default theme, skip its import and set everything it does: the five scales and
+To replace the default theme, skip its import and set everything it does: the scales and
 `--shadow-color`.

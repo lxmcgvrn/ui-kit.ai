@@ -35,8 +35,8 @@ const popoverStyles = tv({
     'data-[trigger=ComboBox]:w-[calc(var(--trigger-width)+var(--spacing))]', // spans the field's end margin
     // transition
     'ease-out-expo transition-[opacity,translate] duration-500 will-change-transform',
-    'entering:opacity-0 entering:translate-y-(--origin-y) entering:translate-x-(--origin-x)',
-    'exiting:opacity-0 exiting:translate-y-(--origin-y) exiting:translate-x-(--origin-x)',
+    'entering:opacity-0 entering:translate-y-(--origin-y) entering:translate-x-(--origin-x) entering:blur-[4px]',
+    'exiting:opacity-0 exiting:translate-y-(--origin-y) exiting:translate-x-(--origin-x) exiting:blur-[4px]',
     'exiting:pointer-events-none', // keeps content behind interactive during exit
   ],
 })
