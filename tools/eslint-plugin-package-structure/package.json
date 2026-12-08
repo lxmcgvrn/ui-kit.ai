@@ -1,0 +1,21 @@
+{
+  "name": "@ui-kit.ai/eslint-plugin-package-structure",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./index.mjs",
+  "scripts": {
+    "check:tsc": "tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@typescript-eslint/utils": "8.67.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.17",
+    "eslint": "10.8.1",
+    "typescript": "5.5.4",
+    "typescript-eslint": "8.67.0",
+    "vitest": "4.1.12"
+  }
+}

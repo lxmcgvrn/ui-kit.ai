@@ -9,6 +9,8 @@ import { configs as sonarjsConfigs } from 'eslint-plugin-sonarjs'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
+import packageStructure from './tools/eslint-plugin-package-structure/index.mjs'
+
 /** @type {import("eslint").Linter.Config[]} */
 export default [
   {
@@ -208,6 +210,8 @@ export default [
           type: 'alphabetical',
         },
       ],
+      // Modules read top-down: each export, then the pieces it uses.
+      'perfectionist/sort-modules': 'off',
       'perfectionist/sort-objects': [
         'error',
         {
@@ -247,6 +251,18 @@ export default [
           },
         },
       ],
+    },
+  },
+  {
+    // Sections, one public export each: trialled on the table first.
+    files: ['packages/components/src/components/table/table.tsx'],
+    plugins: { 'package-structure': packageStructure },
+    rules: {
+      // Until comment-slop skips divider lines.
+      'comment-slop/write-short': 'off',
+      'package-structure/private-placement': 'error',
+      'package-structure/section-divider': 'error',
+      'package-structure/section-exports': 'error',
     },
   },
   {

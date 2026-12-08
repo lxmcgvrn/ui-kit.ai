@@ -32,7 +32,7 @@ const tagStyles = tv({
   base: [
     'inline-flex shrink-0 items-center',
     'rounded-full border border-transparent',
-    'text-accent-12 bg-tint-1 font-medium',
+    'text-accent-12 bg-tint-1 font-normal',
     // Clips a button or link to the pill. Unlike `hidden`, it never scrolls.
     'overflow-clip',
     // hover and press

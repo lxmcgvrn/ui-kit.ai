@@ -211,7 +211,7 @@ function getHeader(name: string) {
   return screen.getByRole('columnheader', { name: new RegExp(`^${name}`) })
 }
 
-test('Alt+Enter on a header starts a keyboard resize; arrows resize it and Enter ends it', async () => {
+test('arrowing to a header’s resizer and pressing Enter starts a resize; arrows resize it and Enter ends it', async () => {
   const onResize = vi.fn()
   const onResizeEnd = vi.fn()
   render(
@@ -223,11 +223,9 @@ test('Alt+Enter on a header starts a keyboard resize; arrows resize it and Enter
   const before = columnWidth('Name')
 
   getHeader('Name').focus()
-  await userEvent.keyboard('{Alt>}{Enter}{/Alt}')
-  const resizer = within(getHeader('Name')).getByRole('slider')
-  await waitFor(() => {
-    expect(resizer).toHaveFocus()
-  })
+  await userEvent.keyboard('{ArrowRight}')
+  expect(within(getHeader('Name')).getByRole('slider')).toHaveFocus()
+  await userEvent.keyboard('{Enter}')
   await userEvent.keyboard('{ArrowRight}')
   await userEvent.keyboard('{ArrowRight}')
   await userEvent.keyboard('{Enter}')
@@ -235,39 +233,6 @@ test('Alt+Enter on a header starts a keyboard resize; arrows resize it and Enter
   expect(onResize).toHaveBeenCalled()
   expect(onResizeEnd).toHaveBeenCalled()
   expect(columnWidth('Name')).toBeGreaterThan(before)
-})
-
-test('Alt+Enter does not sort a sortable, resizable column', async () => {
-  const onSortChange = vi.fn()
-  render(
-    <Table
-      aria-label='Stocks'
-      onSortChange={onSortChange}
-    >
-      <TableHeader>
-        <Column
-          allowsResizing
-          allowsSorting
-          id='name'
-          isRowHeader
-        >
-          Name
-        </Column>
-      </TableHeader>
-      <TableBody items={stocks}>
-        {(stock) => (
-          <Row id={stock.id}>
-            <Cell>{stock.name}</Cell>
-          </Row>
-        )}
-      </TableBody>
-    </Table>
-  )
-
-  getHeader('Name').focus()
-  await userEvent.keyboard('{Alt>}{Enter}{/Alt}')
-
-  expect(onSortChange).not.toHaveBeenCalled()
 })
 
 test('a column without allowsResizing has no resizer', () => {
@@ -497,11 +462,7 @@ test('a Table inside a TableScrollArea still reports its resizes', async () => {
   )
 
   getHeader('Name').focus()
-  await userEvent.keyboard('{Alt>}{Enter}{/Alt}')
-  await waitFor(() => {
-    expect(within(getHeader('Name')).getByRole('slider')).toHaveFocus()
-  })
-  await userEvent.keyboard('{ArrowRight}{Enter}')
+  await userEvent.keyboard('{ArrowRight}{Enter}{ArrowRight}{Enter}')
 
   expect(onResizeEnd).toHaveBeenCalled()
 })

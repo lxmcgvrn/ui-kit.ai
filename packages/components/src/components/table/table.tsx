@@ -1,3 +1,4 @@
+import type { ReactNode, RefObject } from 'react'
 import type {
   CellProps as RACCellProps,
   ColumnProps as RACColumnProps,
@@ -11,7 +12,7 @@ import type {
 } from 'react-aria-components'
 
 import { LucideArrowDown, LucideArrowUp, LucideArrowUpDown, LucideGripVertical } from 'lucide-react'
-import { createContext, useCallback, useContext, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef } from 'react'
+import { createContext, useContext, useLayoutEffect, useMemo, useRef } from 'react'
 import {
   composeRenderProps,
   Cell as RACCell,
@@ -38,43 +39,245 @@ import { useScrollAreaInset } from '../lib/hooks/use-scroll-area'
 import { ScrollArea, type ScrollAreaProps } from '../scroll-area/scroll-area'
 import { Skeleton } from '../skeleton/skeleton'
 
-const columnWrapperStyles = tv({
+/* -------------------------------------------------------------------------------------------------
+ * Table
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface TableProps extends RACTableProps, ResizeHandlers {
+  /** Removes the table's outer horizontal padding. */
+  isCompact?: boolean
+}
+
+/** Rows and columns users can sort, select and reorder. */
+export function Table(props: TableProps) {
+  const isInScrollArea = useContext(TableScrollAreaContext) != null
+
+  if (isInScrollArea) return <TableInner {...props} />
+
+  return (
+    <TableScrollArea>
+      <TableInner {...props} />
+    </TableScrollArea>
+  )
+}
+Table.displayName = 'Table'
+
+function TableInner({ className, dragAndDropHooks, isCompact, onResize, onResizeEnd, onResizeStart, ...props }: TableProps) {
+  const resizeHandlersRef = useContext(TableScrollAreaContext)
+  const hooks = useMemo(
+    () => dragAndDropHooks && { ...dragAndDropHooks, renderDropIndicator: dragAndDropHooks.renderDropIndicator ?? renderDropIndicator },
+    [dragAndDropHooks]
+  )
+
+  // The scroll area's container measures the columns, so it calls these.
+  useLayoutEffect(() => {
+    if (resizeHandlersRef) resizeHandlersRef.current = { onResize, onResizeEnd, onResizeStart }
+  })
+
+  // Cleared, so a table in a dialog opened from a row gets its own scroll area.
+  return (
+    <TableScrollAreaContext value={null}>
+      <RACTable
+        {...props}
+        className={composeRenderProps(className, (className) => twMerge('group/table w-full border-separate border-spacing-0', className))}
+        data-compact={isCompact}
+        dragAndDropHooks={hooks}
+      />
+    </TableScrollAreaContext>
+  )
+}
+TableInner.displayName = 'TableInner'
+
+function renderDropIndicator(target: RACDropTarget) {
+  return <TableDropIndicator target={target} />
+}
+
+/** Skips the indicator React Aria asks for after the body, which crashes. */
+function TableDropIndicator({ target }: { target: RACDropTarget }) {
+  const state = useContext(RACTableStateContext)
+
+  if (target.type === 'item' && state?.collection.getItem(target.key)?.type !== 'item') return null
+
+  return (
+    <RACDropIndicator
+      className={dropIndicatorStyles()}
+      target={target}
+    />
+  )
+}
+TableDropIndicator.displayName = 'TableDropIndicator'
+
+const dropIndicatorStyles = tv({
+  // The row takes no height; a line on its leading edge shows where the drop lands.
   base: [
-    'group/column relative',
-    'border-accent-a4 border-b',
-    '[&:focus-within]:z-20 [&:hover]:z-20',
-    'text-accent-11',
-    'align-bottom',
+    '[&>td]:relative',
+    '[&>td]:after:absolute [&>td]:after:inset-x-0 [&>td]:after:top-0 [&>td]:after:z-10',
+    '[&>td]:after:h-0.5 [&>td]:after:-translate-y-1/2 [&>td]:after:rounded-full',
+    '[&>td]:after:bg-accent-12 [&>td]:after:opacity-0',
+    'drop-target:[&>td]:after:opacity-100',
+  ],
+})
+
+/* -------------------------------------------------------------------------------------------------
+ * Table scroll area
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface TableScrollAreaProps extends ScrollAreaProps {}
+
+/** The scroll area around a {@link Table}; wrap one to size or configure it. */
+export function TableScrollArea({ children, className, orientation = 'both', ...props }: TableScrollAreaProps) {
+  const resizeHandlersRef = useRef<ResizeHandlers>({})
+
+  return (
+    <RACResizableTableContainer
+      className={twMerge('relative w-full', className)}
+      onResize={(widths) => resizeHandlersRef.current.onResize?.(widths)}
+      onResizeEnd={(widths) => resizeHandlersRef.current.onResizeEnd?.(widths)}
+      onResizeStart={(widths) => resizeHandlersRef.current.onResizeStart?.(widths)}
+    >
+      {/* React Aria sizes the columns from the nearest scrolling ancestor: this. */}
+      <ScrollArea
+        {...props}
+        className='h-full max-h-[inherit]'
+        orientation={orientation}
+      >
+        <TableScrollAreaContext value={resizeHandlersRef}>{children}</TableScrollAreaContext>
+      </ScrollArea>
+    </RACResizableTableContainer>
+  )
+}
+TableScrollArea.displayName = 'TableScrollArea'
+
+type ResizeHandlers = Pick<RACResizableTableContainerProps, 'onResize' | 'onResizeEnd' | 'onResizeStart'>
+
+/** Holds the table's resize handlers, for the container that measures its columns. */
+const TableScrollAreaContext = createContext<null | RefObject<ResizeHandlers>>(null)
+TableScrollAreaContext.displayName = 'TableScrollAreaContext'
+
+/* -------------------------------------------------------------------------------------------------
+ * Table header
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface TableHeaderProps<TColumn extends object = object> extends RACTableHeaderProps<TColumn> {
+  /** Pins the header to the top of the table's scroll area. */
+  isSticky?: boolean
+}
+
+/** Holds the {@link Column}s, adding drag and selection columns as needed. */
+export function TableHeader<TColumn extends object>({
+  children,
+  className,
+  columns,
+  isSticky = false,
+  ...props
+}: TableHeaderProps<TColumn>) {
+  const { allowsDragging, selectionBehavior, selectionMode } = useTableOptions()
+  const insetRef = useScrollAreaInset(isSticky)
+
+  return (
+    <RACTableHeader
+      {...props}
+      className={composeRenderProps(className, (className) => twMerge(tableHeaderStyles({ isSticky }), className))}
+      ref={insetRef}
+    >
+      {allowsDragging && (
+        <Column
+          alignment='center'
+          className='px-2 group-first/column:pl-2'
+          id='drag'
+          minWidth={32}
+          textValue=''
+          width={32}
+        />
+      )}
+
+      {selectionBehavior === 'toggle' && (
+        <Column
+          alignment='center'
+          className='px-2 group-first/column:pl-2'
+          id='selection'
+          minWidth={32}
+          width={32}
+        >
+          {selectionMode === 'multiple' && <Checkbox slot='selection' />}
+        </Column>
+      )}
+
+      <RACCollection items={columns}>{children}</RACCollection>
+    </RACTableHeader>
+  )
+}
+TableHeader.displayName = 'TableHeader'
+
+const tableHeaderStyles = tv({
+  variants: {
+    isSticky: {
+      // Paints its container's surface, so rows scroll under an opaque header.
+      true: ['sticky top-0 z-10', 'bg-(--bg)'],
+    },
+  },
+})
+
+/* -------------------------------------------------------------------------------------------------
+ * Column
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface ColumnProps extends RACColumnProps {
+  /** Horizontal alignment of the column's content. */
+  alignment?: 'center' | 'end' | 'start'
+
+  /** Shows a resize handle on the column's trailing edge. */
+  allowsResizing?: boolean
+}
+
+/** A column header, with sort and resize controls when the table has them. */
+export function Column({ alignment, allowsResizing, children, className, textValue, ...props }: ColumnProps) {
+  return (
+    <RACColumn
+      {...props}
+      className={columnStyles()}
+      textValue={textValue}
+    >
+      {(renderProps) => (
+        <>
+          <div
+            className={twMerge(
+              columnContentStyles({ alignment }),
+              typeof className === 'function' ? className({ ...renderProps, defaultClassName: '' }) : className
+            )}
+          >
+            <ColumnLabel
+              alignment={alignment}
+              allowsSorting={renderProps.allowsSorting}
+              sortDirection={renderProps.sortDirection}
+            >
+              {composeRenderProps(children, (children) => children ?? textValue)(renderProps)}
+            </ColumnLabel>
+          </div>
+          {allowsResizing === true && <RACColumnResizer className={resizerStyles()} />}
+        </>
+      )}
+    </RACColumn>
+  )
+}
+Column.displayName = 'Column'
+
+const columnStyles = tv({
+  base: [
+    'group/column border-accent-a4 text-accent-11 relative border-b align-bottom',
+    // The resizer overhangs the next column, so raise the one in use.
+    'focus-within:z-20 hover:z-20',
     // The label and resizer take the pointer, not the whole header.
     'pointer-events-none',
   ],
 })
 
-const resizerStyles = tv({
-  // A wide hit area, and a small edge bar that shows on header hover.
+const columnContentStyles = tv({
   base: [
-    'pointer-events-auto absolute inset-y-0 end-0',
-    'opacity-0 transition-opacity',
-    'resizing:opacity-100 group-focus-within/column:opacity-100 group-hover/column:opacity-100',
-    'flex w-3 items-center justify-end',
-    'touch-none',
-    'resizable-left:cursor-w-resize resizable-right:cursor-e-resize cursor-col-resize',
-    'after:h-4 after:w-0.5 after:rounded-sm',
-    'after:bg-accent-a4 after:transition-colors',
-    'hover:after:bg-accent-12 focus-visible:after:bg-accent-12 resizing:after:bg-accent-12',
-  ],
-})
-
-const columnStyles = tv({
-  base: [
-    'text-sm',
-    'text-start',
+    'flex items-center text-sm font-normal',
     // Wide at the table's edges, tight where columns meet.
-    'p-2',
-    'group-first/column:pl-6 group-last/column:pr-6',
+    'p-2 group-first/column:pl-6 group-last/column:pr-6',
     'group-data-[compact]/table:group-first/column:pl-0 group-data-[compact]/table:group-last/column:pr-0',
-    'font-normal',
-    'flex flex-1 items-center',
   ],
   variants: {
     alignment: {
@@ -84,6 +287,37 @@ const columnStyles = tv({
     },
   },
 })
+
+interface ColumnLabelProps {
+  alignment: ColumnProps['alignment']
+  allowsSorting: boolean
+  children: ReactNode
+  sortDirection: RACSortDirection | undefined
+}
+
+/** The header's focus target, and with sorting, its hover and press target. */
+function ColumnLabel({ alignment, allowsSorting, children, sortDirection }: ColumnLabelProps) {
+  return (
+    <RACGroup
+      className={columnLabelStyles({ alignment, isSortable: allowsSorting })}
+      role='presentation'
+      tabIndex={-1}
+    >
+      {({ isFocusVisible, isHovered }) => (
+        <>
+          <span className='truncate'>{children}</span>
+          {allowsSorting && (
+            // Sized while empty, so the label keeps its width.
+            <AnimatedIconContainer className='size-3 forced-colors:text-[ButtonText] [&_svg]:size-3'>
+              {sortDirection != null || isHovered || isFocusVisible ? SORT_ICONS[sortDirection ?? 'unsorted'] : null}
+            </AnimatedIconContainer>
+          )}
+        </>
+      )}
+    </RACGroup>
+  )
+}
+ColumnLabel.displayName = 'ColumnLabel'
 
 const columnLabelStyles = tv({
   base: [
@@ -117,255 +351,53 @@ const columnLabelStyles = tv({
   },
 })
 
-const sortIconStyles = tv({
-  // Sized while empty, so the label keeps its width.
-  base: ['size-3 [&_svg]:size-3', 'forced-colors:text-[ButtonText]'],
-})
-
-const cellStyles = tv({
-  base: [
-    'text-sm',
-    // Wide at the table's edges, tight where columns meet.
-    'p-2',
-    'first:pl-6 last:pr-6',
-    'transition-colors',
-    '-outline-offset-2',
-    'group-data-[compact]/table:first:pl-0 group-data-[compact]/table:last:pr-0',
-    // border styles
-    'border-accent-a4 border-b group-last/row:border-b-0',
-  ],
-  defaultVariants: {
-    alignment: 'start',
-  },
-  variants: {
-    alignment: {
-      center: 'text-center',
-      end: 'text-end',
-      start: 'text-start',
-    },
-  },
-})
-
-const rowStyles = tv({
-  base: [
-    'group/row',
-    'w-full',
-    'relative -outline-offset-2',
-    'text-accent-12 disabled:text-neutral-10',
-    'transition-colors',
-    // hover styles
-    'hover:bg-tint-1 hover:select-none',
-    'hover:cursor-pointer hover:disabled:cursor-not-allowed',
-    // pressed styles
-    'pressed:bg-tint-2',
-    // selected styles
-    'selected:select-none',
-    'selected:bg-tint-2',
-    // drag styles
-    'dragging:opacity-50',
-  ],
-})
-
-const tableHeaderStyles = tv({
-  variants: {
-    isSticky: {
-      // Paints its container's surface, so rows scroll under an opaque header.
-      true: ['sticky top-0 z-10', 'bg-(--bg)'],
-    },
-  },
-})
-
-const dropIndicatorStyles = tv({
-  // The row takes no height; a line on its leading edge shows where the drop lands.
-  base: [
-    '[&>td]:relative',
-    '[&>td]:after:absolute [&>td]:after:inset-x-0 [&>td]:after:top-0 [&>td]:after:z-10',
-    '[&>td]:after:h-0.5 [&>td]:after:-translate-y-1/2 [&>td]:after:rounded-full',
-    '[&>td]:after:bg-accent-12 [&>td]:after:opacity-0',
-    'drop-target:[&>td]:after:opacity-100',
-  ],
-})
-
-const cellSkeletonStyles = tv({
-  // The width cycles with the column so a loading table reads as data, not bars.
-  base: [
-    'max-w-[50%]',
-    '[:nth-child(4n+1)>&]:w-[30%]',
-    '[:nth-child(4n+2)>&]:w-[45%]',
-    '[:nth-child(4n+3)>&]:w-[25%]',
-    '[:nth-child(4n+4)>&]:w-[40%]',
-  ],
-  defaultVariants: {
-    alignment: 'start',
-  },
-  variants: {
-    alignment: {
-      center: 'mx-auto',
-      end: 'ml-auto',
-      start: '',
-    },
-  },
-})
-
-export interface CellProps extends RACCellProps {
-  /** Content alignment; should match the {@link Column} it belongs to. */
-  alignment?: 'center' | 'end' | 'start'
-
-  /** When `true`, Cell renders a {@link Skeleton} in place of its children. */
-  showSkeleton?: boolean
-}
-
-/** One table cell; shows a {@link Skeleton} in place of loading data. */
-export function Cell({ alignment, children, className, showSkeleton, ...props }: CellProps) {
-  return (
-    <RACCell
-      {...props}
-      className={(rp) => twMerge(cellStyles({ alignment }), typeof className === 'function' ? className(rp) : className)}
-    >
-      {showSkeleton === true ? (
-        <Skeleton
-          className={cellSkeletonStyles({
-            alignment,
-          })}
-        />
-      ) : (
-        children
-      )}
-    </RACCell>
-  )
-}
-Cell.displayName = 'Cell'
-
-export interface ColumnProps extends RACColumnProps {
-  /** Horizontal alignment of the column's content. */
-  alignment?: 'center' | 'end' | 'start'
-
-  /** Shows a resize handle on the column's trailing edge. */
-  allowsResizing?: boolean
-}
-
-/** A column header, with sort and resize controls when the table has them. */
-export function Column({ alignment, allowsResizing, children, className, textValue, ...props }: ColumnProps) {
-  return (
-    <RACColumn
-      {...props}
-      className={columnWrapperStyles()}
-      textValue={textValue}
-    >
-      {(renderProps) => (
-        <div className='flex items-center'>
-          <div
-            className={twMerge(
-              columnStyles({ alignment }),
-              typeof className === 'function' ? className({ ...renderProps, defaultClassName: '' }) : className
-            )}
-          >
-            {/* The header's focus target, and with sorting, its hover and press target. */}
-            <RACGroup
-              className={columnLabelStyles({ alignment, isSortable: renderProps.allowsSorting })}
-              role='presentation'
-              tabIndex={-1}
-            >
-              {({ isFocusVisible, isHovered }) => (
-                <>
-                  <span className='truncate'>{composeRenderProps(children, (children) => children ?? textValue)(renderProps)}</span>
-                  {renderProps.allowsSorting ? (
-                    <ColumnSortControl
-                      isRevealed={isHovered || isFocusVisible}
-                      sortDirection={renderProps.sortDirection}
-                    />
-                  ) : null}
-                </>
-              )}
-            </RACGroup>
-          </div>
-
-          <ColumnResizeHandle
-            allowsResizing={allowsResizing}
-            startResize={() => {
-              renderProps.startResize()
-            }}
-          />
-        </div>
-      )}
-    </RACColumn>
-  )
-}
-Column.displayName = 'Column'
-
-interface ColumnResizeHandleProps {
-  allowsResizing: boolean | undefined
-  startResize: () => void
-}
-
-/** The resize handle, plus Alt+Enter on the column header for keyboard users. */
-function ColumnResizeHandle({ allowsResizing, startResize }: ColumnResizeHandleProps) {
-  const resizerRef = useRef<HTMLDivElement>(null)
-  const isResizable = allowsResizing === true
-  const onStartResize = useEffectEvent(startResize)
-
-  useEffect(() => {
-    const header = resizerRef.current?.closest('th')
-    if (!header) return
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (!event.altKey || event.key !== 'Enter') return
-      if (event.target instanceof Node && resizerRef.current?.contains(event.target) === true) return
-      // Stops the header's own Enter handling, which would sort the column.
-      event.stopPropagation()
-      event.preventDefault()
-      onStartResize()
-    }
-
-    header.addEventListener('keydown', onKeyDown)
-    return () => {
-      header.removeEventListener('keydown', onKeyDown)
-    }
-  }, [isResizable])
-
-  if (!isResizable) return null
-
-  return (
-    <RACColumnResizer
-      className={resizerStyles()}
-      ref={resizerRef}
-    />
-  )
-}
-ColumnResizeHandle.displayName = 'ColumnResizeHandle'
-
 const SORT_ICONS = {
   ascending: <LucideArrowUp aria-hidden />,
   descending: <LucideArrowDown aria-hidden />,
   unsorted: <LucideArrowUpDown aria-hidden />,
 }
 
-interface ColumnSortControlProps {
-  /** Shows the icon while unsorted, as on hover and focus. */
-  isRevealed: boolean
-  sortDirection: RACSortDirection | undefined
-}
+const resizerStyles = tv({
+  // A wide hit area, and a small edge bar that shows on header hover.
+  base: [
+    'pointer-events-auto absolute inset-y-0 end-0',
+    'opacity-0 transition-opacity',
+    'resizing:opacity-100 group-focus-within/column:opacity-100 group-hover/column:opacity-100',
+    'flex w-3 items-center justify-end',
+    'touch-none',
+    'resizable-left:cursor-w-resize resizable-right:cursor-e-resize cursor-col-resize',
+    'after:h-4 after:w-0.5 after:rounded-sm',
+    'after:bg-accent-a4 after:transition-colors',
+    'hover:after:bg-accent-12 focus-visible:after:bg-accent-12 resizing:after:bg-accent-12',
+  ],
+})
 
-function ColumnSortControl({ isRevealed, sortDirection }: ColumnSortControlProps) {
-  return (
-    <AnimatedIconContainer className={sortIconStyles()}>
-      {sortDirection != null || isRevealed ? SORT_ICONS[sortDirection ?? 'unsorted'] : null}
-    </AnimatedIconContainer>
-  )
+/* -------------------------------------------------------------------------------------------------
+ * Table body
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface TableBodyProps<T extends object = object> extends RACTableBodyProps<T> {}
+
+/** Holds the {@link Row}s; takes `renderEmptyState` for the empty case. */
+export function TableBody<T extends object>(props: TableBodyProps<T>) {
+  return <RACTableBody<T> {...props} />
 }
-ColumnSortControl.displayName = 'ColumnSortControl'
+TableBody.displayName = 'TableBody'
+
+/* -------------------------------------------------------------------------------------------------
+ * Row
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface RowProps<TColumn extends object = object> extends RACRowProps<TColumn> {}
 
 /** A table row, prepending drag and selection cells when those are on. */
-export function Row<TColumn extends object>({ children, className, columns, id, ...props }: RowProps<TColumn>) {
+export function Row<TColumn extends object>({ children, className, columns, ...props }: RowProps<TColumn>) {
   const { allowsDragging, selectionBehavior } = useTableOptions()
 
   return (
     <RACRow
-      id={id}
       {...props}
-      className={(rp) => twMerge(rowStyles(), typeof className === 'function' ? className(rp) : className)}
+      className={composeRenderProps(className, (className) => twMerge(rowStyles(), className))}
     >
       {allowsDragging && (
         <Cell
@@ -392,164 +424,84 @@ export function Row<TColumn extends object>({ children, className, columns, id, 
           <Checkbox slot='selection' />
         </Cell>
       )}
+
       <RACCollection items={columns}>{children}</RACCollection>
     </RACRow>
   )
 }
 Row.displayName = 'Row'
 
-export interface TableProps extends RACTableProps, ResizeHandlers {
-  /** Removes the table's outer horizontal padding. */
-  isCompact?: boolean
+const rowStyles = tv({
+  base: [
+    'group/row text-accent-12 relative w-full -outline-offset-2 transition-colors',
+    'hover:bg-tint-1 pressed:bg-tint-2 selected:bg-tint-2',
+    'selected:select-none hover:cursor-pointer hover:select-none',
+    'disabled:text-neutral-10 hover:disabled:cursor-not-allowed',
+    'dragging:opacity-50',
+  ],
+})
+
+/* -------------------------------------------------------------------------------------------------
+ * Cell
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface CellProps extends RACCellProps {
+  /** Content alignment; should match the {@link Column} it belongs to. */
+  alignment?: 'center' | 'end' | 'start'
+
+  /** When `true`, Cell renders a {@link Skeleton} in place of its children. */
+  showSkeleton?: boolean
 }
 
-type ResizeHandlers = Pick<RACResizableTableContainerProps, 'onResize' | 'onResizeEnd' | 'onResizeStart'>
-
-/** Hands a table's resize handlers to the scroll area that measures its columns. */
-const TableScrollAreaContext = createContext<((handlers: ResizeHandlers) => void) | null>(null)
-TableScrollAreaContext.displayName = 'TableScrollAreaContext'
-
-/** Skips the indicator React Aria asks for after the body, which crashes. */
-function TableDropIndicator({ target }: { target: RACDropTarget }) {
-  const state = useContext(RACTableStateContext)
-
-  if (target.type === 'item' && state?.collection.getItem(target.key)?.type !== 'item') return null
-
+/** One table cell; shows a {@link Skeleton} in place of loading data. */
+export function Cell({ alignment, children, className, showSkeleton, ...props }: CellProps) {
   return (
-    <RACDropIndicator
-      className={dropIndicatorStyles()}
-      target={target}
-    />
-  )
-}
-TableDropIndicator.displayName = 'TableDropIndicator'
-
-/** Rows and columns users can sort, select and reorder. */
-export function Table(props: TableProps) {
-  const isInScrollArea = useContext(TableScrollAreaContext) != null
-
-  if (isInScrollArea) return <TableInner {...props} />
-
-  return (
-    <TableScrollArea>
-      <TableInner {...props} />
-    </TableScrollArea>
-  )
-}
-
-function renderDropIndicator(target: RACDropTarget) {
-  return <TableDropIndicator target={target} />
-}
-
-Table.displayName = 'Table'
-
-function TableInner({ className, dragAndDropHooks, isCompact, onResize, onResizeEnd, onResizeStart, ...props }: TableProps) {
-  const setResizeHandlers = useContext(TableScrollAreaContext)
-  const styledHooks = useMemo(
-    () => dragAndDropHooks && { ...dragAndDropHooks, renderDropIndicator: dragAndDropHooks.renderDropIndicator ?? renderDropIndicator },
-    [dragAndDropHooks]
-  )
-
-  useLayoutEffect(() => {
-    setResizeHandlers?.({ onResize, onResizeEnd, onResizeStart })
-  }, [setResizeHandlers, onResize, onResizeEnd, onResizeStart])
-
-  // Cleared, so a table in a dialog opened from a row gets its own scroll area.
-  return (
-    <TableScrollAreaContext value={null}>
-      <RACTable
-        {...props}
-        className={composeRenderProps(className, (className) => twMerge('group/table w-full border-separate border-spacing-0', className))}
-        data-compact={isCompact}
-        dragAndDropHooks={styledHooks}
-      />
-    </TableScrollAreaContext>
-  )
-}
-TableInner.displayName = 'TableInner'
-
-export interface TableScrollAreaProps extends ScrollAreaProps {}
-
-/** The scroll area around a {@link Table}; wrap one to size or configure it. */
-export function TableScrollArea({ children, className, orientation = 'both', ...props }: TableScrollAreaProps) {
-  const resizeHandlers = useRef<ResizeHandlers>({})
-  const setResizeHandlers = useCallback((handlers: ResizeHandlers) => {
-    resizeHandlers.current = handlers
-  }, [])
-
-  const onResize: ResizeHandlers['onResize'] = (widths) => resizeHandlers.current.onResize?.(widths)
-  const onResizeEnd: ResizeHandlers['onResizeEnd'] = (widths) => resizeHandlers.current.onResizeEnd?.(widths)
-  const onResizeStart: ResizeHandlers['onResizeStart'] = (widths) => resizeHandlers.current.onResizeStart?.(widths)
-
-  return (
-    <RACResizableTableContainer
-      className={twMerge('relative w-full', className)}
-      onResize={onResize}
-      onResizeEnd={onResizeEnd}
-      onResizeStart={onResizeStart}
-    >
-      {/* React Aria sizes the columns from the nearest scrolling ancestor: this. */}
-      <ScrollArea
-        {...props}
-        className='h-full max-h-[inherit]'
-        orientation={orientation}
-      >
-        <TableScrollAreaContext value={setResizeHandlers}>{children}</TableScrollAreaContext>
-      </ScrollArea>
-    </RACResizableTableContainer>
-  )
-}
-TableScrollArea.displayName = 'TableScrollArea'
-
-export interface TableBodyProps<T extends object = object> extends RACTableBodyProps<T> {}
-
-/** Holds the {@link Row}s; takes `renderEmptyState` for the empty case. */
-export function TableBody<T extends object>(props: TableBodyProps<T>) {
-  return <RACTableBody<T> {...props} />
-}
-TableBody.displayName = 'TableBody'
-
-export interface TableHeaderProps<TColumn extends object = object> extends RACTableHeaderProps<TColumn> {
-  /** Pins the header to the top of the table's scroll area. */
-  isSticky?: boolean
-}
-
-/** Holds the {@link Column}s, adding drag and selection columns as needed. */
-export function TableHeader<TColumn extends object>({ className, isSticky = false, ...props }: TableHeaderProps<TColumn>) {
-  const { allowsDragging, selectionBehavior, selectionMode } = useTableOptions()
-  const insetRef = useScrollAreaInset(isSticky)
-
-  return (
-    <RACTableHeader
+    <RACCell
       {...props}
-      className={composeRenderProps(className, (className) => twMerge(tableHeaderStyles({ isSticky }), className))}
-      ref={insetRef}
+      className={composeRenderProps(className, (className) => twMerge(cellStyles({ alignment }), className))}
     >
-      {allowsDragging && (
-        <Column
-          alignment='center'
-          className='px-2 group-first/column:pl-2'
-          id='drag'
-          minWidth={32}
-          textValue=''
-          width={32}
-        />
-      )}
-
-      {selectionBehavior === 'toggle' ? (
-        <Column
-          alignment='center'
-          className='px-2 group-first/column:pl-2'
-          id='selection'
-          minWidth={32}
-          width={32}
-        >
-          {selectionMode === 'multiple' ? <Checkbox slot='selection' /> : null}
-        </Column>
-      ) : null}
-
-      <RACCollection items={props.columns}>{props.children}</RACCollection>
-    </RACTableHeader>
+      {showSkeleton === true ? <Skeleton className={cellSkeletonStyles({ alignment })} /> : children}
+    </RACCell>
   )
 }
-TableHeader.displayName = 'TableHeader'
+Cell.displayName = 'Cell'
+
+const cellStyles = tv({
+  base: [
+    'border-accent-a4 border-b text-sm -outline-offset-2 transition-colors group-last/row:border-b-0',
+    // Wide at the table's edges, tight where columns meet.
+    'p-2 first:pl-6 last:pr-6',
+    'group-data-[compact]/table:first:pl-0 group-data-[compact]/table:last:pr-0',
+  ],
+  defaultVariants: {
+    alignment: 'start',
+  },
+  variants: {
+    alignment: {
+      center: 'text-center',
+      end: 'text-end',
+      start: 'text-start',
+    },
+  },
+})
+
+const cellSkeletonStyles = tv({
+  // The width cycles with the column so a loading table reads as data, not bars.
+  base: [
+    'max-w-[50%]',
+    '[:nth-child(4n+1)>&]:w-[30%]',
+    '[:nth-child(4n+2)>&]:w-[45%]',
+    '[:nth-child(4n+3)>&]:w-[25%]',
+    '[:nth-child(4n+4)>&]:w-[40%]',
+  ],
+  defaultVariants: {
+    alignment: 'start',
+  },
+  variants: {
+    alignment: {
+      center: 'mx-auto',
+      end: 'ml-auto',
+      start: '',
+    },
+  },
+})
