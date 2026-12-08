@@ -1,4 +1,4 @@
-import type { ColorSliderProps as RACColorSliderProps } from 'react-aria-components'
+import type { ColorSliderProps as RACColorSliderProps, SliderTrackProps as RACSliderTrackProps } from 'react-aria-components'
 
 import {
   composeRenderProps,
@@ -23,6 +23,11 @@ const trackStyles = tv({
   base: ['relative', 'w-full', 'h-6', 'rounded-sm'],
 })
 
+/** Lays a checkerboard under the track's gradient, so transparency shows. */
+const checkeredTrackStyle: RACSliderTrackProps['style'] = ({ defaultStyle }) => ({
+  background: `${String(defaultStyle.background)}, ${checkerboard(CHECK_SIZE)}`,
+})
+
 export interface ColorSliderProps extends RACColorSliderProps {
   /** Rendered above the track — typically a `Label` or `SliderOutput`. */
   children?: RACColorSliderProps['children']
@@ -40,9 +45,7 @@ export function ColorSlider(props: ColorSliderProps) {
           {typeof props.children === 'function' ? props.children(renderProps) : props.children}
           <RACSliderTrack
             className={trackStyles()}
-            style={({ defaultStyle }) => ({
-              background: `${String(defaultStyle.background)}, ${checkerboard(CHECK_SIZE)}`,
-            })}
+            style={checkeredTrackStyle}
           >
             <RACColorThumb className={colorThumbStyles({ className: 'inset-y-1/2' })} />
           </RACSliderTrack>

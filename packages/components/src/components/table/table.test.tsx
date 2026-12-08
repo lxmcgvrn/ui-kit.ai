@@ -3,7 +3,7 @@ import type {
   SortDescriptor as RACSortDescriptor,
 } from 'react-aria-components'
 
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { useState } from 'react'
 import { useDragAndDrop } from 'react-aria-components'
 import { expect, test, vi } from 'vitest'
@@ -71,14 +71,14 @@ test('pressing a sortable header sorts ascending, then descending on a second pr
   expect(onSortChange).toHaveBeenLastCalledWith({ column: 'name', direction: 'descending' })
 })
 
-test('pressing a sortable header outside its label does not sort', async () => {
+test('pressing a sortable header outside its label sorts', async () => {
   const onSortChange = renderSortableTable()
   const header = screen.getByRole('columnheader', { name: 'Name' })
   const { height, width } = header.getBoundingClientRect()
 
-  await userEvent.click(header, { force: true, position: { x: width - 4, y: height / 2 } })
+  await userEvent.click(header, { position: { x: width - 4, y: height / 2 } })
 
-  expect(onSortChange).not.toHaveBeenCalled()
+  expect(onSortChange).toHaveBeenLastCalledWith({ column: 'name', direction: 'ascending' })
 })
 
 test('Enter on a focused sortable header sorts ascending, then descending', async () => {
@@ -113,21 +113,32 @@ test('aria-sort follows the sort direction', async () => {
   expect(header).toHaveAttribute('aria-sort', 'descending')
 })
 
+/** Hidden sort icons stay rendered, at zero opacity. */
+function isSortIconShown(header: HTMLElement) {
+  return header.querySelector('svg')?.checkVisibility({ opacityProperty: true }) === true
+}
+
 test('an unsorted sortable header shows its sort icon only while hovered', async () => {
   renderSortableTable()
   const header = screen.getByRole('columnheader', { name: 'Name' })
-  expect(header.querySelector('svg')).toBeNull()
+  const { height, width } = header.getBoundingClientRect()
+  expect(isSortIconShown(header)).toBe(false)
 
-  await userEvent.hover(screen.getByText('Name'))
-  expect(header.querySelector('svg')).not.toBeNull()
+  await userEvent.hover(header, { position: { x: width - 4, y: height / 2 } })
+  await expect.poll(() => isSortIconShown(header)).toBe(true)
 
-  await userEvent.unhover(screen.getByText('Name'))
-  await waitFor(
-    () => {
-      expect(header.querySelector('svg')).toBeNull()
-    },
-    { timeout: 2000 }
-  )
+  await userEvent.unhover(header)
+  await expect.poll(() => isSortIconShown(header)).toBe(false)
+})
+
+test('a sorted header keeps its sort icon once the pointer leaves', async () => {
+  renderSortableTable()
+  const header = screen.getByRole('columnheader', { name: 'Name' })
+
+  await userEvent.click(screen.getByText('Name'))
+  await userEvent.unhover(header)
+
+  expect(isSortIconShown(header)).toBe(true)
 })
 
 test('keyboard focus on an unsorted sortable header shows its sort icon', async () => {
@@ -137,7 +148,7 @@ test('keyboard focus on an unsorted sortable header shows its sort icon', async 
   await userEvent.tab()
   await userEvent.keyboard('{ArrowUp}')
 
-  expect(header.querySelector('svg')).not.toBeNull()
+  await expect.poll(() => isSortIconShown(header)).toBe(true)
 })
 
 test('a column without allowsSorting does not call onSortChange', async () => {
@@ -153,19 +164,22 @@ test('a column without allowsSorting does not call onSortChange', async () => {
 interface ResizableTableProps {
   onResize?: () => void
   onResizeEnd?: () => void
+  onSortChange?: (descriptor: RACSortDescriptor) => void
 }
 
-function ResizableTable({ onResize, onResizeEnd }: ResizableTableProps) {
+function ResizableTable({ onResize, onResizeEnd, onSortChange }: ResizableTableProps) {
   return (
     <div style={{ width: 600 }}>
       <Table
         aria-label='Stocks'
         onResize={onResize}
         onResizeEnd={onResizeEnd}
+        onSortChange={onSortChange}
       >
         <TableHeader>
           <Column
             allowsResizing
+            allowsSorting
             defaultWidth={300}
             id='name'
             isRowHeader
@@ -235,6 +249,27 @@ test('arrowing to a header’s resizer and pressing Enter starts a resize; arrow
   expect(columnWidth('Name')).toBeGreaterThan(before)
 })
 
+test('dragging a sortable column’s resizer resizes it without sorting', async () => {
+  const onSortChange = vi.fn()
+  render(<ResizableTable onSortChange={onSortChange} />)
+  const before = columnWidth('Name')
+  const header = getHeader('Name')
+  const { height } = header.getBoundingClientRect()
+  // Playwright drags what it can see, and the resizer shows on hover.
+  await userEvent.hover(header)
+  const resizer = within(header).getByRole('slider').closest('[data-resizable-direction]')
+  expect(resizer).not.toBeNull()
+  if (resizer === null) return
+
+  await userEvent.dragAndDrop(resizer, getHeader('Price'), {
+    sourcePosition: { x: 6, y: height / 2 },
+    targetPosition: { x: 40, y: height / 2 },
+  })
+
+  expect(onSortChange).not.toHaveBeenCalled()
+  expect(columnWidth('Name')).toBeGreaterThan(before)
+})
+
 test('a column without allowsResizing has no resizer', () => {
   render(<ResizableTable />)
 
@@ -245,6 +280,44 @@ test('a column with allowsResizing has a resizer without extra markup', () => {
   render(<ResizableTable />)
 
   expect(within(getHeader('Price')).queryByRole('slider')).not.toBeNull()
+})
+
+function resizerOpacity(name: string) {
+  const resizer = within(getHeader(name)).getByRole('slider').closest('[data-resizable-direction]')
+  return resizer === null ? null : getComputedStyle(resizer).opacity
+}
+
+test('hovering anywhere in a column without sorting shows its resizer', async () => {
+  render(<ResizableTable />)
+  const header = getHeader('Price')
+  const { height, width } = header.getBoundingClientRect()
+  expect(resizerOpacity('Price')).toBe('0')
+
+  await userEvent.hover(header, { position: { x: width / 2, y: height / 2 } })
+
+  await expect.poll(() => resizerOpacity('Price')).toBe('1')
+  expect(resizerOpacity('Name')).toBe('0')
+})
+
+test('a resizer hides once the pointer leaves its column, even after a sort', async () => {
+  render(<ResizableTable />)
+  const header = getHeader('Name')
+  const { height, width } = header.getBoundingClientRect()
+
+  await userEvent.click(header, { position: { x: width / 2, y: height / 2 } })
+  await expect.poll(() => resizerOpacity('Name')).toBe('1')
+  await userEvent.hover(screen.getByText('Apple Inc.'))
+
+  await expect.poll(() => resizerOpacity('Name')).toBe('0')
+})
+
+test('keyboard focus on a resizer shows it', async () => {
+  render(<ResizableTable />)
+
+  getHeader('Price').focus()
+  await userEvent.keyboard('{ArrowRight}')
+
+  await expect.poll(() => resizerOpacity('Price')).toBe('1')
 })
 
 interface ReorderTableProps {

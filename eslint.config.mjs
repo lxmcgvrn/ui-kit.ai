@@ -178,6 +178,12 @@ export default [
           selector:
             'CallExpression[callee.name="twMerge"] > :matches(Identifier[name="className"], MemberExpression[property.name="className"]):not(:last-child)',
         },
+        {
+          message:
+            'Do not nest inline render functions (functions written in JSX that return JSX). Move the inner one into its own component, or show its state with Tailwind variants.',
+          selector:
+            'JSXExpressionContainer > :function:has(:matches(JSXElement, JSXFragment)) JSXExpressionContainer > :function:has(:matches(JSXElement, JSXFragment))',
+        },
       ],
       'no-useless-rename': [
         'error',

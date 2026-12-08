@@ -1,4 +1,4 @@
-import type { ReactNode, RefObject } from 'react'
+import type { ReactElement, RefObject } from 'react'
 import type {
   CellProps as RACCellProps,
   ColumnProps as RACColumnProps,
@@ -240,20 +240,22 @@ export function Column({ alignment, allowsResizing, children, className, textVal
     >
       {(renderProps) => (
         <>
-          <div
+          {/* Takes focus from the header, so Enter sorts and the arrow keys reach the resizer. */}
+          <RACGroup
             className={twMerge(
               columnContentStyles({ alignment }),
               typeof className === 'function' ? className({ ...renderProps, defaultClassName: '' }) : className
             )}
+            role='presentation'
+            tabIndex={-1}
           >
-            <ColumnLabel
-              alignment={alignment}
-              allowsSorting={renderProps.allowsSorting}
-              sortDirection={renderProps.sortDirection}
-            >
-              {composeRenderProps(children, (children) => children ?? textValue)(renderProps)}
-            </ColumnLabel>
-          </div>
+            <span className='truncate'>{composeRenderProps(children, (children) => children ?? textValue)(renderProps)}</span>
+            {renderProps.allowsSorting && (
+              <AnimatedIconContainer className={sortIconStyles({ alignment })}>
+                {SORT_ICONS[renderProps.sortDirection ?? 'unsorted']}
+              </AnimatedIconContainer>
+            )}
+          </RACGroup>
           {allowsResizing === true && <RACColumnResizer className={resizerStyles()} />}
         </>
       )}
@@ -265,16 +267,14 @@ Column.displayName = 'Column'
 const columnStyles = tv({
   base: [
     'group/column border-accent-a4 text-accent-11 relative border-b align-bottom',
-    // The resizer overhangs the next column, so raise the one in use.
-    'focus-within:z-20 hover:z-20',
-    // The label and resizer take the pointer, not the whole header.
-    'pointer-events-none',
+    // React Aria marks hover on sortable headers alone.
+    'allows-sorting:cursor-pointer hover:text-accent-12 transition-colors',
   ],
 })
 
 const columnContentStyles = tv({
   base: [
-    'flex items-center text-sm font-normal',
+    'flex items-center gap-1 text-sm font-normal -outline-offset-2',
     // Wide at the table's edges, tight where columns meet.
     'p-2 group-first/column:pl-6 group-last/column:pr-6',
     'group-data-[compact]/table:group-first/column:pl-0 group-data-[compact]/table:group-last/column:pr-0',
@@ -288,65 +288,20 @@ const columnContentStyles = tv({
   },
 })
 
-interface ColumnLabelProps {
-  alignment: ColumnProps['alignment']
-  allowsSorting: boolean
-  children: ReactNode
-  sortDirection: RACSortDirection | undefined
-}
-
-/** The header's focus target, and with sorting, its hover and press target. */
-function ColumnLabel({ alignment, allowsSorting, children, sortDirection }: ColumnLabelProps) {
-  return (
-    <RACGroup
-      className={columnLabelStyles({ alignment, isSortable: allowsSorting })}
-      role='presentation'
-      tabIndex={-1}
-    >
-      {({ isFocusVisible, isHovered }) => (
-        <>
-          <span className='truncate'>{children}</span>
-          {allowsSorting && (
-            // Sized while empty, so the label keeps its width.
-            <AnimatedIconContainer className='size-3 forced-colors:text-[ButtonText] [&_svg]:size-3'>
-              {sortDirection != null || isHovered || isFocusVisible ? SORT_ICONS[sortDirection ?? 'unsorted'] : null}
-            </AnimatedIconContainer>
-          )}
-        </>
-      )}
-    </RACGroup>
-  )
-}
-ColumnLabel.displayName = 'ColumnLabel'
-
-const columnLabelStyles = tv({
+const sortIconStyles = tv({
   base: [
-    'pointer-events-auto inline-flex min-w-0 items-center gap-1',
-    // Margin cancels padding, so the text stays put.
-    '-mx-1 -my-0.5 rounded-md px-1 py-0.5',
-    '-outline-offset-2',
-  ],
-  compoundVariants: [
-    {
-      // Icon first, so it sits in the column's empty side.
-      alignment: 'end',
-      className: '-ms-6 -me-1 flex-row-reverse',
-      isSortable: true,
-    },
+    // Overhangs by its width and gap, so the label lines up with its cells.
+    '-me-4 size-3 forced-colors:text-[ButtonText] [&_svg]:size-3',
+    // Shows on a sorted column, and on hover or keyboard focus.
+    'opacity-0 transition-opacity',
+    'group-hover/column:opacity-100 group-data-[sort-direction]/column:opacity-100 in-focus-visible:opacity-100',
   ],
   variants: {
     alignment: {
       center: '',
-      end: '',
+      // Before the label, on the column's empty side.
+      end: 'order-first -ms-4 me-0',
       start: '',
-    },
-    isSortable: {
-      // -me-6 also cancels the icon and its gap.
-      true: [
-        '-me-6',
-        'cursor-pointer',
-        'data-hovered:text-accent-12 data-hovered:bg-tint-1 data-focus-visible:bg-tint-1 transition-colors',
-      ],
     },
   },
 })
@@ -355,19 +310,17 @@ const SORT_ICONS = {
   ascending: <LucideArrowUp aria-hidden />,
   descending: <LucideArrowDown aria-hidden />,
   unsorted: <LucideArrowUpDown aria-hidden />,
-}
+} satisfies Record<'unsorted' | RACSortDirection, ReactElement>
 
 const resizerStyles = tv({
-  // A wide hit area, and a small edge bar that shows on header hover.
   base: [
-    'pointer-events-auto absolute inset-y-0 end-0',
-    'opacity-0 transition-opacity',
-    'resizing:opacity-100 group-focus-within/column:opacity-100 group-hover/column:opacity-100',
-    'flex w-3 items-center justify-end',
-    'touch-none',
+    // A wide hit area around a small bar on the column's edge.
+    'absolute inset-y-0 end-0 flex w-3 touch-none items-center justify-end',
     'resizable-left:cursor-w-resize resizable-right:cursor-e-resize cursor-col-resize',
-    'after:h-4 after:w-0.5 after:rounded-sm',
-    'after:bg-accent-a4 after:transition-colors',
+    // Native hover: React Aria marks it on sortable headers alone.
+    'opacity-0 transition-opacity group-[:hover]/column:opacity-100',
+    'resizing:opacity-100 focus-visible:opacity-100',
+    'after:bg-accent-a4 after:h-4 after:w-0.5 after:rounded-sm after:transition-colors',
     'hover:after:bg-accent-12 focus-visible:after:bg-accent-12 resizing:after:bg-accent-12',
   ],
 })

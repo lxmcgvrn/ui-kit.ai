@@ -34,6 +34,11 @@ interface TransactionDateRangeDialogProps {
 
 /** Asks for the first and last day of a custom date filter. */
 export function TransactionDateRangeDialog({ isOpen, onApply, onOpenChange, range }: TransactionDateRangeDialogProps) {
+  const apply = (next: TransactionDateRange) => {
+    onApply(next)
+    onOpenChange(false)
+  }
+
   return (
     <DialogModalOverlay
       isOpen={isOpen}
@@ -41,15 +46,10 @@ export function TransactionDateRangeDialog({ isOpen, onApply, onOpenChange, rang
     >
       <DialogModal>
         <Dialog width='sm'>
-          {({ close }) => (
-            <DateRangeForm
-              onApply={(next) => {
-                onApply(next)
-                close()
-              }}
-              range={range}
-            />
-          )}
+          <DateRangeForm
+            onApply={apply}
+            range={range}
+          />
         </Dialog>
       </DialogModal>
     </DialogModalOverlay>

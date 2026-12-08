@@ -1,5 +1,3 @@
-import type { Rule } from 'eslint'
-
 import { RuleTester } from 'eslint'
 import tseslint from 'typescript-eslint'
 
@@ -13,9 +11,6 @@ const tester = new RuleTester({
   },
 })
 
-/** Reads a typescript-eslint rule as an ESLint one. */
-const rule = (name: keyof typeof plugin.rules) => plugin.rules[name] as unknown as Rule.RuleModule
-
 /** Joins sections into a module, each under its divider. */
 const sections = (...parts: [title: string, code: string][]) =>
   parts.map(([title, code]) => `${formatDivider(title)}\n\n${code}`).join('\n\n')
@@ -27,7 +22,7 @@ describe('formatDivider', () => {
   })
 })
 
-tester.run('section-divider', rule('section-divider'), {
+tester.run('section-divider', plugin.rules['section-divider'], {
   invalid: [
     {
       code: '/* --------\n * Table body\n * --------*/\nexport const a = 1',
@@ -50,7 +45,7 @@ tester.run('section-divider', rule('section-divider'), {
   ],
 })
 
-tester.run('section-exports', rule('section-exports'), {
+tester.run('section-exports', plugin.rules['section-exports'], {
   invalid: [
     {
       code: 'export const a = 1',
@@ -105,7 +100,7 @@ tester.run('section-exports', rule('section-exports'), {
   ],
 })
 
-tester.run('private-placement', rule('private-placement'), {
+tester.run('private-placement', plugin.rules['private-placement'], {
   invalid: [
     {
       code: sections(['A', 'export function a() { return b() }'], ['C', 'export const c = 1\nfunction b() {}']),

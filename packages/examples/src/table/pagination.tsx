@@ -34,6 +34,10 @@ export default function TablePagination() {
   const total = data?.meta.total
   const isLoading = isPending || isPlaceholderData || (isError && isFetching)
 
+  const retry = () => {
+    void refetch()
+  }
+
   // One skeleton row for each row the page will have.
   const skeletonCount = total == null ? pageSize : Math.max(1, Math.min(pageSize, total - (page - 1) * pageSize))
   const skeletonRows = Array.from({ length: skeletonCount }, (_, index) => ({ id: `skeleton-${String(index)}` }))
@@ -99,9 +103,7 @@ export default function TablePagination() {
               <div className='flex flex-col items-center gap-3 p-6'>
                 <span className='text-accent-11 text-sm'>The stocks could not be loaded.</span>
                 <Button
-                  onPress={() => {
-                    void refetch()
-                  }}
+                  onPress={retry}
                   variant='secondary'
                 >
                   Try again
