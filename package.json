@@ -7,8 +7,9 @@
     "build": "turbo run build",
     "build:docs": "turbo run build --filter=@ui-kit.ai/docs",
     "build:lib": "turbo run build --filter=@ui-kit.ai/components",
-    "check": "turbo run //#check:prettier //#check:eslint check:tsc //#check:backlog test",
+    "check": "turbo run //#check:prettier //#check:eslint check:tsc //#check:backlog //#check:css-weight test",
     "check:backlog": "backlog lint",
+    "check:css-weight": "css-weight",
     "check:eslint": "eslint .",
     "check:prettier": "prettier . --check",
     "check:tsc": "tsc",
@@ -20,12 +21,14 @@
     "preinstall": "node -e \"process.versions.node.startsWith('22.') || (console.error('ui-kit.ai needs Node 22, and this is ' + process.version + '. Run nvm use (see .nvmrc) and install again.'), process.exit(1))\"",
     "prepare": "git config core.hooksPath .githooks",
     "smoke:pack": "turbo run smoke:pack",
-    "test:visual": "turbo run test:visual"
+    "test:visual": "turbo run test:visual",
+    "update:css-weight": "css-weight --update"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@types/node": "22.15.17",
     "@ui-kit.ai/backlog": "workspace:*",
+    "@ui-kit.ai/css-weight": "workspace:*",
     "@ui-kit.ai/docs-perf": "workspace:*",
     "@ui-kit.ai/smoke-pack": "workspace:*",
     "eslint": "10.8.1",

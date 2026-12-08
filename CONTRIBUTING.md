@@ -26,12 +26,12 @@ git at `.githooks`, whose pre-commit hook runs that lint and a Prettier check on
 
 `pnpm-workspace.yaml` lists three groups of packages.
 
-| Path                  | What it is                                                                                       |
-| --------------------- | ------------------------------------------------------------------------------------------------ |
-| `apps/docs`           | The documentation site (Next.js and `@next/mdx`, static export to `apps/docs/out`).              |
-| `packages/components` | `@ui-kit.ai/components`, the published library, built with Vite. It has the browser tests.       |
-| `packages/mocks`      | `@ui-kit.ai/mocks`: fixtures, and the demo API: its OpenAPI spec, SDK and MSW handlers. Private. |
-| `tools/*`             | Packages for managing the repo, each with a `bin`: `backlog`, `smoke-pack` and `docs-perf`.      |
+| Path                  | What it is                                                                                                |
+| --------------------- | --------------------------------------------------------------------------------------------------------- |
+| `apps/docs`           | The documentation site (Next.js and `@next/mdx`, static export to `apps/docs/out`).                       |
+| `packages/components` | `@ui-kit.ai/components`, the published library, built with Vite. It has the browser tests.                |
+| `packages/mocks`      | `@ui-kit.ai/mocks`: fixtures, and the demo API: its OpenAPI spec, SDK and MSW handlers. Private.          |
+| `tools/*`             | Packages for managing the repo, each with a `bin`: `backlog`, `smoke-pack`, `docs-perf` and `css-weight`. |
 
 `backlog/` stays at the repo root as data, which the `backlog` tool reads.
 
@@ -98,11 +98,18 @@ the rest sort by URL.
   `next dev` directly, not through Turborepo
 - `pnpm build` - generate the theme, build the library (`packages/components/dist`) and the docs
   export (`apps/docs/out`). Turborepo caches each task in `.turbo`
-- `pnpm check` - run every check: Prettier, ESLint, `tsc` in each package, the backlog lint and
-  each package's tests
+- `pnpm check` - run every check: Prettier, ESLint, `tsc` in each package, the backlog lint, the CSS
+  weight and each package's tests
 - `pnpm fix` - autofix formatting and lint issues
 - `pnpm smoke:pack` - build the library, pack it, install the tarball into a scratch project, then
   import and type-check it
+
+- `pnpm update:css-weight` - measure the CSS the library ships and write the baseline
+
+`check:css-weight` compiles the stylesheet a consumer writes, with Tailwind scanning only the
+library's modules, and compares its minified size with `tools/css-weight/baseline.json`. It
+reports a fixed cost (preflight and theme) and each component's utilities on top. Any change fails
+the check, so every CSS weight change shows up in review: update the baseline and commit it.
 
 `smoke:pack` is the guard-rail for the published dependency list. In the workspace a runtime
 import that should be a `dependency` resolves fine even if it is only a `devDependency`. A real

@@ -5,6 +5,10 @@
     "//#check:backlog": {
       "inputs": ["backlog/**", "tools/backlog/**", "pnpm-workspace.yaml", "package.json"]
     },
+    "//#check:css-weight": {
+      "dependsOn": ["@ui-kit.ai/components#gen"],
+      "inputs": ["packages/components/src/**", "packages/components/package.json", "tools/css-weight/**", "pnpm-lock.yaml"]
+    },
     "//#check:eslint": {
       "dependsOn": ["@ui-kit.ai/mocks#gen"],
       "inputs": [

@@ -1,0 +1,21 @@
+{
+  "name": "@ui-kit.ai/css-weight",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "css-weight": "./bin.mjs"
+  },
+  "scripts": {
+    "check:tsc": "tsc"
+  },
+  "dependencies": {
+    "@tailwindcss/node": "4.1.9",
+    "@tailwindcss/oxide": "4.1.9"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.17",
+    "tsx": "4.19.3",
+    "typescript": "5.5.4"
+  }
+}
