@@ -4,31 +4,9 @@ import { composeRenderProps, DropZone as RACDropZone, Text as RACText } from 're
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
-const dropZoneStyles = tv({
-  base: [
-    'w-full',
-    'p-6',
-    'flex flex-col items-center justify-center gap-2',
-    'text-center text-balance',
-    'text-accent-11 text-base',
-    'rounded-sm',
-    'border-accent-a5 border border-dashed',
-    'transition-colors',
-    // Scoped to direct children, so a button's own icon keeps its size.
-    '[&>svg]:size-8 [&>svg]:shrink-0 [&>svg]:[&>*]:stroke-[1.5]',
-    // hover
-    'hover:border-accent-a6',
-    // drop target
-    'drop-target:border-solid',
-    'drop-target:border-accent-a6',
-    'drop-target:bg-tint-1',
-    'drop-target:forced-colors:border-[Highlight]',
-    // disabled
-    'disabled:cursor-not-allowed',
-    'disabled:opacity-50',
-    'disabled:hover:border-accent-a5',
-  ],
-})
+/* -------------------------------------------------------------------------------------------------
+ * Drop zone
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface DropZoneProps extends RACDropZoneProps {}
 
@@ -42,6 +20,24 @@ export function DropZone(props: DropZoneProps) {
   )
 }
 DropZone.displayName = 'DropZone'
+
+const dropZoneStyles = tv({
+  base: [
+    'flex w-full flex-col items-center justify-center gap-2 p-6',
+    'text-accent-11 text-center text-base text-balance',
+    'border-accent-a5 rounded-sm border border-dashed transition-colors',
+    // Scoped to direct children, so a button's own icon keeps its size.
+    '[&>svg]:size-8 [&>svg]:shrink-0 [&>svg]:[&>*]:stroke-[1.5]',
+    'hover:border-accent-a6',
+    'drop-target:border-accent-a6 drop-target:bg-tint-1 drop-target:border-solid',
+    'drop-target:forced-colors:border-[Highlight]',
+    'disabled:cursor-not-allowed disabled:opacity-50',
+  ],
+})
+
+/* -------------------------------------------------------------------------------------------------
+ * Drop zone label
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface DropZoneLabelProps extends RACTextProps {}
 

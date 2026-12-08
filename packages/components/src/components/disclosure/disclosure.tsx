@@ -8,35 +8,43 @@ import type { ButtonProps } from '../button/button'
 
 import { Button } from '../button/button'
 
+/* -------------------------------------------------------------------------------------------------
+ * Disclosure
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface DisclosureProps extends RACDisclosureProps {}
 
 /** A disclosure component that shows and hides content when triggered. */
-export function Disclosure({ children, className, ...props }: DisclosureProps) {
+export function Disclosure(props: DisclosureProps) {
   return (
     <RACDisclosure
       {...props}
-      className={(renderProps) => twMerge('group', typeof className === 'function' ? className(renderProps) : className)}
-    >
-      {children}
-    </RACDisclosure>
+      className={composeRenderProps(props.className, (className) => twMerge('group', className))}
+    />
   )
 }
 Disclosure.displayName = 'Disclosure'
 
+/* -------------------------------------------------------------------------------------------------
+ * Disclosure panel
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface DisclosurePanelProps extends RACDisclosurePanelProps {}
 
 /** Content that appears or disappears when the user toggles the disclosure. */
-export function DisclosurePanel({ children, className, ...props }: DisclosurePanelProps) {
+export function DisclosurePanel(props: DisclosurePanelProps) {
   return (
     <RACDisclosurePanel
       {...props}
-      className={(renderProps) => twMerge('text-sm', typeof className === 'function' ? className(renderProps) : className)}
-    >
-      {children}
-    </RACDisclosurePanel>
+      className={composeRenderProps(props.className, (className) => twMerge('text-sm', className))}
+    />
   )
 }
 DisclosurePanel.displayName = 'DisclosurePanel'
+
+/* -------------------------------------------------------------------------------------------------
+ * Disclosure button
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface DisclosureButtonProps extends ButtonProps {
   /** The button's visual weight. Defaults to `tertiary`. */
@@ -50,7 +58,7 @@ export function DisclosureButton({ children, className, isIcon = false, variant 
   return (
     <Button
       {...props}
-      className={composeRenderProps(className, (resolved) => twMerge(isIcon ? undefined : 'w-full justify-start', resolved))}
+      className={composeRenderProps(className, (className) => twMerge(isIcon ? undefined : 'w-full justify-start', className))}
       isIcon={isIcon}
       slot='trigger'
       // Without a label the chevron is the button, rather than its slot.

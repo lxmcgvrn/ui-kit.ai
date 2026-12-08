@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import { expect, test } from 'vitest'
 import { userEvent } from 'vitest/browser'
 
-import { describeElement, ringedElements } from '../lib/test-helpers'
+import { describeElement, ringedElements } from '../../lib/test-helpers'
 import { ListBox, ListBoxItem } from '../list-box/list-box'
 import { Popover } from '../popover/popover'
 import { Select, SelectButton } from './select'

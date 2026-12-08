@@ -4,13 +4,12 @@ import { Autocomplete as RACAutocomplete, useFilter } from 'react-aria-component
 
 /** Filters a `Menu` or `ListBox` from a `TextField` or `SearchField`. */
 export function Autocomplete(props: RACAutocompleteProps) {
-  const baseFilter = useFilter({ sensitivity: 'base' })
-  const filter = (textValue: string, inputValue: string) => baseFilter.contains(textValue, inputValue)
+  const { contains } = useFilter({ sensitivity: 'base' })
 
   return (
     <RACAutocomplete
       {...props}
-      filter={props.filter ?? filter}
+      filter={props.filter ?? contains}
     />
   )
 }

@@ -4,6 +4,7 @@ import { expect, test, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 
 import { Button } from '../button/button'
+import { useScrollAreaInset } from './lib/use-scroll-area'
 import { ScrollArea } from './scroll-area'
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
@@ -220,4 +221,80 @@ test('scrolling does not render the area again', async () => {
   })
 
   expect(onRender).toHaveBeenCalledTimes(rendersBeforeScroll)
+})
+
+function StickyHeader({ height, isEnabled = true }: { height: number; isEnabled?: boolean }) {
+  return (
+    <div
+      ref={useScrollAreaInset(isEnabled)}
+      style={{ height }}
+    />
+  )
+}
+StickyHeader.displayName = 'StickyHeader'
+
+const INSET = '--scroll-area-inset-block-start'
+
+test('a sticky child sets the inset to its height', () => {
+  const area = renderArea(<StickyHeader height={24} />)
+
+  expect(area.style.getPropertyValue(INSET)).toBe('24px')
+})
+
+test('the inset follows the sticky child when it resizes', async () => {
+  const { rerender } = render(
+    <ScrollArea
+      aria-label='Scrollable'
+      data-testid='area'
+      style={areaSize}
+    >
+      <StickyHeader height={24} />
+    </ScrollArea>
+  )
+  rerender(
+    <ScrollArea
+      aria-label='Scrollable'
+      data-testid='area'
+      style={areaSize}
+    >
+      <StickyHeader height={40} />
+    </ScrollArea>
+  )
+  const area = screen.getByTestId('area')
+
+  await expect.poll(() => area.style.getPropertyValue(INSET)).toBe('40px')
+})
+
+test('removing the sticky child clears the inset', () => {
+  const { rerender } = render(
+    <ScrollArea
+      aria-label='Scrollable'
+      data-testid='area'
+      style={areaSize}
+    >
+      <StickyHeader height={24} />
+    </ScrollArea>
+  )
+  rerender(
+    <ScrollArea
+      aria-label='Scrollable'
+      data-testid='area'
+      style={areaSize}
+    >
+      {null}
+    </ScrollArea>
+  )
+
+  expect(screen.getByTestId('area').style.getPropertyValue(INSET)).toBe('')
+})
+
+test('a disabled sticky child sets no inset', () => {
+  const area = renderArea(
+    <StickyHeader
+      height={24}
+      isEnabled={false}
+    />
+  )
+
+  expect(area.style.getPropertyValue(INSET)).toBe('')
 })

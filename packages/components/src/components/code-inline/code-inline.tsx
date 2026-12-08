@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 
 import { twMerge } from 'tailwind-merge'
 
-import { joinLines, useHighlightedLines } from '../lib/code-highlighter'
+import { joinLines, useHighlightedLines } from '../../lib/code-highlighter'
 
 export interface CodeInlineProps {
   /** The snippet as a string, or tokens that are already highlighted. */

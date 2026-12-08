@@ -49,11 +49,12 @@ sub package: `components/` (the root entry, `.`, and `./style.css`), `shiki/` an
 `react-hook-form/`. Each entry has an `index.ts` and one folder per component, such as
 `components/button/button.tsx`, with its test beside it. There is no `index.ts` per component.
 
-Supporting code goes in `lib/`. Code for one component sits in that component's folder, such as
-`components/pagination/lib/get-page-items.ts`. Code shared by several components sits in its
-entry's `lib/`: `components/lib/` keeps `hooks/`, `styles/` and `types/`, and `shiki/lib/` holds
-`highlight.tsx`. A sub package may import from `components/`, and `components/` never imports from
-a sub package. The legacy suites stay in `src/__tests__/`.
+Code for one component sits in that component's folder, such as
+`components/pagination/lib/get-page-items.ts`. Code shared across components and entries sits
+beside the entries: `src/lib/` (with `hooks/` and `types/`) and `src/styles/`, for shared `tv()`
+styles. Code for one sub package stays in its own `lib/`, as `shiki/lib/highlight.tsx` does. A sub
+package may import from `components/`, and `components/` never imports from a sub package. The
+legacy suites stay in `src/__tests__/`.
 
 The demo API is described once, in `packages/mocks/openapi.yaml`. The mocks package's `gen` task
 generates its types, a fetch SDK, Zod schemas and React Query options from it with Hey API, into the

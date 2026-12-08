@@ -3,16 +3,11 @@ import type { MeterProps as RACMeterProps } from 'react-aria-components'
 
 import { composeRenderProps, Meter as RACMeter } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
-import { tv } from 'tailwind-variants'
 
-import type { Intent } from '../lib/types/intent'
+import type { Intent } from '../../lib/types/intent'
 
+import { fillVariants, trackVariants } from '../../styles/track-variants'
 import { Label } from '../label/label'
-import { fillVariants, trackVariants } from '../lib/styles/track-variants'
-
-const meterStyles = tv({
-  base: 'flex w-full flex-col',
-})
 
 export interface MeterProps extends RACMeterProps {
   /** Convey semantic meaning with color — pass `warning` or `error` at a threshold. */
@@ -29,10 +24,10 @@ export function Meter({ intent, label, ref, ...props }: MeterProps) {
   return (
     <RACMeter
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge(meterStyles(), intent, className))}
+      className={composeRenderProps(props.className, (className) => twMerge('flex w-full flex-col', intent, className))}
       ref={ref}
     >
-      {(renderProps) => (
+      {composeRenderProps(props.children, (children, renderProps) => (
         <>
           {label == null ? null : (
             <div className='flex items-baseline justify-between gap-2'>
@@ -41,7 +36,7 @@ export function Meter({ intent, label, ref, ...props }: MeterProps) {
             </div>
           )}
 
-          {typeof props.children === 'function' ? props.children(renderProps) : props.children}
+          {children}
 
           <div className={trackVariants()}>
             <div
@@ -50,7 +45,7 @@ export function Meter({ intent, label, ref, ...props }: MeterProps) {
             />
           </div>
         </>
-      )}
+      ))}
     </RACMeter>
   )
 }

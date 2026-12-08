@@ -2,31 +2,11 @@ import { useState } from 'react'
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
-const segmentStyles = tv({
-  base: [
-    // transition
-    'ease-out-expo transition-[opacity,filter] duration-1000',
-    'data-added:starting:opacity-0 data-added:starting:blur-[1px]',
-    'motion-reduce:transition-none',
-  ],
-})
-
 export interface AnimatedTextProps {
   /** The text on show. Change it and the changed tail fades in. */
   children: string
 
   className?: string
-}
-
-interface Segment {
-  id: number
-  text: string
-}
-
-interface Segments {
-  list: Segment[]
-  nextId: number
-  text: string
 }
 
 /**
@@ -56,6 +36,17 @@ export function AnimatedText({ children, className }: AnimatedTextProps) {
 }
 AnimatedText.displayName = 'AnimatedText'
 
+interface Segments {
+  list: Segment[]
+  nextId: number
+  text: string
+}
+
+interface Segment {
+  id: number
+  text: string
+}
+
 /** Keeps what the old and new text share; the rest becomes one new segment. */
 function diffSegments({ list, nextId, text }: Segments, next: string): Segments {
   let shared = 0
@@ -76,3 +67,12 @@ function diffSegments({ list, nextId, text }: Segments, next: string): Segments 
     text: next,
   }
 }
+
+const segmentStyles = tv({
+  base: [
+    // transition
+    'ease-out-expo transition-[opacity,filter] duration-1000',
+    'data-added:starting:opacity-0 data-added:starting:blur-[1px]',
+    'motion-reduce:transition-none',
+  ],
+})

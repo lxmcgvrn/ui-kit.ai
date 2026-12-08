@@ -3,6 +3,22 @@ import type { SeparatorProps as RACSeparatorProps } from 'react-aria-components'
 import { Separator as RACSeparator } from 'react-aria-components'
 import { tv } from 'tailwind-variants'
 
+export interface SeparatorProps extends RACSeparatorProps {
+  /** Which way the rule runs. Vertical rules need a flex parent for height. */
+  orientation?: RACSeparatorProps['orientation']
+}
+
+/** A rule between two groups of content, announced as a separator. */
+export function Separator({ className, ...props }: SeparatorProps) {
+  return (
+    <RACSeparator
+      {...props}
+      className={separatorStyles({ className, orientation: props.orientation })}
+    />
+  )
+}
+Separator.displayName = 'Separator'
+
 const separatorStyles = tv({
   base: 'border-accent-a4 shrink-0 border-0',
   defaultVariants: {
@@ -16,23 +32,3 @@ const separatorStyles = tv({
     },
   },
 })
-
-export interface SeparatorProps extends RACSeparatorProps {
-  /** Which way the rule runs. Vertical rules need a flex parent for height. */
-  orientation?: RACSeparatorProps['orientation']
-}
-
-/** A rule between two groups of content, announced as a separator. */
-export function Separator({ className, orientation = 'horizontal', ...props }: SeparatorProps) {
-  return (
-    <RACSeparator
-      {...props}
-      className={separatorStyles({
-        className,
-        orientation,
-      })}
-      orientation={orientation}
-    />
-  )
-}
-Separator.displayName = 'Separator'

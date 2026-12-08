@@ -10,12 +10,16 @@ import { composeRenderProps, Tab as RACTab, TabList as RACTabList, TabPanel as R
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
+/* -------------------------------------------------------------------------------------------------
+ * Tabs variant
+ * -----------------------------------------------------------------------------------------------*/
+
 /** Visual treatment for the selected tab. */
 export type TabsVariant = 'segmented' | 'underline'
 
-/** Lets `TabList` and `Tab` read the variant set once on the parent `Tabs`. */
-const TabsVariantContext = createContext<TabsVariant>('underline')
-TabsVariantContext.displayName = 'TabsVariantContext'
+/* -------------------------------------------------------------------------------------------------
+ * Tabs
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface TabsProps extends RACTabsProps {
   /** `underline` rules off the selected tab; `segmented` sits it in a pill. */
@@ -23,148 +27,108 @@ export interface TabsProps extends RACTabsProps {
 }
 
 /** Groups content into sections the user can switch between. */
-export function Tabs({ variant = 'underline', ...props }: TabsProps) {
+export function Tabs({ className, variant = 'underline', ...props }: TabsProps) {
   return (
     <TabsVariantContext value={variant}>
       <RACTabs
         {...props}
-        className={composeRenderProps(props.className, (className) =>
-          twMerge('group/tabs orientation-horizontal:flex-col orientation-vertical:flex-row flex', className)
-        )}
+        className={composeRenderProps(className, (className) => twMerge('group/tabs orientation-horizontal:flex-col flex', className))}
       />
     </TabsVariantContext>
   )
 }
 Tabs.displayName = 'Tabs'
 
-const tabListStyles = tv({
-  base: 'no-scrollbar relative flex max-w-full',
-  compoundVariants: [
-    {
-      // The rule runs on past the last tab, to the edge of the list.
-      class: 'after:border-accent-a4 after:grow after:border-b after:content-[""]',
-      orientation: 'horizontal',
-      variant: 'underline',
-    },
-  ],
-  defaultVariants: {
-    variant: 'underline',
-  },
-  variants: {
-    orientation: {
-      horizontal: 'flex-row',
-      vertical: 'flex-col items-start',
-    },
-    variant: {
-      // A recessed track, which the active tab lifts off.
-      segmented: 'bg-surface-1 border-accent-a4 w-fit gap-1 rounded-md border p-0.5',
-      underline: '',
-    },
-  },
-})
+/** Lets `TabList` and `Tab` read the variant set once on the parent `Tabs`. */
+const TabsVariantContext = createContext<TabsVariant>('underline')
+TabsVariantContext.displayName = 'TabsVariantContext'
+
+/* -------------------------------------------------------------------------------------------------
+ * Tab list
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface TabListProps<T extends object = object> extends RACTabListProps<T> {}
 
 /** The row of {@link Tab}s within a {@link Tabs}. */
-export function TabList<T extends object>(props: TabListProps<T>) {
+export function TabList<T extends object>({ className, ...props }: TabListProps<T>) {
   const variant = use(TabsVariantContext)
 
   return (
     <RACTabList
       {...props}
-      className={composeRenderProps(props.className, (className, renderProps) =>
-        tabListStyles({
-          ...renderProps,
-          className,
-          variant,
-        })
-      )}
+      className={composeRenderProps(className, (className) => tabListStyles({ className, variant }))}
     />
   )
 }
 TabList.displayName = 'TabList'
 
-const tabStyles = tv({
-  base: [
-    'px-4 py-1.5',
-    'text-accent-11 text-sm whitespace-nowrap',
-    'font-medium',
-    'flex items-center',
-    'cursor-pointer',
-    // pressed
-    'pressed:text-accent-11',
-    // hover
-    'hover:text-accent-12',
-    // selected
-    'selected:text-accent-12',
-    // disabled
-    'disabled:text-neutral-10',
-    'disabled:selected:text-accent-11 forced-color-adjust-none',
-    // vertical
-    'group-orientation-vertical/tabs:w-full',
-  ],
-  defaultVariants: {
-    variant: 'underline',
-  },
+const tabListStyles = tv({
+  base: 'no-scrollbar orientation-vertical:flex-col orientation-vertical:items-start relative flex max-w-full',
   variants: {
     variant: {
-      // The active tab lifts two surfaces off the track.
-      segmented: [
-        'outline-offset-0',
-        'rounded-sm border border-transparent',
-        'transition-colors',
-        // hover
-        'hover:bg-tint-1',
-        // pressed
-        'pressed:bg-tint-2',
-        // selected
-        'selected:bg-surface-3 selected:shadow-xs',
-        'selected:border-accent-a4',
-      ],
-      underline: [
-        '-outline-offset-4',
-        // selected
-        'selected:border-accent-12',
-        // horizontal
-        'group-orientation-horizontal/tabs:border-b',
-        'group-orientation-horizontal/tabs:border-accent-a4',
-        // vertical
-        'group-orientation-vertical/tabs:border-r',
-        'group-orientation-vertical/tabs:border-accent-a4',
-      ],
+      // A recessed track, which the active tab lifts off.
+      segmented: 'bg-surface-1 border-accent-a4 w-fit gap-1 rounded-md border p-0.5',
+      // The rule runs on past the last tab, to the edge of the list.
+      underline: `orientation-horizontal:after:border-accent-a4 orientation-horizontal:after:grow orientation-horizontal:after:border-b
+      orientation-horizontal:after:content-[""]`,
     },
   },
 })
 
+/* -------------------------------------------------------------------------------------------------
+ * Tab
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface TabProps extends RACTabProps {}
 
 /** Switches to its panel on click, tap, or arrow key. */
-export function Tab(props: TabProps) {
+export function Tab({ className, ...props }: TabProps) {
   const variant = use(TabsVariantContext)
 
   return (
     <RACTab
       {...props}
-      className={composeRenderProps(props.className, (className, renderProps) =>
-        tabStyles({
-          ...renderProps,
-          className,
-          variant,
-        })
-      )}
+      className={composeRenderProps(className, (className) => tabStyles({ className, variant }))}
     />
   )
 }
 Tab.displayName = 'Tab'
 
+const tabStyles = tv({
+  base: [
+    'group-orientation-vertical/tabs:w-full flex items-center px-4 py-1.5',
+    'text-accent-11 cursor-pointer text-sm font-medium whitespace-nowrap forced-color-adjust-none',
+    'pressed:text-accent-11 hover:text-accent-12 selected:text-accent-12',
+    'disabled:text-neutral-10 disabled:selected:text-accent-11',
+  ],
+  variants: {
+    variant: {
+      // The active tab lifts two surfaces off the track.
+      segmented: [
+        'rounded-sm border border-transparent outline-offset-0 transition-colors',
+        'hover:bg-tint-1 pressed:bg-tint-2',
+        'selected:bg-surface-3 selected:shadow-xs selected:border-accent-a4',
+      ],
+      underline: [
+        'border-accent-a4 selected:border-accent-12 -outline-offset-4',
+        'group-orientation-horizontal/tabs:border-b group-orientation-vertical/tabs:border-r',
+      ],
+    },
+  },
+})
+
+/* -------------------------------------------------------------------------------------------------
+ * Tab panel
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface TabPanelProps extends RACTabPanelProps {}
 
 /** The content for a single {@link Tab}. */
-export function TabPanel(props: TabPanelProps) {
+export function TabPanel({ className, ...props }: TabPanelProps) {
   return (
     <RACTabPanel
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge('flex-1', className))}
+      className={composeRenderProps(className, (className) => twMerge('flex-1', className))}
     />
   )
 }

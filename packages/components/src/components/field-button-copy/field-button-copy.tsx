@@ -3,9 +3,9 @@ import type { PressEvent as RACPressEvent } from 'react-aria-components'
 import { LucideCheck, LucideCopy } from 'lucide-react'
 import { ButtonContext as RACButtonContext, useSlottedContext } from 'react-aria-components'
 
+import { useCopyConfirmation } from '../../lib/hooks/use-copy-confirmation'
 import { AnimatedIconContainer } from '../animated-icon-container/animated-icon-container'
 import { FieldButton, type FieldButtonProps } from '../field-button/field-button'
-import { useCopyConfirmation } from '../lib/hooks/use-copy-confirmation'
 import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
 
 export interface FieldButtonCopyProps extends Omit<FieldButtonProps, 'children' | 'onPress' | 'slot'> {}

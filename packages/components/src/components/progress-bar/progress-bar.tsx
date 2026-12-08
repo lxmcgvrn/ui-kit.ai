@@ -3,14 +3,9 @@ import type { ProgressBarProps as RACProgressBarProps } from 'react-aria-compone
 
 import { composeRenderProps, ProgressBar as RACProgressBar } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
-import { tv } from 'tailwind-variants'
 
+import { fillVariants, trackVariants } from '../../styles/track-variants'
 import { Label } from '../label/label'
-import { fillVariants, trackVariants } from '../lib/styles/track-variants'
-
-const progressBarStyles = tv({
-  base: 'flex w-full flex-col',
-})
 
 export interface ProgressBarProps extends RACProgressBarProps {
   /** `error` colors the fill red, for an operation that failed. */
@@ -27,10 +22,10 @@ export function ProgressBar({ intent, label, ref, ...props }: ProgressBarProps) 
   return (
     <RACProgressBar
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge(progressBarStyles(), intent, className))}
+      className={composeRenderProps(props.className, (className) => twMerge('flex w-full flex-col', intent, className))}
       ref={ref}
     >
-      {(renderProps) => (
+      {composeRenderProps(props.children, (children, renderProps) => (
         <>
           {label == null ? null : (
             <div className='flex items-baseline justify-between gap-2'>
@@ -39,7 +34,7 @@ export function ProgressBar({ intent, label, ref, ...props }: ProgressBarProps) 
             </div>
           )}
 
-          {typeof props.children === 'function' ? props.children(renderProps) : props.children}
+          {children}
 
           <div className={trackVariants()}>
             <div
@@ -50,7 +45,7 @@ export function ProgressBar({ intent, label, ref, ...props }: ProgressBarProps) 
             />
           </div>
         </>
-      )}
+      ))}
     </RACProgressBar>
   )
 }

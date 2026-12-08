@@ -10,18 +10,11 @@ export function Kbd(props: KbdProps) {
     <div
       {...props}
       className={twMerge(
-        'w-min min-w-5',
-        'text-center align-text-bottom',
-        'text-xs font-medium whitespace-nowrap',
-        'px-1',
-        'rounded-sm border border-b-2',
-        'border-accent-a4',
-        'bg-current/10 text-current/80',
+        'w-min min-w-5 px-1 text-center align-text-bottom text-xs font-medium whitespace-nowrap',
+        'border-accent-a4 rounded-sm border border-b-2 bg-current/10 text-current/80',
         props.className
       )}
-    >
-      <span className='block'>{props.children}</span>
-    </div>
+    />
   )
 }
 Kbd.displayName = 'Kbd'

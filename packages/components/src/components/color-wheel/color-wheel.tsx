@@ -8,20 +8,8 @@ import {
   ColorWheelTrack as RACColorWheelTrack,
 } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
-import { tv } from 'tailwind-variants'
 
-import { colorThumbStyles } from '../lib/styles/color-thumb'
-
-/** Leaves room for a color area inside the ring at the default size. */
-const DEFAULT_OUTER_RADIUS = 96
-const DEFAULT_INNER_RADIUS = 72
-
-/** Fraction of the inner diameter the child slot fills, leaving it breathing room. */
-const CHILD_SLOT_RATIO = 2 / 3
-
-const wheelStyles = tv({
-  base: ['disabled:opacity-50'],
-})
+import { colorThumbStyles } from '../../styles/color-thumb'
 
 export interface ColorWheelProps extends Omit<RACColorWheelProps, 'children' | 'innerRadius' | 'outerRadius'> {
   /** Rendered centred inside the ring, sized to fit — e.g. a `ColorArea`. */
@@ -46,11 +34,10 @@ export function ColorWheel({
   return (
     <RACColorWheel
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge(wheelStyles(), className))}
+      className={composeRenderProps(props.className, (className) => twMerge('disabled:opacity-50', className))}
       innerRadius={innerRadius}
       outerRadius={outerRadius}
     >
-      {/* The ring's gradient and clip path come from react-aria. */}
       <RACColorWheelTrack />
       <RACColorThumb className={colorThumbStyles()} />
 
@@ -67,3 +54,10 @@ export function ColorWheel({
   )
 }
 ColorWheel.displayName = 'ColorWheel'
+
+/** Leaves room for a color area inside the ring at the default size. */
+const DEFAULT_INNER_RADIUS = 72
+const DEFAULT_OUTER_RADIUS = 96
+
+/** Fraction of the inner diameter the child slot fills, leaving it breathing room. */
+const CHILD_SLOT_RATIO = 2 / 3

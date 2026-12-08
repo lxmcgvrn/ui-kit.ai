@@ -8,25 +8,70 @@ import { tv } from 'tailwind-variants'
 
 import type { ToggleButtonVariant } from '../toggle-button-group/toggle-button-group'
 
-import { getIconSideProps, renderSlot, Slot, type SlotNode } from '../lib/types/slotted-node'
+import { getIconSideProps, renderSlot, Slot, type SlotNode } from '../../lib/types/slotted-node'
 import { ToggleGroupStyleContext } from '../toggle-button-group/toggle-button-group'
+
+export interface ToggleButtonProps extends RACToggleButtonProps {
+  /** `error` colors the button red, for a destructive toggle. */
+  intent?: 'error'
+
+  /** Square, fixed-size button for an icon. Pass `aria-label` when there is no text. */
+  isIcon?: boolean
+
+  ref?: ForwardedRef<HTMLButtonElement>
+
+  /** Decorative node (e.g. an icon) rendered on the left. */
+  slotLeft?: SlotNode
+
+  /** Decorative node (e.g. an icon) rendered on the right. */
+  slotRight?: SlotNode
+
+  /** Visual emphasis. Falls back to the one set on the enclosing group. */
+  variant?: ToggleButtonVariant
+}
+
+/** Turns an option on or off, sitting pressed in for as long as it stays on. */
+export function ToggleButton({ intent, isIcon, ref, slotLeft, slotRight, variant, ...props }: ToggleButtonProps) {
+  const group = use(ToggleGroupStyleContext)
+
+  return (
+    <RACToggleButton
+      {...props}
+      className={composeRenderProps(props.className, (className, renderProps) =>
+        twMerge(
+          toggleButtonStyles({
+            isAttached: group?.isAttached,
+            isIcon,
+            isSelected: renderProps.isSelected,
+            variant: variant ?? group?.variant,
+          }),
+          intent,
+          className
+        )
+      )}
+      {...getIconSideProps({ children: props.children, slotLeft, slotRight })}
+      ref={ref}
+    >
+      {composeRenderProps(props.children, (children) => (
+        <>
+          {renderSlot(slotLeft, { 'data-slot': Slot.LEFT })}
+          {children}
+          {renderSlot(slotRight, { 'data-slot': Slot.RIGHT })}
+        </>
+      ))}
+    </RACToggleButton>
+  )
+}
+ToggleButton.displayName = 'ToggleButton'
 
 /** Matches `Button`, with the resting look reserved for the unselected state. */
 const toggleButtonStyles = tv({
   base: [
-    'rounded-sm',
-    'border',
-    'inline-flex shrink-0 items-center justify-center gap-1.5',
-    'h-(--height-ui-element)',
-    'text-center text-sm font-medium',
-    'cursor-pointer',
-    'transition-colors',
-    'px-4 py-2',
+    'inline-flex h-(--height-ui-element) shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-sm border px-4 py-2',
+    'text-center text-sm font-medium transition-colors',
     // Keeps an icon as far from the side as from the top and bottom.
-    'data-icon-left:pl-2 data-icon-right:pr-2',
-    '[&_svg]:shrink-0 [:where(&)_svg]:size-4',
-    'disabled:cursor-not-allowed',
-    'disabled:opacity-50',
+    'data-icon-left:pl-2 data-icon-right:pr-2 [&_svg]:shrink-0 [:where(&)_svg]:size-4',
+    'disabled:cursor-not-allowed disabled:opacity-50',
   ],
   compoundVariants: [
     {
@@ -82,62 +127,3 @@ const toggleButtonStyles = tv({
     },
   },
 })
-
-export interface ToggleButtonProps extends RACToggleButtonProps {
-  /** `error` colors the button red, for a destructive toggle. */
-  intent?: 'error'
-
-  /** Square, fixed-size button for an icon. Pass `aria-label` when there is no text. */
-  isIcon?: boolean
-
-  ref?: ForwardedRef<HTMLButtonElement>
-
-  /** Decorative node (e.g. an icon) rendered on the left. */
-  slotLeft?: SlotNode
-
-  /** Decorative node (e.g. an icon) rendered on the right. */
-  slotRight?: SlotNode
-
-  /** Visual emphasis. Falls back to the one set on the enclosing group. */
-  variant?: ToggleButtonVariant
-}
-
-/** Turns an option on or off, sitting pressed in for as long as it stays on. */
-export function ToggleButton({ intent, isIcon = false, ref, slotLeft, slotRight, variant, ...props }: ToggleButtonProps) {
-  const group = use(ToggleGroupStyleContext)
-
-  return (
-    <RACToggleButton
-      {...props}
-      className={composeRenderProps(props.className, (className, renderProps) =>
-        twMerge(
-          toggleButtonStyles({
-            isAttached: group?.isAttached ?? false,
-            isIcon,
-            isSelected: renderProps.isSelected,
-            variant: variant ?? group?.variant ?? 'secondary',
-          }),
-          intent,
-          className
-        )
-      )}
-      {...getIconSideProps({ children: props.children, slotLeft, slotRight })}
-      ref={ref}
-    >
-      {composeRenderProps(props.children, (children) => (
-        <>
-          {renderSlot(slotLeft, {
-            'data-slot': Slot.LEFT,
-          })}
-
-          {children}
-
-          {renderSlot(slotRight, {
-            'data-slot': Slot.RIGHT,
-          })}
-        </>
-      ))}
-    </RACToggleButton>
-  )
-}
-ToggleButton.displayName = 'ToggleButton'

@@ -2,8 +2,8 @@ import type { ReactElement } from 'react'
 
 import { twMerge } from 'tailwind-merge'
 
-import { enterExitStyles } from '../lib/styles/transition'
-import { TransitionGroup } from '../lib/transition-group'
+import { TransitionGroup } from '../../lib/transition-group'
+import { enterExitStyles } from '../../styles/transition'
 
 export interface AnimatedIconContainerProps {
   /** The icon on show, or `null` for none. Change it and the swap animates. */
@@ -33,9 +33,6 @@ AnimatedIconContainer.displayName = 'AnimatedIconContainer'
 
 const iconSlotStyles = twMerge('col-start-1 row-start-1', enterExitStyles)
 
-const typeIds = new WeakMap<object, string>()
-let typeCount = 0
-
 /** A swap is a different element type, or the same type under a different key. */
 function getIconKey(icon: ReactElement) {
   return `${getTypeId(icon.type)}:${icon.key ?? ''}`
@@ -51,3 +48,6 @@ function getTypeId(type: ReactElement['type']) {
   }
   return id
 }
+
+const typeIds = new WeakMap<object, string>()
+let typeCount = 0

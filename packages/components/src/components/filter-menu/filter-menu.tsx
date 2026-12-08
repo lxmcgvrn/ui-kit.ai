@@ -17,48 +17,9 @@ import { Menu, MenuItem, MenuTrigger } from '../menu/menu'
 import { Popover } from '../popover/popover'
 import { Tag, TagButton, TagCloseButton } from '../tag/tag'
 
-export interface FilterGroupProps {
-  /** The `FilterGroupItem`s people can pick. */
-  children: ReactNode
-
-  /** Matches the `id` of a filter in the `FilterMenu` value. */
-  id: string
-
-  /** Lets people pick any number of values, or one. Defaults to `multiple`. */
-  selectionMode?: 'multiple' | 'single'
-
-  /** Names the property, e.g. "State". */
-  textValue: string
-}
-
-/** An applied filter. A row matches when it has any of the values. */
-export interface FilterValue {
-  /** The `id` of the `FilterGroup`. */
-  id: string
-
-  /** The `id` of each picked `FilterGroupItem`, in the order people picked them. */
-  values: string[]
-}
-
-/** A property people can filter by. Its children are the values it offers. */
-export const FilterGroup = createBranchComponent<unknown, FilterGroupProps, HTMLElement>('filter-group', renderNothing)
-
-export interface FilterGroupItemProps extends Pick<MenuItemProps, 'description' | 'icon' | 'textValue'> {
-  /** The value's label in the menu. Text children also label the pill. */
-  children: ReactNode
-
-  /** Matches an entry in a filter's `values`. */
-  id: string
-
-  /**
-   * Runs in place of a pick, and closes the menu, e.g. to ask for a custom value.
-   * @remarks Apply the item's `id` yourself, and label it with `textValue`.
-   */
-  onAction?: () => void
-}
-
-/** A value a `FilterGroup` offers. */
-export const FilterGroupItem = createLeafComponent<unknown, FilterGroupItemProps, HTMLElement>('filter-group-item', renderNothing)
+/* -------------------------------------------------------------------------------------------------
+ * Filter menu
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface FilterMenuProps {
   /** The `FilterGroup`s people can filter by. */
@@ -71,20 +32,21 @@ export interface FilterMenuProps {
   value: FilterValue[]
 }
 
-const FilterMenuPropsContext = createContext<null | Omit<FilterMenuProps, 'children'>>(null)
-FilterMenuPropsContext.displayName = 'FilterMenuPropsContext'
-
 /**
  * A pill for each `FilterGroup`, which opens a menu of its values.
  * @remarks Renders no wrapper, so the pills flow into the parent's flex row.
  */
 export function FilterMenu({ children, onChange, value }: FilterMenuProps) {
-  const props = useMemo(() => ({ onChange, value }), [onChange, value])
-
   return (
-    <FilterMenuPropsContext value={props}>
-      <RACCollectionBuilder content={<RACCollection>{children}</RACCollection>}>{renderFilterPills}</RACCollectionBuilder>
-    </FilterMenuPropsContext>
+    <RACCollectionBuilder content={<RACCollection>{children}</RACCollection>}>
+      {(collection: FilterCollection) => (
+        <FilterPills
+          collection={collection}
+          onChange={onChange}
+          value={value}
+        />
+      )}
+    </RACCollectionBuilder>
   )
 }
 FilterMenu.displayName = 'FilterMenu'
@@ -94,14 +56,6 @@ interface FilterCollection {
   [Symbol.iterator]: () => Iterator<FilterNode>
   getChildren: (key: RACKey) => Iterable<FilterNode>
   getItem: (key: RACKey) => FilterNode | null
-}
-
-interface FilterMenuState {
-  collection: FilterCollection
-
-  /** Replaces the filter with the same `id`. Empty `values` removes it. */
-  setFilter: (filter: FilterValue) => void
-  value: FilterValue[]
 }
 
 /** The parts of a React Aria collection node the menu reads. */
@@ -118,19 +72,12 @@ interface FilterNode {
   type: string
 }
 
-const FilterMenuStateContext = createContext<FilterMenuState | null>(null)
-FilterMenuStateContext.displayName = 'FilterMenuStateContext'
-
-interface FilterPillsProps {
+interface FilterPillsProps extends Omit<FilterMenuProps, 'children'> {
   collection: FilterCollection
 }
 
 /** A pill for each group, in the order you write them. */
-function FilterPills({ collection }: FilterPillsProps) {
-  const menuProps = useContext(FilterMenuPropsContext)
-  if (menuProps == null) throw new Error('FilterPills must be inside a FilterMenu.')
-  const { onChange, value } = menuProps
-
+function FilterPills({ collection, onChange, value }: FilterPillsProps) {
   const state = useMemo<FilterMenuState>(() => {
     const setFilter = (next: FilterValue) => {
       const others = value.filter((filter) => filter.id !== next.id)
@@ -154,6 +101,17 @@ function FilterPills({ collection }: FilterPillsProps) {
   )
 }
 FilterPills.displayName = 'FilterPills'
+
+interface FilterMenuState {
+  collection: FilterCollection
+
+  /** Replaces the filter with the same `id`. Empty `values` removes it. */
+  setFilter: (filter: FilterValue) => void
+  value: FilterValue[]
+}
+
+const FilterMenuStateContext = createContext<FilterMenuState | null>(null)
+FilterMenuStateContext.displayName = 'FilterMenuStateContext'
 
 interface FilterPillProps {
   group: FilterNode
@@ -201,6 +159,17 @@ function FilterPill({ group }: FilterPillProps) {
 }
 FilterPill.displayName = 'FilterPill'
 
+function useFilterMenuState() {
+  const state = useContext(FilterMenuStateContext)
+  if (state == null) throw new Error('Filter components must be inside a FilterMenu.')
+  return state
+}
+
+/** The picked labels, in pick order. */
+function describeFilter(collection: FilterCollection, filter: FilterValue) {
+  return filter.values.flatMap((id) => collection.getItem(id)?.textValue ?? []).join(', ')
+}
+
 interface FilterValuesPopoverProps {
   group: FilterNode
 }
@@ -214,7 +183,7 @@ function FilterValuesPopover({ group }: FilterValuesPopoverProps) {
 
   // React Aria keeps earlier picks first, so a new pick adds to the end of the pill.
   const onSelectionChange = (keys: RACSelection) => {
-    const values = [...(keys === 'all' ? items.map(toKey) : keys)].map(String)
+    const values = [...(keys === 'all' ? items.map((item) => item.key) : keys)].map(String)
     const previous = filter?.values ?? []
     const toggled = values.find((value) => !previous.includes(value)) ?? previous.find((value) => !values.includes(value))
     const onAction = toggled == null ? undefined : collection.getItem(toggled)?.props?.onAction
@@ -232,46 +201,73 @@ function FilterValuesPopover({ group }: FilterValuesPopoverProps) {
         selectedKeys={filter?.values ?? []}
         selectionMode={group.props?.selectionMode ?? 'multiple'}
       >
-        {renderFilterOption}
+        {(item) => (
+          <MenuItem
+            description={item.props?.description}
+            icon={item.props?.icon}
+            shouldCloseOnSelect={item.props?.onAction == null ? undefined : true}
+            textValue={item.textValue}
+          >
+            {item.rendered}
+          </MenuItem>
+        )}
       </Menu>
     </Popover>
   )
 }
 FilterValuesPopover.displayName = 'FilterValuesPopover'
 
-/** The picked labels, in pick order. */
-function describeFilter(collection: FilterCollection, filter: FilterValue) {
-  return filter.values.flatMap((id) => collection.getItem(id)?.textValue ?? []).join(', ')
+/* -------------------------------------------------------------------------------------------------
+ * Filter group
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface FilterGroupProps {
+  /** The `FilterGroupItem`s people can pick. */
+  children: ReactNode
+
+  /** Matches the `id` of a filter in the `FilterMenu` value. */
+  id: string
+
+  /** Lets people pick any number of values, or one. Defaults to `multiple`. */
+  selectionMode?: 'multiple' | 'single'
+
+  /** Names the property, e.g. "State". */
+  textValue: string
 }
 
-function renderFilterOption(item: FilterNode) {
-  return (
-    <MenuItem
-      description={item.props?.description}
-      icon={item.props?.icon}
-      shouldCloseOnSelect={item.props?.onAction == null ? undefined : true}
-      textValue={item.textValue}
-    >
-      {item.rendered}
-    </MenuItem>
-  )
+/** A property people can filter by. Its children are the values it offers. */
+export const FilterGroup = createBranchComponent<unknown, FilterGroupProps, HTMLElement>('filter-group', () => null)
+
+/* -------------------------------------------------------------------------------------------------
+ * Filter group item
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface FilterGroupItemProps extends Pick<MenuItemProps, 'description' | 'icon' | 'textValue'> {
+  /** The value's label in the menu. Text children also label the pill. */
+  children: ReactNode
+
+  /** Matches an entry in a filter's `values`. */
+  id: string
+
+  /**
+   * Runs in place of a pick, and closes the menu, e.g. to ask for a custom value.
+   * @remarks Apply the item's `id` yourself, and label it with `textValue`.
+   */
+  onAction?: () => void
 }
 
-function renderFilterPills(collection: FilterCollection) {
-  return <FilterPills collection={collection} />
-}
+/** A value a `FilterGroup` offers. */
+export const FilterGroupItem = createLeafComponent<unknown, FilterGroupItemProps, HTMLElement>('filter-group-item', () => null)
 
-/** `FilterGroup` and `FilterGroupItem` describe the collection, and render nothing. */
-function renderNothing() {
-  return null
-}
+/* -------------------------------------------------------------------------------------------------
+ * Filter value
+ * -----------------------------------------------------------------------------------------------*/
 
-function toKey(node: FilterNode) {
-  return node.key
-}
+/** An applied filter. A row matches when it has any of the values. */
+export interface FilterValue {
+  /** The `id` of the `FilterGroup`. */
+  id: string
 
-function useFilterMenuState() {
-  const state = useContext(FilterMenuStateContext)
-  if (state == null) throw new Error('Filter components must be inside a FilterMenu.')
-  return state
+  /** The `id` of each picked `FilterGroupItem`, in the order people picked them. */
+  values: string[]
 }

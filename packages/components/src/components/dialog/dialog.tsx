@@ -6,14 +6,12 @@ import type {
 } from 'react-aria-components'
 
 import { LucideX } from 'lucide-react'
-import { useContext } from 'react'
 import {
   composeRenderProps,
   Dialog as RACDialog,
   DialogTrigger as RACDialogTrigger,
   Modal as RACModal,
   ModalOverlay as RACModalOverlay,
-  OverlayTriggerStateContext as RACOverlayTriggerStateContext,
 } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
@@ -22,57 +20,36 @@ import { Button } from '../button/button'
 import { Heading } from '../heading/heading'
 import { ScrollArea, type ScrollAreaProps } from '../scroll-area/scroll-area'
 
-const modalOverlayStyles = tv({
-  base: [
-    'fixed inset-0 z-50',
-    'h-dvh w-dvw',
-    'flex items-center justify-center text-center',
-    'bg-black-a4',
-    // transition
-    'ease-out-expo transition-colors duration-750',
-    'entering:bg-transparent',
-    'exiting:bg-transparent',
-    'exiting:pointer-events-none', // keeps content behind interactive during exit
-  ],
-})
+/* -------------------------------------------------------------------------------------------------
+ * Dialog
+ * -----------------------------------------------------------------------------------------------*/
 
-const modalStyles = tv({
-  base: [
-    'group/modal',
-    'h-dvh w-dvw md:h-auto md:max-h-[75dvh] md:w-auto',
-    'flex items-center justify-center',
-    'relative',
-    'forced-colors:bg-[Canvas]',
-    // transition
-    'ease-out-expo transition-[translate,scale,filter] duration-1000',
-    'md:entering:translate-y-2 md:entering:scale-98 md:entering:blur-[4px]',
-    'md:exiting:translate-y-2 md:exiting:scale-98 md:exiting:blur-[4px]',
-    'exiting:pointer-events-none', // keeps content behind interactive during exit
-  ],
-})
+export interface DialogProps extends RACDialogProps {
+  /** Controls the width of the dialog on viewports wider than `md`. */
+  width?: 'lg' | 'md' | 'sm'
+}
+
+/** A dialog is an overlay shown above other content in an application. */
+export function Dialog({ className, width = 'sm', ...props }: DialogProps) {
+  return (
+    <RACDialog
+      {...props}
+      className={dialogStyles({ className, width })}
+    />
+  )
+}
+Dialog.displayName = 'Dialog'
 
 const dialogStyles = tv({
   base: [
-    'group/dialog',
-    'flex flex-col',
-    'md:shadow-2xl',
-    'outline-0',
-    'relative',
-    'text-left',
-    'bg-surface-4',
+    'group/dialog relative flex flex-col text-left outline-0',
+    'bg-surface-4 border-accent-a4 border md:shadow-2xl',
+    'h-dvh max-h-dvh w-full max-w-[100dvw] rounded-none md:h-[unset] md:rounded-lg',
+    '[[data-placement]>&]:p-4',
     // transition
     'ease-out-expo transition-opacity duration-500',
     'group-data-entering/modal:opacity-0',
     'group-data-exiting/modal:opacity-0',
-    // height
-    'h-dvh max-h-dvh md:h-[unset]',
-    'w-full max-w-[100dvw]',
-    // border
-    'rounded-none md:rounded-lg',
-    // `border-none`, not `border-0`: `index.css`'s `.border` wins otherwise.
-    'sm:max-sm:border-none',
-    'border-accent-a4 border',
-    '[[data-placement]>&]:p-4',
   ],
   variants: {
     width: {
@@ -83,35 +60,19 @@ const dialogStyles = tv({
   },
 })
 
-export interface DialogProps extends RACDialogProps {
-  /** Controls the width of the dialog on viewports wider than `md`. */
-  width?: 'lg' | 'md' | 'sm'
-}
-
-/** A dialog is an overlay shown above other content in an application. */
-export function Dialog({ width = 'sm', ...props }: DialogProps) {
-  return (
-    <RACDialog
-      {...props}
-      className={twMerge(dialogStyles({ width }), props.className)}
-    />
-  )
-}
-Dialog.displayName = 'Dialog'
+/* -------------------------------------------------------------------------------------------------
+ * Dialog close button
+ * -----------------------------------------------------------------------------------------------*/
 
 /** A button to close the dialog. */
 export function DialogCloseButton(props: Omit<ComponentProps<typeof Button>, 'aria-label' | 'name' | 'type' | 'variant'>) {
-  const overlayTriggerState = useContext(RACOverlayTriggerStateContext)
   return (
     <Button
       {...props}
       aria-label='Close'
       isIcon
       name='close'
-      onPress={(e) => {
-        props.onPress?.(e)
-        overlayTriggerState?.close()
-      }}
+      slot='close'
       type='button'
       variant='tertiary'
     >
@@ -121,18 +82,18 @@ export function DialogCloseButton(props: Omit<ComponentProps<typeof Button>, 'ar
 }
 DialogCloseButton.displayName = 'DialogCloseButton'
 
+/* -------------------------------------------------------------------------------------------------
+ * Dialog content
+ * -----------------------------------------------------------------------------------------------*/
+
 /** Wrapper to render scrollable content within the dialog. */
 export function DialogContent(props: ScrollAreaProps) {
   return (
     <ScrollArea
       {...props}
       className={twMerge(
-        'text-base',
-        'shrink grow',
-        // padding
-        'p-4',
-        'group-has-data-[dialog-footer]/dialog:pb-2',
-        'group-has-data-[dialog-header]/dialog:pt-2',
+        'shrink grow p-4 text-base',
+        'group-has-data-[dialog-footer]/dialog:pb-2 group-has-data-[dialog-header]/dialog:pt-2',
         props.className
       )}
       data-dialog-content
@@ -141,26 +102,29 @@ export function DialogContent(props: ScrollAreaProps) {
 }
 DialogContent.displayName = 'DialogContent'
 
+/* -------------------------------------------------------------------------------------------------
+ * Dialog footer
+ * -----------------------------------------------------------------------------------------------*/
+
 /** Wrapper to pin content to the bottom of the dialog. */
-export function DialogFooter({ children, ...props }: HTMLProps<HTMLElement>) {
+export function DialogFooter(props: HTMLProps<HTMLElement>) {
   return (
     <footer
       {...props}
       className={twMerge(
-        'min-h-10',
-        'flex shrink-0 items-center justify-between gap-2',
-        // padding
-        'p-4',
+        'flex min-h-10 shrink-0 items-center justify-between gap-2 p-4',
         'group-has-data-[dialog-content]/dialog:pt-2',
         props.className
       )}
       data-dialog-footer
-    >
-      {children}
-    </footer>
+    />
   )
 }
 DialogFooter.displayName = 'DialogFooter'
+
+/* -------------------------------------------------------------------------------------------------
+ * Dialog header
+ * -----------------------------------------------------------------------------------------------*/
 
 /** Wrapper to render the dialog header. */
 export function DialogHeader(props: HTMLProps<HTMLElement>) {
@@ -168,9 +132,7 @@ export function DialogHeader(props: HTMLProps<HTMLElement>) {
     <header
       {...props}
       className={twMerge(
-        'flex shrink-0 items-center justify-between gap-4',
-        // padding
-        'p-4',
+        'flex shrink-0 items-center justify-between gap-4 p-4',
         'group-has-data-[dialog-content]/dialog:pb-2',
         props.className
       )}
@@ -180,22 +142,28 @@ export function DialogHeader(props: HTMLProps<HTMLElement>) {
 }
 DialogHeader.displayName = 'DialogHeader'
 
+/* -------------------------------------------------------------------------------------------------
+ * Dialog title
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface DialogTitleProps extends Omit<ComponentProps<typeof Heading>, 'level' | 'slot'> {}
 
 /** A {@link Heading} in the `title` slot, labelling the dialog. */
-export function DialogTitle({ children, ...props }: DialogTitleProps) {
+export function DialogTitle(props: DialogTitleProps) {
   return (
     <Heading
       {...props}
       className={twMerge('mb-0 truncate text-base', props.className)}
       level={3}
       slot='title'
-    >
-      {children}
-    </Heading>
+    />
   )
 }
 DialogTitle.displayName = 'DialogTitle'
+
+/* -------------------------------------------------------------------------------------------------
+ * Dialog trigger
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface DialogTriggerProps extends RACDialogTriggerProps {}
 
@@ -205,6 +173,10 @@ export function DialogTrigger(props: DialogTriggerProps) {
 }
 DialogTrigger.displayName = 'DialogTrigger'
 
+/* -------------------------------------------------------------------------------------------------
+ * Dialog modal
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface DialogModalProps extends RACModalOverlayProps {}
 
 /** DialogModal renders the modal container for Dialog. */
@@ -212,12 +184,28 @@ export function DialogModal({ isDismissable = true, ...props }: DialogModalProps
   return (
     <RACModal
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge(modalStyles(), className))}
+      className={composeRenderProps(props.className, (className) => modalStyles({ className }))}
       isDismissable={isDismissable}
     />
   )
 }
 DialogModal.displayName = 'DialogModal'
+
+const modalStyles = tv({
+  base: [
+    'group/modal relative flex items-center justify-center forced-colors:bg-[Canvas]',
+    'h-dvh w-dvw md:h-auto md:max-h-[75dvh] md:w-auto',
+    // transition
+    'ease-out-expo transition-[translate,scale,filter] duration-1000',
+    'md:entering:translate-y-2 md:entering:scale-98 md:entering:blur-[4px]',
+    'md:exiting:translate-y-2 md:exiting:scale-98 md:exiting:blur-[4px]',
+    'exiting:pointer-events-none', // keeps content behind interactive during exit
+  ],
+})
+
+/* -------------------------------------------------------------------------------------------------
+ * Dialog modal overlay
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface DialogModalOverlayProps extends RACModalOverlayProps {}
 
@@ -226,9 +214,21 @@ export function DialogModalOverlay({ isDismissable = true, ...props }: DialogMod
   return (
     <RACModalOverlay
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge(modalOverlayStyles(), className))}
+      className={composeRenderProps(props.className, (className) => modalOverlayStyles({ className }))}
       isDismissable={isDismissable}
     />
   )
 }
 DialogModalOverlay.displayName = 'DialogModalOverlay'
+
+const modalOverlayStyles = tv({
+  base: [
+    'fixed inset-0 z-50 flex h-dvh w-dvw items-center justify-center text-center',
+    'bg-black-a4',
+    // transition
+    'ease-out-expo transition-colors duration-750',
+    'entering:bg-transparent',
+    'exiting:bg-transparent',
+    'exiting:pointer-events-none', // keeps content behind interactive during exit
+  ],
+})

@@ -17,61 +17,9 @@ import { FieldButton } from '../field-button/field-button'
 import { FieldGroup } from '../field-group/field-group'
 import { Input } from '../input/input'
 
-export interface ComboBoxButtonProps extends Omit<ComponentProps<typeof FieldButton>, 'children' | 'isDisabled' | 'onPress'> {}
-
-/** Opens the ComboBox popover. ComboBox sets `onPress` and `isDisabled` for you. */
-export function ComboBoxButton(props: ComboBoxButtonProps) {
-  const state = useContext(RACComboBoxStateContext)
-
-  return (
-    <FieldButton {...props}>
-      <AnimatedIconContainer>
-        {state?.isOpen === true ? <LucideChevronUp aria-hidden /> : <LucideChevronDown aria-hidden />}
-      </AnimatedIconContainer>
-    </FieldButton>
-  )
-}
-ComboBoxButton.displayName = 'ComboBoxButton'
-
-export interface ComboBoxFieldGroupProps extends ComponentProps<typeof FieldGroup> {}
-
-/** Wraps the ComboBox input and its buttons; measured to size the popover. */
-export function ComboBoxFieldGroup(props: ComboBoxFieldGroupProps) {
-  return <FieldGroup {...props} />
-}
-ComboBoxFieldGroup.displayName = 'ComboBoxFieldGroup'
-
-export interface ComboBoxInputProps extends ComponentProps<typeof Input> {
-  ref?: ForwardedRef<HTMLInputElement>
-}
-
-/** The props {@link ComboBoxInput} reads off the selected `ListBoxItem`. */
-interface SelectedItemProps {
-  icon?: ComboBoxInputProps['icon']
-}
-
-/** Text input for a ComboBox; toggles the popover on click. */
-export const ComboBoxInput = ({ ref, ...props }: ComboBoxInputProps) => {
-  const state = useContext(RACComboBoxStateContext)
-
-  const selected = state?.selectedItems[0]
-  const selectedProps = selected?.props as SelectedItemProps | undefined
-
-  return (
-    <Input
-      {...props}
-      defaultValue={selected?.textValue ?? props.defaultValue}
-      icon={selectedProps?.icon ?? props.icon}
-      onClick={(e) => {
-        state?.toggle(null, 'focus')
-        props.onClick?.(e)
-      }}
-      placeholder={selected?.textValue ?? props.placeholder ?? ''}
-      ref={ref}
-    />
-  )
-}
-ComboBoxInput.displayName = 'ComboBoxInput'
+/* -------------------------------------------------------------------------------------------------
+ * Combo box
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface ComboBoxProps<T extends object = object> extends RACComboBoxProps<T> {
   ref?: ForwardedRef<HTMLDivElement>
@@ -127,3 +75,63 @@ function useComboBoxButtons() {
     }
   }, [isEmpty, state, trigger])
 }
+
+/* -------------------------------------------------------------------------------------------------
+ * Combo box field group
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface ComboBoxFieldGroupProps extends ComponentProps<typeof FieldGroup> {}
+
+/** Wraps the ComboBox input and its buttons; measured to size the popover. */
+export function ComboBoxFieldGroup(props: ComboBoxFieldGroupProps) {
+  return <FieldGroup {...props} />
+}
+ComboBoxFieldGroup.displayName = 'ComboBoxFieldGroup'
+
+/* -------------------------------------------------------------------------------------------------
+ * Combo box input
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface ComboBoxInputProps extends ComponentProps<typeof Input> {}
+
+/** Text input for a ComboBox; toggles the popover on click. */
+export function ComboBoxInput(props: ComboBoxInputProps) {
+  const state = useContext(RACComboBoxStateContext)
+  const selected = state?.selectedItems[0]
+  // `ListBoxItem` passes its `icon` on to the collection node.
+  const selectedProps = selected?.props as undefined | { icon?: ComboBoxInputProps['icon'] }
+
+  return (
+    <Input
+      {...props}
+      defaultValue={selected?.textValue ?? props.defaultValue}
+      icon={selectedProps?.icon ?? props.icon}
+      onClick={(e) => {
+        state?.toggle(null, 'focus')
+        props.onClick?.(e)
+      }}
+      placeholder={selected?.textValue ?? props.placeholder ?? ''}
+    />
+  )
+}
+ComboBoxInput.displayName = 'ComboBoxInput'
+
+/* -------------------------------------------------------------------------------------------------
+ * Combo box button
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface ComboBoxButtonProps extends Omit<ComponentProps<typeof FieldButton>, 'children' | 'isDisabled' | 'onPress'> {}
+
+/** Opens the ComboBox popover. ComboBox sets `onPress` and `isDisabled` for you. */
+export function ComboBoxButton(props: ComboBoxButtonProps) {
+  const state = useContext(RACComboBoxStateContext)
+
+  return (
+    <FieldButton {...props}>
+      <AnimatedIconContainer>
+        {state?.isOpen === true ? <LucideChevronUp aria-hidden /> : <LucideChevronDown aria-hidden />}
+      </AnimatedIconContainer>
+    </FieldButton>
+  )
+}
+ComboBoxButton.displayName = 'ComboBoxButton'

@@ -7,6 +7,10 @@ import { tv } from 'tailwind-variants'
 import { Description } from '../description/description'
 import { Label } from '../label/label'
 
+/* -------------------------------------------------------------------------------------------------
+ * Checkbox
+ * -----------------------------------------------------------------------------------------------*/
+
 export type CheckboxProps = Omit<RACCheckboxFieldProps, 'children' | 'className' | 'render' | 'style'> &
   Pick<RACCheckboxButtonProps, 'className' | 'onHoverChange' | 'onHoverEnd' | 'onHoverStart' | 'render' | 'style'> &
   (
@@ -21,55 +25,6 @@ export type CheckboxProps = Omit<RACCheckboxFieldProps, 'children' | 'className'
         textPosition?: never
       }
   )
-
-const checkboxFieldStyles = tv({
-  base: ['[[role=group]_&]:mb-1', '[[role=group]_&]:last-of-type:mb-2'],
-})
-
-const checkboxContainerStyles = tv({
-  base: [
-    'flex gap-3',
-    'items-center',
-    '-mx-1 px-1',
-    'rounded-sm',
-    'group',
-    'hover:cursor-pointer disabled:cursor-not-allowed',
-    'invalid:error',
-  ],
-})
-
-const boxStyles = tv({
-  base: [
-    'group/box',
-    'bg-tint-1',
-    'border-accent-a5 border',
-    'size-4',
-    'transition-colors',
-    'flex flex-shrink-0 items-center justify-center',
-    'rounded-sm',
-    // disabled
-    'data-disabled:opacity-50',
-    // hover
-    'data-hovered:bg-tint-2',
-    'data-hovered:border-accent-a6',
-    // checked, either way
-    'data-selected:solid',
-    'data-indeterminate:solid',
-  ],
-})
-
-const iconStyles = tv({
-  base: [
-    'size-3',
-    'transition-colors',
-    'stroke-transparent',
-    // hover
-    'group-data-hovered/box:stroke-accent-11',
-    'group-hover/row:stroke-accent-11',
-    'group-data-selected/box:stroke-accent-1',
-    'group-data-indeterminate/box:stroke-accent-1',
-  ],
-})
 
 /** Marks an individual item as selected. */
 export function Checkbox({
@@ -90,12 +45,7 @@ export function Checkbox({
       className={checkboxFieldStyles()}
     >
       <RACCheckboxButton
-        className={composeRenderProps(className, (className, renderProps) =>
-          checkboxContainerStyles({
-            ...renderProps,
-            className,
-          })
-        )}
+        className={composeRenderProps(className, (className) => checkboxContainerStyles({ className }))}
         onHoverChange={onHoverChange}
         onHoverEnd={onHoverEnd}
         onHoverStart={onHoverStart}
@@ -132,6 +82,28 @@ export function Checkbox({
 }
 Checkbox.displayName = 'Checkbox'
 
+const checkboxFieldStyles = tv({
+  base: ['[[role=group]_&]:mb-1', '[[role=group]_&]:last-of-type:mb-2'],
+})
+
+const checkboxContainerStyles = tv({
+  base: ['group -mx-1 flex items-center gap-3 rounded-sm px-1', 'hover:cursor-pointer disabled:cursor-not-allowed', 'invalid:error'],
+})
+
+function CheckboxLabel({ description, label }: { description?: string; label: string }) {
+  return (
+    <div>
+      <Label className='text-accent-12 mb-0 flex items-center gap-1'>{label}</Label>
+      {description != null ? <Description className='last:mt-0'>{description}</Description> : null}
+    </div>
+  )
+}
+CheckboxLabel.displayName = 'CheckboxLabel'
+
+/* -------------------------------------------------------------------------------------------------
+ * Checkbox indicator
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface CheckboxIndicatorProps {
   className?: string
   isDisabled?: boolean
@@ -163,12 +135,20 @@ export function CheckboxIndicator({
 }
 CheckboxIndicator.displayName = 'CheckboxIndicator'
 
-function CheckboxLabel({ description, label }: { description?: string; label: string }) {
-  return (
-    <div>
-      <Label className='text-accent-12 mb-0 flex items-center gap-1'>{label}</Label>
-      {description != null ? <Description className='!mt-0'>{description}</Description> : null}
-    </div>
-  )
-}
-CheckboxLabel.displayName = 'CheckboxLabel'
+const boxStyles = tv({
+  base: [
+    'group/box flex size-4 flex-shrink-0 items-center justify-center rounded-sm',
+    'bg-tint-1 border-accent-a5 border transition-colors',
+    'data-hovered:bg-tint-2 data-hovered:border-accent-a6',
+    'data-selected:solid data-indeterminate:solid',
+    'data-disabled:opacity-50',
+  ],
+})
+
+const iconStyles = tv({
+  base: [
+    'size-3 stroke-transparent transition-colors',
+    'group-data-hovered/box:stroke-accent-11 group-hover/row:stroke-accent-11',
+    'group-data-selected/box:stroke-accent-1 group-data-indeterminate/box:stroke-accent-1',
+  ],
+})

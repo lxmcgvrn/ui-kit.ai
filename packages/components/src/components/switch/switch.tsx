@@ -26,44 +26,6 @@ export type SwitchProps = Omit<
       }
   )
 
-const switchContainerStyles = tv({
-  base: ['flex gap-3', 'items-center', '-mx-1 px-1', 'rounded-sm', 'group', 'hover:cursor-pointer disabled:cursor-not-allowed'],
-  variants: {
-    isInvalid: {
-      true: 'error',
-    },
-  },
-})
-
-const trackStyles = tv({
-  base: [
-    'bg-tint-1',
-    'h-4 w-7',
-    'px-0.5',
-    'transition-colors',
-    'flex flex-shrink-0 items-center',
-    'rounded-full',
-    // disabled
-    'group-disabled:opacity-50',
-    // checked
-    'group-selected:solid',
-  ],
-})
-
-const thumbStyles = tv({
-  base: [
-    'size-3',
-    'rounded-full',
-    'ease-out-expo transition-transform duration-500',
-    'bg-accent-11',
-    // hover
-    'group-hover:bg-accent-12',
-    // checked
-    'group-selected:translate-x-3',
-    'group-selected:bg-accent-1',
-  ],
-})
-
 /** Toggles a single value on or off. */
 export function Switch({
   className,
@@ -81,13 +43,7 @@ export function Switch({
   return (
     <RACSwitchField {...props}>
       <RACSwitchButton
-        className={composeRenderProps(className, (className, renderProps) =>
-          switchContainerStyles({
-            ...renderProps,
-            className,
-            isInvalid,
-          })
-        )}
+        className={composeRenderProps(className, (className) => switchContainerStyles({ className, isInvalid }))}
         onHoverChange={onHoverChange}
         onHoverEnd={onHoverEnd}
         onHoverStart={onHoverStart}
@@ -117,11 +73,38 @@ export function Switch({
 }
 Switch.displayName = 'Switch'
 
+const switchContainerStyles = tv({
+  base: ['group -mx-1 flex items-center gap-3 rounded-sm px-1', 'hover:cursor-pointer disabled:cursor-not-allowed'],
+  variants: {
+    isInvalid: {
+      true: 'error',
+    },
+  },
+})
+
+const trackStyles = tv({
+  base: [
+    'flex h-4 w-7 flex-shrink-0 items-center rounded-full px-0.5',
+    'bg-tint-1 transition-colors',
+    'group-selected:solid',
+    'group-disabled:opacity-50',
+  ],
+})
+
+const thumbStyles = tv({
+  base: [
+    'bg-accent-11 size-3 rounded-full',
+    'ease-out-expo transition-transform duration-500',
+    'group-hover:bg-accent-12',
+    'group-selected:bg-accent-1 group-selected:translate-x-3',
+  ],
+})
+
 function SwitchLabel({ description, label }: { description?: string; label: string }) {
   return (
     <div>
       <Label className='text-accent-12 mb-0 flex items-center gap-1'>{label}</Label>
-      {description != null ? <Description className='!mt-0'>{description}</Description> : null}
+      {description != null ? <Description className='last:mt-0'>{description}</Description> : null}
     </div>
   )
 }

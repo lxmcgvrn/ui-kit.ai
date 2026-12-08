@@ -17,51 +17,11 @@ import {
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
-import { collectionRowButtonStyles } from '../lib/styles/collection-row'
+import { collectionRowButtonStyles } from '../../styles/collection-row'
 
-/** The row, which tints on hover and as the current page. */
-const navigationTreeItemStyles = tv({
-  base: [
-    'group/nav-item',
-    'flex h-7 items-center',
-    'rounded-md',
-    'text-accent-11 font-medium',
-    'cursor-default select-none',
-    '-outline-offset-2',
-    'transition-colors',
-    'forced-color-adjust-none',
-    // hover
-    'hover:bg-tint-1',
-    // pressed
-    'pressed:bg-tint-2',
-    // disabled
-    'disabled:text-neutral-10',
-  ],
-  defaultVariants: {
-    variant: 'item',
-  },
-  variants: {
-    variant: {
-      // Folds a group of items under a small label, and parts it from the rows above.
-      category: ['text-neutral-10 text-xs', 'not-first:mt-4'],
-      item: [
-        'text-sm',
-        'data-current:bg-tint-2 data-current:text-accent-12',
-        // A folded parent stands in for the current page it hides.
-        'data-[current-ancestor]:not-expanded:text-accent-12',
-      ],
-    },
-  },
-})
-
-/** Fills the row, so the whole row navigates or folds. Indents per level. */
-const navigationTreeLinkStyles = tv({
-  base: [
-    'flex h-full min-w-0 flex-1 items-center gap-2',
-    'ps-[calc(--spacing(2)+var(--navigation-tree-indent,0)*--spacing(6))] pe-2',
-    'cursor-default outline-none',
-  ],
-})
+/* -------------------------------------------------------------------------------------------------
+ * Navigation tree
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface NavigationTreeProps<T extends object = object> extends RACNavigationTreeProps<T> {}
 
@@ -78,6 +38,10 @@ export function NavigationTree<T extends object>({ className, ...props }: Naviga
   )
 }
 NavigationTree.displayName = 'NavigationTree'
+
+/* -------------------------------------------------------------------------------------------------
+ * Navigation tree item
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface NavigationTreeItemProps<T extends object = object> extends Omit<RACNavigationTreeItemProps<T>, 'children' | 'textValue'> {
   /** Nested `NavigationTreeItem`s, which fold under this one. */
@@ -124,20 +88,20 @@ export function NavigationTreeItem<T extends object>({
         {({ hasChildItems }) => (
           <>
             <RACLink className={navigationTreeLinkStyles()}>
-              {icon == null ? null : <span className='flex size-4 shrink-0 items-center justify-center [&_svg]:size-4'>{icon}</span>}
+              {icon != null && <span className='flex size-4 shrink-0 items-center justify-center [&_svg]:size-4'>{icon}</span>}
               <span className='truncate'>{title}</span>
               {/* Without a link of its own, the row folds, so the chevron sits by the title. */}
-              {hasChildItems && !hasLink ? <NavigationTreeChevron /> : null}
-              {slotRight == null ? null : <span className='text-accent-11 ms-auto text-xs tabular-nums'>{slotRight}</span>}
+              {hasChildItems && !hasLink && <NavigationTreeChevron />}
+              {slotRight != null && <span className='text-accent-11 ms-auto text-xs tabular-nums'>{slotRight}</span>}
             </RACLink>
-            {hasChildItems && hasLink ? (
+            {hasChildItems && hasLink && (
               <RACButton
                 className={twMerge(collectionRowButtonStyles(), 'me-1.5')}
                 slot='chevron'
               >
                 <NavigationTreeChevron />
               </RACButton>
-            ) : null}
+            )}
           </>
         )}
       </RACNavigationTreeItemContent>
@@ -146,6 +110,36 @@ export function NavigationTreeItem<T extends object>({
   )
 }
 NavigationTreeItem.displayName = 'NavigationTreeItem'
+
+/** The row, which tints on hover and as the current page. */
+const navigationTreeItemStyles = tv({
+  base: [
+    'group/nav-item flex h-7 items-center rounded-md -outline-offset-2',
+    'text-accent-11 cursor-default font-medium forced-color-adjust-none select-none',
+    'hover:bg-tint-1 pressed:bg-tint-2 disabled:text-neutral-10 transition-colors',
+  ],
+  variants: {
+    variant: {
+      // Folds a group of items under a small label, and parts it from the rows above.
+      category: ['text-neutral-10 text-xs', 'not-first:mt-4'],
+      item: [
+        'text-sm',
+        'data-current:bg-tint-2 data-current:text-accent-12',
+        // A folded parent stands in for the current page it hides.
+        'data-[current-ancestor]:not-expanded:text-accent-12',
+      ],
+    },
+  },
+})
+
+/** Fills the row, so the whole row navigates or folds. Indents per level. */
+const navigationTreeLinkStyles = tv({
+  base: [
+    'flex h-full min-w-0 flex-1 items-center gap-2',
+    'ps-[calc(--spacing(2)+var(--navigation-tree-indent,0)*--spacing(6))] pe-2',
+    'cursor-default outline-none',
+  ],
+})
 
 function NavigationTreeChevron() {
   return (

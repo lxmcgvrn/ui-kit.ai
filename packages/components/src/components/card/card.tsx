@@ -3,8 +3,12 @@ import type { ComponentProps, HTMLProps } from 'react'
 import { composeRenderProps, Link as RACLink } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
+import { cardStyles } from '../../styles/card'
 import { Heading } from '../heading/heading'
-import { cardStyles } from '../lib/styles/card'
+
+/* -------------------------------------------------------------------------------------------------
+ * Card
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface CardProps extends HTMLProps<HTMLElement> {}
 
@@ -19,25 +23,33 @@ export function Card(props: CardProps) {
 }
 Card.displayName = 'Card'
 
+/* -------------------------------------------------------------------------------------------------
+ * Card link
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface CardLinkProps extends ComponentProps<typeof RACLink> {}
 
-/** A Card is a container that groups and organizes content in a consistent manner. */
+/** A {@link Card} that navigates to another page when pressed. */
 export function CardLink(props: CardLinkProps) {
   return (
     <RACLink
       {...props}
       className={composeRenderProps(props.className, (className) =>
-        twMerge(cardStyles(), 'transition-[border-color,box-shadow]', 'hover:border-accent-a5 hover:shadow-md', className)
+        twMerge(cardStyles(), 'hover:border-accent-a5 transition-[border-color,box-shadow] hover:shadow-md', className)
       )}
     />
   )
 }
 CardLink.displayName = 'CardLink'
 
+/* -------------------------------------------------------------------------------------------------
+ * Card header
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface CardHeaderProps extends HTMLProps<HTMLElement> {}
 
 /** A CardHeader is a container for the title of the card. */
-export const CardHeader = (props: CardHeaderProps) => {
+export function CardHeader(props: CardHeaderProps) {
   return (
     <header
       {...props}
@@ -48,38 +60,46 @@ export const CardHeader = (props: CardHeaderProps) => {
 }
 CardHeader.displayName = 'CardHeader'
 
+/* -------------------------------------------------------------------------------------------------
+ * Card title
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface CardTitleProps extends Omit<ComponentProps<typeof Heading>, 'level' | 'slot'> {}
 
 /** A heading element that displays the card's title. */
-export function CardTitle({ children, ...props }: CardTitleProps) {
+export function CardTitle(props: CardTitleProps) {
   return (
     <Heading
       {...props}
       className={twMerge('mb-0 truncate text-base', props.className)}
       level={3}
       slot='title'
-    >
-      {children}
-    </Heading>
+    />
   )
 }
 CardTitle.displayName = 'CardTitle'
 
-export interface CardDescriptionProps extends Omit<ComponentProps<'span'>, 'level' | 'slot'> {}
+/* -------------------------------------------------------------------------------------------------
+ * Card description
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface CardDescriptionProps extends Omit<ComponentProps<'span'>, 'slot'> {}
 
 /** A CardDescription is an element used to add extra context to a card. */
-export function CardDescription({ children, ...props }: CardDescriptionProps) {
+export function CardDescription(props: CardDescriptionProps) {
   return (
     <span
       {...props}
-      className={twMerge('text-accent-11 mb-0 truncate text-base', props.className)}
+      className={twMerge('text-accent-11 truncate text-base', props.className)}
       slot='description'
-    >
-      {children}
-    </span>
+    />
   )
 }
 CardDescription.displayName = 'CardDescription'
+
+/* -------------------------------------------------------------------------------------------------
+ * Card body
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface CardBodyProps extends HTMLProps<HTMLDivElement> {}
 
@@ -93,6 +113,10 @@ export function CardBody(props: CardBodyProps) {
   )
 }
 CardBody.displayName = 'CardBody'
+
+/* -------------------------------------------------------------------------------------------------
+ * Card footer
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface CardFooterProps extends HTMLProps<HTMLElement> {}
 

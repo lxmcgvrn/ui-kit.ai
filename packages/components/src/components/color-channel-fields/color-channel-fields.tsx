@@ -1,21 +1,10 @@
-import type { ComponentProps } from 'react'
-import type { ColorSpace as RACColorSpace } from 'react-aria-components'
+import type { ColorChannel as RACColorChannel, ColorSpace as RACColorSpace } from 'react-aria-components'
 
 import { twMerge } from 'tailwind-merge'
 
 import { ColorField } from '../color-field/color-field'
 import { Input } from '../input/input'
 import { Label } from '../label/label'
-
-/** Not re-exported by react-aria-components — pulled off the field it types. */
-type ColorChannel = NonNullable<ComponentProps<typeof ColorField>['channel']>
-
-/** The channels a color space spells out, left to right. */
-const SPACE_CHANNELS: Record<RACColorSpace, readonly ColorChannel[]> = {
-  hsb: ['hue', 'saturation', 'brightness'],
-  hsl: ['hue', 'saturation', 'lightness'],
-  rgb: ['red', 'green', 'blue'],
-}
 
 export interface ColorChannelFieldsProps {
   /** Classes for the row the fields sit in. */
@@ -49,3 +38,10 @@ export function ColorChannelFields({ className, colorSpace }: ColorChannelFields
   )
 }
 ColorChannelFields.displayName = 'ColorChannelFields'
+
+/** The channels a color space spells out, left to right. */
+const SPACE_CHANNELS: Record<RACColorSpace, readonly RACColorChannel[]> = {
+  hsb: ['hue', 'saturation', 'brightness'],
+  hsl: ['hue', 'saturation', 'lightness'],
+  rgb: ['red', 'green', 'blue'],
+}

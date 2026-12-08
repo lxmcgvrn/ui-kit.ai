@@ -7,26 +7,9 @@ import {
   SliderTrack as RACSliderTrack,
 } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
-import { tv } from 'tailwind-variants'
 
-import { checkerboard } from '../lib/styles/checkerboard'
-import { colorThumbStyles } from '../lib/styles/color-thumb'
-
-/** Coarse enough to stay quiet under the track's own gradient. */
-const CHECK_SIZE = '16px'
-
-const sliderStyles = tv({
-  base: ['w-full'],
-})
-
-const trackStyles = tv({
-  base: ['relative', 'w-full', 'h-6', 'rounded-sm'],
-})
-
-/** Lays a checkerboard under the track's gradient, so transparency shows. */
-const checkeredTrackStyle: RACSliderTrackProps['style'] = ({ defaultStyle }) => ({
-  background: `${String(defaultStyle.background)}, ${checkerboard(CHECK_SIZE)}`,
-})
+import { checkerboard } from '../../styles/checkerboard'
+import { colorThumbStyles } from '../../styles/color-thumb'
 
 export interface ColorSliderProps extends RACColorSliderProps {
   /** Rendered above the track — typically a `Label` or `SliderOutput`. */
@@ -38,20 +21,28 @@ export function ColorSlider(props: ColorSliderProps) {
   return (
     <RACColorSlider
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge(sliderStyles(), className))}
+      className={composeRenderProps(props.className, (className) => twMerge('w-full', className))}
     >
-      {(renderProps) => (
+      {composeRenderProps(props.children, (children) => (
         <>
-          {typeof props.children === 'function' ? props.children(renderProps) : props.children}
+          {children}
           <RACSliderTrack
-            className={trackStyles()}
+            className='relative h-6 w-full rounded-sm'
             style={checkeredTrackStyle}
           >
             <RACColorThumb className={colorThumbStyles({ className: 'inset-y-1/2' })} />
           </RACSliderTrack>
         </>
-      )}
+      ))}
     </RACColorSlider>
   )
 }
 ColorSlider.displayName = 'ColorSlider'
+
+/** Lays a checkerboard under the track's gradient, so transparency shows. */
+const checkeredTrackStyle: RACSliderTrackProps['style'] = ({ defaultStyle }) => ({
+  background: `${String(defaultStyle.background)}, ${checkerboard(CHECK_SIZE)}`,
+})
+
+/** Coarse enough to stay quiet under the track's own gradient. */
+const CHECK_SIZE = '16px'

@@ -2,12 +2,12 @@ import { tv } from 'tailwind-variants'
 
 /** The groove a `ProgressBar` or `Meter` fill runs in. */
 export const trackVariants = tv({
-  base: ['h-2 w-full', 'rounded-full', 'border-accent-a4 border', 'bg-tint-1', 'overflow-hidden'],
+  base: 'border-accent-a4 bg-tint-1 h-2 w-full overflow-hidden rounded-full border',
 })
 
 /** The filled part of a track. The caller sizes it, in percent. */
 export const fillVariants = tv({
-  base: ['h-full', 'rounded-full', 'bg-accent-12'],
+  base: 'bg-accent-12 h-full rounded-full',
   defaultVariants: {
     isIndeterminate: false,
   },

@@ -1,4 +1,4 @@
-import { useController, useFormContext } from 'react-hook-form'
+import { useController } from 'react-hook-form'
 
 import type { SwitchProps } from '../../components/switch/switch'
 
@@ -13,29 +13,26 @@ export type FormSwitchProps = {
 export function FormSwitch(props: FormSwitchProps) {
   if (props.name == null) throw new Error('FormSwitch requires a name prop')
 
-  const { control } = useFormContext()
-
-  const { field, fieldState } = useController({
-    control,
+  const {
+    field: { disabled, name, onBlur, onChange, ...field },
+    fieldState: { invalid },
+  } = useController({
     defaultValue: props.isSelected ?? props.defaultSelected ?? false,
+    disabled: props.isDisabled,
     name: props.name,
   })
-
-  const { disabled: isDisabled, name, onBlur, onChange } = field
-  const { invalid } = fieldState
-  const isSelected = field.value === true
 
   return (
     <Switch
       {...props}
-      isDisabled={isDisabled}
+      isDisabled={disabled}
       isInvalid={invalid}
-      isSelected={isSelected}
+      isSelected={field.value === true}
       name={name}
       onBlur={onBlur}
-      onChange={(v) => {
-        onChange(v)
-        props.onChange?.(v)
+      onChange={(isSelected) => {
+        onChange(isSelected)
+        props.onChange?.(isSelected)
       }}
     />
   )

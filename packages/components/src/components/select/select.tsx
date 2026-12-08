@@ -1,9 +1,5 @@
 import type { ForwardedRef, ReactNode } from 'react'
-import type {
-  ButtonProps as RACButtonProps,
-  SelectProps as RACSelectProps,
-  SelectRenderProps as RACSelectRenderProps,
-} from 'react-aria-components'
+import type { ButtonProps as RACButtonProps, SelectProps as RACSelectProps } from 'react-aria-components'
 
 import { LucideChevronDown, LucideChevronUp } from 'lucide-react'
 import { useContext, useMemo } from 'react'
@@ -19,21 +15,13 @@ import {
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
+import { renderSlot, type SlotNode } from '../../lib/types/slotted-node'
+import { fieldVariants } from '../../styles/field-variants'
 import { AnimatedIconContainer } from '../animated-icon-container/animated-icon-container'
-import { fieldVariants } from '../lib/styles/field-variants'
-import { renderSlot, type SlotNode } from '../lib/types/slotted-node'
 
-const selectButtonStyles = tv({
-  base: [
-    'flex items-center gap-1.5',
-    'py-2 pr-2.5 pl-3',
-    '[&:has([data-slot=slot-left])]:pl-2',
-    '[&:has([data-slot=slot-right])]:pr-2',
-    'text-sm',
-    'w-full cursor-pointer text-start',
-  ],
-  extend: fieldVariants,
-})
+/* -------------------------------------------------------------------------------------------------
+ * Select
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface SelectProps<T extends object = object> extends RACSelectProps<T> {
   ref?: ForwardedRef<HTMLDivElement>
@@ -50,61 +38,13 @@ export function Select<T extends object>({ children, ref, ...props }: SelectProp
       className={composeRenderProps(props.className, (className) => twMerge('group invalid:error relative w-full', className))}
       ref={ref}
     >
-      {composeRenderProps<ReactNode, RACSelectRenderProps & { defaultChildren: ReactNode }, ReactNode>(children, (children) => (
+      {composeRenderProps(children, (children) => (
         <SelectButtons>{children}</SelectButtons>
       ))}
     </RACSelect>
   )
 }
 Select.displayName = 'Select'
-
-export interface SelectButtonProps extends RACButtonProps {
-  /** When `true`, SelectButton renders without its border and background. */
-  isBorderless?: boolean
-
-  /** Decorative node (e.g. an icon) rendered on the left. */
-  slotLeft?: SlotNode
-
-  /** Decorative node (e.g. an icon) rendered on the right. */
-  slotRight?: SlotNode
-}
-
-/** Trigger for a {@link Select}; shows the selected item's text. */
-export function SelectButton({ isBorderless, slotLeft, slotRight, ...props }: SelectButtonProps) {
-  const state = useContext(RACSelectStateContext)
-  // `ListBoxItem` passes its `icon` on to the collection node.
-  const selectedItemProps = state?.selectedItems[0]?.props as undefined | { icon?: SlotNode }
-  const chevron = state?.isOpen === true ? <LucideChevronUp aria-hidden /> : <LucideChevronDown aria-hidden />
-  const rightSlot = renderSlot(slotRight ?? chevron, {
-    className: 'text-neutral-10 [&:is(svg)]:size-4 [&:is(svg)]:shrink-0',
-    'data-slot': 'slot-right',
-  })
-
-  return (
-    <RACButton
-      {...props}
-      className={composeRenderProps(props.className, (className) =>
-        twMerge(
-          selectButtonStyles({
-            isBorderless,
-          }),
-          className
-        )
-      )}
-      data-variant-borderless={isBorderless}
-    >
-      {renderSlot(selectedItemProps?.icon ?? slotLeft, {
-        className: 'text-neutral-10 [&:is(svg)]:size-4 [&:is(svg)]:shrink-0',
-        'data-slot': 'slot-left',
-      })}
-      <RACSelectValue className={twMerge(['inline-flex flex-1 items-center gap-2', 'truncate', 'placeholder-shown:text-neutral-10'])}>
-        {({ selectedText }) => selectedText}
-      </RACSelectValue>
-      {rightSlot == null ? null : <AnimatedIconContainer>{rightSlot}</AnimatedIconContainer>}
-    </RACButton>
-  )
-}
-SelectButton.displayName = 'SelectButton'
 
 /** Hands the composed buttons their slot props; the trigger keeps RAC's wiring. */
 function SelectButtons({ children }: { children: ReactNode }) {
@@ -134,3 +74,53 @@ function useSelectButtons() {
     }
   }, [isEmpty, state, trigger])
 }
+
+/* -------------------------------------------------------------------------------------------------
+ * Select button
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface SelectButtonProps extends RACButtonProps {
+  /** When `true`, SelectButton renders without its border and background. */
+  isBorderless?: boolean
+
+  /** Decorative node (e.g. an icon) rendered on the left. */
+  slotLeft?: SlotNode
+
+  /** Decorative node (e.g. an icon) rendered on the right. */
+  slotRight?: SlotNode
+}
+
+/** Trigger for a {@link Select}; shows the selected item's text. */
+export function SelectButton({ isBorderless, slotLeft, slotRight, ...props }: SelectButtonProps) {
+  const state = useContext(RACSelectStateContext)
+  // `ListBoxItem` passes its `icon` on to the collection node.
+  const selectedItemProps = state?.selectedItems[0]?.props as undefined | { icon?: SlotNode }
+  const chevron = state?.isOpen === true ? <LucideChevronUp aria-hidden /> : <LucideChevronDown aria-hidden />
+
+  return (
+    <RACButton
+      {...props}
+      className={composeRenderProps(props.className, (className) => selectButtonStyles({ className, isBorderless }))}
+      data-variant-borderless={isBorderless}
+    >
+      {renderSlot(selectedItemProps?.icon ?? slotLeft, { className: slotClassName, 'data-slot': 'slot-left' })}
+      <RACSelectValue className='placeholder-shown:text-neutral-10 inline-flex flex-1 items-center gap-2 truncate'>
+        {({ selectedText }) => selectedText}
+      </RACSelectValue>
+      <AnimatedIconContainer>
+        {renderSlot(slotRight ?? chevron, { className: slotClassName, 'data-slot': 'slot-right' })}
+      </AnimatedIconContainer>
+    </RACButton>
+  )
+}
+SelectButton.displayName = 'SelectButton'
+
+const selectButtonStyles = tv({
+  base: [
+    'flex w-full cursor-pointer items-center gap-1.5 py-2 pr-2.5 pl-3 text-start text-sm',
+    '[&:has([data-slot=slot-left])]:pl-2 [&:has([data-slot=slot-right])]:pr-2',
+  ],
+  extend: fieldVariants,
+})
+
+const slotClassName = 'text-neutral-10 [&:is(svg)]:size-4 [&:is(svg)]:shrink-0'

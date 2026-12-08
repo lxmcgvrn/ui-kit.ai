@@ -2,16 +2,8 @@ import type { ColorSwatchProps as RACColorSwatchProps } from 'react-aria-compone
 
 import { composeRenderProps, ColorSwatch as RACColorSwatch } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
-import { tv } from 'tailwind-variants'
 
-import { checkerboard } from '../lib/styles/checkerboard'
-
-/** Fine enough to read at the smallest swatch the fields use. */
-const CHECK_SIZE = '8px'
-
-const colorSwatchStyles = tv({
-  base: ['inline-block', 'size-8', 'rounded-sm', 'border-accent-a4 border', 'shadow-sm'],
-})
+import { checkerboard } from '../../styles/checkerboard'
 
 export interface ColorSwatchProps extends RACColorSwatchProps {}
 
@@ -20,7 +12,9 @@ export function ColorSwatch(props: ColorSwatchProps) {
   return (
     <RACColorSwatch
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge(colorSwatchStyles(), className))}
+      className={composeRenderProps(props.className, (className) =>
+        twMerge('border-accent-a4 inline-block size-8 rounded-sm border shadow-sm', className)
+      )}
       style={({ color, defaultStyle }) => {
         const css = color.toString('css')
 
@@ -33,3 +27,6 @@ export function ColorSwatch(props: ColorSwatchProps) {
   )
 }
 ColorSwatch.displayName = 'ColorSwatch'
+
+/** Fine enough to read at the smallest swatch the fields use. */
+const CHECK_SIZE = '8px'

@@ -20,15 +20,9 @@ import { DialogTrigger } from '../dialog/dialog'
 import { FieldButton } from '../field-button/field-button'
 import { Popover, PopoverDialog } from '../popover/popover'
 
-/** Room for the areas and sliders a color popover holds, at their usual sizes. */
-const POPOVER_WIDTH = 'w-72'
-
-export interface ColorFieldGroupClearButtonProps extends Omit<ComponentProps<typeof FieldButton>, 'children'> {}
-
-export interface ColorFieldGroupPickerButtonProps extends Omit<ComponentProps<typeof FieldButton>, 'children'> {
-  /** The popover's body: color controls, which read the field's color themselves. */
-  children: ReactNode
-}
+/* -------------------------------------------------------------------------------------------------
+ * Color field group
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface ColorFieldGroupProps
   extends Omit<RACColorFieldProps, 'channel' | 'colorSpace' | 'defaultValue' | 'onChange' | 'value'>,
@@ -50,38 +44,6 @@ export function ColorFieldGroup({ defaultValue, onChange, value, ...props }: Col
   )
 }
 ColorFieldGroup.displayName = 'ColorFieldGroup'
-
-/** A `FieldButton` that hands the color back. Give it the `onPress` to do that. */
-export function ColorFieldGroupClearButton(props: ColorFieldGroupClearButtonProps) {
-  return (
-    <FieldButton
-      aria-label='Clear'
-      {...props}
-    >
-      <LucideX aria-hidden />
-    </FieldButton>
-  )
-}
-ColorFieldGroupClearButton.displayName = 'ColorFieldGroupClearButton'
-
-/** A `FieldButton` that opens its children in a popover. Opening picks nothing. */
-export function ColorFieldGroupPickerButton({ children, ...props }: ColorFieldGroupPickerButtonProps) {
-  return (
-    <DialogTrigger>
-      <FieldButton
-        aria-label='Pick a color'
-        {...props}
-      >
-        <LucidePipette aria-hidden />
-      </FieldButton>
-
-      <Popover>
-        <PopoverDialog className={POPOVER_WIDTH}>{children}</PopoverDialog>
-      </Popover>
-    </DialogTrigger>
-  )
-}
-ColorFieldGroupPickerButton.displayName = 'ColorFieldGroupPickerButton'
 
 /** The hex field itself, aimed at the color the group holds. */
 function ColorFieldGroupHex({ children, ref, ...props }: Omit<ColorFieldGroupProps, 'defaultValue' | 'onChange' | 'value'>) {
@@ -116,3 +78,50 @@ function ColorFieldGroupHex({ children, ref, ...props }: Omit<ColorFieldGroupPro
   )
 }
 ColorFieldGroupHex.displayName = 'ColorFieldGroupHex'
+
+/* -------------------------------------------------------------------------------------------------
+ * Color field group clear button
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface ColorFieldGroupClearButtonProps extends Omit<ComponentProps<typeof FieldButton>, 'children'> {}
+
+/** A `FieldButton` that hands the color back. Give it the `onPress` to do that. */
+export function ColorFieldGroupClearButton(props: ColorFieldGroupClearButtonProps) {
+  return (
+    <FieldButton
+      aria-label='Clear'
+      {...props}
+    >
+      <LucideX aria-hidden />
+    </FieldButton>
+  )
+}
+ColorFieldGroupClearButton.displayName = 'ColorFieldGroupClearButton'
+
+/* -------------------------------------------------------------------------------------------------
+ * Color field group picker button
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface ColorFieldGroupPickerButtonProps extends Omit<ComponentProps<typeof FieldButton>, 'children'> {
+  /** The popover's body: color controls, which read the field's color themselves. */
+  children: ReactNode
+}
+
+/** A `FieldButton` that opens its children in a popover. Opening picks nothing. */
+export function ColorFieldGroupPickerButton({ children, ...props }: ColorFieldGroupPickerButtonProps) {
+  return (
+    <DialogTrigger>
+      <FieldButton
+        aria-label='Pick a color'
+        {...props}
+      >
+        <LucidePipette aria-hidden />
+      </FieldButton>
+
+      <Popover>
+        <PopoverDialog className='w-72'>{children}</PopoverDialog>
+      </Popover>
+    </DialogTrigger>
+  )
+}
+ColorFieldGroupPickerButton.displayName = 'ColorFieldGroupPickerButton'

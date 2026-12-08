@@ -1,7 +1,6 @@
 import type { ComponentProps, ForwardedRef } from 'react'
 import type {
   CalendarCellProps as RACCalendarCellProps,
-  CalendarCellRenderProps as RACCalendarCellRenderProps,
   CalendarGridProps as RACCalendarGridProps,
   CalendarProps as RACCalendarProps,
   DateValue as RACDateValue,
@@ -25,39 +24,9 @@ import { tv } from 'tailwind-variants'
 
 import { Button } from '../button/button'
 
-const calendarCellStyles = tv({
-  base: [
-    'flex size-8 items-center justify-center',
-    'text-sm',
-    'cursor-pointer select-none',
-    'forced-color-adjust-none',
-    'transition-colors',
-    'hover:bg-tint-1',
-    'pressed:bg-tint-2',
-    'outside-month:text-neutral-10',
-    'unavailable:text-neutral-10 unavailable:cursor-default unavailable:line-through',
-    'disabled:text-neutral-10 disabled:cursor-not-allowed',
-    'invalid:error',
-  ],
-  defaultVariants: {
-    isRange: false,
-    isToday: false,
-  },
-  variants: {
-    isRange: {
-      false: ['rounded-sm', 'selected:bg-accent-12 selected:text-accent-1'],
-      true: [
-        'rounded-none',
-        'selected:bg-tint-2',
-        'selection-start:bg-accent-12 selection-start:text-accent-1 selection-start:rounded-s-sm',
-        'selection-end:bg-accent-12 selection-end:text-accent-1 selection-end:rounded-e-sm',
-      ],
-    },
-    isToday: {
-      true: 'bg-tint-1 hover:bg-tint-2 font-medium',
-    },
-  },
-})
+/* -------------------------------------------------------------------------------------------------
+ * Calendar
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface CalendarProps<T extends RACDateValue = RACDateValue> extends RACCalendarProps<T> {
   ref?: ForwardedRef<HTMLDivElement>
@@ -86,51 +55,9 @@ export function Calendar<T extends RACDateValue = RACDateValue>({
 }
 Calendar.displayName = 'Calendar'
 
-export interface CalendarCellProps extends RACCalendarCellProps {
-  ref?: ForwardedRef<HTMLTableCellElement>
-}
-
-/** One day within a {@link CalendarGrid}. Shared by Calendar and RangeCalendar. */
-export function CalendarCell({ ref, ...props }: CalendarCellProps) {
-  const isRange = useContext(RACRangeCalendarStateContext) != null
-
-  return (
-    <RACCalendarCell
-      {...props}
-      className={composeRenderProps(props.className, (className, renderProps) =>
-        calendarCellStyles({
-          ...renderProps,
-          className,
-          isRange,
-          isToday: isToday(renderProps.date),
-        })
-      )}
-      ref={ref}
-    />
-  )
-}
-CalendarCell.displayName = 'CalendarCell'
-
-export interface CalendarGridProps extends Omit<RACCalendarGridProps, 'children'> {
-  ref?: ForwardedRef<HTMLTableElement>
-}
-
-/** A grid of weekday names and day cells for one month. */
-export function CalendarGrid({ ref, ...props }: CalendarGridProps) {
-  return (
-    <RACCalendarGrid
-      {...props}
-      className={twMerge('border-separate border-spacing-0', props.className)}
-      ref={ref}
-    >
-      <RACCalendarGridHeader>
-        {(day) => <RACCalendarHeaderCell className='text-accent-11 size-8 text-xs font-medium'>{day}</RACCalendarHeaderCell>}
-      </RACCalendarGridHeader>
-      <RACCalendarGridBody>{(date) => <CalendarCell date={date} />}</RACCalendarGridBody>
-    </RACCalendarGrid>
-  )
-}
-CalendarGrid.displayName = 'CalendarGrid'
+/* -------------------------------------------------------------------------------------------------
+ * Calendar header
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface CalendarHeaderProps extends Omit<ComponentProps<'header'>, 'children'> {}
 
@@ -163,10 +90,77 @@ export function CalendarHeader(props: CalendarHeaderProps) {
 }
 CalendarHeader.displayName = 'CalendarHeader'
 
-/** RAC exposes no `isToday` render prop, so check the cell date against now. */
-function isToday(date: RACCalendarCellRenderProps['date']) {
-  const now = new Date()
-  const cellDate = date.toDate(Intl.DateTimeFormat().resolvedOptions().timeZone)
+/* -------------------------------------------------------------------------------------------------
+ * Calendar grid
+ * -----------------------------------------------------------------------------------------------*/
 
-  return cellDate.getDate() === now.getDate() && cellDate.getMonth() === now.getMonth() && cellDate.getFullYear() === now.getFullYear()
+export interface CalendarGridProps extends Omit<RACCalendarGridProps, 'children'> {
+  ref?: ForwardedRef<HTMLTableElement>
 }
+
+/** A grid of weekday names and day cells for one month. */
+export function CalendarGrid({ ref, ...props }: CalendarGridProps) {
+  return (
+    <RACCalendarGrid
+      {...props}
+      className={twMerge('border-separate border-spacing-0', props.className)}
+      ref={ref}
+    >
+      <RACCalendarGridHeader>
+        {(day) => <RACCalendarHeaderCell className='text-accent-11 size-8 text-xs font-medium'>{day}</RACCalendarHeaderCell>}
+      </RACCalendarGridHeader>
+      <RACCalendarGridBody>{(date) => <CalendarCell date={date} />}</RACCalendarGridBody>
+    </RACCalendarGrid>
+  )
+}
+CalendarGrid.displayName = 'CalendarGrid'
+
+/* -------------------------------------------------------------------------------------------------
+ * Calendar cell
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface CalendarCellProps extends RACCalendarCellProps {
+  ref?: ForwardedRef<HTMLTableCellElement>
+}
+
+/** One day within a {@link CalendarGrid}. Shared by Calendar and RangeCalendar. */
+export function CalendarCell({ ref, ...props }: CalendarCellProps) {
+  const isRange = useContext(RACRangeCalendarStateContext) != null
+
+  return (
+    <RACCalendarCell
+      {...props}
+      className={composeRenderProps(props.className, (className, renderProps) =>
+        calendarCellStyles({ ...renderProps, className, isRange })
+      )}
+      ref={ref}
+    />
+  )
+}
+CalendarCell.displayName = 'CalendarCell'
+
+const calendarCellStyles = tv({
+  base: [
+    'flex size-8 items-center justify-center text-sm',
+    'cursor-pointer forced-color-adjust-none select-none',
+    'hover:bg-tint-1 pressed:bg-tint-2 transition-colors',
+    'outside-month:text-neutral-10',
+    'unavailable:text-neutral-10 unavailable:cursor-default unavailable:line-through',
+    'disabled:text-neutral-10 disabled:cursor-not-allowed',
+    'invalid:error',
+  ],
+  variants: {
+    isRange: {
+      false: ['rounded-sm', 'selected:bg-accent-12 selected:text-accent-1'],
+      true: [
+        'rounded-none',
+        'selected:bg-tint-2',
+        'selection-start:bg-accent-12 selection-start:text-accent-1 selection-start:rounded-s-sm',
+        'selection-end:bg-accent-12 selection-end:text-accent-1 selection-end:rounded-e-sm',
+      ],
+    },
+    isToday: {
+      true: 'bg-tint-1 hover:bg-tint-2 font-medium',
+    },
+  },
+})

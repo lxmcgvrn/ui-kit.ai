@@ -12,12 +12,7 @@ export interface FileTriggerProps extends RACFileTriggerProps {
 }
 
 /** Opens the file picker when the user presses the element it wraps. */
-export function FileTrigger({ ref, ...props }: FileTriggerProps) {
-  return (
-    <RACFileTrigger
-      {...props}
-      ref={ref}
-    />
-  )
+export function FileTrigger(props: FileTriggerProps) {
+  return <RACFileTrigger {...props} />
 }
 FileTrigger.displayName = 'FileTrigger'

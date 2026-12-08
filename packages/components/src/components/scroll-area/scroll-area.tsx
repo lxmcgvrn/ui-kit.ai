@@ -2,97 +2,7 @@ import { type ComponentProps, type MouseEvent, type PointerEvent, type RefObject
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
-import { SCROLL_PROPERTIES, type ScrollAxis, useScrollArea } from '../lib/hooks/use-scroll-area'
-
-type ShimEdge = 'block-end' | 'block-start' | 'inline-end' | 'inline-start'
-
-const SHIM_EDGES: Record<ScrollAxis, ShimEdge[]> = {
-  horizontal: ['inline-start', 'inline-end'],
-  vertical: ['block-start', 'block-end'],
-}
-
-const containerStyles = tv({
-  base: ['group/scroll-area no-scrollbar'],
-  variants: {
-    orientation: {
-      both: 'overflow-auto',
-      horizontal: 'overflow-x-auto overflow-y-hidden',
-      vertical: 'overflow-x-hidden overflow-y-auto',
-    },
-  },
-})
-
-const contentStyles = tv({
-  variants: {
-    // Spans wide content for the sticky overlay; text still wraps natively.
-    orientation: {
-      both: 'w-fit min-w-full',
-      horizontal: 'w-fit min-w-full',
-      vertical: '',
-    },
-  },
-})
-
-const shimStyles = tv({
-  // Hidden until a scroll-driven animation shows it.
-  base: 'absolute from-(--shim-color) to-transparent opacity-0',
-  variants: {
-    edge: {
-      'block-end': 'inset-x-0 bottom-0 h-(--shim-size) bg-linear-to-t',
-      'block-start': 'inset-x-0 top-0 h-(--shim-size) bg-linear-to-b',
-      'inline-end': 'inset-y-0 end-0 w-(--shim-size) bg-linear-to-l rtl:bg-linear-to-r',
-      'inline-start': 'inset-y-0 start-0 w-(--shim-size) bg-linear-to-r rtl:bg-linear-to-l',
-    },
-  },
-})
-
-const trackStyles = tv({
-  base: [
-    'pointer-events-auto absolute select-none',
-    // transition
-    'ease-out-expo transition-opacity duration-500',
-    'opacity-0 delay-1000',
-    'group-data-scrolling/scroll-area:opacity-100 group-data-scrolling/scroll-area:delay-0',
-    'hover:opacity-100 hover:delay-0 active:opacity-100 active:delay-0',
-  ],
-  compoundVariants: [
-    // Keeps the two bars from crossing in the corner.
-    { axis: 'vertical', class: 'bottom-3', hasCorner: true },
-    { axis: 'horizontal', class: 'end-3', hasCorner: true },
-  ],
-  variants: {
-    axis: {
-      horizontal: 'inset-x-0 bottom-0 h-3',
-      vertical: 'inset-y-0 end-0 w-3',
-    },
-    hasCorner: { false: '', true: '' },
-  },
-})
-
-const thumbStyles = tv({
-  // The box is the hit area; the pseudo-element is the visible pill.
-  base: [
-    'absolute',
-    'after:absolute after:rounded-full after:bg-current/30',
-    'after:transition-colors hover:after:bg-current/50 active:after:bg-current/60',
-  ],
-  variants: {
-    axis: {
-      horizontal: [
-        'inset-y-0 start-(--thumb-start) w-(--thumb-length)',
-        'after:inset-x-0 after:inset-y-1',
-        '[--thumb-length:max(--spacing(8),calc(var(--scroll-area-horizontal-ratio)*100%))]',
-        '[--thumb-start:calc(var(--scroll-area-horizontal-progress)*(100%_-_var(--thumb-length)))]',
-      ],
-      vertical: [
-        'inset-x-0 top-(--thumb-start) h-(--thumb-length)',
-        'after:inset-x-1 after:inset-y-0',
-        '[--thumb-length:max(--spacing(8),calc(var(--scroll-area-vertical-ratio)*100%))]',
-        '[--thumb-start:calc(var(--scroll-area-vertical-progress)*(100%_-_var(--thumb-length)))]',
-      ],
-    },
-  },
-})
+import { SCROLL_PROPERTIES, type ScrollAxis, useScrollArea } from './lib/use-scroll-area'
 
 export interface ScrollAreaProps extends ComponentProps<'div'> {
   /** Which direction the content scrolls. */
@@ -123,7 +33,8 @@ export function ScrollArea({ children, orientation = 'vertical', ref, showShims 
       ref={setContainer}
       tabIndex={props.tabIndex ?? (needsTabStop ? 0 : undefined)}
     >
-      <div className={contentStyles({ orientation })}>
+      {/* Spans wide content for the sticky overlay; text still wraps natively. */}
+      <div className={orientation === 'vertical' ? undefined : 'w-fit min-w-full'}>
         {/* Sticky and zero-sized, so it follows the viewport without taking up space. */}
         <div
           aria-hidden
@@ -165,41 +76,39 @@ export function ScrollArea({ children, orientation = 'vertical', ref, showShims 
 }
 ScrollArea.displayName = 'ScrollArea'
 
+const containerStyles = tv({
+  base: 'group/scroll-area no-scrollbar',
+  variants: {
+    orientation: {
+      both: 'overflow-auto',
+      horizontal: 'overflow-x-auto overflow-y-hidden',
+      vertical: 'overflow-x-hidden overflow-y-auto',
+    },
+  },
+})
+
+const SHIM_EDGES = {
+  horizontal: ['inline-start', 'inline-end'],
+  vertical: ['block-start', 'block-end'],
+} as const
+
+const shimStyles = tv({
+  // Hidden until a scroll-driven animation shows it.
+  base: 'absolute from-(--shim-color) to-transparent opacity-0',
+  variants: {
+    edge: {
+      'block-end': 'inset-x-0 bottom-0 h-(--shim-size) bg-linear-to-t',
+      'block-start': 'inset-x-0 top-0 h-(--shim-size) bg-linear-to-b',
+      'inline-end': 'inset-y-0 end-0 w-(--shim-size) bg-linear-to-l rtl:bg-linear-to-r',
+      'inline-start': 'inset-y-0 start-0 w-(--shim-size) bg-linear-to-r rtl:bg-linear-to-l',
+    },
+  },
+})
+
 interface ScrollbarProps {
   axis: ScrollAxis
   containerRef: RefObject<HTMLElement | null>
   hasCorner: boolean
-}
-
-function edgeCoordinate(axis: ScrollAxis, box: DOMRect, isReversed: boolean) {
-  if (axis === 'vertical') return box.top
-  return isReversed ? box.right : box.left
-}
-
-/** Like a native scrollbar, pressing this one leaves focus in place. */
-function keepFocus(event: MouseEvent) {
-  event.preventDefault()
-}
-
-function measure(axis: ScrollAxis, element: HTMLElement) {
-  const box = element.getBoundingClientRect()
-  const isReversed = axis === 'horizontal' && getComputedStyle(element).direction === 'rtl'
-
-  return {
-    /** Distance from this element's start edge to a viewport coordinate. */
-    distanceTo(coordinate: number) {
-      if (axis === 'vertical') return coordinate - box.top
-      return isReversed ? box.right - coordinate : coordinate - box.left
-    },
-    isReversed,
-    length: axis === 'vertical' ? box.height : box.width,
-    /** Viewport coordinate of this element's start edge. */
-    start: edgeCoordinate(axis, box, isReversed),
-  }
-}
-
-function pointerCoordinate(axis: ScrollAxis, event: PointerEvent) {
-  return axis === 'vertical' ? event.clientY : event.clientX
 }
 
 /** A track and draggable thumb along one edge of the area. */
@@ -260,3 +169,82 @@ function Scrollbar({ axis, containerRef, hasCorner }: ScrollbarProps) {
   )
 }
 Scrollbar.displayName = 'Scrollbar'
+
+const trackStyles = tv({
+  base: [
+    'pointer-events-auto absolute select-none',
+    // transition
+    'ease-out-expo transition-opacity duration-500',
+    'opacity-0 delay-1000',
+    'group-data-scrolling/scroll-area:opacity-100 group-data-scrolling/scroll-area:delay-0',
+    'hover:opacity-100 hover:delay-0 active:opacity-100 active:delay-0',
+  ],
+  compoundVariants: [
+    // Keeps the two bars from crossing in the corner.
+    { axis: 'vertical', class: 'bottom-3', hasCorner: true },
+    { axis: 'horizontal', class: 'end-3', hasCorner: true },
+  ],
+  variants: {
+    axis: {
+      horizontal: 'inset-x-0 bottom-0 h-3',
+      vertical: 'inset-y-0 end-0 w-3',
+    },
+    hasCorner: { false: '', true: '' },
+  },
+})
+
+const thumbStyles = tv({
+  // The box is the hit area; the pseudo-element is the visible pill.
+  base: [
+    'absolute',
+    'after:absolute after:rounded-full after:bg-current/30',
+    'after:transition-colors hover:after:bg-current/50 active:after:bg-current/60',
+  ],
+  variants: {
+    axis: {
+      horizontal: [
+        'inset-y-0 start-(--thumb-start) w-(--thumb-length)',
+        'after:inset-x-0 after:inset-y-1',
+        '[--thumb-length:max(--spacing(8),calc(var(--scroll-area-horizontal-ratio)*100%))]',
+        '[--thumb-start:calc(var(--scroll-area-horizontal-progress)*(100%_-_var(--thumb-length)))]',
+      ],
+      vertical: [
+        'inset-x-0 top-(--thumb-start) h-(--thumb-length)',
+        'after:inset-x-1 after:inset-y-0',
+        '[--thumb-length:max(--spacing(8),calc(var(--scroll-area-vertical-ratio)*100%))]',
+        '[--thumb-start:calc(var(--scroll-area-vertical-progress)*(100%_-_var(--thumb-length)))]',
+      ],
+    },
+  },
+})
+
+/** Like a native scrollbar, pressing this one leaves focus in place. */
+function keepFocus(event: MouseEvent) {
+  event.preventDefault()
+}
+
+function measure(axis: ScrollAxis, element: HTMLElement) {
+  const box = element.getBoundingClientRect()
+  const isReversed = axis === 'horizontal' && getComputedStyle(element).direction === 'rtl'
+
+  return {
+    /** Distance from this element's start edge to a viewport coordinate. */
+    distanceTo(coordinate: number) {
+      if (axis === 'vertical') return coordinate - box.top
+      return isReversed ? box.right - coordinate : coordinate - box.left
+    },
+    isReversed,
+    length: axis === 'vertical' ? box.height : box.width,
+    /** Viewport coordinate of this element's start edge. */
+    start: edgeCoordinate(axis, box, isReversed),
+  }
+}
+
+function edgeCoordinate(axis: ScrollAxis, box: DOMRect, isReversed: boolean) {
+  if (axis === 'vertical') return box.top
+  return isReversed ? box.right : box.left
+}
+
+function pointerCoordinate(axis: ScrollAxis, event: PointerEvent) {
+  return axis === 'vertical' ? event.clientY : event.clientX
+}

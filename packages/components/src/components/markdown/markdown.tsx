@@ -10,6 +10,33 @@ import { CodeInline } from '../code-inline/code-inline'
 import { Heading } from '../heading/heading'
 import { Link } from '../link/link'
 
+export interface MarkdownProps {
+  /** The markdown source to render. */
+  children: string
+
+  /** Classes applied to the wrapping element. */
+  className?: string
+
+  /** Forwarded to `react-markdown` for plugins or component overrides. */
+  options?: ReactMarkdownOptions
+}
+
+/** Renders a markdown string using this design system's typography. */
+export function Markdown({ children, className, options }: MarkdownProps) {
+  return (
+    <div className={className}>
+      <ReactMarkdown
+        components={COMPONENTS}
+        remarkPlugins={[remarkGfm]}
+        {...options}
+      >
+        {children}
+      </ReactMarkdown>
+    </div>
+  )
+}
+Markdown.displayName = 'Markdown'
+
 /** A fence: `pre` holds one `code`, whose class names the language. */
 function MarkdownPre({ node }: JSX.IntrinsicElements['pre'] & { node?: Element | undefined }) {
   const code = node?.children[0]
@@ -32,7 +59,7 @@ const COMPONENTS = {
   a({ children, href }) {
     return (
       <Link
-        className='text-accent-12 hover:text-accent-11 underline decoration-dotted'
+        className='text-accent-12 hover:text-accent-11'
         href={href}
       >
         {children}
@@ -43,42 +70,36 @@ const COMPONENTS = {
   h1: ({ node: _node, ...props }) => (
     <Heading
       {...props}
-      className={twMerge('mb-4', props.className)}
       level={1}
     />
   ),
   h2: ({ node: _node, ...props }) => (
     <Heading
       {...props}
-      className={twMerge('mb-4', props.className)}
       level={2}
     />
   ),
   h3: ({ node: _node, ...props }) => (
     <Heading
       {...props}
-      className={twMerge('mb-4', props.className)}
       level={3}
     />
   ),
   h4: ({ node: _node, ...props }) => (
     <Heading
       {...props}
-      className={twMerge('mb-4', props.className)}
       level={4}
     />
   ),
   h5: ({ node: _node, ...props }) => (
     <Heading
       {...props}
-      className={twMerge('mb-4', props.className)}
       level={5}
     />
   ),
   h6: ({ node: _node, ...props }) => (
     <Heading
       {...props}
-      className={twMerge('mb-4', props.className)}
       level={6}
     />
   ),
@@ -111,30 +132,3 @@ const COMPONENTS = {
     />
   ),
 } satisfies ReactMarkdownComponents
-
-export interface MarkdownProps {
-  /** The markdown source to render. */
-  children: string
-
-  /** Classes applied to the wrapping element. */
-  className?: string
-
-  /** Forwarded to `react-markdown` for plugins or component overrides. */
-  options?: ReactMarkdownOptions
-}
-
-/** Renders a markdown string using this design system's typography. */
-export function Markdown({ children, className, options }: MarkdownProps) {
-  return (
-    <div className={className}>
-      <ReactMarkdown
-        components={COMPONENTS}
-        remarkPlugins={[remarkGfm]}
-        {...options}
-      >
-        {children}
-      </ReactMarkdown>
-    </div>
-  )
-}
-Markdown.displayName = 'Markdown'

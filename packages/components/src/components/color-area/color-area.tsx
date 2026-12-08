@@ -2,13 +2,8 @@ import type { ColorAreaProps as RACColorAreaProps } from 'react-aria-components'
 
 import { composeRenderProps, ColorArea as RACColorArea, ColorThumb as RACColorThumb } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
-import { tv } from 'tailwind-variants'
 
-import { colorThumbStyles } from '../lib/styles/color-thumb'
-
-const colorAreaStyles = tv({
-  base: ['size-48', 'rounded-sm', 'border-accent-a4 border', 'disabled:opacity-50'],
-})
+import { colorThumbStyles } from '../../styles/color-thumb'
 
 export interface ColorAreaProps extends Omit<RACColorAreaProps, 'children'> {}
 
@@ -17,7 +12,9 @@ export function ColorArea(props: ColorAreaProps) {
   return (
     <RACColorArea
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge(colorAreaStyles(), className))}
+      className={composeRenderProps(props.className, (className) =>
+        twMerge('border-accent-a4 size-48 rounded-sm border disabled:opacity-50', className)
+      )}
     >
       <RACColorThumb className={colorThumbStyles()} />
     </RACColorArea>

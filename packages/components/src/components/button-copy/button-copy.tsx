@@ -2,9 +2,9 @@ import type { ComponentProps } from 'react'
 
 import { LucideCheck, LucideCopy } from 'lucide-react'
 
+import { useCopyConfirmation } from '../../lib/hooks/use-copy-confirmation'
 import { AnimatedIconContainer } from '../animated-icon-container/animated-icon-container'
 import { Button } from '../button/button'
-import { useCopyConfirmation } from '../lib/hooks/use-copy-confirmation'
 
 export interface ButtonCopyProps extends Omit<ComponentProps<typeof Button>, 'children' | 'isIcon' | 'onPress' | 'slotLeft'> {
   /** Names what pressing copies, since the icon says nothing on its own. */

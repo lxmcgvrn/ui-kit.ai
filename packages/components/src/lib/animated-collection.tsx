@@ -10,7 +10,18 @@ import {
 import { setRef } from './set-ref'
 import { TransitionGroup } from './transition-group'
 
-type CollectionNode = CollectionRootProps['collection'] extends Iterable<infer N> ? N : never
+export interface AnimatedCollectionProps {
+  children: ReactNode
+}
+
+/**
+ * Marks items of the React Aria collection inside it as they enter and exit.
+ * @remarks Style items with `entering:` and `exiting:`, as in a {@link TransitionGroup}.
+ */
+export function AnimatedCollection({ children }: AnimatedCollectionProps) {
+  return <RACCollectionRendererContext value={ANIMATED_RENDERER}>{children}</RACCollectionRendererContext>
+}
+AnimatedCollection.displayName = 'AnimatedCollection'
 
 type CollectionRootProps = ComponentProps<RACCollectionRenderer['CollectionRoot']>
 
@@ -29,6 +40,8 @@ function AnimatedCollectionRoot({ collection }: CollectionRootProps) {
 AnimatedCollectionRoot.displayName = 'AnimatedCollectionRoot'
 
 const ANIMATED_RENDERER: RACCollectionRenderer = { ...RACDefaultCollectionRenderer, CollectionRoot: AnimatedCollectionRoot }
+
+type CollectionNode = CollectionRootProps['collection'] extends Iterable<infer N> ? N : never
 
 interface AnimatedNodeProps {
   node: CollectionNode
@@ -57,16 +70,3 @@ function AnimatedNode({ node, ref, ...props }: AnimatedNodeProps) {
   return node.render(Object.create(node, { props: { value: itemProps } }) as CollectionNode)
 }
 AnimatedNode.displayName = 'AnimatedNode'
-
-export interface AnimatedCollectionProps {
-  children: ReactNode
-}
-
-/**
- * Marks items of the React Aria collection inside it as they enter and exit.
- * @remarks Style items with `entering:` and `exiting:`, as in a {@link TransitionGroup}.
- */
-export function AnimatedCollection({ children }: AnimatedCollectionProps) {
-  return <RACCollectionRendererContext value={ANIMATED_RENDERER}>{children}</RACCollectionRendererContext>
-}
-AnimatedCollection.displayName = 'AnimatedCollection'

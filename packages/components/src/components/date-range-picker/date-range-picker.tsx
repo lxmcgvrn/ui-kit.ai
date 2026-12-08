@@ -23,6 +23,10 @@ import { FieldGroup } from '../field-group/field-group'
 import { Popover, PopoverDialog } from '../popover/popover'
 import { RangeCalendar } from '../range-calendar/range-calendar'
 
+/* -------------------------------------------------------------------------------------------------
+ * Date range picker
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface DateRangePickerProps<T extends RACDateValue = RACDateValue> extends RACDateRangePickerProps<T> {
   ref?: ForwardedRef<HTMLDivElement>
 }
@@ -59,6 +63,36 @@ export function DateRangePicker<T extends RACDateValue = RACDateValue>({
 }
 DateRangePicker.displayName = 'DateRangePicker'
 
+/** Gives a composed `FieldButtonClear` its slot; the trigger keeps RAC's props. */
+function DateRangePickerButtons({ children }: { children: ReactNode }) {
+  const state = useContext(RACDateRangePickerStateContext)
+  const trigger = useContext(RACButtonContext)
+  const isEmpty = state?.value == null
+
+  const value = useMemo(() => {
+    /* RAC hands the trigger its props through ButtonContext plain, never as slots. */
+    const triggerProps: RACButtonProps = trigger != null && !('slots' in trigger) ? (trigger as RACButtonProps) : {}
+
+    return {
+      slots: {
+        clear: {
+          'data-empty': isEmpty || undefined,
+          isDisabled: isEmpty || triggerProps.isDisabled === true,
+          onPress: () => state?.setValue(null),
+        },
+        [RACDEFAULT_SLOT]: triggerProps,
+      },
+    }
+  }, [isEmpty, state, trigger])
+
+  return <RACButtonContext.Provider value={value}>{children}</RACButtonContext.Provider>
+}
+DateRangePickerButtons.displayName = 'DateRangePickerButtons'
+
+/* -------------------------------------------------------------------------------------------------
+ * Date range picker button
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface DateRangePickerButtonProps extends Omit<ComponentProps<typeof FieldButton>, 'children'> {}
 
 /** Opens the DateRangePicker popover. DateRangePicker wires up the press behaviour. */
@@ -70,6 +104,10 @@ export function DateRangePickerButton(props: DateRangePickerButtonProps) {
   )
 }
 DateRangePickerButton.displayName = 'DateRangePickerButton'
+
+/* -------------------------------------------------------------------------------------------------
+ * Date range picker input
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface DateRangePickerInputProps extends Omit<ComponentProps<'div'>, 'children'> {}
 
@@ -100,32 +138,3 @@ export function DateRangePickerInput(props: DateRangePickerInputProps) {
   )
 }
 DateRangePickerInput.displayName = 'DateRangePickerInput'
-
-/** Hands the composed buttons their slot props; the trigger keeps RAC's wiring. */
-function DateRangePickerButtons({ children }: { children: ReactNode }) {
-  return <RACButtonContext.Provider value={useDateRangePickerButtons()}>{children}</RACButtonContext.Provider>
-}
-DateRangePickerButtons.displayName = 'DateRangePickerButtons'
-
-/** Slot props for the `FieldButtonClear` a caller composes in. */
-function useDateRangePickerButtons() {
-  const state = useContext(RACDateRangePickerStateContext)
-  const trigger = useContext(RACButtonContext)
-  const isEmpty = state?.value == null
-
-  return useMemo(() => {
-    /* RAC hands the trigger its props through ButtonContext plain, never as slots. */
-    const triggerProps: RACButtonProps = trigger != null && !('slots' in trigger) ? (trigger as RACButtonProps) : {}
-
-    return {
-      slots: {
-        clear: {
-          'data-empty': isEmpty || undefined,
-          isDisabled: isEmpty || triggerProps.isDisabled === true,
-          onPress: () => state?.setValue(null),
-        },
-        [RACDEFAULT_SLOT]: triggerProps,
-      },
-    }
-  }, [isEmpty, state, trigger])
-}

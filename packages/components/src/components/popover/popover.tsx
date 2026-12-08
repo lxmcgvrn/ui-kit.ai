@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { DialogProps as RACDialogProps, PopoverProps as RACPopoverProps } from 'react-aria-components'
 
 import {
@@ -11,47 +12,28 @@ import {
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
-export interface PopoverDialogProps extends RACDialogProps {}
+/* -------------------------------------------------------------------------------------------------
+ * Popover
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface PopoverProps extends Omit<RACPopoverProps, 'children'> {
-  children: React.ReactNode
+  children: ReactNode
+
+  /** Points an arrow at the trigger. */
   showArrow?: boolean
 }
 
-const popoverStyles = tv({
-  base: [
-    'bg-surface-4 rounded-lg',
-    'text-accent-12 shadow-lg forced-colors:bg-[Canvas]',
-    'border-accent-a4 border',
-    // transform baseline for transitions
-    'translate-0 [--origin-x:0] [--origin-y:0]',
-    // placement
-    'placement-top:[--origin-y:--spacing(1)] placement-bottom:[--origin-y:--spacing(-1)]',
-    'placement-left:[--origin-x:--spacing(1)] placement-right:[--origin-x:--spacing(-1)]',
-    // width, for a list under a field
-    'data-[trigger=Select]:min-w-(--trigger-width)',
-    'data-[trigger=ComboBox]:w-[calc(var(--trigger-width)+--spacing(1))]', // spans the field's end margin
-    // transition
-    'ease-out-expo transition-[opacity,translate,filter] duration-500 will-change-transform',
-    'entering:opacity-0 entering:translate-y-(--origin-y) entering:translate-x-(--origin-x) entering:blur-[2px]',
-    'exiting:opacity-0 exiting:translate-y-(--origin-y) exiting:translate-x-(--origin-x) exiting:blur-[2px]',
-    'exiting:pointer-events-none', // keeps content behind interactive during exit
-  ],
-})
-
 /** A popover is an overlay element positioned relative to a trigger. */
-export function Popover({ children, className, showArrow, ...props }: PopoverProps) {
-  const popoverContext = useSlottedContext(RACPopoverContext)
-  const isSubmenu = popoverContext?.trigger === 'SubmenuTrigger'
-  let offset = showArrow === true ? 12 : 4
-  offset = isSubmenu ? offset - 6 : offset
+export function Popover({ children, className, showArrow = false, ...props }: PopoverProps) {
+  const isSubmenu = useSlottedContext(RACPopoverContext)?.trigger === 'SubmenuTrigger'
+
   return (
     <RACPopover
-      offset={offset}
+      offset={(showArrow ? 12 : 4) - (isSubmenu ? 6 : 0)}
       {...props}
       className={composeRenderProps(className, (className) => popoverStyles({ className }))}
     >
-      {(showArrow ?? false) && (
+      {showArrow && (
         <RACOverlayArrow className='group'>
           <svg
             className='group-placement-left:-rotate-90 group-placement-right:rotate-90 group-placement-bottom:rotate-180 fill-surface-4 stroke-accent-a4 block
@@ -69,6 +51,31 @@ export function Popover({ children, className, showArrow, ...props }: PopoverPro
   )
 }
 Popover.displayName = 'Popover'
+
+const popoverStyles = tv({
+  base: [
+    'bg-surface-4 text-accent-12 border-accent-a4 rounded-lg border shadow-lg forced-colors:bg-[Canvas]',
+    // transform baseline for transitions
+    'translate-0 [--origin-x:0] [--origin-y:0]',
+    // placement
+    'placement-top:[--origin-y:--spacing(1)] placement-bottom:[--origin-y:--spacing(-1)]',
+    'placement-left:[--origin-x:--spacing(1)] placement-right:[--origin-x:--spacing(-1)]',
+    // width, for a list under a field
+    'data-[trigger=Select]:min-w-(--trigger-width)',
+    'data-[trigger=ComboBox]:w-[calc(var(--trigger-width)+--spacing(1))]', // spans the field's end margin
+    // transition
+    'ease-out-expo transition-[opacity,translate,filter] duration-500 will-change-transform',
+    'entering:opacity-0 entering:translate-y-(--origin-y) entering:translate-x-(--origin-x) entering:blur-[2px]',
+    'exiting:opacity-0 exiting:translate-y-(--origin-y) exiting:translate-x-(--origin-x) exiting:blur-[2px]',
+    'exiting:pointer-events-none', // keeps content behind interactive during exit
+  ],
+})
+
+/* -------------------------------------------------------------------------------------------------
+ * Popover dialog
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface PopoverDialogProps extends RACDialogProps {}
 
 /** Place inside a {@link Popover} to contain focus within the overlay. */
 export function PopoverDialog(props: PopoverDialogProps) {

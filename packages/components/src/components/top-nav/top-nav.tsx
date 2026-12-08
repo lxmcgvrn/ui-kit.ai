@@ -8,7 +8,7 @@ export interface TopNavProps extends HTMLProps<HTMLElement> {
 }
 
 /** A ready-made nav bar for the top of the page. */
-export function TopNav({ sticky = true, ...props }: TopNavProps) {
+export function TopNav({ className, sticky = true, ...props }: TopNavProps) {
   return (
     <nav
       {...props}
@@ -18,7 +18,7 @@ export function TopNav({ sticky = true, ...props }: TopNavProps) {
         'border-accent-a4 h-12 border-b',
         'flex items-center justify-between',
         'px-6 py-2',
-        props.className
+        className
       )}
     />
   )

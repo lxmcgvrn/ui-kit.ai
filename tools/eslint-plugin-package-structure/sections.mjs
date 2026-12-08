@@ -3,11 +3,18 @@ import { AST_NODE_TYPES, AST_TOKEN_TYPES } from '@typescript-eslint/utils'
 /** @import { TSESLint, TSESTree } from '@typescript-eslint/utils' */
 
 /**
- * A divider and the top-level statements beneath it, up to the next divider.
+ * A divider and the statements under it. An undivided module is one, untitled.
  * @typedef {object} Section
- * @property {TSESTree.BlockComment} divider The comment that opens the section.
+ * @property {TSESTree.BlockComment | undefined} divider The comment that opens the section.
  * @property {TSESTree.ProgramStatement[]} statements Its declarations, in order.
- * @property {string} title The divider's title.
+ * @property {string | undefined} title The divider's title.
+ */
+
+/**
+ * A reference to a declared name, by the top-level statement holding it.
+ * @typedef {object} Use
+ * @property {boolean} eager Whether it runs as the module loads, outside every function body.
+ * @property {TSESTree.ProgramStatement} statement The top-level statement holding the reference.
  */
 
 /**
@@ -76,6 +83,15 @@ export const getLayout = (sourceCode) => {
   const layout = {
     preamble: [],
     sections: dividers.map((divider) => ({ divider, statements: [], title: dividerTitle(divider) })),
+  }
+
+  if (dividers.length === 0) {
+    const lead = body.findIndex((statement) => statement.type !== AST_NODE_TYPES.ImportDeclaration && !isDirective(statement))
+    const split = lead === -1 ? body.length : lead
+    layout.preamble = body.slice(0, split)
+    if (split < body.length) layout.sections = [{ divider: undefined, statements: body.slice(split), title: undefined }]
+    layouts.set(sourceCode, layout)
+    return layout
   }
 
   let current = -1
@@ -147,10 +163,64 @@ export const isTypeDeclaration = (statement) => {
  * @type {(name: string) => string}
  */
 export const titleFor = (name) =>
-  name
+  // `DEFAULT_THEMES` becomes "Default themes".
+  (/^[A-Z0-9]+(?:_[A-Z0-9]+)+$/.test(name)
+    ? name
+        .toLowerCase()
+        .replaceAll('_', ' ')
+        .replace(/^./, (first) => first.toUpperCase())
+    : name
+  )
     .split(/(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/)
     .map((word, index) => {
       if (word.length > 1 && word === word.toUpperCase()) return word
       return index === 0 ? word.charAt(0).toUpperCase() + word.slice(1) : word.toLowerCase()
     })
     .join(' ')
+
+/**
+ * The uses of each name a statement declares, outside it and its `displayName`.
+ * @type {(sourceCode: TSESLint.SourceCode, statement: TSESTree.ProgramStatement) => Map<string, Use[]>}
+ */
+export const usesOf = (sourceCode, statement) => {
+  const names = declaredNames(statement)
+  /** @type {Map<string, Use[]>} */
+  const uses = new Map()
+
+  for (const variable of sourceCode.getDeclaredVariables(statement)) {
+    if (!names.includes(variable.name)) continue
+    uses.set(
+      variable.name,
+      variable.references.flatMap((reference) => {
+        if (contains(statement, reference.identifier)) return []
+        const user = sourceCode.ast.body.find((top) => contains(top, reference.identifier))
+        if (!user || displayNameTarget(user) === variable.name) return []
+        return [{ eager: isEager(reference), statement: user }]
+      })
+    )
+  }
+  return uses
+}
+
+const FUNCTIONS = new Set([AST_NODE_TYPES.ArrowFunctionExpression, AST_NODE_TYPES.FunctionDeclaration, AST_NODE_TYPES.FunctionExpression])
+
+/**
+ * Whether a reference runs as the module loads, outside every function body.
+ * @type {(reference: TSESLint.Scope.Reference) => boolean}
+ */
+const isEager = (reference) => {
+  if (reference.isTypeReference) return false
+
+  /** @type {TSESTree.Node | undefined} */
+  let node = reference.identifier.parent
+  for (; node; node = node.parent) {
+    if (FUNCTIONS.has(node.type)) return false
+  }
+  return true
+}
+
+/**
+ * Whether a statement is a directive, such as `'use client'`.
+ * @type {(node: TSESTree.ProgramStatement) => boolean}
+ */
+export const isDirective = (node) => node.type === AST_NODE_TYPES.ExpressionStatement && node.directive !== undefined

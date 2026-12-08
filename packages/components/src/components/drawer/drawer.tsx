@@ -6,14 +6,12 @@ import type {
 } from 'react-aria-components'
 
 import { LucideX } from 'lucide-react'
-import { useContext } from 'react'
 import {
   composeRenderProps,
   Dialog as RACDialog,
   DialogTrigger as RACDialogTrigger,
   Modal as RACModal,
   ModalOverlay as RACModalOverlay,
-  OverlayTriggerStateContext as RACOverlayTriggerStateContext,
 } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
@@ -22,33 +20,9 @@ import { Button } from '../button/button'
 import { Heading } from '../heading/heading'
 import { ScrollArea, type ScrollAreaProps } from '../scroll-area/scroll-area'
 
-/* Transparent: the page behind stays readable. */
-const overlayStyles = tv({
-  base: ['fixed inset-0 z-50', 'h-dvh w-dvw', 'exiting:pointer-events-none'],
-})
-
-const panelStyles = tv({
-  base: [
-    'fixed inset-y-0',
-    'h-dvh w-full sm:w-96',
-    'bg-surface-2 text-accent-12',
-    'border-accent-a4 shadow-2xl',
-    'forced-colors:bg-[Canvas]',
-    // transition
-    'ease-out-expo transition-transform duration-500',
-    'exiting:pointer-events-none', // keeps content behind interactive during exit
-  ],
-  variants: {
-    side: {
-      left: ['left-0 border-r', 'entering:-translate-x-full', 'exiting:-translate-x-full'],
-      right: ['right-0 border-l', 'entering:translate-x-full', 'exiting:translate-x-full'],
-    },
-  },
-})
-
-const dialogStyles = tv({
-  base: ['group/drawer', 'flex h-full flex-col', 'text-left', 'outline-0'],
-})
+/* -------------------------------------------------------------------------------------------------
+ * Drawer
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface DrawerProps
   extends Omit<RACModalOverlayProps, 'children' | 'className'>,
@@ -75,18 +49,19 @@ export function Drawer({
   side = 'right',
   ...props
 }: DrawerProps) {
+  // Transparent, so the page behind stays readable.
   return (
     <RACModalOverlay
       {...props}
-      className={overlayStyles()}
+      className='exiting:pointer-events-none fixed inset-0 z-50 h-dvh w-dvw'
       isDismissable={isDismissable}
     >
-      <RACModal className={composeRenderProps(className, (resolved) => twMerge(panelStyles({ side }), resolved))}>
+      <RACModal className={composeRenderProps(className, (className) => panelStyles({ className, side }))}>
         <RACDialog
           aria-describedby={ariaDescribedBy}
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledBy}
-          className={dialogStyles()}
+          className='group/drawer flex h-full flex-col text-left outline-0'
           role={role}
         >
           {children}
@@ -97,22 +72,37 @@ export function Drawer({
 }
 Drawer.displayName = 'Drawer'
 
+const panelStyles = tv({
+  base: [
+    'fixed inset-y-0 h-dvh w-full sm:w-96',
+    'bg-surface-2 text-accent-12 border-accent-a4 shadow-2xl forced-colors:bg-[Canvas]',
+    // transition
+    'ease-out-expo transition-transform duration-500',
+    'exiting:pointer-events-none', // keeps content behind interactive during exit
+  ],
+  variants: {
+    side: {
+      left: ['left-0 border-r', 'entering:-translate-x-full', 'exiting:-translate-x-full'],
+      right: ['right-0 border-l', 'entering:translate-x-full', 'exiting:translate-x-full'],
+    },
+  },
+})
+
+/* -------------------------------------------------------------------------------------------------
+ * Drawer close button
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface DrawerCloseButtonProps extends Omit<ComponentProps<typeof Button>, 'aria-label' | 'name' | 'type' | 'variant'> {}
 
 /** A button to close the drawer. */
 export function DrawerCloseButton(props: DrawerCloseButtonProps) {
-  const overlayTriggerState = useContext(RACOverlayTriggerStateContext)
-
   return (
     <Button
       {...props}
       aria-label='Close'
       isIcon
       name='close'
-      onPress={(e) => {
-        props.onPress?.(e)
-        overlayTriggerState?.close()
-      }}
+      slot='close'
       type='button'
       variant='tertiary'
     >
@@ -122,6 +112,10 @@ export function DrawerCloseButton(props: DrawerCloseButtonProps) {
 }
 DrawerCloseButton.displayName = 'DrawerCloseButton'
 
+/* -------------------------------------------------------------------------------------------------
+ * Drawer content
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface DrawerContentProps extends ScrollAreaProps {}
 
 /** Wrapper to render scrollable content within the drawer. */
@@ -130,12 +124,8 @@ export function DrawerContent(props: DrawerContentProps) {
     <ScrollArea
       {...props}
       className={twMerge(
-        'text-base',
-        'shrink grow',
-        // padding
-        'p-4',
-        'group-has-data-[drawer-footer]/drawer:pb-2',
-        'group-has-data-[drawer-header]/drawer:pt-2',
+        'shrink grow p-4 text-base',
+        'group-has-data-[drawer-footer]/drawer:pb-2 group-has-data-[drawer-header]/drawer:pt-2',
         props.className
       )}
       data-drawer-content
@@ -143,6 +133,10 @@ export function DrawerContent(props: DrawerContentProps) {
   )
 }
 DrawerContent.displayName = 'DrawerContent'
+
+/* -------------------------------------------------------------------------------------------------
+ * Drawer footer
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface DrawerFooterProps extends HTMLProps<HTMLElement> {}
 
@@ -152,10 +146,7 @@ export function DrawerFooter(props: DrawerFooterProps) {
     <footer
       {...props}
       className={twMerge(
-        'min-h-10',
-        'flex shrink-0 items-center justify-between gap-2',
-        // padding
-        'p-4',
+        'flex min-h-10 shrink-0 items-center justify-between gap-2 p-4',
         'group-has-data-[drawer-content]/drawer:pt-2',
         props.className
       )}
@@ -165,6 +156,10 @@ export function DrawerFooter(props: DrawerFooterProps) {
 }
 DrawerFooter.displayName = 'DrawerFooter'
 
+/* -------------------------------------------------------------------------------------------------
+ * Drawer header
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface DrawerHeaderProps extends HTMLProps<HTMLElement> {}
 
 /** Wrapper to render the drawer header. */
@@ -173,9 +168,7 @@ export function DrawerHeader(props: DrawerHeaderProps) {
     <header
       {...props}
       className={twMerge(
-        'flex shrink-0 items-center justify-between gap-4',
-        // padding
-        'p-4',
+        'flex shrink-0 items-center justify-between gap-4 p-4',
         'group-has-data-[drawer-content]/drawer:pb-2',
         props.className
       )}
@@ -184,6 +177,10 @@ export function DrawerHeader(props: DrawerHeaderProps) {
   )
 }
 DrawerHeader.displayName = 'DrawerHeader'
+
+/* -------------------------------------------------------------------------------------------------
+ * Drawer title
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface DrawerTitleProps extends Omit<ComponentProps<typeof Heading>, 'level' | 'slot'> {}
 
@@ -199,6 +196,10 @@ export function DrawerTitle(props: DrawerTitleProps) {
   )
 }
 DrawerTitle.displayName = 'DrawerTitle'
+
+/* -------------------------------------------------------------------------------------------------
+ * Drawer trigger
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface DrawerTriggerProps extends RACDialogTriggerProps {}
 

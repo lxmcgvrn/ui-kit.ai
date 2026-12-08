@@ -1,5 +1,5 @@
 import { composeRenderProps } from 'react-aria-components'
-import { useController, useFormContext } from 'react-hook-form'
+import { useController } from 'react-hook-form'
 
 import type { RadioGroupProps } from '../../components/radio-group/radio-group'
 
@@ -15,32 +15,29 @@ export interface FormRadioGroupProps extends RadioGroupProps {
 export function FormRadioGroup({ children, ...props }: FormRadioGroupProps) {
   if (props.name == null) throw new Error('FormRadioGroup requires a name prop')
 
-  const { control } = useFormContext()
-
-  const { field, fieldState } = useController({
-    control,
+  const {
+    field: { disabled, name, onBlur, onChange, ref, ...field },
+    fieldState: { error, invalid },
+  } = useController({
     defaultValue: props.value ?? props.defaultValue ?? null,
+    disabled: props.isDisabled,
     name: props.name,
   })
-
-  const { disabled: isDisabled, name, onBlur, onChange, ref } = field
-  const { error, invalid } = fieldState
-  const value = (field.value ?? null) as null | string
 
   return (
     <RadioGroup
       {...props}
-      isDisabled={isDisabled}
+      isDisabled={disabled}
       isInvalid={invalid}
       name={name}
       onBlur={onBlur}
-      onChange={(v) => {
-        onChange(v)
-        props.onChange?.(v)
+      onChange={(next) => {
+        onChange(next)
+        props.onChange?.(next)
       }}
       ref={ref}
       validationBehavior='aria' // Let React Hook Form handle validation instead of the browser.
-      value={value}
+      value={(field.value ?? null) as null | string}
     >
       {composeRenderProps(children, (children) => (
         <>

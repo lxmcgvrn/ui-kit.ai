@@ -8,9 +8,30 @@ import { LucideChevronRight } from 'lucide-react'
 import { composeRenderProps, Breadcrumb as RACBreadcrumb, Breadcrumbs as RACBreadcrumbs, Link as RACLink } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
+/* -------------------------------------------------------------------------------------------------
+ * Breadcrumbs
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface BreadcrumbsProps<T extends object = object> extends RACBreadcrumbsProps<T> {}
+
+/** A hierarchy of links to the current page or resource. */
+export function Breadcrumbs<T extends object>({ className, ...props }: BreadcrumbsProps<T>) {
+  return (
+    <RACBreadcrumbs
+      {...props}
+      className={twMerge('flex gap-2', className)}
+    />
+  )
+}
+Breadcrumbs.displayName = 'Breadcrumbs'
+
+/* -------------------------------------------------------------------------------------------------
+ * Breadcrumb
+ * -----------------------------------------------------------------------------------------------*/
+
 export type BreadcrumbProps = Omit<RACLinkProps, 'className'> & RACBreadcrumbProps
 
-/** A breadcrumb is a link that represents a single item in a breadcrumb hierarchy. */
+/** One link in {@link Breadcrumbs}; leave `href` off the current page. */
 export function Breadcrumb({ className, id, ...props }: BreadcrumbProps) {
   return (
     <RACBreadcrumb
@@ -26,16 +47,3 @@ export function Breadcrumb({ className, id, ...props }: BreadcrumbProps) {
   )
 }
 Breadcrumb.displayName = 'Breadcrumb'
-
-export interface BreadcrumbsProps<T extends object = object> extends RACBreadcrumbsProps<T> {}
-
-/** A hierarchy of links to the current page or resource. */
-export function Breadcrumbs<T extends object>(props: BreadcrumbsProps<T>) {
-  return (
-    <RACBreadcrumbs
-      {...props}
-      className={twMerge('flex gap-2', props.className)}
-    />
-  )
-}
-Breadcrumbs.displayName = 'Breadcrumbs'

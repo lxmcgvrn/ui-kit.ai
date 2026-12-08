@@ -6,14 +6,14 @@ import { tv } from 'tailwind-variants'
 
 import type { ButtonCopyProps } from '../button-copy/button-copy'
 
+import { joinLines, useHighlightedLines } from '../../lib/code-highlighter'
+import { cardStyles } from '../../styles/card'
 import { ButtonCopy } from '../button-copy/button-copy'
-import { joinLines, useHighlightedLines } from '../lib/code-highlighter'
-import { cardStyles } from '../lib/styles/card'
 import { ScrollArea } from '../scroll-area/scroll-area'
 
-/** Lets the copy button read the code the body renders. */
-const CodeBlockContext = createContext<null | RefObject<HTMLElement | null>>(null)
-CodeBlockContext.displayName = 'CodeBlockContext'
+/* -------------------------------------------------------------------------------------------------
+ * Code block
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface CodeBlockProps extends HTMLProps<HTMLElement> {
   /** `error` recolors the block, for a stack trace or failed output. */
@@ -46,6 +46,14 @@ export function CodeBlock({ className, intent, ...props }: CodeBlockProps) {
 }
 CodeBlock.displayName = 'CodeBlock'
 
+/** Lets the copy button read the code the body renders. */
+const CodeBlockContext = createContext<null | RefObject<HTMLElement | null>>(null)
+CodeBlockContext.displayName = 'CodeBlockContext'
+
+/* -------------------------------------------------------------------------------------------------
+ * Code block header
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface CodeBlockHeaderProps extends HTMLProps<HTMLElement> {}
 
 /** A row above the code for a `CodeBlockTitle` and actions. */
@@ -59,6 +67,10 @@ export function CodeBlockHeader({ className, ...props }: CodeBlockHeaderProps) {
 }
 CodeBlockHeader.displayName = 'CodeBlockHeader'
 
+/* -------------------------------------------------------------------------------------------------
+ * Code block title
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface CodeBlockTitleProps extends HTMLProps<HTMLSpanElement> {}
 
 /** A filename or label. It takes the header's spare room, and truncates. */
@@ -71,6 +83,10 @@ export function CodeBlockTitle({ className, ...props }: CodeBlockTitleProps) {
   )
 }
 CodeBlockTitle.displayName = 'CodeBlockTitle'
+
+/* -------------------------------------------------------------------------------------------------
+ * Code block copy button
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface CodeBlockCopyButtonProps extends Omit<ButtonCopyProps, 'aria-label' | 'getValue'> {
   /** Defaults to "Copy code". */
@@ -92,33 +108,9 @@ export function CodeBlockCopyButton({ 'aria-label': ariaLabel = 'Copy code', ...
 }
 CodeBlockCopyButton.displayName = 'CodeBlockCopyButton'
 
-const bodyStyles = tv({
-  base: [
-    'py-3 font-mono',
-    '[--code-marker:0px] [--code-numbers:0px]',
-    'data-line-numbers:[--code-numbers:calc(var(--code-digits)*1ch+--spacing(6))]',
-    // A column for diff markers, once a line has one.
-    'has-data-[variant=added]:[--code-marker:2ch] has-data-[variant=removed]:[--code-marker:2ch]',
-  ],
-  variants: {
-    wrap: {
-      false: 'whitespace-pre',
-      true: 'break-words whitespace-pre-wrap',
-    },
-  },
-})
-
-const codeStyles = tv({
-  // A block sizes rows by the code's own font, whatever size the host gives `code`.
-  base: 'block',
-  variants: {
-    wrap: {
-      // As wide as the longest line, so tints span the whole scroll.
-      false: 'w-max min-w-full',
-      true: '',
-    },
-  },
-})
+/* -------------------------------------------------------------------------------------------------
+ * Code block body
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface CodeBlockBodyProps {
   /** The code as a string, or one `CodeBlockLine`, or line of tokens, per line. */
@@ -173,6 +165,71 @@ export function CodeBlockBody({ children, className, language, lineNumbers = fal
 }
 CodeBlockBody.displayName = 'CodeBlockBody'
 
+const bodyStyles = tv({
+  base: [
+    'py-3 font-mono',
+    '[--code-marker:0px] [--code-numbers:0px]',
+    'data-line-numbers:[--code-numbers:calc(var(--code-digits)*1ch+--spacing(6))]',
+    // A column for diff markers, once a line has one.
+    'has-data-[variant=added]:[--code-marker:2ch] has-data-[variant=removed]:[--code-marker:2ch]',
+  ],
+  variants: {
+    wrap: {
+      false: 'whitespace-pre',
+      true: 'break-words whitespace-pre-wrap',
+    },
+  },
+})
+
+const codeStyles = tv({
+  // A block sizes rows by the code's own font, whatever size the host gives `code`.
+  base: 'block',
+  variants: {
+    wrap: {
+      // As wide as the longest line, so tints span the whole scroll.
+      false: 'w-max min-w-full',
+      true: '',
+    },
+  },
+})
+
+/** Wraps text and fragments of tokens. Other elements are lines already. */
+function toLine(line: ReactNode, index: number): ReactNode {
+  // Not `type === CodeBlockLine`: hot reloads and duplicate copies break it.
+  if (isValidElement(line) && line.type !== Fragment) return line
+
+  return <CodeBlockLine key={index}>{line}</CodeBlockLine>
+}
+
+/* -------------------------------------------------------------------------------------------------
+ * Code block line
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface CodeBlockLineProps {
+  /** The line's text or tokens. */
+  children?: ReactNode
+
+  /** Merged with the line's default styles. */
+  className?: string
+
+  /** Calls the line out, or marks it as added or removed in a diff. */
+  variant?: 'added' | 'default' | 'highlighted' | 'removed'
+}
+
+/** One line of a `CodeBlockBody`. */
+// Memoized: while code streams in, every line but the last keeps its props.
+export const CodeBlockLine = memo(function CodeBlockLine({ children, className, variant = 'default' }: CodeBlockLineProps) {
+  return (
+    <span
+      className={lineStyles({ className, variant })}
+      data-variant={variant}
+    >
+      {children}
+    </span>
+  )
+})
+CodeBlockLine.displayName = 'CodeBlockLine'
+
 const lineStyles = tv({
   base: [
     'relative inline-block w-full ps-[calc(--spacing(4)+var(--code-numbers)+var(--code-marker))] pe-4',
@@ -195,30 +252,9 @@ const lineStyles = tv({
   },
 })
 
-export interface CodeBlockLineProps {
-  /** The line's text or tokens. */
-  children?: ReactNode
-
-  /** Merged with the line's default styles. */
-  className?: string
-
-  /** Calls the line out, or marks it as added or removed in a diff. */
-  variant?: 'added' | 'default' | 'highlighted' | 'removed'
-}
-
-/** One line of a `CodeBlockBody`. */
-// Memoized: while code streams in, every line but the last keeps its props.
-export const CodeBlockLine = memo(function CodeBlockLine({ children, className, variant = 'default' }: CodeBlockLineProps) {
-  return (
-    <span
-      className={twMerge(lineStyles({ variant }), className)}
-      data-variant={variant}
-    >
-      {children}
-    </span>
-  )
-})
-CodeBlockLine.displayName = 'CodeBlockLine'
+/* -------------------------------------------------------------------------------------------------
+ * Code block footer
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface CodeBlockFooterProps extends HTMLProps<HTMLDivElement> {}
 
@@ -232,11 +268,3 @@ export function CodeBlockFooter({ className, ...props }: CodeBlockFooterProps) {
   )
 }
 CodeBlockFooter.displayName = 'CodeBlockFooter'
-
-/** Wraps text and fragments of tokens. Other elements are lines already. */
-function toLine(line: ReactNode, index: number): ReactNode {
-  // Not `type === CodeBlockLine`: hot reloads and duplicate copies break it.
-  if (isValidElement(line) && line.type !== Fragment) return line
-
-  return <CodeBlockLine key={index}>{line}</CodeBlockLine>
-}

@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react'
 import type { Key as RACKey } from 'react-aria-components'
 
 import { composeRenderProps } from 'react-aria-components'
-import { useController, useFormContext } from 'react-hook-form'
+import { useController } from 'react-hook-form'
 
 import { ComboBox } from '../../components/combo-box/combo-box'
 import { FieldError } from '../../components/field-error/field-error'
@@ -16,18 +16,14 @@ export interface FormComboBoxProps<T extends object = object> extends ComponentP
 export function FormComboBox<T extends object = object>({ children, ...props }: FormComboBoxProps<T>) {
   if (props.name == null) throw new Error('FormComboBox requires a name prop')
 
-  const { control } = useFormContext()
-
-  const { field, fieldState } = useController({
-    control,
+  const {
+    field: { disabled, name, onBlur, onChange, ref, ...field },
+    fieldState: { error, invalid },
+  } = useController({
     defaultValue: props.value ?? props.defaultValue,
     disabled: props.isDisabled,
     name: props.name,
   })
-
-  const { disabled, name, onBlur, onChange, ref } = field
-  const { error, invalid } = fieldState
-  const value = (field.value ?? null) as null | RACKey
 
   return (
     <ComboBox
@@ -42,7 +38,7 @@ export function FormComboBox<T extends object = object>({ children, ...props }: 
       }}
       ref={ref}
       validationBehavior='aria' // Let React Hook Form handle validation instead of the browser.
-      value={value}
+      value={(field.value ?? null) as null | RACKey}
     >
       {composeRenderProps(children, (children) => (
         <>

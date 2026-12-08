@@ -15,6 +15,10 @@ import { twMerge } from 'tailwind-merge'
 import { FieldButton } from '../field-button/field-button'
 import { Input } from '../input/input'
 
+/* -------------------------------------------------------------------------------------------------
+ * Number field
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface NumberFieldProps extends RACNumberFieldProps {
   ref?: ForwardedRef<HTMLDivElement>
 }
@@ -26,7 +30,6 @@ export function NumberField({ children = <Input />, ref, ...props }: NumberField
   return (
     <RACNumberField
       {...props}
-      {...{ 'data-value-hidden': isValueHidden || undefined }}
       className={composeRenderProps(props.className, (className) =>
         twMerge(
           'group invalid:error relative w-full',
@@ -35,6 +38,7 @@ export function NumberField({ children = <Input />, ref, ...props }: NumberField
           className
         )
       )}
+      data-value-hidden={isValueHidden || undefined}
       ref={ref}
     >
       {composeRenderProps<ReactNode, RACNumberFieldRenderProps & { defaultChildren: ReactNode }, ReactNode>(children, (children) => (
@@ -52,36 +56,6 @@ export function NumberField({ children = <Input />, ref, ...props }: NumberField
   )
 }
 NumberField.displayName = 'NumberField'
-
-export interface NumberFieldDecrementButtonProps extends Omit<ComponentProps<typeof FieldButton>, 'children' | 'slot'> {}
-
-/** A `FieldButton` that steps the value down. NumberField wires up the press. */
-export function NumberFieldDecrementButton(props: NumberFieldDecrementButtonProps) {
-  return (
-    <FieldButton
-      {...props}
-      slot='decrement'
-    >
-      <LucideMinus aria-hidden />
-    </FieldButton>
-  )
-}
-NumberFieldDecrementButton.displayName = 'NumberFieldDecrementButton'
-
-export interface NumberFieldIncrementButtonProps extends Omit<ComponentProps<typeof FieldButton>, 'children' | 'slot'> {}
-
-/** A `FieldButton` that steps the value up. NumberField wires up the press. */
-export function NumberFieldIncrementButton(props: NumberFieldIncrementButtonProps) {
-  return (
-    <FieldButton
-      {...props}
-      slot='increment'
-    >
-      <LucidePlus aria-hidden />
-    </FieldButton>
-  )
-}
-NumberFieldIncrementButton.displayName = 'NumberFieldIncrementButton'
 
 interface NumberFieldButtonsProps {
   children: ReactNode
@@ -125,3 +99,41 @@ function useNumberFieldButtons({ isDisabled, isValueHidden, onToggleVisibility }
     [isDisabled, isEmpty, isValueHidden, onToggleVisibility, state, steppers]
   )
 }
+
+/* -------------------------------------------------------------------------------------------------
+ * Number field decrement button
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface NumberFieldDecrementButtonProps extends Omit<ComponentProps<typeof FieldButton>, 'children' | 'slot'> {}
+
+/** A `FieldButton` that steps the value down. NumberField wires up the press. */
+export function NumberFieldDecrementButton(props: NumberFieldDecrementButtonProps) {
+  return (
+    <FieldButton
+      {...props}
+      slot='decrement'
+    >
+      <LucideMinus aria-hidden />
+    </FieldButton>
+  )
+}
+NumberFieldDecrementButton.displayName = 'NumberFieldDecrementButton'
+
+/* -------------------------------------------------------------------------------------------------
+ * Number field increment button
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface NumberFieldIncrementButtonProps extends Omit<ComponentProps<typeof FieldButton>, 'children' | 'slot'> {}
+
+/** A `FieldButton` that steps the value up. NumberField wires up the press. */
+export function NumberFieldIncrementButton(props: NumberFieldIncrementButtonProps) {
+  return (
+    <FieldButton
+      {...props}
+      slot='increment'
+    >
+      <LucidePlus aria-hidden />
+    </FieldButton>
+  )
+}
+NumberFieldIncrementButton.displayName = 'NumberFieldIncrementButton'

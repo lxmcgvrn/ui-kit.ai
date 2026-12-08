@@ -35,7 +35,7 @@ export function Form<TFieldValues extends FieldValues = FieldValues>({
     <FormProvider {...formMethods}>
       <form
         className={twMerge('w-full', className)}
-        onSubmit={(e) => void formMethods.handleSubmit(onSubmit, onError)(e)}
+        onSubmit={(event) => void formMethods.handleSubmit(onSubmit, onError)(event)}
       >
         {children}
       </form>

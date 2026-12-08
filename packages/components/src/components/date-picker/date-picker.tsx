@@ -23,6 +23,10 @@ import { FieldButton } from '../field-button/field-button'
 import { FieldGroup } from '../field-group/field-group'
 import { Popover, PopoverDialog } from '../popover/popover'
 
+/* -------------------------------------------------------------------------------------------------
+ * Date picker
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface DatePickerProps<T extends RACDateValue = RACDateValue> extends RACDatePickerProps<T> {
   ref?: ForwardedRef<HTMLDivElement>
 }
@@ -59,31 +63,13 @@ export function DatePicker<T extends RACDateValue = RACDateValue>({
 }
 DatePicker.displayName = 'DatePicker'
 
-export interface DatePickerButtonProps extends Omit<ComponentProps<typeof FieldButton>, 'children'> {}
-
-/** Opens the DatePicker popover. DatePicker wires up the press behaviour. */
-export function DatePickerButton(props: DatePickerButtonProps) {
-  return (
-    <FieldButton {...props}>
-      <LucideCalendar aria-hidden />
-    </FieldButton>
-  )
-}
-DatePickerButton.displayName = 'DatePickerButton'
-
-/** Hands the composed buttons their slot props; the trigger keeps RAC's wiring. */
+/** Gives a composed `FieldButtonClear` its slot; the trigger keeps RAC's props. */
 function DatePickerButtons({ children }: { children: ReactNode }) {
-  return <RACButtonContext.Provider value={useDatePickerButtons()}>{children}</RACButtonContext.Provider>
-}
-DatePickerButtons.displayName = 'DatePickerButtons'
-
-/** Slot props for the `FieldButtonClear` a caller composes in. */
-function useDatePickerButtons() {
   const state = useContext(RACDatePickerStateContext)
   const trigger = useContext(RACButtonContext)
   const isEmpty = state?.value == null
 
-  return useMemo(() => {
+  const value = useMemo(() => {
     /* RAC hands the trigger its props through ButtonContext plain, never as slots. */
     const triggerProps: RACButtonProps = trigger != null && !('slots' in trigger) ? (trigger as RACButtonProps) : {}
 
@@ -98,4 +84,23 @@ function useDatePickerButtons() {
       },
     }
   }, [isEmpty, state, trigger])
+
+  return <RACButtonContext.Provider value={value}>{children}</RACButtonContext.Provider>
 }
+DatePickerButtons.displayName = 'DatePickerButtons'
+
+/* -------------------------------------------------------------------------------------------------
+ * Date picker button
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface DatePickerButtonProps extends Omit<ComponentProps<typeof FieldButton>, 'children'> {}
+
+/** Opens the DatePicker popover. DatePicker wires up the press behaviour. */
+export function DatePickerButton(props: DatePickerButtonProps) {
+  return (
+    <FieldButton {...props}>
+      <LucideCalendar aria-hidden />
+    </FieldButton>
+  )
+}
+DatePickerButton.displayName = 'DatePickerButton'

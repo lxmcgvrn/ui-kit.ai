@@ -1,3 +1,7 @@
+/* -------------------------------------------------------------------------------------------------
+ * Get page items
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface GetPageItemsOptions {
   /** The current page, 1-based. Out of range counts as the nearest page. */
   page: number
@@ -8,12 +12,6 @@ export interface GetPageItemsOptions {
   /** The number of pages shown on each side of the current page. Defaults to 1. */
   siblingCount?: number
 }
-
-/** A page number, or a marker for a run of pages left out at the start or the end. */
-export type PageItem = 'ellipsis-end' | 'ellipsis-start' | number
-
-/** The first and last page, the current page, and two ellipses all take a slot. */
-const FIXED_SLOTS = 5
 
 /** Lists the pages to show, with markers for the runs left out. */
 export function getPageItems({ page, pageCount, siblingCount = 1 }: GetPageItemsOptions): PageItem[] {
@@ -35,6 +33,16 @@ export function getPageItems({ page, pageCount, siblingCount = 1 }: GetPageItems
   return [1, 'ellipsis-start', ...range(current - siblings, current + siblings), 'ellipsis-end', pageCount]
 }
 
+/** The first and last page, the current page, and two ellipses all take a slot. */
+const FIXED_SLOTS = 5
+
 function range(from: number, to: number) {
   return Array.from({ length: to - from + 1 }, (_, index) => from + index)
 }
+
+/* -------------------------------------------------------------------------------------------------
+ * Page item
+ * -----------------------------------------------------------------------------------------------*/
+
+/** A page number, or a marker for a run of pages left out at the start or the end. */
+export type PageItem = 'ellipsis-end' | 'ellipsis-start' | number

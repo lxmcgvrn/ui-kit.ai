@@ -3,38 +3,9 @@ import { tv } from 'tailwind-variants'
 
 import { Loader } from '../loader/loader'
 
-/**
- * Get the initials from a given name.
- * @example
- * getInitials("Foo") // "F"
- * getInitials("Foo Bar") // "FB"
- */
-export function getInitials(name?: string) {
-  if (name == null) {
-    return '?'
-  }
-
-  const [first, last] = name.split(' ')
-
-  if (first == null) {
-    return '?'
-  }
-  if (last == null) {
-    return first[0]
-  }
-  return `${first[0] ?? ''}${last[0] ?? ''}`
-}
-getInitials.displayName = 'getInitials'
-
-const avatarStyles = tv({
-  base: 'bg-tint-1 border-accent-a4 text-md flex size-12 shrink-0 items-center justify-center uppercase',
-  variants: {
-    variant: {
-      circle: 'rounded-full',
-      square: 'rounded-md',
-    },
-  },
-})
+/* -------------------------------------------------------------------------------------------------
+ * Avatar
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface AvatarProps {
   /** Optional className */
@@ -57,67 +28,61 @@ export interface AvatarProps {
 }
 
 /** Renders an avatar, falling back to initials when there is no image. */
-export function Avatar({ className, isLoading, name, src, variant = 'circle' }: AvatarProps) {
-  const initials: string | undefined = getInitials(name)
-
-  const [img_src, setImgSrc] = useState(src)
+export function Avatar({ className, isLoading = false, name, src, variant = 'circle' }: AvatarProps) {
+  const [imgSrc, setImgSrc] = useState(src)
 
   useEffect(() => {
-    if (src != null) {
-      const img = new Image()
-      img.src = src
-      img.onload = () => {
-        setImgSrc(src)
-      }
+    if (src == null) return
+
+    const img = new Image()
+    img.src = src
+    img.onload = () => {
+      setImgSrc(src)
     }
   }, [src])
 
-  if (isLoading === true) {
-    return (
-      <div
-        className={avatarStyles({
-          className,
-          variant,
-        })}
-      >
-        <Loader />
-      </div>
-    )
-  }
-
-  if (img_src != null) {
+  if (!isLoading && imgSrc != null) {
     return (
       <img
         alt='avatar'
-        className={avatarStyles({
-          className,
-          variant,
-        })}
-        src={img_src}
+        className={avatarStyles({ className, variant })}
+        src={imgSrc}
       />
     )
   }
 
-  if (initials == null) {
-    return (
-      <div
-        className={avatarStyles({
-          className,
-          variant,
-        })}
-      />
-    )
-  }
-
-  return (
-    <div
-      className={avatarStyles({
-        className,
-        variant,
-      })}
-    >
-      {initials}
-    </div>
-  )
+  return <div className={avatarStyles({ className, variant })}>{isLoading ? <Loader /> : getInitials(name)}</div>
 }
 Avatar.displayName = 'Avatar'
+
+const avatarStyles = tv({
+  base: 'bg-tint-1 border-accent-a4 flex size-12 shrink-0 items-center justify-center uppercase',
+  variants: {
+    variant: {
+      circle: 'rounded-full',
+      square: 'rounded-md',
+    },
+  },
+})
+
+/* -------------------------------------------------------------------------------------------------
+ * Get initials
+ * -----------------------------------------------------------------------------------------------*/
+
+/**
+ * Get the initials from a given name.
+ * @example
+ * getInitials("Foo") // "F"
+ * getInitials("Foo Bar") // "FB"
+ */
+export function getInitials(name?: string) {
+  if (name == null) return '?'
+
+  const [first, last] = name.split(' ')
+
+  if (first == null) return '?'
+  if (last == null) return first[0]
+
+  return `${first[0] ?? ''}${last[0] ?? ''}`
+}
+getInitials.displayName = 'getInitials'

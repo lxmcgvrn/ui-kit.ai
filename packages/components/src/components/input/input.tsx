@@ -1,21 +1,9 @@
 import { type ComponentProps, type ForwardedRef, type ReactElement } from 'react'
 import { composeRenderProps, Input as RACInput } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
+import { fieldVariants } from '../../styles/field-variants'
 import { AnimatedIconContainer } from '../animated-icon-container/animated-icon-container'
-import { fieldVariants } from '../lib/styles/field-variants'
-
-const inputStyles = tv({
-  base: ['px-3', 'text-sm', 'w-full', 'text-start align-middle'],
-  extend: fieldVariants,
-  variants: {
-    hasIcon: {
-      false: '',
-      true: 'pl-(--height-ui-element)',
-    },
-  },
-})
 
 export interface InputProps extends ComponentProps<typeof RACInput> {
   /** A decorative icon rendered inside the start of the input. Swapping it animates. */
@@ -37,16 +25,7 @@ export const Input = ({ icon, isBorderless, ref, ...props }: InputProps) => {
       )}
       <RACInput
         {...props}
-        className={composeRenderProps(props.className, (className, rp) =>
-          twMerge(
-            inputStyles({
-              ...rp,
-              hasIcon: icon != null,
-              isBorderless,
-            }),
-            className
-          )
-        )}
+        className={composeRenderProps(props.className, (className) => inputStyles({ className, hasIcon: icon != null, isBorderless }))}
         data-variant-borderless={isBorderless}
         ref={ref}
       />
@@ -54,3 +33,13 @@ export const Input = ({ icon, isBorderless, ref, ...props }: InputProps) => {
   )
 }
 Input.displayName = 'Input'
+
+const inputStyles = tv({
+  base: 'w-full px-3 text-start text-sm',
+  extend: fieldVariants,
+  variants: {
+    hasIcon: {
+      true: 'pl-(--height-ui-element)',
+    },
+  },
+})

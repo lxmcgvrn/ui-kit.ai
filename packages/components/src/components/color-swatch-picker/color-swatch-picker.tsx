@@ -13,26 +13,9 @@ import { tv } from 'tailwind-variants'
 
 import { ColorSwatch } from '../color-swatch/color-swatch'
 
-const pickerStyles = tv({
-  base: 'flex gap-2',
-  variants: {
-    layout: {
-      grid: 'flex-row flex-wrap items-center',
-      stack: 'flex-col items-start',
-    },
-  },
-})
-
-const itemStyles = tv({
-  base: [
-    'rounded-sm',
-    'cursor-pointer',
-    'outline-neutral-12 outline-offset-2',
-    'selected:outline-2',
-    'disabled:cursor-not-allowed disabled:opacity-50',
-    'forced-colors:selected:outline-[Highlight]',
-  ],
-})
+/* -------------------------------------------------------------------------------------------------
+ * Color swatch picker
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface ColorSwatchPickerProps extends RACColorSwatchPickerProps {}
 
@@ -47,6 +30,20 @@ export function ColorSwatchPicker({ layout = 'grid', ...props }: ColorSwatchPick
   )
 }
 ColorSwatchPicker.displayName = 'ColorSwatchPicker'
+
+const pickerStyles = tv({
+  base: 'flex gap-2',
+  variants: {
+    layout: {
+      grid: 'flex-row flex-wrap items-center',
+      stack: 'flex-col items-start',
+    },
+  },
+})
+
+/* -------------------------------------------------------------------------------------------------
+ * Color swatch picker item
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface ColorSwatchPickerItemProps extends RACColorSwatchPickerItemProps {
   /** Rendered inside the item. Defaults to a `ColorSwatch` of the item's own color. */
@@ -65,3 +62,11 @@ export function ColorSwatchPickerItem({ children = <ColorSwatch />, ...props }: 
   )
 }
 ColorSwatchPickerItem.displayName = 'ColorSwatchPickerItem'
+
+const itemStyles = tv({
+  base: [
+    'cursor-pointer rounded-sm',
+    'outline-neutral-12 selected:outline-2 forced-colors:selected:outline-[Highlight] outline-offset-2',
+    'disabled:cursor-not-allowed disabled:opacity-50',
+  ],
+})

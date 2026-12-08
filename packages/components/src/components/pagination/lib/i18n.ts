@@ -1,3 +1,4 @@
+/** The library's user-facing strings, in English. */
 export const i18n = {
   form: {
     required: 'Required',

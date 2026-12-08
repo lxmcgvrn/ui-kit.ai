@@ -11,16 +11,16 @@ export type CodeHighlighter = (code: string, language: string) => ReactNode[] | 
 export const CodeHighlighterContext = createContext<CodeHighlighter | null>(null)
 CodeHighlighterContext.displayName = 'CodeHighlighterContext'
 
-/** Keys lines by position, with newlines between so copies stay multi-line. */
-export function joinLines(lines: ReactNode[]): ReactNode[] {
-  // A highlighter can reuse one node across lines, so its own key can repeat.
-  return lines.map((line, index) => createElement(Fragment, { key: index }, index > 0 && '\n', line))
-}
-
 /** Highlights `code` with the nearest provider. Without one, the lines stay plain. */
 export function useHighlightedLines(code: string, language?: string): ReactNode[] {
   const highlight = use(CodeHighlighterContext)
   const highlighted = highlight == null || language == null ? undefined : highlight(code, language)
 
   return highlighted ?? splitLines(code)
+}
+
+/** Keys lines by position, with newlines between so copies stay multi-line. */
+export function joinLines(lines: ReactNode[]): ReactNode[] {
+  // A highlighter can reuse one node across lines, so its own key can repeat.
+  return lines.map((line, index) => createElement(Fragment, { key: index }, index > 0 && '\n', line))
 }

@@ -15,6 +15,9 @@ const tester = new RuleTester({
 const sections = (...parts: [title: string, code: string][]) =>
   parts.map(([title, code]) => `${formatDivider(title)}\n\n${code}`).join('\n\n')
 
+/** Sections, plus one more export, so the module needs its dividers. */
+const multi = (...parts: [title: string, code: string][]) => sections(...parts, ['Other', 'export const other = 1'])
+
 describe('formatDivider', () => {
   it('draws three lines, 100 wide', () => {
     const lines = formatDivider('Table body').split('\n')
@@ -48,55 +51,80 @@ tester.run('section-divider', plugin.rules['section-divider'], {
 tester.run('section-exports', plugin.rules['section-exports'], {
   invalid: [
     {
-      code: 'export const a = 1',
+      code: 'export const a = 1\nexport const b = 2',
       errors: [{ messageId: 'noSections' }],
     },
     {
-      code: `const a = 1\n\n${sections(['B', 'export const b = a'])}`,
-      errors: [{ messageId: 'aboveFirstSection' }],
+      code: sections(['A', 'export const a = 1']),
+      errors: [{ messageId: 'oneSection' }],
+      output: 'export const a = 1',
     },
     {
-      code: sections(['Table', 'export function TableBody() {}']),
-      errors: [{ messageId: 'title' }],
-      output: sections(['Table body', 'export function TableBody() {}']),
-    },
-    {
-      code: sections(['Table', 'export interface TableProps {}']),
-      errors: [{ messageId: 'noPublicValue' }],
-    },
-    {
-      code: sections(['A', 'export const a = 1\nexport const b = 2']),
-      errors: [{ messageId: 'extraValue' }],
-    },
-    {
-      code: sections(['A', 'export interface AProps {}\nexport type AOther = 1\nexport const a = 1']),
-      errors: [{ messageId: 'extraType' }],
-    },
-    {
-      code: sections(['A', 'function helper() {}\nexport function a() { helper() }']),
+      code: 'function helper() {}\nexport function a() { helper() }',
       errors: [{ messageId: 'privateFirst' }],
     },
     {
-      code: sections(['A', 'export function a() {}\nexport interface AProps {}']),
+      code: `const a = 1\n\n${multi(['B', 'export const b = a'])}`,
+      errors: [{ messageId: 'aboveFirstSection' }],
+    },
+    {
+      code: multi(['Table', 'export function TableBody() {}']),
+      errors: [{ messageId: 'title' }],
+      output: multi(['Table body', 'export function TableBody() {}']),
+    },
+    {
+      code: multi(['A', 'const a = 1']),
+      errors: [{ messageId: 'noExport' }],
+    },
+    {
+      code: multi(['Table', 'export interface TableProps {}']),
+      errors: [{ messageId: 'title' }],
+      output: multi(['Table props', 'export interface TableProps {}']),
+    },
+    {
+      code: multi(['DEFAULT_THEMES', "export const DEFAULT_THEMES = ['light']"]),
+      errors: [{ messageId: 'title' }],
+      output: multi(['Default themes', "export const DEFAULT_THEMES = ['light']"]),
+    },
+    {
+      code: multi(['A', 'export const a = 1\nexport const b = 2']),
+      errors: [{ messageId: 'extraValue' }],
+    },
+    {
+      code: multi(['A', 'export interface AProps {}\nexport type AOther = 1\nexport const a = 1']),
+      errors: [{ messageId: 'extraType' }],
+    },
+    {
+      code: multi(['A', 'function helper() {}\nexport function a() { helper() }']),
+      errors: [{ messageId: 'privateFirst' }],
+    },
+    {
+      code: multi(['A', 'export function a() {}\nexport interface AProps {}']),
       errors: [{ messageId: 'typeFirst' }],
     },
     {
-      code: sections(['A', 'export function a() {}\nconst b = 1\na.displayName = "A"']),
+      code: multi(['A', 'export function a() {}\nconst b = 1\na.displayName = "A"']),
       errors: [{ messageId: 'displayName' }],
     },
     {
-      code: sections(['A', 'export const a = 1\nimport b from "b"']),
+      code: multi(['A', 'export const a = 1\nimport b from "b"']),
       errors: [{ messageId: 'importInSection' }],
     },
     {
-      code: sections(['A', 'export const a = 1\nconst b = 2\nexport { b }']),
+      code: multi(['A', 'export const a = 1\nconst b = 2\nexport { b }']),
       errors: [{ messageId: 'inlineExport' }],
     },
   ],
   valid: [
-    `import { x } from 'x'\n\n${sections(['Table body', 'export interface TableBodyProps {}\nexport function TableBody() {}\nTableBody.displayName = "TableBody"\nfunction helper() {}'])}`,
-    sections(['URL field', 'export function URLField() {}']),
-    sections(['Use scroll area', 'export function useScrollArea() {}']),
+    "'use client'\n\nimport { x } from 'x'\n\nexport interface AProps {}\nexport function A() {}\nA.displayName = 'A'\nfunction helper() {}",
+    `import { x } from 'x'\n\n${multi(['Table body', 'export interface TableBodyProps {}\nexport function TableBody() {}\nTableBody.displayName = "TableBody"\nfunction helper() {}'])}`,
+    multi(['URL field', 'export function URLField() {}']),
+    multi(['Use scroll area', 'export function useScrollArea() {}']),
+    multi(['Intent', "export type Intent = 'error'"]),
+    multi(['Default themes', "export const DEFAULT_THEMES = ['light']"]),
+    `'use client'\n\n${multi(['A', 'export const a = 1'])}`,
+    multi(['A', 'const base = 1\nexport const a = base + 1']),
+    multi(['A', 'interface AProps {}\nexport function a(props: AProps) {}']),
   ],
 })
 
@@ -120,6 +148,10 @@ tester.run('private-placement', plugin.rules['private-placement'], {
         'export function a() {}\ninterface LabelProps {}\nfunction Unused() {}\nfunction Label(props: LabelProps) { return a }',
       ]),
       errors: [{ data: { name: 'LabelProps', section: 'A', user: 'Label' }, messageId: 'belowUser' }],
+    },
+    {
+      code: 'function Icon() {}\nexport function a() { return <Icon /> }',
+      errors: [{ data: { name: 'Icon', user: 'a' }, messageId: 'belowUser' }],
     },
   ],
   valid: [

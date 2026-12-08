@@ -3,21 +3,19 @@ import path from 'path'
 import { describe, expect, test } from 'vitest'
 
 const componentsDir = path.join(__dirname, '..', 'components')
+const libDir = path.join(__dirname, '..', 'lib')
 
-/** Each component's module, and the `.tsx` modules in `lib/`. */
-const componentEntries = fs
-  .readdirSync(componentsDir, { withFileTypes: true })
-  .filter((entry) => entry.isDirectory())
-  .flatMap((entry) => {
-    const folder = path.join(componentsDir, entry.name)
-    if (entry.name === 'lib') {
-      return fs
-        .readdirSync(folder)
-        .filter((name) => name.endsWith('.tsx') && !name.endsWith('.test.tsx'))
-        .map((name) => ({ dir: path.basename(name, '.tsx'), file: path.join(folder, name) }))
-    }
-    return [{ dir: entry.name, file: path.join(folder, `${entry.name}.tsx`) }]
-  })
+/** Each component's module, and the shared `.tsx` modules in `lib/`. */
+const componentEntries = [
+  ...fs
+    .readdirSync(componentsDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => ({ dir: entry.name, file: path.join(componentsDir, entry.name, `${entry.name}.tsx`) })),
+  ...fs
+    .readdirSync(libDir)
+    .filter((name) => name.endsWith('.tsx') && !name.endsWith('.test.tsx'))
+    .map((name) => ({ dir: path.basename(name, '.tsx'), file: path.join(libDir, name) })),
+]
 
 describe.skip('JSDoc comments for named exports', async () => {
   for (const { dir, file } of componentEntries) {

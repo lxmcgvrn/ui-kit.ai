@@ -1,6 +1,8 @@
 'use client'
 
 import './index.css'
+export { type CodeHighlighter, CodeHighlighterContext, useHighlightedLines } from '../lib/code-highlighter'
+export { useKbd } from '../lib/hooks/use-kbd'
 export { Alert, type AlertProps } from './alert/alert'
 export { AnimatedIconContainer, type AnimatedIconContainerProps } from './animated-icon-container/animated-icon-container'
 export { AnimatedText, type AnimatedTextProps } from './animated-text/animated-text'
@@ -161,8 +163,6 @@ export { Heading, type HeadingProps } from './heading/heading'
 export { Input, type InputProps } from './input/input'
 export { Kbd, type KbdProps } from './kbd/kbd'
 export { Label, type LabelProps } from './label/label'
-export { type CodeHighlighter, CodeHighlighterContext, useHighlightedLines } from './lib/code-highlighter'
-export { useKbd } from './lib/hooks/use-kbd'
 export { Link, type LinkProps } from './link/link'
 export {
   ListBox,

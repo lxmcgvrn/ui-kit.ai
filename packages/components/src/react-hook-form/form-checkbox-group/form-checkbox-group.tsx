@@ -1,5 +1,5 @@
 import { composeRenderProps } from 'react-aria-components'
-import { useController, useFormContext } from 'react-hook-form'
+import { useController } from 'react-hook-form'
 
 import type { CheckboxGroupProps } from '../../components/checkbox-group/checkbox-group'
 
@@ -15,32 +15,29 @@ export interface FormCheckboxGroupProps extends CheckboxGroupProps {
 export function FormCheckboxGroup({ children, ...props }: FormCheckboxGroupProps) {
   if (props.name == null) throw new Error('FormCheckboxGroup requires a name prop')
 
-  const { control } = useFormContext()
-
-  const { field, fieldState } = useController({
-    control,
+  const {
+    field: { disabled, name, onBlur, onChange, ref, ...field },
+    fieldState: { error, invalid },
+  } = useController({
     defaultValue: props.value ?? props.defaultValue ?? [],
+    disabled: props.isDisabled,
     name: props.name,
   })
-
-  const { disabled: isDisabled, name, onBlur, onChange, ref } = field
-  const { error, invalid } = fieldState
-  const value = (field.value ?? []) as string[]
 
   return (
     <CheckboxGroup
       {...props}
-      isDisabled={isDisabled}
+      isDisabled={disabled}
       isInvalid={invalid}
       name={name}
       onBlur={onBlur}
-      onChange={(k) => {
-        onChange(k)
-        props.onChange?.(k)
+      onChange={(next) => {
+        onChange(next)
+        props.onChange?.(next)
       }}
       ref={ref}
       validationBehavior='aria' // Let React Hook Form handle validation instead of the browser.
-      value={value}
+      value={(field.value ?? []) as string[]}
     >
       {composeRenderProps(children, (children) => (
         <>

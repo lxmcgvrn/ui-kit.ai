@@ -6,10 +6,8 @@ import { useCallback, useSyncExternalStore } from 'react'
 
 import type { LineHighlighter, ShikiThemes } from '../lib/highlight'
 
-import { CodeHighlighterContext } from '../../components/lib/code-highlighter'
+import { CodeHighlighterContext } from '../../lib/code-highlighter'
 import { DEFAULT_THEMES, findLineHighlighter, getLineHighlighters, loadHighlighter, subscribe } from '../lib/highlight'
-
-const NONE: ReadonlyMap<string, LineHighlighter> = new Map()
 
 export interface ShikiProviderProps {
   /** Highlights every `CodeBlockBody`, `CodeInline` and `Markdown` inside. */
@@ -41,3 +39,5 @@ export function ShikiProvider({ children, themes = DEFAULT_THEMES }: ShikiProvid
   return <CodeHighlighterContext value={highlight}>{children}</CodeHighlighterContext>
 }
 ShikiProvider.displayName = 'ShikiProvider'
+
+const NONE: ReadonlyMap<string, LineHighlighter> = new Map()

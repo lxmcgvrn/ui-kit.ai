@@ -260,11 +260,12 @@ export default [
     },
   },
   {
-    // Sections, one public export each: trialled on the table first.
-    files: ['packages/components/src/components/table/table.tsx'],
+    // Sections, one export each. Barrels are exempt: they re-export.
+    files: ['packages/components/src/components/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.*', '**/index.ts'],
     plugins: { 'package-structure': packageStructure },
     rules: {
-      // Until comment-slop skips divider lines.
+      // Until comment-slop 1.3.0, which skips divider lines, is on npm.
       'comment-slop/write-short': 'off',
       'package-structure/private-placement': 'error',
       'package-structure/section-divider': 'error',

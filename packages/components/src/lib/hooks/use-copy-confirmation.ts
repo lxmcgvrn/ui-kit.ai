@@ -1,8 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-/** How long the "copied" confirmation stands in for the resting state. */
-const COPY_CONFIRM_MS = 1500
-
 /** Drives the confirmed-state swap shared by every copy-to-clipboard button. */
 export function useCopyConfirmation() {
   const [hasCopied, setHasCopied] = useState(false)
@@ -24,3 +21,6 @@ export function useCopyConfirmation() {
 
   return { confirmCopy, hasCopied }
 }
+
+/** How long the "copied" confirmation stands in for the resting state. */
+const COPY_CONFIRM_MS = 1500

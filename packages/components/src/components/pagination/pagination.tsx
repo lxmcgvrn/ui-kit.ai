@@ -8,45 +8,15 @@ import { twMerge } from 'tailwind-merge'
 
 import { Button, type ButtonProps } from '../button/button'
 import { Label } from '../label/label'
-import { i18n } from '../lib/i18n'
 import { ListBox, ListBoxItem } from '../list-box/list-box'
 import { Popover } from '../popover/popover'
 import { Select, SelectButton, type SelectProps } from '../select/select'
 import { getPageItems } from './lib/get-page-items'
+import { i18n } from './lib/i18n'
 
-const DEFAULT_PAGE_SIZE = 10
-const DEFAULT_PAGE_SIZE_OPTIONS = [10, 20, 50]
-
-/** What the parts of a `Pagination` know about the current page. */
-export interface PaginationState {
-  /** The 1-based number of the last item on the page, or 0 with no items. */
-  end: number
-
-  /** The current page, 1-based, clamped into the range of pages. */
-  page: number
-
-  /** The number of pages. Zero when there are no items. */
-  pageCount: number
-
-  /** The number of items on a full page. */
-  pageSize: number
-
-  /** The 1-based number of the first item on the page, or 0 with no items. */
-  start: number
-
-  /** The number of items in total. */
-  total: number
-}
-
-interface PaginationContextValue {
-  setPage: (page: number) => void
-  setPageSize: (pageSize: number) => void
-  state: PaginationState
-}
-
-/** Lets the parts read and change the state the root owns. */
-const PaginationContext = createContext<null | PaginationContextValue>(null)
-PaginationContext.displayName = 'PaginationContext'
+/* -------------------------------------------------------------------------------------------------
+ * Pagination
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface PaginationProps extends ComponentPropsWithoutRef<'nav'> {
   /** The initial page when uncontrolled, 1-based. Defaults to 1. */
@@ -77,7 +47,7 @@ export function Pagination({
   children,
   className,
   defaultPage = 1,
-  defaultPageSize = DEFAULT_PAGE_SIZE,
+  defaultPageSize = 10,
   onPageChange,
   onPageSizeChange,
   page: pageProp,
@@ -86,7 +56,6 @@ export function Pagination({
   ...props
 }: PaginationProps) {
   const [requestedPage, setRequestedPage] = useControlledState(pageProp, defaultPage, onPageChange)
-
   const [requestedPageSize, setRequestedPageSize] = useControlledState(pageSizeProp, defaultPageSize, onPageSizeChange)
 
   const pageSize = Math.max(1, Math.floor(requestedPageSize))
@@ -125,6 +94,45 @@ export function Pagination({
 }
 Pagination.displayName = 'Pagination'
 
+interface PaginationContextValue {
+  setPage: (page: number) => void
+  setPageSize: (pageSize: number) => void
+  state: PaginationState
+}
+
+/** Lets the parts read and change the state the root owns. */
+const PaginationContext = createContext<null | PaginationContextValue>(null)
+PaginationContext.displayName = 'PaginationContext'
+
+/* -------------------------------------------------------------------------------------------------
+ * Pagination state
+ * -----------------------------------------------------------------------------------------------*/
+
+/** What the parts of a `Pagination` know about the current page. */
+export interface PaginationState {
+  /** The 1-based number of the last item on the page, or 0 with no items. */
+  end: number
+
+  /** The current page, 1-based, clamped into the range of pages. */
+  page: number
+
+  /** The number of pages. Zero when there are no items. */
+  pageCount: number
+
+  /** The number of items on a full page. */
+  pageSize: number
+
+  /** The 1-based number of the first item on the page, or 0 with no items. */
+  start: number
+
+  /** The number of items in total. */
+  total: number
+}
+
+/* -------------------------------------------------------------------------------------------------
+ * Pagination summary
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface PaginationSummaryProps extends Omit<ComponentPropsWithoutRef<'span'>, 'children'> {
   /** Replaces the text "11-20 of 100". A function builds it from the state. */
   children?: ((state: PaginationState) => ReactNode) | ReactNode
@@ -153,10 +161,23 @@ export function PaginationSummary({ children, className, ...props }: PaginationS
 }
 PaginationSummary.displayName = 'PaginationSummary'
 
-export interface PaginationFirstProps extends PaginationButtonProps {}
+function usePaginationContext(part: string) {
+  const context = use(PaginationContext)
+  if (context == null) throw new Error(`${part} must be rendered inside a Pagination`)
+  return context
+}
 
-/** Props shared by the buttons that step the page. */
-interface PaginationButtonProps extends Omit<ButtonProps, 'isIcon'> {}
+/** Formats numbers for the locale the app (or its `I18nProvider`) runs in. */
+function useNumberFormat() {
+  const { locale } = useLocale()
+  return useMemo(() => new Intl.NumberFormat(locale), [locale])
+}
+
+/* -------------------------------------------------------------------------------------------------
+ * Pagination first
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface PaginationFirstProps extends PaginationButtonProps {}
 
 /** Jumps to the first page. */
 export function PaginationFirst(props: PaginationFirstProps) {
@@ -176,65 +197,8 @@ export function PaginationFirst(props: PaginationFirstProps) {
 }
 PaginationFirst.displayName = 'PaginationFirst'
 
-export interface PaginationPreviousProps extends PaginationButtonProps {}
-
-/** Steps to the previous page. */
-export function PaginationPrevious(props: PaginationPreviousProps) {
-  const { setPage, state } = usePaginationContext('PaginationPrevious')
-
-  return (
-    <PaginationIconButton
-      aria-label={i18n.pagination.previous}
-      icon={<LucideChevronLeft className='rtl:rotate-180' />}
-      isAtBound={state.page <= 1}
-      onStep={() => {
-        setPage(state.page - 1)
-      }}
-      {...props}
-    />
-  )
-}
-PaginationPrevious.displayName = 'PaginationPrevious'
-
-export interface PaginationNextProps extends PaginationButtonProps {}
-
-/** Steps to the next page. */
-export function PaginationNext(props: PaginationNextProps) {
-  const { setPage, state } = usePaginationContext('PaginationNext')
-
-  return (
-    <PaginationIconButton
-      aria-label={i18n.pagination.next}
-      icon={<LucideChevronRight className='rtl:rotate-180' />}
-      isAtBound={state.page >= state.pageCount}
-      onStep={() => {
-        setPage(state.page + 1)
-      }}
-      {...props}
-    />
-  )
-}
-PaginationNext.displayName = 'PaginationNext'
-
-export interface PaginationLastProps extends PaginationButtonProps {}
-
-/** Jumps to the last page. */
-export function PaginationLast(props: PaginationLastProps) {
-  const { setPage, state } = usePaginationContext('PaginationLast')
-
-  return (
-    <PaginationIconButton
-      aria-label={i18n.pagination.last}
-      icon={<LucideChevronsRight className='rtl:rotate-180' />}
-      isAtBound={state.page >= state.pageCount}
-      onStep={() => {
-        setPage(state.pageCount)
-      }}
-      {...props}
-    />
-  )
-}
-PaginationLast.displayName = 'PaginationLast'
+/** Props shared by the buttons that step the page. */
+interface PaginationButtonProps extends Omit<ButtonProps, 'isIcon'> {}
 
 interface PaginationIconButtonProps extends PaginationButtonProps {
   icon: ReactNode
@@ -260,6 +224,82 @@ function PaginationIconButton({ children, icon, isAtBound, isDisabled, onPress, 
   )
 }
 PaginationIconButton.displayName = 'PaginationIconButton'
+
+/* -------------------------------------------------------------------------------------------------
+ * Pagination previous
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface PaginationPreviousProps extends PaginationButtonProps {}
+
+/** Steps to the previous page. */
+export function PaginationPrevious(props: PaginationPreviousProps) {
+  const { setPage, state } = usePaginationContext('PaginationPrevious')
+
+  return (
+    <PaginationIconButton
+      aria-label={i18n.pagination.previous}
+      icon={<LucideChevronLeft className='rtl:rotate-180' />}
+      isAtBound={state.page <= 1}
+      onStep={() => {
+        setPage(state.page - 1)
+      }}
+      {...props}
+    />
+  )
+}
+PaginationPrevious.displayName = 'PaginationPrevious'
+
+/* -------------------------------------------------------------------------------------------------
+ * Pagination next
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface PaginationNextProps extends PaginationButtonProps {}
+
+/** Steps to the next page. */
+export function PaginationNext(props: PaginationNextProps) {
+  const { setPage, state } = usePaginationContext('PaginationNext')
+
+  return (
+    <PaginationIconButton
+      aria-label={i18n.pagination.next}
+      icon={<LucideChevronRight className='rtl:rotate-180' />}
+      isAtBound={state.page >= state.pageCount}
+      onStep={() => {
+        setPage(state.page + 1)
+      }}
+      {...props}
+    />
+  )
+}
+PaginationNext.displayName = 'PaginationNext'
+
+/* -------------------------------------------------------------------------------------------------
+ * Pagination last
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface PaginationLastProps extends PaginationButtonProps {}
+
+/** Jumps to the last page. */
+export function PaginationLast(props: PaginationLastProps) {
+  const { setPage, state } = usePaginationContext('PaginationLast')
+
+  return (
+    <PaginationIconButton
+      aria-label={i18n.pagination.last}
+      icon={<LucideChevronsRight className='rtl:rotate-180' />}
+      isAtBound={state.page >= state.pageCount}
+      onStep={() => {
+        setPage(state.pageCount)
+      }}
+      {...props}
+    />
+  )
+}
+PaginationLast.displayName = 'PaginationLast'
+
+/* -------------------------------------------------------------------------------------------------
+ * Pagination pages
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface PaginationPagesProps extends ComponentPropsWithoutRef<'ol'> {
   /** The number of pages shown on each side of the current page. Defaults to 1. */
@@ -307,6 +347,10 @@ export function PaginationPages({ className, siblingCount = 1, ...props }: Pagin
 }
 PaginationPages.displayName = 'PaginationPages'
 
+/* -------------------------------------------------------------------------------------------------
+ * Pagination page size
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface PaginationPageSizeProps extends Omit<SelectProps, 'children' | 'defaultValue' | 'onChange' | 'selectionMode' | 'value'> {
   /** Replaces the label text "Rows per page". */
   children?: ReactNode
@@ -349,14 +393,4 @@ export function PaginationPageSize({ children, className, options = DEFAULT_PAGE
 }
 PaginationPageSize.displayName = 'PaginationPageSize'
 
-/** Formats numbers for the locale the app (or its `I18nProvider`) runs in. */
-function useNumberFormat() {
-  const { locale } = useLocale()
-  return useMemo(() => new Intl.NumberFormat(locale), [locale])
-}
-
-function usePaginationContext(part: string) {
-  const context = use(PaginationContext)
-  if (context == null) throw new Error(`${part} must be rendered inside a Pagination`)
-  return context
-}
+const DEFAULT_PAGE_SIZE_OPTIONS = [10, 20, 50]

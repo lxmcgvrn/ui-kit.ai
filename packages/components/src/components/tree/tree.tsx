@@ -11,11 +11,12 @@ import {
 } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
+import { collectionRowButtonStyles, collectionRowStyles } from '../../styles/collection-row'
 import { Checkbox } from '../checkbox/checkbox'
-import { collectionRowButtonStyles, collectionRowStyles } from '../lib/styles/collection-row'
 
-/** RAC sets `--tree-item-level` on every row, starting at 1. */
-const INDENT = 'ms-[--spacing((var(--tree-item-level)_-_1)_*_2)]'
+/* -------------------------------------------------------------------------------------------------
+ * Tree
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface TreeProps<T extends object = object> extends RACTreeProps<T> {
   /** Which side of the rows the expand chevron sits on. */
@@ -27,12 +28,16 @@ export function Tree<T extends object>({ className, expandIconPosition = 'left',
   return (
     <RACTree
       {...props}
-      {...{ 'data-expand-icon-position': expandIconPosition }}
       className={composeRenderProps(className, (className) => twMerge('flex flex-col gap-0.5', className))}
+      data-expand-icon-position={expandIconPosition}
     />
   )
 }
 Tree.displayName = 'Tree'
+
+/* -------------------------------------------------------------------------------------------------
+ * Tree item
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface TreeItemProps<T extends object = object> extends Omit<RACTreeItemProps<T>, 'children'> {
   /** Nested `TreeItem` elements; their presence is what grows the chevron. */
@@ -47,19 +52,22 @@ export function TreeItem<T extends object>({ children, className, title, ...prop
   return (
     <RACTreeItem
       {...props}
-      className={composeRenderProps(className, (className) => twMerge(collectionRowStyles(), INDENT, className))}
+      // Indents by level; React Aria counts levels from 1.
+      className={composeRenderProps(className, (className) =>
+        twMerge(collectionRowStyles(), 'ms-[--spacing((var(--tree-item-level)_-_1)_*_2)]', className)
+      )}
     >
       <RACTreeItemContent>
         {({ allowsDragging, hasChildItems, selectionBehavior, selectionMode }) => (
           <div className='flex min-w-0 flex-1 items-center gap-2'>
-            {allowsDragging === true ? (
+            {allowsDragging === true && (
               <RACButton
                 className={collectionRowButtonStyles()}
                 slot='drag'
               >
                 <LucideGripVertical aria-hidden />
               </RACButton>
-            ) : null}
+            )}
 
             {hasChildItems ? (
               <TreeItemChevron className='in-data-[expand-icon-position=right]:hidden' />
@@ -70,11 +78,11 @@ export function TreeItem<T extends object>({ children, className, title, ...prop
               />
             )}
 
-            {selectionBehavior === 'toggle' && selectionMode !== 'none' ? <Checkbox slot='selection' /> : null}
+            {selectionBehavior === 'toggle' && selectionMode !== 'none' && <Checkbox slot='selection' />}
 
             <span className='flex-1 truncate'>{title}</span>
 
-            {hasChildItems ? <TreeItemChevron className='in-data-[expand-icon-position=left]:hidden' /> : null}
+            {hasChildItems && <TreeItemChevron className='in-data-[expand-icon-position=left]:hidden' />}
           </div>
         )}
       </RACTreeItemContent>
@@ -85,7 +93,7 @@ export function TreeItem<T extends object>({ children, className, title, ...prop
 }
 TreeItem.displayName = 'TreeItem'
 
-/* Both positions render one of these; the Tree's data attribute picks a side. */
+/** Rendered at both ends; the tree's `data-expand-icon-position` hides one. */
 function TreeItemChevron({ className }: { className?: string }) {
   return (
     <RACButton

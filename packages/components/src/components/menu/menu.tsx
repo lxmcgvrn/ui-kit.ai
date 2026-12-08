@@ -21,7 +21,6 @@ import {
 } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
-import { CheckboxIndicator } from '../checkbox/checkbox'
 import {
   optionDescriptionStyles,
   optionEndStyles,
@@ -33,8 +32,13 @@ import {
   optionsScrollAreaStyles,
   optionStyles,
   optionTextStyles,
-} from '../lib/styles/option'
+} from '../../styles/option'
+import { CheckboxIndicator } from '../checkbox/checkbox'
 import { ScrollArea } from '../scroll-area/scroll-area'
+
+/* -------------------------------------------------------------------------------------------------
+ * Menu
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface MenuProps<T extends object = object> extends RACMenuProps<T> {}
 
@@ -53,6 +57,10 @@ export function Menu<T extends object>(props: MenuProps<T>) {
   )
 }
 Menu.displayName = 'Menu'
+
+/* -------------------------------------------------------------------------------------------------
+ * Menu item
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface MenuItemProps<T extends object = object> extends Omit<RACMenuItemProps<T>, 'children' | 'render'> {
   children?: ReactNode
@@ -129,6 +137,10 @@ export function MenuItem<T extends object>({ children, description, icon, intent
 }
 MenuItem.displayName = 'MenuItem'
 
+/* -------------------------------------------------------------------------------------------------
+ * Menu section
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface MenuSectionProps<T extends object = object> extends RACMenuSectionProps<T> {}
 
 /** Groups related items in a `Menu`. Start it with a `MenuSectionHeader`. */
@@ -141,6 +153,10 @@ export function MenuSection<T extends object>(props: MenuSectionProps<T>) {
   )
 }
 MenuSection.displayName = 'MenuSection'
+
+/* -------------------------------------------------------------------------------------------------
+ * Menu section header
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface MenuSectionHeaderProps extends RACHeaderProps {}
 
@@ -155,6 +171,10 @@ export function MenuSectionHeader(props: MenuSectionHeaderProps) {
 }
 MenuSectionHeader.displayName = 'MenuSectionHeader'
 
+/* -------------------------------------------------------------------------------------------------
+ * Submenu trigger
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface SubmenuTriggerProps extends RACSubmenuTriggerProps {}
 
 /**
@@ -166,6 +186,10 @@ export function SubmenuTrigger(props: SubmenuTriggerProps) {
 }
 SubmenuTrigger.displayName = 'SubmenuTrigger'
 
+/* -------------------------------------------------------------------------------------------------
+ * Menu decorative section
+ * -----------------------------------------------------------------------------------------------*/
+
 /** A non-interactive section inside a `Popover`. */
 export function MenuDecorativeSection(props: { children: ReactNode }) {
   return (
@@ -176,6 +200,10 @@ export function MenuDecorativeSection(props: { children: ReactNode }) {
   )
 }
 MenuDecorativeSection.displayName = 'MenuDecorativeSection'
+
+/* -------------------------------------------------------------------------------------------------
+ * Menu trigger
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface MenuTriggerProps extends RACMenuTriggerProps {}
 

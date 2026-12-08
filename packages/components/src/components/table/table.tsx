@@ -35,7 +35,7 @@ import { tv } from 'tailwind-variants'
 import { AnimatedIconContainer } from '../animated-icon-container/animated-icon-container'
 import { Button } from '../button/button'
 import { Checkbox } from '../checkbox/checkbox'
-import { useScrollAreaInset } from '../lib/hooks/use-scroll-area'
+import { useScrollAreaInset } from '../scroll-area/lib/use-scroll-area'
 import { ScrollArea, type ScrollAreaProps } from '../scroll-area/scroll-area'
 import { Skeleton } from '../skeleton/skeleton'
 
@@ -240,7 +240,7 @@ export function Column({ alignment, allowsResizing, children, className, textVal
     >
       {(renderProps) => (
         <>
-          {/* Takes focus from the header, so Enter sorts and the arrow keys reach the resizer. */}
+          {/* Takes the header's focus, so Enter sorts and arrows reach the resizer. */}
           <RACGroup
             className={twMerge(
               columnContentStyles({ alignment }),

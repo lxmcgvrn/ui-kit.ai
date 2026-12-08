@@ -1,22 +1,8 @@
 import { type ComponentProps, type ForwardedRef } from 'react'
 import { composeRenderProps, TextArea as RACTextArea } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
-import { fieldVariants } from '../lib/styles/field-variants'
-
-const textAreaStyles = tv({
-  base: [
-    'px-3 py-1.5',
-    'text-sm',
-    'w-full',
-    'text-start align-middle',
-    'min-h-24',
-    // Users resize the textarea vertically; the field fixes its width.
-    'resize-y',
-  ],
-  extend: fieldVariants,
-})
+import { fieldVariants } from '../../styles/field-variants'
 
 export interface TextAreaProps extends ComponentProps<typeof RACTextArea> {
   /** When `true`, TextArea renders without its border and background. */
@@ -30,15 +16,7 @@ export const TextArea = ({ isBorderless, ref, ...props }: TextAreaProps) => {
     <div className='relative inline-flex w-full items-center'>
       <RACTextArea
         {...props}
-        className={composeRenderProps(props.className, (className, rp) =>
-          twMerge(
-            textAreaStyles({
-              ...rp,
-              isBorderless,
-            }),
-            className
-          )
-        )}
+        className={composeRenderProps(props.className, (className) => textAreaStyles({ className, isBorderless }))}
         data-variant-borderless={isBorderless}
         ref={ref}
       />
@@ -46,3 +24,8 @@ export const TextArea = ({ isBorderless, ref, ...props }: TextAreaProps) => {
   )
 }
 TextArea.displayName = 'TextArea'
+
+const textAreaStyles = tv({
+  base: 'min-h-24 w-full resize-y px-3 py-1.5 text-start text-sm',
+  extend: fieldVariants,
+})

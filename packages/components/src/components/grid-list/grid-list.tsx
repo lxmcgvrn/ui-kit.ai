@@ -4,8 +4,12 @@ import { LucideGripVertical } from 'lucide-react'
 import { composeRenderProps, Button as RACButton, GridList as RACGridList, GridListItem as RACGridListItem } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
+import { collectionRowButtonStyles, collectionRowStyles } from '../../styles/collection-row'
 import { Checkbox } from '../checkbox/checkbox'
-import { collectionRowButtonStyles, collectionRowStyles } from '../lib/styles/collection-row'
+
+/* -------------------------------------------------------------------------------------------------
+ * Grid list
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface GridListProps<T extends object = object> extends RACGridListProps<T> {}
 
@@ -19,6 +23,10 @@ export function GridList<T extends object>({ className, ...props }: GridListProp
   )
 }
 GridList.displayName = 'GridList'
+
+/* -------------------------------------------------------------------------------------------------
+ * Grid list item
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface GridListItemProps<T extends object = object> extends RACGridListItemProps<T> {}
 
@@ -34,16 +42,16 @@ export function GridListItem<T extends object>({ children, className, ...props }
     >
       {composeRenderProps(children, (children, { allowsDragging, selectionBehavior, selectionMode }) => (
         <>
-          {allowsDragging === true ? (
+          {allowsDragging === true && (
             <RACButton
               className={collectionRowButtonStyles()}
               slot='drag'
             >
               <LucideGripVertical aria-hidden />
             </RACButton>
-          ) : null}
+          )}
 
-          {selectionBehavior === 'toggle' && selectionMode !== 'none' ? <Checkbox slot='selection' /> : null}
+          {selectionBehavior === 'toggle' && selectionMode !== 'none' && <Checkbox slot='selection' />}
 
           <div className='flex min-w-0 flex-1 items-center gap-2'>{children}</div>
         </>

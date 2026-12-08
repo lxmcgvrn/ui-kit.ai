@@ -16,7 +16,6 @@ import {
 } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
-import { CheckboxIndicator } from '../checkbox/checkbox'
 import {
   optionDescriptionStyles,
   optionEndStyles,
@@ -28,8 +27,13 @@ import {
   optionsScrollAreaStyles,
   optionStyles,
   optionTextStyles,
-} from '../lib/styles/option'
+} from '../../styles/option'
+import { CheckboxIndicator } from '../checkbox/checkbox'
 import { ScrollArea } from '../scroll-area/scroll-area'
+
+/* -------------------------------------------------------------------------------------------------
+ * List box
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface ListBoxProps<T extends object = object> extends Omit<RACListBoxProps<T>, 'layout' | 'orientation'> {}
 
@@ -37,17 +41,21 @@ export interface ListBoxProps<T extends object = object> extends Omit<RACListBox
  * A list of options, one or more of them selectable.
  * @remarks Compose `ListBoxItem`s as children, or render one per entry in `items`.
  */
-export function ListBox<T extends object>(props: ListBoxProps<T>) {
+export function ListBox<T extends object>({ className, ...props }: ListBoxProps<T>) {
   return (
     <ScrollArea className={optionsScrollAreaStyles()}>
       <RACListBox
         {...props}
-        className={composeRenderProps(props.className, (className) => optionListStyles({ className }))}
+        className={composeRenderProps(className, (className) => optionListStyles({ className }))}
       />
     </ScrollArea>
   )
 }
 ListBox.displayName = 'ListBox'
+
+/* -------------------------------------------------------------------------------------------------
+ * List box item
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface ListBoxItemProps<T extends object = object> extends Omit<RACListBoxItemProps<T>, 'children' | 'render'> {
   children?: ReactNode
@@ -80,7 +88,7 @@ export function ListBoxItem<T extends object>(props: ListBoxItemProps<T>) {
     >
       {({ isDisabled, isHovered, isSelected, selectionMode }) => (
         <>
-          {icon == null ? null : (
+          {icon != null && (
             <span
               className={optionIconStyles()}
               data-option-icon
@@ -95,7 +103,7 @@ export function ListBoxItem<T extends object>(props: ListBoxItemProps<T>) {
             >
               {children}
             </RACText>
-            {description == null ? null : (
+            {description != null && (
               <RACText
                 className={optionDescriptionStyles()}
                 slot='description'
@@ -104,7 +112,7 @@ export function ListBoxItem<T extends object>(props: ListBoxItemProps<T>) {
               </RACText>
             )}
           </span>
-          {selectionMode === 'multiple' ? (
+          {selectionMode === 'multiple' && (
             <span
               className={optionEndStyles()}
               data-option-end
@@ -115,7 +123,7 @@ export function ListBoxItem<T extends object>(props: ListBoxItemProps<T>) {
                 isSelected={isSelected}
               />
             </span>
-          ) : null}
+          )}
         </>
       )}
     </RACListBoxItem>
@@ -123,27 +131,35 @@ export function ListBoxItem<T extends object>(props: ListBoxItemProps<T>) {
 }
 ListBoxItem.displayName = 'ListBoxItem'
 
+/* -------------------------------------------------------------------------------------------------
+ * List box section
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface ListBoxSectionProps<T extends object = object> extends RACListBoxSectionProps<T> {}
 
 /** Groups related items in a `ListBox`. Start it with a `ListBoxSectionHeader`. */
-export function ListBoxSection<T extends object>(props: ListBoxSectionProps<T>) {
+export function ListBoxSection<T extends object>({ className, ...props }: ListBoxSectionProps<T>) {
   return (
     <RACListBoxSection
       {...props}
-      className={twMerge(optionSectionStyles(), props.className)}
+      className={twMerge(optionSectionStyles(), className)}
     />
   )
 }
 ListBoxSection.displayName = 'ListBoxSection'
 
+/* -------------------------------------------------------------------------------------------------
+ * List box section header
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface ListBoxSectionHeaderProps extends RACHeaderProps {}
 
 /** The heading of a `ListBoxSection`. */
-export function ListBoxSectionHeader(props: ListBoxSectionHeaderProps) {
+export function ListBoxSectionHeader({ className, ...props }: ListBoxSectionHeaderProps) {
   return (
     <RACHeader
       {...props}
-      className={twMerge(optionSectionHeaderStyles(), props.className)}
+      className={twMerge(optionSectionHeaderStyles(), className)}
     />
   )
 }

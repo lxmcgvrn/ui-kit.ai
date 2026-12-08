@@ -20,18 +20,62 @@ import {
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
-import type { Intent } from '../lib/types/intent'
+import type { Intent } from '../../lib/types/intent'
 
-import { AnimatedCollection } from '../lib/animated-collection'
-import { enterExitStyles } from '../lib/styles/transition'
-import { renderSlot, Slot, type SlotNode } from '../lib/types/slotted-node'
+import { AnimatedCollection } from '../../lib/animated-collection'
+import { renderSlot, Slot, type SlotNode } from '../../lib/types/slotted-node'
+import { enterExitStyles } from '../../styles/transition'
 import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
+
+/* -------------------------------------------------------------------------------------------------
+ * Tag
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface TagProps extends ComponentProps<'div'> {
+  /** Colors the icons in its slots. The pill stays neutral. */
+  intent?: Intent
+
+  /** Dashed and clear, for a tag that holds no value yet, such as an idle filter. */
+  isEmpty?: boolean
+
+  /** `sm` for table cells, `md` by default, `lg` to sit beside a `Button`. */
+  size?: 'lg' | 'md' | 'sm'
+
+  /** Decorative node (e.g. an icon) rendered on the left. */
+  slotLeft?: SlotNode
+
+  /** Decorative node (e.g. an icon) rendered on the right. */
+  slotRight?: SlotNode
+}
+
+/**
+ * Holds a label, or a {@link TagButton} or {@link TagLink} and a close button.
+ * @remarks A plain `div`. With two controls, give it `role="group"` and `aria-label`.
+ */
+export function Tag({ children, className, intent, isEmpty, size, slotLeft, slotRight, ...props }: TagProps) {
+  return (
+    <div
+      {...props}
+      className={tagStyles({ className, isEmpty, size })}
+      // The focus-ring rules in index.css key off this marker.
+      data-tag
+    >
+      <TagContext value='tag'>
+        <div className={tagContentStyles({ className: intent })}>
+          {renderSlot(slotLeft, { 'data-slot': Slot.LEFT })}
+          {children}
+          {renderSlot(slotRight, { 'data-slot': Slot.RIGHT })}
+        </div>
+      </TagContext>
+    </div>
+  )
+}
+Tag.displayName = 'Tag'
 
 /** The pill, shared by a `Tag` and a `TagGroupItem`. Neutral, whatever its intent. */
 const tagStyles = tv({
   base: [
-    'inline-flex shrink-0 items-center',
-    'rounded-full border border-transparent',
+    'inline-flex shrink-0 items-center rounded-full border border-transparent',
     'text-accent-12 bg-tint-1 font-normal',
     // Clips a button or link to the pill. Unlike `hidden`, it never scrolls.
     'overflow-clip',
@@ -82,95 +126,13 @@ const tagContentStyles = tv({
   ],
 })
 
-/** Fills the tag. The tag tints, and shows the focus ring. */
-const tagActionStyles = tv({
-  base: [
-    'flex h-full flex-1 items-center gap-(--tag-gap)',
-    'px-(--tag-padding)',
-    '[&:has(>[data-slot=slot-left])]:ps-(--tag-inset)',
-    '[&:has(>[data-slot=slot-right])]:pe-(--tag-inset)',
-    // Leaves a gap before a close button.
-    'not-last:pe-1',
-    'cursor-pointer disabled:cursor-not-allowed',
-  ],
-  variants: {
-    // Squares the tag off at its height, as `Button`'s `isIcon` does.
-    isIcon: {
-      true: 'gap-0 px-(--tag-inset) [&:has(>[data-slot=slot-left])]:ps-(--tag-inset)',
-    },
-  },
-})
-
-const tagCloseStyles = tv({
-  base: [
-    'flex size-(--tag-icon) shrink-0 items-center justify-center',
-    'rounded-full',
-    'cursor-pointer opacity-60',
-    'transition-opacity hover:opacity-100',
-    // Rings the button's own edge, which the tag would clip beyond.
-    'outline-offset-0',
-  ],
-})
-
-interface TagState {
-  /** The group has `onRemove`, so a close button shows. */
-  allowsRemoving: boolean
-
-  /** Inside a `TagGroupItem`, which removes through its group. */
-  isGroupItem: boolean
-}
-
-const TagContext = createContext<null | TagState>(null)
+/** What holds a tag part: a plain tag, or a group item that may remove. */
+const TagContext = createContext<'group-item' | 'removable-group-item' | 'tag' | null>(null)
 TagContext.displayName = 'TagContext'
 
-type TagSize = 'lg' | 'md' | 'sm'
-
-const PLAIN_TAG: TagState = { allowsRemoving: false, isGroupItem: false }
-
-const GROUP_ITEM: TagState = { allowsRemoving: false, isGroupItem: true }
-
-const REMOVABLE_GROUP_ITEM: TagState = { allowsRemoving: true, isGroupItem: true }
-
-export interface TagProps extends ComponentProps<'div'> {
-  /** Colors the icons in its slots. The pill stays neutral. */
-  intent?: Intent
-
-  /** Dashed and clear, for a tag that holds no value yet, such as an idle filter. */
-  isEmpty?: boolean
-
-  /** `sm` for table cells, `md` by default, `lg` to sit beside a `Button`. */
-  size?: TagSize
-
-  /** Decorative node (e.g. an icon) rendered on the left. */
-  slotLeft?: SlotNode
-
-  /** Decorative node (e.g. an icon) rendered on the right. */
-  slotRight?: SlotNode
-}
-
-/**
- * Holds a label, or a {@link TagButton} or {@link TagLink} and a close button.
- * @remarks A plain `div`. With two controls, give it `role="group"` and `aria-label`.
- */
-export function Tag({ children, className, intent, isEmpty, size, slotLeft, slotRight, ...props }: TagProps) {
-  return (
-    <div
-      {...props}
-      className={tagStyles({ className, isEmpty, size })}
-      // The focus-ring rules in index.css key off this marker.
-      data-tag
-    >
-      <TagContext value={PLAIN_TAG}>
-        <div className={tagContentStyles({ className: intent })}>
-          {renderSlot(slotLeft, { 'data-slot': Slot.LEFT })}
-          {children}
-          {renderSlot(slotRight, { 'data-slot': Slot.RIGHT })}
-        </div>
-      </TagContext>
-    </div>
-  )
-}
-Tag.displayName = 'Tag'
+/* -------------------------------------------------------------------------------------------------
+ * Tag button
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface TagButtonProps extends RACButtonProps {
   /** Squares the tag off for an icon. Pass `aria-label` when there is no text. */
@@ -187,7 +149,7 @@ export interface TagButtonProps extends RACButtonProps {
 
 /** Fills a {@link Tag}, and performs an action when pressed. */
 export function TagButton({ children, className, isIcon, slotLeft, slotRight, ...props }: TagButtonProps) {
-  if (useTagState('TagButton').isGroupItem) throw new Error('A TagGroupItem takes `onAction`, not a TagButton.')
+  if (useTagContext('TagButton') !== 'tag') throw new Error('A TagGroupItem takes `onAction`, not a TagButton.')
 
   return (
     <RACButton
@@ -207,6 +169,35 @@ export function TagButton({ children, className, isIcon, slotLeft, slotRight, ..
 }
 TagButton.displayName = 'TagButton'
 
+/** Fills the tag. The tag tints, and shows the focus ring. */
+const tagActionStyles = tv({
+  base: [
+    'flex h-full flex-1 items-center gap-(--tag-gap)',
+    'px-(--tag-padding)',
+    '[&:has(>[data-slot=slot-left])]:ps-(--tag-inset)',
+    '[&:has(>[data-slot=slot-right])]:pe-(--tag-inset)',
+    // Leaves a gap before a close button.
+    'not-last:pe-1',
+    'cursor-pointer disabled:cursor-not-allowed',
+  ],
+  variants: {
+    // Squares the tag off at its height, as `Button`'s `isIcon` does.
+    isIcon: {
+      true: 'gap-0 px-(--tag-inset) [&:has(>[data-slot=slot-left])]:ps-(--tag-inset)',
+    },
+  },
+})
+
+function useTagContext(name: string) {
+  const context = useContext(TagContext)
+  if (context == null) throw new Error(`${name} must be inside a Tag or TagGroupItem.`)
+  return context
+}
+
+/* -------------------------------------------------------------------------------------------------
+ * Tag link
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface TagLinkProps extends RACLinkProps {
   ref?: Ref<HTMLAnchorElement>
 
@@ -219,7 +210,7 @@ export interface TagLinkProps extends RACLinkProps {
 
 /** Fills a {@link Tag}, and navigates somewhere when pressed. */
 export function TagLink({ children, className, slotLeft, slotRight, ...props }: TagLinkProps) {
-  if (useTagState('TagLink').isGroupItem) throw new Error('A TagGroupItem takes `href`, not a TagLink.')
+  if (useTagContext('TagLink') !== 'tag') throw new Error('A TagGroupItem takes `href`, not a TagLink.')
 
   return (
     <RACLink
@@ -239,7 +230,9 @@ export function TagLink({ children, className, slotLeft, slotRight, ...props }: 
 }
 TagLink.displayName = 'TagLink'
 
-const REMOVE_LABEL = 'Remove'
+/* -------------------------------------------------------------------------------------------------
+ * Tag close button
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface TagCloseButtonProps extends Omit<RACButtonProps, 'children' | 'slot'> {
   ref?: Ref<HTMLButtonElement>
@@ -250,15 +243,18 @@ export interface TagCloseButtonProps extends Omit<RACButtonProps, 'children' | '
  * @remarks Labelled "Remove", and its tooltip shows the label. The tag says what goes.
  */
 export function TagCloseButton({ 'aria-label': label, className, ...props }: TagCloseButtonProps) {
-  const { allowsRemoving, isGroupItem } = useTagState('TagCloseButton')
-  if (isGroupItem && !allowsRemoving) return null
+  const context = useTagContext('TagCloseButton')
+  if (context === 'group-item') return null
+
+  const isGroupItem = context === 'removable-group-item'
+  const tooltip = label ?? 'Remove'
 
   // In a group, React Aria labels the button "Remove" and the tag's text.
   return (
     <TooltipTrigger delay={0}>
       <RACButton
         {...props}
-        aria-label={isGroupItem ? label : (label ?? REMOVE_LABEL)}
+        aria-label={isGroupItem ? label : tooltip}
         className={composeRenderProps(className, (className) => tagCloseStyles({ className }))}
         data-tag-close
         slot={isGroupItem ? 'remove' : undefined}
@@ -266,32 +262,45 @@ export function TagCloseButton({ 'aria-label': label, className, ...props }: Tag
         <LucideX aria-hidden />
       </RACButton>
 
-      <Tooltip placement='top'>{label ?? REMOVE_LABEL}</Tooltip>
+      <Tooltip placement='top'>{tooltip}</Tooltip>
     </TooltipTrigger>
   )
 }
 TagCloseButton.displayName = 'TagCloseButton'
 
+const tagCloseStyles = tv({
+  base: [
+    'flex size-(--tag-icon) shrink-0 items-center justify-center rounded-full',
+    'cursor-pointer opacity-60 transition-opacity hover:opacity-100',
+    // Rings the button's own edge, which the tag would clip beyond.
+    'outline-offset-0',
+  ],
+})
+
+/* -------------------------------------------------------------------------------------------------
+ * Tag group
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface TagGroupProps extends RACTagGroupProps {}
 
 /** A focusable list of tags, with keyboard navigation, selection, and removal. */
-export function TagGroup({ children, className, ...props }: TagGroupProps) {
+export function TagGroup({ className, ...props }: TagGroupProps) {
   return (
     <RACTagGroup
       {...props}
       className={twMerge('flex flex-col gap-1.5', className)}
-    >
-      {children}
-    </RACTagGroup>
+    />
   )
 }
 TagGroup.displayName = 'TagGroup'
 
+/* -------------------------------------------------------------------------------------------------
+ * Tag list
+ * -----------------------------------------------------------------------------------------------*/
+
 export interface TagListProps<T extends object = object> extends RACTagListProps<T> {
   ref?: Ref<HTMLDivElement>
 }
-
-const tagListStyles = 'flex flex-wrap items-center gap-1.5 data-empty:text-accent-11 data-empty:text-sm'
 
 /**
  * Holds the tags inside a {@link TagGroup}, wrapping them onto new lines.
@@ -302,12 +311,18 @@ export function TagList<T extends object>({ className, ...props }: TagListProps<
     <AnimatedCollection>
       <RACTagList
         {...props}
-        className={composeRenderProps(className, (className) => twMerge(tagListStyles, className))}
+        className={composeRenderProps(className, (className) =>
+          twMerge('data-empty:text-accent-11 flex flex-wrap items-center gap-1.5 data-empty:text-sm', className)
+        )}
       />
     </AnimatedCollection>
   )
 }
 TagList.displayName = 'TagList'
+
+/* -------------------------------------------------------------------------------------------------
+ * Tag group item
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface TagGroupItemProps extends RACTagProps {
   /** Colors the icon in its slot. The pill stays neutral. */
@@ -316,7 +331,7 @@ export interface TagGroupItemProps extends RACTagProps {
   ref?: Ref<HTMLDivElement>
 
   /** `sm` for table cells, `md` by default, `lg` to sit beside a `Button`. */
-  size?: TagSize
+  size?: TagProps['size']
 
   /** Decorative node (e.g. an icon) rendered on the left. */
   slotLeft?: SlotNode
@@ -336,7 +351,7 @@ export function TagGroupItem({ children, className, intent, size, slotLeft, ...p
       textValue={textValue}
     >
       {composeRenderProps(children, (children, { allowsRemoving }) => (
-        <TagContext value={allowsRemoving ? REMOVABLE_GROUP_ITEM : GROUP_ITEM}>
+        <TagContext value={allowsRemoving ? 'removable-group-item' : 'group-item'}>
           <div className={tagContentStyles({ className: intent })}>
             {renderSlot(slotLeft, { 'data-slot': Slot.LEFT })}
             {children}
@@ -351,16 +366,8 @@ TagGroupItem.displayName = 'TagGroupItem'
 /** The text among `children`, which names the tag to assistive tech. */
 function getTextValue(children: TagGroupItemProps['children']) {
   if (typeof children === 'function') return undefined
-  const text = Children.toArray(children).filter(isString).join('')
+  const text = Children.toArray(children)
+    .filter((child) => typeof child === 'string')
+    .join('')
   return text === '' ? undefined : text
-}
-
-function isString(child: unknown) {
-  return typeof child === 'string'
-}
-
-function useTagState(name: string) {
-  const state = useContext(TagContext)
-  if (state == null) throw new Error(`${name} must be inside a Tag or TagGroupItem.`)
-  return state
 }

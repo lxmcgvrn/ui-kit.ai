@@ -3,22 +3,11 @@ import type { ReactNode } from 'react'
 
 import { LucideInfo } from 'lucide-react'
 import { twMerge } from 'tailwind-merge'
-import { tv } from 'tailwind-variants'
 
-import type { SlotNode } from '../lib/types/slotted-node'
+import type { SlotNode } from '../../lib/types/slotted-node'
 
+import { renderSlot } from '../../lib/types/slotted-node'
 import { Heading } from '../heading/heading'
-import { renderSlot } from '../lib/types/slotted-node'
-
-const actionsStyle = tv({
-  base: 'mx-auto',
-  variants: {
-    actions: {
-      1: '',
-      2: 'grid grid-cols-2 gap-2',
-    },
-  },
-})
 
 export interface EmptyStateProps {
   /** Up to two react nodes — typically buttons — rendered below the body. */
@@ -40,30 +29,20 @@ export interface EmptyStateProps {
 /** Fallback UI shown when there is no data to display. */
 export function EmptyState({ actions, body, className, icon = <LucideInfo />, title }: EmptyStateProps) {
   return (
-    <div className={twMerge('text-center text-balance', 'w-full', 'p-6', 'flex flex-col items-center justify-center', className)}>
+    <div className={twMerge('flex w-full flex-col items-center justify-center p-6 text-center text-balance', className)}>
       {renderSlot(icon, {
         'aria-hidden': true,
         className: 'text-accent-11 mb-4 block size-8 [&>*]:stroke-[1.5]',
         role: 'img',
       })}
-
       <Heading
-        className='text-accent-12 mb-1 text-base'
+        className='mb-1 text-base'
         level={2}
       >
         {title}
       </Heading>
       {body != null ? <p className='mb-4 max-w-lg text-base text-balance'>{body}</p> : null}
-
-      {actions && actions.length > 0 ? (
-        <div
-          className={actionsStyle({
-            actions: actions.length,
-          })}
-        >
-          {actions}
-        </div>
-      ) : null}
+      {actions ? <div className={actions.length === 2 ? 'grid grid-cols-2 gap-2' : undefined}>{actions}</div> : null}
     </div>
   )
 }

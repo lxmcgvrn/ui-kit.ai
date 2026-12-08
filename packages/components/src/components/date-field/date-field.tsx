@@ -20,27 +20,11 @@ import {
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
-import { fieldVariants } from '../lib/styles/field-variants'
+import { fieldVariants } from '../../styles/field-variants'
 
-const dateInputStyles = tv({
-  base: ['flex items-center', 'px-3', 'text-sm', 'w-full whitespace-nowrap'],
-  extend: fieldVariants,
-})
-
-const dateSegmentStyles = tv({
-  base: [
-    'rounded-sm px-0.5',
-    'tabular-nums caret-transparent',
-    'forced-color-adjust-none',
-    'type-literal:text-neutral-10 type-literal:px-0',
-    'placeholder-shown:text-neutral-10',
-    'focus:bg-accent-12 focus:text-accent-1',
-    'disabled:text-neutral-10',
-  ],
-})
-
-/** Renders one editable segment; the default child of {@link DateInput}. */
-const renderDateSegment: RACDateInputProps['children'] = (segment) => <DateSegment segment={segment} />
+/* -------------------------------------------------------------------------------------------------
+ * Date field
+ * -----------------------------------------------------------------------------------------------*/
 
 export interface DateFieldProps<T extends RACDateValue = RACDateValue> extends RACDateFieldProps<T> {
   ref?: ForwardedRef<HTMLDivElement>
@@ -61,57 +45,6 @@ export function DateField<T extends RACDateValue = RACDateValue>({ children = <D
   )
 }
 DateField.displayName = 'DateField'
-
-export interface DateInputProps extends Omit<RACDateInputProps, 'children'> {
-  /** Renders each segment. Defaults to a `DateSegment`. */
-  children?: RACDateInputProps['children']
-
-  /** When `true`, DateInput renders without its border and background. */
-  isBorderless?: boolean
-  ref?: ForwardedRef<HTMLDivElement>
-}
-
-/** Groups the editable segments of a date or time field into one field. */
-export function DateInput({ children = renderDateSegment, isBorderless, ref, ...props }: DateInputProps) {
-  return (
-    <RACDateInput
-      {...props}
-      className={composeRenderProps(props.className, (className, renderProps) =>
-        dateInputStyles({
-          ...renderProps,
-          className,
-          isBorderless,
-        })
-      )}
-      data-variant-borderless={isBorderless}
-      ref={ref}
-    >
-      {children}
-    </RACDateInput>
-  )
-}
-DateInput.displayName = 'DateInput'
-
-export interface DateSegmentProps extends RACDateSegmentProps {
-  ref?: ForwardedRef<HTMLDivElement>
-}
-
-/** A single unit of a date or time, editable by typing or arrow keys. */
-export function DateSegment({ ref, ...props }: DateSegmentProps) {
-  return (
-    <RACDateSegment
-      {...props}
-      className={composeRenderProps(props.className, (className, renderProps) =>
-        dateSegmentStyles({
-          ...renderProps,
-          className,
-        })
-      )}
-      ref={ref}
-    />
-  )
-}
-DateSegment.displayName = 'DateSegment'
 
 interface DateFieldButtonsProps {
   children: ReactNode
@@ -143,3 +76,68 @@ function useDateFieldButtons(isDisabled: boolean) {
     [isDisabled, isEmpty, state]
   )
 }
+
+/* -------------------------------------------------------------------------------------------------
+ * Date input
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface DateInputProps extends Omit<RACDateInputProps, 'children'> {
+  /** Renders each segment. Defaults to a `DateSegment`. */
+  children?: RACDateInputProps['children']
+
+  /** When `true`, DateInput renders without its border and background. */
+  isBorderless?: boolean
+  ref?: ForwardedRef<HTMLDivElement>
+}
+
+/** Groups the editable segments of a date or time field into one field. */
+export function DateInput({ children = renderDateSegment, isBorderless, ref, ...props }: DateInputProps) {
+  return (
+    <RACDateInput
+      {...props}
+      className={composeRenderProps(props.className, (className) => dateInputStyles({ className, isBorderless }))}
+      data-variant-borderless={isBorderless}
+      ref={ref}
+    >
+      {children}
+    </RACDateInput>
+  )
+}
+DateInput.displayName = 'DateInput'
+
+function renderDateSegment(segment: RACDateSegmentProps['segment']) {
+  return <DateSegment segment={segment} />
+}
+
+const dateInputStyles = tv({
+  base: 'flex w-full items-center px-3 text-sm whitespace-nowrap',
+  extend: fieldVariants,
+})
+
+/* -------------------------------------------------------------------------------------------------
+ * Date segment
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface DateSegmentProps extends RACDateSegmentProps {
+  ref?: ForwardedRef<HTMLDivElement>
+}
+
+/** A single unit of a date or time, editable by typing or arrow keys. */
+export function DateSegment(props: DateSegmentProps) {
+  return (
+    <RACDateSegment
+      {...props}
+      className={composeRenderProps(props.className, (className) => dateSegmentStyles({ className }))}
+    />
+  )
+}
+DateSegment.displayName = 'DateSegment'
+
+const dateSegmentStyles = tv({
+  base: [
+    'rounded-sm px-0.5 tabular-nums caret-transparent forced-color-adjust-none',
+    'type-literal:text-neutral-10 type-literal:px-0',
+    'placeholder-shown:text-neutral-10 disabled:text-neutral-10',
+    'focus:bg-accent-12 focus:text-accent-1',
+  ],
+})

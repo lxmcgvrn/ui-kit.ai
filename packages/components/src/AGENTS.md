@@ -1,16 +1,23 @@
 # Layout
 
-- `src/` has one folder per entry point, each treated as a sub package: `components/` (the root entry, `.`, with `index.ts` and `index.css`), `shiki/` (`./shiki`) and `react-hook-form/` (`./react-hook-form`). `__tests__/` holds the legacy jsdom suites, and nothing else sits beside these.
+- `src/` has one folder per entry point, each treated as a sub package: `components/` (the root entry, `.`, with `index.ts` and `index.css`), `shiki/` (`./shiki`) and `react-hook-form/` (`./react-hook-form`). Beside them sit the shared `lib/` and `styles/`, `theme/`, and `__tests__/` for the legacy jsdom suites.
 - Every component has a folder in its entry, named after it, with the module and its test: `components/button/button.tsx`, `components/button/button.test.tsx`. The entry's `index.ts` exports from these paths. Never add an `index.ts` to a component folder.
-- Supporting code goes in `lib/`. Code for one component sits in that component's `lib/`, such as `components/pagination/lib/get-page-items.ts`. Code shared by several components sits in its entry's `lib/`: `components/lib/` (with `hooks/`, `styles/` and `types/`), `shiki/lib/` and `react-hook-form/lib/`.
-- A sub package may import from `components/`. `components/` never imports from `shiki/` or `react-hook-form/`, tests included. Code that both need, such as `code-highlighter.ts`, lives in `components/lib/`.
+- Code for one component sits in that component's `lib/`, such as `components/pagination/lib/get-page-items.ts`. Code shared by several components or entries sits in `src/lib/` (with `hooks/` and `types/`), and shared `tv()` styles in `src/styles/`. Code for one sub package stays in its own `lib/`, such as `shiki/lib/`.
+- A sub package may import from `components/`. `components/` never imports from `shiki/` or `react-hook-form/`, tests included. Code that both need, such as `code-highlighter.ts`, lives in `src/lib/`.
 - Move files with `git mv`, so history follows them.
+
+# Module layout
+
+- A component module reads top-down. ESLint enforces it in `components/`, and its messages say where code goes.
+- A module with one export (a component and its props type) has no section dividers: the export comes first, then its private hooks, components and `tv()` styles, each below its first user.
+- A module with several exports splits into sections, one per export. Each opens with a divider titled after its export in sentence case (`TableBody` → "Table body"), then the export, then its private pieces. `eslint --fix` draws and retitles dividers.
+- Never nest inline render functions (a function written in JSX that returns JSX, inside another). Move the inner one into its own component, or style its state with Tailwind variants.
 
 # Transitions
 
 - For enter/exit and movement transitions, use `ease-out-expo` and `duration-500` unless there is a reason not to. The curve ramps up so steeply that 500ms is perceived as closer to 200-300ms.
 - Colour transitions for interaction states (hover, press) keep the 50ms theme default: write `transition-colors`, with no ease or duration.
-- Items added to or removed from a list, or swapped in one place, animate opacity, scale and blur only, through `enterExitStyles` in `lib/styles/transition.ts`. Never animate their width, height or position: the layout around them snaps. Overlays are different, and still translate as they enter and exit.
+- Items added to or removed from a list, or swapped in one place, animate opacity, scale and blur only, through `enterExitStyles` in `src/styles/transition.ts`. Never animate their width, height or position: the layout around them snaps. Overlays are different, and still translate as they enter and exit.
 - These items sit in a `TransitionGroup`, which marks each one `data-entering` or `data-exiting` and unmounts it once its exit ends. Each item passes its props and `ref` to its root element, and adds `enterExitStyles` itself. Wrap a React Aria collection in `AnimatedCollection` to do the same for its items. `AnimatedIconContainer` swaps icons this way: give it `null` to show nothing.
 - Never use `transition-all` or a bare `transition`: they animate every
   property, including `left`/`right`/`top`/`bottom` and `width`/`height` so a resize slides the element. Name
