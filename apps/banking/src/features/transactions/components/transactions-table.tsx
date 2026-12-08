@@ -114,7 +114,7 @@ export function TransactionsTable() {
         />
         <SearchField
           aria-label='Search transactions'
-          className='ml-auto w-[12rem]'
+          className='ml-auto w-48'
           onChange={onSearchChange}
           value={search}
         >

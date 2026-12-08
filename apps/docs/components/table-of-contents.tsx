@@ -23,7 +23,7 @@ interface Heading {
 export function TableOfContentsDesktop() {
   return (
     <aside className='sticky top-22 hidden h-fit w-52 shrink-0 xl:block'>
-      <ScrollArea className='max-h-[calc(100dvh-8rem)]'>
+      <ScrollArea className='max-h-[calc(100dvh-(--spacing(32)))]'>
         <p className='text-accent-12 mb-2 text-sm font-medium'>On this page</p>
         <TableOfContents />
       </ScrollArea>

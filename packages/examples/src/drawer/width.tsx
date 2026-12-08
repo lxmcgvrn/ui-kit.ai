@@ -7,7 +7,7 @@ export default function DrawerWidth() {
     <DrawerTrigger>
       <Button variant='secondary'>Open wide drawer</Button>
 
-      <Drawer className='sm:w-[36rem]'>
+      <Drawer className='sm:w-144'>
         <DrawerHeader>
           <DrawerTitle>Activity</DrawerTitle>
           <DrawerCloseButton />

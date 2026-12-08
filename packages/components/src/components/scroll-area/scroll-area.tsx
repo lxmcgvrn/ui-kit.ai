@@ -81,13 +81,13 @@ const thumbStyles = tv({
       horizontal: [
         'inset-y-0 start-(--thumb-start) w-(--thumb-length)',
         'after:inset-x-0 after:inset-y-1',
-        '[--thumb-length:max(2rem,calc(var(--scroll-area-horizontal-ratio)*100%))]',
+        '[--thumb-length:max(--spacing(8),calc(var(--scroll-area-horizontal-ratio)*100%))]',
         '[--thumb-start:calc(var(--scroll-area-horizontal-progress)*(100%_-_var(--thumb-length)))]',
       ],
       vertical: [
         'inset-x-0 top-(--thumb-start) h-(--thumb-length)',
         'after:inset-x-1 after:inset-y-0',
-        '[--thumb-length:max(2rem,calc(var(--scroll-area-vertical-ratio)*100%))]',
+        '[--thumb-length:max(--spacing(8),calc(var(--scroll-area-vertical-ratio)*100%))]',
         '[--thumb-start:calc(var(--scroll-area-vertical-progress)*(100%_-_var(--thumb-length)))]',
       ],
     },
@@ -128,7 +128,7 @@ export function ScrollArea({ children, orientation = 'vertical', ref, showShims 
         <div
           aria-hidden
           className='pointer-events-none sticky start-0 top-0 z-10 h-0 w-0 [--shim-color:var(--bg,var(--surface-1))]
-            [--shim-size:var(--scroll-area-shim-size,2rem)]'
+            [--shim-size:var(--scroll-area-shim-size,--spacing(8))]'
         >
           {/* Steps back over the area's padding, then down past any sticky header. */}
           <div

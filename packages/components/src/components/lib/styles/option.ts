@@ -61,9 +61,9 @@ export const optionEndStyles = tv({ base: 'text-accent-11 col-start-3 flex justi
 export const optionListStyles = tv({
   base: [
     'p-1',
-    // 1.5rem is the size-4 icon or checkbox, plus the 0.5rem gap to the text.
-    '[--option-icon-column:0px] has-[[data-option-icon]]:[--option-icon-column:1.5rem]',
-    '[--option-end-column:0px] has-[[data-option-end]]:[--option-end-column:1.5rem]',
+    // `--spacing(6)` is the size-4 icon or checkbox, plus the gap-2 to the text.
+    '[--option-icon-column:0px] has-[[data-option-icon]]:[--option-icon-column:--spacing(6)]',
+    '[--option-end-column:0px] has-[[data-option-end]]:[--option-end-column:--spacing(6)]',
   ],
 })
 

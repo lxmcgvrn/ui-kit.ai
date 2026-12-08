@@ -7,7 +7,7 @@ export default function SearchFieldCustomWidth() {
   return (
     <SearchField
       aria-label='Search'
-      className='w-[300px]'
+      className='w-75'
     >
       <FieldGroup>
         <Input

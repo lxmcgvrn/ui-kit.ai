@@ -96,7 +96,7 @@ const bodyStyles = tv({
   base: [
     'py-3 font-mono',
     '[--code-marker:0px] [--code-numbers:0px]',
-    'data-line-numbers:[--code-numbers:calc(var(--code-digits)*1ch+1.5rem)]',
+    'data-line-numbers:[--code-numbers:calc(var(--code-digits)*1ch+--spacing(6))]',
     // A column for diff markers, once a line has one.
     'has-data-[variant=added]:[--code-marker:2ch] has-data-[variant=removed]:[--code-marker:2ch]',
   ],
@@ -175,7 +175,7 @@ CodeBlockBody.displayName = 'CodeBlockBody'
 
 const lineStyles = tv({
   base: [
-    'relative inline-block w-full ps-[calc(1rem+var(--code-numbers)+var(--code-marker))] pe-4',
+    'relative inline-block w-full ps-[calc(--spacing(4)+var(--code-numbers)+var(--code-marker))] pe-4',
     // A blank line still takes a full row, for its number, marker and tint.
     'min-h-[1lh] align-top',
     '[counter-increment:line]',
@@ -183,7 +183,7 @@ const lineStyles = tv({
     'after:text-neutral-10 after:absolute after:start-4 after:w-[calc(var(--code-digits)*1ch)] after:text-end',
     // Hidden from screen readers, which would read a number before every line.
     'in-data-line-numbers:after:content-[counter(line)_/_""]',
-    'before:text-accent-11 before:absolute before:start-[calc(1rem+var(--code-numbers))]',
+    'before:text-accent-11 before:absolute before:start-[calc(--spacing(4)+var(--code-numbers))]',
   ],
   variants: {
     variant: {
