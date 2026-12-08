@@ -49,12 +49,10 @@ const tooltipStyles = tv({
     'bg-neutral-12 text-neutral-1',
     'group rounded-sm drop-shadow-sm',
     // baseline for transitions
-    'translate-x-0 translate-y-0 blur-[0px] [--origin-x:0px] [--origin-y:0px]', // note: a base blur lets the filter animate beside the drop shadow
+    'translate-0 blur-[0px] [--origin-x:0px] [--origin-y:0px]', // note: a base blur lets the filter animate beside the drop shadow
     // placement
-    'placement-top:[--origin-y:var(--spacing)]',
-    'placement-right:[--origin-x:calc(var(--spacing)_*_-1)]',
-    'placement-bottom:[--origin-y:calc(var(--spacing)_*_-1)]',
-    'placement-left:[--origin-x:var(--spacing)]',
+    'placement-top:[--origin-y:--spacing(1)] placement-bottom:[--origin-y:--spacing(-1)]',
+    'placement-left:[--origin-x:--spacing(1)] placement-right:[--origin-x:--spacing(-1)]',
     // transition
     'ease-out-expo transition-[opacity,filter,translate,transform] duration-500 will-change-transform',
     'data-handoff:duration-200',
@@ -76,12 +74,7 @@ export function Tooltip({ children, ...props }: TooltipProps) {
   return (
     <RACTooltip
       {...props}
-      className={composeRenderProps(props.className, (className, renderProps) =>
-        tooltipStyles({
-          ...renderProps,
-          className,
-        })
-      )}
+      className={composeRenderProps(props.className, (className) => tooltipStyles({ className }))}
       offset={10}
       ref={tooltipRef}
     >

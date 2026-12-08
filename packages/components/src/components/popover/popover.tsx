@@ -24,19 +24,17 @@ const popoverStyles = tv({
     'text-accent-12 shadow-lg forced-colors:bg-[Canvas]',
     'border-accent-a4 border',
     // transform baseline for transitions
-    'translate-x-0 translate-y-0 [--origin-x:0] [--origin-y:0]',
+    'translate-0 [--origin-x:0] [--origin-y:0]',
     // placement
-    'placement-top:[--origin-y:var(--spacing)]',
-    'placement-right:[--origin-x:calc(var(--spacing)_*_-1)]',
-    'placement-bottom:[--origin-y:calc(var(--spacing)_*_-1)]',
-    'placement-left:[--origin-x:var(--spacing)]',
+    'placement-top:[--origin-y:--spacing(1)] placement-bottom:[--origin-y:--spacing(-1)]',
+    'placement-left:[--origin-x:--spacing(1)] placement-right:[--origin-x:--spacing(-1)]',
     // width, for a list under a field
     'data-[trigger=Select]:min-w-(--trigger-width)',
-    'data-[trigger=ComboBox]:w-[calc(var(--trigger-width)+var(--spacing))]', // spans the field's end margin
+    'data-[trigger=ComboBox]:w-[calc(var(--trigger-width)+--spacing(1))]', // spans the field's end margin
     // transition
-    'ease-out-expo transition-[opacity,translate] duration-500 will-change-transform',
-    'entering:opacity-0 entering:translate-y-(--origin-y) entering:translate-x-(--origin-x) entering:blur-[4px]',
-    'exiting:opacity-0 exiting:translate-y-(--origin-y) exiting:translate-x-(--origin-x) exiting:blur-[4px]',
+    'ease-out-expo transition-[opacity,translate,filter] duration-500 will-change-transform',
+    'entering:opacity-0 entering:translate-y-(--origin-y) entering:translate-x-(--origin-x) entering:blur-[2px]',
+    'exiting:opacity-0 exiting:translate-y-(--origin-y) exiting:translate-x-(--origin-x) exiting:blur-[2px]',
     'exiting:pointer-events-none', // keeps content behind interactive during exit
   ],
 })
@@ -51,12 +49,7 @@ export function Popover({ children, className, showArrow, ...props }: PopoverPro
     <RACPopover
       offset={offset}
       {...props}
-      className={composeRenderProps(className, (className, renderProps) =>
-        popoverStyles({
-          ...renderProps,
-          className,
-        })
-      )}
+      className={composeRenderProps(className, (className) => popoverStyles({ className }))}
     >
       {(showArrow ?? false) && (
         <RACOverlayArrow className='group'>

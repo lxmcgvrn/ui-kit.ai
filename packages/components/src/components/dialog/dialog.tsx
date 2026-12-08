@@ -44,7 +44,7 @@ const modalStyles = tv({
     'relative',
     'forced-colors:bg-[Canvas]',
     // transition
-    'ease-out-expo transition-transform duration-1000',
+    'ease-out-expo transition-[translate,scale,filter] duration-1000',
     'md:entering:translate-y-2 md:entering:scale-98 md:entering:blur-[4px]',
     'md:exiting:translate-y-2 md:exiting:scale-98 md:exiting:blur-[4px]',
     'exiting:pointer-events-none', // keeps content behind interactive during exit
