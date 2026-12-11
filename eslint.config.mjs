@@ -11,6 +11,39 @@ import tseslint from 'typescript-eslint'
 
 import packageStructure from './tools/eslint-plugin-package-structure/index.mjs'
 
+/** Syntax no file may use. */
+const RESTRICTED_SYNTAX = [
+  {
+    message: 'Alias PascalCase react-aria-components imports as RAC* (e.g. `Button as RACButton`).',
+    selector: 'ImportDeclaration[source.value="react-aria-components"] ImportSpecifier[imported.name=/^[A-Z]/]:not([local.name=/^RAC/])',
+  },
+  {
+    message: 'Import lucide icons by their Lucide* export name (e.g. `LucideSearch`), not `Search`/`SearchIcon`.',
+    selector: 'ImportDeclaration[source.value="lucide-react"] ImportSpecifier[imported.name=/^[A-Z]/]:not([local.name=/^Lucide/])',
+  },
+  {
+    message:
+      'Do not use `tv` slots. Write Tailwind inline in `className`, the fastest option. For conditional styling, use one `tv` call per element with `variants`.',
+    selector: 'CallExpression[callee.name="tv"] > ObjectExpression > Property[key.name="slots"]',
+  },
+  {
+    message: 'Pass the host `className` last to `twMerge`, so the host can override any default style.',
+    selector:
+      'CallExpression[callee.name="twMerge"] > :matches(Identifier[name="className"], MemberExpression[property.name="className"]):not(:last-child)',
+  },
+  {
+    message:
+      'Do not nest inline render functions (functions written in JSX that return JSX). Move the inner one into its own component, or show its state with Tailwind variants.',
+    selector:
+      'JSXExpressionContainer > :function:has(:matches(JSXElement, JSXFragment)) JSXExpressionContainer > :function:has(:matches(JSXElement, JSXFragment))',
+  },
+  {
+    message:
+      "Quote a class's arbitrary value with single quotes, as in `content-['+']`. The build prints strings in double quotes, and escaped quotes hide the class from Tailwind.",
+    selector: String.raw`:matches(Literal[value=/-\[[^\]\s]*"/], TemplateElement[value.raw=/-\[[^\]\s]*"/])`,
+  },
+]
+
 /** @type {import("eslint").Linter.Config[]} */
 const config = [
   {
@@ -157,39 +190,7 @@ const config = [
         },
       ],
       'no-implicit-coercion': 'error',
-      'no-restricted-syntax': [
-        'error',
-        {
-          message: 'Alias PascalCase react-aria-components imports as RAC* (e.g. `Button as RACButton`).',
-          selector:
-            'ImportDeclaration[source.value="react-aria-components"] ImportSpecifier[imported.name=/^[A-Z]/]:not([local.name=/^RAC/])',
-        },
-        {
-          message: 'Import lucide icons by their Lucide* export name (e.g. `LucideSearch`), not `Search`/`SearchIcon`.',
-          selector: 'ImportDeclaration[source.value="lucide-react"] ImportSpecifier[imported.name=/^[A-Z]/]:not([local.name=/^Lucide/])',
-        },
-        {
-          message:
-            'Do not use `tv` slots. Write Tailwind inline in `className`, the fastest option. For conditional styling, use one `tv` call per element with `variants`.',
-          selector: 'CallExpression[callee.name="tv"] > ObjectExpression > Property[key.name="slots"]',
-        },
-        {
-          message: 'Pass the host `className` last to `twMerge`, so the host can override any default style.',
-          selector:
-            'CallExpression[callee.name="twMerge"] > :matches(Identifier[name="className"], MemberExpression[property.name="className"]):not(:last-child)',
-        },
-        {
-          message:
-            'Do not nest inline render functions (functions written in JSX that return JSX). Move the inner one into its own component, or show its state with Tailwind variants.',
-          selector:
-            'JSXExpressionContainer > :function:has(:matches(JSXElement, JSXFragment)) JSXExpressionContainer > :function:has(:matches(JSXElement, JSXFragment))',
-        },
-        {
-          message:
-            "Quote a class's arbitrary value with single quotes, as in `content-['+']`. The build prints strings in double quotes, and escaped quotes hide the class from Tailwind.",
-          selector: String.raw`:matches(Literal[value=/-\[[^\]\s]*"/], TemplateElement[value.raw=/-\[[^\]\s]*"/])`,
-        },
-      ],
+      'no-restricted-syntax': ['error', ...RESTRICTED_SYNTAX],
       'no-useless-rename': [
         'error',
         {
@@ -275,6 +276,22 @@ const config = [
       'package-structure/private-placement': 'error',
       'package-structure/section-divider': 'error',
       'package-structure/section-exports': 'error',
+    },
+  },
+  {
+    // One set of transitions across the library. Test names mention them in prose.
+    files: ['packages/components/src/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.*'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        ...RESTRICTED_SYNTAX,
+        {
+          message:
+            'Use `transition-motion` for anything that enters, exits or moves, `transition-colors` for hover and press colors, or `transition-opacity` for a fade on hover. If none covers what changes, name it, as in `transition-[width]`, and disable this rule on that line with the reason.',
+          selector: String.raw`:matches(Literal[value=/(?:^|[\s:])transition(?:-(?!(?:motion|colors|opacity|none)(?!\S))\S+)?(?!\S)/], TemplateElement[value.raw=/(?:^|[\s:])transition(?:-(?!(?:motion|colors|opacity|none)(?!\S))\S+)?(?!\S)/])`,
+        },
+      ],
     },
   },
   {

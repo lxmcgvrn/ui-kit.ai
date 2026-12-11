@@ -47,7 +47,7 @@ const dialogStyles = tv({
     'h-dvh max-h-dvh w-full max-w-[100dvw] rounded-none md:h-[unset] md:rounded-lg',
     '[[data-placement]>&]:p-4',
     // transition
-    'ease-out-expo transition-opacity duration-500',
+    'transition-motion',
     'group-data-entering/modal:opacity-0',
     'group-data-exiting/modal:opacity-0',
   ],
@@ -196,7 +196,7 @@ const modalStyles = tv({
     'group/modal relative flex items-center justify-center forced-colors:bg-[Canvas]',
     'h-dvh w-dvw md:h-auto md:max-h-[75dvh] md:w-auto',
     // transition
-    'ease-out-expo transition-[opacity,translate,scale,transform,filter] duration-1000',
+    'transition-motion duration-1000',
     'md:entering:translate-y-2 md:entering:scale-98 md:entering:blur-[4px]',
     'md:exiting:translate-y-2 md:exiting:scale-98 md:exiting:blur-[4px]',
     'exiting:pointer-events-none', // keeps content behind interactive during exit

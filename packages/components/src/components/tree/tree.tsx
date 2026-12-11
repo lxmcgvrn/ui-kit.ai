@@ -102,7 +102,7 @@ function TreeItemChevron({ className }: { className?: string }) {
     >
       <LucideChevronRight
         aria-hidden
-        className='group-expanded/row:rotate-90 ease-out-expo transition-transform duration-500'
+        className='group-expanded/row:rotate-90 transition-motion'
       />
     </RACButton>
   )

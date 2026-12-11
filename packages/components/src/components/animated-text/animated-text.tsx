@@ -71,7 +71,7 @@ function diffSegments({ list, nextId, text }: Segments, next: string): Segments 
 const segmentStyles = tv({
   base: [
     // transition
-    'ease-out-expo transition-[opacity,scale,filter] duration-1000',
+    'transition-motion duration-1000',
     'entering:starting:opacity-0 entering:starting:blur-[1px]',
     'motion-reduce:transition-none',
   ],

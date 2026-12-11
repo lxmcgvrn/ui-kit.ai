@@ -174,7 +174,7 @@ const trackStyles = tv({
   base: [
     'pointer-events-auto absolute select-none',
     // transition
-    'ease-out-expo transition-opacity duration-500',
+    'transition-motion',
     'opacity-0 delay-1000',
     'group-data-scrolling/scroll-area:opacity-100 group-data-scrolling/scroll-area:delay-0',
     'hover:opacity-100 hover:delay-0 active:opacity-100 active:delay-0',

@@ -35,6 +35,7 @@ export function CardLink(props: CardLinkProps) {
     <RACLink
       {...props}
       className={composeRenderProps(props.className, (className) =>
+        // eslint-disable-next-line no-restricted-syntax -- The shadow lifts with the border on hover.
         twMerge(cardStyles(), 'hover:border-accent-a5 transition-[border-color,box-shadow] hover:shadow-md', className)
       )}
     />

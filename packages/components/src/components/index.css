@@ -109,6 +109,19 @@
 }
 
 /*
+ * Fades, moves and blurs: the properties an element animates as it enters,
+ * exits or moves. Size and position stay off the list, so a resize snaps.
+ * `transition-behavior` sorts it below Tailwind's own transition classes, so
+ * a host's class overrides it.
+ */
+@utility transition-motion {
+  transition-behavior: normal;
+  transition-duration: var(--tw-duration, 500ms);
+  transition-property: opacity, transform, translate, scale, rotate, filter;
+  transition-timing-function: var(--tw-ease, var(--ease-out-expo));
+}
+
+/*
  * `TopNav` blurs what scrolls under it. Here in the base layer, any backdrop
  * utility overrides it or adds to it, at a fraction of the CSS that
  * `backdrop-blur-xs` writes.

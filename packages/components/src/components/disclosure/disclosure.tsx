@@ -53,7 +53,7 @@ export interface DisclosureButtonProps extends ButtonProps {
 
 /** Toggles a {@link Disclosure}; `isIcon` shrinks it to its rotating chevron. */
 export function DisclosureButton({ children, className, isIcon = false, variant = 'tertiary', ...props }: DisclosureButtonProps) {
-  const chevron = <LucideChevronRight className='group-expanded:rotate-90 ease-out-expo transition-transform duration-500' />
+  const chevron = <LucideChevronRight className='group-expanded:rotate-90 transition-motion' />
 
   return (
     <Button

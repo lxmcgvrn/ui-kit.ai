@@ -52,6 +52,7 @@ const searchFieldStyles = tv({
     isCollapsible: {
       true: [
         // transition
+        // eslint-disable-next-line no-restricted-syntax -- The field grows, and scaling it would stretch its text.
         'ease-out-expo transition-[width] duration-500 motion-reduce:transition-none',
         // Native focus: React Aria doesn't mark it on a search field.
         '[&[data-empty]:not(:focus-within)]:w-(--height-ui-element)',

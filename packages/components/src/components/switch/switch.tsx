@@ -94,7 +94,7 @@ const trackStyles = tv({
 const thumbStyles = tv({
   base: [
     'bg-accent-11 size-3 rounded-full',
-    'ease-out-expo transition-transform duration-500',
+    'transition-motion',
     'group-hover:bg-accent-12',
     'group-selected:bg-accent-1 group-selected:translate-x-3',
   ],

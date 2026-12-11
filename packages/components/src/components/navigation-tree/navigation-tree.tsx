@@ -145,7 +145,7 @@ function NavigationTreeChevron() {
   return (
     <LucideChevronDown
       aria-hidden
-      className='text-neutral-10 ease-out-expo group-not-expanded/nav-item:-rotate-90 size-3.5 shrink-0 transition-transform duration-500'
+      className='text-neutral-10 group-not-expanded/nav-item:-rotate-90 transition-motion size-3.5 shrink-0'
     />
   )
 }

@@ -63,7 +63,7 @@ const tooltipStyles = tv({
     'placement-top:[--origin-y:--spacing(1)] placement-bottom:[--origin-y:--spacing(-1)]',
     'placement-left:[--origin-x:--spacing(1)] placement-right:[--origin-x:--spacing(-1)]',
     // transition
-    'ease-out-expo transition-[opacity,translate,scale,transform,filter] duration-500 will-change-transform',
+    'transition-motion will-change-transform',
     'data-handoff:duration-200',
     // note: a hand-off slides along one axis, so it drops the placement offset
     `entering:opacity-0 entering:blur-[1px] entering:translate-y-(--origin-y) entering:translate-x-(--origin-x)
@@ -79,7 +79,7 @@ const tooltipTextStyles = tv({
   base: [
     'inline-flex items-center gap-1',
     // transition: on a hand-off the text leans back a third of the slide
-    'ease-out-expo transition-transform duration-500 group-data-handoff:duration-200',
+    'transition-motion group-data-handoff:duration-200',
     'group-entering:transition-none', // note: else it plays into the entering state and reverses
     'group-entering:group-data-handoff:[translate:calc(var(--handoff-x)*-1/3)_calc(var(--handoff-y)*-1/3)]',
     'group-exiting:group-data-slide-out:[translate:calc(var(--exit-x)*-1/3)_calc(var(--exit-y)*-1/3)]',

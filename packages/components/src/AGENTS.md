@@ -15,17 +15,14 @@
 
 # Transitions
 
-- For enter/exit and movement transitions, use `ease-out-expo` and `duration-500` unless there is a reason not to. The curve ramps up so steeply that 500ms is perceived as closer to 200-300ms.
-- Colour transitions for interaction states (hover, press) keep the 50ms theme default: write `transition-colors`, with no ease or duration.
+- The library has three transitions, and ESLint rejects any other:
+  - `transition-motion` for anything that enters, exits or moves: an overlay, a chevron, a switch's thumb. It animates opacity, transform, translate, scale, rotate and filter, over 500ms on `ease-out-expo`. That curve ramps up so steeply that 500ms is perceived as closer to 200-300ms. Add `duration-*` or `ease-*` only where there is a reason to differ.
+  - `transition-colors` for interaction states (hover, press). It keeps the 50ms theme default, so add no ease or duration.
+  - `transition-opacity` for a fade on hover, also at the 50ms default.
+- Size and position snap. Where none of the three covers what changes, name it, as in `transition-[width]`, and disable the rule on that line with the reason.
+- Never add a second transition class to an element with `transition-motion`. tailwind-merge can't see the conflict, and Tailwind's own class always wins. That is how a host overrides it.
 - Items added to or removed from a list, or swapped in one place, animate opacity, scale and blur only, through `enterExitStyles` in `src/styles/transition.ts`. Never animate their width, height or position: the layout around them snaps. Overlays are different, and still translate as they enter and exit.
 - These items sit in a `TransitionGroup`, which marks each one `data-entering` or `data-exiting` and unmounts it once its exit ends. Each item passes its props and `ref` to its root element, and adds `enterExitStyles` itself. Wrap a React Aria collection in `AnimatedCollection` to do the same for its items. `AnimatedIconContainer` swaps icons this way: give it `null` to show nothing.
-- Never use `transition-all` or a bare `transition`: they animate every
-  property, including `left`/`right`/`top`/`bottom` and `width`/`height` so a resize slides the element. Name
-  what changes. Prefer Tailwind's own class (`transition-colors`,
-  `transition-opacity`, `transition-shadow`, `transition-transform`). Use
-  `transition-[a,b]` only when Tailwind has no class for the property (`scale`,
-  `filter`, `translate`), or its class covers more than you animate.
-- Reuse a list before writing a new one, as each adds about 250 bytes of CSS: `transition-[opacity,translate,scale,transform,filter]` for overlays, `transition-[opacity,scale,filter]` for items and text. A property that doesn't change costs nothing.
 - Never prefix the ease or duration with `entering:`. A transition runs on its end state's timing, so put them on the base style.
 - Group transition styles under one `// transition` comment in a single `tv` call: timing first, then all `entering:` styles on one line, then all `exiting:` styles on one line.
 
@@ -33,7 +30,7 @@
 const popoverStyles = tv({
   base: [
     // transition
-    'ease-out-expo transition-[opacity,translate] duration-500',
+    'transition-motion',
     'entering:opacity-0 entering:translate-y-4',
     'exiting:opacity-0 exiting:translate-y-4',
     'exiting:pointer-events-none', // keeps content behind interactive during exit
