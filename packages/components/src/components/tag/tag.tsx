@@ -75,14 +75,14 @@ Tag.displayName = 'Tag'
 const tagStyles = tv({
   base: [
     'inline-flex shrink-0 items-center rounded-full border border-transparent',
-    'text-accent-12 bg-tint-1 font-normal',
+    'text-accent-12 bg-accent-4 font-normal',
     // Clips a button or link to the pill. Unlike `hidden`, it never scrolls.
     'overflow-clip',
     // hover and press
-    'data-hovered:bg-tint-2 has-[[data-hovered]]:bg-tint-2 data-hovered:cursor-pointer',
-    'pressed:bg-tint-2 has-[[data-pressed]]:bg-tint-2',
-    // A hovered row takes tint 1, so a tag in it steps up to stay apart.
-    '[[role=row]:hover_&]:bg-tint-2',
+    'data-hovered:bg-accent-5 has-[[data-hovered]]:bg-accent-5 data-hovered:cursor-pointer',
+    'pressed:bg-accent-5 has-[[data-pressed]]:bg-accent-5',
+    // A hovered row matches a tag's fill, so a tag in it steps up to stay apart.
+    '[[role=row]:hover_&]:bg-accent-5',
     // selected
     'selected:solid',
     // disabled
@@ -96,7 +96,7 @@ const tagStyles = tv({
     isEmpty: {
       true: [
         'border-accent-a7 border-dashed bg-transparent',
-        'data-hovered:bg-tint-1 has-[[data-hovered]]:bg-tint-1 [[role=row]:hover_&]:bg-transparent',
+        'data-hovered:bg-accent-4 has-[[data-hovered]]:bg-accent-4 [[role=row]:hover_&]:bg-transparent',
       ],
     },
     // Its parts read these, so an icon sits as far in from the side as the top.

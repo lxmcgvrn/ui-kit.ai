@@ -143,7 +143,7 @@ const calendarCellStyles = tv({
   base: [
     'flex size-8 items-center justify-center text-sm',
     'cursor-pointer forced-color-adjust-none select-none',
-    'hover:bg-tint-1 pressed:bg-tint-2 transition-colors',
+    'hover:bg-accent-4 pressed:bg-accent-5 transition-colors',
     'outside-month:text-neutral-10',
     'unavailable:text-neutral-10 unavailable:cursor-default unavailable:line-through',
     'disabled:text-neutral-10 disabled:cursor-not-allowed',
@@ -154,13 +154,13 @@ const calendarCellStyles = tv({
       false: ['rounded-sm', 'selected:bg-accent-12 selected:text-accent-1'],
       true: [
         'rounded-none',
-        'selected:bg-tint-2',
+        'selected:bg-accent-5',
         'selection-start:bg-accent-12 selection-start:text-accent-1 selection-start:rounded-s-sm',
         'selection-end:bg-accent-12 selection-end:text-accent-1 selection-end:rounded-e-sm',
       ],
     },
     isToday: {
-      true: 'bg-tint-1 hover:bg-tint-2 font-medium',
+      true: 'bg-accent-4 hover:bg-accent-5 font-medium',
     },
   },
 })

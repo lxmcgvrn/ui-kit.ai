@@ -1,6 +1,6 @@
 ---
 title: Theming
-description: Color scales, an accent that intents recolor, four stacked surfaces, and a theme you can replace.
+description: Color scales, an accent that intents recolor, two backgrounds, and a theme you can replace.
 ---
 
 import ThemingSurfaces from '@ui-kit.ai/examples/theming/surfaces'
@@ -50,17 +50,15 @@ two departures: borders run fainter, and solids sit at the far end of the scale.
 
 | Steps | Radix designs them for | The components use them for                                               |
 | ----- | ---------------------- | ------------------------------------------------------------------------- |
-| 1–2   | Backgrounds            | Surfaces, and the text on a solid (`1`).                                  |
-| 3–5   | Interactive fills      | The tints: a resting fill, its hover, and pressed or selected.            |
+| 1–2   | Backgrounds            | The page in dark mode and text on a solid (`1`), and cards (`2`).         |
+| 3–5   | Interactive fills      | The page in light mode (`3`), a resting fill (`4`) and its hover (`5`).   |
 | 6–8   | Borders                | Fainter steps: `a4` for a separator, `a5` for a control, `a6` on hover.   |
 | 9–10  | Solids                 | Placeholder and disabled text (`10`). Solids use `12` instead.            |
 | 11–12 | Text                   | `11` for body text and labels, `12` for headings, values and solid fills. |
 
-Borders use the alpha steps, so one value sits well on any surface. Fills use the
-[tints](#tints): opaque steps, picked by the surface underneath. A filled element rests on
-`bg-tint-1` and deepens to `bg-tint-2` on hover. A clear one, such as a table row or a tertiary
-button, takes `bg-tint-1` on hover and `bg-tint-2` when pressed or selected. Reach for the next
-step before an opacity modifier: `bg-neutral-a3`, not `bg-neutral-a2/50`.
+Borders use the alpha steps, so one value sits well on any background. [Fills](#fills) use opaque
+steps, so nothing behind them shows through. Reach for the next step before an opacity modifier:
+`bg-neutral-a3`, not `bg-neutral-a2/50`.
 
 ## Accent and intents
 
@@ -77,7 +75,7 @@ An intent class points accent at another scale, for the element and everything i
 | `info`    | `blue`         |
 
 ```tsx
-<div className='warning bg-tint-1 border-accent-a4 text-accent-11 rounded-lg border p-3'>The export skips 14 archived invoices.</div>
+<div className='warning bg-accent-4 border-accent-a4 text-accent-11 rounded-lg border p-3'>The export skips 14 archived invoices.</div>
 ```
 
 Most components take the class from an `intent` prop. In your own markup, paint with `accent-*`
@@ -86,53 +84,51 @@ text, the focus ring and text selection are neutral for that reason.
 
 ## Surfaces
 
-Four opaque surfaces stack from the page toward the reader. They are the one set of colors
-with names of their own, because the step each one needs differs between modes. Each level is
-lighter than the one behind it, in light mode and in dark mode, so depth reads the same way in
-both.
+There are two backgrounds, both straight from the neutral scale:
 
-| Utility        | What it is                                             | Light  | Dark   |
-| -------------- | ------------------------------------------------------ | ------ | ------ |
-| `bg-surface-1` | The page, an app shell, a sidebar.                     | sand 3 | sand 1 |
-| `bg-surface-2` | A card, a main panel, a drawer.                        | sand 2 | sand 2 |
-| `bg-surface-3` | A surface inside a card: a code block, an inset panel. | sand 1 | sand 3 |
-| `bg-surface-4` | An overlay: a popover, a menu, a dialog.               | white  | sand 4 |
+| Class                            | Used for                                                        |
+| -------------------------------- | --------------------------------------------------------------- |
+| `bg-neutral-3 dark:bg-neutral-1` | The page, an app shell, a sidebar.                              |
+| `bg-neutral-2`                   | Whatever sits on it: a card, a code block, a dialog, a popover. |
 
-Pick a surface by counting what sits behind it, and step up one level each time you nest. A
-drawer is `surface-2`, so a panel inside it is `surface-3`. Surfaces stay neutral inside an
-intent.
+A card is lighter than the page in both modes, so the page takes a different step in each. Set it
+once, on the root:
+
+```css title="global.css"
+:root {
+  @apply bg-neutral-3 dark:bg-neutral-1;
+}
+```
+
+One card inside another is the same color, so a border tells them apart. Backgrounds stay neutral
+inside an intent.
 
 Shadows carry part of the lift. The shadow scale (`shadow-xs` to `shadow-2xl`) is fixed, and
 takes its tint from `--shadow-color`. That variable's alpha sets how strong the shadows are.
 
-## Tints
+## Fills
 
-A control can sit on any surface: a field on a card, a menu row on an overlay. Its
-tints are one and two scale steps away from the surface it sits on: darker in light
-mode, lighter in dark mode. Each `bg-surface-*` marks its level, and the tint picks its step
-from that.
+Every subtle fill in the library is one of two accent steps: buttons, tags, fields, checkboxes and
+list rows, and quiet fills such as an `Alert` or `CodeInline`.
 
-The same controls on each surface. The field, the tags and the filled buttons rest on `bg-tint-1`,
-and the selected row and the star on `bg-tint-2`. Hover and press the rest to see them tint.
-Destructive rows and buttons tint red.
+| Class         | Used for                                                                                |
+| ------------- | --------------------------------------------------------------------------------------- |
+| `bg-accent-4` | A filled control at rest. A clear one's hover, keyboard focus or drop target.           |
+| `bg-accent-5` | A filled control's hover. A clear one's pressed or selected state, or the current page. |
+
+Both steps show on the page and on a card, in either mode, so a fill needs no `dark:` class. Here
+are the same controls on each. The field, the tags and the filled buttons rest on `bg-accent-4`,
+and the selected row and the star on `bg-accent-5`. Hover and press the rest to see them fill.
 
 <div className='my-6'>
   <ThemingSurfaces />
 </div>
 
-| Utility     | Used for                                                                                |
-| ----------- | --------------------------------------------------------------------------------------- |
-| `bg-tint-1` | A filled control at rest. A clear one's hover, keyboard focus or drop target.           |
-| `bg-tint-2` | A filled control's hover. A clear one's pressed or selected state, or the current page. |
-
-Every subtle fill in the library uses them: buttons, tags, fields, checkboxes and list rows,
-and quiet fills such as an `Alert` or `CodeInline`. A filled control rests on `bg-tint-1` and
-deepens to `bg-tint-2` on hover. Inside an intent, the tints use the same steps of its scale:
-a destructive menu item hovers on red, one step off the surface like any other item.
+Inside an intent, a fill uses the same step of its scale: a destructive menu item hovers on red.
 
 ```tsx
-<nav className='bg-surface-1'>
-  <a className='hover:bg-tint-1 aria-[current=page]:bg-tint-2'>Cash forecast</a>
+<nav className='bg-neutral-3 dark:bg-neutral-1'>
+  <a className='hover:bg-accent-4 aria-[current=page]:bg-accent-5'>Cash forecast</a>
 </nav>
 ```
 
@@ -150,11 +146,11 @@ use it. Use `bg-accent-12` alone for something nobody presses, such as a progres
 ## The `--bg` variable
 
 Every `bg-*` color utility also sets `--bg` to the color it paints. Children inherit it, so
-they can match the surface they sit on without knowing which one it is. `ScrollArea` fades its
+they can match the background they sit on without knowing which one it is. `ScrollArea` fades its
 edges into `--bg`, and a sticky `Table` header paints itself with it.
 
 ```tsx
-<div className='bg-surface-2'>
+<div className='bg-neutral-2'>
   <header className='sticky top-0 bg-(--bg)'>Unreconciled entries</header>
 </div>
 ```
@@ -200,8 +196,8 @@ theme, import it and set a scale after it. This swaps the neutrals for olive:
 }
 ```
 
-The surfaces, their tints and the shadow tint read `--neutral-*`, and accent follows neutral,
-so that one scale recolors the whole library. Set the scales on `:root`.
+Backgrounds and the shadow tint read `--neutral-*`, and accent follows neutral, so that one scale
+recolors the whole library. Set the scales on `:root`.
 
 To replace the default theme, skip its import and set everything it does: the scales and
 `--shadow-color`.

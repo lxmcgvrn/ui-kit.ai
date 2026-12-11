@@ -116,8 +116,8 @@ const radioContainerStyles = tv({
 const circleStyles = tv({
   base: [
     'flex size-4 flex-shrink-0 items-center justify-center rounded-full',
-    'bg-tint-1 border-accent-a5 border transition-colors',
-    'group-hover:bg-tint-2 group-hover:border-accent-a6',
+    'bg-accent-4 border-accent-a5 border transition-colors',
+    'group-hover:bg-accent-5 group-hover:border-accent-a6',
     'group-selected:solid',
     'group-disabled:opacity-50',
   ],

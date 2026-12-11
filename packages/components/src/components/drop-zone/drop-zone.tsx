@@ -29,7 +29,7 @@ const dropZoneStyles = tv({
     // Scoped to direct children, so a button's own icon keeps its size.
     '[&>svg]:size-8 [&>svg]:shrink-0 [&>svg]:[&>*]:stroke-[1.5]',
     'hover:border-accent-a6',
-    'drop-target:border-accent-a6 drop-target:bg-tint-1 drop-target:border-solid',
+    'drop-target:border-accent-a6 drop-target:bg-accent-4 drop-target:border-solid',
     'drop-target:forced-colors:border-[Highlight]',
     'disabled:cursor-not-allowed disabled:opacity-50',
   ],

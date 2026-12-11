@@ -27,7 +27,7 @@ export function Alert({ actions, className, icon = <LucideInfo />, intent, text 
   return (
     <div
       className={twMerge(
-        'border-accent-a4 bg-tint-1 text-accent-11 flex w-full items-center gap-3 rounded-lg border p-2 pl-3 shadow-xs',
+        'border-accent-a4 bg-accent-4 text-accent-11 flex w-full items-center gap-3 rounded-lg border p-2 pl-3 shadow-xs',
         intentClass(intent),
         className
       )}

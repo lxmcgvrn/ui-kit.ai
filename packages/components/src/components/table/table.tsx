@@ -387,7 +387,7 @@ Row.displayName = 'Row'
 const rowStyles = tv({
   base: [
     'group/row text-accent-12 relative w-full -outline-offset-2 transition-colors',
-    'hover:bg-tint-1 pressed:bg-tint-2 selected:bg-tint-2',
+    'hover:bg-accent-4 pressed:bg-accent-5 selected:bg-accent-5',
     'selected:select-none hover:cursor-pointer hover:select-none',
     'disabled:text-neutral-10 hover:disabled:cursor-not-allowed',
     'dragging:opacity-50',

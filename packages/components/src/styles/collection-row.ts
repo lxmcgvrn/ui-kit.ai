@@ -6,10 +6,10 @@ export const collectionRowStyles = tv({
     'group/row flex items-center gap-2 rounded-sm px-2 py-1',
     'text-accent-12 cursor-default text-sm -outline-offset-2 forced-color-adjust-none select-none',
     'disabled:text-neutral-10',
-    'hover:bg-tint-1 focus-visible:bg-tint-1 pressed:bg-tint-2 selected:bg-tint-2 transition-colors',
+    'hover:bg-accent-4 focus-visible:bg-accent-4 pressed:bg-accent-5 selected:bg-accent-5 transition-colors',
     // The current page, for rows that navigate.
-    'data-current:bg-tint-2',
-    'dragging:opacity-50 drop-target:bg-tint-1',
+    'data-current:bg-accent-5',
+    'dragging:opacity-50 drop-target:bg-accent-4',
   ],
 })
 

@@ -30,17 +30,20 @@ import {
   LucideX,
 } from 'lucide-react'
 
-const SURFACES = ['bg-surface-1', 'bg-surface-2', 'bg-surface-3', 'bg-surface-4'] as const
+const SURFACES = [
+  { className: 'bg-neutral-3 dark:bg-neutral-1', name: 'the page' },
+  { className: 'bg-neutral-2', name: 'a card' },
+] as const
 
 type Surface = (typeof SURFACES)[number]
 
-/** The same controls on every surface, to compare their tints. */
+/** The same controls on both backgrounds, to compare their fills. */
 export default function ThemingSurfaces() {
   return (
     <div className='grid w-full gap-3 sm:grid-cols-2'>
       {SURFACES.map((surface) => (
         <SurfaceCard
-          key={surface}
+          key={surface.name}
           surface={surface}
         />
       ))}
@@ -50,17 +53,15 @@ export default function ThemingSurfaces() {
 
 function SurfaceCard({ surface }: { surface: Surface }) {
   return (
-    <Card className={surface}>
+    <Card className={surface.className}>
       <div className='flex flex-col gap-3 p-3'>
-        <div className='flex items-center justify-between gap-2'>
-          <CodeInline className='text-sm'>{surface}</CodeInline>
-          <Tags surface={surface} />
-        </div>
+        <CodeInline className='self-start text-sm'>{surface.className}</CodeInline>
         <Toolbar surface={surface} />
         <div className='grid grid-cols-2 gap-3'>
           <Ledgers surface={surface} />
           <Actions />
         </div>
+        <Tags surface={surface} />
       </div>
     </Card>
   )
@@ -70,7 +71,7 @@ SurfaceCard.displayName = 'SurfaceCard'
 function Tags({ surface }: { surface: Surface }) {
   return (
     <TagGroup
-      aria-label={`Status on ${surface}`}
+      aria-label={`Status on ${surface.name}`}
       selectionMode='multiple'
     >
       <TagList>
@@ -88,11 +89,11 @@ function Tags({ surface }: { surface: Surface }) {
 }
 Tags.displayName = 'Tags'
 
-/** A field and two icon buttons, one of them on, so both tints show at rest. */
+/** A field and two icon buttons, one of them on, so both fills show at rest. */
 function Toolbar({ surface }: { surface: Surface }) {
   return (
     <div className='flex gap-2'>
-      <SearchField aria-label={`Search ledgers on ${surface}`}>
+      <SearchField aria-label={`Search ledgers on ${surface.name}`}>
         <FieldGroup>
           <Input
             icon={<LucideSearch />}
@@ -123,7 +124,7 @@ Toolbar.displayName = 'Toolbar'
 function Ledgers({ surface }: { surface: Surface }) {
   return (
     <ListBox
-      aria-label={`Ledgers on ${surface}`}
+      aria-label={`Ledgers on ${surface.name}`}
       defaultSelectedKeys={['receivables']}
       disabledKeys={['tax']}
       selectionMode='single'

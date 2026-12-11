@@ -60,7 +60,7 @@ const messageBubbleStyles = tv({
   variants: {
     origin: {
       them: '',
-      us: 'bg-tint-1 justify-self-end-safe rounded-xl rounded-tr-none',
+      us: 'bg-accent-4 justify-self-end-safe rounded-xl rounded-tr-none',
     },
   },
 })

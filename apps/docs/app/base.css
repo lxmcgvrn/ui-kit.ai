@@ -17,7 +17,7 @@
 }
 
 :root {
-  @apply bg-surface-1 text-accent-11;
+  @apply bg-neutral-3 text-accent-11 dark:bg-neutral-1;
 
   overscroll-behavior: none; /* Prevents scroll chaining */
 

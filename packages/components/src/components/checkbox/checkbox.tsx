@@ -138,8 +138,8 @@ CheckboxIndicator.displayName = 'CheckboxIndicator'
 const boxStyles = tv({
   base: [
     'group/box flex size-4 flex-shrink-0 items-center justify-center rounded-sm',
-    'bg-tint-1 border-accent-a5 border transition-colors',
-    'data-hovered:bg-tint-2 data-hovered:border-accent-a6',
+    'bg-accent-4 border-accent-a5 border transition-colors',
+    'data-hovered:bg-accent-5 data-hovered:border-accent-a6',
     'data-selected:solid data-indeterminate:solid',
     'data-disabled:opacity-50',
   ],

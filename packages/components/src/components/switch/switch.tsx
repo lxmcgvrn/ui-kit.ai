@@ -85,7 +85,7 @@ const switchContainerStyles = tv({
 const trackStyles = tv({
   base: [
     'flex h-4 w-7 flex-shrink-0 items-center rounded-full px-0.5',
-    'bg-tint-1 transition-colors',
+    'bg-accent-4 transition-colors',
     'group-selected:solid',
     'group-disabled:opacity-50',
   ],

@@ -43,7 +43,7 @@ Dialog.displayName = 'Dialog'
 const dialogStyles = tv({
   base: [
     'group/dialog relative flex flex-col text-left outline-0',
-    'bg-surface-4 border-accent-a4 border md:shadow-2xl',
+    'bg-neutral-2 border-accent-a4 border md:shadow-2xl',
     'h-dvh max-h-dvh w-full max-w-[100dvw] rounded-none md:h-[unset] md:rounded-lg',
     '[[data-placement]>&]:p-4',
     // transition

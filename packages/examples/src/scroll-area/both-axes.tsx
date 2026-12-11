@@ -12,7 +12,7 @@ export default function ScrollAreaBothAxes() {
       <div className='grid grid-cols-[repeat(12,6rem)] gap-2 p-2'>
         {Array.from({ length: 144 }, (_, index) => (
           <div
-            className='bg-tint-1 text-accent-11 flex h-16 items-center justify-center rounded-md text-sm'
+            className='bg-accent-4 text-accent-11 flex h-16 items-center justify-center rounded-md text-sm'
             key={index}
           >
             {index + 1}

@@ -13,8 +13,8 @@ export const fieldVariants = tv({
   variants: {
     isBorderless: {
       false: [
-        'border-accent-a5 bg-tint-1 border transition-colors',
-        'hover:[&:not([data-disabled])]:border-accent-a6 hover:[&:not([data-disabled])]:bg-tint-2',
+        'border-accent-a5 bg-accent-4 border transition-colors',
+        'hover:[&:not([data-disabled])]:border-accent-a6 hover:[&:not([data-disabled])]:bg-accent-5',
         'focus-visible:border-accent-a6 focus-visible:forced-colors:border-[ButtonBorder]',
         'disabled:border-accent-a4 disabled:forced-colors:border-[GrayText]',
         'forced-colors:border-[Highlight]',

@@ -1,7 +1,6 @@
 /*
  * The color layer: the scales registered as Tailwind colors, the accent alias,
- * the surfaces and tints, the intent classes, the `bg-*` and `solid` utilities
- * and the fixed shadows.
+ * the intent classes, the `bg-*` and `solid` utilities and the fixed shadows.
  * It holds no color values. A theme sets each scale and `--shadow-color` on
  * `:root`: import `@ui-kit.ai/components/theme.css` for the default one, or
  * set your own.
@@ -28,18 +27,12 @@
 }
 
 /*
- * Every color utility: `text-neutral-11`, `border-accent-a4`, `fill-surface-4`.
+ * Every color utility: `text-neutral-11`, `border-accent-a4`, `fill-neutral-2`.
  * Each reads its variable where it paints, so an intent class recolors
  * `accent` for the element and everything inside it.
  */
 @theme inline {
   --color-*: initial;
-
-  /* Opaque and mode-aware. 1 is the page; each level sits in front of the last. */
-  --color-surface-1: var(--surface-1);
-  --color-surface-2: var(--surface-2);
-  --color-surface-3: var(--surface-3);
-  --color-surface-4: var(--surface-4);
 
   --color-neutral-1: var(--neutral-1);
   --color-neutral-2: var(--neutral-2);
@@ -208,18 +201,6 @@
 
 @layer base {
   :root {
-    /* Surfaces: 1 is the page, and each level is lighter than the one behind. */
-    --surface-1: light-dark(var(--neutral-3), var(--neutral-1));
-    --surface-2: var(--neutral-2);
-    --surface-3: light-dark(var(--neutral-1), var(--neutral-3));
-    --surface-4: light-dark(#fff, var(--neutral-4));
-
-    /* The page is surface 1 until a `bg-surface-*` says otherwise. */
-    --surface-is-1: ;
-    --surface-is-2: initial;
-    --surface-is-3: initial;
-    --surface-is-4: initial;
-
     /* Accent is the neutral scale until an intent class points it elsewhere. */
     --accent-1: var(--neutral-1);
     --accent-2: var(--neutral-2);
@@ -250,7 +231,7 @@
 
 /*
  * Intents. Each class points accent at one scale, for the element and
- * everything inside it. Surfaces, `neutral-*` and shadows stay as they are.
+ * everything inside it. `neutral-*` and shadows stay as they are.
  */
 @utility error {
   --accent-1: var(--red-1);
@@ -369,71 +350,11 @@
   --bg: --alpha(--value(--color- *, [color]) / calc(--modifier(integer) * 1%));
 }
 
-/*
- * Each surface flags its level, so a tint inside it can pick its step. The flag
- * on is empty and the rest are invalid, so only one `--tint-on-*` resolves.
- */
-@utility bg-surface-1 {
-  --surface-is-1: ;
-  --surface-is-2: initial;
-  --surface-is-3: initial;
-  --surface-is-4: initial;
-}
-
-@utility bg-surface-2 {
-  --surface-is-1: initial;
-  --surface-is-2: ;
-  --surface-is-3: initial;
-  --surface-is-4: initial;
-}
-
-@utility bg-surface-3 {
-  --surface-is-1: initial;
-  --surface-is-2: initial;
-  --surface-is-3: ;
-  --surface-is-4: initial;
-}
-
-@utility bg-surface-4 {
-  --surface-is-1: initial;
-  --surface-is-2: initial;
-  --surface-is-3: initial;
-  --surface-is-4: ;
-}
-
-/*
- * Opaque fills for a row: one and two accent steps off its surface, darker in
- * light, lighter in dark. They read accent where they paint, so they follow
- * an intent on the row or above it.
- *
- * The steps resolve on any element with a tint or solid class, whatever its
- * variant, so each variant's rule only points at them.
- */
+/* `solid`'s hover color, mixed once for every variant that uses it. */
 @layer base {
-  [class*='bg-tint-'],
   [class*='solid'] {
-    --tint-1-on-1: var(--surface-is-1) light-dark(var(--accent-4), var(--accent-2));
-    --tint-1-on-2: var(--surface-is-2) var(--accent-3);
-    --tint-1-on-3: var(--surface-is-3) light-dark(var(--accent-2), var(--accent-4));
-    --tint-1-on-4: var(--surface-is-4) light-dark(var(--accent-1), var(--accent-5));
-    --tint-1: var(--tint-1-on-1, var(--tint-1-on-2, var(--tint-1-on-3, var(--tint-1-on-4))));
-    --tint-2-on-1: var(--surface-is-1) light-dark(var(--accent-5), var(--accent-3));
-    --tint-2-on-2: var(--surface-is-2) var(--accent-4);
-    --tint-2-on-3: var(--surface-is-3) light-dark(var(--accent-3), var(--accent-5));
-    --tint-2-on-4: var(--surface-is-4) light-dark(var(--accent-2), var(--accent-6));
-    --tint-2: var(--tint-2-on-1, var(--tint-2-on-2, var(--tint-2-on-3, var(--tint-2-on-4))));
     --solid-hovered: color-mix(in oklab, var(--accent-12) 90%, transparent);
   }
-}
-
-@utility bg-tint-1 {
-  --bg: var(--tint-1);
-  background-color: var(--bg);
-}
-
-@utility bg-tint-2 {
-  --bg: var(--tint-2);
-  background-color: var(--bg);
 }
 
 /* A solid, pressable fill: `accent-12` under `accent-1` text, with its states. */

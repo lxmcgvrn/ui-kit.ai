@@ -5,5 +5,9 @@
 @import '@ui-kit.ai/components/theme.css';
 
 @plugin 'tailwindcss-react-aria-components';
+
+/* Each panel pins its own mode. */
+@custom-variant dark (&:where([data-scheme='dark'], [data-scheme='dark'] *));
+
 @source '../../../packages/components/src';
 @source '../components';

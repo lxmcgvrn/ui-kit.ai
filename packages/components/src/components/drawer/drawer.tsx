@@ -75,7 +75,7 @@ Drawer.displayName = 'Drawer'
 const panelStyles = tv({
   base: [
     'fixed inset-y-0 h-dvh w-full sm:w-96',
-    'bg-surface-2 text-accent-12 border-accent-a4 shadow-2xl forced-colors:bg-[Canvas]',
+    'bg-neutral-2 text-accent-12 border-accent-a4 shadow-2xl forced-colors:bg-[Canvas]',
     // transition
     'transition-motion',
     'exiting:pointer-events-none', // keeps content behind interactive during exit

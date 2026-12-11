@@ -53,12 +53,13 @@ const popoverStyles = tv({
 - Colors come from scales: `neutral`, `red`, `amber`, `green`, `blue` and `accent`. Each has steps `1` to `12` and alpha steps `a1` to `a12`, and every Tailwind color utility takes them: `text-accent-11`, `border-accent-a4`.
 - `black` has alpha steps only, `a1` to `a12`, and they don't change with the mode. Overlays use them, so they always darken what they cover: a modal's backdrop is `bg-black-a4`.
 - Paint with `accent-*`. Accent is neutral by default, and an intent class points it at another scale. Use `neutral-*` for a part that must stay neutral inside an intent: placeholder and disabled text (`text-neutral-10`), the focus ring, a tooltip.
-- Surfaces are opaque, numbered from the back, and each is lighter than the one behind it in both modes: `bg-surface-1` (the page, an app shell), `bg-surface-2` (a card, a drawer), `bg-surface-3` (a surface nested in a card, such as a code block), `bg-surface-4` (a popover, menu or dialog). They are the only colors with names of their own.
-- Fills are translucent, so they sit on any surface. A resting fill (a field, a tinted tag, a track) is `bg-accent-a2`, `a3` on hover and `a4` when pressed. A clear element (a row, a tertiary button) is `a2` on hover, `a3` when pressed and `a4` when selected or current.
+- There are two backgrounds. The page is `bg-neutral-3 dark:bg-neutral-1`, and everything on it is `bg-neutral-2`: cards, code blocks, drawers, dialogs, popovers. They stay neutral inside an intent.
+- A fill is `bg-accent-4`, or `bg-accent-5` one step on. A filled element (a field, a tag, a secondary button) rests on `4` and hovers on `5`. A clear one (a row, a tertiary button) hovers on `4`, and is `5` when pressed, selected or current. Both show on either background, in both modes.
+- Pick a step that works in both modes before adding a `dark:` class. A host's `bg-red-3` doesn't override a component's `dark:bg-accent-4`.
 - Borders: `border-accent-a4` for separators and the edges of surfaces, `a5` for controls, `a6` for a control's hover and focus.
 - Text: `text-accent-12` for headings and values, `text-accent-11` for body text and labels.
 - A solid is `bg-accent-12` with `text-accent-1`. The `solid` utility adds the shadow, `bg-accent-12/90` on hover, and the pressed state.
-- Every `bg-*` color utility also sets `--bg`, which scroll shims and sticky headers read to match their surface.
+- Every `bg-*` color utility also sets `--bg`, which scroll shims and sticky headers read to match their background.
 - Write a gradient out, as in `bg-[linear-gradient(to_right_in_oklab,var(--accent-a3),transparent)]`. Tailwind's `from-*`, `via-*` and `to-*` classes add 3 KB between them.
 - Reach for the next step before an opacity modifier. Keep a modifier for a see-through layer, such as a dialog's backdrop.
 - The stylesheet holds no color values. `src/theme/theme.ts` fills the scales from Radix Colors, as the opt-in default theme.

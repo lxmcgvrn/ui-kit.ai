@@ -31,7 +31,7 @@ export function CodeBlock({ className, intent, ...props }: CodeBlockProps) {
         {...props}
         className={twMerge(
           cardStyles(),
-          'bg-surface-3 text-accent-12 text-sm',
+          'text-accent-12 text-sm',
           // Fills its slot in any layout, so long lines scroll instead of widening it.
           'w-full min-w-0',
           // A copy button placed straight in the block floats, and shows on hover or focus.
@@ -248,11 +248,11 @@ const lineStyles = tv({
   variants: {
     variant: {
       // prettier-ignore
-      added: "success bg-tint-1 before:content-['+'_/_'added']",
+      added: "success bg-accent-3 before:content-['+'_/_'added']",
       default: '',
-      highlighted: 'bg-tint-1',
+      highlighted: 'bg-accent-3',
       // prettier-ignore
-      removed: "error bg-tint-1 before:content-['−'_/_'removed']",
+      removed: "error bg-accent-3 before:content-['−'_/_'removed']",
     },
   },
 })

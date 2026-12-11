@@ -101,7 +101,7 @@ const trackStyles = tv({
 })
 
 const railStyles = tv({
-  base: 'bg-tint-1 absolute rounded-full',
+  base: 'bg-accent-4 absolute rounded-full',
   variants: {
     orientation: {
       horizontal: 'inset-x-0 top-1/2 h-1 -translate-y-1/2',
@@ -159,7 +159,7 @@ SliderThumb.displayName = 'SliderThumb'
 
 const thumbStyles = tv({
   base: [
-    'bg-surface-4 border-accent-a5 size-4 rounded-full border shadow-xs',
+    'bg-neutral-2 border-accent-a5 size-4 rounded-full border shadow-xs',
     'hover:border-accent-a6 transition-colors',
     'dragging:cursor-grabbing cursor-grab',
     'disabled:cursor-not-allowed disabled:opacity-50',

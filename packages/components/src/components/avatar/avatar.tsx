@@ -56,7 +56,7 @@ export function Avatar({ className, isLoading = false, name, src, variant = 'cir
 Avatar.displayName = 'Avatar'
 
 const avatarStyles = tv({
-  base: 'bg-tint-1 border-accent-a4 flex size-12 shrink-0 items-center justify-center uppercase',
+  base: 'bg-accent-4 border-accent-a4 flex size-12 shrink-0 items-center justify-center uppercase',
   variants: {
     variant: {
       circle: 'rounded-full',

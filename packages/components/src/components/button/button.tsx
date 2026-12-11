@@ -95,8 +95,8 @@ const buttonStyle = tv({
     },
     variant: {
       primary: 'solid',
-      secondary: ['shadow-xs', 'border-accent-a5 text-accent-11 bg-tint-1', 'hover:bg-tint-2', 'pressed:bg-tint-2'],
-      tertiary: ['text-accent-11 border-transparent bg-transparent', 'hover:bg-tint-1', 'pressed:bg-tint-2'],
+      secondary: ['shadow-xs', 'border-accent-a5 text-accent-11 bg-accent-4', 'hover:bg-accent-5', 'pressed:bg-accent-5'],
+      tertiary: ['text-accent-11 border-transparent bg-transparent', 'hover:bg-accent-4', 'pressed:bg-accent-5'],
     },
   },
 })

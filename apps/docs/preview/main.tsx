@@ -10,7 +10,7 @@ type Scheme = 'dark' | 'light'
 function SurfaceStack() {
   return (
     <Card className='flex w-96 flex-col gap-3 p-4'>
-      <p className='text-accent-12 text-sm font-medium'>Surface 2, on the page</p>
+      <p className='text-accent-12 text-sm font-medium'>A card, on the page</p>
       <TextField
         aria-label='Reference'
         defaultValue='INV-2291'
@@ -20,15 +20,15 @@ function SurfaceStack() {
         <Button variant='secondary'>Cancel</Button>
         <Tag>Draft</Tag>
       </div>
-      <div className='bg-surface-3 border-accent-a4 rounded-lg border p-3 text-sm'>Surface 3, nested in the card</div>
-      <div className='bg-surface-4 border-accent-a4 rounded-lg border p-3 text-sm shadow-lg'>Surface 4, in front of them all</div>
+      <div className='bg-neutral-2 border-accent-a4 rounded-lg border p-3 text-sm'>A panel, nested in the card</div>
+      <div className='bg-neutral-2 border-accent-a4 rounded-lg border p-3 text-sm shadow-lg'>A popover, in front of them all</div>
     </Card>
   )
 }
 SurfaceStack.displayName = 'SurfaceStack'
 
 /** Swap in whatever needs eyeballing; this file is the whole harness. */
-const DEMOS: [name: string, demo: ComponentType][] = [['surfaces — 1 to 4, back to front', SurfaceStack]]
+const DEMOS: [name: string, demo: ComponentType][] = [['surfaces, back to front', SurfaceStack]]
 
 /** `from` and `to` params render a slice, so screenshots never need scrolling. */
 const params = new URLSearchParams(window.location.search)
@@ -43,7 +43,8 @@ const schemes = (['light', 'dark'] as const).filter((scheme) => only == null || 
 function Panel({ children, scheme }: { children: ReactNode; scheme: Scheme }) {
   return (
     <div
-      className='bg-surface-1 text-accent-11 flex flex-col gap-6 p-6'
+      className='bg-neutral-3 dark:bg-neutral-1 text-accent-11 flex flex-col gap-6 p-6'
+      data-scheme={scheme}
       style={{ colorScheme: scheme }}
     >
       {children}

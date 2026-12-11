@@ -67,7 +67,7 @@ const tabListStyles = tv({
   variants: {
     variant: {
       // A recessed track, which the active tab lifts off.
-      segmented: 'bg-surface-1 border-accent-a4 w-fit gap-1 rounded-md border p-0.5',
+      segmented: 'bg-neutral-3 dark:bg-neutral-1 border-accent-a4 w-fit gap-1 rounded-md border p-0.5',
       // The rule runs on past the last tab, to the edge of the list.
       underline: `orientation-horizontal:after:border-accent-a4 orientation-horizontal:after:grow orientation-horizontal:after:border-b
       orientation-horizontal:after:content-['']`,
@@ -103,11 +103,11 @@ const tabStyles = tv({
   ],
   variants: {
     variant: {
-      // The active tab lifts two surfaces off the track.
+      // The active tab lifts off the track, to match a card.
       segmented: [
         'rounded-sm border border-transparent outline-offset-0 transition-colors',
-        'hover:bg-tint-1 pressed:bg-tint-2',
-        'selected:bg-surface-3 selected:shadow-xs selected:border-accent-a4',
+        'hover:bg-accent-4 pressed:bg-accent-5',
+        'selected:bg-neutral-2 selected:shadow-xs selected:border-accent-a4',
       ],
       underline: [
         'border-accent-a4 selected:border-accent-12 -outline-offset-4',

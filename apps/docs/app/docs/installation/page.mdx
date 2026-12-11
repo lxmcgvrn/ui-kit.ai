@@ -42,7 +42,8 @@ them. [Theming](/docs/theming) covers how to write your own in its place.
 The theme resolves its colors with the CSS
 [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark) function,
 which follows the `color-scheme` property. To wire it up to your own theme toggle, set
-`color-scheme` on the element that carries the toggle's class or attribute:
+`color-scheme` on the element that carries the toggle's class or attribute, and point Tailwind's
+`dark:` variant at it:
 
 ```css title="global.css"
 :root {
@@ -52,4 +53,6 @@ which follows the `color-scheme` property. To wire it up to your own theme toggl
 .dark {
   color-scheme: dark;
 }
+
+@custom-variant dark (&:where(.dark, .dark *));
 ```
