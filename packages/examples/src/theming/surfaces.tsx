@@ -1,23 +1,46 @@
 'use client'
 
-import { Button, Card, FieldGroup, Input, ListBox, ListBoxItem, SearchField, Tag } from '@ui-kit.ai/components'
-import { LucideSearch } from 'lucide-react'
+import {
+  Button,
+  Card,
+  CodeInline,
+  FieldGroup,
+  Input,
+  ListBox,
+  ListBoxItem,
+  SearchField,
+  TagGroup,
+  TagGroupItem,
+  TagList,
+  ToggleButton,
+} from '@ui-kit.ai/components'
+import {
+  LucideBanknote,
+  LucideCircleCheck,
+  LucideDownload,
+  LucideInbox,
+  LucideLandmark,
+  LucideListFilter,
+  LucideSearch,
+  LucideSend,
+  LucideShare,
+  LucideStar,
+  LucideTrash2,
+  LucideUndo2,
+  LucideX,
+} from 'lucide-react'
 
-const SURFACES = [
-  { className: 'bg-surface-1', name: 'Surface 1', use: 'The page' },
-  { className: 'bg-surface-2', name: 'Surface 2', use: 'A card' },
-  { className: 'bg-surface-3', name: 'Surface 3', use: 'An inset panel' },
-  { className: 'bg-surface-4', name: 'Surface 4', use: 'An overlay' },
-] as const
+const SURFACES = ['bg-surface-1', 'bg-surface-2', 'bg-surface-3', 'bg-surface-4'] as const
 
 type Surface = (typeof SURFACES)[number]
 
+/** The same controls on every surface, to compare their tints. */
 export default function ThemingSurfaces() {
   return (
-    <div className='grid w-full grid-cols-2 gap-3 md:grid-cols-4'>
+    <div className='grid w-full gap-3 sm:grid-cols-2'>
       {SURFACES.map((surface) => (
         <SurfaceCard
-          key={surface.name}
+          key={surface}
           surface={surface}
         />
       ))}
@@ -27,41 +50,151 @@ export default function ThemingSurfaces() {
 
 function SurfaceCard({ surface }: { surface: Surface }) {
   return (
-    <Card className={surface.className}>
+    <Card className={surface}>
       <div className='flex flex-col gap-3 p-3'>
-        <div>
-          <p className='text-accent-12 text-sm font-medium'>{surface.name}</p>
-          <p className='text-neutral-10 text-xs'>{surface.use}</p>
+        <div className='flex items-center justify-between gap-2'>
+          <CodeInline className='text-sm'>{surface}</CodeInline>
+          <Tags surface={surface} />
         </div>
-        <SearchField aria-label={`Search ledgers on ${surface.name}`}>
-          <FieldGroup>
-            <Input
-              icon={<LucideSearch />}
-              isBorderless
-              placeholder='Search'
-            />
-          </FieldGroup>
-        </SearchField>
-        <ListBox
-          aria-label={`Ledgers on ${surface.name}`}
-          defaultSelectedKeys={['receivables']}
-          selectionMode='single'
-        >
-          <ListBoxItem id='payables'>Payables</ListBoxItem>
-          <ListBoxItem id='receivables'>Receivables</ListBoxItem>
-          <ListBoxItem
-            id='void'
-            intent='error'
-          >
-            Void batch
-          </ListBoxItem>
-        </ListBox>
-        <div className='flex flex-wrap items-center gap-2'>
-          <Button variant='secondary'>Export</Button>
-          <Tag>Draft</Tag>
+        <Toolbar surface={surface} />
+        <div className='grid grid-cols-2 gap-3'>
+          <Ledgers surface={surface} />
+          <Actions />
         </div>
       </div>
     </Card>
   )
 }
 SurfaceCard.displayName = 'SurfaceCard'
+
+function Tags({ surface }: { surface: Surface }) {
+  return (
+    <TagGroup
+      aria-label={`Status on ${surface}`}
+      selectionMode='multiple'
+    >
+      <TagList>
+        <TagGroupItem id='draft'>Draft</TagGroupItem>
+        <TagGroupItem
+          id='paid'
+          intent='success'
+          slotLeft={<LucideCircleCheck />}
+        >
+          Paid
+        </TagGroupItem>
+      </TagList>
+    </TagGroup>
+  )
+}
+Tags.displayName = 'Tags'
+
+/** A field and two icon buttons, one of them on, so both tints show at rest. */
+function Toolbar({ surface }: { surface: Surface }) {
+  return (
+    <div className='flex gap-2'>
+      <SearchField aria-label={`Search ledgers on ${surface}`}>
+        <FieldGroup>
+          <Input
+            icon={<LucideSearch />}
+            isBorderless
+            placeholder='Search'
+          />
+        </FieldGroup>
+      </SearchField>
+      <Button
+        aria-label='Filter'
+        isIcon
+        variant='secondary'
+      >
+        <LucideListFilter />
+      </Button>
+      <ToggleButton
+        aria-label='Starred'
+        defaultSelected
+        isIcon
+      >
+        <LucideStar />
+      </ToggleButton>
+    </div>
+  )
+}
+Toolbar.displayName = 'Toolbar'
+
+function Ledgers({ surface }: { surface: Surface }) {
+  return (
+    <ListBox
+      aria-label={`Ledgers on ${surface}`}
+      defaultSelectedKeys={['receivables']}
+      disabledKeys={['tax']}
+      selectionMode='single'
+    >
+      <ListBoxItem
+        icon={<LucideSend />}
+        id='payables'
+      >
+        Payables
+      </ListBoxItem>
+      <ListBoxItem
+        icon={<LucideInbox />}
+        id='receivables'
+      >
+        Receivables
+      </ListBoxItem>
+      <ListBoxItem
+        icon={<LucideBanknote />}
+        id='payroll'
+      >
+        Payroll
+      </ListBoxItem>
+      <ListBoxItem
+        icon={<LucideLandmark />}
+        id='tax'
+      >
+        Tax
+      </ListBoxItem>
+      <ListBoxItem
+        icon={<LucideX />}
+        id='void'
+        intent='error'
+      >
+        Void batch
+      </ListBoxItem>
+    </ListBox>
+  )
+}
+Ledgers.displayName = 'Ledgers'
+
+/** A filled and a clear button, neutral and destructive. */
+function Actions() {
+  return (
+    <div className='flex flex-col gap-2'>
+      <Button
+        slotLeft={<LucideDownload />}
+        variant='secondary'
+      >
+        Export
+      </Button>
+      <Button
+        slotLeft={<LucideShare />}
+        variant='tertiary'
+      >
+        Share
+      </Button>
+      <Button
+        intent='error'
+        slotLeft={<LucideUndo2 />}
+        variant='secondary'
+      >
+        Reverse
+      </Button>
+      <Button
+        intent='error'
+        slotLeft={<LucideTrash2 />}
+        variant='tertiary'
+      >
+        Delete
+      </Button>
+    </div>
+  )
+}
+Actions.displayName = 'Actions'

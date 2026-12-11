@@ -112,12 +112,13 @@ tints are one and two scale steps away from the surface it sits on: darker in li
 mode, lighter in dark mode. Each `bg-surface-*` marks its level, and the tint picks its step
 from that.
 
-The same controls on each surface: a field, a list with a selected row, a button and a tag. Hover
-them to see the second step. The last row is destructive, so its tints come from red.
+The same controls on each surface. The field, the tags and the filled buttons rest on `bg-tint-1`,
+and the selected row and the star on `bg-tint-2`. Hover and press the rest to see them tint.
+Destructive rows and buttons tint red.
 
-<ComponentPreview name='theming/surfaces'>
+<div className='my-6'>
   <ThemingSurfaces />
-</ComponentPreview>
+</div>
 
 | Utility     | Used for                                                                                |
 | ----------- | --------------------------------------------------------------------------------------- |
