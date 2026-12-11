@@ -5,7 +5,7 @@
   --height-ui-element: 2rem;
   --default-transition-duration: 50ms;
 
-  /* Sweeps `Skeleton`'s gradient across its double-width background. */
+  /* Sweeps `shimmer`'s band across its double-width background. */
   --animate-shimmer: shimmer 1.6s linear infinite;
 
   @keyframes shimmer {
@@ -119,6 +119,17 @@
   transition-duration: var(--tw-duration, 500ms);
   transition-property: opacity, transform, translate, scale, rotate, filter;
   transition-timing-function: var(--tw-ease, var(--ease-out-expo));
+}
+
+/*
+ * A band of `--shimmer-color` that sweeps across, for a `Skeleton` or a bar of
+ * unknown progress. Written out, it costs a fraction of the CSS that Tailwind's
+ * gradient classes do.
+ */
+@utility shimmer {
+  animation: var(--animate-shimmer);
+  background-image: linear-gradient(to right in oklab, transparent, var(--shimmer-color), transparent);
+  background-size: 200% 100%;
 }
 
 /*

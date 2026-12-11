@@ -59,6 +59,7 @@ const popoverStyles = tv({
 - Text: `text-accent-12` for headings and values, `text-accent-11` for body text and labels.
 - A solid is `bg-accent-12` with `text-accent-1`. The `solid` utility adds the shadow, `bg-accent-12/90` on hover, and the pressed state.
 - Every `bg-*` color utility also sets `--bg`, which scroll shims and sticky headers read to match their surface.
+- Write a gradient out, as in `bg-[linear-gradient(to_right_in_oklab,var(--accent-a3),transparent)]`. Tailwind's `from-*`, `via-*` and `to-*` classes add 3 KB between them.
 - Reach for the next step before an opacity modifier. Keep a modifier for a see-through layer, such as a dialog's backdrop.
 - The stylesheet holds no color values. `src/theme/theme.ts` fills the scales from Radix Colors, as the opt-in default theme.
 

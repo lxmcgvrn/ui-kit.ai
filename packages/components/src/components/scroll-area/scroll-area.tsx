@@ -94,13 +94,13 @@ const SHIM_EDGES = {
 
 const shimStyles = tv({
   // Hidden until a scroll-driven animation shows it.
-  base: 'absolute from-(--shim-color) to-transparent opacity-0',
+  base: 'absolute bg-[linear-gradient(var(--shim-direction)_in_oklab,var(--shim-color),transparent)] opacity-0',
   variants: {
     edge: {
-      'block-end': 'inset-x-0 bottom-0 h-(--shim-size) bg-linear-to-t',
-      'block-start': 'inset-x-0 top-0 h-(--shim-size) bg-linear-to-b',
-      'inline-end': 'inset-y-0 end-0 w-(--shim-size) bg-linear-to-l rtl:bg-linear-to-r',
-      'inline-start': 'inset-y-0 start-0 w-(--shim-size) bg-linear-to-r rtl:bg-linear-to-l',
+      'block-end': 'inset-x-0 bottom-0 h-(--shim-size) [--shim-direction:to_top]',
+      'block-start': 'inset-x-0 top-0 h-(--shim-size) [--shim-direction:to_bottom]',
+      'inline-end': 'inset-y-0 end-0 w-(--shim-size) [--shim-direction:to_left] rtl:[--shim-direction:to_right]',
+      'inline-start': 'inset-y-0 start-0 w-(--shim-size) [--shim-direction:to_right] rtl:[--shim-direction:to_left]',
     },
   },
 })
