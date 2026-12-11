@@ -12,11 +12,11 @@
   "dependencies": {
     "@tailwindcss/node": "4.1.9",
     "@tailwindcss/oxide": "4.1.9",
-    "vite": "6.2.2"
+    "vite": "8.4.2"
   },
   "devDependencies": {
     "@types/node": "22.15.17",
     "tsx": "4.19.3",
-    "typescript": "5.5.4"
+    "typescript": "5.9.3"
   }
 }

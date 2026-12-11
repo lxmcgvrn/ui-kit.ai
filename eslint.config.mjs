@@ -12,7 +12,7 @@ import tseslint from 'typescript-eslint'
 import packageStructure from './tools/eslint-plugin-package-structure/index.mjs'
 
 /** @type {import("eslint").Linter.Config[]} */
-export default [
+const config = [
   {
     ignores: [
       '**/node_modules',
@@ -184,6 +184,11 @@ export default [
           selector:
             'JSXExpressionContainer > :function:has(:matches(JSXElement, JSXFragment)) JSXExpressionContainer > :function:has(:matches(JSXElement, JSXFragment))',
         },
+        {
+          message:
+            "Quote a class's arbitrary value with single quotes, as in `content-['+']`. The build prints strings in double quotes, and escaped quotes hide the class from Tailwind.",
+          selector: String.raw`:matches(Literal[value=/-\[[^\]\s]*"/], TemplateElement[value.raw=/-\[[^\]\s]*"/])`,
+        },
       ],
       'no-useless-rename': [
         'error',
@@ -309,3 +314,5 @@ export default [
     },
   },
 ]
+
+export default config

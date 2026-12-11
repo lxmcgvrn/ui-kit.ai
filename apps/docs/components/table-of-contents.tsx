@@ -51,7 +51,7 @@ function TableOfContents() {
 
   useEffect(() => {
     const elements = [...document.querySelectorAll<HTMLElement>('article :is(h2, h3)[id]')]
-    setHeadings(elements.map((element) => ({ depth: element.tagName === 'H2' ? 2 : 3, id: element.id, text: element.textContent ?? '' })))
+    setHeadings(elements.map((element) => ({ depth: element.tagName === 'H2' ? 2 : 3, id: element.id, text: element.textContent })))
 
     const observer = new IntersectionObserver(
       (entries) => {

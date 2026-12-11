@@ -70,7 +70,7 @@ const tabListStyles = tv({
       segmented: 'bg-surface-1 border-accent-a4 w-fit gap-1 rounded-md border p-0.5',
       // The rule runs on past the last tab, to the edge of the list.
       underline: `orientation-horizontal:after:border-accent-a4 orientation-horizontal:after:grow orientation-horizontal:after:border-b
-      orientation-horizontal:after:content-[""]`,
+      orientation-horizontal:after:content-['']`,
     },
   },
 })

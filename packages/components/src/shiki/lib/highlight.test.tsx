@@ -36,7 +36,7 @@ function styledCharacters(lines: ReactNode[]): string[][] {
   )
   const result = [...container.children].map((row) =>
     [...row.querySelectorAll('span')].flatMap((span) =>
-      Array.from(span.textContent ?? '', (character) => `${character} ${span.getAttribute('style') ?? ''}`)
+      Array.from(span.textContent, (character) => `${character} ${span.getAttribute('style') ?? ''}`)
     )
   )
   unmount()

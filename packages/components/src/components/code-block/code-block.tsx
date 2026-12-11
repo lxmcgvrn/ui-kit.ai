@@ -240,15 +240,19 @@ const lineStyles = tv({
     // Generated, so numbers and markers stay out of copies and selections.
     'after:text-neutral-10 after:absolute after:start-4 after:w-[calc(var(--code-digits)*1ch)] after:text-end',
     // Hidden from screen readers, which would read a number before every line.
-    'in-data-line-numbers:after:content-[counter(line)_/_""]',
+    // Single quotes inside, as the build escapes double ones. The class formatter mangles them.
+    // prettier-ignore
+    "in-data-line-numbers:after:content-[counter(line)_/_'']",
     'before:text-accent-11 before:absolute before:start-[calc(--spacing(4)+var(--code-numbers))]',
   ],
   variants: {
     variant: {
-      added: 'success bg-tint-1 before:content-["+"_/_"added"]',
+      // prettier-ignore
+      added: "success bg-tint-1 before:content-['+'_/_'added']",
       default: '',
       highlighted: 'bg-tint-1',
-      removed: 'error bg-tint-1 before:content-["−"_/_"removed"]',
+      // prettier-ignore
+      removed: "error bg-tint-1 before:content-['−'_/_'removed']",
     },
   },
 })
