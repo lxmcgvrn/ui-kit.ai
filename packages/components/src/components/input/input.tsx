@@ -19,15 +19,13 @@ export const Input = ({ icon, isBorderless, ref, ...props }: InputProps) => {
   return (
     <div className='relative inline-flex w-full items-center'>
       {icon == null ? null : (
-        <AnimatedIconContainer className='text-neutral-10 pointer-events-none absolute inset-y-0 left-0 w-(--height-ui-element) [:where(&)_svg]:size-4'>
+        <AnimatedIconContainer className='text-placeholder pointer-events-none absolute inset-y-0 left-0 w-(--height-ui-element) [:where(&)_svg]:size-4'>
           {icon}
         </AnimatedIconContainer>
       )}
       <RACInput
         {...props}
-        className={composeRenderProps(props.className, (className, { isInvalid }) =>
-          inputStyles({ className, hasIcon: icon != null, isBorderless, isInvalid })
-        )}
+        className={composeRenderProps(props.className, (className) => inputStyles({ className, hasIcon: icon != null, isBorderless }))}
         data-variant-borderless={isBorderless}
         ref={ref}
       />

@@ -13,7 +13,7 @@ export function ColorSwatch(props: ColorSwatchProps) {
     <RACColorSwatch
       {...props}
       className={composeRenderProps(props.className, (className) =>
-        twMerge('border-neutral-a4 inline-block size-8 rounded-sm border shadow-sm', className)
+        twMerge('border-default inline-block size-8 rounded-sm border shadow-sm', className)
       )}
       style={({ color, defaultStyle }) => {
         const css = color.toString('css')

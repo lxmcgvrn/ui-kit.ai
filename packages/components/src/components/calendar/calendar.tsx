@@ -46,7 +46,7 @@ export function Calendar<T extends RACDateValue = RACDateValue>({
   return (
     <RACCalendar<T>
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge('group text-neutral-12 w-fit', className))}
+      className={composeRenderProps(props.className, (className) => twMerge('group text-hi-contrast w-fit', className))}
       ref={ref}
     >
       {children}
@@ -76,7 +76,7 @@ export function CalendarHeader(props: CalendarHeaderProps) {
         <LucideChevronLeft aria-hidden />
       </Button>
 
-      <RACHeading className='text-neutral-12 flex-1 text-center text-sm font-medium' />
+      <RACHeading className='text-hi-contrast flex-1 text-center text-sm font-medium' />
 
       <Button
         isIcon
@@ -107,7 +107,7 @@ export function CalendarGrid({ ref, ...props }: CalendarGridProps) {
       ref={ref}
     >
       <RACCalendarGridHeader>
-        {(day) => <RACCalendarHeaderCell className='text-neutral-11 size-8 text-xs font-medium'>{day}</RACCalendarHeaderCell>}
+        {(day) => <RACCalendarHeaderCell className='text-lo-contrast size-8 text-xs font-medium'>{day}</RACCalendarHeaderCell>}
       </RACCalendarGridHeader>
       <RACCalendarGridBody>{(date) => <CalendarCell date={date} />}</RACCalendarGridBody>
     </RACCalendarGrid>
@@ -143,42 +143,24 @@ const calendarCellStyles = tv({
   base: [
     'flex size-8 items-center justify-center text-sm',
     'cursor-pointer forced-color-adjust-none select-none',
-    'hover:bg-neutral-4 pressed:bg-neutral-5 transition-colors',
-    'outside-month:text-neutral-10',
-    'unavailable:text-neutral-10 unavailable:cursor-default unavailable:line-through',
-    'disabled:text-neutral-10 disabled:cursor-not-allowed',
-  ],
-  compoundVariants: [
-    {
-      class: 'selected:bg-red-12 selected:text-red-1',
-      isInvalid: true,
-      isRange: false,
-    },
-    {
-      class: [
-        'selected:bg-red-5',
-        'selection-start:bg-red-12 selection-start:text-red-1',
-        'selection-end:bg-red-12 selection-end:text-red-1',
-      ],
-      isInvalid: true,
-      isRange: true,
-    },
+    'hover:bg-tint pressed:bg-tint-hover transition-colors',
+    'outside-month:text-placeholder',
+    'unavailable:text-placeholder unavailable:cursor-default unavailable:line-through',
+    'disabled:text-placeholder disabled:cursor-not-allowed',
+    'invalid:error',
   ],
   variants: {
-    isInvalid: {
-      true: 'hover:bg-red-4 pressed:bg-red-5',
-    },
     isRange: {
-      false: ['rounded-sm', 'selected:bg-neutral-12 selected:text-neutral-1'],
+      false: ['rounded-sm', 'selected:bg-primary selected:text-accent'],
       true: [
         'rounded-none',
-        'selected:bg-neutral-5',
-        'selection-start:bg-neutral-12 selection-start:text-neutral-1 selection-start:rounded-s-sm',
-        'selection-end:bg-neutral-12 selection-end:text-neutral-1 selection-end:rounded-e-sm',
+        'selected:bg-tint-hover',
+        'selection-start:bg-primary selection-start:text-accent selection-start:rounded-s-sm',
+        'selection-end:bg-primary selection-end:text-accent selection-end:rounded-e-sm',
       ],
     },
     isToday: {
-      true: 'bg-neutral-4 hover:bg-neutral-5 font-medium',
+      true: 'bg-tint hover:bg-tint-hover font-medium',
     },
   },
 })

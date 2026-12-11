@@ -38,7 +38,7 @@ function MosaicTile({ tile }: { tile: Tile }) {
         </div>
       </ScrollArea>
       <Link
-        className='border-neutral-a4 text-neutral-11 hover:text-neutral-12 border-t px-3 py-1.5 text-xs transition-colors first-letter:uppercase'
+        className='border-default text-lo-contrast hover:text-hi-contrast border-t px-3 py-1.5 text-xs transition-colors first-letter:uppercase'
         href={`/docs/components/${name}`}
       >
         {name.replaceAll('-', ' ')}

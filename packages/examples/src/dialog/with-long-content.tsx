@@ -22,7 +22,7 @@ const PARAGRAPHS = [
 export default function DialogWithLongContent() {
   return (
     <DialogTrigger>
-      <Button isDestructive>Delete account</Button>
+      <Button intent='error'>Delete account</Button>
 
       <DialogModalOverlay>
         <DialogModal>
@@ -54,7 +54,7 @@ export default function DialogWithLongContent() {
                     Cancel
                   </Button>
                   <Button
-                    isDestructive
+                    intent='error'
                     onPress={close}
                   >
                     Confirm

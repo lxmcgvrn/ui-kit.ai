@@ -35,7 +35,7 @@ export function DateField<T extends RACDateValue = RACDateValue>({ children = <D
   return (
     <RACDateField<T>
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge('group relative w-full', className))}
+      className={composeRenderProps(props.className, (className) => twMerge('group invalid:error relative w-full', className))}
       ref={ref}
     >
       {composeRenderProps<ReactNode, RACDateFieldRenderProps & { defaultChildren: ReactNode }, ReactNode>(children, (children) => (
@@ -95,7 +95,7 @@ export function DateInput({ children = renderDateSegment, isBorderless, ref, ...
   return (
     <RACDateInput
       {...props}
-      className={composeRenderProps(props.className, (className, { isInvalid }) => dateInputStyles({ className, isBorderless, isInvalid }))}
+      className={composeRenderProps(props.className, (className) => dateInputStyles({ className, isBorderless }))}
       data-variant-borderless={isBorderless}
       ref={ref}
     >
@@ -136,9 +136,8 @@ DateSegment.displayName = 'DateSegment'
 const dateSegmentStyles = tv({
   base: [
     'rounded-sm px-0.5 tabular-nums caret-transparent forced-color-adjust-none',
-    'type-literal:text-neutral-10 type-literal:px-0',
-    'placeholder-shown:text-neutral-10 disabled:text-neutral-10',
-    'focus:bg-neutral-12 focus:text-neutral-1',
-    'invalid:focus:bg-red-12 invalid:focus:text-red-1',
+    'type-literal:text-placeholder type-literal:px-0',
+    'placeholder-shown:text-placeholder disabled:text-placeholder',
+    'focus:bg-primary focus:text-accent',
   ],
 })

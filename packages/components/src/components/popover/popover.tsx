@@ -36,8 +36,9 @@ export function Popover({ children, className, showArrow = false, ...props }: Po
       {showArrow && (
         <RACOverlayArrow className='group'>
           <svg
-            className='group-placement-left:-rotate-90 group-placement-right:rotate-90 group-placement-bottom:rotate-180 fill-neutral-2 stroke-neutral-a4 block
-              stroke-1 forced-colors:fill-[Canvas] forced-colors:stroke-[ButtonBorder]'
+            className='group-placement-left:-rotate-90 group-placement-right:rotate-90 group-placement-bottom:rotate-180 block
+              fill-(--theme-default-bg-base-raised) stroke-(--theme-default-border-default) stroke-1 forced-colors:fill-[Canvas]
+              forced-colors:stroke-[ButtonBorder]'
             height={12}
             viewBox='0 0 12 12'
             width={12}
@@ -54,7 +55,7 @@ Popover.displayName = 'Popover'
 
 const popoverStyles = tv({
   base: [
-    'bg-neutral-2 text-neutral-12 border-neutral-a4 rounded-lg border shadow-lg forced-colors:bg-[Canvas]',
+    'bg-base-raised text-hi-contrast border-default rounded-lg border shadow-lg forced-colors:bg-[Canvas]',
     // transform baseline for transitions
     'translate-0 [--origin-x:0] [--origin-y:0]',
     // placement

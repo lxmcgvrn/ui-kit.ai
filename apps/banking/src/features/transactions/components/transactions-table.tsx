@@ -214,7 +214,7 @@ export function TransactionsTable() {
                   href={`/transactions/${txn.id}${query}`}
                   id={txn.id}
                 >
-                  <Cell className='text-neutral-11 whitespace-nowrap tabular-nums'>
+                  <Cell className='text-lo-contrast whitespace-nowrap tabular-nums'>
                     {formatDay(txn.created_at)}, {formatTime(txn.created_at)}
                   </Cell>
                   <Cell>
@@ -229,7 +229,7 @@ export function TransactionsTable() {
                       />
                       <LucideArrowRight
                         aria-hidden
-                        className='text-neutral-11 ms-auto size-4 shrink-0'
+                        className='text-lo-contrast ms-auto size-4 shrink-0'
                       />
                     </div>
                   </Cell>
@@ -251,7 +251,7 @@ export function TransactionsTable() {
                       transaction={txn}
                     />
                     {txn.kind === 'fx' && isTransactionComplete(txn.state) ? (
-                      <div className='text-neutral-12 text-xs tabular-nums'>→ {formatMoney(txn.credit.amount, txn.credit.currency)}</div>
+                      <div className='text-hi-contrast text-xs tabular-nums'>→ {formatMoney(txn.credit.amount, txn.credit.currency)}</div>
                     ) : null}
                   </Cell>
                 </Row>

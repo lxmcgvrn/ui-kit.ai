@@ -10,7 +10,7 @@ type Scheme = 'dark' | 'light'
 function SurfaceStack() {
   return (
     <Card className='flex w-96 flex-col gap-3 p-4'>
-      <p className='text-neutral-12 text-sm font-medium'>A card, on the page</p>
+      <p className='text-hi-contrast text-sm font-medium'>A card, on the page</p>
       <TextField
         aria-label='Reference'
         defaultValue='INV-2291'
@@ -20,8 +20,8 @@ function SurfaceStack() {
         <Button variant='secondary'>Cancel</Button>
         <Tag>Draft</Tag>
       </div>
-      <div className='bg-neutral-2 border-neutral-a4 rounded-lg border p-3 text-sm'>A panel, nested in the card</div>
-      <div className='bg-neutral-2 border-neutral-a4 rounded-lg border p-3 text-sm shadow-lg'>A popover, in front of them all</div>
+      <div className='bg-base-raised border-default rounded-lg border p-3 text-sm'>A panel, nested in the card</div>
+      <div className='bg-base-raised border-default rounded-lg border p-3 text-sm shadow-lg'>A popover, in front of them all</div>
     </Card>
   )
 }
@@ -43,7 +43,7 @@ const schemes = (['light', 'dark'] as const).filter((scheme) => only == null || 
 function Panel({ children, scheme }: { children: ReactNode; scheme: Scheme }) {
   return (
     <div
-      className='bg-neutral-3 dark:bg-neutral-1 text-neutral-11 flex flex-col gap-6 p-6'
+      className='bg-base text-lo-contrast flex flex-col gap-6 p-6'
       data-scheme={scheme}
       style={{ colorScheme: scheme }}
     >
@@ -66,7 +66,7 @@ function Preview() {
         >
           {shown.map(([name, Demo]) => (
             <section key={name}>
-              <p className='text-neutral-11 mb-2 text-xs'>{name}</p>
+              <p className='text-lo-contrast mb-2 text-xs'>{name}</p>
               <Demo />
             </section>
           ))}

@@ -66,8 +66,8 @@ export interface ListBoxItemProps<T extends object = object> extends Omit<RACLis
   /** Decorative icon before the label. */
   icon?: ReactNode
 
-  /** Colors the item red, for an option that deletes or can't be undone. */
-  isDestructive?: boolean
+  /** `error` colors the item red, for a destructive option. */
+  intent?: 'error'
 }
 
 /**
@@ -75,14 +75,14 @@ export interface ListBoxItemProps<T extends object = object> extends Omit<RACLis
  * @remarks Single selection shows the background; `multiple`, the checkbox.
  */
 export function ListBoxItem<T extends object>(props: ListBoxItemProps<T>) {
-  const { children, description, icon, isDestructive } = props
+  const { children, description, icon, intent } = props
 
   return (
     <RACListBoxItem
       // Passes `icon` on too, so `SelectButton` can show the picked option's icon.
       {...props}
       className={composeRenderProps(props.className, (className, { selectionMode }) =>
-        optionStyles({ className, isDestructive, selectionMode })
+        twMerge(optionStyles({ intent, selectionMode }), className)
       )}
       textValue={props.textValue ?? (typeof children === 'string' ? children : undefined)}
     >
@@ -90,7 +90,7 @@ export function ListBoxItem<T extends object>(props: ListBoxItemProps<T>) {
         <>
           {icon != null && (
             <span
-              className={optionIconStyles({ isDestructive })}
+              className={optionIconStyles()}
               data-option-icon
             >
               {icon}
@@ -105,7 +105,7 @@ export function ListBoxItem<T extends object>(props: ListBoxItemProps<T>) {
             </RACText>
             {description != null && (
               <RACText
-                className={optionDescriptionStyles({ isDestructive })}
+                className={optionDescriptionStyles()}
                 slot='description'
               >
                 {description}

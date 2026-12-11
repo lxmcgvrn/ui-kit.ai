@@ -6,12 +6,12 @@ description: Short labels, shown on their own or in a group people can select fr
 import TagDefault from '@ui-kit.ai/examples/tag/default'
 import TagEmpty from '@ui-kit.ai/examples/tag/empty'
 import TagGroupDefault from '@ui-kit.ai/examples/tag/group-default'
+import TagGroupIntents from '@ui-kit.ai/examples/tag/group-intents'
 import TagGroupRemovable from '@ui-kit.ai/examples/tag/group-removable'
-import TagGroupStatus from '@ui-kit.ai/examples/tag/group-status'
+import TagIntents from '@ui-kit.ai/examples/tag/intents'
 import TagSizes from '@ui-kit.ai/examples/tag/sizes'
 import TagSlotLeft from '@ui-kit.ai/examples/tag/slot-left'
 import TagSlotRight from '@ui-kit.ai/examples/tag/slot-right'
-import TagStatus from '@ui-kit.ai/examples/tag/status'
 import TagTagButton from '@ui-kit.ai/examples/tag/tag-button'
 import TagTagCloseButton from '@ui-kit.ai/examples/tag/tag-close-button'
 import TagTagLink from '@ui-kit.ai/examples/tag/tag-link'
@@ -48,12 +48,13 @@ Every tag has the same neutral fill, so a column of tags stays calm.
   <TagSizes />
 </ComponentPreview>
 
-## Status
+## Intents
 
-To show a status, color the icon in a slot. The pill stays neutral.
+`intent` colors the icons in a tag's slots, and leaves the pill neutral. A tag with an intent needs
+an icon, or the intent shows nowhere.
 
-<ComponentPreview name='tag/status'>
-  <TagStatus />
+<ComponentPreview name='tag/intents'>
+  <TagIntents />
 </ComponentPreview>
 
 ## Empty
@@ -148,12 +149,12 @@ gone. Removing the focused tag moves focus to its neighbour. `TagList` takes
   <TagGroupRemovable />
 </ComponentPreview>
 
-### Status
+### Intents
 
-`size` and `slotLeft` work on a `TagGroupItem` as they do on a `Tag`.
+`intent`, `size` and `slotLeft` work on a `TagGroupItem` as they do on a `Tag`.
 
-<ComponentPreview name='tag/group-status'>
-  <TagGroupStatus />
+<ComponentPreview name='tag/group-intents'>
+  <TagGroupIntents />
 </ComponentPreview>
 
 ## Props

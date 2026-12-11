@@ -1,8 +1,9 @@
 import { LucideInfo } from 'lucide-react'
-import { tv } from 'tailwind-variants'
+import { twMerge } from 'tailwind-merge'
 
 import type { ActionNodes } from './lib/action-nodes'
 
+import { type Intent, intentClass } from '../../lib/types/intent'
 import { renderSlot } from '../../lib/types/slotted-node'
 import { renderActionNodes } from './lib/action-nodes'
 
@@ -14,8 +15,8 @@ export interface AlertProps {
   /** A decorative node rendered before the alert text. */
   icon?: React.JSX.Element
 
-  /** Colors the alert for what it reports. Neutral by default. */
-  intent?: 'error' | 'success' | 'warning'
+  /** Convey semantic meaning with color. */
+  intent?: Intent
 
   /** The message shown to the user. */
   text: string
@@ -24,7 +25,13 @@ export interface AlertProps {
 /** A message surfaced to the user, announced via the ARIA `alert` role. */
 export function Alert({ actions, className, icon = <LucideInfo />, intent, text }: AlertProps) {
   return (
-    <div className={alertStyles({ className, intent })}>
+    <div
+      className={twMerge(
+        'border-default bg-tint text-lo-contrast flex w-full items-center gap-3 rounded-lg border p-2 pl-3 shadow-xs',
+        intentClass(intent),
+        className
+      )}
+    >
       {renderSlot(icon, {
         'aria-hidden': true,
         className: 'size-4 shrink-0',
@@ -45,14 +52,3 @@ export function Alert({ actions, className, icon = <LucideInfo />, intent, text 
   )
 }
 Alert.displayName = 'Alert'
-
-const alertStyles = tv({
-  base: 'border-neutral-a4 bg-neutral-4 text-neutral-11 flex w-full items-center gap-3 rounded-lg border p-2 pl-3 shadow-xs',
-  variants: {
-    intent: {
-      error: 'border-red-a4 bg-red-4 text-red-11',
-      success: 'border-green-a4 bg-green-4 text-green-11',
-      warning: 'border-yellow-a4 bg-yellow-4 text-yellow-11',
-    },
-  },
-})

@@ -15,7 +15,7 @@ export function TimeField<T extends RACTimeValue = RACTimeValue>({ children = <D
   return (
     <RACTimeField<T>
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge('group relative w-full', className))}
+      className={composeRenderProps(props.className, (className) => twMerge('group invalid:error relative w-full', className))}
       ref={ref}
     >
       {children}

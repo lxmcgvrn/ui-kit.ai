@@ -107,7 +107,7 @@ const searchFieldGroupStyles = tv({
   base: [
     'group-[[data-collapsible][data-empty]:not(:focus-within)]/search-field:border-transparent',
     'group-[[data-collapsible][data-empty]:not(:focus-within)]/search-field:bg-transparent',
-    'group-[[data-collapsible][data-empty]:not(:focus-within)]/search-field:hover:bg-neutral-4',
+    'group-[[data-collapsible][data-empty]:not(:focus-within)]/search-field:hover:bg-tint',
     'group-[[data-collapsible][data-empty]:not(:focus-within)]/search-field:[:where(&)_input]:cursor-pointer',
   ],
 })

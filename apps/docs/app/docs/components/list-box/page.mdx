@@ -18,7 +18,7 @@ import { ListBox, ListBoxItem } from '@ui-kit.ai/components'
 ```
 
 Write each option as a `ListBoxItem` child, with its label as children. It takes an `icon`, a
-`description` under the label and `isDestructive` for a destructive option. For options you hold
+`description` under the label and `intent='error'` for a destructive option. For options you hold
 as data, pass them as `items` and give `ListBox` a function that returns a `ListBoxItem` for each
 one. Each item takes its `id` from the data.
 

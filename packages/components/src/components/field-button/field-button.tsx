@@ -21,8 +21,8 @@ export function FieldButton({ excludeFromTabOrder = true, ...props }: FieldButto
         twMerge(
           'size-6 px-0',
           'align-middle',
-          'text-neutral-10',
-          'group-invalid:hover:bg-red-4 group-invalid:pressed:bg-red-5',
+          'text-placeholder',
+          'group-invalid:error',
           'last-of-type:mr-1 [&:not(:last-of-type)]:mr-px',
           className
         )

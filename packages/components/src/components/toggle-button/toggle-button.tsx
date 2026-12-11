@@ -3,14 +3,19 @@ import type { ToggleButtonProps as RACToggleButtonProps } from 'react-aria-compo
 
 import { use } from 'react'
 import { composeRenderProps, ToggleButton as RACToggleButton } from 'react-aria-components'
+import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
 import type { ToggleButtonVariant } from '../toggle-button-group/toggle-button-group'
 
+import { intentClass } from '../../lib/types/intent'
 import { getIconSideProps, renderSlot, Slot, type SlotNode } from '../../lib/types/slotted-node'
 import { ToggleGroupStyleContext } from '../toggle-button-group/toggle-button-group'
 
 export interface ToggleButtonProps extends RACToggleButtonProps {
+  /** `error` colors the button red, for a destructive toggle. */
+  intent?: 'error'
+
   /** Square, fixed-size button for an icon. Pass `aria-label` when there is no text. */
   isIcon?: boolean
 
@@ -27,20 +32,23 @@ export interface ToggleButtonProps extends RACToggleButtonProps {
 }
 
 /** Turns an option on or off, sitting pressed in for as long as it stays on. */
-export function ToggleButton({ isIcon, ref, slotLeft, slotRight, variant, ...props }: ToggleButtonProps) {
+export function ToggleButton({ intent, isIcon, ref, slotLeft, slotRight, variant, ...props }: ToggleButtonProps) {
   const group = use(ToggleGroupStyleContext)
 
   return (
     <RACToggleButton
       {...props}
       className={composeRenderProps(props.className, (className, renderProps) =>
-        toggleButtonStyles({
-          className,
-          isAttached: group?.isAttached,
-          isIcon,
-          isSelected: renderProps.isSelected,
-          variant: variant ?? group?.variant,
-        })
+        twMerge(
+          toggleButtonStyles({
+            isAttached: group?.isAttached,
+            isIcon,
+            isSelected: renderProps.isSelected,
+            variant: variant ?? group?.variant,
+          }),
+          intentClass(intent),
+          className
+        )
       )}
       {...getIconSideProps({ children: props.children, slotLeft, slotRight })}
       ref={ref}
@@ -73,12 +81,12 @@ const toggleButtonStyles = tv({
       variant: 'primary',
     },
     {
-      class: ['shadow-xs', 'border-neutral-a5 text-neutral-11 bg-neutral-4', 'hover:bg-neutral-5', 'pressed:bg-neutral-5'],
+      class: ['shadow-xs', 'border-field text-lo-contrast bg-tint', 'hover:bg-tint-hover', 'pressed:bg-tint-hover'],
       isSelected: false,
       variant: 'secondary',
     },
     {
-      class: ['text-neutral-11 border-transparent bg-transparent', 'hover:bg-neutral-4', 'pressed:bg-neutral-5'],
+      class: ['text-lo-contrast border-transparent bg-transparent', 'hover:bg-tint', 'pressed:bg-tint-hover'],
       isSelected: false,
       variant: 'tertiary',
     },
@@ -111,7 +119,7 @@ const toggleButtonStyles = tv({
     isSelected: {
       false: '',
       // Sits in rather than on: tinted, ruled, and unlifted.
-      true: 'border-neutral-a5 text-neutral-12 bg-neutral-5',
+      true: 'border-field text-hi-contrast bg-tint-hover',
     },
     variant: {
       primary: '',

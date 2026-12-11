@@ -147,7 +147,7 @@ function FilterPill({ group }: FilterPillProps) {
             group.textValue
           ) : (
             <>
-              <span className='text-neutral-11'>{group.textValue}:</span> <AnimatedText>{describeFilter(collection, filter)}</AnimatedText>
+              <span className='text-lo-contrast'>{group.textValue}:</span> <AnimatedText>{describeFilter(collection, filter)}</AnimatedText>
             </>
           )}
         </TagButton>

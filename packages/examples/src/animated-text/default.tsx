@@ -19,7 +19,7 @@ export default function AnimatedTextDefault() {
       >
         {isDone ? 'Unpack' : 'Pack next'}
       </Button>
-      <p className='text-neutral-12 text-sm'>
+      <p className='text-hi-contrast text-sm'>
         <AnimatedText>{`Packed: ${GEAR.slice(0, packed).join(', ')}`}</AnimatedText>
       </p>
     </div>

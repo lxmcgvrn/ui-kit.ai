@@ -30,7 +30,7 @@ export function RadioGroup({ ref, ...props }: RadioGroupProps) {
   return (
     <RACRadioGroup
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge('group', className))}
+      className={composeRenderProps(props.className, (className) => twMerge('group', props.isInvalid === true ? 'error' : '', className))}
       ref={ref}
     />
   )
@@ -82,27 +82,23 @@ export function Radio({
         render={render}
         style={style}
       >
-        {({ isInvalid }) => (
-          <>
-            {textPosition === 'left' && label != null ? (
-              <RadioLabel
-                description={description}
-                label={label}
-              />
-            ) : null}
+        {textPosition === 'left' && label != null ? (
+          <RadioLabel
+            description={description}
+            label={label}
+          />
+        ) : null}
 
-            <div className={circleStyles({ isInvalid })}>
-              <div className={dotStyles({ isInvalid })} />
-            </div>
+        <div className={circleStyles()}>
+          <div className={dotStyles()} />
+        </div>
 
-            {textPosition === 'right' && label != null ? (
-              <RadioLabel
-                description={description}
-                label={label}
-              />
-            ) : null}
-          </>
-        )}
+        {textPosition === 'right' && label != null ? (
+          <RadioLabel
+            description={description}
+            label={label}
+          />
+        ) : null}
       </RACRadioButton>
     </RACRadioField>
   )
@@ -114,37 +110,30 @@ const radioFieldStyles = tv({
 })
 
 const radioContainerStyles = tv({
-  base: ['group -mx-1 flex items-center gap-3 rounded-sm px-1', 'hover:cursor-pointer disabled:cursor-not-allowed'],
+  base: ['group -mx-1 flex items-center gap-3 rounded-sm px-1', 'hover:cursor-pointer disabled:cursor-not-allowed', 'invalid:error'],
 })
 
 const circleStyles = tv({
   base: [
     'flex size-4 flex-shrink-0 items-center justify-center rounded-full',
-    'bg-neutral-4 border-neutral-a5 border transition-colors',
-    'group-hover:bg-neutral-5 group-hover:border-neutral-a6',
+    'bg-base border-field border transition-colors',
+    'group-hover:bg-tint group-hover:border-field-hover',
+    'group-selected:solid',
     'group-disabled:opacity-50',
   ],
-  variants: {
-    isInvalid: {
-      false: 'group-selected:solid',
-      true: ['bg-red-4 border-red-a5', 'group-hover:bg-red-5 group-hover:border-red-a6', 'group-selected:solid-red'],
-    },
-  },
 })
 
 const dotStyles = tv({
-  base: ['size-1.5 rounded-full bg-transparent transition-colors', 'group-hover:bg-neutral-11 group-selected:bg-neutral-1'],
-  variants: {
-    isInvalid: {
-      true: 'group-hover:bg-red-11',
-    },
-  },
+  base: [
+    'size-1.5 rounded-full bg-transparent transition-colors',
+    'group-selected:bg-(--theme-default-text-accent) group-hover:bg-(--theme-default-text-lo-contrast)',
+  ],
 })
 
 function RadioLabel({ description, label }: { description?: string; label: string }) {
   return (
     <div>
-      <Label className='text-neutral-12 group-invalid:text-red-12 mb-0 flex items-center gap-1'>{label}</Label>
+      <Label className='text-hi-contrast mb-0 flex items-center gap-1'>{label}</Label>
       {description != null ? <Description className='last:mt-0'>{description}</Description> : null}
     </div>
   )

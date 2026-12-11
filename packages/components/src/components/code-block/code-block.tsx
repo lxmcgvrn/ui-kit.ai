@@ -7,6 +7,7 @@ import { tv } from 'tailwind-variants'
 import type { ButtonCopyProps } from '../button-copy/button-copy'
 
 import { joinLines, useHighlightedLines } from '../../lib/code-highlighter'
+import { intentClass } from '../../lib/types/intent'
 import { cardStyles } from '../../styles/card'
 import { ButtonCopy } from '../button-copy/button-copy'
 import { ScrollArea } from '../scroll-area/scroll-area'
@@ -15,10 +16,13 @@ import { ScrollArea } from '../scroll-area/scroll-area'
  * Code block
  * -----------------------------------------------------------------------------------------------*/
 
-export interface CodeBlockProps extends HTMLProps<HTMLElement> {}
+export interface CodeBlockProps extends HTMLProps<HTMLElement> {
+  /** `error` recolors the block, for a stack trace or failed output. */
+  intent?: 'error'
+}
 
 /** A frame for code, made of a header, a body and a footer. */
-export function CodeBlock({ className, ...props }: CodeBlockProps) {
+export function CodeBlock({ className, intent, ...props }: CodeBlockProps) {
   const code = useRef<HTMLElement>(null)
 
   return (
@@ -27,13 +31,14 @@ export function CodeBlock({ className, ...props }: CodeBlockProps) {
         {...props}
         className={twMerge(
           cardStyles(),
-          'text-neutral-12 text-sm',
+          'text-hi-contrast text-sm',
           // Fills its slot in any layout, so long lines scroll instead of widening it.
           'w-full min-w-0',
           // A copy button placed straight in the block floats, and shows on hover or focus.
           '[&>button]:absolute [&>button]:end-1.5 [&>button]:top-1.5 [&>button]:z-20',
           '[&>button]:opacity-0 [&>button]:transition-opacity',
           'focus-within:[&>button]:opacity-100 hover:[&>button]:opacity-100 pointer-coarse:[&>button]:opacity-100',
+          intentClass(intent),
           className
         )}
       />
@@ -57,7 +62,7 @@ export function CodeBlockHeader({ className, ...props }: CodeBlockHeaderProps) {
   return (
     <figcaption
       {...props}
-      className={twMerge('border-neutral-a4 text-neutral-11 flex min-h-10 items-center gap-1 border-b ps-4 pe-1.5', className)}
+      className={twMerge('border-default text-lo-contrast flex min-h-10 items-center gap-1 border-b ps-4 pe-1.5', className)}
     />
   )
 }
@@ -233,21 +238,21 @@ const lineStyles = tv({
     'min-h-[1lh] align-top',
     '[counter-increment:line]',
     // Generated, so numbers and markers stay out of copies and selections.
-    'after:text-neutral-10 after:absolute after:start-4 after:w-[calc(var(--code-digits)*1ch)] after:text-end',
+    'after:text-placeholder after:absolute after:start-4 after:w-[calc(var(--code-digits)*1ch)] after:text-end',
     // Hidden from screen readers, which would read a number before every line.
     // Single quotes inside, as the build escapes double ones. The class formatter mangles them.
     // prettier-ignore
     "in-data-line-numbers:after:content-[counter(line)_/_'']",
-    'before:text-neutral-11 before:absolute before:start-[calc(--spacing(4)+var(--code-numbers))]',
+    'before:text-lo-contrast before:absolute before:start-[calc(--spacing(4)+var(--code-numbers))]',
   ],
   variants: {
     variant: {
       // prettier-ignore
-      added: "bg-green-3 before:text-green-11 before:content-['+'_/_'added']",
+      added: "success bg-tint before:content-['+'_/_'added']",
       default: '',
-      highlighted: 'bg-neutral-3',
+      highlighted: 'bg-tint',
       // prettier-ignore
-      removed: "bg-red-3 before:text-red-11 before:content-['−'_/_'removed']",
+      removed: "error bg-tint before:content-['−'_/_'removed']",
     },
   },
 })
@@ -263,7 +268,7 @@ export function CodeBlockFooter({ className, ...props }: CodeBlockFooterProps) {
   return (
     <div
       {...props}
-      className={twMerge('border-neutral-a4 flex items-center gap-1 border-t p-1.5', className)}
+      className={twMerge('border-default flex items-center gap-1 border-t p-1.5', className)}
     />
   )
 }

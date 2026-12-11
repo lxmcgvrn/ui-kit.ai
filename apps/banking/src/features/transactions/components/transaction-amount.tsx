@@ -24,5 +24,5 @@ function toAmountClassName(transaction: Pick<Transaction, 'state'>, className: s
 }
 
 function toAmountColor({ state }: Pick<Transaction, 'state'>) {
-  return isTransactionComplete(state) ? 'text-neutral-12' : 'text-neutral-11'
+  return isTransactionComplete(state) ? 'text-hi-contrast' : 'text-lo-contrast'
 }

@@ -30,7 +30,7 @@ export default function DropZoneWithFileTrigger() {
       </DropZone>
 
       {files.length > 0 ? (
-        <ul className='text-neutral-11 mt-2 text-sm'>
+        <ul className='text-lo-contrast mt-2 text-sm'>
           {files.map((name) => (
             <li key={name}>{name}</li>
           ))}

@@ -6,19 +6,19 @@ export default function ButtonDestructive() {
   return (
     <div className='flex gap-2'>
       <Button
-        isDestructive
+        intent='error'
         variant='primary'
       >
         Primary
       </Button>
       <Button
-        isDestructive
+        intent='error'
         variant='secondary'
       >
         Secondary
       </Button>
       <Button
-        isDestructive
+        intent='error'
         variant='tertiary'
       >
         Tertiary

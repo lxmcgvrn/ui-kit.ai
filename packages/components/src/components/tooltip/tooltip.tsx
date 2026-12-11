@@ -37,7 +37,7 @@ export function Tooltip({ children, ...props }: TooltipProps) {
     >
       <RACOverlayArrow>
         <svg
-          className='group-placement-left:-rotate-90 group-placement-right:rotate-90 group-placement-bottom:rotate-180 fill-neutral-12
+          className='group-placement-left:-rotate-90 group-placement-right:rotate-90 group-placement-bottom:rotate-180 fill-(--theme-default-bg-primary)
             forced-colors:fill-[Canvas] forced-colors:stroke-[ButtonBorder]'
           height={8}
           viewBox='0 0 8 8'
@@ -56,7 +56,7 @@ Tooltip.displayName = 'Tooltip'
 const tooltipStyles = tv({
   base: [
     'group inline-flex items-center gap-1 rounded-sm px-2 py-1 text-sm drop-shadow-sm',
-    'bg-neutral-12 text-neutral-1',
+    'bg-primary text-accent',
     // baseline for transitions
     'translate-0 blur-[0px] [--origin-x:0px] [--origin-y:0px]', // note: a base blur lets the filter animate beside the drop shadow
     // placement

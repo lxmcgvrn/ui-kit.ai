@@ -20,7 +20,7 @@ export default function MeterThresholds() {
   )
 }
 
-/** Past 70% the meter warns; past 90% it turns red. */
+/** Past 70% the meter warns; past 90% it turns to an error. */
 function intentFor(percentage: number) {
   if (percentage >= ERROR_AT) return 'error' as const
   if (percentage >= WARNING_AT) return 'warning' as const

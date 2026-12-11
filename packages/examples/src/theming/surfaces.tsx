@@ -31,8 +31,8 @@ import {
 } from 'lucide-react'
 
 const SURFACES = [
-  { className: 'bg-neutral-3 dark:bg-neutral-1', name: 'the page' },
-  { className: 'bg-neutral-2', name: 'a card' },
+  { className: 'bg-base', name: 'the page' },
+  { className: 'bg-base-raised', name: 'a card' },
 ] as const
 
 type Surface = (typeof SURFACES)[number]
@@ -78,7 +78,8 @@ function Tags({ surface }: { surface: Surface }) {
         <TagGroupItem id='draft'>Draft</TagGroupItem>
         <TagGroupItem
           id='paid'
-          slotLeft={<LucideCircleCheck className='text-green-11' />}
+          intent='success'
+          slotLeft={<LucideCircleCheck />}
         >
           Paid
         </TagGroupItem>
@@ -155,7 +156,7 @@ function Ledgers({ surface }: { surface: Surface }) {
       <ListBoxItem
         icon={<LucideX />}
         id='void'
-        isDestructive
+        intent='error'
       >
         Void batch
       </ListBoxItem>
@@ -181,14 +182,14 @@ function Actions() {
         Share
       </Button>
       <Button
-        isDestructive
+        intent='error'
         slotLeft={<LucideUndo2 />}
         variant='secondary'
       >
         Reverse
       </Button>
       <Button
-        isDestructive
+        intent='error'
         slotLeft={<LucideTrash2 />}
         variant='tertiary'
       >

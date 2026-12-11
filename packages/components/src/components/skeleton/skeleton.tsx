@@ -9,7 +9,10 @@ export function Skeleton(props: SkeletonProps) {
   return (
     <div
       {...props}
-      className={twMerge('shimmer bg-neutral-4 h-4 max-w-full rounded-sm [--shimmer-color:var(--neutral-a3)]', props.className)}
+      className={twMerge(
+        'shimmer bg-tint h-4 max-w-full rounded-sm [--shimmer-color:var(--theme-default-border-default)]',
+        props.className
+      )}
     />
   )
 }

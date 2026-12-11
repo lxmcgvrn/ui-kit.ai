@@ -32,7 +32,7 @@ export default function ColorPickerControlled() {
         />
       </ColorPicker>
 
-      <span className='text-neutral-11 text-sm'>{value}</span>
+      <span className='text-lo-contrast text-sm'>{value}</span>
     </div>
   )
 }

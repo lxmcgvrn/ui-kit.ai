@@ -16,7 +16,7 @@ import {
 export default function DialogModalDemo() {
   return (
     <DialogTrigger>
-      <Button isDestructive>Delete account</Button>
+      <Button intent='error'>Delete account</Button>
 
       <DialogModalOverlay>
         <DialogModal>
@@ -43,7 +43,7 @@ export default function DialogModalDemo() {
                     Cancel
                   </Button>
                   <Button
-                    isDestructive
+                    intent='error'
                     onPress={close}
                   >
                     Confirm

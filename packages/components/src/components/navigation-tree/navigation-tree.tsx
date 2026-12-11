@@ -92,7 +92,7 @@ export function NavigationTreeItem<T extends object>({
               <span className='truncate'>{title}</span>
               {/* Without a link of its own, the row folds, so the chevron sits by the title. */}
               {hasChildItems && !hasLink && <NavigationTreeChevron />}
-              {slotRight != null && <span className='text-neutral-11 ms-auto text-xs tabular-nums'>{slotRight}</span>}
+              {slotRight != null && <span className='text-lo-contrast ms-auto text-xs tabular-nums'>{slotRight}</span>}
             </RACLink>
             {hasChildItems && hasLink && (
               <RACButton
@@ -115,18 +115,18 @@ NavigationTreeItem.displayName = 'NavigationTreeItem'
 const navigationTreeItemStyles = tv({
   base: [
     'group/nav-item flex h-7 items-center rounded-md -outline-offset-2',
-    'text-neutral-11 cursor-default font-medium forced-color-adjust-none select-none',
-    'hover:bg-neutral-4 pressed:bg-neutral-5 disabled:text-neutral-10 transition-colors',
+    'text-lo-contrast cursor-default font-medium forced-color-adjust-none select-none',
+    'hover:bg-tint pressed:bg-tint-hover disabled:text-placeholder transition-colors',
   ],
   variants: {
     variant: {
       // Folds a group of items under a small label, and parts it from the rows above.
-      category: ['text-neutral-10 text-xs', 'not-first:mt-4'],
+      category: ['text-placeholder text-xs', 'not-first:mt-4'],
       item: [
         'text-sm',
-        'data-current:bg-neutral-5 data-current:text-neutral-12',
+        'data-current:bg-tint-hover data-current:text-hi-contrast',
         // A folded parent stands in for the current page it hides.
-        'data-[current-ancestor]:not-expanded:text-neutral-12',
+        'data-[current-ancestor]:not-expanded:text-hi-contrast',
       ],
     },
   },
@@ -145,7 +145,7 @@ function NavigationTreeChevron() {
   return (
     <LucideChevronDown
       aria-hidden
-      className='text-neutral-10 group-not-expanded/nav-item:-rotate-90 transition-motion size-3.5 shrink-0'
+      className='text-placeholder group-not-expanded/nav-item:-rotate-90 transition-motion size-3.5 shrink-0'
     />
   )
 }

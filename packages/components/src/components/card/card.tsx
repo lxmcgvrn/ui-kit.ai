@@ -36,7 +36,7 @@ export function CardLink(props: CardLinkProps) {
       {...props}
       className={composeRenderProps(props.className, (className) =>
         // eslint-disable-next-line no-restricted-syntax -- The shadow lifts with the border on hover.
-        twMerge(cardStyles(), 'hover:border-neutral-a5 transition-[border-color,box-shadow] hover:shadow-md', className)
+        twMerge(cardStyles(), 'hover:border-field transition-[border-color,box-shadow] hover:shadow-md', className)
       )}
     />
   )
@@ -91,7 +91,7 @@ export function CardDescription(props: CardDescriptionProps) {
   return (
     <span
       {...props}
-      className={twMerge('text-neutral-11 truncate text-base', props.className)}
+      className={twMerge('text-lo-contrast truncate text-base', props.className)}
       slot='description'
     />
   )

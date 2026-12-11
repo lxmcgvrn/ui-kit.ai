@@ -66,7 +66,7 @@ ColorSwatchPickerItem.displayName = 'ColorSwatchPickerItem'
 const itemStyles = tv({
   base: [
     'cursor-pointer rounded-sm',
-    'outline-neutral-12 selected:outline-2 forced-colors:selected:outline-[Highlight] outline-offset-2',
+    'selected:outline-2 forced-colors:selected:outline-[Highlight] outline-offset-2 outline-(--theme-default-bg-primary)',
     'disabled:cursor-not-allowed disabled:opacity-50',
   ],
 })

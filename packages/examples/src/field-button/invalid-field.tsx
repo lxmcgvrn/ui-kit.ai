@@ -1,24 +1,22 @@
 'use client'
 
-import { FieldButton, FieldGroup, Input, TextField } from '@ui-kit.ai/components'
-import { LucideEye, LucideX } from 'lucide-react'
+import { FieldButton } from '@ui-kit.ai/components'
+import { LucideCopy, LucideEye, LucideX } from 'lucide-react'
 
 export default function FieldButtonInvalidField() {
   return (
-    <TextField
-      aria-label='API key'
-      defaultValue='Expired key'
-      isInvalid
-    >
-      <FieldGroup>
-        <Input isBorderless />
+    <div className='error'>
+      <div className='flex gap-2'>
         <FieldButton aria-label='Clear field'>
           <LucideX />
         </FieldButton>
         <FieldButton aria-label='Toggle visibility'>
           <LucideEye />
         </FieldButton>
-      </FieldGroup>
-    </TextField>
+        <FieldButton aria-label='Copy to clipboard'>
+          <LucideCopy />
+        </FieldButton>
+      </div>
+    </div>
   )
 }

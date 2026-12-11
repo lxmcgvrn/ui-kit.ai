@@ -1,8 +1,9 @@
 /*
- * The color layer: the scales registered as Tailwind colors, the `bg-*` and
- * `solid` utilities and the fixed shadows. It holds no color values. A theme
- * sets each scale and `--shadow-color` on `:root`: import
- * `@ui-kit.ai/components/theme.css` for the default one, or set your own.
+ * The color layer: the semantic tokens, the utilities that paint with them, the
+ * intents and the shadows. Each token points at a step of a Radix scale. A
+ * theme sets the scales and `--shadow-color` on `:root`: import
+ * `@ui-kit.ai/components/theme.css` for the default one, or set your own. It can
+ * also set any token, such as `--theme-error-bg-primary`.
  */
 @theme {
   /* The shadow tint at each strength, mixed here once for every class that uses it. */
@@ -25,123 +26,171 @@
   --drop-shadow-sm: 0 1px 2px var(--shade-24);
 }
 
-/* Every color utility: `text-neutral-11`, `border-red-a4`, `fill-neutral-2`. */
+/* The semantic tokens, once for each intent. Tune the design system's colors here. */
+@layer base {
+  :root {
+    --theme-default-bg-base: var(--neutral-1);
+    --theme-default-bg-base-raised: var(--neutral-2);
+    --theme-default-bg-primary: var(--neutral-12);
+    --theme-default-bg-primary-hover: color-mix(in oklab, var(--neutral-12) 90%, transparent);
+    --theme-default-bg-tint: var(--neutral-4);
+    --theme-default-bg-tint-hover: var(--neutral-5);
+    --theme-default-border-default: var(--neutral-a4);
+    --theme-default-border-field: var(--neutral-a5);
+    --theme-default-border-field-hover: var(--neutral-a6);
+    --theme-default-text-accent: var(--neutral-1);
+    --theme-default-text-hi-contrast: var(--neutral-12);
+    --theme-default-text-lo-contrast: var(--neutral-11);
+    --theme-default-text-placeholder: var(--neutral-10);
+
+    --theme-error-bg-base: var(--red-3);
+    --theme-error-bg-base-raised: var(--red-2);
+    --theme-error-bg-primary: var(--red-12);
+    --theme-error-bg-primary-hover: color-mix(in oklab, var(--red-12) 90%, transparent);
+    --theme-error-bg-tint: var(--red-4);
+    --theme-error-bg-tint-hover: var(--red-5);
+    --theme-error-border-default: var(--red-a4);
+    --theme-error-border-field: var(--red-a5);
+    --theme-error-border-field-hover: var(--red-a6);
+    --theme-error-text-accent: var(--red-1);
+    --theme-error-text-hi-contrast: var(--red-12);
+    --theme-error-text-lo-contrast: var(--red-11);
+    --theme-error-text-placeholder: var(--red-9);
+
+    --theme-success-bg-base: var(--green-3);
+    --theme-success-bg-base-raised: var(--green-2);
+    --theme-success-bg-primary: var(--green-12);
+    --theme-success-bg-primary-hover: color-mix(in oklab, var(--green-12) 90%, transparent);
+    --theme-success-bg-tint: var(--green-4);
+    --theme-success-bg-tint-hover: var(--green-5);
+    --theme-success-border-default: var(--green-a4);
+    --theme-success-border-field: var(--green-a5);
+    --theme-success-border-field-hover: var(--green-a6);
+    --theme-success-text-accent: var(--green-1);
+    --theme-success-text-hi-contrast: var(--green-12);
+    --theme-success-text-lo-contrast: var(--green-11);
+    --theme-success-text-placeholder: var(--green-9);
+
+    --theme-warning-bg-base: var(--yellow-3);
+    --theme-warning-bg-base-raised: var(--yellow-2);
+    --theme-warning-bg-primary: var(--yellow-12);
+    --theme-warning-bg-primary-hover: color-mix(in oklab, var(--yellow-12) 90%, transparent);
+    --theme-warning-bg-tint: var(--yellow-4);
+    --theme-warning-bg-tint-hover: var(--yellow-5);
+    --theme-warning-border-default: var(--yellow-a4);
+    --theme-warning-border-field: var(--yellow-a5);
+    --theme-warning-border-field-hover: var(--yellow-a6);
+    --theme-warning-text-accent: var(--yellow-1);
+    --theme-warning-text-hi-contrast: var(--yellow-12);
+    --theme-warning-text-lo-contrast: var(--yellow-11);
+    --theme-warning-text-placeholder: var(--yellow-11);
+
+    --theme-info-bg-base: var(--blue-3);
+    --theme-info-bg-base-raised: var(--blue-2);
+    --theme-info-bg-primary: var(--blue-12);
+    --theme-info-bg-primary-hover: color-mix(in oklab, var(--blue-12) 90%, transparent);
+    --theme-info-bg-tint: var(--blue-4);
+    --theme-info-bg-tint-hover: var(--blue-5);
+    --theme-info-border-default: var(--blue-a4);
+    --theme-info-border-field: var(--blue-a5);
+    --theme-info-border-field-hover: var(--blue-a6);
+    --theme-info-text-accent: var(--blue-1);
+    --theme-info-text-hi-contrast: var(--blue-12);
+    --theme-info-text-lo-contrast: var(--blue-11);
+    --theme-info-text-placeholder: var(--blue-9);
+  }
+}
+
+/*
+ * The classes that paint with the tokens: `bg-tint`, `border-field`,
+ * `text-hi-contrast`. Tailwind's own colors are off, so these are the only ones.
+ */
 @theme inline {
   --color-*: initial;
 
-  --color-neutral-1: var(--neutral-1);
-  --color-neutral-2: var(--neutral-2);
-  --color-neutral-3: var(--neutral-3);
-  --color-neutral-4: var(--neutral-4);
-  --color-neutral-5: var(--neutral-5);
-  --color-neutral-6: var(--neutral-6);
-  --color-neutral-7: var(--neutral-7);
-  --color-neutral-8: var(--neutral-8);
-  --color-neutral-9: var(--neutral-9);
-  --color-neutral-10: var(--neutral-10);
-  --color-neutral-11: var(--neutral-11);
-  --color-neutral-12: var(--neutral-12);
-  --color-neutral-a1: var(--neutral-a1);
-  --color-neutral-a2: var(--neutral-a2);
-  --color-neutral-a3: var(--neutral-a3);
-  --color-neutral-a4: var(--neutral-a4);
-  --color-neutral-a5: var(--neutral-a5);
-  --color-neutral-a6: var(--neutral-a6);
-  --color-neutral-a7: var(--neutral-a7);
-  --color-neutral-a8: var(--neutral-a8);
-  --color-neutral-a9: var(--neutral-a9);
-  --color-neutral-a10: var(--neutral-a10);
-  --color-neutral-a11: var(--neutral-a11);
-  --color-neutral-a12: var(--neutral-a12);
+  --background-color-base: var(--theme-default-bg-base);
+  --background-color-base-raised: var(--theme-default-bg-base-raised);
+  --background-color-primary: var(--theme-default-bg-primary);
+  --background-color-primary-hover: var(--theme-default-bg-primary-hover);
+  --background-color-tint: var(--theme-default-bg-tint);
+  --background-color-tint-hover: var(--theme-default-bg-tint-hover);
 
-  --color-red-1: var(--red-1);
-  --color-red-2: var(--red-2);
-  --color-red-3: var(--red-3);
-  --color-red-4: var(--red-4);
-  --color-red-5: var(--red-5);
-  --color-red-6: var(--red-6);
-  --color-red-7: var(--red-7);
-  --color-red-8: var(--red-8);
-  --color-red-9: var(--red-9);
-  --color-red-10: var(--red-10);
-  --color-red-11: var(--red-11);
-  --color-red-12: var(--red-12);
-  --color-red-a1: var(--red-a1);
-  --color-red-a2: var(--red-a2);
-  --color-red-a3: var(--red-a3);
-  --color-red-a4: var(--red-a4);
-  --color-red-a5: var(--red-a5);
-  --color-red-a6: var(--red-a6);
-  --color-red-a7: var(--red-a7);
-  --color-red-a8: var(--red-a8);
-  --color-red-a9: var(--red-a9);
-  --color-red-a10: var(--red-a10);
-  --color-red-a11: var(--red-a11);
-  --color-red-a12: var(--red-a12);
+  --border-color-default: var(--theme-default-border-default);
+  --border-color-field: var(--theme-default-border-field);
+  --border-color-field-hover: var(--theme-default-border-field-hover);
 
-  --color-yellow-1: var(--yellow-1);
-  --color-yellow-2: var(--yellow-2);
-  --color-yellow-3: var(--yellow-3);
-  --color-yellow-4: var(--yellow-4);
-  --color-yellow-5: var(--yellow-5);
-  --color-yellow-6: var(--yellow-6);
-  --color-yellow-7: var(--yellow-7);
-  --color-yellow-8: var(--yellow-8);
-  --color-yellow-9: var(--yellow-9);
-  --color-yellow-10: var(--yellow-10);
-  --color-yellow-11: var(--yellow-11);
-  --color-yellow-12: var(--yellow-12);
-  --color-yellow-a1: var(--yellow-a1);
-  --color-yellow-a2: var(--yellow-a2);
-  --color-yellow-a3: var(--yellow-a3);
-  --color-yellow-a4: var(--yellow-a4);
-  --color-yellow-a5: var(--yellow-a5);
-  --color-yellow-a6: var(--yellow-a6);
-  --color-yellow-a7: var(--yellow-a7);
-  --color-yellow-a8: var(--yellow-a8);
-  --color-yellow-a9: var(--yellow-a9);
-  --color-yellow-a10: var(--yellow-a10);
-  --color-yellow-a11: var(--yellow-a11);
-  --color-yellow-a12: var(--yellow-a12);
+  --text-color-accent: var(--theme-default-text-accent);
+  --text-color-hi-contrast: var(--theme-default-text-hi-contrast);
+  --text-color-lo-contrast: var(--theme-default-text-lo-contrast);
+  --text-color-placeholder: var(--theme-default-text-placeholder);
+}
 
-  --color-green-1: var(--green-1);
-  --color-green-2: var(--green-2);
-  --color-green-3: var(--green-3);
-  --color-green-4: var(--green-4);
-  --color-green-5: var(--green-5);
-  --color-green-6: var(--green-6);
-  --color-green-7: var(--green-7);
-  --color-green-8: var(--green-8);
-  --color-green-9: var(--green-9);
-  --color-green-10: var(--green-10);
-  --color-green-11: var(--green-11);
-  --color-green-12: var(--green-12);
-  --color-green-a1: var(--green-a1);
-  --color-green-a2: var(--green-a2);
-  --color-green-a3: var(--green-a3);
-  --color-green-a4: var(--green-a4);
-  --color-green-a5: var(--green-a5);
-  --color-green-a6: var(--green-a6);
-  --color-green-a7: var(--green-a7);
-  --color-green-a8: var(--green-a8);
-  --color-green-a9: var(--green-a9);
-  --color-green-a10: var(--green-a10);
-  --color-green-a11: var(--green-a11);
-  --color-green-a12: var(--green-a12);
+/*
+ * The intents. Each points the tokens at its own colors, for the element and
+ * everything inside it.
+ */
+@utility error {
+  --theme-default-bg-base: var(--theme-error-bg-base);
+  --theme-default-bg-base-raised: var(--theme-error-bg-base-raised);
+  --theme-default-bg-primary: var(--theme-error-bg-primary);
+  --theme-default-bg-primary-hover: var(--theme-error-bg-primary-hover);
+  --theme-default-bg-tint: var(--theme-error-bg-tint);
+  --theme-default-bg-tint-hover: var(--theme-error-bg-tint-hover);
+  --theme-default-border-default: var(--theme-error-border-default);
+  --theme-default-border-field: var(--theme-error-border-field);
+  --theme-default-border-field-hover: var(--theme-error-border-field-hover);
+  --theme-default-text-accent: var(--theme-error-text-accent);
+  --theme-default-text-hi-contrast: var(--theme-error-text-hi-contrast);
+  --theme-default-text-lo-contrast: var(--theme-error-text-lo-contrast);
+  --theme-default-text-placeholder: var(--theme-error-text-placeholder);
+}
 
-  /* Alpha only, and the same in both modes, so an overlay darkens what it covers. */
-  --color-black-a1: var(--black-a1);
-  --color-black-a2: var(--black-a2);
-  --color-black-a3: var(--black-a3);
-  --color-black-a4: var(--black-a4);
-  --color-black-a5: var(--black-a5);
-  --color-black-a6: var(--black-a6);
-  --color-black-a7: var(--black-a7);
-  --color-black-a8: var(--black-a8);
-  --color-black-a9: var(--black-a9);
-  --color-black-a10: var(--black-a10);
-  --color-black-a11: var(--black-a11);
-  --color-black-a12: var(--black-a12);
+@utility success {
+  --theme-default-bg-base: var(--theme-success-bg-base);
+  --theme-default-bg-base-raised: var(--theme-success-bg-base-raised);
+  --theme-default-bg-primary: var(--theme-success-bg-primary);
+  --theme-default-bg-primary-hover: var(--theme-success-bg-primary-hover);
+  --theme-default-bg-tint: var(--theme-success-bg-tint);
+  --theme-default-bg-tint-hover: var(--theme-success-bg-tint-hover);
+  --theme-default-border-default: var(--theme-success-border-default);
+  --theme-default-border-field: var(--theme-success-border-field);
+  --theme-default-border-field-hover: var(--theme-success-border-field-hover);
+  --theme-default-text-accent: var(--theme-success-text-accent);
+  --theme-default-text-hi-contrast: var(--theme-success-text-hi-contrast);
+  --theme-default-text-lo-contrast: var(--theme-success-text-lo-contrast);
+  --theme-default-text-placeholder: var(--theme-success-text-placeholder);
+}
+
+@utility warning {
+  --theme-default-bg-base: var(--theme-warning-bg-base);
+  --theme-default-bg-base-raised: var(--theme-warning-bg-base-raised);
+  --theme-default-bg-primary: var(--theme-warning-bg-primary);
+  --theme-default-bg-primary-hover: var(--theme-warning-bg-primary-hover);
+  --theme-default-bg-tint: var(--theme-warning-bg-tint);
+  --theme-default-bg-tint-hover: var(--theme-warning-bg-tint-hover);
+  --theme-default-border-default: var(--theme-warning-border-default);
+  --theme-default-border-field: var(--theme-warning-border-field);
+  --theme-default-border-field-hover: var(--theme-warning-border-field-hover);
+  --theme-default-text-accent: var(--theme-warning-text-accent);
+  --theme-default-text-hi-contrast: var(--theme-warning-text-hi-contrast);
+  --theme-default-text-lo-contrast: var(--theme-warning-text-lo-contrast);
+  --theme-default-text-placeholder: var(--theme-warning-text-placeholder);
+}
+
+@utility info {
+  --theme-default-bg-base: var(--theme-info-bg-base);
+  --theme-default-bg-base-raised: var(--theme-info-bg-base-raised);
+  --theme-default-bg-primary: var(--theme-info-bg-primary);
+  --theme-default-bg-primary-hover: var(--theme-info-bg-primary-hover);
+  --theme-default-bg-tint: var(--theme-info-bg-tint);
+  --theme-default-bg-tint-hover: var(--theme-info-bg-tint-hover);
+  --theme-default-border-default: var(--theme-info-border-default);
+  --theme-default-border-field: var(--theme-info-border-field);
+  --theme-default-border-field-hover: var(--theme-info-border-field-hover);
+  --theme-default-text-accent: var(--theme-info-text-accent);
+  --theme-default-text-hi-contrast: var(--theme-info-text-hi-contrast);
+  --theme-default-text-lo-contrast: var(--theme-info-text-lo-contrast);
+  --theme-default-text-placeholder: var(--theme-info-text-placeholder);
 }
 
 /*
@@ -149,52 +198,25 @@
  * whatever has to match the surface it sits on: scroll shims, sticky headers.
  */
 @utility bg-* {
-  --bg: --value(--color- *, [color]);
-  --bg: --alpha(--value(--color- *, [color]) / calc(--modifier(integer) * 1%));
+  --bg: --value(--background-color- *, --color- *, [color]);
+  --bg: --alpha(--value(--background-color- *, --color- *, [color]) / calc(--modifier(integer) * 1%));
 }
 
-/* A solid's hover color, mixed once for every variant that uses it. */
-@layer base {
-  :root {
-    --solid-hovered: color-mix(in oklab, var(--neutral-12) 90%, transparent);
-    --solid-red-hovered: color-mix(in oklab, var(--red-12) 90%, transparent);
-  }
-}
-
-/* A solid, pressable fill: `neutral-12` under `neutral-1` text, with its states. */
+/* A solid, pressable fill: `bg-primary` under `text-accent`, with its states. */
 @utility solid {
-  --bg: var(--neutral-12);
+  --bg: var(--theme-default-bg-primary);
   background-color: var(--bg);
   border-color: transparent;
   box-shadow: var(--shadow-xs);
-  color: var(--neutral-1);
+  color: var(--theme-default-text-accent);
 
   &[data-hovered] {
-    --bg: var(--solid-hovered);
+    --bg: var(--theme-default-bg-primary-hover);
     background-color: var(--bg);
   }
 
   &[data-pressed] {
-    --bg: var(--neutral-12);
-    background-color: var(--bg);
-  }
-}
-
-/* `solid` in red, for a destructive action or an invalid control. */
-@utility solid-red {
-  --bg: var(--red-12);
-  background-color: var(--bg);
-  border-color: transparent;
-  box-shadow: var(--shadow-xs);
-  color: var(--red-1);
-
-  &[data-hovered] {
-    --bg: var(--solid-red-hovered);
-    background-color: var(--bg);
-  }
-
-  &[data-pressed] {
-    --bg: var(--red-12);
+    --bg: var(--theme-default-bg-primary);
     background-color: var(--bg);
   }
 }

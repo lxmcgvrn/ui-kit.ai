@@ -46,7 +46,13 @@ const BLACK = STEPS.map((index) => ({
   value: radix.blackA[`blackA${index.toString()}` as keyof typeof radix.blackA],
 }))
 
-const SCALES: Scale[] = [scale('neutral', 'sand'), scale('red', 'red'), scale('yellow', 'amber'), scale('green', 'grass')]
+const SCALES: Scale[] = [
+  scale('neutral', 'sand'),
+  scale('red', 'red'),
+  scale('yellow', 'amber'),
+  scale('green', 'grass'),
+  scale('blue', 'blue'),
+]
 
 const directory = import.meta.dirname
 const source = readFileSync(path.join(directory, 'theme.hbs'), 'utf8')

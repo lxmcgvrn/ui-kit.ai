@@ -45,7 +45,7 @@ export function DatePicker<T extends RACDateValue = RACDateValue>({
   return (
     <RACDatePicker<T>
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge('group relative w-full', className))}
+      className={composeRenderProps(props.className, (className) => twMerge('group invalid:error relative w-full', className))}
       ref={ref}
     >
       {composeRenderProps<ReactNode, RACDatePickerRenderProps & { defaultChildren: ReactNode }, ReactNode>(children, (children) => (

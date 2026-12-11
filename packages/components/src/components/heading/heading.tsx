@@ -21,7 +21,7 @@ export function Heading({ className, level = 3, ...props }: HeadingProps) {
 Heading.displayName = 'Heading'
 
 const headingStyles = tv({
-  base: 'text-neutral-12 mb-4',
+  base: 'text-hi-contrast mb-4',
   variants: {
     level: {
       1: 'text-3xl font-bold',

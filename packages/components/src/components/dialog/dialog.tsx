@@ -43,7 +43,7 @@ Dialog.displayName = 'Dialog'
 const dialogStyles = tv({
   base: [
     'group/dialog relative flex flex-col text-left outline-0',
-    'bg-neutral-2 border-neutral-a4 border md:shadow-2xl',
+    'bg-base-raised border-default border md:shadow-2xl',
     'h-dvh max-h-dvh w-full max-w-[100dvw] rounded-none md:h-[unset] md:rounded-lg',
     '[[data-placement]>&]:p-4',
     // transition
@@ -224,7 +224,7 @@ DialogModalOverlay.displayName = 'DialogModalOverlay'
 const modalOverlayStyles = tv({
   base: [
     'fixed inset-0 z-50 flex h-dvh w-dvw items-center justify-center text-center',
-    'bg-black-a4',
+    'bg-(--black-a4)',
     // transition
     'ease-out-expo transition-colors duration-750',
     'entering:bg-transparent',

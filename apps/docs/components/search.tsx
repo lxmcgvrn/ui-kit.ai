@@ -115,7 +115,7 @@ function SearchResults() {
       <SearchField
         aria-label='Search'
         autoFocus
-        className='border-neutral-a4 shrink-0 border-b p-2'
+        className='border-default shrink-0 border-b p-2'
       >
         <Input
           icon={<LucideSearch />}

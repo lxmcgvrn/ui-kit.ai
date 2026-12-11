@@ -101,7 +101,7 @@ export default function TablePagination() {
             items={isError ? [] : data.items}
             renderEmptyState={() => (
               <div className='flex flex-col items-center gap-3 p-6'>
-                <span className='text-neutral-11 text-sm'>The stocks could not be loaded.</span>
+                <span className='text-lo-contrast text-sm'>The stocks could not be loaded.</span>
                 <Button
                   onPress={retry}
                   variant='secondary'

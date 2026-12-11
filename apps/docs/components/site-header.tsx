@@ -11,7 +11,7 @@ export function SiteHeader({ children }: { children?: ReactNode }) {
   return (
     <LayoutHeader>
       <Link
-        className='text-neutral-12 font-mono text-sm font-medium no-underline'
+        className='text-hi-contrast font-mono text-sm font-medium no-underline'
         href='/'
       >
         @ui-kit.ai

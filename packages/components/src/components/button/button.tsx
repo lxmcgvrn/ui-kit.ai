@@ -2,8 +2,10 @@ import type { ForwardedRef, ReactNode } from 'react'
 import type { ButtonProps as RACButtonProps, LinkProps as RACLinkProps } from 'react-aria-components'
 
 import { composeRenderProps, Button as RACButton, Link as RACLink } from 'react-aria-components'
+import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
+import { intentClass } from '../../lib/types/intent'
 import { getIconSideProps, renderSlot, Slot, type SlotNode } from '../../lib/types/slotted-node'
 import { Loader } from '../loader/loader'
 
@@ -16,11 +18,13 @@ export interface ButtonProps extends ButtonCommonProps, RACButtonProps {
 }
 
 /** Performs an action on click, tap, or keypress. */
-export function Button({ isDestructive, isIcon, isPending, ref, slotLeft, slotRight, variant, ...props }: ButtonProps) {
+export function Button({ intent, isIcon, isPending, ref, slotLeft, slotRight, variant, ...props }: ButtonProps) {
   return (
     <RACButton
       {...props}
-      className={composeRenderProps(props.className, (className) => buttonStyle({ className, isDestructive, isIcon, variant }))}
+      className={composeRenderProps(props.className, (className) =>
+        twMerge(buttonStyle({ isIcon, variant }), intentClass(intent), className)
+      )}
       {...getIconSideProps({ children: props.children, slotLeft, slotRight })}
       isPending={isPending}
       ref={ref}
@@ -38,8 +42,8 @@ export function Button({ isDestructive, isIcon, isPending, ref, slotLeft, slotRi
 Button.displayName = 'Button'
 
 interface ButtonCommonProps {
-  /** Colors the button red, for an action that deletes or can't be undone. */
-  isDestructive?: boolean
+  /** `error` colors the button red, for a destructive action. */
+  intent?: 'error'
 
   /** Square, fixed-size button for an icon. Pass `aria-label` when there is no text. */
   isIcon?: boolean
@@ -82,43 +86,17 @@ const buttonStyle = tv({
     'data-icon-left:pl-2 data-icon-right:pr-2 [&_svg]:shrink-0 [:where(&)_svg]:size-4',
     'disabled:cursor-not-allowed disabled:opacity-50',
   ],
-  compoundVariants: [
-    {
-      class: 'solid',
-      isDestructive: false,
-      variant: 'primary',
-    },
-    {
-      class: 'solid-red',
-      isDestructive: true,
-      variant: 'primary',
-    },
-    {
-      class: ['border-red-a5 text-red-11 bg-red-4', 'hover:bg-red-5', 'pressed:bg-red-5'],
-      isDestructive: true,
-      variant: 'secondary',
-    },
-    {
-      class: ['text-red-11', 'hover:bg-red-4', 'pressed:bg-red-5'],
-      isDestructive: true,
-      variant: 'tertiary',
-    },
-  ],
   defaultVariants: {
-    isDestructive: false,
     variant: 'primary',
   },
   variants: {
-    isDestructive: {
-      true: '',
-    },
     isIcon: {
       true: 'aspect-square w-(--height-ui-element) px-2 [&_svg]:mx-auto',
     },
     variant: {
-      primary: '',
-      secondary: ['shadow-xs', 'border-neutral-a5 text-neutral-11 bg-neutral-4', 'hover:bg-neutral-5', 'pressed:bg-neutral-5'],
-      tertiary: ['text-neutral-11 border-transparent bg-transparent', 'hover:bg-neutral-4', 'pressed:bg-neutral-5'],
+      primary: 'solid',
+      secondary: ['shadow-xs', 'border-field text-lo-contrast bg-tint', 'hover:bg-tint-hover', 'pressed:bg-tint-hover'],
+      tertiary: ['text-lo-contrast border-transparent bg-transparent', 'hover:bg-tint', 'pressed:bg-tint-hover'],
     },
   },
 })
@@ -128,11 +106,13 @@ const buttonStyle = tv({
  * -----------------------------------------------------------------------------------------------*/
 
 /** An anchor wearing the {@link Button} styling. */
-export function LinkButton({ isDestructive, isIcon, ref, slotLeft, slotRight, variant, ...props }: LinkButtonProps) {
+export function LinkButton({ intent, isIcon, ref, slotLeft, slotRight, variant, ...props }: LinkButtonProps) {
   return (
     <RACLink
       {...props}
-      className={composeRenderProps(props.className, (className) => buttonStyle({ className, isDestructive, isIcon, variant }))}
+      className={composeRenderProps(props.className, (className) =>
+        twMerge(buttonStyle({ isIcon, variant }), intentClass(intent), className)
+      )}
       {...getIconSideProps({ children: props.children, slotLeft, slotRight })}
       ref={ref}
     >

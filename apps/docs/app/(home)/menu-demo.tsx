@@ -31,7 +31,7 @@ export function MenuDemo() {
           </MenuItem>
           <MenuItem
             icon={<LucideTrash2 />}
-            isDestructive
+            intent='error'
           >
             Move to trash
           </MenuItem>

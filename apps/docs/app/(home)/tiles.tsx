@@ -81,8 +81,8 @@ import SwitchIsInvalid from '@ui-kit.ai/examples/switch/is-invalid'
 import TableReorder from '@ui-kit.ai/examples/table/reorder'
 import TabsDefault from '@ui-kit.ai/examples/tabs/default'
 import TagGroupRemovable from '@ui-kit.ai/examples/tag/group-removable'
+import TagIntents from '@ui-kit.ai/examples/tag/intents'
 import TagSizes from '@ui-kit.ai/examples/tag/sizes'
-import TagStatus from '@ui-kit.ai/examples/tag/status'
 import TextAreaDefault from '@ui-kit.ai/examples/text-area/default'
 import TextFieldDefault from '@ui-kit.ai/examples/text-field/default'
 import TextFieldInvalid from '@ui-kit.ai/examples/text-field/invalid'
@@ -230,7 +230,7 @@ export const TILES: Tile[] = [
     components: ['tag'],
     content: (
       <>
-        <TagStatus />
+        <TagIntents />
         <TagSizes />
         <TagGroupRemovable />
       </>
