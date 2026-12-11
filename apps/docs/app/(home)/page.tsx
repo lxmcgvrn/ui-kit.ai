@@ -7,7 +7,7 @@ import { Mosaic } from './mosaic'
 export default function HomePage() {
   return (
     <main className='flex flex-1 flex-col'>
-      <div className='mx-auto w-full max-w-6xl px-6 py-16 md:py-24'>
+      <div className='mx-auto w-full max-w-6xl px-6 pt-16 pb-20 md:pt-24'>
         <Heading
           className='mb-4 max-w-2xl text-4xl font-semibold tracking-tight text-balance md:text-5xl'
           level={1}
@@ -19,7 +19,7 @@ export default function HomePage() {
           Accessible, themeable React components, built for fast iteration and ready for production.
         </p>
 
-        <div className='mb-20 flex flex-wrap items-center gap-2'>
+        <div className='flex flex-wrap items-center gap-2'>
           <LinkButton
             className='h-10'
             href='/docs'
@@ -50,8 +50,10 @@ export default function HomePage() {
             </FieldGroup>
           </TextField>
         </div>
+      </div>
 
-        <p className='mb-4 text-sm'>Every tile below is a live component.</p>
+      <div className='mx-auto w-full max-w-384 px-6 pb-16 md:pb-24'>
+        <p className='mb-4 text-sm'>Every component in the library, live.</p>
 
         <Mosaic />
       </div>

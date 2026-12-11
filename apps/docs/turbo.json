@@ -19,6 +19,16 @@
         "$TURBO_ROOT$/packages/components/src/**",
         "$TURBO_ROOT$/packages/mocks/src/**"
       ]
+    },
+    "test": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!next-env.d.ts",
+        "$TURBO_ROOT$/tsconfig.base.json",
+        "$TURBO_ROOT$/packages/components/src/**",
+        "$TURBO_ROOT$/packages/examples/src/**",
+        "$TURBO_ROOT$/packages/mocks/src/**"
+      ]
     }
   }
 }

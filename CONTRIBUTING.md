@@ -166,6 +166,8 @@ the library.
    That path resolves from `apps/docs`, so it points at the library source. It lists props declared
    in the library or React Aria; inherited React DOM attributes stay on the type but out of the
    docs.
+6. Add a tile to `apps/docs/app/(home)/tiles.tsx`. The homepage shows every component, and
+   `pnpm check` and the docs build fail when one has no tile.
 
 ## Commits and Releases
 

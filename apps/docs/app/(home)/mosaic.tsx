@@ -1,151 +1,61 @@
-import type { ReactNode } from 'react'
-
 import { Card, ScrollArea } from '@ui-kit.ai/components'
-import AlertDefault from '@ui-kit.ai/examples/alert/default'
-import AvatarDefault from '@ui-kit.ai/examples/avatar/default'
-import ButtonDefault from '@ui-kit.ai/examples/button/default'
-import ChatDefault from '@ui-kit.ai/examples/chat/default'
-import CheckboxGroupDefault from '@ui-kit.ai/examples/checkbox-group/default'
-import EmptyStateDefault from '@ui-kit.ai/examples/empty-state/default'
-import FormDefault from '@ui-kit.ai/examples/form/default'
-import KbdKeyCombination from '@ui-kit.ai/examples/kbd/key-combination'
-import SelectDefault from '@ui-kit.ai/examples/select/default'
-import SkeletonDefault from '@ui-kit.ai/examples/skeleton/default'
-import TableDefault from '@ui-kit.ai/examples/table/default'
-import TabsDefault from '@ui-kit.ai/examples/tabs/default'
-import TagDefault from '@ui-kit.ai/examples/tag/default'
 import Link from 'next/link'
-import { twMerge } from 'tailwind-merge'
+import { tv } from 'tailwind-variants'
 
-/* Half a row on tablet, a third of one on desktop. */
-const MEDIUM = 'md:col-span-2 lg:col-span-2'
-const SMALL = 'md:col-span-1 lg:col-span-1'
+import { getMissingTiles } from './missing-tiles'
+import { type Tile, TILES } from './tiles'
 
-interface TileProps {
-  children: ReactNode
-  className?: string
-  /** Slug of the component's docs page, under `/docs/components`. */
-  component: string
-  label: string
-}
-
-/* Tile order matters: the form is two rows tall, so its neighbours come first. */
-
-/** The homepage centrepiece: real components, arranged as a bento grid. */
+/** Every component in the library, arranged as a bento grid. */
 export function Mosaic() {
+  const missing = getMissingTiles()
+  if (missing.length > 0) throw new Error(`Add a homepage tile for ${missing.join(', ')}, in app/(home)/tiles.tsx.`)
+
   return (
-    <div className='grid grid-cols-1 gap-3 md:grid-cols-4 lg:grid-cols-6'>
-      <Tile
-        className='md:col-span-2 md:row-span-2'
-        component='form'
-        label='Form'
-      >
-        <FormDefault />
-      </Tile>
-      <Tile
-        className={MEDIUM}
-        component='chat'
-        label='Chat'
-      >
-        <ChatDefault />
-      </Tile>
-      <Tile
-        className={MEDIUM}
-        component='tabs'
-        label='Tabs'
-      >
-        <TabsDefault />
-      </Tile>
-      <Tile
-        className='md:col-span-4 lg:col-span-4'
-        component='table'
-        label='Table'
-      >
-        <TableDefault />
-      </Tile>
-      <Tile
-        className={MEDIUM}
-        component='empty-state'
-        label='Empty state'
-      >
-        <EmptyStateDefault />
-      </Tile>
-      <Tile
-        className={MEDIUM}
-        component='checkbox-group'
-        label='Checkbox group'
-      >
-        <CheckboxGroupDefault />
-      </Tile>
-      <Tile
-        className={MEDIUM}
-        component='select'
-        label='Select'
-      >
-        <SelectDefault />
-      </Tile>
-      <Tile
-        className={MEDIUM}
-        component='skeleton'
-        label='Skeleton'
-      >
-        <SkeletonDefault />
-      </Tile>
-      <Tile
-        className={MEDIUM}
-        component='tag'
-        label='Tag'
-      >
-        <TagDefault />
-      </Tile>
-      <Tile
-        className={MEDIUM}
-        component='button'
-        label='Button'
-      >
-        <ButtonDefault />
-      </Tile>
-      <Tile
-        className='md:col-span-2 lg:col-span-4'
-        component='alert'
-        label='Alert'
-      >
-        <AlertDefault />
-      </Tile>
-      <Tile
-        className={SMALL}
-        component='avatar'
-        label='Avatar'
-      >
-        <AvatarDefault />
-      </Tile>
-      <Tile
-        className={SMALL}
-        component='kbd'
-        label='Kbd'
-      >
-        <KbdKeyCombination />
-      </Tile>
+    // Dense, so small tiles fill the gaps that big ones leave.
+    <div className='grid grid-flow-dense auto-rows-[--spacing(49)] grid-cols-[repeat(auto-fill,minmax(min(100%,--spacing(72)),1fr))] gap-3'>
+      {TILES.map((tile) => (
+        <MosaicTile
+          key={tile.components[0]}
+          tile={tile}
+        />
+      ))}
     </div>
   )
 }
 
-function Tile({ children, className, component, label }: TileProps) {
+function MosaicTile({ tile }: { tile: Tile }) {
+  const [name] = tile.components
+
   return (
-    <Card className={twMerge('flex flex-col', className)}>
-      {/* Safe centring keeps oversized demos (the table) scrollable, not clipped. */}
+    <Card className={tileStyles({ size: tile.size })}>
+      {/* Safe centering keeps oversized demos scrollable, not clipped. */}
       <ScrollArea
-        className='min-h-36 flex-1 *:flex *:min-h-full'
+        className='flex-1 *:flex *:min-h-full'
         orientation='both'
       >
-        <div className='flex flex-1 items-center-safe justify-center-safe p-4 md:p-6'>{children}</div>
+        <div className='flex w-0 min-w-full flex-1 flex-wrap content-center-safe items-center-safe justify-center-safe gap-3 p-3 *:min-w-0'>
+          {tile.content}
+        </div>
       </ScrollArea>
       <Link
-        className={'border-neutral-a4 text-neutral-11 hover:text-neutral-12 border-t px-4 py-2 text-xs transition-colors'}
-        href={`/docs/components/${component}`}
+        className='border-neutral-a4 text-neutral-11 hover:text-neutral-12 border-t px-3 py-1.5 text-xs transition-colors first-letter:uppercase'
+        href={`/docs/components/${name}`}
       >
-        {label}
+        {name.replaceAll('-', ' ')}
       </Link>
     </Card>
   )
 }
+
+const tileStyles = tv({
+  base: 'flex flex-col',
+  variants: {
+    size: {
+      '1x2': 'row-span-2',
+      '1x3': 'row-span-3',
+      '2x1': 'sm:col-span-2',
+      '2x2': 'row-span-2 sm:col-span-2',
+      '2x3': 'row-span-3 sm:col-span-2',
+    },
+  },
+})
