@@ -25,7 +25,7 @@ export function AnimatedText({ children, className }: AnimatedTextProps) {
       {segments.list.map((segment) => (
         <span
           className={segmentStyles()}
-          data-added={segment.id > 0 || undefined}
+          data-entering={segment.id > 0 || undefined}
           key={segment.id}
         >
           {segment.text}
@@ -71,8 +71,8 @@ function diffSegments({ list, nextId, text }: Segments, next: string): Segments 
 const segmentStyles = tv({
   base: [
     // transition
-    'ease-out-expo transition-[opacity,filter] duration-1000',
-    'data-added:starting:opacity-0 data-added:starting:blur-[1px]',
+    'ease-out-expo transition-[opacity,scale,filter] duration-1000',
+    'entering:starting:opacity-0 entering:starting:blur-[1px]',
     'motion-reduce:transition-none',
   ],
 })

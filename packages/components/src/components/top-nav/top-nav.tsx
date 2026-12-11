@@ -14,12 +14,13 @@ export function TopNav({ className, sticky = true, ...props }: TopNavProps) {
       {...props}
       className={twMerge(
         sticky && 'sticky top-0 z-50',
-        'bg-surface-1/10 backdrop-blur-xs',
+        'bg-surface-1/10',
         'border-accent-a4 h-12 border-b',
         'flex items-center justify-between',
         'px-6 py-2',
         className
       )}
+      data-top-nav
     />
   )
 }

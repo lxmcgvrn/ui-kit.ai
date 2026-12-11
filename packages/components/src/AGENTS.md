@@ -25,6 +25,7 @@
   `transition-opacity`, `transition-shadow`, `transition-transform`). Use
   `transition-[a,b]` only when Tailwind has no class for the property (`scale`,
   `filter`, `translate`), or its class covers more than you animate.
+- Reuse a list before writing a new one, as each adds about 250 bytes of CSS: `transition-[opacity,translate,scale,transform,filter]` for overlays, `transition-[opacity,scale,filter]` for items and text. A property that doesn't change costs nothing.
 - Never prefix the ease or duration with `entering:`. A transition runs on its end state's timing, so put them on the base style.
 - Group transition styles under one `// transition` comment in a single `tv` call: timing first, then all `entering:` styles on one line, then all `exiting:` styles on one line.
 

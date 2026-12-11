@@ -7,25 +7,24 @@
  * set your own.
  */
 @theme {
+  /* The shadow tint at each strength, mixed here once for every class that uses it. */
+  --shade-10: color-mix(in oklab, var(--shadow-color) 10%, transparent);
+  --shade-12: color-mix(in oklab, var(--shadow-color) 12%, transparent);
+  --shade-16: color-mix(in oklab, var(--shadow-color) 16%, transparent);
+  --shade-20: color-mix(in oklab, var(--shadow-color) 20%, transparent);
+  --shade-22: color-mix(in oklab, var(--shadow-color) 22%, transparent);
+  --shade-24: color-mix(in oklab, var(--shadow-color) 24%, transparent);
+  --shade-40: color-mix(in oklab, var(--shadow-color) 40%, transparent);
+
   /* One shadow ramp, tinted by the theme. The tint's alpha sets its strength. */
-  --shadow-2xs: 0 1px 1px 0 color-mix(in oklab, var(--shadow-color) 10%, transparent);
-  --shadow-xs: 0 1px 2px 0 color-mix(in oklab, var(--shadow-color) 12%, transparent);
-  --shadow-sm:
-    0 1px 2px -1px color-mix(in oklab, var(--shadow-color) 16%, transparent),
-    0 1px 3px 0 color-mix(in oklab, var(--shadow-color) 16%, transparent);
-  --shadow-md:
-    0 2px 4px -2px color-mix(in oklab, var(--shadow-color) 16%, transparent),
-    0 4px 8px -1px color-mix(in oklab, var(--shadow-color) 20%, transparent);
-  --shadow-lg:
-    0 4px 6px -4px color-mix(in oklab, var(--shadow-color) 16%, transparent),
-    0 10px 16px -3px color-mix(in oklab, var(--shadow-color) 22%, transparent);
-  --shadow-xl:
-    0 8px 10px -6px color-mix(in oklab, var(--shadow-color) 16%, transparent),
-    0 20px 28px -5px color-mix(in oklab, var(--shadow-color) 24%, transparent);
-  --shadow-2xl:
-    0 12px 24px -8px color-mix(in oklab, var(--shadow-color) 16%, transparent),
-    0 28px 56px -12px color-mix(in oklab, var(--shadow-color) 40%, transparent);
-  --drop-shadow-sm: 0 1px 2px color-mix(in oklab, var(--shadow-color) 24%, transparent);
+  --shadow-2xs: 0 1px 1px 0 var(--shade-10);
+  --shadow-xs: 0 1px 2px 0 var(--shade-12);
+  --shadow-sm: 0 1px 2px -1px var(--shade-16), 0 1px 3px 0 var(--shade-16);
+  --shadow-md: 0 2px 4px -2px var(--shade-16), 0 4px 8px -1px var(--shade-20);
+  --shadow-lg: 0 4px 6px -4px var(--shade-16), 0 10px 16px -3px var(--shade-22);
+  --shadow-xl: 0 8px 10px -6px var(--shade-16), 0 20px 28px -5px var(--shade-24);
+  --shadow-2xl: 0 12px 24px -8px var(--shade-16), 0 28px 56px -12px var(--shade-40);
+  --drop-shadow-sm: 0 1px 2px var(--shade-24);
 }
 
 /*

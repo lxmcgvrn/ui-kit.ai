@@ -108,6 +108,18 @@
   }
 }
 
+/*
+ * `TopNav` blurs what scrolls under it. Here in the base layer, any backdrop
+ * utility overrides it or adds to it, at a fraction of the CSS that
+ * `backdrop-blur-xs` writes.
+ */
+@layer base {
+  [data-top-nav] {
+    --tw-backdrop-blur: blur(var(--blur-xs));
+    backdrop-filter: var(--tw-backdrop-blur);
+  }
+}
+
 /* Hide the user agent default clear button on search inputs — `SearchField`
  * renders its own clear button. */
 [type='search']::-webkit-search-cancel-button,

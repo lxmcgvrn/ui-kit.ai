@@ -119,7 +119,7 @@ const toggleButtonStyles = tv({
     isSelected: {
       false: '',
       // Sits in rather than on: tinted, ruled, and unlifted.
-      true: ['border-accent-a5 text-accent-12 bg-tint-2', 'shadow-none'],
+      true: 'border-accent-a5 text-accent-12 bg-tint-2',
     },
     variant: {
       primary: '',
