@@ -53,7 +53,7 @@ const searchFieldStyles = tv({
       true: [
         // transition
         'ease-out-expo transition-[width] duration-500 motion-reduce:transition-none',
-        // Not `not-focus-within:`, which the React Aria plugin breaks.
+        // Native focus: React Aria doesn't mark it on a search field.
         '[&[data-empty]:not(:focus-within)]:w-(--height-ui-element)',
       ],
     },

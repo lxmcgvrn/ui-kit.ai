@@ -26,39 +26,39 @@
       "raw": 583
     },
     "breadcrumbs": {
-      "brotli": 167,
-      "gzip": 177,
-      "raw": 563
+      "brotli": 168,
+      "gzip": 176,
+      "raw": 523
     },
     "button": {
-      "brotli": 1400,
-      "gzip": 1772,
-      "raw": 8225
+      "brotli": 1384,
+      "gzip": 1757,
+      "raw": 8047
     },
     "button-copy": {
-      "brotli": 1929,
-      "gzip": 2346,
-      "raw": 11285
+      "brotli": 1874,
+      "gzip": 2329,
+      "raw": 11107
     },
     "calendar": {
-      "brotli": 1822,
-      "gzip": 2234,
-      "raw": 11368
+      "brotli": 1814,
+      "gzip": 2215,
+      "raw": 11159
     },
     "card": {
-      "brotli": 953,
-      "gzip": 1066,
-      "raw": 5772
+      "brotli": 942,
+      "gzip": 1037,
+      "raw": 5162
     },
     "chat": {
-      "brotli": 4165,
-      "gzip": 4913,
-      "raw": 27014
+      "brotli": 4087,
+      "gzip": 4821,
+      "raw": 26219
     },
     "checkbox": {
-      "brotli": 1120,
-      "gzip": 1276,
-      "raw": 6282
+      "brotli": 1084,
+      "gzip": 1237,
+      "raw": 6005
     },
     "checkbox-group": {
       "brotli": 114,
@@ -66,9 +66,9 @@
       "raw": 627
     },
     "code-block": {
-      "brotli": 3825,
-      "gzip": 4467,
-      "raw": 24597
+      "brotli": 3711,
+      "gzip": 4396,
+      "raw": 23989
     },
     "code-inline": {
       "brotli": 95,
@@ -76,24 +76,24 @@
       "raw": 274
     },
     "color-area": {
-      "brotli": 583,
-      "gzip": 602,
-      "raw": 2806
+      "brotli": 586,
+      "gzip": 603,
+      "raw": 2790
     },
     "color-channel-fields": {
-      "brotli": 1647,
-      "gzip": 1902,
-      "raw": 9046
+      "brotli": 1620,
+      "gzip": 1838,
+      "raw": 8507
     },
     "color-field": {
-      "brotli": 1461,
-      "gzip": 1667,
-      "raw": 8057
+      "brotli": 1413,
+      "gzip": 1618,
+      "raw": 7612
     },
     "color-field-group": {
-      "brotli": 4191,
-      "gzip": 4982,
-      "raw": 29684
+      "brotli": 4160,
+      "gzip": 4915,
+      "raw": 29110
     },
     "color-picker": {
       "brotli": 82,
@@ -111,59 +111,59 @@
       "raw": 2497
     },
     "color-swatch-picker": {
-      "brotli": 679,
-      "gzip": 770,
-      "raw": 3421
+      "brotli": 683,
+      "gzip": 766,
+      "raw": 3381
     },
     "color-wheel": {
-      "brotli": 607,
-      "gzip": 662,
-      "raw": 3121
+      "brotli": 604,
+      "gzip": 663,
+      "raw": 3105
     },
     "combo-box": {
-      "brotli": 2284,
-      "gzip": 2786,
-      "raw": 15131
+      "brotli": 2265,
+      "gzip": 2717,
+      "raw": 14508
     },
     "date-field": {
-      "brotli": 1123,
-      "gzip": 1264,
-      "raw": 6116
+      "brotli": 1095,
+      "gzip": 1206,
+      "raw": 5595
     },
     "date-picker": {
-      "brotli": 3214,
-      "gzip": 3854,
-      "raw": 21184
+      "brotli": 3161,
+      "gzip": 3771,
+      "raw": 20485
     },
     "date-range-picker": {
-      "brotli": 3232,
-      "gzip": 3863,
-      "raw": 21203
+      "brotli": 3186,
+      "gzip": 3780,
+      "raw": 20504
     },
     "description": {
-      "brotli": 447,
-      "gzip": 525,
-      "raw": 1903
+      "brotli": 425,
+      "gzip": 508,
+      "raw": 1772
     },
     "dialog": {
-      "brotli": 3665,
-      "gzip": 4332,
-      "raw": 24468
+      "brotli": 3651,
+      "gzip": 4276,
+      "raw": 23941
     },
     "disclosure": {
-      "brotli": 1559,
-      "gzip": 1939,
-      "raw": 9023
+      "brotli": 1543,
+      "gzip": 1917,
+      "raw": 8803
     },
     "drawer": {
-      "brotli": 3299,
-      "gzip": 3867,
-      "raw": 21910
+      "brotli": 3212,
+      "gzip": 3814,
+      "raw": 21383
     },
     "drop-zone": {
-      "brotli": 757,
-      "gzip": 830,
-      "raw": 2696
+      "brotli": 749,
+      "gzip": 822,
+      "raw": 2607
     },
     "empty-state": {
       "brotli": 551,
@@ -176,24 +176,24 @@
       "raw": 159
     },
     "field-button": {
-      "brotli": 1554,
-      "gzip": 1912,
-      "raw": 9318
+      "brotli": 1527,
+      "gzip": 1887,
+      "raw": 9103
     },
     "field-button-clear": {
-      "brotli": 2528,
-      "gzip": 3080,
-      "raw": 16913
+      "brotli": 2550,
+      "gzip": 3055,
+      "raw": 16698
     },
     "field-button-copy": {
-      "brotli": 2694,
-      "gzip": 3273,
-      "raw": 18363
+      "brotli": 2703,
+      "gzip": 3249,
+      "raw": 18148
     },
     "field-button-visibility": {
-      "brotli": 2697,
-      "gzip": 3280,
-      "raw": 18384
+      "brotli": 2696,
+      "gzip": 3257,
+      "raw": 18169
     },
     "field-error": {
       "brotli": 299,
@@ -201,9 +201,9 @@
       "raw": 1270
     },
     "field-group": {
-      "brotli": 827,
-      "gzip": 930,
-      "raw": 4453
+      "brotli": 754,
+      "gzip": 878,
+      "raw": 4008
     },
     "file-trigger": {
       "brotli": 0,
@@ -211,14 +211,14 @@
       "raw": 0
     },
     "filter-menu": {
-      "brotli": 5278,
-      "gzip": 6220,
-      "raw": 39322
+      "brotli": 5181,
+      "gzip": 6088,
+      "raw": 37955
     },
     "grid-list": {
-      "brotli": 1391,
-      "gzip": 1588,
-      "raw": 7909
+      "brotli": 1334,
+      "gzip": 1519,
+      "raw": 7449
     },
     "heading": {
       "brotli": 340,
@@ -226,9 +226,9 @@
       "raw": 1360
     },
     "input": {
-      "brotli": 1437,
-      "gzip": 1656,
-      "raw": 8039
+      "brotli": 1406,
+      "gzip": 1607,
+      "raw": 7594
     },
     "kbd": {
       "brotli": 411,
@@ -236,19 +236,19 @@
       "raw": 1452
     },
     "label": {
-      "brotli": 409,
-      "gzip": 503,
-      "raw": 1846
+      "brotli": 403,
+      "gzip": 486,
+      "raw": 1715
     },
     "link": {
-      "brotli": 235,
-      "gzip": 242,
-      "raw": 922
+      "brotli": 242,
+      "gzip": 233,
+      "raw": 819
     },
     "list-box": {
-      "brotli": 2855,
-      "gzip": 3269,
-      "raw": 18910
+      "brotli": 2788,
+      "gzip": 3173,
+      "raw": 18111
     },
     "loader": {
       "brotli": 106,
@@ -256,69 +256,69 @@
       "raw": 136
     },
     "markdown": {
-      "brotli": 4061,
-      "gzip": 4819,
-      "raw": 26693
+      "brotli": 4028,
+      "gzip": 4730,
+      "raw": 25898
     },
     "menu": {
-      "brotli": 2855,
-      "gzip": 3269,
-      "raw": 18910
+      "brotli": 2788,
+      "gzip": 3173,
+      "raw": 18111
     },
     "meter": {
-      "brotli": 1237,
-      "gzip": 1584,
-      "raw": 7997
+      "brotli": 1247,
+      "gzip": 1568,
+      "raw": 7866
     },
     "navigation-tree": {
-      "brotli": 1187,
-      "gzip": 1334,
-      "raw": 5133
+      "brotli": 1245,
+      "gzip": 1402,
+      "raw": 5297
     },
     "number-field": {
-      "brotli": 2325,
-      "gzip": 2835,
-      "raw": 15267
+      "brotli": 2295,
+      "gzip": 2765,
+      "raw": 14644
     },
     "pagination": {
-      "brotli": 4874,
-      "gzip": 5736,
-      "raw": 34361
+      "brotli": 4740,
+      "gzip": 5555,
+      "raw": 32824
     },
     "popover": {
-      "brotli": 1399,
-      "gzip": 1548,
+      "brotli": 1401,
+      "gzip": 1547,
       "raw": 7527
     },
     "progress-bar": {
-      "brotli": 1237,
-      "gzip": 1584,
-      "raw": 7997
+      "brotli": 1247,
+      "gzip": 1568,
+      "raw": 7866
     },
     "radio-group": {
-      "brotli": 1115,
-      "gzip": 1265,
-      "raw": 6367
+      "brotli": 1054,
+      "gzip": 1197,
+      "raw": 5687
     },
     "range-calendar": {
-      "brotli": 1822,
-      "gzip": 2234,
-      "raw": 11368
+      "brotli": 1814,
+      "gzip": 2215,
+      "raw": 11159
     },
     "scroll-area": {
-      "brotli": 1510,
-      "gzip": 1679,
-      "raw": 9545
+      "brotli": 1493,
+      "gzip": 1649,
+      "raw": 9218
     },
     "search-field": {
-      "brotli": 3150,
-      "gzip": 3783,
-      "raw": 22983
+      "brotli": 3080,
+      "gzip": 3698,
+      "raw": 22046
     },
     "select": {
-      "brotli": 1519,
-      "gzip": 1732,
-      "raw": 8408
+      "brotli": 1495,
+      "gzip": 1682,
+      "raw": 7933
     },
     "separator": {
       "brotli": 260,
@@ -331,49 +331,49 @@
       "raw": 2604
     },
     "slider": {
-      "brotli": 1182,
-      "gzip": 1309,
-      "raw": 5773
+      "brotli": 1166,
+      "gzip": 1299,
+      "raw": 5684
     },
     "switch": {
-      "brotli": 1116,
-      "gzip": 1268,
-      "raw": 6377
+      "brotli": 1081,
+      "gzip": 1224,
+      "raw": 5912
     },
     "table": {
-      "brotli": 4572,
-      "gzip": 5423,
-      "raw": 33681
+      "brotli": 4450,
+      "gzip": 5234,
+      "raw": 32083
     },
     "tabs": {
-      "brotli": 1262,
-      "gzip": 1407,
-      "raw": 6604
+      "brotli": 1237,
+      "gzip": 1383,
+      "raw": 6418
     },
     "tag": {
-      "brotli": 3181,
-      "gzip": 3799,
-      "raw": 21409
+      "brotli": 3159,
+      "gzip": 3775,
+      "raw": 21185
     },
     "text-area": {
-      "brotli": 904,
-      "gzip": 1012,
-      "raw": 4794
+      "brotli": 832,
+      "gzip": 960,
+      "raw": 4349
     },
     "text-field": {
-      "brotli": 1453,
-      "gzip": 1675,
-      "raw": 8088
+      "brotli": 1417,
+      "gzip": 1625,
+      "raw": 7643
     },
     "time-field": {
-      "brotli": 1123,
-      "gzip": 1264,
-      "raw": 6116
+      "brotli": 1095,
+      "gzip": 1206,
+      "raw": 5595
     },
     "toggle-button": {
-      "brotli": 1533,
-      "gzip": 1969,
-      "raw": 9805
+      "brotli": 1555,
+      "gzip": 1950,
+      "raw": 9612
     },
     "toggle-button-group": {
       "brotli": 102,
@@ -386,9 +386,9 @@
       "raw": 403
     },
     "tooltip": {
-      "brotli": 2439,
-      "gzip": 2950,
-      "raw": 15886
+      "brotli": 2413,
+      "gzip": 2930,
+      "raw": 15708
     },
     "top-nav": {
       "brotli": 509,
@@ -396,9 +396,9 @@
       "raw": 2490
     },
     "tree": {
-      "brotli": 1676,
-      "gzip": 1862,
-      "raw": 9058
+      "brotli": 1585,
+      "gzip": 1789,
+      "raw": 8546
     }
   },
   "fixed": {
@@ -407,8 +407,8 @@
     "raw": 13346
   },
   "library": {
-    "brotli": 13469,
-    "gzip": 16407,
-    "raw": 95853
+    "brotli": 13226,
+    "gzip": 16067,
+    "raw": 91636
   }
 }

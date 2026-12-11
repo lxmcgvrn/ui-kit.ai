@@ -1,0 +1,26 @@
+/*
+ * The states that the React Aria plugin for Tailwind writes as two rules, one
+ * for React Aria elements and one for the rest. Each is one rule here, which
+ * halves its CSS and lets `not-*` negate it. The plugin supplies every other
+ * state.
+ */
+@custom-variant indeterminate (&:is(:where([data-rac])[data-indeterminate], :where(:not([data-rac])):indeterminate));
+@custom-variant required (&:is(:where([data-rac])[data-required], :where(:not([data-rac])):required));
+@custom-variant invalid (&:is(:where([data-rac])[data-invalid], :where(:not([data-rac])):invalid));
+@custom-variant empty (&:is(:where([data-rac])[data-empty], :where(:not([data-rac])):empty));
+@custom-variant focus-visible (&:is(:where([data-rac])[data-focus-visible], :where(:not([data-rac])):focus-visible));
+@custom-variant focus-within (&:is(:where([data-rac])[data-focus-within], :where(:not([data-rac])):focus-within));
+@custom-variant disabled (&:is(:where([data-rac])[data-disabled], :where(:not([data-rac])):disabled));
+@custom-variant focus (&:is(:where([data-rac])[data-focused], :where(:not([data-rac])):focus));
+@custom-variant read-only (&:is(:where([data-rac])[data-readonly], :where(:not([data-rac])):read-only));
+@custom-variant open (&:is(:where([data-rac])[data-open], :where(:not([data-rac]))[open]));
+@custom-variant expanded (&:is(:where([data-rac])[data-expanded], :where(:not([data-rac]))[expanded]));
+@custom-variant placeholder-shown (&:is([data-placeholder], :placeholder-shown));
+
+@custom-variant hover {
+  @media (hover: hover) {
+    &:is(:where([data-rac])[data-hovered], :where(:not([data-rac])):hover) {
+      @slot;
+    }
+  }
+}

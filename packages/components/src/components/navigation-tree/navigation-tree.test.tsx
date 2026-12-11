@@ -8,6 +8,11 @@ function getIndent(name: string) {
   return screen.getByRole('row', { name }).style.getPropertyValue('--navigation-tree-indent')
 }
 
+function getChevronRotation(row: HTMLElement) {
+  const chevron = row.querySelector('svg')
+  return chevron === null ? null : getComputedStyle(chevron).rotate
+}
+
 function Studio() {
   return (
     <NavigationTree
@@ -54,6 +59,16 @@ test('a category folds its items when pressed', async () => {
   await userEvent.click(screen.getByText('Kiln room'))
 
   expect(screen.queryByText('Glazes')).not.toBeInTheDocument()
+})
+
+test('the chevron turns as its row folds', async () => {
+  render(<Studio />)
+  const row = screen.getByRole('row', { name: 'Kiln room' })
+  expect(getChevronRotation(row)).toBe('none')
+
+  await userEvent.click(screen.getByText('Kiln room'))
+
+  await expect.poll(() => getChevronRotation(row)).toBe('-90deg')
 })
 
 test("a category's items sit flush, and an item's children indent", () => {
