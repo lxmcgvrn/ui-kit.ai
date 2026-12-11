@@ -25,7 +25,7 @@ export default function DialogWidthLg() {
           Cancel
         </Button>
         <Button
-          intent='error'
+          isDestructive
           type='submit'
         >
           Confirm

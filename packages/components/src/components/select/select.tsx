@@ -35,7 +35,7 @@ export function Select<T extends object>({ children, ref, ...props }: SelectProp
   return (
     <RACSelect
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge('group invalid:error relative w-full', className))}
+      className={composeRenderProps(props.className, (className) => twMerge('group relative w-full', className))}
       ref={ref}
     >
       {composeRenderProps(children, (children) => (
@@ -100,7 +100,9 @@ export function SelectButton({ isBorderless, slotLeft, slotRight, ...props }: Se
   return (
     <RACButton
       {...props}
-      className={composeRenderProps(props.className, (className) => selectButtonStyles({ className, isBorderless }))}
+      className={composeRenderProps(props.className, (className) =>
+        selectButtonStyles({ className, isBorderless, isInvalid: state?.displayValidation.isInvalid })
+      )}
       data-variant-borderless={isBorderless}
     >
       {renderSlot(selectedItemProps?.icon ?? slotLeft, { className: slotClassName, 'data-slot': 'slot-left' })}

@@ -25,6 +25,6 @@ export function CurrencyIcon({ className, currency, ...props }: CurrencyIconProp
 }
 
 function toClassName(className: string | undefined) {
-  const base = 'bg-accent-5 text-accent-11 flex size-4 shrink-0 items-center justify-center rounded-full text-xs leading-none'
+  const base = 'bg-neutral-5 text-neutral-11 flex size-4 shrink-0 items-center justify-center rounded-full text-xs leading-none'
   return className == null ? base : `${base} ${className}`
 }

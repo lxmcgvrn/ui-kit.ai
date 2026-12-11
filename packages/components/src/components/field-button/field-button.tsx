@@ -22,7 +22,7 @@ export function FieldButton({ excludeFromTabOrder = true, ...props }: FieldButto
           'size-6 px-0',
           'align-middle',
           'text-neutral-10',
-          'group-invalid:error',
+          'group-invalid:hover:bg-red-4 group-invalid:pressed:bg-red-5',
           'last-of-type:mr-1 [&:not(:last-of-type)]:mr-px',
           className
         )

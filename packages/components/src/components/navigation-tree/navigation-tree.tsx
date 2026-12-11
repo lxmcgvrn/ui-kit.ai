@@ -92,7 +92,7 @@ export function NavigationTreeItem<T extends object>({
               <span className='truncate'>{title}</span>
               {/* Without a link of its own, the row folds, so the chevron sits by the title. */}
               {hasChildItems && !hasLink && <NavigationTreeChevron />}
-              {slotRight != null && <span className='text-accent-11 ms-auto text-xs tabular-nums'>{slotRight}</span>}
+              {slotRight != null && <span className='text-neutral-11 ms-auto text-xs tabular-nums'>{slotRight}</span>}
             </RACLink>
             {hasChildItems && hasLink && (
               <RACButton
@@ -115,8 +115,8 @@ NavigationTreeItem.displayName = 'NavigationTreeItem'
 const navigationTreeItemStyles = tv({
   base: [
     'group/nav-item flex h-7 items-center rounded-md -outline-offset-2',
-    'text-accent-11 cursor-default font-medium forced-color-adjust-none select-none',
-    'hover:bg-accent-4 pressed:bg-accent-5 disabled:text-neutral-10 transition-colors',
+    'text-neutral-11 cursor-default font-medium forced-color-adjust-none select-none',
+    'hover:bg-neutral-4 pressed:bg-neutral-5 disabled:text-neutral-10 transition-colors',
   ],
   variants: {
     variant: {
@@ -124,9 +124,9 @@ const navigationTreeItemStyles = tv({
       category: ['text-neutral-10 text-xs', 'not-first:mt-4'],
       item: [
         'text-sm',
-        'data-current:bg-accent-5 data-current:text-accent-12',
+        'data-current:bg-neutral-5 data-current:text-neutral-12',
         // A folded parent stands in for the current page it hides.
-        'data-[current-ancestor]:not-expanded:text-accent-12',
+        'data-[current-ancestor]:not-expanded:text-neutral-12',
       ],
     },
   },

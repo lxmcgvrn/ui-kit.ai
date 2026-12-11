@@ -1,6 +1,6 @@
 ---
 title: Theming
-description: Color scales, an accent that intents recolor, two backgrounds, and a theme you can replace.
+description: Four color scales, two backgrounds, two fills, and a theme you can replace.
 ---
 
 import ThemingSurfaces from '@ui-kit.ai/examples/theming/surfaces'
@@ -20,8 +20,7 @@ The library's own theme is a second, opt-in file. Import it after the stylesheet
 ```
 
 It fills the scales from [Radix Colors](https://www.radix-ui.com/colors): **sand** for
-`neutral`, and red, amber, grass and blue for `red`, `amber`, `green` and `blue`. Leave the
-import out, and the components render without color until you set the variables yourself.
+`neutral`, and red, amber and grass for `red`, `yellow` and `green`. Leave the import out, and the components render without color until you set the variables yourself.
 
 ## Scales
 
@@ -33,16 +32,15 @@ tint whatever sits behind them.
 | --------- | --------------------------------------- | ----------- |
 | `neutral` | `--neutral-1` to `-12`, `-a1` to `-a12` | Radix sand  |
 | `red`     | `--red-1` to `-12`, `-a1` to `-a12`     | Radix red   |
-| `amber`   | `--amber-1` to `-12`, `-a1` to `-a12`   | Radix amber |
+| `yellow`  | `--yellow-1` to `-12`, `-a1` to `-a12`  | Radix amber |
 | `green`   | `--green-1` to `-12`, `-a1` to `-a12`   | Radix grass |
-| `blue`    | `--blue-1` to `-12`, `-a1` to `-a12`    | Radix blue  |
 | `black`   | `--black-a1` to `-a12`                  | Radix black |
 
 `black` has only alpha steps, and they're the same in light and dark mode. Overlays use them, so
 they always darken what they cover: a modal's backdrop is `bg-black-a4`.
 
 Every step is a Tailwind color, so every color utility takes it: `text-neutral-11`,
-`border-neutral-a4`, `fill-red-9`, `ring-blue-8`, `from-amber-a3`, and each with an opacity
+`border-neutral-a4`, `fill-red-9`, `ring-green-8`, `from-yellow-a3`, and each with an opacity
 modifier.
 
 Steps have jobs. Radix designs each one for a role, and the components stay close to that, with
@@ -60,27 +58,23 @@ Borders use the alpha steps, so one value sits well on any background. [Fills](#
 steps, so nothing behind them shows through. Reach for the next step before an opacity modifier:
 `bg-neutral-a3`, not `bg-neutral-a2/50`.
 
-## Accent and intents
+## Color
 
-There is a sixth scale, `accent`, and it is the one components paint with. By default each
-`--accent-*` variable points at the matching `--neutral-*` step, so the library is monochrome.
+The library is monochrome: components paint with `neutral`. The other three scales each mean one
+thing, and turn up where a component has it to say:
 
-An intent class points accent at another scale, for the element and everything inside it:
+| Scale    | Means                                                                     |
+| -------- | ------------------------------------------------------------------------- |
+| `red`    | An error, an invalid field, or an action that deletes or can't be undone. |
+| `yellow` | A warning.                                                                |
+| `green`  | A success.                                                                |
 
-| Class     | Accent becomes |
-| --------- | -------------- |
-| `error`   | `red`          |
-| `warning` | `amber`        |
-| `success` | `green`        |
-| `info`    | `blue`         |
+They swap in step for step. A neutral button is `bg-neutral-4 text-neutral-11`, and a destructive
+one is `bg-red-4 text-red-11`:
 
 ```tsx
-<div className='warning bg-accent-4 border-accent-a4 text-accent-11 rounded-lg border p-3'>The export skips 14 archived invoices.</div>
+<div className='bg-yellow-4 border-yellow-a4 text-yellow-11 rounded-lg border p-3'>The export skips 14 archived invoices.</div>
 ```
-
-Most components take the class from an `intent` prop. In your own markup, paint with `accent-*`
-where the color should follow an intent, and with `neutral-*` where it must not. Placeholder
-text, the focus ring and text selection are neutral for that reason.
 
 ## Surfaces
 
@@ -100,48 +94,44 @@ once, on the root:
 }
 ```
 
-One card inside another is the same color, so a border tells them apart. Backgrounds stay neutral
-inside an intent.
+One card inside another is the same color, so a border tells them apart.
 
 Shadows carry part of the lift. The shadow scale (`shadow-xs` to `shadow-2xl`) is fixed, and
 takes its tint from `--shadow-color`. That variable's alpha sets how strong the shadows are.
 
 ## Fills
 
-Every subtle fill in the library is one of two accent steps: buttons, tags, fields, checkboxes and
+Every subtle fill in the library is one of two steps: buttons, tags, fields, checkboxes and
 list rows, and quiet fills such as an `Alert` or `CodeInline`.
 
-| Class         | Used for                                                                                |
-| ------------- | --------------------------------------------------------------------------------------- |
-| `bg-accent-4` | A filled control at rest. A clear one's hover, keyboard focus or drop target.           |
-| `bg-accent-5` | A filled control's hover. A clear one's pressed or selected state, or the current page. |
+| Class          | Used for                                                                                |
+| -------------- | --------------------------------------------------------------------------------------- |
+| `bg-neutral-4` | A filled control at rest. A clear one's hover, keyboard focus or drop target.           |
+| `bg-neutral-5` | A filled control's hover. A clear one's pressed or selected state, or the current page. |
 
 Both steps show on the page and on a card, in either mode, so a fill needs no `dark:` class. Here
-are the same controls on each. The field, the tags and the filled buttons rest on `bg-accent-4`,
-and the selected row and the star on `bg-accent-5`. Hover and press the rest to see them fill.
+are the same controls on each. The field, the tags and the filled buttons rest on `bg-neutral-4`,
+and the selected row and the star on `bg-neutral-5`. Hover and press the rest to see them fill.
 
 <div className='my-6'>
   <ThemingSurfaces />
 </div>
 
-Inside an intent, a fill uses the same step of its scale: a destructive menu item hovers on red.
-
 ```tsx
 <nav className='bg-neutral-3 dark:bg-neutral-1'>
-  <a className='hover:bg-accent-4 aria-[current=page]:bg-accent-5'>Cash forecast</a>
+  <a className='hover:bg-neutral-4 aria-[current=page]:bg-neutral-5'>Cash forecast</a>
 </nav>
 ```
 
 ## Solids
 
-A solid fill is `bg-accent-12` under `text-accent-1`. There is no separate brand color. Step 12
+A solid fill is `bg-neutral-12` under `text-neutral-1`. There is no separate brand color. Step 12
 is the darkest neutral in light mode and the lightest in dark mode, so a primary button inverts
-with the mode. Inside an intent the same pair gives a deep fill of that hue: an error button is
-`red-12` with `red-1` text.
+with the mode. A destructive one is the same pair in red: `bg-red-12` under `text-red-1`.
 
-The `solid` utility bundles the pair with a small shadow and its states: `bg-accent-12/90` on
-hover, back to `accent-12` when pressed. `Button`, `Tag`, `Checkbox`, `RadioGroup` and `Switch`
-use it. Use `bg-accent-12` alone for something nobody presses, such as a progress fill.
+The `solid` utility bundles the pair with a small shadow and its states: `bg-neutral-12/90` on
+hover, back to `neutral-12` when pressed. `Button`, `Tag`, `Checkbox`, `RadioGroup` and `Switch`
+use it, and `solid-red` where they turn red. Use `bg-neutral-12` alone for something nobody presses, such as a progress fill.
 
 ## The `--bg` variable
 
@@ -196,8 +186,8 @@ theme, import it and set a scale after it. This swaps the neutrals for olive:
 }
 ```
 
-Backgrounds and the shadow tint read `--neutral-*`, and accent follows neutral, so that one scale
-recolors the whole library. Set the scales on `:root`.
+Everything but the red, yellow and green reads `--neutral-*`, so that one scale recolors the whole
+library. Set the scales on `:root`.
 
 To replace the default theme, skip its import and set everything it does: the scales and
 `--shadow-color`.

@@ -113,7 +113,7 @@ const dropIndicatorStyles = tv({
     '[&>td]:relative',
     '[&>td]:after:absolute [&>td]:after:inset-x-0 [&>td]:after:top-0 [&>td]:after:z-10',
     '[&>td]:after:h-0.5 [&>td]:after:-translate-y-1/2 [&>td]:after:rounded-full',
-    '[&>td]:after:bg-accent-12 [&>td]:after:opacity-0',
+    '[&>td]:after:bg-neutral-12 [&>td]:after:opacity-0',
     'drop-target:[&>td]:after:opacity-100',
   ],
 })
@@ -266,9 +266,9 @@ Column.displayName = 'Column'
 
 const columnStyles = tv({
   base: [
-    'group/column border-accent-a4 text-accent-11 relative border-b align-bottom',
+    'group/column border-neutral-a4 text-neutral-11 relative border-b align-bottom',
     // React Aria marks hover on sortable headers alone.
-    'allows-sorting:cursor-pointer hover:text-accent-12 transition-colors',
+    'allows-sorting:cursor-pointer hover:text-neutral-12 transition-colors',
   ],
 })
 
@@ -320,8 +320,8 @@ const resizerStyles = tv({
     // Native hover: React Aria marks it on sortable headers alone.
     'opacity-0 transition-opacity group-[:hover]/column:opacity-100',
     'resizing:opacity-100 focus-visible:opacity-100',
-    'after:bg-accent-a4 after:h-4 after:w-0.5 after:rounded-sm after:transition-colors',
-    'hover:after:bg-accent-12 focus-visible:after:bg-accent-12 resizing:after:bg-accent-12',
+    'after:bg-neutral-a4 after:h-4 after:w-0.5 after:rounded-sm after:transition-colors',
+    'hover:after:bg-neutral-12 focus-visible:after:bg-neutral-12 resizing:after:bg-neutral-12',
   ],
 })
 
@@ -359,7 +359,7 @@ export function Row<TColumn extends object>({ children, className, columns, ...p
         >
           {/* React Aria turns off pointer events on the button, so the row drives its styles. */}
           <Button
-            className='text-neutral-10 group-[:hover]/row:text-accent-11 size-6 px-0'
+            className='text-neutral-10 group-[:hover]/row:text-neutral-11 size-6 px-0'
             isIcon
             slot='drag'
             variant='tertiary'
@@ -386,8 +386,8 @@ Row.displayName = 'Row'
 
 const rowStyles = tv({
   base: [
-    'group/row text-accent-12 relative w-full -outline-offset-2 transition-colors',
-    'hover:bg-accent-4 pressed:bg-accent-5 selected:bg-accent-5',
+    'group/row text-neutral-12 relative w-full -outline-offset-2 transition-colors',
+    'hover:bg-neutral-4 pressed:bg-neutral-5 selected:bg-neutral-5',
     'selected:select-none hover:cursor-pointer hover:select-none',
     'disabled:text-neutral-10 hover:disabled:cursor-not-allowed',
     'dragging:opacity-50',
@@ -421,7 +421,7 @@ Cell.displayName = 'Cell'
 
 const cellStyles = tv({
   base: [
-    'border-accent-a4 border-b text-sm -outline-offset-2 transition-colors group-last/row:border-b-0',
+    'border-neutral-a4 border-b text-sm -outline-offset-2 transition-colors group-last/row:border-b-0',
     // Wide at the table's edges, tight where columns meet.
     'p-2 first:pl-6 last:pr-6',
     'group-data-[compact]/table:first:pl-0 group-data-[compact]/table:last:pr-0',

@@ -71,20 +71,20 @@ export interface MenuItemProps<T extends object = object> extends Omit<RACMenuIt
   /** Decorative icon before the label. */
   icon?: ReactNode
 
-  /** `error` colors the item red, for a destructive action. */
-  intent?: 'error'
+  /** Colors the item red, for an action that deletes or can't be undone. */
+  isDestructive?: boolean
 }
 
 /**
  * An action or option in a `Menu`, selected with a background or a checkbox.
  * @remarks Single selection shows the background; `multiple`, the checkbox.
  */
-export function MenuItem<T extends object>({ children, description, icon, intent, ...props }: MenuItemProps<T>) {
+export function MenuItem<T extends object>({ children, description, icon, isDestructive, ...props }: MenuItemProps<T>) {
   return (
     <RACMenuItem
       {...props}
       className={composeRenderProps(props.className, (className, { selectionMode }) =>
-        twMerge(optionStyles({ intent, selectionMode }), className)
+        optionStyles({ className, isDestructive, selectionMode })
       )}
       textValue={props.textValue ?? (typeof children === 'string' ? children : undefined)}
     >
@@ -92,7 +92,7 @@ export function MenuItem<T extends object>({ children, description, icon, intent
         <>
           {icon == null ? null : (
             <span
-              className={optionIconStyles()}
+              className={optionIconStyles({ isDestructive })}
               data-option-icon
             >
               {icon}
@@ -107,7 +107,7 @@ export function MenuItem<T extends object>({ children, description, icon, intent
             </RACText>
             {description == null ? null : (
               <RACText
-                className={optionDescriptionStyles()}
+                className={optionDescriptionStyles({ isDestructive })}
                 slot='description'
               >
                 {description}

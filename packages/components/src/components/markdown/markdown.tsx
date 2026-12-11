@@ -59,7 +59,7 @@ const COMPONENTS = {
   a({ children, href }) {
     return (
       <Link
-        className='text-accent-12 hover:text-accent-11'
+        className='text-neutral-12 hover:text-neutral-11'
         href={href}
       >
         {children}

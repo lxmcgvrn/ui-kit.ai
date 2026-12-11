@@ -12,8 +12,8 @@ export function Label(props: LabelProps) {
       {...props}
       className={twMerge(
         'mb-1 block w-fit cursor-default',
-        'text-accent-11 text-sm font-medium',
-        'group-invalid:error',
+        'text-neutral-11 text-sm font-medium',
+        'group-invalid:text-red-11',
         'group-disabled:cursor-not-allowed group-disabled:opacity-50',
         props.className
       )}

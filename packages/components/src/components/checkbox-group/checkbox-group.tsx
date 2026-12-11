@@ -13,7 +13,7 @@ export function CheckboxGroup({ ref, ...props }: CheckboxGroupProps) {
   return (
     <RACCheckboxGroup
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge('group', props.isInvalid === true ? 'error' : '', className))}
+      className={composeRenderProps(props.className, (className) => twMerge('group', className))}
       ref={ref}
     />
   )

@@ -54,7 +54,7 @@ export const sectionExports = {
           const values = statements.filter((_, index) => kinds[index] === 'value')
           const [value] = values
           const valueName = value ? declaredNames(value)[0] : undefined
-          // A section with no value may export a type alone, such as `Intent`.
+          // A section with no value may export a type alone, such as `SlotNode`.
           const exportName = valueName ?? (types[0] ? declaredNames(types[0])[0] : undefined)
 
           if (exportName === undefined) {

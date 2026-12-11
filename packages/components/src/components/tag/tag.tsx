@@ -21,7 +21,6 @@ import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
 import { AnimatedCollection } from '../../lib/animated-collection'
-import { type Intent, intentClass } from '../../lib/types/intent'
 import { renderSlot, Slot, type SlotNode } from '../../lib/types/slotted-node'
 import { enterExitStyles } from '../../styles/transition'
 import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
@@ -31,9 +30,6 @@ import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
  * -----------------------------------------------------------------------------------------------*/
 
 export interface TagProps extends ComponentProps<'div'> {
-  /** Colors the icons in its slots. The pill stays neutral. */
-  intent?: Intent
-
   /** Dashed and clear, for a tag that holds no value yet, such as an idle filter. */
   isEmpty?: boolean
 
@@ -51,7 +47,7 @@ export interface TagProps extends ComponentProps<'div'> {
  * Holds a label, or a {@link TagButton} or {@link TagLink} and a close button.
  * @remarks A plain `div`. With two controls, give it `role="group"` and `aria-label`.
  */
-export function Tag({ children, className, intent, isEmpty, size, slotLeft, slotRight, ...props }: TagProps) {
+export function Tag({ children, className, isEmpty, size, slotLeft, slotRight, ...props }: TagProps) {
   return (
     <div
       {...props}
@@ -60,7 +56,7 @@ export function Tag({ children, className, intent, isEmpty, size, slotLeft, slot
       data-tag
     >
       <TagContext value='tag'>
-        <div className={tagContentStyles({ className: intentClass(intent) })}>
+        <div className={tagContentStyles()}>
           {renderSlot(slotLeft, { 'data-slot': Slot.LEFT })}
           {children}
           {renderSlot(slotRight, { 'data-slot': Slot.RIGHT })}
@@ -71,18 +67,18 @@ export function Tag({ children, className, intent, isEmpty, size, slotLeft, slot
 }
 Tag.displayName = 'Tag'
 
-/** The pill, shared by a `Tag` and a `TagGroupItem`. Neutral, whatever its intent. */
+/** The pill, shared by a `Tag` and a `TagGroupItem`. */
 const tagStyles = tv({
   base: [
     'inline-flex shrink-0 items-center rounded-full border border-transparent',
-    'text-accent-12 bg-accent-4 font-normal',
+    'text-neutral-12 bg-neutral-4 font-normal',
     // Clips a button or link to the pill. Unlike `hidden`, it never scrolls.
     'overflow-clip',
     // hover and press
-    'data-hovered:bg-accent-5 has-[[data-hovered]]:bg-accent-5 data-hovered:cursor-pointer',
-    'pressed:bg-accent-5 has-[[data-pressed]]:bg-accent-5',
+    'data-hovered:bg-neutral-5 has-[[data-hovered]]:bg-neutral-5 data-hovered:cursor-pointer',
+    'pressed:bg-neutral-5 has-[[data-pressed]]:bg-neutral-5',
     // A hovered row matches a tag's fill, so a tag in it steps up to stay apart.
-    '[[role=row]:hover_&]:bg-accent-5',
+    '[[role=row]:hover_&]:bg-neutral-5',
     // selected
     'selected:solid',
     // disabled
@@ -95,8 +91,8 @@ const tagStyles = tv({
   variants: {
     isEmpty: {
       true: [
-        'border-accent-a7 border-dashed bg-transparent',
-        'data-hovered:bg-accent-4 has-[[data-hovered]]:bg-accent-4 [[role=row]:hover_&]:bg-transparent',
+        'border-neutral-a7 border-dashed bg-transparent',
+        'data-hovered:bg-neutral-4 has-[[data-hovered]]:bg-neutral-4 [[role=row]:hover_&]:bg-transparent',
       ],
     },
     // Its parts read these, so an icon sits as far in from the side as the top.
@@ -120,8 +116,7 @@ const tagContentStyles = tv({
     // Keeps a close button as far from the end as from the top and bottom.
     '[&:has(>[data-tag-close])]:pe-(--tag-inset)',
     '[&_svg]:shrink-0 [:where(&)_svg]:size-(--tag-icon)',
-    // The intent class sits here, so it colors the icons and leaves the pill neutral.
-    '[:where(&)_[data-slot]]:text-accent-11',
+    '[:where(&_[data-slot])]:text-neutral-11',
   ],
 })
 
@@ -311,7 +306,7 @@ export function TagList<T extends object>({ className, ...props }: TagListProps<
       <RACTagList
         {...props}
         className={composeRenderProps(className, (className) =>
-          twMerge('data-empty:text-accent-11 flex flex-wrap items-center gap-1.5 data-empty:text-sm', className)
+          twMerge('data-empty:text-neutral-11 flex flex-wrap items-center gap-1.5 data-empty:text-sm', className)
         )}
       />
     </AnimatedCollection>
@@ -324,9 +319,6 @@ TagList.displayName = 'TagList'
  * -----------------------------------------------------------------------------------------------*/
 
 export interface TagGroupItemProps extends RACTagProps {
-  /** Colors the icon in its slot. The pill stays neutral. */
-  intent?: Intent
-
   ref?: Ref<HTMLDivElement>
 
   /** `sm` for table cells, `md` by default, `lg` to sit beside a `Button`. */
@@ -340,7 +332,7 @@ export interface TagGroupItemProps extends RACTagProps {
  * One tag in a {@link TagList}. A {@link TagCloseButton} lets people remove it.
  * @remarks The close button shows while the group has `onRemove`.
  */
-export function TagGroupItem({ children, className, intent, size, slotLeft, ...props }: TagGroupItemProps) {
+export function TagGroupItem({ children, className, size, slotLeft, ...props }: TagGroupItemProps) {
   const textValue = props.textValue ?? getTextValue(children)
 
   return (
@@ -351,7 +343,7 @@ export function TagGroupItem({ children, className, intent, size, slotLeft, ...p
     >
       {composeRenderProps(children, (children, { allowsRemoving }) => (
         <TagContext value={allowsRemoving ? 'removable-group-item' : 'group-item'}>
-          <div className={tagContentStyles({ className: intentClass(intent) })}>
+          <div className={tagContentStyles()}>
             {renderSlot(slotLeft, { 'data-slot': Slot.LEFT })}
             {children}
           </div>

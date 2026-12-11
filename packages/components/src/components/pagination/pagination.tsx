@@ -153,7 +153,7 @@ export function PaginationSummary({ children, className, ...props }: PaginationS
       aria-atomic
       aria-live='polite'
       {...props}
-      className={twMerge('text-accent-11 text-sm tabular-nums', className)}
+      className={twMerge('text-neutral-11 text-sm tabular-nums', className)}
     >
       {typeof children === 'function' ? children(state) : (children ?? text)}
     </span>

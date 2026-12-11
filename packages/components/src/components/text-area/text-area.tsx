@@ -16,7 +16,9 @@ export const TextArea = ({ isBorderless, ref, ...props }: TextAreaProps) => {
     <div className='relative inline-flex w-full items-center'>
       <RACTextArea
         {...props}
-        className={composeRenderProps(props.className, (className) => textAreaStyles({ className, isBorderless }))}
+        className={composeRenderProps(props.className, (className, { isInvalid }) =>
+          textAreaStyles({ className, isBorderless, isInvalid })
+        )}
         data-variant-borderless={isBorderless}
         ref={ref}
       />

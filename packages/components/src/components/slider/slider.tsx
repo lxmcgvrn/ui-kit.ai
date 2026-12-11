@@ -101,7 +101,7 @@ const trackStyles = tv({
 })
 
 const railStyles = tv({
-  base: 'bg-accent-4 absolute rounded-full',
+  base: 'bg-neutral-4 absolute rounded-full',
   variants: {
     orientation: {
       horizontal: 'inset-x-0 top-1/2 h-1 -translate-y-1/2',
@@ -111,7 +111,7 @@ const railStyles = tv({
 })
 
 const fillStyles = tv({
-  base: 'bg-accent-12 absolute rounded-full',
+  base: 'bg-neutral-12 absolute rounded-full',
   variants: {
     orientation: {
       horizontal: 'top-1/2 h-1 -translate-y-1/2',
@@ -159,8 +159,8 @@ SliderThumb.displayName = 'SliderThumb'
 
 const thumbStyles = tv({
   base: [
-    'bg-neutral-2 border-accent-a5 size-4 rounded-full border shadow-xs',
-    'hover:border-accent-a6 transition-colors',
+    'bg-neutral-2 border-neutral-a5 size-4 rounded-full border shadow-xs',
+    'hover:border-neutral-a6 transition-colors',
     'dragging:cursor-grabbing cursor-grab',
     'disabled:cursor-not-allowed disabled:opacity-50',
   ],
@@ -192,5 +192,5 @@ export function SliderOutput({ ref, ...props }: SliderOutputProps) {
 }
 SliderOutput.displayName = 'SliderOutput'
 const outputStyles = tv({
-  base: 'text-accent-11 text-sm font-medium tabular-nums',
+  base: 'text-neutral-11 text-sm font-medium tabular-nums',
 })

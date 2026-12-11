@@ -13,7 +13,7 @@ export function ColorArea(props: ColorAreaProps) {
     <RACColorArea
       {...props}
       className={composeRenderProps(props.className, (className) =>
-        twMerge('border-accent-a4 size-48 rounded-sm border disabled:opacity-50', className)
+        twMerge('border-neutral-a4 size-48 rounded-sm border disabled:opacity-50', className)
       )}
     >
       <RACColorThumb className={colorThumbStyles()} />

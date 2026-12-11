@@ -11,7 +11,7 @@ export function Link(props: LinkProps) {
     <RACLink
       {...props}
       className={composeRenderProps(props.className, (className) =>
-        twMerge('text-accent-11 hover:text-accent-12 underline decoration-dotted transition-colors hover:no-underline', className)
+        twMerge('text-neutral-11 hover:text-neutral-12 underline decoration-dotted transition-colors hover:no-underline', className)
       )}
     />
   )

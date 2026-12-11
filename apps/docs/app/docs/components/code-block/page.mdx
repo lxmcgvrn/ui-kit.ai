@@ -37,7 +37,7 @@ import { CodeBlock, CodeBlockBody, CodeBlockCopyButton, CodeBlockHeader, CodeBlo
 
 | Part                  | Role                                                                      |
 | --------------------- | ------------------------------------------------------------------------- |
-| `CodeBlock`           | The frame. Fills the width it's given, and takes an `intent`.             |
+| `CodeBlock`           | The frame. Fills the width it's given, and takes a `className`.           |
 | `CodeBlockHeader`     | A row above the code, for the title and any buttons.                      |
 | `CodeBlockTitle`      | A file name or label. Truncates when space runs out.                      |
 | `CodeBlockCopyButton` | Copies the code. Sits in the header, or floats over the body without one. |
@@ -181,8 +181,7 @@ Code blocks hold what programs print, too.
 
 ### Errors
 
-`intent='error'` recolors the block from the red scale, for stack traces and failed
-commands.
+For a stack trace or a failed command, color the block red with `className`.
 
 <ComponentPreview name='code-block/error'>
   <CodeBlockError />

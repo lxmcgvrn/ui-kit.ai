@@ -4,14 +4,10 @@ import type { ProgressBarProps as RACProgressBarProps } from 'react-aria-compone
 import { composeRenderProps, ProgressBar as RACProgressBar } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
-import { intentClass } from '../../lib/types/intent'
 import { fillVariants, trackVariants } from '../../styles/track-variants'
 import { Label } from '../label/label'
 
 export interface ProgressBarProps extends RACProgressBarProps {
-  /** `error` colors the fill red, for an operation that failed. */
-  intent?: 'error'
-
   /** Rendered above the track, opposite the formatted value. */
   label?: ReactNode
 
@@ -19,11 +15,11 @@ export interface ProgressBarProps extends RACProgressBarProps {
 }
 
 /** Shows how far along an operation is, or that one is under way. */
-export function ProgressBar({ intent, label, ref, ...props }: ProgressBarProps) {
+export function ProgressBar({ label, ref, ...props }: ProgressBarProps) {
   return (
     <RACProgressBar
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge('flex w-full flex-col', intentClass(intent), className))}
+      className={composeRenderProps(props.className, (className) => twMerge('flex w-full flex-col', className))}
       ref={ref}
     >
       {composeRenderProps(props.children, (children, renderProps) => (
@@ -31,7 +27,7 @@ export function ProgressBar({ intent, label, ref, ...props }: ProgressBarProps) 
           {label == null ? null : (
             <div className='flex items-baseline justify-between gap-2'>
               <Label>{label}</Label>
-              <span className='text-accent-11 mb-1 text-sm'>{renderProps.valueText}</span>
+              <span className='text-neutral-11 mb-1 text-sm'>{renderProps.valueText}</span>
             </div>
           )}
 

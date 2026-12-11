@@ -30,7 +30,7 @@ export type SwitchProps = Omit<
 export function Switch({
   className,
   description,
-  isInvalid,
+  isInvalid = false,
   label,
   onHoverChange,
   onHoverEnd,
@@ -43,7 +43,7 @@ export function Switch({
   return (
     <RACSwitchField {...props}>
       <RACSwitchButton
-        className={composeRenderProps(className, (className) => switchContainerStyles({ className, isInvalid }))}
+        className={composeRenderProps(className, (className) => switchContainerStyles({ className }))}
         onHoverChange={onHoverChange}
         onHoverEnd={onHoverEnd}
         onHoverStart={onHoverStart}
@@ -53,17 +53,19 @@ export function Switch({
         {textPosition === 'left' && label != null ? (
           <SwitchLabel
             description={description}
+            isInvalid={isInvalid}
             label={label}
           />
         ) : null}
 
-        <div className={trackStyles()}>
-          <div className={thumbStyles()} />
+        <div className={trackStyles({ isInvalid })}>
+          <div className={thumbStyles({ isInvalid })} />
         </div>
 
         {textPosition === 'right' && label != null ? (
           <SwitchLabel
             description={description}
+            isInvalid={isInvalid}
             label={label}
           />
         ) : null}
@@ -75,37 +77,56 @@ Switch.displayName = 'Switch'
 
 const switchContainerStyles = tv({
   base: ['group -mx-1 flex items-center gap-3 rounded-sm px-1', 'hover:cursor-pointer disabled:cursor-not-allowed'],
+})
+
+const trackStyles = tv({
+  base: ['flex h-4 w-7 flex-shrink-0 items-center rounded-full px-0.5', 'bg-neutral-4 transition-colors', 'group-disabled:opacity-50'],
   variants: {
     isInvalid: {
-      true: 'error',
+      false: 'group-selected:solid',
+      true: 'bg-red-4 group-selected:solid-red',
     },
   },
 })
 
-const trackStyles = tv({
-  base: [
-    'flex h-4 w-7 flex-shrink-0 items-center rounded-full px-0.5',
-    'bg-accent-4 transition-colors',
-    'group-selected:solid',
-    'group-disabled:opacity-50',
-  ],
-})
-
 const thumbStyles = tv({
   base: [
-    'bg-accent-11 size-3 rounded-full',
+    'bg-neutral-11 size-3 rounded-full',
     'transition-motion',
-    'group-hover:bg-accent-12',
-    'group-selected:bg-accent-1 group-selected:translate-x-3',
+    'group-hover:bg-neutral-12',
+    'group-selected:bg-neutral-1 group-selected:translate-x-3',
   ],
+  variants: {
+    isInvalid: {
+      true: 'bg-red-11 group-hover:bg-red-12',
+    },
+  },
 })
 
-function SwitchLabel({ description, label }: { description?: string; label: string }) {
+function SwitchLabel({ description, isInvalid, label }: { description?: string; isInvalid: boolean; label: string }) {
   return (
     <div>
-      <Label className='text-accent-12 mb-0 flex items-center gap-1'>{label}</Label>
-      {description != null ? <Description className='last:mt-0'>{description}</Description> : null}
+      <Label className={switchLabelStyles({ isInvalid })}>{label}</Label>
+      {description != null ? <Description className={switchDescriptionStyles({ isInvalid })}>{description}</Description> : null}
     </div>
   )
 }
 SwitchLabel.displayName = 'SwitchLabel'
+
+const switchLabelStyles = tv({
+  base: 'text-neutral-12 mb-0 flex items-center gap-1',
+  variants: {
+    isInvalid: {
+      true: 'text-red-12',
+    },
+  },
+})
+
+const switchDescriptionStyles = tv({
+  base: 'last:mt-0',
+  variants: {
+    isInvalid: {
+      true: 'text-red-11',
+    },
+  },
+})

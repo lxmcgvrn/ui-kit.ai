@@ -66,7 +66,7 @@ function ColorFieldGroupHex({ children, ref, ...props }: Omit<ColorFieldGroupPro
     <RACColorFieldContext.Provider value={{ onChange: onCommit, value: state.color }}>
       <RACColorField
         {...props}
-        className={composeRenderProps(props.className, (className) => twMerge('group invalid:error relative w-full', className))}
+        className={composeRenderProps(props.className, (className) => twMerge('group relative w-full', className))}
         ref={ref}
       >
         {/* Fields among the children — an opacity one, say — aim at the color itself. */}

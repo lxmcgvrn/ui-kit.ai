@@ -65,6 +65,7 @@ export function Checkbox({
               isDisabled={renderProps.isDisabled}
               isHovered={renderProps.isHovered}
               isIndeterminate={renderProps.isIndeterminate}
+              isInvalid={renderProps.isInvalid}
               isSelected={renderProps.isSelected}
             />
 
@@ -87,13 +88,13 @@ const checkboxFieldStyles = tv({
 })
 
 const checkboxContainerStyles = tv({
-  base: ['group -mx-1 flex items-center gap-3 rounded-sm px-1', 'hover:cursor-pointer disabled:cursor-not-allowed', 'invalid:error'],
+  base: ['group -mx-1 flex items-center gap-3 rounded-sm px-1', 'hover:cursor-pointer disabled:cursor-not-allowed'],
 })
 
 function CheckboxLabel({ description, label }: { description?: string; label: string }) {
   return (
     <div>
-      <Label className='text-accent-12 mb-0 flex items-center gap-1'>{label}</Label>
+      <Label className='text-neutral-12 group-invalid:text-red-12 mb-0 flex items-center gap-1'>{label}</Label>
       {description != null ? <Description className='last:mt-0'>{description}</Description> : null}
     </div>
   )
@@ -109,6 +110,7 @@ export interface CheckboxIndicatorProps {
   isDisabled?: boolean
   isHovered?: boolean
   isIndeterminate?: boolean
+  isInvalid?: boolean
   isSelected?: boolean
 }
 
@@ -118,18 +120,19 @@ export function CheckboxIndicator({
   isDisabled = false,
   isHovered = false,
   isIndeterminate = false,
+  isInvalid = false,
   isSelected = false,
 }: CheckboxIndicatorProps) {
   return (
     <div
       aria-hidden
-      className={boxStyles({ className })}
+      className={boxStyles({ className, isInvalid })}
       data-disabled={isDisabled || undefined}
       data-hovered={isHovered || undefined}
       data-indeterminate={isIndeterminate || undefined}
       data-selected={isSelected || undefined}
     >
-      {isIndeterminate ? <LucideMinus className={iconStyles()} /> : <LucideCheck className={iconStyles()} />}
+      {isIndeterminate ? <LucideMinus className={iconStyles({ isInvalid })} /> : <LucideCheck className={iconStyles({ isInvalid })} />}
     </div>
   )
 }
@@ -138,17 +141,31 @@ CheckboxIndicator.displayName = 'CheckboxIndicator'
 const boxStyles = tv({
   base: [
     'group/box flex size-4 flex-shrink-0 items-center justify-center rounded-sm',
-    'bg-accent-4 border-accent-a5 border transition-colors',
-    'data-hovered:bg-accent-5 data-hovered:border-accent-a6',
-    'data-selected:solid data-indeterminate:solid',
+    'bg-neutral-4 border-neutral-a5 border transition-colors',
+    'data-hovered:bg-neutral-5 data-hovered:border-neutral-a6',
     'data-disabled:opacity-50',
   ],
+  variants: {
+    isInvalid: {
+      false: 'data-selected:solid data-indeterminate:solid',
+      true: [
+        'bg-red-4 border-red-a5',
+        'data-hovered:bg-red-5 data-hovered:border-red-a6',
+        'data-selected:solid-red data-indeterminate:solid-red',
+      ],
+    },
+  },
 })
 
 const iconStyles = tv({
   base: [
     'size-3 stroke-transparent transition-colors',
-    'group-data-hovered/box:stroke-accent-11 group-hover/row:stroke-accent-11',
-    'group-data-selected/box:stroke-accent-1 group-data-indeterminate/box:stroke-accent-1',
+    'group-data-hovered/box:stroke-neutral-11 group-hover/row:stroke-neutral-11',
+    'group-data-selected/box:stroke-neutral-1 group-data-indeterminate/box:stroke-neutral-1',
   ],
+  variants: {
+    isInvalid: {
+      true: 'group-data-hovered/box:stroke-red-11',
+    },
+  },
 })

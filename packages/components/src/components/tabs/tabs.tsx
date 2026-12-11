@@ -67,9 +67,9 @@ const tabListStyles = tv({
   variants: {
     variant: {
       // A recessed track, which the active tab lifts off.
-      segmented: 'bg-neutral-3 dark:bg-neutral-1 border-accent-a4 w-fit gap-1 rounded-md border p-0.5',
+      segmented: 'bg-neutral-3 dark:bg-neutral-1 border-neutral-a4 w-fit gap-1 rounded-md border p-0.5',
       // The rule runs on past the last tab, to the edge of the list.
-      underline: `orientation-horizontal:after:border-accent-a4 orientation-horizontal:after:grow orientation-horizontal:after:border-b
+      underline: `orientation-horizontal:after:border-neutral-a4 orientation-horizontal:after:grow orientation-horizontal:after:border-b
       orientation-horizontal:after:content-['']`,
     },
   },
@@ -97,20 +97,20 @@ Tab.displayName = 'Tab'
 const tabStyles = tv({
   base: [
     'group-orientation-vertical/tabs:w-full flex items-center px-4 py-1.5',
-    'text-accent-11 cursor-pointer text-sm font-medium whitespace-nowrap forced-color-adjust-none',
-    'pressed:text-accent-11 hover:text-accent-12 selected:text-accent-12',
-    'disabled:text-neutral-10 disabled:selected:text-accent-11',
+    'text-neutral-11 cursor-pointer text-sm font-medium whitespace-nowrap forced-color-adjust-none',
+    'pressed:text-neutral-11 hover:text-neutral-12 selected:text-neutral-12',
+    'disabled:text-neutral-10 disabled:selected:text-neutral-11',
   ],
   variants: {
     variant: {
       // The active tab lifts off the track, to match a card.
       segmented: [
         'rounded-sm border border-transparent outline-offset-0 transition-colors',
-        'hover:bg-accent-4 pressed:bg-accent-5',
-        'selected:bg-neutral-2 selected:shadow-xs selected:border-accent-a4',
+        'hover:bg-neutral-4 pressed:bg-neutral-5',
+        'selected:bg-neutral-2 selected:shadow-xs selected:border-neutral-a4',
       ],
       underline: [
-        'border-accent-a4 selected:border-accent-12 -outline-offset-4',
+        'border-neutral-a4 selected:border-neutral-12 -outline-offset-4',
         'group-orientation-horizontal/tabs:border-b group-orientation-vertical/tabs:border-r',
       ],
     },

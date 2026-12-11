@@ -8,7 +8,7 @@
 @source '.';
 
 :root {
-  @apply bg-neutral-3 text-accent-11 dark:bg-neutral-1;
+  @apply bg-neutral-3 text-neutral-11 dark:bg-neutral-1;
 
   color-scheme: light dark;
   font-family: 'Inter Variable', sans-serif;

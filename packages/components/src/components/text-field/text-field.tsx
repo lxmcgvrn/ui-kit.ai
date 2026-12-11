@@ -24,7 +24,7 @@ export function TextField({ children = <Input />, ref, ...props }: TextFieldProp
     <RACButtonContext.Provider value={context}>
       <RACTextField
         {...props}
-        className={composeRenderProps(props.className, (className) => twMerge('group invalid:error relative w-full', className))}
+        className={composeRenderProps(props.className, (className) => twMerge('group relative w-full', className))}
         onChange={onChange}
         ref={ref}
         type={type}

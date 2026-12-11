@@ -3,14 +3,14 @@ import type { MeterProps as RACMeterProps } from 'react-aria-components'
 
 import { composeRenderProps, Meter as RACMeter } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
+import { tv } from 'tailwind-variants'
 
-import { type Intent, intentClass } from '../../lib/types/intent'
 import { fillVariants, trackVariants } from '../../styles/track-variants'
 import { Label } from '../label/label'
 
 export interface MeterProps extends RACMeterProps {
-  /** Convey semantic meaning with color — pass `warning` or `error` at a threshold. */
-  intent?: Intent
+  /** Colors the meter, to warn as its value passes a threshold. Neutral by default. */
+  intent?: 'error' | 'success' | 'warning'
 
   /** Rendered above the track, opposite the formatted value. */
   label?: ReactNode
@@ -23,23 +23,23 @@ export function Meter({ intent, label, ref, ...props }: MeterProps) {
   return (
     <RACMeter
       {...props}
-      className={composeRenderProps(props.className, (className) => twMerge('flex w-full flex-col', intentClass(intent), className))}
+      className={composeRenderProps(props.className, (className) => twMerge('flex w-full flex-col', className))}
       ref={ref}
     >
       {composeRenderProps(props.children, (children, renderProps) => (
         <>
           {label == null ? null : (
             <div className='flex items-baseline justify-between gap-2'>
-              <Label>{label}</Label>
-              <span className='text-accent-11 mb-1 text-sm'>{renderProps.valueText}</span>
+              <Label className={textStyles({ intent })}>{label}</Label>
+              <span className={textStyles({ className: 'mb-1 text-sm', intent })}>{renderProps.valueText}</span>
             </div>
           )}
 
           {children}
 
-          <div className={trackVariants()}>
+          <div className={trackVariants({ intent })}>
             <div
-              className={fillVariants()}
+              className={fillVariants({ intent })}
               style={{ width: `${String(renderProps.percentage)}%` }}
             />
           </div>
@@ -49,3 +49,15 @@ export function Meter({ intent, label, ref, ...props }: MeterProps) {
   )
 }
 Meter.displayName = 'Meter'
+
+/** The label and the value. */
+const textStyles = tv({
+  base: 'text-neutral-11',
+  variants: {
+    intent: {
+      error: 'text-red-11',
+      success: 'text-green-11',
+      warning: 'text-yellow-11',
+    },
+  },
+})

@@ -50,26 +50,21 @@ const popoverStyles = tv({
 
 # Color
 
-- Colors come from scales: `neutral`, `red`, `amber`, `green`, `blue` and `accent`. Each has steps `1` to `12` and alpha steps `a1` to `a12`, and every Tailwind color utility takes them: `text-accent-11`, `border-accent-a4`.
+- Colors come from four scales: `neutral`, `red`, `yellow` and `green`. Each has steps `1` to `12` and alpha steps `a1` to `a12`, and every Tailwind color utility takes them: `text-neutral-11`, `border-neutral-a4`.
 - `black` has alpha steps only, `a1` to `a12`, and they don't change with the mode. Overlays use them, so they always darken what they cover: a modal's backdrop is `bg-black-a4`.
-- Paint with `accent-*`. Accent is neutral by default, and an intent class points it at another scale. Use `neutral-*` for a part that must stay neutral inside an intent: placeholder and disabled text (`text-neutral-10`), the focus ring, a tooltip.
-- There are two backgrounds. The page is `bg-neutral-3 dark:bg-neutral-1`, and everything on it is `bg-neutral-2`: cards, code blocks, drawers, dialogs, popovers. They stay neutral inside an intent.
-- A fill is `bg-accent-4`, or `bg-accent-5` one step on. A filled element (a field, a tag, a secondary button) rests on `4` and hovers on `5`. A clear one (a row, a tertiary button) hovers on `4`, and is `5` when pressed, selected or current. Both show on either background, in both modes.
-- Pick a step that works in both modes before adding a `dark:` class. A host's `bg-red-3` doesn't override a component's `dark:bg-accent-4`.
-- Borders: `border-accent-a4` for separators and the edges of surfaces, `a5` for controls, `a6` for a control's hover and focus.
-- Text: `text-accent-12` for headings and values, `text-accent-11` for body text and labels.
-- A solid is `bg-accent-12` with `text-accent-1`. The `solid` utility adds the shadow, `bg-accent-12/90` on hover, and the pressed state.
+- Paint with `neutral-*`. Red is for an error, an invalid field or a destructive action, yellow for a warning, green for a success. Each swaps in step for step: `bg-neutral-4` becomes `bg-red-4`.
+- A component that can delete something takes `isDestructive`, as a `tv` variant that repeats its neutral colors in red. Nothing inherits a color, so a part that should follow takes the prop too. A field does the same for React Aria's `isInvalid`.
+- Only `Alert` and `Meter` take an `intent` (`error`, `warning`, `success`), because they report a status. Anything else a host wants colored, it colors with a class: a tag's icon is `<LucideCheck className='text-green-11' />`.
+- There are two backgrounds. The page is `bg-neutral-3 dark:bg-neutral-1`, and everything on it is `bg-neutral-2`: cards, code blocks, drawers, dialogs, popovers.
+- A fill is `bg-neutral-4`, or `bg-neutral-5` one step on. A filled element (a field, a tag, a secondary button) rests on `4` and hovers on `5`. A clear one (a row, a tertiary button) hovers on `4`, and is `5` when pressed, selected or current. Both show on either background, in both modes.
+- Pick a step that works in both modes before adding a `dark:` class. A host's `bg-red-3` doesn't override a component's `dark:bg-neutral-4`.
+- Borders: `border-neutral-a4` for separators and the edges of surfaces, `a5` for controls, `a6` for a control's hover and focus.
+- Text: `text-neutral-12` for headings and values, `text-neutral-11` for body text and labels.
+- A solid is `bg-neutral-12` with `text-neutral-1`. The `solid` utility adds the shadow, `bg-neutral-12/90` on hover, and the pressed state, and `solid-red` is the same in red.
 - Every `bg-*` color utility also sets `--bg`, which scroll shims and sticky headers read to match their background.
-- Write a gradient out, as in `bg-[linear-gradient(to_right_in_oklab,var(--accent-a3),transparent)]`. Tailwind's `from-*`, `via-*` and `to-*` classes add 3 KB between them.
+- Write a gradient out, as in `bg-[linear-gradient(to_right_in_oklab,var(--neutral-a3),transparent)]`. Tailwind's `from-*`, `via-*` and `to-*` classes add 3 KB between them.
 - Reach for the next step before an opacity modifier. Keep a modifier for a see-through layer, such as a dialog's backdrop.
 - The stylesheet holds no color values. `src/theme/theme.ts` fills the scales from Radix Colors, as the opt-in default theme.
-
-# Intents
-
-- An intent recolors a component. Its class (`error`, `success`, `warning`, `info`) points the accent scale at red, green, amber or blue, so everything inside that paints with `accent-*` follows. A component takes it as an `intent` prop and adds the class to its root.
-- Most components only need `error`: a destructive button, failed output in a code block. Type the prop `intent?: 'error'`, not the full `Intent` union. Consumers won't reach for a success button or a warning code block, and every extra option is API to document and maintain.
-- Take the full `Intent` union only where each intent means something to the reader: status displays like `Alert`, `Tag` and `TagGroup`, and `Meter`, which warns as a value climbs.
-- `Button` is the clearest case: there are destructive buttons, but no positive ones. `Button`, `LinkButton`, `ToggleButton`, `ProgressBar` and `CodeBlock` take only `error`.
 
 # Scrolling
 

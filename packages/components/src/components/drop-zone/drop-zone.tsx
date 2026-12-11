@@ -24,12 +24,12 @@ DropZone.displayName = 'DropZone'
 const dropZoneStyles = tv({
   base: [
     'flex w-full flex-col items-center justify-center gap-2 p-6',
-    'text-accent-11 text-center text-base text-balance',
-    'border-accent-a5 rounded-sm border border-dashed transition-colors',
+    'text-neutral-11 text-center text-base text-balance',
+    'border-neutral-a5 rounded-sm border border-dashed transition-colors',
     // Scoped to direct children, so a button's own icon keeps its size.
     '[&>svg]:size-8 [&>svg]:shrink-0 [&>svg]:[&>*]:stroke-[1.5]',
-    'hover:border-accent-a6',
-    'drop-target:border-accent-a6 drop-target:bg-accent-4 drop-target:border-solid',
+    'hover:border-neutral-a6',
+    'drop-target:border-neutral-a6 drop-target:bg-neutral-4 drop-target:border-solid',
     'drop-target:forced-colors:border-[Highlight]',
     'disabled:cursor-not-allowed disabled:opacity-50',
   ],
@@ -46,7 +46,7 @@ export function DropZoneLabel(props: DropZoneLabelProps) {
   return (
     <RACText
       {...props}
-      className={twMerge('text-accent-12 text-base font-medium', props.className)}
+      className={twMerge('text-neutral-12 text-base font-medium', props.className)}
       slot='label'
     />
   )

@@ -38,7 +38,7 @@ export default function MenuComposition() {
           </MenuSection>
           <MenuItem
             icon={<LucideTrash2 />}
-            intent='error'
+            isDestructive
           >
             Move to trash
           </MenuItem>

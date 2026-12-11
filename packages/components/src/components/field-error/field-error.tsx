@@ -13,9 +13,7 @@ export function FieldError({ ref, ...props }: FieldErrorProps) {
   return (
     <RACFieldError
       {...props}
-      className={composeRenderProps(props.className, (className) =>
-        twMerge('error text-accent-11 mt-1 block text-sm font-medium', className)
-      )}
+      className={composeRenderProps(props.className, (className) => twMerge('text-red-11 mt-1 block text-sm font-medium', className))}
       ref={ref}
     />
   )

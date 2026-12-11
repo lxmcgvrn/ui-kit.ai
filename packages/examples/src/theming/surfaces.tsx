@@ -78,8 +78,7 @@ function Tags({ surface }: { surface: Surface }) {
         <TagGroupItem id='draft'>Draft</TagGroupItem>
         <TagGroupItem
           id='paid'
-          intent='success'
-          slotLeft={<LucideCircleCheck />}
+          slotLeft={<LucideCircleCheck className='text-green-11' />}
         >
           Paid
         </TagGroupItem>
@@ -156,7 +155,7 @@ function Ledgers({ surface }: { surface: Surface }) {
       <ListBoxItem
         icon={<LucideX />}
         id='void'
-        intent='error'
+        isDestructive
       >
         Void batch
       </ListBoxItem>
@@ -182,14 +181,14 @@ function Actions() {
         Share
       </Button>
       <Button
-        intent='error'
+        isDestructive
         slotLeft={<LucideUndo2 />}
         variant='secondary'
       >
         Reverse
       </Button>
       <Button
-        intent='error'
+        isDestructive
         slotLeft={<LucideTrash2 />}
         variant='tertiary'
       >

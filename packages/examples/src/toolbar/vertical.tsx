@@ -31,7 +31,7 @@ export default function ToolbarVertical() {
       <Separator />
 
       <Button
-        intent='error'
+        isDestructive
         slotLeft={<LucideTrash2 />}
         variant='tertiary'
       >

@@ -20,7 +20,7 @@ export function Separator({ className, ...props }: SeparatorProps) {
 Separator.displayName = 'Separator'
 
 const separatorStyles = tv({
-  base: 'border-accent-a4 shrink-0 border-0',
+  base: 'border-neutral-a4 shrink-0 border-0',
   defaultVariants: {
     orientation: 'horizontal',
   },

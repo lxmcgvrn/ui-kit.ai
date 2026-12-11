@@ -10,10 +10,10 @@ const TRACE = `RangeError: Maximum call stack size exceeded
 
 export default function CodeBlockError() {
   return (
-    <CodeBlock intent='error'>
-      <CodeBlockHeader>
+    <CodeBlock className='border-red-a4 text-red-12'>
+      <CodeBlockHeader className='border-red-a4 text-red-11'>
         <CodeBlockTitle>fibonacci(100_000)</CodeBlockTitle>
-        <CodeBlockCopyButton />
+        <CodeBlockCopyButton isDestructive />
       </CodeBlockHeader>
       <CodeBlockBody>{TRACE}</CodeBlockBody>
     </CodeBlock>

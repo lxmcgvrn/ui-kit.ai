@@ -25,7 +25,9 @@ export const Input = ({ icon, isBorderless, ref, ...props }: InputProps) => {
       )}
       <RACInput
         {...props}
-        className={composeRenderProps(props.className, (className) => inputStyles({ className, hasIcon: icon != null, isBorderless }))}
+        className={composeRenderProps(props.className, (className, { isInvalid }) =>
+          inputStyles({ className, hasIcon: icon != null, isBorderless, isInvalid })
+        )}
         data-variant-borderless={isBorderless}
         ref={ref}
       />

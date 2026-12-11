@@ -32,7 +32,7 @@ export function NumberField({ children = <Input />, ref, ...props }: NumberField
       {...props}
       className={composeRenderProps(props.className, (className) =>
         twMerge(
-          'group invalid:error relative w-full',
+          'group relative w-full',
           // A numeric input cannot swap to `type=password`, so a passcode hides in CSS.
           '[&[data-value-hidden]_input]:[-webkit-text-security:disc]',
           className

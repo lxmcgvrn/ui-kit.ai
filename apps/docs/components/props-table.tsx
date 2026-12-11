@@ -69,9 +69,9 @@ async function PropRow({ prop }: { prop: Prop }) {
   ])
 
   return (
-    <Disclosure className='border-accent-a4'>
+    <Disclosure className='border-neutral-a4'>
       <DisclosureButton className='gap-3 rounded-none px-3 font-mono font-normal -outline-offset-2'>
-        <span className='text-accent-12'>
+        <span className='text-neutral-12'>
           {prop.deprecated ? <s>{prop.name}</s> : prop.name}
           {prop.required ? '' : '?'}
         </span>
@@ -82,19 +82,19 @@ async function PropRow({ prop }: { prop: Prop }) {
         <dl className='grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 ps-[calc(--spacing(9)+1px)] pe-3 pt-2 pb-4'>
           {prop.description === '' ? null : (
             <>
-              <dt className='text-accent-11'>Description</dt>
+              <dt className='text-neutral-11'>Description</dt>
               <dd>
                 <Description source={prop.description} />
               </dd>
             </>
           )}
-          <dt className='text-accent-11'>Type</dt>
+          <dt className='text-neutral-11'>Type</dt>
           <dd>
             <CodeInline>{type}</CodeInline>
           </dd>
           {fallback == null ? null : (
             <>
-              <dt className='text-accent-11'>Default</dt>
+              <dt className='text-neutral-11'>Default</dt>
               <dd>
                 <CodeInline>{fallback}</CodeInline>
               </dd>

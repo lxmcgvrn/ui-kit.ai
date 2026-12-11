@@ -25,7 +25,7 @@ export default function DialogDefault() {
           Cancel
         </Button>
         <Button
-          intent='error'
+          isDestructive
           type='submit'
         >
           Confirm

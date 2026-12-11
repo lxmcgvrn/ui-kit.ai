@@ -79,7 +79,7 @@ test("a host's hover class beats the component's own", async () => {
 
   await userEvent.hover(button)
 
-  expect(button).not.toHaveClass('hover:bg-accent-5')
+  expect(button).not.toHaveClass('hover:bg-neutral-5')
   await expect.poll(() => getComputedStyle(button).backgroundColor).toBe(resolveColor('var(--red-9)'))
 })
 

@@ -2,15 +2,15 @@ import type { ComponentProps } from 'react'
 
 import type { TransactionState } from '~/types/api'
 
-/** Color marks what needs attention: waiting warns, failure errors. */
-export const TRANSACTION_STATE_INTENTS: Record<TransactionState, 'error' | 'warning' | undefined> = {
-  booked: 'warning',
-  created: 'warning',
-  executed: undefined,
-  failed: 'error',
-  held: 'warning',
-  settled: undefined,
-  submitted: 'warning',
+/** Color marks what needs attention: yellow waits, red failed. */
+const STATE_COLORS: Record<TransactionState, string> = {
+  booked: 'bg-yellow-11',
+  created: 'bg-yellow-11',
+  executed: 'bg-neutral-10',
+  failed: 'bg-red-11',
+  held: 'bg-yellow-11',
+  settled: 'bg-neutral-10',
+  submitted: 'bg-yellow-11',
 }
 
 interface TransactionStateDotProps extends ComponentProps<'div'> {
@@ -30,7 +30,7 @@ export function TransactionStateDot({ className, state, ...props }: TransactionS
       aria-hidden
       className={toBoxClassName(className)}
     >
-      <div className={toDotClassName(state)} />
+      <div className={`${STATE_COLORS[state]} size-2 rounded-full`} />
     </div>
   )
 }
@@ -39,10 +39,4 @@ export function TransactionStateDot({ className, state, ...props }: TransactionS
 function toBoxClassName(className: string | undefined) {
   const base = 'flex size-3.5 shrink-0 items-center justify-center'
   return className == null ? base : `${base} ${className}`
-}
-
-function toDotClassName(state: TransactionState) {
-  const intent = TRANSACTION_STATE_INTENTS[state]
-  const color = intent == null ? 'text-neutral-10' : `${intent} text-accent-11`
-  return `${color} size-2 rounded-full bg-current`
 }

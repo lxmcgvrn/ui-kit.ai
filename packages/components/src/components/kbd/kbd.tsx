@@ -11,7 +11,7 @@ export function Kbd(props: KbdProps) {
       {...props}
       className={twMerge(
         'w-min min-w-5 px-1 text-center align-text-bottom text-xs font-medium whitespace-nowrap',
-        'border-accent-a4 rounded-sm border border-b-2 bg-current/10 text-current/80',
+        'border-neutral-a4 rounded-sm border border-b-2 bg-current/10 text-current/80',
         props.className
       )}
     />

@@ -17,7 +17,9 @@ export function FieldGroup({ isBorderless, ref, ...props }: FieldGroupProps) {
   return (
     <RACGroup
       {...props}
-      className={composeRenderProps(props.className, (className) => fieldGroupStyles({ className, isBorderless }))}
+      className={composeRenderProps(props.className, (className, { isInvalid }) =>
+        fieldGroupStyles({ className, isBorderless, isInvalid })
+      )}
       // The focus-ring rules in index.css key off this marker: one ring per field.
       data-field-group
       data-variant-borderless={isBorderless}
