@@ -69,7 +69,7 @@ test.each(STATES.filter(({ attribute }) => attribute !== 'data-placeholder'))(
 test("a host's hover class beats the component's own", async () => {
   render(
     <Button
-      className='hover:bg-(--red-9)'
+      className='hover:bg-(--red-500)'
       variant='secondary'
     >
       Fire
@@ -80,7 +80,7 @@ test("a host's hover class beats the component's own", async () => {
   await userEvent.hover(button)
 
   expect(button).not.toHaveClass('hover:bg-tint-hover')
-  await expect.poll(() => getComputedStyle(button).backgroundColor).toBe(resolveColor('var(--red-9)'))
+  await expect.poll(() => getComputedStyle(button).backgroundColor).toBe(resolveColor('var(--red-500)'))
 })
 
 function resolveColor(color: string) {

@@ -65,13 +65,13 @@ const popoverStyles = tv({
 | `text-placeholder`                   | Placeholder and disabled text, and the icons in a field.                                                                                                           |
 | `text-accent`                        | Text on `bg-primary`.                                                                                                                                              |
 
-- `src/components/tokens.css` points each token at a Radix step, once per intent. To tune a color, change it there. Each step is a `light-dark()` pair, so a token works in both modes and nothing needs a `dark:` class.
+- `src/components/tokens.css` points each token at two steps of a scale, one for each mode, once per intent. To tune a color, change it there. Each token is a `light-dark()` pair, so it works in both modes and nothing needs a `dark:` class.
 - Where a property has no class for the token you need, name the variable: `stroke-(--theme-default-text-lo-contrast)`.
 - The `solid` utility is `bg-primary` under `text-accent`, with a shadow and the hover and pressed states.
-- A modal's backdrop is `bg-(--black-a4)`. `--black-a1` to `--black-a12` don't change with the mode or the intent, so an overlay always darkens what it covers.
+- A modal's backdrop is `bg-(--overlay-color)`. It doesn't change with the mode or the intent, so an overlay always darkens what it covers.
 - Every `bg-*` token also sets `--bg`, which scroll shims and sticky headers read to match their background.
 - Write a gradient out, as in `bg-[linear-gradient(to_right_in_oklab,var(--theme-default-border-default),transparent)]`. Tailwind's `from-*`, `via-*` and `to-*` classes add 3 KB between them.
-- The stylesheet holds no color values. `src/theme/theme.ts` fills the scales from Radix Colors, as the opt-in default theme.
+- The stylesheet holds no color values. `src/theme/theme.ts` fills the scales from Tailwind's palette, as the opt-in default theme.
 
 # Intents
 

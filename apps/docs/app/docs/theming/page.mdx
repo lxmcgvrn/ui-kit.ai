@@ -19,29 +19,30 @@ The library's own theme is a second, opt-in file. Import it after the stylesheet
 @import '@ui-kit.ai/components/theme.css';
 ```
 
-It brings the colors, from [Radix Colors](https://www.radix-ui.com/colors). Leave the import out,
-and the components render without color until you set your own.
+It brings the colors, from [Tailwind's palette](https://tailwindcss.com/docs/colors): stone for
+the neutrals, with red, amber, emerald and blue for the intents. Leave the import out, and the
+components render without color until you set your own.
 
 ## Tokens
 
 Every token is a Tailwind class, and takes any variant: `hover:bg-tint`,
 `focus-visible:border-field-hover`. Tailwind's own colors, such as `bg-red-500`, are off.
 
-| Class                | Used for                                                                                | Radix step |
-| -------------------- | --------------------------------------------------------------------------------------- | ---------- |
-| `bg-base`            | The page, and the box of a field.                                                       | `1`        |
-| `bg-base-raised`     | Whatever sits on the page: a card, a code block, a dialog, a popover.                   | `2`        |
-| `bg-primary`         | A solid fill, such as a primary button.                                                 | `12`       |
-| `bg-primary-hover`   | Its hover.                                                                              | `11`       |
-| `bg-tint`            | A filled control at rest. A clear one's hover, keyboard focus or drop target.           | `4`        |
-| `bg-tint-hover`      | A filled control's hover. A clear one's pressed or selected state, or the current page. | `5`        |
-| `border-default`     | Separators, and the edges of surfaces.                                                  | `a4`       |
-| `border-field`       | Controls.                                                                               | `a5`       |
-| `border-field-hover` | Their hover and focus.                                                                  | `a6`       |
-| `text-accent`        | Text on `bg-primary`.                                                                   | `1`        |
-| `text-hi-contrast`   | Headings and values.                                                                    | `12`       |
-| `text-lo-contrast`   | Body text and labels.                                                                   | `11`       |
-| `text-placeholder`   | Placeholder and disabled text.                                                          | `10`       |
+| Class                | Used for                                                                                | Light | Dark  |
+| -------------------- | --------------------------------------------------------------------------------------- | ----- | ----- |
+| `bg-base`            | The page, and the box of a field.                                                       | `50`  | `950` |
+| `bg-base-raised`     | Whatever sits on the page: a card, a code block, a dialog, a popover.                   | `100` | `900` |
+| `bg-primary`         | A solid fill, such as a primary button.                                                 | `900` | `100` |
+| `bg-primary-hover`   | Its hover.                                                                              | `800` | `200` |
+| `bg-tint`            | A filled control at rest. A clear one's hover, keyboard focus or drop target.           | `200` | `800` |
+| `bg-tint-hover`      | A filled control's hover. A clear one's pressed or selected state, or the current page. | `300` | `700` |
+| `border-default`     | Separators, and the edges of surfaces.                                                  | `200` | `800` |
+| `border-field`       | Controls.                                                                               | `300` | `700` |
+| `border-field-hover` | Their hover and focus.                                                                  | `400` | `600` |
+| `text-accent`        | Text on `bg-primary`.                                                                   | `50`  | `950` |
+| `text-hi-contrast`   | Headings and values.                                                                    | `900` | `100` |
+| `text-lo-contrast`   | Body text and labels.                                                                   | `600` | `400` |
+| `text-placeholder`   | Placeholder and disabled text.                                                          | `500` | `500` |
 
 Here are the same controls on both backgrounds. Hover and press them to see the tints change.
 
@@ -66,6 +67,10 @@ An intent class recolors the tokens, for the element and everything inside it:
 ```tsx
 <div className='warning bg-tint border-default text-lo-contrast rounded-lg border p-3'>The export skips 14 archived invoices.</div>
 ```
+
+Each intent has its own set of the tokens, from its own scale, listed in
+`tokens.css`. In dark mode, its `bg-base` stays the neutral page color, so an invalid field
+doesn't glow.
 
 Components that show a status take the class from an `intent` prop, and an invalid field turns to
 `error` by itself. What's inside follows: the buttons in an invalid field are red too.
@@ -99,7 +104,7 @@ the background they sit on without knowing which one it is. `ScrollArea` fades i
 
 ## Light and dark
 
-Every value in the default theme is a `light-dark()` pair, which follows `color-scheme`. Set
+Every token is a `light-dark()` pair of steps, which follows `color-scheme`. Set
 `color-scheme: light dark` to follow the system, or pin it from your own toggle as
 [Installation](/docs/installation#light--dark-mode) shows.
 
@@ -110,50 +115,38 @@ none), then the token. This gives destructive buttons a brighter red:
 
 ```css title="global.css"
 :root {
-  --theme-error-bg-primary: var(--red-9);
-  --theme-error-bg-primary-hover: var(--red-10);
+  --theme-error-bg-primary: var(--red-600);
+  --theme-error-bg-primary-hover: var(--red-700);
+  --theme-error-text-accent: var(--red-50);
 }
 ```
 
+A token set to one step is the same in both modes. Use `light-dark()` to give each mode its own.
+
 The colors to choose from are the theme's scales: `neutral`, `red`, `yellow`, `green` and `blue`.
-Each has steps `--neutral-1`, the faintest, to `--neutral-12`, the strongest, and the same colors
-as translucent values, `--neutral-a1` to `--neutral-a12`.
+Each has Tailwind's steps, from `--neutral-50`, the faintest, to `--neutral-950`, the strongest.
 
 ## Injecting your own scales
 
-To recolor everything at once, replace a scale. This swaps the neutrals for olive:
+To recolor everything at once, replace a scale. This swaps the neutrals for Tailwind's zinc:
 
 ```css title="theme.css"
 :root {
-  --neutral-1: light-dark(#fcfdfc, #111210);
-  --neutral-2: light-dark(#f8faf8, #181917);
-  --neutral-3: light-dark(#eff1ef, #212220);
-  --neutral-4: light-dark(#e7e9e7, #282a27);
-  --neutral-5: light-dark(#dfe2df, #2f312e);
-  --neutral-6: light-dark(#d7dad7, #383a36);
-  --neutral-7: light-dark(#cccfcc, #454843);
-  --neutral-8: light-dark(#b9bcb8, #5c625b);
-  --neutral-9: light-dark(#898e87, #687066);
-  --neutral-10: light-dark(#7f847d, #767d74);
-  --neutral-11: light-dark(#60655f, #afb5ad);
-  --neutral-12: light-dark(#1d211c, #eceeec);
-
-  --neutral-a1: light-dark(#00550003, #00000000);
-  --neutral-a2: light-dark(#00490007, #f1f2f008);
-  --neutral-a3: light-dark(#00200010, #f4f5f312);
-  --neutral-a4: light-dark(#00160018, #f3fef21a);
-  --neutral-a5: light-dark(#00180020, #f2fbf122);
-  --neutral-a6: light-dark(#00140028, #f4faed2c);
-  --neutral-a7: light-dark(#000f0033, #f2fced3b);
-  --neutral-a8: light-dark(#040f0047, #edfdeb57);
-  --neutral-a9: light-dark(#050f0078, #ebfde766);
-  --neutral-a10: light-dark(#040e0082, #f0fdec74);
-  --neutral-a11: light-dark(#020a00a0, #f6fef4b0);
-  --neutral-a12: light-dark(#010600e3, #fdfffded);
+  --neutral-50: oklch(98.5% 0 0);
+  --neutral-100: oklch(96.7% 0.001 286.375);
+  --neutral-200: oklch(92% 0.004 286.32);
+  --neutral-300: oklch(87.1% 0.006 286.286);
+  --neutral-400: oklch(70.5% 0.015 286.067);
+  --neutral-500: oklch(55.2% 0.016 285.938);
+  --neutral-600: oklch(44.2% 0.017 285.786);
+  --neutral-700: oklch(37% 0.013 285.805);
+  --neutral-800: oklch(27.4% 0.006 286.033);
+  --neutral-900: oklch(21% 0.006 285.885);
+  --neutral-950: oklch(14.1% 0.005 285.823);
 }
 ```
 
 Every default token reads `--neutral-*`, so that one scale recolors the whole library.
 
 To replace the default theme, skip its import and set everything it does: the scales,
-`--black-a4` for a modal's backdrop, and `--shadow-color`.
+`--overlay-color` for a modal's backdrop, and `--shadow-color`.

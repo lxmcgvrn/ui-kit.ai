@@ -116,8 +116,8 @@ review: update the baseline and commit it.
 import that should be a `dependency` resolves fine even if it is only a `devDependency`. A real
 install from the tarball has no such safety net.
 
-The default theme, `packages/components/src/theme/theme.gen.css`, is generated from Radix Colors
-and is not checked in. Turborepo's `gen` task runs before anything that needs it.
+The default theme, `packages/components/src/theme/theme.gen.css`, is generated from Tailwind's
+palette and is not checked in. Turborepo's `gen` task runs before anything that needs it.
 
 ### Visual tests
 

@@ -224,7 +224,7 @@ DialogModalOverlay.displayName = 'DialogModalOverlay'
 const modalOverlayStyles = tv({
   base: [
     'fixed inset-0 z-50 flex h-dvh w-dvw items-center justify-center text-center',
-    'bg-(--black-a4)',
+    'bg-(--overlay-color)',
     // transition
     'ease-out-expo transition-colors duration-750',
     'entering:bg-transparent',
