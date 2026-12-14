@@ -1,11 +1,11 @@
 import {
     Cell,
     Column,
-    ResizableTableContainer,
     Row,
     Table,
     TableBody,
     TableHeader,
+    TableScrollArea,
 } from '@ui-kit.ai/components'
 
 import { DemoContainer } from './demo-container'
@@ -13,7 +13,7 @@ import { DemoContainer } from './demo-container'
 export function DemoTable() {
     return (
         <DemoContainer>
-            <ResizableTableContainer>
+            <TableScrollArea>
                 <Table
                     aria-label='Stocks table'
                     selectionMode='single'
@@ -49,7 +49,7 @@ export function DemoTable() {
                         </Row>
                     </TableBody>
                 </Table>
-            </ResizableTableContainer>
+            </TableScrollArea>
         </DemoContainer>
     )
 }

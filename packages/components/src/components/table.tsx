@@ -1,25 +1,26 @@
 import type {
+    CellProps as AriaCellProps,
     ColumnProps as AriaColumnProps,
+    ResizableTableContainerProps as AriaResizableTableContainerProps,
     RowProps as AriaRowProps,
     TableBodyProps as AriaTableBodyProps,
     TableHeaderProps as AriaTableHeaderProps,
     TableProps as AriaTableProps,
-    CellProps,
-    ResizableTableContainerProps,
     SortDirection,
 } from 'react-aria-components'
 
 import { ArrowUpDown as IconArrowsUpDown, ArrowUp as IconArrowUp } from 'lucide-react'
+import { useCallback } from 'react'
 import {
     Button as AriaButton,
     Cell as AriaCell,
     Column as AriaColumn,
+    ColumnResizer as AriaColumnResizer,
+    ResizableTableContainer as AriaResizableTableContainer,
     Row as AriaRow,
     Table as AriaTable,
-    ResizableTableContainer as AriaTableContainer,
     TableHeader as AriaTableHeader,
     Collection,
-    // ColumnResizer,
     Group,
     TableBody as RACTableBody,
     useTableOptions,
@@ -27,7 +28,9 @@ import {
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
+import { useScrollAreaInset } from '../hooks/use-scroll-area'
 import { CheckboxButton, CheckboxField } from './checkbox'
+import { ScrollArea, type ScrollAreaProps } from './scroll-area'
 import { Skeleton } from './skeleton'
 
 const getRandomNumber = (min: number = 0, max: number = 100): number => {
@@ -36,6 +39,7 @@ const getRandomNumber = (min: number = 0, max: number = 100): number => {
 
 const columnWrapperStyles = tv({
     base: [
+        'group/column relative',
         'border-default border-b',
         '[&:focus-within]:z-20 [&:hover]:z-20',
         'text-lo-contrast hover:text-hi-contrast',
@@ -117,25 +121,31 @@ const cellSkeletonStyles = tv({
     },
 })
 
-// const resizerStyles = tv({
-//     base: [
-//         `bg-mid-contrast resizing:w-[2px] resizing:bg-primary-hover resizing:pl-[7px]
-//     forced-colors:resizing:bg-[Highlight] box-content h-5 w-px translate-x-[8px] cursor-col-resize
-//     rounded bg-clip-content px-[8px] py-1 -outline-offset-2 forced-colors:bg-[ButtonBorder]`,
-//     ],
-//     extend: focusRing,
-// })
+const resizerStyles = tv({
+    base: [
+        // A wide hit area around a small bar on the column's edge.
+        'absolute inset-y-0 end-0 flex w-3 touch-none items-center justify-end',
+        'resizable-left:cursor-w-resize resizable-right:cursor-e-resize cursor-col-resize',
+        // React Aria marks hover on sortable columns only, so use native hover.
+        'opacity-0 transition-opacity group-[:hover]/column:opacity-100',
+        'resizing:opacity-100 focus-visible:opacity-100',
+        'after:h-4 after:w-0.5 after:rounded-sm after:bg-(--theme-default-border-default)',
+        'after:transition-colors',
+        'hover:after:bg-primary focus-visible:after:bg-primary resizing:after:bg-primary',
+    ],
+})
 
-export function Cell({
-    alignment,
-    children,
-    className,
-    showSkeleton,
-    ...props
-}: CellProps & {
+export interface CellProps extends AriaCellProps {
+    /** Content alignment; match the column it belongs to. */
     alignment?: 'center' | 'end' | 'start'
+    /** Shows a skeleton in place of the children while data loads. */
     showSkeleton?: boolean
-}) {
+}
+
+/**
+ * A cell in a table row.
+ */
+export function Cell({ alignment, children, className, showSkeleton, ...props }: CellProps) {
     return (
         <AriaCell
             {...props}
@@ -163,15 +173,25 @@ export function Cell({
 }
 Cell.displayName = 'Cell'
 
+export interface ColumnProps extends AriaColumnProps {
+    /** Content alignment of the column header. */
+    alignment?: 'center' | 'end' | 'start'
+    /** Shows a resize handle on the column's trailing edge. */
+    allowsResizing?: boolean
+}
+
+/**
+ * A column header, with sort and resize controls when the table has them.
+ * Resizing needs the table inside a `TableScrollArea`.
+ */
 export function Column({
     alignment,
+    allowsResizing = false,
     children,
     className,
     textValue,
     ...props
-}: AriaColumnProps & {
-    alignment?: 'center' | 'end' | 'start'
-}) {
+}: ColumnProps) {
     return (
         <AriaColumn
             {...props}
@@ -203,7 +223,7 @@ export function Column({
                         ) : null}
                     </Group>
 
-                    {/* {props.width != null && <ColumnResizer className={resizerStyles()} />} */}
+                    {allowsResizing ? <AriaColumnResizer className={resizerStyles()} /> : null}
                 </div>
             )}
         </AriaColumn>
@@ -229,28 +249,54 @@ function ColumnSortControl({ sortDirection }: { sortDirection: SortDirection | u
 }
 ColumnSortControl.displayName = 'ColumnSortControl'
 
-export function ResizableTableContainer(props: ResizableTableContainerProps) {
+export interface TableScrollAreaProps
+    extends Omit<ScrollAreaProps, 'onResize'>,
+        Pick<AriaResizableTableContainerProps, 'onResize' | 'onResizeEnd' | 'onResizeStart'> {}
+
+/**
+ * Scrolls a table in both directions and lets its columns resize. Size it
+ * with `className` or `style`; shims and scrollbar start below a sticky header.
+ */
+export function TableScrollArea({
+    className,
+    onResize,
+    onResizeEnd,
+    onResizeStart,
+    orientation = 'both',
+    style,
+    ...props
+}: TableScrollAreaProps) {
     return (
-        <AriaTableContainer
-            {...props}
-            className={twMerge(
-                'relative',
-                'w-full',
-                'scrollbar-thin overflow-auto',
-                props.className
-            )}
-        />
+        <AriaResizableTableContainer
+            className={twMerge('relative w-full', className)}
+            onResize={onResize}
+            onResizeEnd={onResizeEnd}
+            onResizeStart={onResizeStart}
+            style={style}
+        >
+            {/* React Aria sizes the columns from the nearest scrolling ancestor: this. */}
+            <ScrollArea
+                {...props}
+                className='h-full max-h-[inherit]'
+                orientation={orientation}
+            />
+        </AriaResizableTableContainer>
     )
 }
-ResizableTableContainer.displayName = 'ResizableTableContainer'
+TableScrollArea.displayName = 'TableScrollArea'
 
+export type RowProps<TColumn extends object = object> = AriaRowProps<TColumn>
+
+/**
+ * A table row; adds drag and selection cells when the table has them.
+ */
 export function Row<TColumn extends object>({
     children,
     className,
     columns,
     id,
     ...props
-}: AriaRowProps<TColumn>) {
+}: RowProps<TColumn>) {
     const { allowsDragging, selectionBehavior } = useTableOptions()
 
     return (
@@ -286,18 +332,28 @@ export function Row<TColumn extends object>({
 }
 Row.displayName = 'Row'
 
+export interface TableProps extends AriaTableProps {
+    /** Marks the table as loading, for assistive technology. */
+    'aria-busy'?: boolean
+    /** Removes the padding at the table's outer edges. */
+    isCompact?: boolean
+}
+
 /**
  * A table displays data in rows and columns and enables a user to navigate its
  * contents via directional navigation keys, and optionally supports row
  * selection and sorting.
  */
-export function Table({
-    className,
-    isCompact,
-    ...props
-}: AriaTableProps & {
-    isCompact?: boolean
-}) {
+export function Table({ 'aria-busy': isBusy, className, isCompact, ...props }: TableProps) {
+    // React Aria drops `aria-busy`, so it goes on the element directly.
+    const setBusy = useCallback(
+        (table: HTMLElement | null) => {
+            if (isBusy === true) table?.setAttribute('aria-busy', 'true')
+            else table?.removeAttribute('aria-busy')
+        },
+        [isBusy]
+    )
+
     return (
         <AriaTable
             {...props}
@@ -308,21 +364,51 @@ export function Table({
                 )
             }
             data-compact={isCompact}
+            ref={setBusy}
         />
     )
 }
 Table.displayName = 'Table'
 
-export function TableBody<T extends object>(props: AriaTableBodyProps<T>) {
+export type TableBodyProps<T extends object = object> = AriaTableBodyProps<T>
+
+/**
+ * Holds the rows; pass `renderEmptyState` for when there are none.
+ */
+export function TableBody<T extends object>(props: TableBodyProps<T>) {
     return <RACTableBody<T> {...props} />
 }
 TableBody.displayName = 'TableBody'
 
-export function TableHeader<TColumn extends object>({ ...props }: AriaTableHeaderProps<TColumn>) {
+export interface TableHeaderProps<TColumn extends object = object>
+    extends AriaTableHeaderProps<TColumn> {
+    /** Pins the header to the top of its `TableScrollArea`. */
+    isSticky?: boolean
+}
+
+/**
+ * Holds the columns; adds drag and selection columns when the table has them.
+ */
+export function TableHeader<TColumn extends object>({
+    className,
+    isSticky = false,
+    ...props
+}: TableHeaderProps<TColumn>) {
     const { allowsDragging, selectionBehavior, selectionMode } = useTableOptions()
+    const insetRef = useScrollAreaInset(isSticky)
 
     return (
-        <AriaTableHeader {...props}>
+        <AriaTableHeader
+            {...props}
+            className={(rp) =>
+                twMerge(
+                    // Paints the scroll area's surface, so rows pass under it.
+                    isSticky ? 'sticky top-0 z-10 bg-(--scroll-area-bg)' : null,
+                    typeof className === 'function' ? className(rp) : className
+                )
+            }
+            ref={insetRef}
+        >
             {allowsDragging && (
                 <Column
                     alignment='center'

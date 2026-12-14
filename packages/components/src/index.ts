@@ -80,12 +80,19 @@ export { Select, SelectButton } from './components/select'
 export { Skeleton } from './components/skeleton'
 export {
     Cell,
+    type CellProps,
     Column,
-    ResizableTableContainer,
+    type ColumnProps,
     Row,
+    type RowProps,
     Table,
     TableBody,
+    type TableBodyProps,
     TableHeader,
+    type TableHeaderProps,
+    type TableProps,
+    TableScrollArea,
+    type TableScrollAreaProps,
 } from './components/table'
 export { Tab, TabList, TabPanel, Tabs } from './components/tabs'
 export {
