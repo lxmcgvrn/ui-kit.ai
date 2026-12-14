@@ -2,5 +2,4 @@
 .turbo
 node_modules
 out
-vite.config.mjs.timestamp-*.mjs
 CHANGELOG.md
