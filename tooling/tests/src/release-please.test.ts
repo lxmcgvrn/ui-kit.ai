@@ -7,26 +7,21 @@ import releasePleaseManifest from '../../../release-please-manifest.json' assert
 
 describe('Release Please Configuration', () => {
     const PATH_TO_ROOT = path.join(import.meta.dirname, '../../..')
-    const PACKAGES_DIR = path.join(PATH_TO_ROOT, 'packages')
-    const EXCLUDED_DIRECTORIES = ['node_modules', '.next', 'dist', '.turbo']
+    const WORKSPACE_DIRS = ['apps', 'packages', 'tooling']
 
-    // Read the release-please config and manifest files
-
-    // Get all package directories
-    function getPackageDirectories(dir: string): string[] {
+    // A workspace package is a folder with a package.json, as pnpm sees it.
+    function getPackageDirectories(workspaceDir: string): string[] {
         return fs
-            .readdirSync(dir, { withFileTypes: true })
+            .readdirSync(path.join(PATH_TO_ROOT, workspaceDir), { withFileTypes: true })
             .filter((dirent) => dirent.isDirectory())
-            .filter((dirent) => !EXCLUDED_DIRECTORIES.includes(dirent.name))
-            .map((dirent) => dirent.name)
+            .map((dirent) => `${workspaceDir}/${dirent.name}`)
+            .filter((dir) => fs.existsSync(path.join(PATH_TO_ROOT, dir, 'package.json')))
     }
 
-    const packageDirectories = getPackageDirectories(PACKAGES_DIR)
+    const packageDirectories = WORKSPACE_DIRS.flatMap(getPackageDirectories)
 
     test('All packages should be included in release-please-config.json', () => {
-        const configPackages = Object.keys(releasePleaseConfig.packages).map((key) =>
-            key.replace('packages/', '')
-        )
+        const configPackages = Object.keys(releasePleaseConfig.packages)
 
         packageDirectories.forEach((packageDir) => {
             expect(
@@ -37,9 +32,7 @@ describe('Release Please Configuration', () => {
     })
 
     test('All packages should be included in release-please-manifest.json', () => {
-        const manifestPackages = Object.keys(releasePleaseManifest).map((key) =>
-            key.replace('packages/', '')
-        )
+        const manifestPackages = Object.keys(releasePleaseManifest)
 
         packageDirectories.forEach((packageDir) => {
             expect(
@@ -51,11 +44,9 @@ describe('Release Please Configuration', () => {
 
     test('All packages in config should have the same configuration', () => {
         for (const [packagePath, config] of Object.entries(releasePleaseConfig.packages)) {
-            const packageName = packagePath.replace('packages/', '')
-
             expect(
                 config['always-update'],
-                `Package "${packageName}" should have "always-update" set to true in release-please-config.json`
+                `Package "${packagePath}" should have "always-update" set to true in release-please-config.json`
             ).toBe(true)
         }
     })
@@ -70,29 +61,25 @@ describe('Release Please Configuration', () => {
     })
 
     test('No extra packages in release-please-config.json', () => {
-        const configPackages = Object.keys(releasePleaseConfig.packages).map((key) =>
-            key.replace('packages/', '')
-        )
+        const configPackages = Object.keys(releasePleaseConfig.packages)
 
         configPackages.forEach((configPackage) => {
             if (configPackage === '.') return
             expect(
                 packageDirectories.includes(configPackage),
-                `Package "${configPackage}" in release-please-config.json doesn't exist in packages directory`
+                `Package "${configPackage}" in release-please-config.json doesn't exist in the workspace`
             ).toBe(true)
         })
     })
 
     test('No extra packages in release-please-manifest.json', () => {
-        const manifestPackages = Object.keys(releasePleaseManifest).map((key) =>
-            key.replace('packages/', '')
-        )
+        const manifestPackages = Object.keys(releasePleaseManifest)
 
         manifestPackages.forEach((manifestPackage) => {
             if (manifestPackage === '.') return
             expect(
                 packageDirectories.includes(manifestPackage),
-                `Package "${manifestPackage}" in release-please-manifest.json doesn't exist in packages directory`
+                `Package "${manifestPackage}" in release-please-manifest.json doesn't exist in the workspace`
             ).toBe(true)
         })
     })
@@ -111,7 +98,7 @@ describe('Release Please Configuration', () => {
                     `Root package's component name should be "ui-kit.ai-monorepo"`
                 ).toBe('ui-kit.ai-monorepo')
             } else {
-                const expectedName = `@ui-kit.ai/${packagePath.replace('packages/', '')}`
+                const expectedName = `@ui-kit.ai/${path.basename(packagePath)}`
                 expect(
                     componentName,
                     `Component name for "${packagePath}" should be "${expectedName}"`

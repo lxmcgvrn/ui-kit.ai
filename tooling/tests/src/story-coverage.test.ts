@@ -3,8 +3,8 @@ import path from 'path'
 import { describe, expect, it } from 'vitest'
 
 describe('Story coverage', () => {
-    const componentsDir = path.resolve(__dirname, '../../components/src/components')
-    const storiesDir = path.resolve(__dirname, '../../storybook/src/stories')
+    const componentsDir = path.resolve(__dirname, '../../../packages/components/src/components')
+    const storiesDir = path.resolve(__dirname, '../../../packages/storybook/src/stories')
 
     // Get all component files
     const componentFiles = fs

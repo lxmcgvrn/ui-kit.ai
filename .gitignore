@@ -3,7 +3,7 @@
 .turbo
 **/*/dist
 node_modules
-packages/docs/out
+apps/docs/out
 packages/mcp-server/resources
 tsconfig.tsbuildinfo
 vite.config.mjs.timestamp-*
