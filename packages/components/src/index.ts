@@ -70,6 +70,7 @@ export {
 export { Form } from './components/form'
 export { FormCheckboxGroup } from './components/form-checkbox-group'
 export { FormComboBox } from './components/form-combo-box'
+export { FormNumberField } from './components/form-number-field'
 export { FormResetOnSubmit } from './components/form-reset-on-submit'
 export { FormSelect } from './components/form-select'
 export { FormSubmitButton } from './components/form-submit-button'
