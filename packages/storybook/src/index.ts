@@ -6,6 +6,7 @@
 import { composeStories as storybookComposeStories } from '@storybook/react'
 
 import * as AlertStories from './stories/alert.stories'
+import * as AnimatedTextStories from './stories/animated-text.stories'
 import * as AvatarStories from './stories/avatar.stories'
 import * as BreadcrumbsStories from './stories/breadcrumbs.stories'
 import * as ButtonStories from './stories/button.stories'
@@ -65,6 +66,7 @@ const compose = (
 type Composed = ReturnType<typeof compose>
 
 export const Alert: Composed = compose(AlertStories)
+export const AnimatedText: Composed = compose(AnimatedTextStories)
 export const Avatar: Composed = compose(AvatarStories)
 export const Breadcrumbs: Composed = compose(BreadcrumbsStories)
 export const Button: Composed = compose(ButtonStories)
