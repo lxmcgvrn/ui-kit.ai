@@ -48,6 +48,14 @@ export {
     DialogTrigger,
 } from './components/dialog'
 export { Disclosure, DisclosureButton, DisclosurePanel } from './components/disclosure'
+export {
+    Drawer,
+    DrawerCloseButton,
+    DrawerContent,
+    DrawerFooter,
+    DrawerHeader,
+    DrawerTitle,
+} from './components/drawer'
 export { EmptyState } from './components/empty-state'
 export { FadeTruncate } from './components/fade-truncate'
 export { FieldButton } from './components/field-button'
