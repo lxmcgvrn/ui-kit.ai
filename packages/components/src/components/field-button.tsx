@@ -6,11 +6,13 @@ import { Button } from './button'
 
 /**
  * A field button can used inside a group component
- * to add additional functionality to a field.
+ * to add additional functionality to a field. It is left out of the tab order
+ * unless `excludeFromTabOrder` is `false`.
  */
 export function FieldButton({
+    excludeFromTabOrder = true,
     ...props
-}: Omit<ComponentProps<typeof Button>, 'excludeFromTabOrder' | 'isIcon' | 'variant'>) {
+}: Omit<ComponentProps<typeof Button>, 'isIcon' | 'variant'>) {
     return (
         <Button
             isIcon
@@ -27,7 +29,7 @@ export function FieldButton({
                     typeof props.className === 'function' ? props.className(rp) : props.className
                 )
             }
-            excludeFromTabOrder
+            excludeFromTabOrder={excludeFromTabOrder}
         />
     )
 }

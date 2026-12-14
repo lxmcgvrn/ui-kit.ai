@@ -22,6 +22,7 @@ import * as ColorSliderStories from './stories/color-slider.stories'
 import * as ColorSwatchStories from './stories/color-swatch.stories'
 import * as ComboBoxStories from './stories/combo-box.stories'
 import * as DateInputStories from './stories/date-input.stories'
+import * as DateRangePickerStories from './stories/date-range-picker.stories'
 import * as DescriptionStories from './stories/description.stories'
 import * as DialogStories from './stories/dialog.stories'
 import * as DisclosureStories from './stories/disclosure.stories'
@@ -93,6 +94,7 @@ export const ColorSlider: Composed = compose(ColorSliderStories)
 export const ColorSwatch: Composed = compose(ColorSwatchStories)
 export const ComboBox: Composed = compose(ComboBoxStories)
 export const DateInput: Composed = compose(DateInputStories)
+export const DateRangePicker: Composed = compose(DateRangePickerStories)
 export const Description: Composed = compose(DescriptionStories)
 export const Dialog: Composed = compose(DialogStories)
 export const Disclosure: Composed = compose(DisclosureStories)
