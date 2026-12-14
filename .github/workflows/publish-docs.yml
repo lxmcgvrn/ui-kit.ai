@@ -45,6 +45,6 @@ jobs:
                   apiToken: ${{ secrets.CF_PAGES_TOKEN }}
                   accountId: ${{ secrets.CF_ACCOUNT_ID }}
                   projectName: 'ui-kit-ai'
-                  directory: 'packages/docs/out'
+                  directory: 'apps/docs/out'
                   branch: 'main'
                   gitHubToken: ${{ secrets.GITHUB_TOKEN }}

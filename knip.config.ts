@@ -7,7 +7,7 @@ const config: KnipConfig = {
             entry: "scripts/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx}",
             project: "scripts/**/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx}",
         },
-        "packages/*": {
+        "{apps,packages,tooling}/*": {
             entry: [
                 ".prettierrc.{js,cjs,mjs,ts}",
                 "eslint.config.{js,cjs,mjs,ts}",

@@ -6,25 +6,25 @@ This project is a [pnpm workspaces](https://pnpm.io/workspaces) monorepo managed
 
 ## Monorepo Structure
 
+- `apps/docs` - Documentation site (auto-generated)
 - `packages/components` - Core UI components
-- `packages/docs` - Documentation site (auto-generated)
 - `packages/eslint` - ESLint configuration
 - `packages/mcp-server` - Model Context Protocol server
 - `packages/metadata` - Component metadata
 - `packages/mocks` - Mock data and services
 - `packages/prettier` - Prettier configuration
 - `packages/storybook` - Component development and testing
-- `packages/tests` - Test utilities
 - `packages/theme` - Design tokens and theming
 - `packages/tsconfig` - TypeScript configuration
 - `packages/vite` - Vite configuration
 - `packages/vitest` - Vitest configuration
+- `tooling/tests` - Repo-wide checks
 
 ## Development Workflow
 
 - Most changes should be made in `packages/components`
 - Validate and test your changes with `packages/storybook`
-- The documentation site (`packages/docs`) is primarily auto-generated from Storybook and rarely requires manual updates
+- The documentation site (`apps/docs`) is primarily auto-generated from Storybook and rarely requires manual updates
 
 ## Commits and Releases
 

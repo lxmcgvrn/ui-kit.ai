@@ -64,7 +64,7 @@
             "always-update": true,
             "component": "@ui-kit.ai/components"
         },
-        "packages/docs": {
+        "apps/docs": {
             "always-update": true,
             "component": "@ui-kit.ai/docs"
         },
@@ -92,7 +92,7 @@
             "always-update": true,
             "component": "@ui-kit.ai/storybook"
         },
-        "packages/tests": {
+        "tooling/tests": {
             "always-update": true,
             "component": "@ui-kit.ai/tests"
         },
