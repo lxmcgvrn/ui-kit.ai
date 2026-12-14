@@ -1,9 +1,9 @@
+import type { ForwardedRef, HTMLProps } from 'react'
 import type {
     ButtonProps as RACButtonProps,
     LinkProps as RACLinkProps,
 } from 'react-aria-components'
 
-import { type ForwardedRef, type HTMLProps } from 'react'
 import { Button as RACButton, Link as RACLink } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
@@ -12,7 +12,31 @@ import type { Intent } from '../types/intent'
 
 import { renderSlot, Slot, type SlotNode } from '../types/slotted-node'
 
-type TagProps = {
+/**
+ * Props for a `TagButton`.
+ */
+export type TagButtonProps = RACButtonProps &
+    TagCommonProps & {
+        ref?: ForwardedRef<HTMLButtonElement>
+    }
+
+/**
+ * Props for a `TagLink`.
+ */
+export type TagLinkProps = RACLinkProps &
+    TagCommonProps & {
+        ref?: ForwardedRef<HTMLAnchorElement>
+    }
+
+/**
+ * Props for a `Tag`.
+ */
+export type TagProps = Omit<HTMLProps<HTMLDivElement>, 'size'> &
+    TagCommonProps & {
+        ref?: ForwardedRef<HTMLDivElement>
+    }
+
+type TagCommonProps = {
     /**
      * Convey semantic meaning with color.
      */
@@ -21,6 +45,12 @@ type TagProps = {
      * Adds an optional dashed border to the tag.
      */
     isDashed?: boolean
+    /**
+     * - **`sm`**: Compact, for dense rows such as table cells.
+     * - **`md`**: The default.
+     * - **`lg`**: Matches the height of a `Button` or field, to sit beside one.
+     */
+    size?: TagSize
     /**
      * A decorative node (e.g. an icon) to render on the left side of the
      * Tag. When a node is passed, the padding on the corresponding side is
@@ -40,32 +70,47 @@ type TagProps = {
     variant?: Variant
 }
 
+type TagSize = 'lg' | 'md' | 'sm'
+
 type Variant = 'default' | 'solid'
 
 const tagStyles = tv({
     base: [
-        'h-6 min-w-6',
-        'text-center text-sm font-medium',
-        // 'shadow-xs',
-        'inline-flex shrink-0 items-center justify-center gap-1.5',
+        'text-center font-medium',
+        'inline-flex shrink-0 items-center justify-center',
         'rounded-full border',
         '[&_svg]:size-3 [&_svg]:shrink-0',
-        // padding
-        'px-3 py-1.5',
-        '[&:has([data-slot=slot-left])]:pl-1.5',
-        '[&:has([data-slot=slot-right])]:pr-1.5',
         // interactivity
         '[&:is(a,button)]:hover:bg-[--bg-hover]',
         '[&:is(a,button)]:pressed:bg-[--bg-pressed]',
     ],
     defaultVariants: {
         isDashed: false,
+        size: 'md',
         variant: 'default',
     },
     variants: {
         isDashed: {
             false: 'border-solid',
             true: 'border-dashed',
+        },
+        // A slot icon sits as far in from the side as from the top.
+        size: {
+            lg: [
+                'h-ui-element min-w-(--height-ui-element) gap-1.5 px-3 text-sm',
+                '[&:has([data-slot=slot-left])]:pl-2.5',
+                '[&:has([data-slot=slot-right])]:pr-2.5',
+            ],
+            md: [
+                'h-6 min-w-6 gap-1.5 px-3 text-sm',
+                '[&:has([data-slot=slot-left])]:pl-1.5',
+                '[&:has([data-slot=slot-right])]:pr-1.5',
+            ],
+            sm: [
+                'h-5 min-w-5 gap-1 px-2 text-xs',
+                '[&:has([data-slot=slot-left])]:pl-1',
+                '[&:has([data-slot=slot-right])]:pr-1',
+            ],
         },
         variant: {
             default: [
@@ -92,20 +137,19 @@ export function Tag({
     intent,
     isDashed,
     ref,
+    size,
     slotLeft,
     slotRight,
     variant,
     ...props
-}: HTMLProps<HTMLDivElement> &
-    TagProps & {
-        ref?: ForwardedRef<HTMLDivElement>
-    }) {
+}: TagProps) {
     return (
         <div
             {...props}
             className={twMerge(
                 tagStyles({
                     isDashed,
+                    size,
                     variant,
                 }),
                 className,
@@ -136,14 +180,12 @@ export function TagButton({
     intent,
     isDashed,
     ref,
+    size,
     slotLeft,
     slotRight,
     variant,
     ...props
-}: RACButtonProps &
-    TagProps & {
-        ref?: ForwardedRef<HTMLButtonElement>
-    }) {
+}: TagButtonProps) {
     return (
         <RACButton
             {...props}
@@ -151,6 +193,7 @@ export function TagButton({
                 twMerge(
                     tagStyles({
                         isDashed,
+                        size,
                         variant,
                     }),
                     intent,
@@ -186,14 +229,12 @@ export const TagLink = ({
     intent,
     isDashed,
     ref,
+    size,
     slotLeft,
     slotRight,
     variant,
     ...props
-}: RACLinkProps &
-    TagProps & {
-        ref?: ForwardedRef<HTMLAnchorElement>
-    }) => {
+}: TagLinkProps) => {
     return (
         <RACLink
             {...props}
@@ -201,6 +242,7 @@ export const TagLink = ({
                 twMerge(
                     tagStyles({
                         isDashed,
+                        size,
                         variant,
                     }),
                     intent,

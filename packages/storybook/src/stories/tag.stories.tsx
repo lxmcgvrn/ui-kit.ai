@@ -13,6 +13,8 @@ const INTENTS = [undefined, 'success', 'warning', 'error'] as const satisfies (
     | undefined
 )[]
 
+const SIZES = ['sm', 'md', 'lg'] as const satisfies ComponentProps<typeof Tag>['size'][]
+
 function TagButtonTemplate({ children, ...args }: ComponentProps<typeof TagButtonComponent>) {
     return (
         <div className='grid grid-cols-4 gap-4'>
@@ -64,6 +66,23 @@ function TagLinkTemplate({ children, ...args }: ComponentProps<typeof TagLinkCom
                 >
                     {children ?? intent ?? 'default'}
                 </TagLinkComponent>
+            ))}
+        </div>
+    )
+}
+
+function TagSizesTemplate(args: ComponentProps<typeof Tag>) {
+    return (
+        <div className='flex items-center gap-4'>
+            {SIZES.map((size) => (
+                <Tag
+                    key={size}
+                    {...args}
+                    size={size}
+                    slotLeft={<CircleDot />}
+                >
+                    {size}
+                </Tag>
             ))}
         </div>
     )
@@ -126,6 +145,12 @@ export const SlotRight: Story = {
     parameters: {
         displayName: 'Slot (right)',
     },
+}
+export const Sizes: Story = {
+    parameters: {
+        displayName: 'Sizes',
+    },
+    render: TagSizesTemplate,
 }
 export const TagButton: Story = {
     parameters: {
