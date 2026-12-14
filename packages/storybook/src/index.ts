@@ -33,6 +33,7 @@ import * as FieldGroupStories from './stories/field-group.stories'
 import * as FilterMenuStories from './stories/filter-menu.stories'
 import * as FormCheckboxGroupStories from './stories/form-checkbox-group.stories'
 import * as FormComboBoxStories from './stories/form-combo-box.stories'
+import * as FormNumberFieldStories from './stories/form-number-field.stories'
 import * as FormResetOnSubmitStories from './stories/form-reset-on-submit.stories'
 import * as FormSelectStories from './stories/form-select.stories'
 import * as FormSubmitButtonStories from './stories/form-submit-button.stories'
@@ -101,6 +102,7 @@ export const FieldGroup: Composed = compose(FieldGroupStories)
 export const FilterMenu: Composed = compose(FilterMenuStories)
 export const FormCheckboxGroup: Composed = compose(FormCheckboxGroupStories)
 export const FormComboBox: Composed = compose(FormComboBoxStories)
+export const FormNumberField: Composed = compose(FormNumberFieldStories)
 export const FormResetOnSubmit: Composed = compose(FormResetOnSubmitStories)
 export const FormSelect: Composed = compose(FormSelectStories)
 export const FormSubmitButton: Composed = compose(FormSubmitButtonStories)
