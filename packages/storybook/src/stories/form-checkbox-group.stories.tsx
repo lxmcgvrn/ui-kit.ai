@@ -1,7 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import type { ComponentProps } from 'react'
 
-import { Checkbox, Description, Form, FormCheckboxGroup, Label } from '@ui-kit.ai/components'
+import {
+    CheckboxButton,
+    CheckboxField,
+    Description,
+    Form,
+    FormCheckboxGroup,
+    Label,
+} from '@ui-kit.ai/components'
 
 import * as DescriptionStories from './description.stories'
 import * as LabelStories from './label.stories'
@@ -11,16 +18,14 @@ function Template(props: ComponentProps<typeof FormCheckboxGroup>) {
         <Form onSubmit={() => {}}>
             <FormCheckboxGroup {...props}>
                 <Label {...LabelStories.Default.args} />
-                <Checkbox
-                    description='Optional description'
-                    label='Item A'
-                    value='item-a'
-                />
-                <Checkbox
-                    description='Optional description'
-                    label='Item B'
-                    value='item-b'
-                />
+                <CheckboxField value='item-a'>
+                    <CheckboxButton>Item A</CheckboxButton>
+                    <Description>Optional description</Description>
+                </CheckboxField>
+                <CheckboxField value='item-b'>
+                    <CheckboxButton>Item B</CheckboxButton>
+                    <Description>Optional description</Description>
+                </CheckboxField>
                 <Description {...DescriptionStories.Default.args} />
             </FormCheckboxGroup>
         </Form>

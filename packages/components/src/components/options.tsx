@@ -1,4 +1,8 @@
-import type { HeadingProps } from 'react-aria-components'
+import type {
+    ListBoxItemProps as AriaListBoxItemProps,
+    MenuItemProps as AriaMenuItemProps,
+    HeaderProps,
+} from 'react-aria-components'
 
 import { Check as IconCheck } from 'lucide-react'
 import {
@@ -7,6 +11,7 @@ import {
     MenuItem as AriaMenuItem,
     MenuSection as AriaMenuSection,
     Collection,
+    composeRenderProps,
     Header,
 } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
@@ -87,62 +92,65 @@ function OptionsItem<TType extends OptionType>({
     showCheckmarkOnSelected,
     type,
     ...props
-}: OptionsSchema<TType> & {
+}: OptionsItemSchema<TType> & {
     showCheckmarkOnSelected?: boolean
     type: TType
 }) {
-    const Component = type === 'listbox' ? AriaListBoxItem : AriaMenuItem
-
-    return (
-        <Component
-            {...props}
-            aria-label={props.textValue}
-            className={(renderProps) =>
-                twMerge(
-                    optionStyle(),
-                    intent,
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className
-                )
-            }
-        >
-            {({ isSelected }) => (
-                <>
-                    {props.icon != null ? (
-                        <div
-                            className={twMerge(
-                                'flex items-center justify-center',
-                                'text-lo-contrast',
-                                'pointer-events-none',
-                                'size-4 [&_svg]:size-3 [&_svg]:shrink-0'
-                            )}
-                        >
-                            {props.icon}
-                        </div>
-                    ) : null}
-                    <div className='flex-1 truncate'>
-                        <span
-                            className={twMerge(
-                                'flex items-center gap-1',
-                                'truncate font-normal',
-                                'group-selected/options-item:font-medium'
-                            )}
-                        >
-                            {props.children ?? props.textValue}
-                        </span>
-                        {props.description != null ? (
-                            <span className='text-lo-contrast group-focus/options-item:text-hi-contrast truncate text-sm font-normal'>
-                                {props.description}
-                            </span>
-                        ) : null}
+    const itemProps = {
+        ...props,
+        'aria-label': props.textValue,
+        children: ({ isSelected }: { isSelected: boolean }) => (
+            <>
+                {props.icon != null ? (
+                    <div
+                        className={twMerge(
+                            'flex items-center justify-center',
+                            'text-lo-contrast',
+                            'pointer-events-none',
+                            'size-4 [&_svg]:size-3 [&_svg]:shrink-0'
+                        )}
+                    >
+                        {props.icon}
                     </div>
-                    {showCheckmarkOnSelected === true && isSelected ? (
-                        <IconCheck className='text-lo-contrast size-3' />
+                ) : null}
+                <div className='flex-1 truncate'>
+                    <span
+                        className={twMerge(
+                            'flex items-center gap-1',
+                            'truncate font-normal',
+                            'group-selected/options-item:font-medium'
+                        )}
+                    >
+                        {props.children ?? props.textValue}
+                    </span>
+                    {props.description != null ? (
+                        <span className='text-lo-contrast group-focus/options-item:text-hi-contrast truncate text-sm font-normal'>
+                            {props.description}
+                        </span>
                     ) : null}
-                </>
-            )}
-        </Component>
+                </div>
+                {showCheckmarkOnSelected === true && isSelected ? (
+                    <IconCheck className='text-lo-contrast size-3' />
+                ) : null}
+            </>
+        ),
+    }
+
+    // Item classes are typed for both item kinds; narrow to the one rendered.
+    const listBoxClassName: AriaListBoxItemProps['className'] = props.className
+    const menuClassName: AriaMenuItemProps['className'] = props.className
+    const withStyle = (className: string | undefined) => twMerge(optionStyle(), intent, className)
+
+    return type === 'listbox' ? (
+        <AriaListBoxItem
+            {...itemProps}
+            className={composeRenderProps(listBoxClassName, withStyle)}
+        />
+    ) : (
+        <AriaMenuItem
+            {...itemProps}
+            className={composeRenderProps(menuClassName, withStyle)}
+        />
     )
 }
 OptionsItem.displayName = 'OptionsItem'
@@ -169,7 +177,7 @@ function OptionsSection<TType extends OptionType>({ type, ...props }: OptionsSec
 }
 OptionsSection.displayName = 'OptionsSection'
 
-function OptionsSectionHeader(props: HeadingProps) {
+function OptionsSectionHeader(props: HeaderProps) {
     return (
         <Header
             className='text-lo-contrast px-1.5 py-1 text-xs font-medium tracking-wide uppercase'

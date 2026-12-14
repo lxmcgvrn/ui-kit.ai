@@ -66,7 +66,7 @@ export default function Page() {
     })
 
     return (
-        <div className='grid grid-cols-[1fr_3fr] min-h-screen'>
+        <div className='grid min-h-screen grid-cols-[1fr_3fr]'>
             <style
                 dangerouslySetInnerHTML={{
                     __html: css,
@@ -117,7 +117,7 @@ export default function Page() {
                     />
                 </section>
             </Sidebar>
-            <main className='w-full p-4 min-w-0 mx-auto'>
+            <main className='mx-auto w-full min-w-0 p-4'>
                 <section>
                     <Demo />
                 </section>
@@ -222,15 +222,15 @@ function ThemePresetPicker({
         <Select
             aria-label='Theme preset'
             className='mb-1 grid grid-cols-[1fr_2fr] items-center gap-6'
-            defaultSelectedKey='professional'
+            defaultValue='professional'
             items={PRESET_ITEMS}
-            onSelectionChange={(v) => {
+            onChange={(v) => {
                 const selected = PRESET_ITEMS.find((preset) => preset.id === v)
                 if (selected != null && selected.value != null) {
                     setValue(selected.value as Palette)
                 }
             }}
-            selectedKey={
+            value={
                 value != null
                     ? PRESET_ITEMS.find((preset) => {
                           return (

@@ -1,6 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react'
 
-import { Checkbox, CheckboxGroup, Description, Label } from '@ui-kit.ai/components'
+import {
+    CheckboxButton,
+    CheckboxField,
+    CheckboxGroup,
+    Description,
+    Label,
+} from '@ui-kit.ai/components'
 import { type ComponentProps } from 'react'
 
 import * as DescriptionStories from './description.stories'
@@ -10,16 +16,14 @@ function Template(args: ComponentProps<typeof CheckboxGroup>) {
     return (
         <CheckboxGroup {...args}>
             <Label {...LabelStories.Default.args} />
-            <Checkbox
-                description='Optional description'
-                label='Item A'
-                value='item-a'
-            />
-            <Checkbox
-                description='Optional description'
-                label='Item B'
-                value='item-b'
-            />
+            <CheckboxField value='item-a'>
+                <CheckboxButton>Item A</CheckboxButton>
+                <Description>Optional description</Description>
+            </CheckboxField>
+            <CheckboxField value='item-b'>
+                <CheckboxButton>Item B</CheckboxButton>
+                <Description>Optional description</Description>
+            </CheckboxField>
             <Description {...DescriptionStories.Default.args} />
         </CheckboxGroup>
     )

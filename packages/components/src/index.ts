@@ -14,7 +14,12 @@ export {
     CardTitle,
 } from './components/card'
 export { Chat, ChatMessage } from './components/chat'
-export { Checkbox } from './components/checkbox'
+export {
+    CheckboxButton,
+    type CheckboxButtonProps,
+    CheckboxField,
+    type CheckboxFieldProps,
+} from './components/checkbox'
 export { CheckboxGroup } from './components/checkbox-group'
 export { CodeBlock } from './components/code-block'
 export { CodeInline } from './components/code-inline'

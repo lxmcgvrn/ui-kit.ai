@@ -1,46 +1,59 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import type { ComponentProps } from 'react'
 
-import { Checkbox } from '@ui-kit.ai/components'
+import { CheckboxButton, CheckboxField, Description } from '@ui-kit.ai/components'
 
-function Template(args: ComponentProps<typeof Checkbox>) {
-    return <Checkbox {...args} />
+function Template(args: ComponentProps<typeof CheckboxField>) {
+    return (
+        <CheckboxField {...args}>
+            <CheckboxButton>Email me about new features</CheckboxButton>
+        </CheckboxField>
+    )
+}
+
+function TemplateWithDescription(args: ComponentProps<typeof CheckboxField>) {
+    return (
+        <CheckboxField {...args}>
+            <CheckboxButton>Email me about new features</CheckboxButton>
+            <Description>At most one email a month.</Description>
+        </CheckboxField>
+    )
 }
 
 const meta = {
-    args: {
-        label: 'This is the label',
-    },
-    component: Checkbox,
+    component: CheckboxField,
     render: Template,
     title: 'Checkbox',
-} satisfies Meta<typeof Checkbox>
+} satisfies Meta<typeof CheckboxField>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-    args: {
-        textPosition: 'right',
-    },
     parameters: {
         displayName: 'Default',
     },
 }
-export const TextPositionRight: Story = {
+export const WithDescription: Story = {
+    parameters: {
+        displayName: 'With description',
+    },
+    render: TemplateWithDescription,
+}
+export const IsIndeterminate: Story = {
     args: {
-        textPosition: 'right',
+        isIndeterminate: true,
     },
     parameters: {
-        displayName: 'Right',
+        displayName: 'Indeterminate',
     },
 }
-export const TextPositionLeft: Story = {
+export const IsDisabled: Story = {
     args: {
-        textPosition: 'left',
+        isDisabled: true,
     },
     parameters: {
-        displayName: 'Left',
+        displayName: 'Disabled',
     },
 }
 export const IsInvalid: Story = {

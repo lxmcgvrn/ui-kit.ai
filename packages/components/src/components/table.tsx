@@ -27,7 +27,7 @@ import {
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
-import { Checkbox } from './checkbox'
+import { CheckboxButton, CheckboxField } from './checkbox'
 import { Skeleton } from './skeleton'
 
 const getRandomNumber = (min: number = 0, max: number = 100): number => {
@@ -275,7 +275,9 @@ export function Row<TColumn extends object>({
                     alignment='center'
                     className='px-2'
                 >
-                    <Checkbox slot='selection' />
+                    <CheckboxField slot='selection'>
+                        <CheckboxButton />
+                    </CheckboxField>
                 </Cell>
             )}
             <Collection items={columns}>{children}</Collection>
@@ -338,7 +340,11 @@ export function TableHeader<TColumn extends object>({ ...props }: AriaTableHeade
                     minWidth={32}
                     width={32}
                 >
-                    {selectionMode === 'multiple' ? <Checkbox slot='selection' /> : null}
+                    {selectionMode === 'multiple' ? (
+                        <CheckboxField slot='selection'>
+                            <CheckboxButton />
+                        </CheckboxField>
+                    ) : null}
                 </Column>
             ) : null}
 
