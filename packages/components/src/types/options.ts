@@ -8,6 +8,22 @@ import type {
 
 import type { Intent } from './intent'
 
+/** One row in a `NavigationTree`. Nest `items` to fold them under it. */
+export interface NavigationTreeItemSchema {
+    /** Leave out on a parent that only folds its items. */
+    href?: string
+    /** Decorative icon before the label. */
+    icon?: ReactNode
+    id: string
+    items?: NavigationTreeItemSchema[]
+    /** Trailing content, such as a count. Keep it static: the row is the link. */
+    slotRight?: ReactNode
+    /** The row's label, also used for typeahead. */
+    textValue: string
+    /** `category` labels a group in small type, and folds it without an indent. */
+    variant?: 'category' | 'item'
+}
+
 export interface OptionsItemSchema<
     TType extends OptionType,
     TItemId extends string = string,
