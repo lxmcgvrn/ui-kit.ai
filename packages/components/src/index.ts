@@ -84,6 +84,11 @@ export { Loader } from './components/loader'
 export { Markdown } from './components/markdown'
 export { Menu, MenuDecorativeSection, MenuTrigger } from './components/menu'
 export { NavigationTree, type NavigationTreeProps } from './components/navigation-tree'
+export {
+    NumberField,
+    NumberFieldDecrementButton,
+    NumberFieldIncrementButton,
+} from './components/number-field'
 export { Pagination, type PaginationProps } from './components/pagination'
 export { Popover, PopoverDialog } from './components/popover'
 export { ScrollArea, type ScrollAreaProps } from './components/scroll-area'
