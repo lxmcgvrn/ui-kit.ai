@@ -211,7 +211,7 @@ function TemplatePagination(args: ComponentProps<typeof Table>) {
                 </div>
                 <Select
                     className='flex w-auto items-center gap-2'
-                    defaultSelectedKey={'10'}
+                    defaultValue='10'
                     items={[
                         { id: '10', textValue: '10' },
                         { id: '20', textValue: '20' },

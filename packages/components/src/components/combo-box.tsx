@@ -57,7 +57,7 @@ export function ComboBoxClearButton(
             isDisabled={isEmpty}
             onPress={() => {
                 state?.setInputValue('')
-                state?.setSelectedKey(null)
+                state?.setValue(null)
             }}
             slot={null} // Don't inherit default Button behavior from ComboBox.
         >
@@ -92,7 +92,8 @@ export const ComboBoxInput = ({
 }) => {
     const state = useContext(ComboBoxStateContext)
 
-    const { selectedItem, toggle } = state ?? {}
+    const selectedItem = state?.selectedItems[0]
+    const toggle = state?.toggle
     const { value } = selectedItem ?? {}
     const { icon } = value ?? {}
 
@@ -123,7 +124,7 @@ export function ComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'lis
     renderEmptyState,
     showCheckmarkOnSelected = true,
     ...props
-}: AriaComboBoxProps<T> &
+}: Omit<AriaComboBoxProps<T>, 'defaultSelectedKey' | 'onSelectionChange' | 'selectedKey'> &
     Pick<ComponentProps<typeof ListBox>, 'renderEmptyState'> & {
         ref?: ForwardedRef<HTMLDivElement>
         showCheckmarkOnSelected?: boolean

@@ -1,36 +1,39 @@
-import type { CheckboxProps as AriaCheckboxProps } from 'react-aria-components'
+import type {
+    CheckboxButtonProps as AriaCheckboxButtonProps,
+    CheckboxFieldProps as AriaCheckboxFieldProps,
+} from 'react-aria-components'
 
 import { Check as IconCheck, Minus as IconMinus } from 'lucide-react'
 import React from 'react'
-import { Checkbox as AriaCheckbox, composeRenderProps } from 'react-aria-components'
+import {
+    CheckboxButton as AriaCheckboxButton,
+    CheckboxField as AriaCheckboxField,
+    composeRenderProps,
+} from 'react-aria-components'
 import { tv } from 'tailwind-variants'
 
-import { Description } from './description'
-import { Label } from './label'
+export type CheckboxButtonProps = AriaCheckboxButtonProps
+export type CheckboxFieldProps = AriaCheckboxFieldProps
 
-type CheckboxProps = Omit<AriaCheckboxProps, 'children'> &
-    (
-        | {
-              description?: string
-              label: string
-              textPosition?: 'left' | 'right'
-          }
-        | {
-              description?: string
-              label?: never
-              textPosition?: never
-          }
-    )
+const fieldStyles = tv({
+    base: [
+        'group flex flex-col',
+        '[[role=group]_&]:mb-1',
+        '[[role=group]_&]:last-of-type:mb-2',
+        // Line descriptions and errors up with the label text.
+        '[&>[slot=description]]:ms-7 [&>[slot=description]]:mt-0',
+        '[&>[slot=errorMessage]]:ms-7',
+    ],
+})
 
-const checkboxContainerStyles = tv({
+const buttonStyles = tv({
     base: [
         'flex gap-3',
         'items-center',
         '-mx-1 px-1',
         'rounded-sm transition',
         'group',
-        '[[role=group]_&]:mb-1',
-        '[[role=group]_&]:last-of-type:mb-2',
+        'text-hi-contrast text-sm font-medium',
         'hover:cursor-pointer disabled:cursor-not-allowed',
         'invalid:error',
     ],
@@ -76,31 +79,37 @@ const iconStyles = tv({
 })
 
 /**
- * A checkbox allows a user to select multiple items from a list of individual
- * items, or to mark one individual item as selected.
+ * A checkbox field holds a checkbox's state, its button, and any
+ * description or error.
  */
-export function Checkbox({ description, label, textPosition = 'right', ...props }: CheckboxProps) {
+export function CheckboxField(props: CheckboxFieldProps) {
     return (
-        <AriaCheckbox
+        <AriaCheckboxField
             {...props}
             className={composeRenderProps(props.className, (className, renderProps) =>
-                checkboxContainerStyles({
-                    ...renderProps,
-                    className,
-                })
+                fieldStyles({ ...renderProps, className })
+            )}
+        />
+    )
+}
+CheckboxField.displayName = 'CheckboxField'
+
+/**
+ * A checkbox button is the clickable box and label of a checkbox. Its
+ * children are the label.
+ */
+export function CheckboxButton(props: CheckboxButtonProps) {
+    return (
+        <AriaCheckboxButton
+            {...props}
+            className={composeRenderProps(props.className, (className, renderProps) =>
+                buttonStyles({ ...renderProps, className })
             )}
         >
-            {(renderProps) => (
+            {composeRenderProps(props.children, (children, { isIndeterminate }) => (
                 <>
-                    {textPosition === 'left' && label != null ? (
-                        <CheckboxLabel
-                            description={description}
-                            label={label}
-                        />
-                    ) : null}
-
                     <div className={boxStyles()}>
-                        {renderProps.isIndeterminate ? (
+                        {isIndeterminate ? (
                             <IconMinus
                                 aria-hidden
                                 className={iconStyles()}
@@ -112,28 +121,10 @@ export function Checkbox({ description, label, textPosition = 'right', ...props 
                             />
                         )}
                     </div>
-
-                    {textPosition === 'right' && label != null ? (
-                        <CheckboxLabel
-                            description={description}
-                            label={label}
-                        />
-                    ) : null}
+                    {children}
                 </>
-            )}
-        </AriaCheckbox>
+            ))}
+        </AriaCheckboxButton>
     )
 }
-Checkbox.displayName = 'Checkbox'
-
-function CheckboxLabel({ description, label }: { description?: string; label: string }) {
-    return (
-        <div>
-            <Label className='text-hi-contrast mb-0 flex items-center gap-1'>{label}</Label>
-            {description != null ? (
-                <Description className='!mt-0'>{description}</Description>
-            ) : null}
-        </div>
-    )
-}
-CheckboxLabel.displayName = 'CheckboxLabel'
+CheckboxButton.displayName = 'CheckboxButton'

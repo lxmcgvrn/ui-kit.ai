@@ -113,7 +113,7 @@ it('handles `defaultValues` prop passed to `Form` correctly with `Form.ComboBox`
     expect(onSubmit).toHaveBeenCalledWith({ combobox: 'abc123' }, expect.anything())
 })
 
-it('handles `selectedKey` prop passed to `Form.ComboBox`', async () => {
+it('handles `value` prop passed to `Form.ComboBox`', async () => {
     const user = userEvent.setup()
     const onSubmit = vi.fn().mockImplementation(() => null)
 
@@ -122,7 +122,7 @@ it('handles `selectedKey` prop passed to `Form.ComboBox`', async () => {
             <FormComboBox
                 items={[{ id: 'abc123', textValue: 'abc123' }]}
                 name='combobox'
-                selectedKey='abc123'
+                value='abc123'
             >
                 <Label>ComboBox</Label>
                 <ComboBoxInput />
@@ -140,14 +140,14 @@ it('handles `selectedKey` prop passed to `Form.ComboBox`', async () => {
     expect(onSubmit).toHaveBeenCalledWith({ combobox: 'abc123' }, expect.anything())
 })
 
-it('handles `defaultSelectedKey` prop passed to `Form.ComboBox`', async () => {
+it('handles `defaultValue` prop passed to `Form.ComboBox`', async () => {
     const user = userEvent.setup()
     const onSubmit = vi.fn().mockImplementation(() => null)
 
     const { getByLabelText, getByText } = render(
         <Form onSubmit={onSubmit}>
             <FormComboBox
-                defaultSelectedKey='abc123'
+                defaultValue='abc123'
                 items={[{ id: 'abc123', textValue: 'abc123' }]}
                 name='combobox'
             >
@@ -218,7 +218,7 @@ it("Clearing combobox doesn't throw", async () => {
                     { id: 'p2', textValue: 'Medium' },
                     { id: 'p3', textValue: 'Low' },
                 ]}
-                defaultSelectedKey={'p0'}
+                defaultValue={'p0'}
                 name='combobox'
             >
                 <Label>ComboBox</Label>

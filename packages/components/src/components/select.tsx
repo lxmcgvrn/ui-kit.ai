@@ -41,7 +41,7 @@ export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listb
     ref,
     showCheckmarkOnSelected = true,
     ...props
-}: AriaSelectProps<T> & {
+}: Omit<AriaSelectProps<T>, 'defaultSelectedKey' | 'onSelectionChange' | 'selectedKey'> & {
     items?: Iterable<T>
     ref?: ForwardedRef<HTMLDivElement>
     showCheckmarkOnSelected?: boolean
@@ -108,7 +108,7 @@ export function SelectButton({
     slotRight?: SlotNode
 }) {
     const state = useContext(SelectStateContext)
-    const selectedItemIcon: null | SlotNode = state?.selectedItem?.props.icon
+    const selectedItemIcon: null | SlotNode = state?.selectedItems[0]?.props.icon
 
     return (
         <AriaButton

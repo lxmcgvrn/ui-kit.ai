@@ -50,12 +50,12 @@ export type OptionType = 'listbox' | 'menu'
 
 type AriaItemProps<TValue extends object = object> = Omit<
     AriaListBoxItemProps<TValue> & AriaMenuItemProps<TValue>,
-    'children' | 'id' | 'textValue'
+    'children' | 'id' | 'render' | 'textValue'
 >
 
 type AriaSectionProps<TValue extends object = object> = Omit<
     AriaListBoxSectionProps<TValue> & AriaMenuSectionProps<TValue>,
-    'children' | 'id' | 'title'
+    'children' | 'id' | 'render' | 'title'
 >
 
 interface OptionSchemaBase<TType extends OptionType, TItemId extends string = string> {
