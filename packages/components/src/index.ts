@@ -1,5 +1,6 @@
 import './index.css'
 export { Alert } from './components/alert'
+export { AnimatedText, type AnimatedTextProps } from './components/animated-text'
 export { Autocomplete } from './components/autocomplete'
 export { Avatar } from './components/avatar'
 export { Breadcrumb, Breadcrumbs } from './components/breadcrumbs'
