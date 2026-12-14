@@ -46,6 +46,7 @@ import * as ListBoxStories from './stories/list-box.stories'
 import * as LoaderStories from './stories/loader.stories'
 import * as MarkdownStories from './stories/markdown.stories'
 import * as MenuStories from './stories/menu.stories'
+import * as NavigationTreeStories from './stories/navigation-tree.stories'
 import * as PaginationStories from './stories/pagination.stories'
 import * as PopoverStories from './stories/popover.stories'
 import * as ScrollAreaStories from './stories/scroll-area.stories'
@@ -111,6 +112,7 @@ export const ListBox: Composed = compose(ListBoxStories)
 export const Loader: Composed = compose(LoaderStories)
 export const Markdown: Composed = compose(MarkdownStories)
 export const Menu: Composed = compose(MenuStories)
+export const NavigationTree: Composed = compose(NavigationTreeStories)
 export const Pagination: Composed = compose(PaginationStories)
 export const Popover: Composed = compose(PopoverStories)
 export const ScrollArea: Composed = compose(ScrollAreaStories)
