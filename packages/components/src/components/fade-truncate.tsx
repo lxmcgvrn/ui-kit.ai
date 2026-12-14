@@ -1,0 +1,19 @@
+import type { ComponentProps } from 'react'
+
+import { twMerge } from 'tailwind-merge'
+
+/**
+ * Keeps text to one line, and fades it out at the end once it overflows.
+ * Fills its parent's width. `--fade-truncate-size` sets the fade, 2rem by default.
+ */
+export function FadeTruncate({ className, ...props }: ComponentProps<'span'>) {
+    return (
+        <span
+            {...props}
+            className={twMerge('block min-w-0 overflow-hidden whitespace-nowrap', className)}
+            // index.css fades the text when this overflows.
+            data-fade-truncate
+        />
+    )
+}
+FadeTruncate.displayName = 'FadeTruncate'
