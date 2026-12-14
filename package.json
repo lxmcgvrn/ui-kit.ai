@@ -16,7 +16,6 @@
     "type": "module",
     "scripts": {
         "build": "turbo build",
-        "build:watch": "turbo build:watch",
         "check": "turbo check",
         "check:eslint": "turbo check:eslint",
         "check:prettier": "turbo check:prettier",
@@ -28,21 +27,33 @@
         "publish-packages": "turbo publish-packages",
         "sherif": "sherif",
         "storybook": "turbo storybook",
-        "storycap": "turbo storycap",
-        "version:alpha": "tsx scripts/version.ts alpha && prettier **/package.json --write",
-        "version:major": "tsx scripts/version.ts major && prettier **/package.json --write",
-        "version:minor": "tsx scripts/version.ts minor && prettier **/package.json --write",
-        "version:patch": "tsx scripts/version.ts patch && prettier **/package.json --write"
+        "storycap": "turbo storycap:dark && turbo storycap:light"
     },
     "devDependencies": {
         "@commitlint/config-conventional": "19.8.1",
+        "@eslint/eslintrc": "2.1.4",
+        "@eslint/js": "9.19.0",
         "@types/node": "22.15.17",
-        "@ui-kit.ai/prettier": "workspace:*",
+        "@typescript-eslint/eslint-plugin": "8.31.0",
+        "@typescript-eslint/parser": "8.31.0",
         "commitlint": "19.8.1",
+        "eslint": "8.57.0",
+        "eslint-config-prettier": "9.1.0",
+        "eslint-plugin-perfectionist": "4.8.0",
+        "eslint-plugin-react": "7.37.4",
+        "eslint-plugin-react-hooks": "4.6.2",
+        "eslint-plugin-sonarjs": "1.0.4",
+        "globals": "15.13.0",
         "knip": "5.61.0",
+        "prettier": "catalog:",
+        "prettier-plugin-classnames": "0.7.7",
+        "prettier-plugin-merge": "0.7.3",
+        "prettier-plugin-packagejson": "2.5.10",
+        "prettier-plugin-tailwindcss": "0.6.11",
         "sherif": "1.5.0",
         "tsx": "4.19.3",
-        "turbo": "2.5.3"
+        "turbo": "2.5.3",
+        "typescript": "catalog:"
     },
     "packageManager": "pnpm@10.6.3",
     "engines": {

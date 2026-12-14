@@ -33,7 +33,7 @@ const config: StorybookConfig = {
         options: {},
     },
     staticDirs: ['../public'],
-    stories: ['../src/**/*.stories.tsx', '../src/**/*.mdx'],
+    stories: ['../src/**/*.stories.tsx'],
     typescript: {
         reactDocgen: 'react-docgen-typescript',
         reactDocgenTypescriptOptions: {

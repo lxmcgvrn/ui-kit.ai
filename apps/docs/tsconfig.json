@@ -1,17 +1,15 @@
 {
-    "extends": "@ui-kit.ai/tsconfig/nextjs.json",
+    "extends": "../../.tsconfig.base.json",
     "compilerOptions": {
-        "plugins": [{ "name": "next" }]
+        "jsx": "preserve",
+        "lib": ["dom", "dom.iterable", "esnext"],
+        "plugins": [
+            {
+                "name": "next"
+            }
+        ],
+        "target": "es5"
     },
-    "include": [
-        ".prettierrc.mjs",
-        "eslint.config.mjs",
-        "src/**/*",
-        "tailwind.config.ts",
-        "vite.config.mjs",
-        "vitest.config.mjs",
-        ".next/types/**/*.ts",
-        "postcss.config.mjs"
-    ],
+    "include": ["src/**/*", ".next/types/**/*.ts", "postcss.config.mjs"],
     "exclude": ["dist", "node_modules"]
 }

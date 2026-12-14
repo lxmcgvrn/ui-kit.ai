@@ -1,4 +1,5 @@
+.next
 .turbo
 node_modules
-vite.config.mjs.timestamp-*.mjs
+out
 CHANGELOG.md

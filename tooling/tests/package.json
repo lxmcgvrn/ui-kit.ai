@@ -19,10 +19,8 @@
         "fix:prettier": "prettier . --write"
     },
     "devDependencies": {
-        "@ui-kit.ai/eslint": "workspace:*",
-        "@ui-kit.ai/prettier": "workspace:*",
-        "@ui-kit.ai/tsconfig": "workspace:*",
-        "@ui-kit.ai/vitest": "workspace:*"
+        "typescript": "catalog:",
+        "vitest": "catalog:"
     },
     "engines": {
         "node": "22.x"

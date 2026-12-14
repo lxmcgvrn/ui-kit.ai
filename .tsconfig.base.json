@@ -1,8 +1,6 @@
 {
     "$schema": "https://json.schemastore.org/tsconfig",
-    "display": "Default",
     "compilerOptions": {
-        "incremental": true,
         "allowJs": true,
         "checkJs": true,
         "composite": false,
@@ -10,6 +8,7 @@
         "declarationMap": true,
         "esModuleInterop": true,
         "forceConsistentCasingInFileNames": true,
+        "incremental": true,
         "inlineSources": false,
         "isolatedModules": true,
         "module": "ESNext",

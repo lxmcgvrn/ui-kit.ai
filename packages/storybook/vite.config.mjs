@@ -1,11 +1,49 @@
-import { buildViteConfig } from '@ui-kit.ai/vite'
+import react from '@vitejs/plugin-react'
 import path from 'node:path'
+import { defineConfig } from 'vite'
+import dts from 'vite-plugin-dts'
 
 import packageJson from './package.json' with { type: 'json' }
 
-export default buildViteConfig(
-    packageJson.name,
-    path.resolve(import.meta.dirname, 'tsconfig.build.json'),
-    [path.resolve(import.meta.dirname, 'src/index.ts')],
-    packageJson
-)
+const dependencies = Object.keys({ ...packageJson.dependencies, ...packageJson.devDependencies })
+
+export default defineConfig({
+    build: {
+        emptyOutDir: true,
+        lib: {
+            cssFileName: 'style',
+            entry: [path.resolve(import.meta.dirname, 'src/index.ts')],
+            fileName: (_, name) => `${name}.js`,
+            formats: ['es'],
+            name: packageJson.name,
+        },
+        rollupOptions: {
+            external: [
+                ...dependencies.map((name) => new RegExp(`^${name}`)),
+                'react',
+                'react-dom',
+                'react/jsx-runtime',
+            ],
+            output: {
+                banner: '"use client";',
+                globals: {
+                    react: 'React',
+                    'react-dom': 'ReactDOM',
+                    'react/jsx-runtime': 'react/jsx-runtime',
+                },
+                preserveModules: true,
+            },
+        },
+    },
+    define: {
+        'import.meta.vitest': 'undefined',
+    },
+    plugins: [
+        react(),
+        dts({
+            insertTypesEntry: true,
+            rollupTypes: true,
+            tsconfigPath: path.resolve(import.meta.dirname, 'tsconfig.build.json'),
+        }),
+    ],
+})

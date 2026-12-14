@@ -8,17 +8,14 @@ This project is a [pnpm workspaces](https://pnpm.io/workspaces) monorepo managed
 
 - `apps/docs` - Documentation site (auto-generated)
 - `packages/components` - Core UI components
-- `packages/eslint` - ESLint configuration
 - `packages/mcp-server` - Model Context Protocol server
 - `packages/metadata` - Component metadata
 - `packages/mocks` - Mock data and services
-- `packages/prettier` - Prettier configuration
 - `packages/storybook` - Component development and testing
 - `packages/theme` - Design tokens and theming
-- `packages/tsconfig` - TypeScript configuration
-- `packages/vite` - Vite configuration
-- `packages/vitest` - Vitest configuration
 - `tooling/tests` - Repo-wide checks
+
+ESLint, Prettier and TypeScript settings live at the root, in `eslint.config.mjs`, `.prettierrc` and `.tsconfig.base.json`.
 
 ## Development Workflow
 

@@ -1,13 +1,11 @@
 {
-    "extends": "@ui-kit.ai/tsconfig/react-library.json",
-    "include": [
-        ".prettierrc.mjs",
-        ".storybook/**/*",
-        "eslint.config.mjs",
-        "src/**/*",
-        "tailwind.config.ts",
-        "vite.config.mjs",
-        "vitest.config.mjs"
-    ],
-    "exclude": ["node_modules", ".storybook/theme.ts", "public/mockServiceWorker.js"]
+    "extends": "../../.tsconfig.base.json",
+    "compilerOptions": {
+        "jsx": "preserve",
+        "lib": ["ES2022", "dom", "dom.iterable"],
+        "target": "ES2022",
+        "types": ["@testing-library/jest-dom"]
+    },
+    "include": [".storybook/**/*", "src/**/*", "vite.config.mjs", "vitest.config.mjs"],
+    "exclude": ["node_modules", "public/mockServiceWorker.js"]
 }
