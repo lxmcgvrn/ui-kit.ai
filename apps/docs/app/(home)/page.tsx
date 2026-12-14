@@ -52,7 +52,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      <div className='mx-auto w-full max-w-384 px-6 pb-16 md:pb-24'>
+      <div className='mx-auto w-full max-w-6xl px-6 pb-16 md:pb-24'>
         <p className='mb-4 text-sm'>Every component in the library, live.</p>
 
         <Mosaic />
