@@ -45,6 +45,7 @@ import * as LoaderStories from './stories/loader.stories'
 import * as MarkdownStories from './stories/markdown.stories'
 import * as MenuStories from './stories/menu.stories'
 import * as PopoverStories from './stories/popover.stories'
+import * as ScrollAreaStories from './stories/scroll-area.stories'
 import * as SearchFieldStories from './stories/search-field.stories'
 import * as SelectStories from './stories/select.stories'
 import * as SkeletonStories from './stories/skeleton.stories'
@@ -106,6 +107,7 @@ export const Loader: Composed = compose(LoaderStories)
 export const Markdown: Composed = compose(MarkdownStories)
 export const Menu: Composed = compose(MenuStories)
 export const Popover: Composed = compose(PopoverStories)
+export const ScrollArea: Composed = compose(ScrollAreaStories)
 export const SearchField: Composed = compose(SearchFieldStories)
 export const Select: Composed = compose(SelectStories)
 export const Skeleton: Composed = compose(SkeletonStories)
