@@ -32,7 +32,7 @@
     --theme-default-bg-base: var(--neutral-1);
     --theme-default-bg-base-raised: var(--neutral-2);
     --theme-default-bg-primary: var(--neutral-12);
-    --theme-default-bg-primary-hover: color-mix(in oklab, var(--neutral-12) 90%, transparent);
+    --theme-default-bg-primary-hover: var(--neutral-11);
     --theme-default-bg-tint: var(--neutral-4);
     --theme-default-bg-tint-hover: var(--neutral-5);
     --theme-default-border-default: var(--neutral-a4);
@@ -46,7 +46,7 @@
     --theme-error-bg-base: var(--red-3);
     --theme-error-bg-base-raised: var(--red-2);
     --theme-error-bg-primary: var(--red-12);
-    --theme-error-bg-primary-hover: color-mix(in oklab, var(--red-12) 90%, transparent);
+    --theme-error-bg-primary-hover: var(--red-11);
     --theme-error-bg-tint: var(--red-4);
     --theme-error-bg-tint-hover: var(--red-5);
     --theme-error-border-default: var(--red-a4);
@@ -60,7 +60,7 @@
     --theme-success-bg-base: var(--green-3);
     --theme-success-bg-base-raised: var(--green-2);
     --theme-success-bg-primary: var(--green-12);
-    --theme-success-bg-primary-hover: color-mix(in oklab, var(--green-12) 90%, transparent);
+    --theme-success-bg-primary-hover: var(--green-11);
     --theme-success-bg-tint: var(--green-4);
     --theme-success-bg-tint-hover: var(--green-5);
     --theme-success-border-default: var(--green-a4);
@@ -74,7 +74,7 @@
     --theme-warning-bg-base: var(--yellow-3);
     --theme-warning-bg-base-raised: var(--yellow-2);
     --theme-warning-bg-primary: var(--yellow-12);
-    --theme-warning-bg-primary-hover: color-mix(in oklab, var(--yellow-12) 90%, transparent);
+    --theme-warning-bg-primary-hover: var(--yellow-11);
     --theme-warning-bg-tint: var(--yellow-4);
     --theme-warning-bg-tint-hover: var(--yellow-5);
     --theme-warning-border-default: var(--yellow-a4);
@@ -88,7 +88,7 @@
     --theme-info-bg-base: var(--blue-3);
     --theme-info-bg-base-raised: var(--blue-2);
     --theme-info-bg-primary: var(--blue-12);
-    --theme-info-bg-primary-hover: color-mix(in oklab, var(--blue-12) 90%, transparent);
+    --theme-info-bg-primary-hover: var(--blue-11);
     --theme-info-bg-tint: var(--blue-4);
     --theme-info-bg-tint-hover: var(--blue-5);
     --theme-info-border-default: var(--blue-a4);
