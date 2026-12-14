@@ -175,6 +175,54 @@ Also to any focus-within element that has a focus-visible child.
 }
 
 /*
+ * `ScrollArea` shims fade in over the first stretch of scrolling and out over
+ * the last, driven by the area's own scroll position. Browsers without
+ * scroll-driven animations keep them at `opacity: 0`.
+ */
+@keyframes scroll-area-shim-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scroll-area-shim-out {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@supports (animation-timeline: scroll()) {
+    [data-scroll-area-shim] {
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+    }
+
+    [data-scroll-area-shim$='-start'] {
+        animation-name: scroll-area-shim-in;
+        animation-range: 0 2rem;
+    }
+
+    [data-scroll-area-shim$='-end'] {
+        animation-name: scroll-area-shim-out;
+        animation-range: calc(100% - 2rem) 100%;
+    }
+
+    [data-scroll-area-shim^='block'] {
+        animation-timeline: scroll(nearest block);
+    }
+
+    [data-scroll-area-shim^='inline'] {
+        animation-timeline: scroll(nearest inline);
+    }
+}
+
+/*
  ██████╗ ██████╗ ██████╗ ███████╗
 ██╔════╝██╔═══██╗██╔══██╗██╔════╝
 ██║     ██║   ██║██║  ██║█████╗  
