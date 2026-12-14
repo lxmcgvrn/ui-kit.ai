@@ -9,6 +9,7 @@ import * as AlertStories from './stories/alert.stories'
 import * as AnimatedTextStories from './stories/animated-text.stories'
 import * as AvatarStories from './stories/avatar.stories'
 import * as BreadcrumbsStories from './stories/breadcrumbs.stories'
+import * as ButtonCopyStories from './stories/button-copy.stories'
 import * as ButtonStories from './stories/button.stories'
 import * as CardStories from './stories/card.stories'
 import * as ChatStories from './stories/chat.stories'
@@ -72,6 +73,7 @@ export const Alert: Composed = compose(AlertStories)
 export const AnimatedText: Composed = compose(AnimatedTextStories)
 export const Avatar: Composed = compose(AvatarStories)
 export const Breadcrumbs: Composed = compose(BreadcrumbsStories)
+export const ButtonCopy: Composed = compose(ButtonCopyStories)
 export const Button: Composed = compose(ButtonStories)
 export const Card: Composed = compose(CardStories)
 export const Chat: Composed = compose(ChatStories)
