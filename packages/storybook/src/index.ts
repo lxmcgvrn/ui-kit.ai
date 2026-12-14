@@ -24,6 +24,7 @@ import * as DescriptionStories from './stories/description.stories'
 import * as DialogStories from './stories/dialog.stories'
 import * as DisclosureStories from './stories/disclosure.stories'
 import * as EmptyStateStories from './stories/empty-state.stories'
+import * as FadeTruncateStories from './stories/fade-truncate.stories'
 import * as FieldButtonStories from './stories/field-button.stories'
 import * as FieldErrorStories from './stories/field-error.stories'
 import * as FieldGroupStories from './stories/field-group.stories'
@@ -86,6 +87,7 @@ export const Description: Composed = compose(DescriptionStories)
 export const Dialog: Composed = compose(DialogStories)
 export const Disclosure: Composed = compose(DisclosureStories)
 export const EmptyState: Composed = compose(EmptyStateStories)
+export const FadeTruncate: Composed = compose(FadeTruncateStories)
 export const FieldButton: Composed = compose(FieldButtonStories)
 export const FieldError: Composed = compose(FieldErrorStories)
 export const FieldGroup: Composed = compose(FieldGroupStories)

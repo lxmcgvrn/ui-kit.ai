@@ -48,6 +48,7 @@ export {
 } from './components/dialog'
 export { Disclosure, DisclosureButton, DisclosurePanel } from './components/disclosure'
 export { EmptyState } from './components/empty-state'
+export { FadeTruncate } from './components/fade-truncate'
 export { FieldButton } from './components/field-button'
 export { FieldError } from './components/field-error'
 export { FieldGroup } from './components/field-group'
