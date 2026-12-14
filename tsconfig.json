@@ -1,0 +1,8 @@
+{
+    "extends": "./.tsconfig.base.json",
+    "compilerOptions": {
+        "types": ["node"]
+    },
+    // Only the root config lives here; every package type-checks itself.
+    "include": ["eslint.config.mjs"]
+}

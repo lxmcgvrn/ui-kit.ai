@@ -1,9 +1,13 @@
 {
-    "extends": "@ui-kit.ai/tsconfig/react-library.json",
+    "extends": "../../.tsconfig.base.json",
+    "compilerOptions": {
+        "jsx": "preserve",
+        "lib": ["ES2022", "dom", "dom.iterable"],
+        "target": "ES2022",
+        "types": ["@testing-library/jest-dom"]
+    },
     "include": [
-        ".prettierrc.mjs",
         ".storybook/**/*",
-        "eslint.config.mjs",
         "src/**/*",
         "tailwind.config.ts",
         "vite.config.mjs",

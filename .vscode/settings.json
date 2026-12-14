@@ -16,7 +16,7 @@
   },
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.formatOnSave": true,
-  "prettier.configPath": ".prettierrc.mjs",
+  "prettier.configPath": ".prettierrc",
   "prettier.requireConfig": true,
   "search.exclude": {
     ".git": true,

@@ -1,5 +1,8 @@
 {
-    "extends": "@ui-kit.ai/tsconfig/node.json",
-    "include": ["src/**/*", "eslint.config.mjs", ".prettierrc.mjs", "vitest.config.mjs"],
+    "extends": "../../.tsconfig.base.json",
+    "compilerOptions": {
+        "types": ["node"]
+    },
+    "include": ["src/**/*"],
     "exclude": ["node_modules"]
 }

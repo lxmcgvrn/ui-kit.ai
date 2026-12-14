@@ -1,5 +1,6 @@
 {
     "$schema": "https://turbo.build/schema.json",
+    "globalDependencies": [".prettierrc", ".tsconfig.base.json", "eslint.config.mjs"],
     "tasks": {
         "@ui-kit.ai/components#build": {
             "dependsOn": ["@ui-kit.ai/theme#build"],

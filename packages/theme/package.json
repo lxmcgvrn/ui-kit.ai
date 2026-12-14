@@ -36,11 +36,10 @@
     },
     "devDependencies": {
         "@types/culori": "4.0.0",
-        "@ui-kit.ai/eslint": "workspace:*",
-        "@ui-kit.ai/prettier": "workspace:*",
-        "@ui-kit.ai/tsconfig": "workspace:*",
-        "@ui-kit.ai/vite": "workspace:*",
-        "@ui-kit.ai/vitest": "workspace:*"
+        "@vitejs/plugin-react": "catalog:",
+        "typescript": "catalog:",
+        "vite": "catalog:",
+        "vite-plugin-dts": "catalog:"
     },
     "engines": {
         "node": "22.x"

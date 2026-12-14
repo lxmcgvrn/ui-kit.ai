@@ -1,7 +1,6 @@
 import type { KnipConfig } from "knip";
 
 const config: KnipConfig = {
-    ignore: [".prettierrc.mjs"],
     workspaces: {
         ".": {
             entry: "scripts/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx}",

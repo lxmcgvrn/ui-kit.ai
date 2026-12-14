@@ -38,9 +38,7 @@ const JSX_STRING_OPTIONS = {
 } as const satisfies ReactElementToJsxStringOptions
 
 async function main() {
-    const prettierConfigPath = await resolveConfigFile(
-        path.resolve(import.meta.dirname, '..', '.prettierrc.mjs')
-    )
+    const prettierConfigPath = await resolveConfigFile(import.meta.filename)
     if (prettierConfigPath == null) throw Error('Prettier config not found.')
     const prettierOptions = await resolveConfig(prettierConfigPath)
 
