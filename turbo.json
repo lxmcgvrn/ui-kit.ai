@@ -1,6 +1,24 @@
 {
     "$schema": "https://turbo.build/schema.json",
     "tasks": {
+        "@ui-kit.ai/banking#build": {
+            "dependsOn": ["@ui-kit.ai/components#build"],
+            "outputLogs": "new-only"
+        },
+        "@ui-kit.ai/banking#check:eslint": {
+            "dependsOn": ["@ui-kit.ai/components#build"],
+            "outputLogs": "new-only"
+        },
+        "@ui-kit.ai/banking#check:tsc": {
+            "dependsOn": ["@ui-kit.ai/components#build"],
+            "outputLogs": "new-only"
+        },
+        "@ui-kit.ai/banking#dev": {
+            "cache": false,
+            "dependsOn": ["@ui-kit.ai/components#build"],
+            "outputLogs": "new-only",
+            "persistent": true
+        },
         "@ui-kit.ai/components#build": {
             "dependsOn": ["@ui-kit.ai/theme#build"],
             "outputLogs": "new-only"

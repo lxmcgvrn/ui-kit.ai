@@ -17,6 +17,16 @@ const config: KnipConfig = {
             ],
             project: "**/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx}",
         },
+        "packages/banking": {
+            entry: [
+                ".prettierrc.{js,cjs,mjs,ts}",
+                "eslint.config.{js,cjs,mjs,ts}",
+                "src/main.tsx",
+                "vite.config.{js,cjs,mjs,ts}",
+            ],
+            ignore: ["public/mockServiceWorker.js"],
+            project: "**/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx}",
+        },
     },
 };
 

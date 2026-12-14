@@ -60,6 +60,10 @@
             "always-update": true,
             "component": "ui-kit.ai-monorepo"
         },
+        "packages/banking": {
+            "always-update": true,
+            "component": "@ui-kit.ai/banking"
+        },
         "packages/components": {
             "always-update": true,
             "component": "@ui-kit.ai/components"
@@ -117,6 +121,7 @@
         {
             "components": [
                 "ui-kit.ai-monorepo",
+                "@ui-kit.ai/banking",
                 "@ui-kit.ai/components",
                 "@ui-kit.ai/docs",
                 "@ui-kit.ai/eslint",
