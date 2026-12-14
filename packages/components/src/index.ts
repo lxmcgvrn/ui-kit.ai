@@ -36,6 +36,11 @@ export {
     ComboBoxInput,
 } from './components/combo-box'
 export { DateInput } from './components/date-input'
+export {
+    DateRangePicker,
+    DateRangePickerInput,
+    type DateRangePickerProps,
+} from './components/date-range-picker'
 export { Description } from './components/description'
 export {
     Dialog,
