@@ -5,6 +5,7 @@ export { Autocomplete } from './components/autocomplete'
 export { Avatar } from './components/avatar'
 export { Breadcrumb, Breadcrumbs } from './components/breadcrumbs'
 export { Button, LinkButton } from './components/button'
+export { ButtonCopy, type ButtonCopyProps } from './components/button-copy'
 export {
     Card,
     CardBody,
