@@ -117,10 +117,6 @@
         "storybook": {
             "dependsOn": ["^storybook"],
             "outputLogs": "new-only"
-        },
-        "storycap": {
-            "dependsOn": ["^storycap"],
-            "outputLogs": "new-only"
         }
     }
 }

@@ -3,8 +3,7 @@ import type { KnipConfig } from 'knip'
 const config: KnipConfig = {
     workspaces: {
         '.': {
-            entry: 'scripts/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx}',
-            project: 'scripts/**/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx}',
+            commitlint: true,
         },
         '{apps,packages,tooling}/*': {
             entry: [
