@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import type { ComponentProps } from 'react'
+import type { SortDescriptor } from 'react-aria-components'
 
 import {
     Button,
@@ -13,6 +13,7 @@ import {
     Table,
     TableBody,
     TableHeader,
+    TableScrollArea,
 } from '@ui-kit.ai/components'
 import {
     ChevronLeftIcon,
@@ -20,6 +21,7 @@ import {
     ChevronsLeftIcon,
     ChevronsRightIcon,
 } from 'lucide-react'
+import { type ComponentProps, useState } from 'react'
 
 const meta = {
     component: Table,
@@ -229,6 +231,91 @@ function TemplatePagination(args: ComponentProps<typeof Table>) {
     )
 }
 
+const PAYEES = ['Northwind Traders', 'Contoso Ltd', 'Fabrikam Inc.', 'Tailspin Toys']
+
+const PAYMENTS = Array.from({ length: 40 }, (_, index) => ({
+    amount: ((index * 7919) % 50000) / 100,
+    id: `PAY-${String(1000 + index)}`,
+    payee: PAYEES[index % PAYEES.length] ?? '',
+    status: index % 5 === 0 ? 'Pending' : 'Settled',
+}))
+
+type Payment = (typeof PAYMENTS)[number]
+
+function sortPayments(payments: Payment[], { column, direction }: SortDescriptor) {
+    const key = column as keyof Payment
+    const sorted = [...payments].sort((a, b) => (a[key] < b[key] ? -1 : a[key] > b[key] ? 1 : 0))
+    return direction === 'descending' ? sorted.reverse() : sorted
+}
+
+function TemplateScrollArea(args: ComponentProps<typeof Table>) {
+    const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>({
+        column: 'id',
+        direction: 'ascending',
+    })
+
+    return (
+        <Card className='flex h-96 flex-col'>
+            <TableScrollArea
+                className='min-h-0 flex-1'
+                showShims
+            >
+                <Table
+                    {...args}
+                    aria-label='Payments'
+                    onSortChange={setSortDescriptor}
+                    sortDescriptor={sortDescriptor}
+                >
+                    <TableHeader isSticky>
+                        <Column
+                            allowsResizing
+                            allowsSorting
+                            defaultWidth={128}
+                            id='id'
+                            isRowHeader
+                        >
+                            Reference
+                        </Column>
+                        <Column
+                            allowsResizing
+                            allowsSorting
+                            defaultWidth='1fr'
+                            id='payee'
+                        >
+                            Payee
+                        </Column>
+                        <Column
+                            allowsResizing
+                            defaultWidth={112}
+                            id='status'
+                        >
+                            Status
+                        </Column>
+                        <Column
+                            alignment='end'
+                            allowsSorting
+                            defaultWidth={128}
+                            id='amount'
+                        >
+                            Amount
+                        </Column>
+                    </TableHeader>
+                    <TableBody items={sortPayments(PAYMENTS, sortDescriptor)}>
+                        {(payment) => (
+                            <Row id={payment.id}>
+                                <Cell>{payment.id}</Cell>
+                                <Cell>{payment.payee}</Cell>
+                                <Cell>{payment.status}</Cell>
+                                <Cell alignment='end'>{payment.amount.toFixed(2)}</Cell>
+                            </Row>
+                        )}
+                    </TableBody>
+                </Table>
+            </TableScrollArea>
+        </Card>
+    )
+}
+
 export const Default: Story = {
     parameters: {
         displayName: 'Default',
@@ -248,4 +335,11 @@ export const Pagination: Story = {
         displayName: 'Pagination',
     },
     render: TemplatePagination,
+}
+
+export const ScrollArea: Story = {
+    parameters: {
+        displayName: 'Scroll area',
+    },
+    render: (args) => <TemplateScrollArea {...args} />,
 }

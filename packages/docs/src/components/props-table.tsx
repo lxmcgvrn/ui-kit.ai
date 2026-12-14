@@ -6,11 +6,11 @@ import {
     CodeInline,
     Column,
     Markdown,
-    ResizableTableContainer,
     Row,
     Table,
     TableBody,
     TableHeader,
+    TableScrollArea,
     Tooltip,
     TooltipInfoButton,
     TooltipTrigger,
@@ -20,7 +20,7 @@ import { Fragment } from 'react'
 export function PropsTable({ props }: { props: Props }) {
     return (
         <Card>
-            <ResizableTableContainer>
+            <TableScrollArea>
                 <Table aria-label='Component Props'>
                     <TableHeader>
                         <Column
@@ -53,7 +53,7 @@ export function PropsTable({ props }: { props: Props }) {
                                             <TooltipTrigger>
                                                 <TooltipInfoButton />
                                                 <Tooltip
-                                                    className='max-w-64 w-full'
+                                                    className='w-full max-w-64'
                                                     placement='right'
                                                 >
                                                     <Markdown>{prop.description}</Markdown>
@@ -78,7 +78,7 @@ export function PropsTable({ props }: { props: Props }) {
                         ))}
                     </TableBody>
                 </Table>
-            </ResizableTableContainer>
+            </TableScrollArea>
         </Card>
     )
 }
