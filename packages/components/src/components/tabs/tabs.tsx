@@ -106,7 +106,7 @@ const tabStyles = tv({
       // The active tab lifts off the track, to match a card.
       segmented: [
         'rounded-sm border border-transparent outline-offset-0 transition-colors',
-        'hover:bg-tint pressed:bg-tint-hover',
+        'hover:bg-tint pressed:bg-tint',
         'selected:bg-tint selected:shadow-xs selected:border-default',
       ],
       underline: [

@@ -28,23 +28,22 @@ components render without color until you set your own.
 Every token is a Tailwind class, and takes any variant: `hover:bg-tint`,
 `focus-visible:border-field-hover`. Tailwind's own colors, such as `bg-red-500`, are off.
 
-| Class                | Used for                                                                                | Light | Dark  |
-| -------------------- | --------------------------------------------------------------------------------------- | ----- | ----- |
-| `bg-base`            | The page, and the box of a field.                                                       | `100` | `950` |
-| `bg-base-raised`     | Whatever sits on the page: a card, a code block, a dialog, a popover.                   | `50`  | `900` |
-| `bg-primary`         | A solid fill, such as a primary button.                                                 | `900` | `100` |
-| `bg-primary-hover`   | Its hover.                                                                              | `800` | `200` |
-| `bg-tint`            | A filled control at rest. A clear one's hover, keyboard focus or drop target.           | `200` | `800` |
-| `bg-tint-hover`      | A filled control's hover. A clear one's pressed or selected state, or the current page. | `300` | `700` |
-| `border-default`     | Separators, and the edges of surfaces.                                                  | `200` | `800` |
-| `border-field`       | Controls.                                                                               | `300` | `700` |
-| `border-field-hover` | Their hover and focus.                                                                  | `400` | `600` |
-| `text-accent`        | Text on `bg-primary`.                                                                   | `50`  | `950` |
-| `text-hi-contrast`   | Headings and values.                                                                    | `900` | `100` |
-| `text-lo-contrast`   | Body text and labels.                                                                   | `600` | `400` |
-| `text-placeholder`   | Placeholder and disabled text.                                                          | `500` | `500` |
+| Class                | Used for                                                                             | Light | Dark  |
+| -------------------- | ------------------------------------------------------------------------------------ | ----- | ----- |
+| `bg-base`            | The page, and the box of a field.                                                    | `100` | `950` |
+| `bg-base-raised`     | Whatever sits on the page: a card, a code block, a dialog, a popover.                | `50`  | `900` |
+| `bg-primary`         | A solid fill, such as a primary button.                                              | `900` | `100` |
+| `bg-primary-hover`   | Its hover.                                                                           | `800` | `200` |
+| `bg-tint`            | A subtle fill: a filled control, and a clear one's hover, press, selection or focus. | `200` | `800` |
+| `border-default`     | Separators, and the edges of surfaces.                                               | `200` | `800` |
+| `border-field`       | Controls.                                                                            | `300` | `700` |
+| `border-field-hover` | Their hover and focus.                                                               | `400` | `600` |
+| `text-accent`        | Text on `bg-primary`.                                                                | `50`  | `950` |
+| `text-hi-contrast`   | Headings and values.                                                                 | `900` | `100` |
+| `text-lo-contrast`   | Body text and labels.                                                                | `600` | `400` |
+| `text-placeholder`   | Placeholder and disabled text.                                                       | `500` | `500` |
 
-Here are the same controls on both backgrounds. Hover and press them to see the tints change.
+Here are the same controls on both backgrounds. Hover them to see the tint.
 
 <div className='my-6'>
   <ThemingSurfaces />

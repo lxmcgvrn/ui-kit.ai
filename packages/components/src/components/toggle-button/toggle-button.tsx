@@ -81,12 +81,12 @@ const toggleButtonStyles = tv({
       variant: 'primary',
     },
     {
-      class: ['shadow-xs', 'border-field text-lo-contrast bg-tint', 'hover:bg-tint-hover', 'pressed:bg-tint-hover'],
+      class: ['shadow-xs', 'border-field text-lo-contrast bg-tint'],
       isSelected: false,
       variant: 'secondary',
     },
     {
-      class: ['text-lo-contrast border-transparent bg-transparent', 'hover:bg-tint', 'pressed:bg-tint-hover'],
+      class: ['text-lo-contrast border-transparent bg-transparent', 'hover:bg-tint'],
       isSelected: false,
       variant: 'tertiary',
     },
@@ -119,7 +119,7 @@ const toggleButtonStyles = tv({
     isSelected: {
       false: '',
       // Sits in rather than on: tinted, ruled, and unlifted.
-      true: 'border-field text-hi-contrast bg-tint-hover',
+      true: 'border-field text-hi-contrast bg-tint',
     },
     variant: {
       primary: '',

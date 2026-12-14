@@ -6,9 +6,9 @@ export const collectionRowStyles = tv({
     'group/row flex items-center gap-2 rounded-sm px-2 py-1',
     'text-hi-contrast cursor-default text-sm -outline-offset-2 forced-color-adjust-none select-none',
     'disabled:text-placeholder',
-    'hover:bg-tint focus-visible:bg-tint pressed:bg-tint-hover selected:bg-tint-hover transition-colors',
+    'hover:bg-tint focus-visible:bg-tint pressed:bg-tint selected:bg-tint transition-colors',
     // The current page, for rows that navigate.
-    'data-current:bg-tint-hover',
+    'data-current:bg-tint',
     'dragging:opacity-50 drop-target:bg-tint',
   ],
 })

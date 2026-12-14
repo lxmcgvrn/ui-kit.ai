@@ -78,11 +78,8 @@ const tagStyles = tv({
     'text-hi-contrast bg-tint font-normal',
     // Clips a button or link to the pill. Unlike `hidden`, it never scrolls.
     'overflow-clip',
-    // hover and press
-    'data-hovered:bg-tint-hover has-[[data-hovered]]:bg-tint-hover data-hovered:cursor-pointer',
-    'pressed:bg-tint-hover has-[[data-pressed]]:bg-tint-hover',
-    // A hovered row matches a tag's fill, so a tag in it steps up to stay apart.
-    '[[role=row]:hover_&]:bg-tint-hover',
+    // hover
+    'data-hovered:cursor-pointer',
     // selected
     'selected:solid',
     // disabled

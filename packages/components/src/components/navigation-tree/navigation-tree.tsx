@@ -116,7 +116,7 @@ const navigationTreeItemStyles = tv({
   base: [
     'group/nav-item flex h-7 items-center rounded-md -outline-offset-2',
     'text-lo-contrast cursor-default font-medium forced-color-adjust-none select-none',
-    'hover:bg-tint pressed:bg-tint-hover disabled:text-placeholder transition-colors',
+    'hover:bg-tint pressed:bg-tint disabled:text-placeholder transition-colors',
   ],
   variants: {
     variant: {
@@ -124,7 +124,7 @@ const navigationTreeItemStyles = tv({
       category: ['text-placeholder text-xs', 'not-first:mt-4'],
       item: [
         'text-sm',
-        'data-current:bg-tint-hover data-current:text-hi-contrast',
+        'data-current:bg-tint data-current:text-hi-contrast',
         // A folded parent stands in for the current page it hides.
         'data-[current-ancestor]:not-expanded:text-hi-contrast',
       ],

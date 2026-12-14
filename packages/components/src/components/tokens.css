@@ -35,7 +35,6 @@
     --theme-default-bg-primary: light-dark(var(--neutral-900), var(--neutral-100));
     --theme-default-bg-primary-hover: light-dark(var(--neutral-800), var(--neutral-200));
     --theme-default-bg-tint: light-dark(var(--neutral-200), var(--neutral-800));
-    --theme-default-bg-tint-hover: light-dark(var(--neutral-300), var(--neutral-700));
     --theme-default-border-default: light-dark(var(--neutral-200), var(--neutral-800));
     --theme-default-border-field: light-dark(var(--neutral-300), var(--neutral-700));
     --theme-default-border-field-hover: light-dark(var(--neutral-400), var(--neutral-600));
@@ -49,7 +48,6 @@
     --theme-error-bg-primary: light-dark(var(--red-900), var(--red-100));
     --theme-error-bg-primary-hover: light-dark(var(--red-800), var(--red-200));
     --theme-error-bg-tint: light-dark(var(--red-100), var(--red-950));
-    --theme-error-bg-tint-hover: light-dark(var(--red-200), var(--red-900));
     --theme-error-border-default: light-dark(var(--red-200), var(--red-900));
     --theme-error-border-field: light-dark(var(--red-300), var(--red-800));
     --theme-error-border-field-hover: light-dark(var(--red-400), var(--red-700));
@@ -63,7 +61,6 @@
     --theme-success-bg-primary: light-dark(var(--green-900), var(--green-100));
     --theme-success-bg-primary-hover: light-dark(var(--green-800), var(--green-200));
     --theme-success-bg-tint: light-dark(var(--green-100), var(--green-950));
-    --theme-success-bg-tint-hover: light-dark(var(--green-200), var(--green-900));
     --theme-success-border-default: light-dark(var(--green-200), var(--green-900));
     --theme-success-border-field: light-dark(var(--green-300), var(--green-800));
     --theme-success-border-field-hover: light-dark(var(--green-400), var(--green-700));
@@ -77,7 +74,6 @@
     --theme-warning-bg-primary: light-dark(var(--yellow-900), var(--yellow-100));
     --theme-warning-bg-primary-hover: light-dark(var(--yellow-800), var(--yellow-200));
     --theme-warning-bg-tint: light-dark(var(--yellow-100), var(--yellow-950));
-    --theme-warning-bg-tint-hover: light-dark(var(--yellow-200), var(--yellow-900));
     --theme-warning-border-default: light-dark(var(--yellow-200), var(--yellow-900));
     --theme-warning-border-field: light-dark(var(--yellow-300), var(--yellow-800));
     --theme-warning-border-field-hover: light-dark(var(--yellow-400), var(--yellow-700));
@@ -91,7 +87,6 @@
     --theme-info-bg-primary: light-dark(var(--blue-900), var(--blue-100));
     --theme-info-bg-primary-hover: light-dark(var(--blue-800), var(--blue-200));
     --theme-info-bg-tint: light-dark(var(--blue-100), var(--blue-950));
-    --theme-info-bg-tint-hover: light-dark(var(--blue-200), var(--blue-900));
     --theme-info-border-default: light-dark(var(--blue-200), var(--blue-900));
     --theme-info-border-field: light-dark(var(--blue-300), var(--blue-800));
     --theme-info-border-field-hover: light-dark(var(--blue-400), var(--blue-700));
@@ -114,7 +109,6 @@
   --background-color-primary: var(--theme-default-bg-primary);
   --background-color-primary-hover: var(--theme-default-bg-primary-hover);
   --background-color-tint: var(--theme-default-bg-tint);
-  --background-color-tint-hover: var(--theme-default-bg-tint-hover);
 
   --border-color-default: var(--theme-default-border-default);
   --border-color-field: var(--theme-default-border-field);
@@ -136,7 +130,6 @@
   --theme-default-bg-primary: var(--theme-error-bg-primary);
   --theme-default-bg-primary-hover: var(--theme-error-bg-primary-hover);
   --theme-default-bg-tint: var(--theme-error-bg-tint);
-  --theme-default-bg-tint-hover: var(--theme-error-bg-tint-hover);
   --theme-default-border-default: var(--theme-error-border-default);
   --theme-default-border-field: var(--theme-error-border-field);
   --theme-default-border-field-hover: var(--theme-error-border-field-hover);
@@ -152,7 +145,6 @@
   --theme-default-bg-primary: var(--theme-success-bg-primary);
   --theme-default-bg-primary-hover: var(--theme-success-bg-primary-hover);
   --theme-default-bg-tint: var(--theme-success-bg-tint);
-  --theme-default-bg-tint-hover: var(--theme-success-bg-tint-hover);
   --theme-default-border-default: var(--theme-success-border-default);
   --theme-default-border-field: var(--theme-success-border-field);
   --theme-default-border-field-hover: var(--theme-success-border-field-hover);
@@ -168,7 +160,6 @@
   --theme-default-bg-primary: var(--theme-warning-bg-primary);
   --theme-default-bg-primary-hover: var(--theme-warning-bg-primary-hover);
   --theme-default-bg-tint: var(--theme-warning-bg-tint);
-  --theme-default-bg-tint-hover: var(--theme-warning-bg-tint-hover);
   --theme-default-border-default: var(--theme-warning-border-default);
   --theme-default-border-field: var(--theme-warning-border-field);
   --theme-default-border-field-hover: var(--theme-warning-border-field-hover);
@@ -184,7 +175,6 @@
   --theme-default-bg-primary: var(--theme-info-bg-primary);
   --theme-default-bg-primary-hover: var(--theme-info-bg-primary-hover);
   --theme-default-bg-tint: var(--theme-info-bg-tint);
-  --theme-default-bg-tint-hover: var(--theme-info-bg-tint-hover);
   --theme-default-border-default: var(--theme-info-border-default);
   --theme-default-border-field: var(--theme-info-border-field);
   --theme-default-border-field-hover: var(--theme-info-border-field-hover);

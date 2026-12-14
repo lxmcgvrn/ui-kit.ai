@@ -52,18 +52,18 @@ const popoverStyles = tv({
 
 - Paint with the semantic tokens, never with a scale step. Each is a Tailwind class, and Tailwind's own colors are off:
 
-| Class                                | Used for                                                                                                                                                           |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `bg-base`                            | The page, and the box of a field, checkbox or radio.                                                                                                               |
-| `bg-base-raised`                     | Whatever sits on the page: a card, a code block, a drawer, a dialog, a popover.                                                                                    |
-| `bg-primary`, `bg-primary-hover`     | A solid fill.                                                                                                                                                      |
-| `bg-tint`, `bg-tint-hover`           | A subtle fill. A filled control rests on the first and hovers on the second. A clear one hovers on the first, and is the second when pressed, selected or current. |
-| `border-default`                     | Separators, and the edges of surfaces.                                                                                                                             |
-| `border-field`, `border-field-hover` | Controls, and their hover and focus.                                                                                                                               |
-| `text-hi-contrast`                   | Headings and values.                                                                                                                                               |
-| `text-lo-contrast`                   | Body text and labels.                                                                                                                                              |
-| `text-placeholder`                   | Placeholder and disabled text, and the icons in a field.                                                                                                           |
-| `text-accent`                        | Text on `bg-primary`.                                                                                                                                              |
+| Class                                | Used for                                                                             |
+| ------------------------------------ | ------------------------------------------------------------------------------------ |
+| `bg-base`                            | The page, and the box of a field, checkbox or radio.                                 |
+| `bg-base-raised`                     | Whatever sits on the page: a card, a code block, a drawer, a dialog, a popover.      |
+| `bg-primary`, `bg-primary-hover`     | A solid fill.                                                                        |
+| `bg-tint`                            | A subtle fill: a filled control, and a clear one's hover, press, selection or focus. |
+| `border-default`                     | Separators, and the edges of surfaces.                                               |
+| `border-field`, `border-field-hover` | Controls, and their hover and focus.                                                 |
+| `text-hi-contrast`                   | Headings and values.                                                                 |
+| `text-lo-contrast`                   | Body text and labels.                                                                |
+| `text-placeholder`                   | Placeholder and disabled text, and the icons in a field.                             |
+| `text-accent`                        | Text on `bg-primary`.                                                                |
 
 - `src/components/tokens.css` points each token at two steps of a scale, one for each mode, once per intent. To tune a color, change it there. Each token is a `light-dark()` pair, so it works in both modes and nothing needs a `dark:` class.
 - Where a property has no class for the token you need, name the variable: `stroke-(--theme-default-text-lo-contrast)`.

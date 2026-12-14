@@ -28,7 +28,7 @@ export const optionStyles = tv({
     'group/option grid grid-cols-[var(--option-icon-column)_minmax(0,1fr)_var(--option-end-column)] items-center',
     'text-hi-contrast mb-px cursor-default rounded-md px-2 py-1 text-sm select-none',
     '-outline-offset-2 forced-color-adjust-none',
-    'disabled:text-placeholder hover:bg-tint focus:bg-tint pressed:bg-tint-hover',
+    'disabled:text-placeholder hover:bg-tint focus:bg-tint pressed:bg-tint',
   ],
   variants: {
     intent: {
@@ -38,7 +38,7 @@ export const optionStyles = tv({
       multiple: '',
       none: '',
       // With `multiple`, a checkbox shows selection instead.
-      single: 'selected:bg-tint-hover',
+      single: 'selected:bg-tint',
     },
   },
 })

@@ -89,7 +89,7 @@ function Tags({ surface }: { surface: Surface }) {
 }
 Tags.displayName = 'Tags'
 
-/** A field and two icon buttons, one of them on, so both fills show at rest. */
+/** A field and two icon buttons, one of them on. */
 function Toolbar({ surface }: { surface: Surface }) {
   return (
     <div className='flex gap-2'>
