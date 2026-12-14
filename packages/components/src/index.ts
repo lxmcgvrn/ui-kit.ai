@@ -80,7 +80,14 @@ export {
     TableHeader,
 } from './components/table'
 export { Tab, TabList, TabPanel, Tabs } from './components/tabs'
-export { Tag, TagButton, TagLink } from './components/tag'
+export {
+    Tag,
+    TagButton,
+    type TagButtonProps,
+    TagLink,
+    type TagLinkProps,
+    type TagProps,
+} from './components/tag'
 export { TextArea } from './components/text-area'
 export {
     TextField,
