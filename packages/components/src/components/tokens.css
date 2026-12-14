@@ -30,8 +30,8 @@
 /* The semantic tokens, once for each intent. Tune the design system's colors here. */
 @layer base {
   :root {
-    --theme-default-bg-base: light-dark(var(--neutral-50), var(--neutral-950));
-    --theme-default-bg-base-raised: light-dark(var(--neutral-100), var(--neutral-900));
+    --theme-default-bg-base: light-dark(var(--neutral-100), var(--neutral-950));
+    --theme-default-bg-base-raised: light-dark(var(--neutral-50), var(--neutral-900));
     --theme-default-bg-primary: light-dark(var(--neutral-900), var(--neutral-100));
     --theme-default-bg-primary-hover: light-dark(var(--neutral-800), var(--neutral-200));
     --theme-default-bg-tint: light-dark(var(--neutral-200), var(--neutral-800));
