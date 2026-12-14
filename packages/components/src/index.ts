@@ -51,6 +51,12 @@ export { EmptyState } from './components/empty-state'
 export { FieldButton } from './components/field-button'
 export { FieldError } from './components/field-error'
 export { FieldGroup } from './components/field-group'
+export {
+    type FilterGroupSchema,
+    FilterMenu,
+    type FilterMenuProps,
+    type FilterValue,
+} from './components/filter-menu'
 export { Form } from './components/form'
 export { FormCheckboxGroup } from './components/form-checkbox-group'
 export { FormComboBox } from './components/form-combo-box'

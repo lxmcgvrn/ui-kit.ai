@@ -27,6 +27,7 @@ import * as EmptyStateStories from './stories/empty-state.stories'
 import * as FieldButtonStories from './stories/field-button.stories'
 import * as FieldErrorStories from './stories/field-error.stories'
 import * as FieldGroupStories from './stories/field-group.stories'
+import * as FilterMenuStories from './stories/filter-menu.stories'
 import * as FormCheckboxGroupStories from './stories/form-checkbox-group.stories'
 import * as FormComboBoxStories from './stories/form-combo-box.stories'
 import * as FormResetOnSubmitStories from './stories/form-reset-on-submit.stories'
@@ -87,6 +88,7 @@ export const EmptyState: Composed = compose(EmptyStateStories)
 export const FieldButton: Composed = compose(FieldButtonStories)
 export const FieldError: Composed = compose(FieldErrorStories)
 export const FieldGroup: Composed = compose(FieldGroupStories)
+export const FilterMenu: Composed = compose(FilterMenuStories)
 export const FormCheckboxGroup: Composed = compose(FormCheckboxGroupStories)
 export const FormComboBox: Composed = compose(FormComboBoxStories)
 export const FormResetOnSubmit: Composed = compose(FormResetOnSubmitStories)
