@@ -1,0 +1,10 @@
+{
+    "extends": "@ui-kit.ai/tsconfig/react-library.json",
+    "compilerOptions": {
+        "jsx": "react-jsx",
+        "paths": { "~/*": ["./src/*"] },
+        "types": ["node", "vite/client"]
+    },
+    "include": ["src/**/*", "vite.config.mjs", "eslint.config.mjs", ".prettierrc.mjs"],
+    "exclude": ["dist", "node_modules", "public/mockServiceWorker.js"]
+}
