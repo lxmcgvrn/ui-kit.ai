@@ -35,6 +35,7 @@ export {
     ComboBoxFieldGroup,
     ComboBoxInput,
 } from './components/combo-box'
+export { DateInput } from './components/date-input'
 export { Description } from './components/description'
 export {
     Dialog,
@@ -92,6 +93,7 @@ export {
 } from './components/number-field'
 export { Pagination, type PaginationProps } from './components/pagination'
 export { Popover, PopoverDialog } from './components/popover'
+export { RangeCalendar } from './components/range-calendar'
 export { ScrollArea, type ScrollAreaProps } from './components/scroll-area'
 export { SearchField, SearchFieldClearButton } from './components/search-field'
 export { Select, SelectButton } from './components/select'

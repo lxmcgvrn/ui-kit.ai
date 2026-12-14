@@ -21,6 +21,7 @@ import * as ColorFieldStories from './stories/color-field.stories'
 import * as ColorSliderStories from './stories/color-slider.stories'
 import * as ColorSwatchStories from './stories/color-swatch.stories'
 import * as ComboBoxStories from './stories/combo-box.stories'
+import * as DateInputStories from './stories/date-input.stories'
 import * as DescriptionStories from './stories/description.stories'
 import * as DialogStories from './stories/dialog.stories'
 import * as DisclosureStories from './stories/disclosure.stories'
@@ -52,6 +53,7 @@ import * as NavigationTreeStories from './stories/navigation-tree.stories'
 import * as NumberFieldStories from './stories/number-field.stories'
 import * as PaginationStories from './stories/pagination.stories'
 import * as PopoverStories from './stories/popover.stories'
+import * as RangeCalendarStories from './stories/range-calendar.stories'
 import * as ScrollAreaStories from './stories/scroll-area.stories'
 import * as SearchFieldStories from './stories/search-field.stories'
 import * as SelectStories from './stories/select.stories'
@@ -90,6 +92,7 @@ export const ColorField: Composed = compose(ColorFieldStories)
 export const ColorSlider: Composed = compose(ColorSliderStories)
 export const ColorSwatch: Composed = compose(ColorSwatchStories)
 export const ComboBox: Composed = compose(ComboBoxStories)
+export const DateInput: Composed = compose(DateInputStories)
 export const Description: Composed = compose(DescriptionStories)
 export const Dialog: Composed = compose(DialogStories)
 export const Disclosure: Composed = compose(DisclosureStories)
@@ -121,6 +124,7 @@ export const NavigationTree: Composed = compose(NavigationTreeStories)
 export const NumberField: Composed = compose(NumberFieldStories)
 export const Pagination: Composed = compose(PaginationStories)
 export const Popover: Composed = compose(PopoverStories)
+export const RangeCalendar: Composed = compose(RangeCalendarStories)
 export const ScrollArea: Composed = compose(ScrollAreaStories)
 export const SearchField: Composed = compose(SearchFieldStories)
 export const Select: Composed = compose(SelectStories)
