@@ -54,7 +54,6 @@
             "type": "ci"
         }
     ],
-
     "packages": {
         ".": {
             "always-update": true,
@@ -64,14 +63,6 @@
             "always-update": true,
             "component": "@ui-kit.ai/components"
         },
-        "apps/docs": {
-            "always-update": true,
-            "component": "@ui-kit.ai/docs"
-        },
-        "packages/eslint": {
-            "always-update": true,
-            "component": "@ui-kit.ai/eslint"
-        },
         "packages/mcp-server": {
             "always-update": true,
             "component": "@ui-kit.ai/mcp-server"
@@ -79,38 +70,6 @@
         "packages/metadata": {
             "always-update": true,
             "component": "@ui-kit.ai/metadata"
-        },
-        "packages/mocks": {
-            "always-update": true,
-            "component": "@ui-kit.ai/mocks"
-        },
-        "packages/prettier": {
-            "always-update": true,
-            "component": "@ui-kit.ai/prettier"
-        },
-        "packages/storybook": {
-            "always-update": true,
-            "component": "@ui-kit.ai/storybook"
-        },
-        "tooling/tests": {
-            "always-update": true,
-            "component": "@ui-kit.ai/tests"
-        },
-        "packages/theme": {
-            "always-update": true,
-            "component": "@ui-kit.ai/theme"
-        },
-        "packages/tsconfig": {
-            "always-update": true,
-            "component": "@ui-kit.ai/tsconfig"
-        },
-        "packages/vite": {
-            "always-update": true,
-            "component": "@ui-kit.ai/vite"
-        },
-        "packages/vitest": {
-            "always-update": true,
-            "component": "@ui-kit.ai/vitest"
         }
     },
     "plugins": [
@@ -118,18 +77,8 @@
             "components": [
                 "ui-kit.ai-monorepo",
                 "@ui-kit.ai/components",
-                "@ui-kit.ai/docs",
-                "@ui-kit.ai/eslint",
                 "@ui-kit.ai/mcp-server",
-                "@ui-kit.ai/metadata",
-                "@ui-kit.ai/mocks",
-                "@ui-kit.ai/prettier",
-                "@ui-kit.ai/storybook",
-                "@ui-kit.ai/tests",
-                "@ui-kit.ai/theme",
-                "@ui-kit.ai/tsconfig",
-                "@ui-kit.ai/vite",
-                "@ui-kit.ai/vitest"
+                "@ui-kit.ai/metadata"
             ],
             "groupName": "all",
             "type": "linked-versions"
