@@ -7,7 +7,6 @@ import { hrefs } from './hrefs'
 export interface Page {
     description: string
     href: string
-    /** The page's folder, and the last part of its URL. */
     slug: string
     title: string
 }
