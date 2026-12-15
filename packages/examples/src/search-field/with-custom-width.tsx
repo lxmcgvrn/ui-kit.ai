@@ -1,3 +1,5 @@
+'use client'
+
 import { FieldGroup, Input, SearchField, SearchFieldClearButton } from '@ui-kit.ai/components'
 import { SearchIcon } from 'lucide-react'
 

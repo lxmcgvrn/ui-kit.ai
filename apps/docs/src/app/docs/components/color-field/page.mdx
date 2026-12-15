@@ -1,0 +1,37 @@
+---
+title: ColorField
+description: 'A color field allows users to edit a hex color or individual color channel value.'
+---
+
+import ColorFieldDefault from '@ui-kit.ai/examples/color-field/default'
+import ColorFieldDisabled from '@ui-kit.ai/examples/color-field/disabled'
+import ColorFieldThemePicker from '@ui-kit.ai/examples/color-field/theme-picker'
+
+# ColorField
+
+<Markdown className='mb-8'>{metadata.description}</Markdown>
+
+<Preview
+    className='mb-8'
+    name='color-field/default'
+>
+    <ColorFieldDefault />
+</Preview>
+
+## Examples
+
+### Disabled
+
+<Preview name='color-field/disabled'>
+    <ColorFieldDisabled />
+</Preview>
+
+### Composed with ColorSwatch, Popover, DialogTrigger, and ColorSlider
+
+<Preview name='color-field/theme-picker'>
+    <ColorFieldThemePicker />
+</Preview>
+
+## Props
+
+<Props component='ColorField' />

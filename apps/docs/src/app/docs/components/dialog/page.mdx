@@ -1,0 +1,58 @@
+---
+title: Dialog
+description: 'A dialog is an overlay shown above other content in an application.'
+---
+
+import DialogDefault from '@ui-kit.ai/examples/dialog/default'
+import DialogModal from '@ui-kit.ai/examples/dialog/modal'
+import DialogWidthLg from '@ui-kit.ai/examples/dialog/width-lg'
+import DialogWidthMd from '@ui-kit.ai/examples/dialog/width-md'
+import DialogWidthSm from '@ui-kit.ai/examples/dialog/width-sm'
+import DialogWithLongContent from '@ui-kit.ai/examples/dialog/with-long-content'
+
+# Dialog
+
+<Markdown className='mb-8'>{metadata.description}</Markdown>
+
+<Preview
+    className='mb-8'
+    name='dialog/default'
+>
+    <DialogDefault />
+</Preview>
+
+## Examples
+
+### Modal
+
+<Preview name='dialog/modal'>
+    <DialogModal />
+</Preview>
+
+### Width: \`lg\`
+
+<Preview name='dialog/width-lg'>
+    <DialogWidthLg />
+</Preview>
+
+### Width: \`md\`
+
+<Preview name='dialog/width-md'>
+    <DialogWidthMd />
+</Preview>
+
+### Width: \`sm\`
+
+<Preview name='dialog/width-sm'>
+    <DialogWidthSm />
+</Preview>
+
+### With long content
+
+<Preview name='dialog/with-long-content'>
+    <DialogWithLongContent />
+</Preview>
+
+## Props
+
+<Props component='Dialog' />

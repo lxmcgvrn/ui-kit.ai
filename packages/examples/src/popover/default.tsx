@@ -1,3 +1,5 @@
+'use client'
+
 import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from '@ui-kit.ai/components'
 
 export default function PopoverDefault() {

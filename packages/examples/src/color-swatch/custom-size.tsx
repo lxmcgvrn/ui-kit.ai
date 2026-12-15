@@ -1,3 +1,5 @@
+'use client'
+
 import { ColorSwatch } from '@ui-kit.ai/components'
 
 export default function ColorSwatchCustomSize() {

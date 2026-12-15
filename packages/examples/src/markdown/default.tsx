@@ -1,3 +1,5 @@
+'use client'
+
 import { Markdown } from '@ui-kit.ai/components'
 
 export default function MarkdownDefault() {

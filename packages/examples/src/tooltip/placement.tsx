@@ -1,3 +1,5 @@
+'use client'
+
 import { Button, Tooltip, TooltipTrigger } from '@ui-kit.ai/components'
 import {
     ArrowUpIcon,

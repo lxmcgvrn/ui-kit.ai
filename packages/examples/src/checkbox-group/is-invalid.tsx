@@ -1,3 +1,5 @@
+'use client'
+
 import { Checkbox, CheckboxGroup, Description, Label } from '@ui-kit.ai/components'
 
 export default function CheckboxGroupIsInvalid() {

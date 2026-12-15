@@ -1,0 +1,37 @@
+---
+title: Card
+description: 'A Card is a container that groups and organizes content in a consistent manner.'
+---
+
+import CardCustomClassName from '@ui-kit.ai/examples/card/custom-class-name'
+import CardDefault from '@ui-kit.ai/examples/card/default'
+import CardWithForm from '@ui-kit.ai/examples/card/with-form'
+
+# Card
+
+<Markdown className='mb-8'>{metadata.description}</Markdown>
+
+<Preview
+    className='mb-8'
+    name='card/default'
+>
+    <CardDefault />
+</Preview>
+
+## Examples
+
+### Custom ClassName
+
+<Preview name='card/custom-class-name'>
+    <CardCustomClassName />
+</Preview>
+
+### Card with form
+
+<Preview name='card/with-form'>
+    <CardWithForm />
+</Preview>
+
+## Props
+
+<Props component='Card' />

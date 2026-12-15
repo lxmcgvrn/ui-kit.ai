@@ -1,26 +1,23 @@
 'use client'
 
 import { Heading, ListBox, type OptionsSchema } from '@ui-kit.ai/components'
-import * as components from '@ui-kit.ai/storybook'
-import { usePathname, useSelectedLayoutSegments } from 'next/navigation'
+import { useSelectedLayoutSegments } from 'next/navigation'
 
+import { usePages } from '../../components/providers/pages-provider'
 import { Sidebar } from '../../components/sidebar'
-import TableOfContents from '../../components/table-of-contents'
 import { hrefs } from '../../lib/hrefs'
-
-const ITEMS: OptionsSchema<'listbox'>[] = Object.keys(components).map((componentName) => ({
-    className: 'mb-px',
-    href: hrefs.component(componentName),
-    id: componentName,
-    textValue: componentName,
-}))
 
 export default function Layout({
     children,
 }: Readonly<{
     children: React.ReactNode
 }>) {
-    const path = usePathname()
+    const items: OptionsSchema<'listbox'>[] = usePages().map((page) => ({
+        className: 'mb-px',
+        href: page.href,
+        id: page.slug,
+        textValue: page.title,
+    }))
     const selectedLayoutSegments = useSelectedLayoutSegments()
     const selectedLayoutSegment = selectedLayoutSegments[selectedLayoutSegments.length - 1]
 
@@ -72,17 +69,14 @@ export default function Layout({
                     </Heading>
                     <ListBox
                         className='w-64 mb-4'
-                        items={ITEMS}
+                        items={items}
                         selectedKeys={selectedLayoutSegment != null ? [selectedLayoutSegment] : []}
                         selectionMode='single'
                         showCheckmarkOnSelected={false}
                     />
                 </section>
             </Sidebar>
-            <main className='w-full max-w-3xl py-8 px-4 min-w-0 mx-auto'>{children}</main>
-            <nav className='hidden md:block h-[calc(100dvh-3rem)] sticky top-12 px-4 py-6 min-w-0 overflow-y-auto scrollbar-thin'>
-                <TableOfContents key={path} />
-            </nav>
+            {children}
         </div>
     )
 }

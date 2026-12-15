@@ -1,0 +1,44 @@
+---
+title: ColorSlider
+description: "A component for selecting a color using a slider.\nProvides interactive color selection with proper accessibility semantics."
+---
+
+import ColorSliderDefault from '@ui-kit.ai/examples/color-slider/default'
+import ColorSliderDisabledSlider from '@ui-kit.ai/examples/color-slider/disabled-slider'
+import ColorSliderHSLA from '@ui-kit.ai/examples/color-slider/hsla'
+import ColorSliderRGBA from '@ui-kit.ai/examples/color-slider/rgba'
+
+# ColorSlider
+
+<Markdown className='mb-8'>{metadata.description}</Markdown>
+
+<Preview
+    className='mb-8'
+    name='color-slider/default'
+>
+    <ColorSliderDefault />
+</Preview>
+
+## Examples
+
+### Disabled
+
+<Preview name='color-slider/disabled-slider'>
+    <ColorSliderDisabledSlider />
+</Preview>
+
+### HSLA
+
+<Preview name='color-slider/hsla'>
+    <ColorSliderHSLA />
+</Preview>
+
+### RGBA
+
+<Preview name='color-slider/rgba'>
+    <ColorSliderRGBA />
+</Preview>
+
+## Props
+
+<Props component='ColorSlider' />

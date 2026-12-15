@@ -15,27 +15,19 @@ import {
     SearchField,
     useKbd,
 } from '@ui-kit.ai/components'
-import propTypes from '@ui-kit.ai/metadata/prop-types.json'
-import components from '@ui-kit.ai/metadata/usage-examples.json'
 import { SearchIcon } from 'lucide-react'
 import { useState } from 'react'
 
-import { hrefs } from '../lib/hrefs'
-
-const ITEMS: OptionsSchema<'listbox'>[] = Object.entries(components).map(([componentName]) => {
-    const docs = Array.isArray(propTypes)
-        ? propTypes.find((prop) => prop.displayName === componentName)
-        : null
-    return {
-        className: 'mb-2',
-        description: docs?.description ?? '',
-        href: hrefs.component(componentName),
-        id: componentName,
-        textValue: componentName,
-    }
-})
+import { usePages } from './providers/pages-provider'
 
 export function DocsSearchDialog() {
+    const items: OptionsSchema<'listbox'>[] = usePages().map((page) => ({
+        className: 'mb-2',
+        description: page.description,
+        href: page.href,
+        id: page.title,
+        textValue: page.title,
+    }))
     const [isOpen, setIsOpen] = useState(false)
     const handleOpenChange = (open: boolean) => {
         setIsOpen(open)
@@ -79,7 +71,7 @@ export function DocsSearchDialog() {
                             </DialogHeader>
                             <DialogContent className='p-2'>
                                 <Menu
-                                    items={ITEMS}
+                                    items={items}
                                     renderEmptyState={() => (
                                         <div className='h-dvh md:h-[calc(50vh-4rem)] flex items-center justify-between'>
                                             <EmptyState

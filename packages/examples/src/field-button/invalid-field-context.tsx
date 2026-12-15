@@ -1,3 +1,5 @@
+'use client'
+
 import { FieldButton } from '@ui-kit.ai/components'
 import { ClipboardCopyIcon, EyeIcon, XIcon } from 'lucide-react'
 

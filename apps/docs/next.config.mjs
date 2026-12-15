@@ -1,17 +1,17 @@
+import createMDX from '@next/mdx'
+
+const withMDX = createMDX({
+    options: {
+        rehypePlugins: ['rehype-slug', `${import.meta.dirname}/rehype-article.mjs`],
+        remarkPlugins: ['remark-frontmatter', ['remark-mdx-frontmatter', { name: 'metadata' }]],
+    },
+})
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    images: {
-        unoptimized: true,
-    },
-    // Static HTML export
+    images: { unoptimized: true },
     output: 'export',
-    turbopack: {
-        rules: {
-            '*.md': {
-                type: 'raw',
-            },
-        },
-    },
+    pageExtensions: ['mdx', 'ts', 'tsx'],
 }
 
-export default nextConfig
+export default withMDX(nextConfig)

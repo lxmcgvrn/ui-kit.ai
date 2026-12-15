@@ -1,0 +1,44 @@
+---
+title: Checkbox
+description: "A checkbox allows a user to select multiple items from a list of individual\nitems, or to mark one individual item as selected."
+---
+
+import CheckboxDefault from '@ui-kit.ai/examples/checkbox/default'
+import CheckboxIsInvalid from '@ui-kit.ai/examples/checkbox/is-invalid'
+import CheckboxTextPositionLeft from '@ui-kit.ai/examples/checkbox/text-position-left'
+import CheckboxTextPositionRight from '@ui-kit.ai/examples/checkbox/text-position-right'
+
+# Checkbox
+
+<Markdown className='mb-8'>{metadata.description}</Markdown>
+
+<Preview
+    className='mb-8'
+    name='checkbox/default'
+>
+    <CheckboxDefault />
+</Preview>
+
+## Examples
+
+### Invalid
+
+<Preview name='checkbox/is-invalid'>
+    <CheckboxIsInvalid />
+</Preview>
+
+### Left
+
+<Preview name='checkbox/text-position-left'>
+    <CheckboxTextPositionLeft />
+</Preview>
+
+### Right
+
+<Preview name='checkbox/text-position-right'>
+    <CheckboxTextPositionRight />
+</Preview>
+
+## Props
+
+<Props component='Checkbox' />

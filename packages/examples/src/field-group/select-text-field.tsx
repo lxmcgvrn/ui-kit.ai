@@ -1,3 +1,5 @@
+'use client'
+
 import { FieldGroup, Input, Select, SelectButton, TextField } from '@ui-kit.ai/components'
 
 export default function FieldGroupSelectTextField() {

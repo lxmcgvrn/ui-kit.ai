@@ -4,9 +4,11 @@ import '../index.css'
 
 import { Inter } from 'next/font/google'
 
+import { PagesProvider } from '../components/providers/pages-provider'
 import { RouterProvider } from '../components/providers/router-provider'
 import { ThemeProvider } from '../components/providers/theme-provider'
 import { TopNav } from '../components/top-nav'
+import { getComponentPages } from '../lib/pages'
 
 const inter = Inter({
     preload: true,
@@ -29,7 +31,7 @@ export const metadata: Metadata = {
             url: '/favicon-dark.ico',
         },
     ],
-    title: 'ui-kit.ai',
+    title: { default: 'ui-kit.ai', template: '%s | ui-kit.ai' },
 }
 
 export const viewport: Viewport = {
@@ -45,12 +47,18 @@ export default function RootLayout({
     children: React.ReactNode
 }>) {
     return (
-        <html lang='en'>
+        <html
+            className='scroll-pt-14 scroll-smooth'
+            data-scroll-behavior='smooth'
+            lang='en'
+        >
             <body className={`${inter.className} antialiased relative overscroll-none`}>
                 <ThemeProvider>
                     <RouterProvider>
-                        <TopNav />
-                        {children}
+                        <PagesProvider pages={getComponentPages()}>
+                            <TopNav />
+                            {children}
+                        </PagesProvider>
                     </RouterProvider>
                 </ThemeProvider>
             </body>

@@ -1,7 +1,7 @@
 'use client'
 
 import { Button, Card, Input, TagButton, TextField } from '@ui-kit.ai/components'
-import { Chat as ChatStories } from '@ui-kit.ai/storybook'
+import ChatDefault from '@ui-kit.ai/examples/chat/default'
 import {
     ArrowUpIcon,
     ClipboardCopyIcon,
@@ -55,8 +55,7 @@ export function HomepageHero({ className }: { className?: string }) {
 function ChatMessages() {
     return (
         <Card className='bg-base-raised/50 backdrop-blur-3xl w-[360px] h-[180px] shadow-xl'>
-            {/* @ts-expect-error - exported stories are loosely typed */}
-            <ChatStories.Default />
+            <ChatDefault />
         </Card>
     )
 }

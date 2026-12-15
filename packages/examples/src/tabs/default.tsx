@@ -1,3 +1,5 @@
+'use client'
+
 import { Skeleton, Tab, TabList, TabPanel, Tabs } from '@ui-kit.ai/components'
 
 export default function TabsDefault() {

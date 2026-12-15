@@ -1,3 +1,5 @@
+'use client'
+
 import { Description, Form, FormSelect, Label, SelectButton } from '@ui-kit.ai/components'
 import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from 'lucide-react'
 

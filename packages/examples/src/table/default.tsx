@@ -1,3 +1,5 @@
+'use client'
+
 import { Cell, Column, Row, Table, TableBody, TableHeader } from '@ui-kit.ai/components'
 
 export default function TableDefault() {
