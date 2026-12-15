@@ -1,21 +1,20 @@
-import { render, waitFor } from '@testing-library/react'
-import { userEvent } from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
+import { render } from 'vitest-browser-react'
+import { userEvent } from 'vitest/browser'
 
-import { Button } from '../button'
-import { FieldGroup } from '../field-group'
-import { Form } from '../form'
-import { FormResetOnSubmit } from '../form-reset-on-submit'
-import { FormTextField } from '../form-text-field'
-import { Input } from '../input'
-import { Label } from '../label'
-import { TextFieldClearButton } from '../text-field'
+import { Button } from './button'
+import { FieldGroup } from './field-group'
+import { Form } from './form'
+import { FormResetOnSubmit } from './form-reset-on-submit'
+import { FormTextField } from './form-text-field'
+import { Input } from './input'
+import { Label } from './label'
+import { TextFieldClearButton } from './text-field'
 
 it('submits form with `FormTextField`', async () => {
-    const user = userEvent.setup()
     const onSubmit = vi.fn().mockImplementation(() => null)
 
-    const { getByLabelText, getByText } = render(
+    const screen = await render(
         <Form onSubmit={onSubmit}>
             <FormTextField
                 className='mb-4'
@@ -35,20 +34,21 @@ it('submits form with `FormTextField`', async () => {
         </Form>
     )
 
-    const field = getByLabelText('Email address (Text field)')
-    await user.type(field, 'test@example.com')
+    const field = screen.getByLabelText('Email address (Text field)')
+    await userEvent.type(field, 'test@example.com')
 
-    const button = getByText('Submit')
-    await user.click(button)
+    const button = screen.getByText('Submit')
+    await userEvent.click(button)
 
-    expect(onSubmit).toHaveBeenCalledWith({ email: 'test@example.com' }, expect.anything())
+    await expect
+        .poll(() => onSubmit)
+        .toHaveBeenCalledWith({ email: 'test@example.com' }, expect.anything())
 })
 
 it('`FormTextField` clears when reset after submission', async () => {
-    const user = userEvent.setup()
     const onSubmit = vi.fn().mockImplementation(() => null)
 
-    const { getByLabelText, getByText } = render(
+    const screen = await render(
         <Form onSubmit={onSubmit}>
             <FormResetOnSubmit />
             <FormTextField
@@ -69,24 +69,23 @@ it('`FormTextField` clears when reset after submission', async () => {
         </Form>
     )
 
-    const field = getByLabelText('Email address (Text field)')
-    await user.type(field, 'test@example.com')
+    const field = screen.getByLabelText('Email address (Text field)')
+    await userEvent.type(field, 'test@example.com')
 
-    const button = getByText('Submit')
-    await user.click(button)
+    const button = screen.getByText('Submit')
+    await userEvent.click(button)
 
-    expect(onSubmit).toHaveBeenCalledWith({ email: 'test@example.com' }, expect.anything())
+    await expect
+        .poll(() => onSubmit)
+        .toHaveBeenCalledWith({ email: 'test@example.com' }, expect.anything())
 
-    await waitFor(() => {
-        expect(field).toHaveValue('')
-    })
+    await expect.element(field).toHaveValue('')
 })
 
 it('handles `defaultValues` prop passed to `Form` correctly with `FormTextField`', async () => {
-    const user = userEvent.setup()
     const onSubmit = vi.fn().mockImplementation(() => null)
 
-    const { getByLabelText, getByText } = render(
+    const screen = await render(
         <Form
             onSubmit={onSubmit}
             options={{
@@ -113,20 +112,21 @@ it('handles `defaultValues` prop passed to `Form` correctly with `FormTextField`
         </Form>
     )
 
-    const field = getByLabelText('Email address (Text field)')
-    expect(field).toHaveValue('test@example.com')
+    const field = screen.getByLabelText('Email address (Text field)')
+    await expect.element(field).toHaveValue('test@example.com')
 
-    const button = getByText('Submit')
-    await user.click(button)
+    const button = screen.getByText('Submit')
+    await userEvent.click(button)
 
-    expect(onSubmit).toHaveBeenCalledWith({ email: 'test@example.com' }, expect.anything())
+    await expect
+        .poll(() => onSubmit)
+        .toHaveBeenCalledWith({ email: 'test@example.com' }, expect.anything())
 })
 
 it('handles `value` prop passed to `FormTextField`', async () => {
-    const user = userEvent.setup()
     const onSubmit = vi.fn().mockImplementation(() => null)
 
-    const { getByLabelText, getByText } = render(
+    const screen = await render(
         <Form onSubmit={onSubmit}>
             <FormTextField
                 className='mb-4'
@@ -147,20 +147,21 @@ it('handles `value` prop passed to `FormTextField`', async () => {
         </Form>
     )
 
-    const field = getByLabelText('Email address (Text field)')
-    expect(field).toHaveValue('test@example.com')
+    const field = screen.getByLabelText('Email address (Text field)')
+    await expect.element(field).toHaveValue('test@example.com')
 
-    const button = getByText('Submit')
-    await user.click(button)
+    const button = screen.getByText('Submit')
+    await userEvent.click(button)
 
-    expect(onSubmit).toHaveBeenCalledWith({ email: 'test@example.com' }, expect.anything())
+    await expect
+        .poll(() => onSubmit)
+        .toHaveBeenCalledWith({ email: 'test@example.com' }, expect.anything())
 })
 
 it('handles `defaultValue` prop passed to `FormTextField`', async () => {
-    const user = userEvent.setup()
     const onSubmit = vi.fn().mockImplementation(() => null)
 
-    const { getByLabelText, getByText } = render(
+    const screen = await render(
         <Form onSubmit={onSubmit}>
             <FormTextField
                 className='mb-4'
@@ -181,11 +182,13 @@ it('handles `defaultValue` prop passed to `FormTextField`', async () => {
         </Form>
     )
 
-    const field = getByLabelText('Email address (Text field)')
-    expect(field).toHaveValue('test@example.com')
+    const field = screen.getByLabelText('Email address (Text field)')
+    await expect.element(field).toHaveValue('test@example.com')
 
-    const button = getByText('Submit')
-    await user.click(button)
+    const button = screen.getByText('Submit')
+    await userEvent.click(button)
 
-    expect(onSubmit).toHaveBeenCalledWith({ email: 'test@example.com' }, expect.anything())
+    await expect
+        .poll(() => onSubmit)
+        .toHaveBeenCalledWith({ email: 'test@example.com' }, expect.anything())
 })

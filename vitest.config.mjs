@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import { playwright } from '@vitest/browser-playwright'
 import fs from 'node:fs'
 import path from 'node:path'
-import { configDefaults, defineConfig } from 'vitest/config'
+import { defineConfig } from 'vitest/config'
 
 const packages = ['apps', 'packages', 'tooling']
     .flatMap((group) => fs.readdirSync(group).map((name) => path.join(group, name)))
@@ -38,18 +38,12 @@ export default defineConfig({
     test: {
         globals: true,
         projects: packages.flatMap((root) => [
-            project(root, 'dom', {
-                environment: 'jsdom',
-                exclude: [...configDefaults.exclude, '**/*.browser.test.tsx'],
-                include: ['src/**/*.test.tsx'],
-                setupFiles: ['@testing-library/jest-dom/vitest'],
-            }),
             project(root, 'node', { include: ['src/**/*.test.ts'] }),
             project(root, 'browser', {
                 browser: browser(),
                 // Screenshots are compared only with `VRT=1`, since fonts differ by system.
                 env: { VRT: process.env.VRT ?? '' },
-                include: ['src/**/*.browser.test.tsx'],
+                include: ['src/**/*.test.tsx'],
             }),
         ]),
     },

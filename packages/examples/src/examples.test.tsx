@@ -5,7 +5,7 @@ import '@fontsource-variable/inter/opsz-italic.css'
 import { expect, test } from 'vitest'
 import { render } from 'vitest-browser-react'
 
-import './examples.browser.css'
+import './examples.test.css'
 
 const examples = import.meta.glob<{ default: ComponentType }>('./*/*.tsx', { eager: true })
 

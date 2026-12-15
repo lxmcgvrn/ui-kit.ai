@@ -1,19 +1,18 @@
-import { render, waitFor } from '@testing-library/react'
-import { userEvent } from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
+import { render } from 'vitest-browser-react'
+import { userEvent } from 'vitest/browser'
 
-import { Button } from '../button'
-import { Form } from '../form'
-import { FormResetOnSubmit } from '../form-reset-on-submit'
-import { FormSelect } from '../form-select'
-import { Label } from '../label'
-import { SelectButton } from '../select'
+import { Button } from './button'
+import { Form } from './form'
+import { FormResetOnSubmit } from './form-reset-on-submit'
+import { FormSelect } from './form-select'
+import { Label } from './label'
+import { SelectButton } from './select'
 
 it('submits form with `FormSelect`', async () => {
-    const user = userEvent.setup()
     const onSubmit = vi.fn().mockImplementation(() => null)
 
-    const { getAllByRole, getByLabelText, getByRole, getByText } = render(
+    const screen = await render(
         <Form onSubmit={onSubmit}>
             <FormSelect
                 items={[{ id: 'abc123', textValue: 'abc123' }]}
@@ -26,28 +25,25 @@ it('submits form with `FormSelect`', async () => {
         </Form>
     )
 
-    const field = getByLabelText('Select', {
-        selector: 'button',
-    })
-    await user.click(field)
+    const field = screen.getByLabelText('Select').and(screen.getByRole('button'))
+    await userEvent.click(field)
 
-    expect(getByRole('listbox')).toBeInTheDocument()
+    await expect.element(screen.getByRole('listbox')).toBeInTheDocument()
 
-    const option = getAllByRole('option')[0]
-    expect(option).toBeInTheDocument()
-    await user.click(option as HTMLElement)
+    const option = screen.getByRole('option').first()
+    await expect.element(option).toBeInTheDocument()
+    await userEvent.click(option)
 
-    const button = getByText('Submit')
-    await user.click(button)
+    const button = screen.getByText('Submit')
+    await userEvent.click(button)
 
-    expect(onSubmit).toHaveBeenCalledWith({ select: 'abc123' }, expect.anything())
+    await expect.poll(() => onSubmit).toHaveBeenCalledWith({ select: 'abc123' }, expect.anything())
 })
 
 it('`FormSelect` clears when reset after submission', async () => {
-    const user = userEvent.setup()
     const onSubmit = vi.fn().mockImplementation(() => null)
 
-    const { getAllByRole, getByLabelText, getByRole, getByText } = render(
+    const screen = await render(
         <Form onSubmit={onSubmit}>
             <FormResetOnSubmit />
             <FormSelect
@@ -61,34 +57,29 @@ it('`FormSelect` clears when reset after submission', async () => {
         </Form>
     )
 
-    const field = getByLabelText('Select', {
-        selector: 'button',
-    })
-    await user.click(field)
+    const field = screen.getByLabelText('Select').and(screen.getByRole('button'))
+    await userEvent.click(field)
 
-    expect(getByRole('listbox')).toBeInTheDocument()
+    await expect.element(screen.getByRole('listbox')).toBeInTheDocument()
 
-    const option = getAllByRole('option')[0]
-    expect(option).toBeInTheDocument()
-    await user.click(option as HTMLElement)
+    const option = screen.getByRole('option').first()
+    await expect.element(option).toBeInTheDocument()
+    await userEvent.click(option)
 
-    expect(field).toHaveTextContent('abc123')
+    await expect.element(field).toHaveTextContent('abc123')
 
-    const button = getByText('Submit')
-    await user.click(button)
+    const button = screen.getByText('Submit')
+    await userEvent.click(button)
 
-    expect(onSubmit).toHaveBeenCalledWith({ select: 'abc123' }, expect.anything())
+    await expect.poll(() => onSubmit).toHaveBeenCalledWith({ select: 'abc123' }, expect.anything())
 
-    await waitFor(() => {
-        expect(field).not.toHaveTextContent('abc123')
-    })
+    await expect.element(field).not.toHaveTextContent('abc123')
 })
 
 it('handles `defaultValues` prop passed to `Form` correctly with `FormSelect`', async () => {
-    const user = userEvent.setup()
     const onSubmit = vi.fn().mockImplementation(() => null)
 
-    const { getByLabelText, getByText } = render(
+    const screen = await render(
         <Form
             onSubmit={onSubmit}
             options={{
@@ -108,20 +99,19 @@ it('handles `defaultValues` prop passed to `Form` correctly with `FormSelect`', 
         </Form>
     )
 
-    const field = getByLabelText('Select')
-    expect(field).toHaveTextContent('abc123')
+    const field = screen.getByLabelText('Select')
+    await expect.element(field).toHaveTextContent('abc123')
 
-    const button = getByText('Submit')
-    await user.click(button)
+    const button = screen.getByText('Submit')
+    await userEvent.click(button)
 
-    expect(onSubmit).toHaveBeenCalledWith({ select: 'abc123' }, expect.anything())
+    await expect.poll(() => onSubmit).toHaveBeenCalledWith({ select: 'abc123' }, expect.anything())
 })
 
 it('handles `selectedKey` prop passed to `FormSelect`', async () => {
-    const user = userEvent.setup()
     const onSubmit = vi.fn().mockImplementation(() => null)
 
-    const { getByLabelText, getByText } = render(
+    const screen = await render(
         <Form onSubmit={onSubmit}>
             <FormSelect
                 items={[{ id: 'abc123', textValue: 'abc123' }]}
@@ -135,20 +125,19 @@ it('handles `selectedKey` prop passed to `FormSelect`', async () => {
         </Form>
     )
 
-    const field = getByLabelText('Select')
-    expect(field).toHaveTextContent('abc123')
+    const field = screen.getByLabelText('Select')
+    await expect.element(field).toHaveTextContent('abc123')
 
-    const button = getByText('Submit')
-    await user.click(button)
+    const button = screen.getByText('Submit')
+    await userEvent.click(button)
 
-    expect(onSubmit).toHaveBeenCalledWith({ select: 'abc123' }, expect.anything())
+    await expect.poll(() => onSubmit).toHaveBeenCalledWith({ select: 'abc123' }, expect.anything())
 })
 
 it('handles `defaultSelectedKey` prop passed to `FormSelect`', async () => {
-    const user = userEvent.setup()
     const onSubmit = vi.fn().mockImplementation(() => null)
 
-    const { getByLabelText, getByText } = render(
+    const screen = await render(
         <Form onSubmit={onSubmit}>
             <FormSelect
                 defaultSelectedKey='abc123'
@@ -162,11 +151,11 @@ it('handles `defaultSelectedKey` prop passed to `FormSelect`', async () => {
         </Form>
     )
 
-    const field = getByLabelText('Select')
-    expect(field).toHaveTextContent('abc123')
+    const field = screen.getByLabelText('Select')
+    await expect.element(field).toHaveTextContent('abc123')
 
-    const button = getByText('Submit')
-    await user.click(button)
+    const button = screen.getByText('Submit')
+    await userEvent.click(button)
 
-    expect(onSubmit).toHaveBeenCalledWith({ select: 'abc123' }, expect.anything())
+    await expect.poll(() => onSubmit).toHaveBeenCalledWith({ select: 'abc123' }, expect.anything())
 })

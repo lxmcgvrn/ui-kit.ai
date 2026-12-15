@@ -34,7 +34,6 @@
     },
     "devDependencies": {
         "@microsoft/api-extractor": "catalog:",
-        "@testing-library/jest-dom": "catalog:",
         "@ui-kit.ai/components": "workspace:*",
         "@vitejs/plugin-react": "catalog:",
         "typescript": "catalog:",
