@@ -6,7 +6,7 @@
     "homepage": "https://ui-kit.ai",
     "repository": {
         "type": "git",
-        "url": "https://github.com/alex-mcgovern/ui-kit.ai"
+        "url": "https://github.com/lxmcgvrn/ui-kit.ai"
     },
     "license": "MIT",
     "author": "Alex McGovern",
@@ -27,8 +27,7 @@
         "check:prettier": "prettier . --check",
         "check:tsc": "tsc",
         "fix:eslint": "eslint . --fix",
-        "fix:prettier": "prettier . --write",
-        "publish-packages": "pnpm publish --access public --no-git-checks"
+        "fix:prettier": "prettier . --write"
     },
     "dependencies": {
         "highlight.js": "11.11.1",
@@ -67,7 +66,7 @@
         "vitest-browser-react": "catalog:"
     },
     "engines": {
-        "node": "22.x"
+        "node": ">=22"
     },
     "publishConfig": {
         "exports": {

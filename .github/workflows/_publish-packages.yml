@@ -1,0 +1,48 @@
+# SENSITIVE: this job can publish to npm. npm trusts on-main.yml and the npm
+# environment by name, so there is no token, and renaming either breaks it.
+# Read "GitHub Actions" in AGENTS.md before changing this file.
+name: Publish packages
+
+on: workflow_call
+
+permissions: {}
+
+jobs:
+    publish-packages:
+        name: Publish to npm
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        environment: npm
+        permissions:
+            contents: read
+            id-token: write
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+                  sparse-checkout: .nvmrc
+                  sparse-checkout-cone-mode: false
+
+            - name: Download the packages
+              uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+              with:
+                  name: packages
+                  path: tarballs
+
+            - name: Setup Node
+              uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version-file: .nvmrc
+                  package-manager-cache: false
+
+            # Never install or build here. Skips published versions, so that a failed
+            # run can be re-run.
+            - name: Publish
+              run: |
+                  for tarball in ./tarballs/*.tgz; do
+                      id=$(tar -xOf "$tarball" package/package.json | jq -r '"\(.name)@\(.version)"')
+                      if [ -z "$(npm view "$id" version 2> /dev/null)" ]; then
+                          npm publish "$tarball" --access public --ignore-scripts
+                      fi
+                  done

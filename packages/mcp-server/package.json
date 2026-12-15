@@ -4,7 +4,7 @@
     "homepage": "https://ui-kit.ai",
     "repository": {
         "type": "git",
-        "url": "https://github.com/alex-mcgovern/ui-kit.ai"
+        "url": "https://github.com/lxmcgvrn/ui-kit.ai"
     },
     "license": "MIT",
     "author": "Alex McGovern",
@@ -19,8 +19,7 @@
         "check:eslint": "eslint .",
         "check:prettier": "prettier . --check",
         "fix:eslint": "eslint . --fix",
-        "fix:prettier": "prettier . --write",
-        "publish-packages": "pnpm publish --access public --no-git-checks"
+        "fix:prettier": "prettier . --write"
     },
     "dependencies": {
         "@modelcontextprotocol/sdk": "1.11.4",
@@ -35,6 +34,6 @@
         "typescript": "catalog:"
     },
     "engines": {
-        "node": "22.x"
+        "node": ">=22"
     }
 }

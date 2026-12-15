@@ -2,9 +2,46 @@ packages:
     - apps/*
     - packages/*
     - tooling/*
-onlyBuiltDependencies:
-    - esbuild
-    - msw
+saveExact: true
+# Minutes: 7 days
+minimumReleaseAge: 10080
+# Already in the lockfile when the rule was added. Delete after 2026-12-21.
+minimumReleaseAgeExclude:
+    - '@babel/parser@7.29.19'
+    - '@babel/types@7.29.18'
+    - '@fontsource-variable/inter@5.3.2'
+    - '@microsoft/api-extractor-model@7.33.18'
+    - '@microsoft/api-extractor@7.61.0'
+    - '@rolldown/pluginutils@1.1.2'
+    - '@rushstack/node-core-library@5.25.4'
+    - '@rushstack/terminal@0.24.10'
+    - '@rushstack/ts-command-line@5.3.20'
+    - 'acorn@8.19.2'
+    - 'baseline-browser-mapping@2.11.44'
+    - 'minimatch@11.0.13'
+    - 'playwright-core@1.66.0'
+    - 'playwright@1.66.0'
+    - 'postcss@8.5.35'
+    - 'vite@8.4.3'
+    - 'ws@8.23.2'
+    - '@typescript-eslint/*@8.76.0'
+allowBuilds:
+    '@tailwindcss/oxide': false
+    esbuild: true
+    msw: true
+# TODO: Investigate more elegant solution to hoist these packages
+publicHoistPattern:
+    - '@testing-library/jest-dom'
+    - '@types/node'
+    - '@vitest*'
+    - '*eslint*'
+    - '*vite*'
+    - jsdom
+    - prettier*
+    - '*prettier*'
+    - tailwindcss
+    - typescript
+    - vitest*
 catalog:
     '@microsoft/api-extractor': 7.61.0
     '@testing-library/jest-dom': 8.0.0
