@@ -1,19 +1,18 @@
-import { render } from '@testing-library/react'
-import { userEvent } from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
+import { render } from 'vitest-browser-react'
+import { userEvent } from 'vitest/browser'
 
-import { Button } from '../button'
-import { Checkbox } from '../checkbox'
-import { Form } from '../form'
-import { FormCheckboxGroup } from '../form-checkbox-group'
-import { FormResetOnSubmit } from '../form-reset-on-submit'
-import { Label } from '../label'
+import { Button } from './button'
+import { Checkbox } from './checkbox'
+import { Form } from './form'
+import { FormCheckboxGroup } from './form-checkbox-group'
+import { FormResetOnSubmit } from './form-reset-on-submit'
+import { Label } from './label'
 
 it('submits form with `FormCheckboxGroup`', async () => {
-    const user = userEvent.setup()
     const onSubmit = vi.fn().mockImplementation(() => null)
 
-    const { getByLabelText, getByText } = render(
+    const screen = await render(
         <Form onSubmit={onSubmit}>
             <FormCheckboxGroup name='communication_preference'>
                 <Label>Communication preference</Label>
@@ -34,27 +33,26 @@ it('submits form with `FormCheckboxGroup`', async () => {
         </Form>
     )
 
-    const fieldA = getByLabelText('Account updates')
-    await user.click(fieldA)
-    const fieldB = getByLabelText('Newsletter')
-    await user.click(fieldB)
+    await userEvent.click(screen.getByText('Account updates'))
+    await userEvent.click(screen.getByText('Newsletter'))
 
-    const button = getByText('Submit')
-    await user.click(button)
+    const button = screen.getByText('Submit')
+    await userEvent.click(button)
 
-    expect(onSubmit).toHaveBeenCalledWith(
-        {
-            communication_preference: ['account_updates', 'newsletter'],
-        },
-        expect.anything()
-    )
+    await expect
+        .poll(() => onSubmit)
+        .toHaveBeenCalledWith(
+            {
+                communication_preference: ['account_updates', 'newsletter'],
+            },
+            expect.anything()
+        )
 })
 
 it('`FormCheckboxGroup` clears when reset after submission', async () => {
-    const user = userEvent.setup()
     const onSubmit = vi.fn().mockImplementation(() => null)
 
-    const { getByLabelText, getByText } = render(
+    const screen = await render(
         <Form onSubmit={onSubmit}>
             <FormResetOnSubmit />
             <FormCheckboxGroup name='communication_preference'>
@@ -76,30 +74,31 @@ it('`FormCheckboxGroup` clears when reset after submission', async () => {
         </Form>
     )
 
-    const fieldA = getByLabelText('Account updates')
-    await user.click(fieldA)
-    const fieldB = getByLabelText('Newsletter')
-    await user.click(fieldB)
+    const fieldA = screen.getByLabelText('Account updates')
+    await userEvent.click(screen.getByText('Account updates'))
+    const fieldB = screen.getByLabelText('Newsletter')
+    await userEvent.click(screen.getByText('Newsletter'))
 
-    const button = getByText('Submit')
-    await user.click(button)
+    const button = screen.getByText('Submit')
+    await userEvent.click(button)
 
-    expect(onSubmit).toHaveBeenCalledWith(
-        {
-            communication_preference: ['account_updates', 'newsletter'],
-        },
-        expect.anything()
-    )
+    await expect
+        .poll(() => onSubmit)
+        .toHaveBeenCalledWith(
+            {
+                communication_preference: ['account_updates', 'newsletter'],
+            },
+            expect.anything()
+        )
 
-    expect(fieldA).not.toBeChecked()
-    expect(fieldB).not.toBeChecked()
+    await expect.element(fieldA).not.toBeChecked()
+    await expect.element(fieldB).not.toBeChecked()
 })
 
 it('handles `defaultValues` prop passed to `Form` correctly with `FormCheckboxGroup`', async () => {
-    const user = userEvent.setup()
     const onSubmit = vi.fn().mockImplementation(() => null)
 
-    const { getByLabelText, getByText } = render(
+    const screen = await render(
         <Form
             onSubmit={onSubmit}
             options={{
@@ -127,28 +126,29 @@ it('handles `defaultValues` prop passed to `Form` correctly with `FormCheckboxGr
         </Form>
     )
 
-    const fieldA = getByLabelText('Account updates')
-    const fieldB = getByLabelText('Newsletter')
+    const fieldA = screen.getByLabelText('Account updates')
+    const fieldB = screen.getByLabelText('Newsletter')
 
-    expect(fieldA).toBeChecked()
-    expect(fieldB).toBeChecked()
+    await expect.element(fieldA).toBeChecked()
+    await expect.element(fieldB).toBeChecked()
 
-    const button = getByText('Submit')
-    await user.click(button)
+    const button = screen.getByText('Submit')
+    await userEvent.click(button)
 
-    expect(onSubmit).toHaveBeenCalledWith(
-        {
-            communication_preference: ['account_updates', 'newsletter'],
-        },
-        expect.anything()
-    )
+    await expect
+        .poll(() => onSubmit)
+        .toHaveBeenCalledWith(
+            {
+                communication_preference: ['account_updates', 'newsletter'],
+            },
+            expect.anything()
+        )
 })
 
 it('handles `values` prop passed to `Form` correctly with `FormCheckboxGroup`', async () => {
-    const user = userEvent.setup()
     const onSubmit = vi.fn().mockImplementation(() => null)
 
-    const { getByLabelText, getByText } = render(
+    const screen = await render(
         <Form
             onSubmit={onSubmit}
             options={{
@@ -176,28 +176,29 @@ it('handles `values` prop passed to `Form` correctly with `FormCheckboxGroup`', 
         </Form>
     )
 
-    const fieldA = getByLabelText('Account updates')
-    const fieldB = getByLabelText('Newsletter')
+    const fieldA = screen.getByLabelText('Account updates')
+    const fieldB = screen.getByLabelText('Newsletter')
 
-    expect(fieldA).toBeChecked()
-    expect(fieldB).toBeChecked()
+    await expect.element(fieldA).toBeChecked()
+    await expect.element(fieldB).toBeChecked()
 
-    const button = getByText('Submit')
-    await user.click(button)
+    const button = screen.getByText('Submit')
+    await userEvent.click(button)
 
-    expect(onSubmit).toHaveBeenCalledWith(
-        {
-            communication_preference: ['account_updates', 'newsletter'],
-        },
-        expect.anything()
-    )
+    await expect
+        .poll(() => onSubmit)
+        .toHaveBeenCalledWith(
+            {
+                communication_preference: ['account_updates', 'newsletter'],
+            },
+            expect.anything()
+        )
 })
 
 it('handles `defaultValue` prop passed to `FormCheckboxGroup`', async () => {
-    const user = userEvent.setup()
     const onSubmit = vi.fn().mockImplementation(() => null)
 
-    const { getByLabelText, getByText } = render(
+    const screen = await render(
         <Form onSubmit={onSubmit}>
             <FormCheckboxGroup
                 defaultValue={['account_updates', 'newsletter']}
@@ -221,19 +222,21 @@ it('handles `defaultValue` prop passed to `FormCheckboxGroup`', async () => {
         </Form>
     )
 
-    const fieldA = getByLabelText('Account updates')
-    const fieldB = getByLabelText('Newsletter')
+    const fieldA = screen.getByLabelText('Account updates')
+    const fieldB = screen.getByLabelText('Newsletter')
 
-    expect(fieldA).toBeChecked()
-    expect(fieldB).toBeChecked()
+    await expect.element(fieldA).toBeChecked()
+    await expect.element(fieldB).toBeChecked()
 
-    const button = getByText('Submit')
-    await user.click(button)
+    const button = screen.getByText('Submit')
+    await userEvent.click(button)
 
-    expect(onSubmit).toHaveBeenCalledWith(
-        {
-            communication_preference: ['account_updates', 'newsletter'],
-        },
-        expect.anything()
-    )
+    await expect
+        .poll(() => onSubmit)
+        .toHaveBeenCalledWith(
+            {
+                communication_preference: ['account_updates', 'newsletter'],
+            },
+            expect.anything()
+        )
 })

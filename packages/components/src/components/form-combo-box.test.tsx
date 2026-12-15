@@ -1,19 +1,18 @@
-import { render, waitFor } from '@testing-library/react'
-import { userEvent } from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
+import { render } from 'vitest-browser-react'
+import { userEvent } from 'vitest/browser'
 
-import { Button } from '../button'
-import { ComboBoxInput } from '../combo-box'
-import { Form } from '../form'
-import { FormComboBox } from '../form-combo-box'
-import { FormResetOnSubmit } from '../form-reset-on-submit'
-import { Label } from '../label'
+import { Button } from './button'
+import { ComboBoxInput } from './combo-box'
+import { Form } from './form'
+import { FormComboBox } from './form-combo-box'
+import { FormResetOnSubmit } from './form-reset-on-submit'
+import { Label } from './label'
 
 it('submits form with `Form.ComboBox`', async () => {
-    const user = userEvent.setup()
     const onSubmit = vi.fn().mockImplementation(() => null)
 
-    const { getAllByRole, getByLabelText, getByRole, getByText } = render(
+    const screen = await render(
         <Form onSubmit={onSubmit}>
             <FormComboBox
                 items={[{ id: 'abc123', textValue: 'abc123' }]}
@@ -26,26 +25,27 @@ it('submits form with `Form.ComboBox`', async () => {
         </Form>
     )
 
-    const field = getByLabelText('ComboBox')
-    await user.click(field)
+    const field = screen.getByRole('combobox', { name: 'ComboBox' })
+    await userEvent.click(field)
 
-    expect(getByRole('listbox')).toBeInTheDocument()
+    await expect.element(screen.getByRole('listbox')).toBeInTheDocument()
 
-    const option = getAllByRole('option')[0]
-    expect(option).toBeInTheDocument()
-    await user.click(option as HTMLElement)
+    const option = screen.getByRole('option').first()
+    await expect.element(option).toBeInTheDocument()
+    await userEvent.click(option)
 
-    const button = getByText('Submit')
-    await user.click(button)
+    const button = screen.getByText('Submit')
+    await userEvent.click(button)
 
-    expect(onSubmit).toHaveBeenCalledWith({ combobox: 'abc123' }, expect.anything())
+    await expect
+        .poll(() => onSubmit)
+        .toHaveBeenCalledWith({ combobox: 'abc123' }, expect.anything())
 })
 
 it('`Form.ComboBox` clears when reset after submission', async () => {
-    const user = userEvent.setup()
     const onSubmit = vi.fn().mockImplementation(() => null)
 
-    const { getAllByRole, getByLabelText, getByRole, getByText } = render(
+    const screen = await render(
         <Form onSubmit={onSubmit}>
             <FormResetOnSubmit />
             <FormComboBox
@@ -59,32 +59,31 @@ it('`Form.ComboBox` clears when reset after submission', async () => {
         </Form>
     )
 
-    const field = getByLabelText('ComboBox')
-    await user.click(field)
+    const field = screen.getByRole('combobox', { name: 'ComboBox' })
+    await userEvent.click(field)
 
-    expect(getByRole('listbox')).toBeInTheDocument()
+    await expect.element(screen.getByRole('listbox')).toBeInTheDocument()
 
-    const option = getAllByRole('option')[0]
-    expect(option).toBeInTheDocument()
-    await user.click(option as HTMLElement)
+    const option = screen.getByRole('option').first()
+    await expect.element(option).toBeInTheDocument()
+    await userEvent.click(option)
 
-    expect(field).toHaveValue('abc123')
+    await expect.element(field).toHaveValue('abc123')
 
-    const button = getByText('Submit')
-    await user.click(button)
+    const button = screen.getByText('Submit')
+    await userEvent.click(button)
 
-    expect(onSubmit).toHaveBeenCalledWith({ combobox: 'abc123' }, expect.anything())
+    await expect
+        .poll(() => onSubmit)
+        .toHaveBeenCalledWith({ combobox: 'abc123' }, expect.anything())
 
-    await waitFor(() => {
-        expect(field).not.toHaveValue('abc123')
-    })
+    await expect.element(field).not.toHaveValue('abc123')
 })
 
 it('handles `defaultValues` prop passed to `Form` correctly with `Form.ComboBox`', async () => {
-    const user = userEvent.setup()
     const onSubmit = vi.fn().mockImplementation(() => null)
 
-    const { getByLabelText, getByText } = render(
+    const screen = await render(
         <Form
             onSubmit={onSubmit}
             options={{
@@ -104,20 +103,21 @@ it('handles `defaultValues` prop passed to `Form` correctly with `Form.ComboBox`
         </Form>
     )
 
-    const field = getByLabelText('ComboBox')
-    expect(field).toHaveValue('abc123')
+    const field = screen.getByRole('combobox', { name: 'ComboBox' })
+    await expect.element(field).toHaveValue('abc123')
 
-    const button = getByText('Submit')
-    await user.click(button)
+    const button = screen.getByText('Submit')
+    await userEvent.click(button)
 
-    expect(onSubmit).toHaveBeenCalledWith({ combobox: 'abc123' }, expect.anything())
+    await expect
+        .poll(() => onSubmit)
+        .toHaveBeenCalledWith({ combobox: 'abc123' }, expect.anything())
 })
 
 it('handles `selectedKey` prop passed to `Form.ComboBox`', async () => {
-    const user = userEvent.setup()
     const onSubmit = vi.fn().mockImplementation(() => null)
 
-    const { getByLabelText, getByText } = render(
+    const screen = await render(
         <Form onSubmit={onSubmit}>
             <FormComboBox
                 items={[{ id: 'abc123', textValue: 'abc123' }]}
@@ -131,20 +131,21 @@ it('handles `selectedKey` prop passed to `Form.ComboBox`', async () => {
         </Form>
     )
 
-    const field = getByLabelText('ComboBox')
-    expect(field).toHaveValue('abc123')
+    const field = screen.getByRole('combobox', { name: 'ComboBox' })
+    await expect.element(field).toHaveValue('abc123')
 
-    const button = getByText('Submit')
-    await user.click(button)
+    const button = screen.getByText('Submit')
+    await userEvent.click(button)
 
-    expect(onSubmit).toHaveBeenCalledWith({ combobox: 'abc123' }, expect.anything())
+    await expect
+        .poll(() => onSubmit)
+        .toHaveBeenCalledWith({ combobox: 'abc123' }, expect.anything())
 })
 
 it('handles `defaultSelectedKey` prop passed to `Form.ComboBox`', async () => {
-    const user = userEvent.setup()
     const onSubmit = vi.fn().mockImplementation(() => null)
 
-    const { getByLabelText, getByText } = render(
+    const screen = await render(
         <Form onSubmit={onSubmit}>
             <FormComboBox
                 defaultSelectedKey='abc123'
@@ -158,20 +159,21 @@ it('handles `defaultSelectedKey` prop passed to `Form.ComboBox`', async () => {
         </Form>
     )
 
-    const field = getByLabelText('ComboBox')
-    expect(field).toHaveValue('abc123')
+    const field = screen.getByRole('combobox', { name: 'ComboBox' })
+    await expect.element(field).toHaveValue('abc123')
 
-    const button = getByText('Submit')
-    await user.click(button)
+    const button = screen.getByText('Submit')
+    await userEvent.click(button)
 
-    expect(onSubmit).toHaveBeenCalledWith({ combobox: 'abc123' }, expect.anything())
+    await expect
+        .poll(() => onSubmit)
+        .toHaveBeenCalledWith({ combobox: 'abc123' }, expect.anything())
 })
 
 it('Filters with typeahead when filtering', async () => {
-    const user = userEvent.setup()
     const onSubmit = vi.fn().mockImplementation(() => null)
 
-    const { getAllByRole, getByLabelText, getByRole, getByText } = render(
+    const screen = await render(
         <Form onSubmit={onSubmit}>
             <FormComboBox
                 defaultItems={[
@@ -189,27 +191,26 @@ it('Filters with typeahead when filtering', async () => {
         </Form>
     )
 
-    const field = getByLabelText('ComboBox')
-    await user.click(field)
-    await user.type(field, 'Urgent')
+    const field = screen.getByRole('combobox', { name: 'ComboBox' })
+    await userEvent.click(field)
+    await userEvent.type(field, 'Urgent')
 
-    expect(getByRole('listbox')).toBeInTheDocument()
+    await expect.element(screen.getByRole('listbox')).toBeInTheDocument()
 
-    const options = getAllByRole('option')
-    expect(options.length).toBe(1)
-    await user.click(options[0] as HTMLElement)
+    const options = screen.getByRole('option')
+    await expect.poll(() => options.elements()).toHaveLength(1)
+    await userEvent.click(options.first())
 
-    const button = getByText('Submit')
-    await user.click(button)
+    const button = screen.getByText('Submit')
+    await userEvent.click(button)
 
-    expect(onSubmit).toHaveBeenCalledWith({ combobox: 'p0' }, expect.anything())
+    await expect.poll(() => onSubmit).toHaveBeenCalledWith({ combobox: 'p0' }, expect.anything())
 })
 
 it("Clearing combobox doesn't throw", async () => {
-    const user = userEvent.setup()
     const onSubmit = vi.fn().mockImplementation(() => null)
 
-    const { getAllByRole, getByLabelText, getByRole, getByText } = render(
+    const screen = await render(
         <Form onSubmit={onSubmit}>
             <FormComboBox
                 defaultItems={[
@@ -228,19 +229,19 @@ it("Clearing combobox doesn't throw", async () => {
         </Form>
     )
 
-    const field = getByLabelText('ComboBox')
-    await user.click(field)
-    await user.clear(field)
-    await user.type(field, 'Urgent')
+    const field = screen.getByRole('combobox', { name: 'ComboBox' })
+    await userEvent.click(field)
+    await userEvent.clear(field)
+    await userEvent.type(field, 'Urgent')
 
-    expect(getByRole('listbox')).toBeInTheDocument()
+    await expect.element(screen.getByRole('listbox')).toBeInTheDocument()
 
-    const options = getAllByRole('option')
-    expect(options.length).toBe(1)
-    await user.click(options[0] as HTMLElement)
+    const options = screen.getByRole('option')
+    await expect.poll(() => options.elements()).toHaveLength(1)
+    await userEvent.click(options.first())
 
-    const button = getByText('Submit')
-    await user.click(button)
+    const button = screen.getByText('Submit')
+    await userEvent.click(button)
 
-    expect(onSubmit).toHaveBeenCalledWith({ combobox: 'p0' }, expect.anything())
+    await expect.poll(() => onSubmit).toHaveBeenCalledWith({ combobox: 'p0' }, expect.anything())
 })
