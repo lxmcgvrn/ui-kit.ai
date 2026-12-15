@@ -28,7 +28,6 @@ const ignores = {
         '**/out',
         '**/vite.config.mjs.timestamp-*.mjs',
         'apps/docs/public/mockServiceWorker.js',
-        'packages/storybook/public/mockServiceWorker.js',
     ],
 }
 
@@ -280,28 +279,6 @@ const tests = {
 }
 
 /** @type {import("eslint").Linter.Config} */
-const stories = {
-    files: ['packages/storybook/**/*.stories.tsx'],
-    name: 'ui-kit/stories',
-    rules: {
-        'no-restricted-syntax': [
-            'error',
-            {
-                message: 'Story exports must have a parameters property',
-                selector:
-                    "ExportNamedDeclaration > VariableDeclaration > VariableDeclarator > ObjectExpression:not(:has(Property[key.name='parameters']))",
-            },
-            {
-                message: 'Story parameters must have a displayName property',
-                selector:
-                    "Property[key.name='parameters'] > ObjectExpression:not(:has(Property[key.name='displayName']))",
-            },
-        ],
-        'sonarjs/no-duplicate-string': 'off',
-    },
-}
-
-/** @type {import("eslint").Linter.Config} */
 const components = {
     files: ['packages/components/**'],
     name: 'ui-kit/components',
@@ -332,6 +309,5 @@ export default [
     perfectionist,
     tailwind,
     tests,
-    stories,
     components,
 ]

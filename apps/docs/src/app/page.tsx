@@ -7,14 +7,11 @@ import {
     Input,
     LinkButton,
     Markdown,
-    TagLink,
     TextField,
     TextFieldCopyButton,
 } from '@ui-kit.ai/components'
 import {
-    ArrowRight,
     BlocksIcon,
-    BotIcon,
     ChevronRightIcon,
     CodeIcon,
     DownloadIcon,
@@ -42,7 +39,6 @@ export default function Home() {
         >
             <HomepageSection className='grid grid-cols-1 md:grid-cols-[3fr_2fr] gap-8 items-center'>
                 <div>
-                    <HeroCtaSecondary className='mb-2' />
                     <HeroContent />
                     <HeroCtaPrimary className='mt-6' />
                 </div>
@@ -73,10 +69,10 @@ export default function Home() {
                         title='Accessible'
                     />
                     <HomepageCard
-                        description='Give your assistant UI super powers with our [MCP server](/docs/getting-started/mcp-server).'
+                        description='Thoroughly documented with [examples](/docs/components/alert) and [recipes](/recipes).'
                         gradientClassName='from-0% via-0% to-100%'
-                        icon={BotIcon}
-                        title='MCP server'
+                        icon={CodeIcon}
+                        title='Developer experience'
                     />
                     {/* Row 2 */}
                     <HomepageCard
@@ -96,12 +92,6 @@ export default function Home() {
                         gradientClassName='from-0% via-20% to-166%'
                         icon={ZapIcon}
                         title='Performant'
-                    />
-                    <HomepageCard
-                        description='Thoroughly documented with [examples](/docs/components/alert) and [recipes](/recipes).'
-                        gradientClassName='from-0% via-10% to-133%'
-                        icon={CodeIcon}
-                        title='Developer experience'
                     />
                 </div>
             </HomepageSection>
@@ -165,23 +155,6 @@ function HeroCtaPrimary({ className }: { className?: string }) {
                 </FieldGroup>
             </TextField>
         </div>
-    )
-}
-
-function HeroCtaSecondary({ className }: { className?: string }) {
-    return (
-        <TagLink
-            className={twMerge(
-                className,
-                'h-6',
-                'bg-gradient-to-r from-[var(--theme-error-tint-dark)] via-[var(--theme-info-tint-dark)] to-[var(--theme-info-tint-light)]'
-            )}
-            href={hrefs.docs.getting_started.mcp_server}
-            slotLeft={<ZapIcon />}
-            slotRight={<ArrowRight className='-ml-1.5' />}
-        >
-            Build faster with the ui-kit.ai MCP server
-        </TagLink>
     )
 }
 
