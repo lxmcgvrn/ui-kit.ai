@@ -1,0 +1,5 @@
+import { Label } from '@ui-kit.ai/components'
+
+export default function LabelDefault() {
+    return <Label>This is a label</Label>
+}

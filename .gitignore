@@ -9,3 +9,4 @@ packages/mcp-server/resources
 packages/theme/src/style.css
 tsconfig.tsbuildinfo
 vite.config.mjs.timestamp-*
+.vitest-attachments
