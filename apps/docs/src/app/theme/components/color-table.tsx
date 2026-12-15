@@ -13,7 +13,6 @@ import {
 } from '@ui-kit.ai/components'
 import { Color } from '@ui-kit.ai/theme'
 import { CircleSlash2 } from 'lucide-react'
-// @ts-expect-error - it's a peer dependency
 import { Button } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 

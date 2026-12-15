@@ -8,6 +8,11 @@ export function generateStaticParams() {
     }))
 }
 
-export default function Page({ params }: { params: { component: keyof typeof components } }) {
-    return <ComponentDocsPageContent component={params.component} />
+export default async function Page({
+    params,
+}: {
+    params: Promise<{ component: keyof typeof components }>
+}) {
+    const { component } = await params
+    return <ComponentDocsPageContent component={component} />
 }

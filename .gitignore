@@ -3,6 +3,7 @@
 .turbo
 **/*/dist
 node_modules
+apps/docs/next-env.d.ts
 apps/docs/out
 packages/mcp-server/resources
 tsconfig.tsbuildinfo
