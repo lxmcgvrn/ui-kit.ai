@@ -9,6 +9,7 @@
     "tasks": {
         "//#check:vitest": {
             "cache": false,
+            "dependsOn": ["@ui-kit.ai/theme#gen"],
             "outputLogs": "new-only"
         },
         "@ui-kit.ai/metadata#gen": {
