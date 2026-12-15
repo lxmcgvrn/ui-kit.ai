@@ -2,7 +2,7 @@ import fs from 'fs'
 import path from 'path'
 import { describe, expect, test } from 'vitest'
 
-const componentsDir = path.join(__dirname, '..')
+const componentsDir = import.meta.dirname
 
 const files = fs.readdirSync(componentsDir)
 const componentFiles = files.filter(

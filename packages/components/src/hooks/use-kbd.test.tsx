@@ -1,7 +1,8 @@
-import { act, renderHook } from '@testing-library/react'
+import { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { renderHook } from 'vitest-browser-react'
 
-import { useKbd } from '../use-kbd'
+import { useKbd } from './use-kbd'
 
 describe('useKbd', () => {
     const mockKeyDown = async (
@@ -30,7 +31,7 @@ describe('useKbd', () => {
 
     it('should handle a simple key press', async () => {
         const handleW = vi.fn()
-        renderHook(() => useKbd([['w', handleW]]))
+        await renderHook(() => useKbd([['w', handleW]]))
 
         await mockKeyDown('w')
         expect(handleW).toHaveBeenCalledTimes(1)
@@ -42,7 +43,7 @@ describe('useKbd', () => {
 
     it('should handle shortcut with modifier key', async () => {
         const handler = vi.fn()
-        renderHook(() => useKbd([['Control+C', handler]]))
+        await renderHook(() => useKbd([['Control+C', handler]]))
 
         // Without modifier should not trigger
         await mockKeyDown('c')
@@ -55,7 +56,7 @@ describe('useKbd', () => {
 
     it('should handle shortcuts with multiple modifier keys', async () => {
         const handler = vi.fn()
-        renderHook(() => useKbd([['Command+Shift+X', handler]]))
+        await renderHook(() => useKbd([['Command+Shift+X', handler]]))
 
         // With incomplete modifiers should not trigger
         await mockKeyDown('x', { metaKey: true })
@@ -70,7 +71,7 @@ describe('useKbd', () => {
         const handler = vi.fn()
         const shortcut = 'ArrowUp+ArrowUp+ArrowDown'
 
-        renderHook(() => useKbd([[shortcut, handler]]))
+        await renderHook(() => useKbd([[shortcut, handler]]))
 
         // Partial sequence should not trigger
         await mockKeyDown('ArrowUp')
@@ -92,7 +93,7 @@ describe('useKbd', () => {
         const konamiHandler = vi.fn()
         const shortcut = 'ArrowUp+ArrowUp+ArrowDown+ArrowDown'
 
-        renderHook(() => useKbd([[shortcut, konamiHandler]]))
+        await renderHook(() => useKbd([[shortcut, konamiHandler]]))
 
         // Start sequence
         await mockKeyDown('ArrowUp')
@@ -110,7 +111,7 @@ describe('useKbd', () => {
 
     it('should handle case-insensitive shortcuts', async () => {
         const handler = vi.fn()
-        renderHook(() => useKbd([['a', handler]]))
+        await renderHook(() => useKbd([['a', handler]]))
 
         await mockKeyDown('A')
         expect(handler).toHaveBeenCalledTimes(1)
@@ -118,15 +119,15 @@ describe('useKbd', () => {
 
     it('should prevent default and stop propagation', async () => {
         const handler = vi.fn()
-        renderHook(() => useKbd([['a', handler]]))
+        await renderHook(() => useKbd([['a', handler]]))
 
         const event = await mockKeyDown('a')
         expect(event.defaultPrevented).toBe(true)
     })
 
-    it('should not trigger shortcuts in text inputs by default', () => {
+    it('should not trigger shortcuts in text inputs by default', async () => {
         const handler = vi.fn()
-        renderHook(() => useKbd([['a', handler]]))
+        await renderHook(() => useKbd([['a', handler]]))
 
         // Create a text input and dispatch keydown event
         const input = document.createElement('input')
@@ -145,9 +146,9 @@ describe('useKbd', () => {
         document.body.removeChild(input)
     })
 
-    it('should trigger shortcuts in text inputs when disableTextInputs is false', () => {
+    it('should trigger shortcuts in text inputs when disableTextInputs is false', async () => {
         const handler = vi.fn()
-        renderHook(() => useKbd([['a', handler]], { disableTextInputs: false }))
+        await renderHook(() => useKbd([['a', handler]], { disableTextInputs: false }))
 
         // Create a text input and dispatch keydown event
         const input = document.createElement('input')
@@ -171,7 +172,7 @@ describe('useKbd', () => {
         const handler2 = vi.fn()
         const handler3 = vi.fn()
 
-        renderHook(() =>
+        await renderHook(() =>
             useKbd([
                 ['a', handler1],
                 ['Control+b', handler2],
@@ -192,19 +193,19 @@ describe('useKbd', () => {
 
     it('should not trigger on key repeat events', async () => {
         const handler = vi.fn()
-        renderHook(() => useKbd([['a', handler]]))
+        await renderHook(() => useKbd([['a', handler]]))
 
         await mockKeyDown('a', { repeat: true })
         expect(handler).not.toHaveBeenCalled()
     })
 
-    it('should cleanup event listeners on unmount', () => {
+    it('should cleanup event listeners on unmount', async () => {
         const handler = vi.fn()
         const removeEventListenerSpy = vi.spyOn(document, 'removeEventListener')
 
-        const { unmount } = renderHook(() => useKbd([['a', handler]]))
+        const { unmount } = await renderHook(() => useKbd([['a', handler]]))
 
-        unmount()
+        await unmount()
         expect(removeEventListenerSpy).toHaveBeenCalledWith('keydown', expect.any(Function))
     })
 })
