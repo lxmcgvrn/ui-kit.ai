@@ -1,3 +1,5 @@
+'use client'
+
 import { Form, FormTextField, Input, Label } from '@ui-kit.ai/components'
 
 export default function FieldErrorLongMessage() {

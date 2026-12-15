@@ -1,3 +1,5 @@
+'use client'
+
 import { Checkbox, Description, Form, FormCheckboxGroup, Label } from '@ui-kit.ai/components'
 
 export default function FormCheckboxGroupDefault() {

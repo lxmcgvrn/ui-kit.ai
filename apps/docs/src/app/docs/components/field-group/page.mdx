@@ -1,0 +1,37 @@
+---
+title: FieldGroup
+description: "A group represents a set of related UI controls, and supports interactive\nstates for styling."
+---
+
+import FieldGroupDefault from '@ui-kit.ai/examples/field-group/default'
+import FieldGroupSelectTextField from '@ui-kit.ai/examples/field-group/select-text-field'
+import FieldGroupTextFieldKbd from '@ui-kit.ai/examples/field-group/text-field-kbd'
+
+# FieldGroup
+
+<Markdown className='mb-8'>{metadata.description}</Markdown>
+
+<Preview
+    className='mb-8'
+    name='field-group/default'
+>
+    <FieldGroupDefault />
+</Preview>
+
+## Examples
+
+### Select + TextField
+
+<Preview name='field-group/select-text-field'>
+    <FieldGroupSelectTextField />
+</Preview>
+
+### SearchField + Kbd
+
+<Preview name='field-group/text-field-kbd'>
+    <FieldGroupTextFieldKbd />
+</Preview>
+
+## Props
+
+<Props component='FieldGroup' />

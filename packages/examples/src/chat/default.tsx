@@ -1,3 +1,5 @@
+'use client'
+
 import { Chat, ChatMessage } from '@ui-kit.ai/components'
 
 export default function ChatDefault() {

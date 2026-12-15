@@ -1,0 +1,44 @@
+---
+title: CodeBlock
+description: 'A syntax-highlighted code block component, built using `react-syntax-highlighter`.'
+---
+
+import CodeBlockDefault from '@ui-kit.ai/examples/code-block/default'
+import CodeBlockPython from '@ui-kit.ai/examples/code-block/python'
+import CodeBlockRust from '@ui-kit.ai/examples/code-block/rust'
+import CodeBlockTypeScript from '@ui-kit.ai/examples/code-block/type-script'
+
+# CodeBlock
+
+<Markdown className='mb-8'>{metadata.description}</Markdown>
+
+<Preview
+    className='mb-8'
+    name='code-block/default'
+>
+    <CodeBlockDefault />
+</Preview>
+
+## Examples
+
+### Python
+
+<Preview name='code-block/python'>
+    <CodeBlockPython />
+</Preview>
+
+### Rust
+
+<Preview name='code-block/rust'>
+    <CodeBlockRust />
+</Preview>
+
+### TypeScript
+
+<Preview name='code-block/type-script'>
+    <CodeBlockTypeScript />
+</Preview>
+
+## Props
+
+<Props component='CodeBlock' />

@@ -1,0 +1,51 @@
+---
+title: Tag
+description: "A Tag is a presentational component used to display short snippets of\ninformation, often in a group of tags."
+---
+
+import TagDefault from '@ui-kit.ai/examples/tag/default'
+import TagSlotLeft from '@ui-kit.ai/examples/tag/slot-left'
+import TagSlotRight from '@ui-kit.ai/examples/tag/slot-right'
+import TagTagButton from '@ui-kit.ai/examples/tag/tag-button'
+import TagTagLink from '@ui-kit.ai/examples/tag/tag-link'
+
+# Tag
+
+<Markdown className='mb-8'>{metadata.description}</Markdown>
+
+<Preview
+    className='mb-8'
+    name='tag/default'
+>
+    <TagDefault />
+</Preview>
+
+## Examples
+
+### Slot (left)
+
+<Preview name='tag/slot-left'>
+    <TagSlotLeft />
+</Preview>
+
+### Slot (right)
+
+<Preview name='tag/slot-right'>
+    <TagSlotRight />
+</Preview>
+
+### TagButton
+
+<Preview name='tag/tag-button'>
+    <TagTagButton />
+</Preview>
+
+### TagLink
+
+<Preview name='tag/tag-link'>
+    <TagTagLink />
+</Preview>
+
+## Props
+
+<Props component='Tag' />

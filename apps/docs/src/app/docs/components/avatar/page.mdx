@@ -1,0 +1,65 @@
+---
+title: Avatar
+description: 'Renders an avatar. Falls back to initial letters if no image is provided.'
+---
+
+import AvatarDefault from '@ui-kit.ai/examples/avatar/default'
+import AvatarLoading from '@ui-kit.ai/examples/avatar/loading'
+import AvatarNoName from '@ui-kit.ai/examples/avatar/no-name'
+import AvatarSingleName from '@ui-kit.ai/examples/avatar/single-name'
+import AvatarSquare from '@ui-kit.ai/examples/avatar/square'
+import AvatarSquareWithImage from '@ui-kit.ai/examples/avatar/square-with-image'
+import AvatarWithImage from '@ui-kit.ai/examples/avatar/with-image'
+
+# Avatar
+
+<Markdown className='mb-8'>{metadata.description}</Markdown>
+
+<Preview
+    className='mb-8'
+    name='avatar/default'
+>
+    <AvatarDefault />
+</Preview>
+
+## Examples
+
+### Loading State
+
+<Preview name='avatar/loading'>
+    <AvatarLoading />
+</Preview>
+
+### No Name
+
+<Preview name='avatar/no-name'>
+    <AvatarNoName />
+</Preview>
+
+### Single Name
+
+<Preview name='avatar/single-name'>
+    <AvatarSingleName />
+</Preview>
+
+### Square Variant
+
+<Preview name='avatar/square'>
+    <AvatarSquare />
+</Preview>
+
+### Square with Image
+
+<Preview name='avatar/square-with-image'>
+    <AvatarSquareWithImage />
+</Preview>
+
+### With Image
+
+<Preview name='avatar/with-image'>
+    <AvatarWithImage />
+</Preview>
+
+## Props
+
+<Props component='Avatar' />

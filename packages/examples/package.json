@@ -11,7 +11,8 @@
     "author": "Alex McGovern",
     "type": "module",
     "exports": {
-        "./*": "./src/*.tsx"
+        "./*": "./src/*.tsx",
+        "./*.png": "./__screenshots__/*.png"
     },
     "scripts": {
         "check:eslint": "eslint .",

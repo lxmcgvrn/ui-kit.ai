@@ -1,0 +1,44 @@
+---
+title: TextArea
+description: "An TextArea is a primitive component used when composing fields, (e.g.\nTextField, SearchField, NumberField)."
+---
+
+import TextAreaBorderless from '@ui-kit.ai/examples/text-area/borderless'
+import TextAreaDefault from '@ui-kit.ai/examples/text-area/default'
+import TextAreaDisabled from '@ui-kit.ai/examples/text-area/disabled'
+import TextAreaInvalid from '@ui-kit.ai/examples/text-area/invalid'
+
+# TextArea
+
+<Markdown className='mb-8'>{metadata.description}</Markdown>
+
+<Preview
+    className='mb-8'
+    name='text-area/default'
+>
+    <TextAreaDefault />
+</Preview>
+
+## Examples
+
+### Borderless
+
+<Preview name='text-area/borderless'>
+    <TextAreaBorderless />
+</Preview>
+
+### Disabled
+
+<Preview name='text-area/disabled'>
+    <TextAreaDisabled />
+</Preview>
+
+### Invalid
+
+<Preview name='text-area/invalid'>
+    <TextAreaInvalid />
+</Preview>
+
+## Props
+
+<Props component='TextArea' />

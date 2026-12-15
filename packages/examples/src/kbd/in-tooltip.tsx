@@ -1,3 +1,5 @@
+'use client'
+
 import { Button, Kbd, Tooltip, TooltipTrigger } from '@ui-kit.ai/components'
 import { PlusIcon } from 'lucide-react'
 

@@ -1,0 +1,51 @@
+---
+title: SearchField
+description: 'A search field allows a user to enter and clear a search query.'
+---
+
+import SearchFieldDefault from '@ui-kit.ai/examples/search-field/default'
+import SearchFieldDisabled from '@ui-kit.ai/examples/search-field/disabled'
+import SearchFieldReadOnly from '@ui-kit.ai/examples/search-field/read-only'
+import SearchFieldWithCustomWidth from '@ui-kit.ai/examples/search-field/with-custom-width'
+import SearchFieldWithDefaultValue from '@ui-kit.ai/examples/search-field/with-default-value'
+
+# SearchField
+
+<Markdown className='mb-8'>{metadata.description}</Markdown>
+
+<Preview
+    className='mb-8'
+    name='search-field/default'
+>
+    <SearchFieldDefault />
+</Preview>
+
+## Examples
+
+### Disabled
+
+<Preview name='search-field/disabled'>
+    <SearchFieldDisabled />
+</Preview>
+
+### Read only
+
+<Preview name='search-field/read-only'>
+    <SearchFieldReadOnly />
+</Preview>
+
+### With custom width
+
+<Preview name='search-field/with-custom-width'>
+    <SearchFieldWithCustomWidth />
+</Preview>
+
+### With default value
+
+<Preview name='search-field/with-default-value'>
+    <SearchFieldWithDefaultValue />
+</Preview>
+
+## Props
+
+<Props component='SearchField' />

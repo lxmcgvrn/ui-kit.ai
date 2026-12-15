@@ -11,7 +11,6 @@ import {
     TextField,
     TextFieldCopyButton,
 } from '@ui-kit.ai/components'
-import * as components from '@ui-kit.ai/storybook'
 import {
     ArrowRight,
     BlocksIcon,
@@ -29,8 +28,9 @@ import { twMerge } from 'tailwind-merge'
 import { AllComponentsCards } from '../components/all-components-cards'
 import { HomepageHero } from '../components/homepage-hero'
 import { hrefs } from '../lib/hrefs'
+import { getComponentPages } from '../lib/pages'
 
-const COMPONENTS_COUNT = Object.keys(components).length
+const COMPONENTS_COUNT = getComponentPages().length
 
 export default function Home() {
     return (
@@ -98,7 +98,7 @@ export default function Home() {
                         title='Performant'
                     />
                     <HomepageCard
-                        description='Thoroughly documented with [examples](/docs/components/alerts) and [recipes](/recipes).'
+                        description='Thoroughly documented with [examples](/docs/components/alert) and [recipes](/recipes).'
                         gradientClassName='from-0% via-10% to-133%'
                         icon={CodeIcon}
                         title='Developer experience'

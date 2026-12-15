@@ -1,3 +1,5 @@
+'use client'
+
 import { Button, EmptyState } from '@ui-kit.ai/components'
 import { SearchXIcon } from 'lucide-react'
 

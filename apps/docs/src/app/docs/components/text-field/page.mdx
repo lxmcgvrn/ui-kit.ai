@@ -1,0 +1,44 @@
+---
+title: TextField
+description: "TextFields are text inputs that allow users to input custom text entries with\na keyboard. Various decorations can be displayed around the field to\ncommunicate the entry requirements."
+---
+
+import TextFieldDefault from '@ui-kit.ai/examples/text-field/default'
+import TextFieldIsDisabled from '@ui-kit.ai/examples/text-field/is-disabled'
+import TextFieldIsInvalid from '@ui-kit.ai/examples/text-field/is-invalid'
+import TextFieldIsReadOnly from '@ui-kit.ai/examples/text-field/is-read-only'
+
+# TextField
+
+<Markdown className='mb-8'>{metadata.description}</Markdown>
+
+<Preview
+    className='mb-8'
+    name='text-field/default'
+>
+    <TextFieldDefault />
+</Preview>
+
+## Examples
+
+### Disabled
+
+<Preview name='text-field/is-disabled'>
+    <TextFieldIsDisabled />
+</Preview>
+
+### Invalid
+
+<Preview name='text-field/is-invalid'>
+    <TextFieldIsInvalid />
+</Preview>
+
+### Read only
+
+<Preview name='text-field/is-read-only'>
+    <TextFieldIsReadOnly />
+</Preview>
+
+## Props
+
+<Props component='TextField' />

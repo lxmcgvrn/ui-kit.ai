@@ -1,0 +1,44 @@
+---
+title: Breadcrumbs
+description: 'Breadcrumbs display a hierarchy of links to the current page or resource in an application.'
+---
+
+import BreadcrumbsCustomItems from '@ui-kit.ai/examples/breadcrumbs/custom-items'
+import BreadcrumbsDefault from '@ui-kit.ai/examples/breadcrumbs/default'
+import BreadcrumbsDisabled from '@ui-kit.ai/examples/breadcrumbs/disabled'
+import BreadcrumbsLongPath from '@ui-kit.ai/examples/breadcrumbs/long-path'
+
+# Breadcrumbs
+
+<Markdown className='mb-8'>{metadata.description}</Markdown>
+
+<Preview
+    className='mb-8'
+    name='breadcrumbs/default'
+>
+    <BreadcrumbsDefault />
+</Preview>
+
+## Examples
+
+### Custom Items
+
+<Preview name='breadcrumbs/custom-items'>
+    <BreadcrumbsCustomItems />
+</Preview>
+
+### Disabled
+
+<Preview name='breadcrumbs/disabled'>
+    <BreadcrumbsDisabled />
+</Preview>
+
+### Long Path
+
+<Preview name='breadcrumbs/long-path'>
+    <BreadcrumbsLongPath />
+</Preview>
+
+## Props
+
+<Props component='Breadcrumbs' />

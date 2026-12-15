@@ -1,3 +1,5 @@
+'use client'
+
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Form, FormResetOnSubmit, FormTextField } from '@ui-kit.ai/components'
 import { z } from 'zod'

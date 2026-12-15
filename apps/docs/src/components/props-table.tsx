@@ -1,3 +1,5 @@
+'use client'
+
 import type { Props } from 'react-docgen-typescript'
 
 import {

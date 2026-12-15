@@ -1,3 +1,5 @@
+'use client'
+
 import { ListBox } from '@ui-kit.ai/components'
 import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from 'lucide-react'
 

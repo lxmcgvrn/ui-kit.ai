@@ -1,3 +1,5 @@
+'use client'
+
 import { Heading } from '@ui-kit.ai/components'
 
 export default function HeadingDefault() {

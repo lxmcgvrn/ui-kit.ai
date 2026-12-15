@@ -1,0 +1,44 @@
+---
+title: CodeInline
+description: 'A syntax-highlighted inline code component, built using react-syntax-highlighter.'
+---
+
+import CodeInlineDefault from '@ui-kit.ai/examples/code-inline/default'
+import CodeInlinePython from '@ui-kit.ai/examples/code-inline/python'
+import CodeInlineRust from '@ui-kit.ai/examples/code-inline/rust'
+import CodeInlineTypeScript from '@ui-kit.ai/examples/code-inline/type-script'
+
+# CodeInline
+
+<Markdown className='mb-8'>{metadata.description}</Markdown>
+
+<Preview
+    className='mb-8'
+    name='code-inline/default'
+>
+    <CodeInlineDefault />
+</Preview>
+
+## Examples
+
+### Python
+
+<Preview name='code-inline/python'>
+    <CodeInlinePython />
+</Preview>
+
+### Rust
+
+<Preview name='code-inline/rust'>
+    <CodeInlineRust />
+</Preview>
+
+### TypeScript
+
+<Preview name='code-inline/type-script'>
+    <CodeInlineTypeScript />
+</Preview>
+
+## Props
+
+<Props component='CodeInline' />

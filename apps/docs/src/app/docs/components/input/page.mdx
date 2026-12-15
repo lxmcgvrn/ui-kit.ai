@@ -1,0 +1,51 @@
+---
+title: Input
+description: "An input is a primitive component used when composing fields, like text\nfields, search fields, etc."
+---
+
+import InputBorderless from '@ui-kit.ai/examples/input/borderless'
+import InputDefault from '@ui-kit.ai/examples/input/default'
+import InputDisabled from '@ui-kit.ai/examples/input/disabled'
+import InputIcon from '@ui-kit.ai/examples/input/icon'
+import InputInvalid from '@ui-kit.ai/examples/input/invalid'
+
+# Input
+
+<Markdown className='mb-8'>{metadata.description}</Markdown>
+
+<Preview
+    className='mb-8'
+    name='input/default'
+>
+    <InputDefault />
+</Preview>
+
+## Examples
+
+### Borderless
+
+<Preview name='input/borderless'>
+    <InputBorderless />
+</Preview>
+
+### Disabled
+
+<Preview name='input/disabled'>
+    <InputDisabled />
+</Preview>
+
+### With Icon
+
+<Preview name='input/icon'>
+    <InputIcon />
+</Preview>
+
+### Invalid
+
+<Preview name='input/invalid'>
+    <InputInvalid />
+</Preview>
+
+## Props
+
+<Props component='Input' />

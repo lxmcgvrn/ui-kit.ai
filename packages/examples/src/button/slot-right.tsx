@@ -1,3 +1,5 @@
+'use client'
+
 import { Button } from '@ui-kit.ai/components'
 import { StarIcon } from 'lucide-react'
 

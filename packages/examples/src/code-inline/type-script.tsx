@@ -1,3 +1,5 @@
+'use client'
+
 import { CodeInline } from '@ui-kit.ai/components'
 
 export default function CodeInlineTypeScript() {
