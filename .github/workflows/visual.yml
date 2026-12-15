@@ -1,0 +1,170 @@
+name: Visual
+
+on:
+    pull_request:
+        types: [opened, reopened, synchronize, labeled]
+
+permissions: {}
+
+env:
+    # Adding the label accepts the new screenshots, where `report` can push them.
+    UPDATE: >-
+        ${{ github.event.action == 'labeled'
+        && github.event.label.name == 'update-screenshots'
+        && github.event.pull_request.head.repo.full_name == github.repository
+        && github.event.pull_request.user.login != 'dependabot[bot]' }}
+
+jobs:
+    # Runs npm packages, so it must never have a secret.
+    compare:
+        name: Compare
+        if: github.event.action != 'labeled' || github.event.label.name == 'update-screenshots'
+        # Baselines are made in this image on arm64, locally by `pnpm vrt`.
+        runs-on: ubuntu-24.04-arm
+        container:
+            image: mcr.microsoft.com/playwright:v1.66.0-noble
+            options: --init --ipc=host
+        permissions:
+            contents: read
+        concurrency:
+            group: visual-compare-${{ github.event.pull_request.number }}
+            cancel-in-progress: true
+        outputs:
+            status: ${{ steps.result.outputs.status }}
+        steps:
+            - name: Checkout
+              uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+              with:
+                  ref: ${{ github.event.pull_request.head.sha }}
+                  persist-credentials: false
+
+            - name: Install pnpm
+              uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+              with:
+                  version: '10.6.3'
+                  run_install: false
+
+            - name: Setup Node
+              uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+              with:
+                  node-version-file: '.nvmrc'
+                  cache: 'pnpm'
+                  cache-dependency-path: 'pnpm-lock.yaml'
+
+            - name: Install dependencies
+              run: pnpm i --frozen-lockfile
+
+            - name: Generate theme
+              run: pnpm --filter @ui-kit.ai/theme gen
+
+            - name: Compare screenshots
+              id: compare
+              continue-on-error: true
+              env:
+                  VRT: '1'
+              run: |
+                  if [ "$UPDATE" = true ]; then set -- -u; fi
+                  pnpm vitest run --project examples:browser "$@"
+
+            # `failed` means the comparison broke, so it says nothing about changes.
+            - name: Record the result
+              id: result
+              env:
+                  OUTCOME: ${{ steps.compare.outcome }}
+              run: |
+                  status=failed
+                  if [ "$OUTCOME" = success ]; then
+                      status=unchanged
+                      if [ "$UPDATE" = true ]; then status=updated; fi
+                  elif [ -n "$(find packages/examples/.vitest-attachments -name '*.png' 2> /dev/null)" ]; then
+                      status=changed
+                  fi
+                  echo "status=$status" >> "$GITHUB_OUTPUT"
+
+            - name: Upload screenshots
+              if: contains(fromJSON('["changed", "updated"]'), steps.result.outputs.status)
+              uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+              with:
+                  name: screenshots
+                  path: packages/examples/${{ env.UPDATE == 'true' && '__screenshots__' || '.vitest-attachments' }}
+                  if-no-files-found: error
+                  include-hidden-files: true
+
+            - name: Fail unless the screenshots match
+              if: contains(fromJSON('["changed", "failed"]'), steps.result.outputs.status)
+              run: exit 1
+
+    # Has the token, so it runs only git, gh and a script with no dependencies.
+    report:
+        name: Report
+        needs: compare
+        if: >-
+            ${{ !cancelled()
+            && contains(fromJSON('["success", "failure"]'), needs.compare.result)
+            && github.event.pull_request.head.repo.full_name == github.repository
+            && github.event.pull_request.user.login != 'dependabot[bot]' }}
+        runs-on: ubuntu-24.04
+        permissions:
+            contents: read
+        concurrency:
+            group: visual-report-${{ github.event.pull_request.number }}
+        env:
+            HEAD_REF: ${{ github.event.pull_request.head.ref }}
+            PR: ${{ github.event.pull_request.number }}
+            STATUS: ${{ needs.compare.outputs.status }}
+        steps:
+            - name: Checkout
+              uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+              with:
+                  ref: ${{ github.event.pull_request.head.sha }}
+                  persist-credentials: false
+
+            - name: Download screenshots
+              if: contains(fromJSON('["changed", "updated"]'), env.STATUS)
+              uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+              with:
+                  name: screenshots
+                  path: ${{ runner.temp }}/screenshots
+
+            # `gh pr edit --attach` needs 2.99.
+            - name: Install gh
+              env:
+                  SHA256: ed4960225d2833e04a61590d9fa2b5773d147f3aa375459e5466a40c102f3832
+                  VERSION: 2.99.0
+              run: |
+                  current=$(gh --version | sed -n 's/^gh version \([0-9.]*\).*/\1/p')
+                  oldest=$(printf '%s\n' "$VERSION" "$current" | sort -V | head -n 1)
+                  if [ "$oldest" = "$VERSION" ]; then exit 0; fi
+                  name=gh_${VERSION}_linux_amd64
+                  cd "$RUNNER_TEMP"
+                  curl -fsSLO "https://github.com/cli/cli/releases/download/v$VERSION/$name.tar.gz"
+                  echo "$SHA256  $name.tar.gz" | sha256sum --check --strict
+                  tar -xzf "$name.tar.gz"
+                  echo "$RUNNER_TEMP/$name/bin" >> "$GITHUB_PATH"
+
+            - name: Commit the accepted screenshots
+              id: accept
+              if: env.UPDATE == 'true' && env.STATUS == 'updated' && needs.compare.result == 'success'
+              run: |
+                  node tooling/vrt-report.mjs accept "$RUNNER_TEMP/screenshots"
+                  git config user.name 'github-actions[bot]'
+                  git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+                  git add --all -- packages/examples/__screenshots__
+                  git diff --cached --quiet || git commit -m 'chore: update example screenshots'
+
+            # Pushes made with this token start the other workflows.
+            - name: Push and remove the label
+              if: steps.accept.outcome == 'success'
+              env:
+                  GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+              run: |
+                  gh auth setup-git
+                  git push origin "HEAD:refs/heads/$HEAD_REF"
+                  gh pr edit "$PR" --remove-label update-screenshots
+
+            # `gh --attach` rejects the workflow's own token.
+            - name: Write screenshots into the description
+              if: env.UPDATE != 'true'
+              env:
+                  GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+              run: node tooling/vrt-report.mjs describe "$RUNNER_TEMP/screenshots"

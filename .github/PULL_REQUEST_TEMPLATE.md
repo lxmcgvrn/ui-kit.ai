@@ -23,7 +23,9 @@ For a breaking change, add `!` after the scope and explain it under
 
 ## Screenshots
 
-<!-- For visual changes, add screenshots or a link to the Storybook story. -->
+<!-- Changes to the examples' screenshots are written between the markers below. -->
+<!-- vrt:start -->
+<!-- vrt:end -->
 
 ## Related issues
 
