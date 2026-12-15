@@ -1,7 +1,5 @@
 'use client'
 
-import type { Props } from 'react-docgen-typescript'
-
 import {
     Card,
     Cell,
@@ -19,7 +17,9 @@ import {
 } from '@ui-kit.ai/components'
 import { Fragment } from 'react'
 
-export function PropsTable({ props }: { props: Props }) {
+import type { Prop } from '../lib/props'
+
+export function PropsTable({ props }: { props: Prop[] }) {
     return (
         <Card>
             <ResizableTableContainer>
@@ -45,12 +45,12 @@ export function PropsTable({ props }: { props: Props }) {
                             Default
                         </Column>
                     </TableHeader>
-                    <TableBody items={Object.entries(props)}>
-                        {Object.entries(props).map(([name, prop]) => (
-                            <Row key={name}>
+                    <TableBody items={props}>
+                        {props.map((prop) => (
+                            <Row key={prop.name}>
                                 <Cell>
                                     <div className='flex items-center gap-0.5'>
-                                        <CodeInline language='plaintext'>{name}</CodeInline>
+                                        <CodeInline language='plaintext'>{prop.name}</CodeInline>
                                         {prop.description !== '' ? (
                                             <TooltipTrigger>
                                                 <TooltipInfoButton />
@@ -65,12 +65,12 @@ export function PropsTable({ props }: { props: Props }) {
                                     </div>
                                 </Cell>
                                 <Cell>
-                                    <PropTypes>{prop.type.name}</PropTypes>
+                                    <PropTypes>{prop.type}</PropTypes>
                                 </Cell>
                                 <Cell className='text-lo-contrast'>
-                                    {prop.defaultValue?.value != null ? (
+                                    {prop.defaultValue != null ? (
                                         <CodeInline language='plaintext'>
-                                            {prop.defaultValue?.value}
+                                            {prop.defaultValue}
                                         </CodeInline>
                                     ) : (
                                         '—'

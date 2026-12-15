@@ -24,7 +24,7 @@ export function TextField({
     ref,
     ...props
 }: AriaTextFieldProps & {
-    ref?: ForwardedRef<HTMLInputElement>
+    ref?: ForwardedRef<HTMLDivElement>
 }) {
     const [value, setValue] = useState<AriaTextFieldProps['value']>(
         props.value ?? props.defaultValue ?? ''

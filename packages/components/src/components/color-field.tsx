@@ -14,7 +14,7 @@ export function ColorField({
     ref,
     ...props
 }: AriaColorFieldProps & {
-    ref?: ForwardedRef<HTMLInputElement>
+    ref?: ForwardedRef<HTMLDivElement>
 }) {
     return (
         <AriaColorField

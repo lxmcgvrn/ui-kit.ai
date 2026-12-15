@@ -1,6 +1,5 @@
 import type { MDXComponents } from 'mdx/types'
 import type { ComponentProps, ReactElement } from 'react'
-import type { Props as DocgenProps } from 'react-docgen-typescript'
 
 import {
     Card,
@@ -11,11 +10,11 @@ import {
     Link,
     Markdown,
 } from '@ui-kit.ai/components'
-import propTypes from '@ui-kit.ai/metadata/prop-types.json'
 
 import { Article } from './components/article'
 import { Preview } from './components/preview'
 import { PropsTable } from './components/props-table'
+import { getProps } from './lib/props'
 
 // Looks the same as the library's `Markdown`, which can't render MDX.
 const mdxComponents: MDXComponents = {
@@ -76,12 +75,15 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
 
 /** A component's props table. */
 function Props({ component }: { component: string }) {
-    const docs = propTypes.find((doc) => doc.displayName === component)
-    if (docs == null) throw new Error(`Props not found for ${component}`)
+    const props = getProps(component)
 
     return (
         <div className='mb-8'>
-            <PropsTable props={docs.props as unknown as DocgenProps} />
+            {props.length === 0 ? (
+                <p>Takes the standard props of its HTML element.</p>
+            ) : (
+                <PropsTable props={props} />
+            )}
         </div>
     )
 }

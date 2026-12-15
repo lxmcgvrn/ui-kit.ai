@@ -11,7 +11,7 @@ export function FieldError({
     ref,
     ...props
 }: RACFieldErrorProps & {
-    ref?: ForwardedRef<HTMLDivElement>
+    ref?: ForwardedRef<HTMLElement>
 }) {
     return (
         <RACFieldError

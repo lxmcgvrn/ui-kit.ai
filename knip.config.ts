@@ -6,13 +6,11 @@ const config: KnipConfig = {
             commitlint: true,
         },
         'apps/docs': {
-            // Named as strings in `next.config.mjs`.
-            entry: ['rehype-article.mjs', 'src/app/**/page.mdx'],
+            entry: ['rehype-article.mjs', 'src/app/**/page.mdx', 'src/**/*.fixture.tsx'],
             ignoreDependencies: ['rehype-slug', 'remark-frontmatter', 'remark-mdx-frontmatter'],
             project: '**/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx,mdx}',
         },
         'packages/examples': {
-            // Imported by the test stylesheet, which knip doesn't read.
             ignoreDependencies: ['tailwindcss', 'tailwindcss-react-aria-components'],
         },
         '{apps,packages,tooling}/*': {
