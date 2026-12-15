@@ -25,9 +25,6 @@ const config: StorybookConfig = {
         'storycap',
     ],
     babelDefault: {},
-    docs: {
-        autodocs: true,
-    },
     framework: {
         name: '@storybook/react-vite',
         options: {},

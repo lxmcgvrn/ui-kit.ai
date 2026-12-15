@@ -26,7 +26,6 @@
         "check:eslint": "eslint .",
         "check:prettier": "prettier . --check",
         "check:tsc": "tsc",
-        "check:vitest": "vitest run --passWithNoTests",
         "fix:eslint": "eslint . --fix",
         "fix:prettier": "prettier . --write"
     },
@@ -34,11 +33,13 @@
         "culori": "4.0.1"
     },
     "devDependencies": {
+        "@microsoft/api-extractor": "catalog:",
         "@types/culori": "4.0.0",
         "@vitejs/plugin-react": "catalog:",
         "typescript": "catalog:",
         "vite": "catalog:",
-        "vite-plugin-dts": "catalog:"
+        "vite-plugin-dts": "catalog:",
+        "vitest": "catalog:"
     },
     "engines": {
         "node": "22.x"

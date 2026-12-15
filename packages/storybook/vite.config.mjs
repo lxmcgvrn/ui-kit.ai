@@ -35,9 +35,6 @@ export default defineConfig({
             },
         },
     },
-    define: {
-        'import.meta.vitest': 'undefined',
-    },
     plugins: [
         react(),
         dts({

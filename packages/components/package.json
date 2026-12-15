@@ -27,7 +27,6 @@
         "check:eslint": "eslint .",
         "check:prettier": "prettier . --check",
         "check:tsc": "tsc",
-        "check:vitest": "vitest run --passWithNoTests",
         "fix:eslint": "eslint . --fix",
         "fix:prettier": "prettier . --write",
         "publish-packages": "pnpm publish --access public --no-git-checks"
@@ -51,6 +50,7 @@
         "tailwindcss-react-aria-components": "2.0.0"
     },
     "devDependencies": {
+        "@microsoft/api-extractor": "catalog:",
         "@tailwindcss/postcss": "4.1.9",
         "@testing-library/jest-dom": "catalog:",
         "@testing-library/react": "16.3.0",
@@ -63,7 +63,6 @@
         "@ui-kit.ai/theme": "workspace:*",
         "@vitejs/plugin-react": "catalog:",
         "autoprefixer": "10.4.21",
-        "jsdom": "catalog:",
         "react-docgen-typescript": "2.2.2",
         "typescript": "catalog:",
         "vite": "catalog:",

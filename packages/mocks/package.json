@@ -21,7 +21,6 @@
         "check:eslint": "eslint .",
         "check:prettier": "prettier . --check",
         "check:tsc": "tsc",
-        "check:vitest": "vitest run --passWithNoTests",
         "fix:eslint": "eslint . --fix",
         "fix:prettier": "prettier . --write"
     },
@@ -32,6 +31,7 @@
         "zod": "3.25.62"
     },
     "devDependencies": {
+        "@microsoft/api-extractor": "catalog:",
         "@testing-library/jest-dom": "catalog:",
         "@ui-kit.ai/components": "workspace:*",
         "@vitejs/plugin-react": "catalog:",

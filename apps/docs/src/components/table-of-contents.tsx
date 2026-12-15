@@ -39,7 +39,7 @@ export function TableOfContents() {
             if (level === 1) return
 
             // Generate or get the ID for the heading
-            const id = heading.id || toKebabCase(heading.textContent ?? '')
+            const id = heading.id || toKebabCase(heading.textContent)
 
             // Set the ID on the heading element if it doesn't exist
             if (!heading.id) {
@@ -50,7 +50,7 @@ export function TableOfContents() {
                 href: `#${id}`,
                 id,
                 level,
-                textValue: heading.textContent ?? '',
+                textValue: heading.textContent,
             }
 
             // Add all headings to the flat list
@@ -78,13 +78,13 @@ export function TableOfContents() {
     return (
         <section className='mb-4'>
             <Heading
-                className='ml-1 text-sm text-lo-contrast mb-2'
+                className='text-lo-contrast mb-2 ml-1 text-sm'
                 level={3}
             >
                 On this page
             </Heading>
             <ListBox<OptionsSchema<'listbox'>>
-                className='w-64 mb-4'
+                className='mb-4 w-64'
                 items={tocItems.map((item) => ({
                     className: item.level > 2 ? 'ml-2 truncate max-w-full' : 'truncate max-w-full',
                     id: item.id,

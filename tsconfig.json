@@ -3,6 +3,6 @@
     "compilerOptions": {
         "types": ["node"]
     },
-    // Only the root config lives here; every package type-checks itself.
-    "include": ["eslint.config.mjs"]
+    // Only the root configs live here; every package type-checks itself.
+    "include": ["eslint.config.mjs", "vitest.config.mjs"]
 }

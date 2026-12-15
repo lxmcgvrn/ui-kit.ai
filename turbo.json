@@ -1,7 +1,16 @@
 {
     "$schema": "https://turbo.build/schema.json",
-    "globalDependencies": [".prettierrc", ".tsconfig.base.json", "eslint.config.mjs"],
+    "globalDependencies": [
+        ".prettierrc",
+        ".tsconfig.base.json",
+        "eslint.config.mjs",
+        "vitest.config.mjs"
+    ],
     "tasks": {
+        "//#check:vitest": {
+            "cache": false,
+            "outputLogs": "new-only"
+        },
         "@ui-kit.ai/components#build": {
             "dependsOn": ["@ui-kit.ai/theme#build"],
             "outputLogs": "new-only"
@@ -73,7 +82,7 @@
             "outputs": ["dist/**", ".next/**", "out/**"]
         },
         "check": {
-            "dependsOn": ["build", "check:prettier", "check:tsc", "check:vitest"],
+            "dependsOn": ["build", "check:prettier", "check:tsc", "//#check:vitest"],
             "outputLogs": "new-only"
         },
         "check:eslint": {
@@ -86,10 +95,6 @@
         },
         "check:tsc": {
             "dependsOn": ["^check:tsc"],
-            "outputLogs": "new-only"
-        },
-        "check:vitest": {
-            "dependsOn": ["check:tsc", "^check:vitest"],
             "outputLogs": "new-only"
         },
         "dev": {

@@ -306,6 +306,14 @@ const components = {
     files: ['packages/components/**'],
     name: 'ui-kit/components',
     rules: {
+        'no-restricted-syntax': [
+            'error',
+            {
+                message:
+                    'Use single quotes in Tailwind arbitrary values: the build escapes double quotes.',
+                selector: 'Literal[value=/-\\[[^\\]]*"/]',
+            },
+        ],
         'react/display-name': ['error', { checkContextObjects: true, ignoreTranspilerName: true }],
     },
 }
