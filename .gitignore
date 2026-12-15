@@ -6,5 +6,6 @@ node_modules
 apps/docs/next-env.d.ts
 apps/docs/out
 packages/mcp-server/resources
+packages/theme/src/style.css
 tsconfig.tsbuildinfo
 vite.config.mjs.timestamp-*

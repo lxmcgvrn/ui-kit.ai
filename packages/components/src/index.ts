@@ -1,4 +1,5 @@
-import './index.css'
+'use client'
+
 export { Alert } from './components/alert'
 export { Autocomplete } from './components/autocomplete'
 export { Avatar } from './components/avatar'

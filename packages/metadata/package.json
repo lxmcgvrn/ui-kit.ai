@@ -13,19 +13,18 @@
         "./prop-types.json": "./dist/prop-types.json",
         "./usage-examples.json": "./dist/usage-examples.json"
     },
-    "source": "src/index.ts",
     "files": [
         "dist"
     ],
     "scripts": {
-        "build": "npm run gen-prop-types && npm run gen-usage-examples",
         "check:eslint": "eslint .",
         "check:prettier": "prettier . --check",
         "check:tsc": "tsc",
         "fix:eslint": "eslint . --fix",
         "fix:prettier": "prettier . --write",
+        "gen": "npm run gen-prop-types && npm run gen-usage-examples",
         "gen-prop-types": "tsx ./src/gen-prop-types.ts",
-        "gen-usage-examples": "tsx ./src/gen-usage-examples.ts",
+        "gen-usage-examples": "tsx --import ./src/raw-loader.mjs ./src/gen-usage-examples.ts",
         "publish-packages": "pnpm publish --access public --no-git-checks"
     },
     "devDependencies": {

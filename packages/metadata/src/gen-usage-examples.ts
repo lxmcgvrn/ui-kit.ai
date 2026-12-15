@@ -1,4 +1,3 @@
-import * as composedComponentsMap from '@ui-kit.ai/storybook'
 import * as fs from 'node:fs'
 import * as path from 'node:path'
 
@@ -43,6 +42,9 @@ async function main() {
     const prettierOptions = await resolveConfig(prettierConfigPath)
 
     const examples: Record<string, Record<string, string>> = {}
+
+    // Imported after `React` is global, which the mocks' JSX needs.
+    const composedComponentsMap = await import('@ui-kit.ai/storybook')
 
     // NOTE: Dynamic import seems to help avoid "function does not exist" errors
     const reactElementToJSXString = await (await import('react-element-to-jsx-string')).default
