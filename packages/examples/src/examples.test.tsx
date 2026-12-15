@@ -35,13 +35,13 @@ test.each(cases)('$name', async ({ Example, name, scheme }) => {
     const card = screen.getByTestId('card')
     await expect.element(card).toBeVisible()
 
-    if (import.meta.env.VRT !== '1') return
+    if (import.meta.env.VISUAL_REGRESSION !== '1') return
     await document.fonts.ready
     await expect.element(card).toMatchScreenshot(name)
 })
 
-// A `VRT=1` run handles these itself: it reports or creates missing baselines.
-test.skipIf(import.meta.env.VRT === '1')('baselines match the examples', () => {
+// `VISUAL_REGRESSION=1` covers this itself: it reports or creates missing baselines.
+test.skipIf(import.meta.env.VISUAL_REGRESSION === '1')('baselines match the examples', () => {
     const baselines = Object.keys(import.meta.glob('../__screenshots__/*/*/*.png'))
     const expected = cases.map(({ name }) => `../__screenshots__/${name}.png`)
     expect(baselines.sort()).toEqual(expected.sort())

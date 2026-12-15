@@ -25,14 +25,8 @@ jobs:
 
             - name: Setup
               uses: ./.github/actions/setup
-
-            # Pull requests start from main's cache. Main starts from nothing.
-            - name: Turbo cache
-              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
               with:
-                  path: .turbo/cache
-                  key: turbo-build-${{ github.sha }}
-                  restore-keys: ${{ github.event_name == 'pull_request' && 'turbo-build-' || '' }}
+                  turbo-cache: build
 
             - name: Build
               run: pnpm turbo build

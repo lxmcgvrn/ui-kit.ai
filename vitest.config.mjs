@@ -14,8 +14,12 @@ const browser = () => ({
     enabled: true,
     expect: {
         toMatchScreenshot: {
-            resolveDiffPath: ({ arg, ext, root }) =>
-                path.join(root, '.vitest-attachments', `${arg}${ext}`),
+            // `<name>-diff` goes in `diff/`, and `-actual` or `-reference` in `after/`.
+            resolveDiffPath: ({ arg, ext, root }) => {
+                const name = arg.replace(/-\w+$/, '')
+                const folder = arg.endsWith('-diff') ? 'diff' : 'after'
+                return path.join(root, '.vitest-attachments', folder, `${name}${ext}`)
+            },
             resolveScreenshotPath: ({ arg, ext, root }) =>
                 path.join(root, '__screenshots__', `${arg}${ext}`),
         },
@@ -41,8 +45,8 @@ export default defineConfig({
             project(root, 'node', { include: ['src/**/*.test.ts'] }),
             project(root, 'browser', {
                 browser: browser(),
-                // Screenshots are compared only with `VRT=1`, since fonts differ by system.
-                env: { VRT: process.env.VRT ?? '' },
+                // Screenshots are only compared when this is 1, since fonts differ by system.
+                env: { VISUAL_REGRESSION: process.env.VISUAL_REGRESSION ?? '' },
                 include: ['src/**/*.test.tsx'],
             }),
         ]),
