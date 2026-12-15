@@ -41,7 +41,7 @@
         "build": {
             "dependsOn": ["gen"],
             "outputLogs": "new-only",
-            "outputs": ["dist/**", ".next/**", "out/**"]
+            "outputs": ["dist/**", ".next/**", "!.next/cache/**", "!.next/dev/**", "out/**"]
         },
         "check": {
             "dependsOn": ["build", "check:prettier", "check:tsc", "//#check:vitest"],
@@ -58,6 +58,12 @@
         "check:tsc": {
             "dependsOn": ["^check:tsc", "^gen"],
             "outputLogs": "new-only"
+        },
+        "check:visual": {
+            "dependsOn": ["^gen"],
+            "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/.github/workflows/_visual-regression.yml"],
+            "outputLogs": "new-only",
+            "passThroughEnv": ["PLAYWRIGHT_BROWSERS_PATH"]
         },
         "dev": {
             "cache": false,

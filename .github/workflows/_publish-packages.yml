@@ -1,6 +1,7 @@
-# SENSITIVE: this job can publish to npm. npm trusts on-main.yml and the npm
-# environment by name, so there is no token, and renaming either breaks it.
-# Read "GitHub Actions" in AGENTS.md before changing this file.
+################################################################################
+# ⚠️ This workflow can accept secrets, exercise caution and refer to AGENTS.MD #
+################################################################################
+
 name: Publish packages
 
 on: workflow_call
@@ -12,6 +13,7 @@ jobs:
         name: Publish to npm
         runs-on: ubuntu-latest
         timeout-minutes: 10
+        # npm trusts this environment and on-main.yml by name. Don't rename either.
         environment: npm
         permissions:
             contents: read

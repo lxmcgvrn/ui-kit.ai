@@ -1,0 +1,55 @@
+name: Visual regression
+
+on: workflow_call
+
+permissions: {}
+
+jobs:
+    compare:
+        name: Compare screenshots
+        # The baselines come from this image on arm64. Other systems render differently.
+        runs-on: ubuntu-24.04-arm
+        container:
+            # The same version as `playwright` in package.json.
+            image: mcr.microsoft.com/playwright:v1.66.0-noble
+            options: --init --ipc=host
+        timeout-minutes: 10
+        permissions:
+            contents: read
+        steps:
+            # The branch itself, because accepted screenshots are committed to it.
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  ref: ${{ github.event.pull_request.head.sha }}
+                  persist-credentials: false
+
+            - name: Setup
+              uses: ./.github/actions/setup
+              with:
+                  turbo-cache: visual
+
+            # Turbo skips this if it passed before and nothing it uses has changed. The
+            # step has its own timeout, so that a hang fails and is reported.
+            - name: Compare screenshots
+              timeout-minutes: 5
+              run: pnpm turbo check:visual
+
+            - name: Add the old screenshots
+              if: failure()
+              working-directory: packages/examples/__screenshots__
+              run: |
+                  changes=../.vitest-attachments
+                  mkdir -p "$changes/before"
+                  for file in */*/*.png; do
+                      if [ -f "$changes/after/$file" ]; then cp --parents "$file" "$changes/before"; fi
+                  done
+
+            - name: Upload the changed screenshots
+              if: failure()
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: screenshots
+                  path: packages/examples/.vitest-attachments
+                  if-no-files-found: ignore
+                  include-hidden-files: true

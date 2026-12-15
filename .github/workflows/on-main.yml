@@ -1,5 +1,7 @@
-# SENSITIVE: the only workflow that passes on secrets or can publish.
-# Read "GitHub Actions" in AGENTS.md before changing this file.
+################################################################################
+# ⚠️ This workflow can access secrets, exercise caution and refer to AGENTS.MD #
+################################################################################
+
 name: On main
 
 on:
@@ -29,9 +31,15 @@ jobs:
         with:
             upload: true
 
+    visual-regression:
+        name: Visual regression
+        uses: ./.github/workflows/_visual-regression.yml
+        permissions:
+            contents: read
+
     release-please:
         name: Release please
-        needs: [static-checks, test, build]
+        needs: [static-checks, test, build, visual-regression]
         uses: ./.github/workflows/_release-please.yml
         permissions: {}
         # The value comes from the environment that the called job names.

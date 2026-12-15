@@ -1,6 +1,10 @@
 name: Setup
 description: Installs pnpm, Node and the repository's dependencies
 
+inputs:
+    turbo-cache:
+        description: A name for the job's Turbo cache, which is saved if the job passes
+
 runs:
     using: composite
     steps:
@@ -16,3 +20,12 @@ runs:
         - name: Install dependencies
           run: pnpm install --frozen-lockfile
           shell: bash
+
+        # Pull requests start from main's cache. Main starts from nothing.
+        - name: Turbo cache
+          if: inputs.turbo-cache
+          uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+          with:
+              path: .turbo/cache
+              key: turbo-${{ inputs.turbo-cache }}-${{ github.sha }}
+              restore-keys: ${{ github.event_name == 'pull_request' && format('turbo-{0}-', inputs.turbo-cache) || '' }}

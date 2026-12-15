@@ -1,5 +1,7 @@
-# SENSITIVE: this job holds a token that can write to the repository.
-# Read "GitHub Actions" in AGENTS.md before changing this file.
+################################################################################
+# ⚠️ This workflow can accept secrets, exercise caution and refer to AGENTS.MD #
+################################################################################
+
 name: Release please
 
 on:

@@ -1,5 +1,7 @@
-# SENSITIVE: this job holds the Cloudflare token.
-# Read "GitHub Actions" in AGENTS.md before changing this file.
+################################################################################
+# ⚠️ This workflow can accept secrets, exercise caution and refer to AGENTS.MD #
+################################################################################
+
 name: Publish docs
 
 on:
@@ -43,8 +45,8 @@ jobs:
                   node-version-file: .nvmrc
                   package-manager-cache: false
 
-            # SENSITIVE: installs and runs Wrangler with the token. Skip install scripts
-            # and versions under 7 days old, even if .npmrc changes.
+            # Runs Wrangler, an npm package, with the token. Skip install scripts and
+            # versions under 7 days old, even if .npmrc changes.
             - name: Deploy
               uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
               env:

@@ -1,0 +1,67 @@
+################################################################################
+# ⚠️ This workflow can accept secrets, exercise caution and refer to AGENTS.MD #
+################################################################################
+
+name: Visual report
+
+on:
+    workflow_call:
+        secrets:
+            AUTOMATION_TOKEN:
+                required: true
+
+permissions: {}
+
+jobs:
+    report:
+        name: Update the description
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        environment: github
+        permissions:
+            actions: read
+            contents: read
+        steps:
+            - name: Checkout main
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+                  sparse-checkout: .github/scripts
+
+            - name: Read the result
+              id: compare
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  RUN_ID: ${{ github.event.workflow_run.id }}
+              run: |
+                  result=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs" --jq \
+                      '.jobs[] | select(.name == "Visual regression / Compare screenshots").conclusion')
+                  echo "result=$result" >> "$GITHUB_OUTPUT"
+
+            # After a re-run passes, the failed attempt's upload is still there. Unlike
+            # `name`, a `pattern` that finds nothing passes, as when the job crashed.
+            - name: Download the changed screenshots
+              if: steps.compare.outputs.result == 'failure'
+              uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+              with:
+                  github-token: ${{ github.token }}
+                  path: ${{ runner.temp }}/screenshots
+                  pattern: screenshots
+                  run-id: ${{ github.event.workflow_run.id }}
+
+            - name: Check the files
+              run: |
+                  mkdir -p "$RUNNER_TEMP/screenshots"
+                  node .github/scripts/check-screenshots.mjs "$RUNNER_TEMP/screenshots"
+
+            - name: Update the description
+              working-directory: ${{ runner.temp }}/screenshots
+              env:
+                  GH_REPO: ${{ github.repository }}
+                  GH_TOKEN: ${{ secrets.AUTOMATION_TOKEN }}
+                  HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+                  PR: ${{ github.event.workflow_run.pull_requests[0].number }}
+                  RESULT: ${{ steps.compare.outputs.result }}
+                  RUN_ID: ${{ github.event.workflow_run.id }}
+                  RUN_URL: ${{ github.event.workflow_run.html_url }}
+              run: node "$GITHUB_WORKSPACE/.github/scripts/describe-screenshots.mjs"
