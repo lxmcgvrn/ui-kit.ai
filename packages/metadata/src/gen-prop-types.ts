@@ -1,11 +1,12 @@
 import * as fs from 'node:fs'
 import * as path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { withCustomConfig } from 'react-docgen-typescript'
 
 const OUTPUT_PATH = path.resolve(import.meta.dirname, '..', 'dist', 'prop-types.json')
 
 function main() {
-    const resolvedPath = path.resolve(`node_modules/@ui-kit.ai/components/dist/index.d.ts`)
+    const resolvedPath = fileURLToPath(import.meta.resolve('@ui-kit.ai/components'))
     const docs = withCustomConfig(path.resolve('./tsconfig.json'), {
         propFilter: (p) => {
             // eslint-disable-next-line sonarjs/prefer-single-boolean-return

@@ -7,6 +7,8 @@ import packageJson from './package.json' with { type: 'json' }
 
 const dependencies = Object.keys({ ...packageJson.dependencies, ...packageJson.devDependencies })
 
+const entry = path.resolve(import.meta.dirname, 'src/index.ts')
+
 export default defineConfig({
     build: {
         // `style.css` is Tailwind input, which Lightning CSS can't parse.
@@ -14,7 +16,7 @@ export default defineConfig({
         emptyOutDir: true,
         lib: {
             cssFileName: 'style',
-            entry: [path.resolve(import.meta.dirname, 'src/index.ts')],
+            entry: [entry],
             fileName: (_, name) => `${name}.js`,
             formats: ['es'],
             name: packageJson.name,
@@ -39,6 +41,11 @@ export default defineConfig({
     },
     plugins: [
         react(),
+        {
+            // The source doesn't import its CSS, so the docs can load it as is.
+            name: 'ui-kit:style',
+            transform: (code, id) => (id === entry ? `import './index.css'\n${code}` : undefined),
+        },
         dts({
             bundleTypes: true,
             tsconfigPath: path.resolve(import.meta.dirname, 'tsconfig.build.json'),

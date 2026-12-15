@@ -11,73 +11,34 @@
             "cache": false,
             "outputLogs": "new-only"
         },
-        "@ui-kit.ai/components#build": {
-            "dependsOn": ["@ui-kit.ai/theme#build"],
-            "outputLogs": "new-only"
-        },
-        "@ui-kit.ai/docs#build": {
-            "dependsOn": [
-                "@ui-kit.ai/components#build",
-                "@ui-kit.ai/theme#build",
-                "@ui-kit.ai/metadata#build",
-                "@ui-kit.ai/mocks#build",
-                "@ui-kit.ai/storybook#build"
+        "@ui-kit.ai/metadata#gen": {
+            "dependsOn": ["^gen", "@ui-kit.ai/storybook#build"],
+            "inputs": [
+                "$TURBO_DEFAULT$",
+                "$TURBO_ROOT$/packages/components/src/**",
+                "$TURBO_ROOT$/packages/mocks/src/**"
             ],
-            "outputLogs": "new-only"
-        },
-        "@ui-kit.ai/mcp-server#build": {
-            "dependsOn": ["@ui-kit.ai/metadata#build"],
-            "outputLogs": "new-only"
-        },
-        "@ui-kit.ai/metadata#build": {
-            "dependsOn": ["@ui-kit.ai/components#build", "@ui-kit.ai/storybook#build"],
-            "outputLogs": "new-only"
-        },
-        "@ui-kit.ai/mocks#build": {
-            "dependsOn": ["@ui-kit.ai/components#build"],
-            "outputLogs": "new-only"
-        },
-        "@ui-kit.ai/storybook#build": {
-            "dependsOn": ["@ui-kit.ai/components#build", "@ui-kit.ai/mocks#build"],
-            "outputLogs": "new-only"
-        },
-        "@ui-kit.ai/storybook#check:eslint": {
-            "dependsOn": ["@ui-kit.ai/components#build"],
-            "outputLogs": "new-only"
-        },
-        "@ui-kit.ai/storybook#check:prettier": {
-            "dependsOn": ["@ui-kit.ai/components#build"],
-            "outputLogs": "new-only"
-        },
-        "@ui-kit.ai/storybook#check:tsc": {
-            "dependsOn": ["@ui-kit.ai/components#build"],
-            "outputLogs": "new-only"
+            "outputLogs": "new-only",
+            "outputs": ["dist/**"]
         },
         "@ui-kit.ai/storybook#storybook": {
-            "dependsOn": [
-                "@ui-kit.ai/components#build",
-                "@ui-kit.ai/theme#build",
-                "@ui-kit.ai/mocks#build"
-            ],
+            "dependsOn": ["^gen"],
             "outputLogs": "new-only"
         },
         "@ui-kit.ai/storybook#storycap:dark": {
-            "dependsOn": [
-                "@ui-kit.ai/components#build",
-                "@ui-kit.ai/theme#build",
-                "@ui-kit.ai/mocks#build"
-            ],
+            "dependsOn": ["^gen"],
             "outputLogs": "new-only"
         },
         "@ui-kit.ai/storybook#storycap:light": {
-            "dependsOn": [
-                "@ui-kit.ai/components#build",
-                "@ui-kit.ai/theme#build",
-                "@ui-kit.ai/mocks#build"
-            ],
+            "dependsOn": ["^gen"],
             "outputLogs": "new-only"
         },
+        "@ui-kit.ai/theme#gen": {
+            "outputLogs": "new-only",
+            "outputs": ["src/style.css"]
+        },
         "build": {
+            "dependsOn": ["gen"],
             "outputLogs": "new-only",
             "outputs": ["dist/**", ".next/**", "out/**"]
         },
@@ -94,11 +55,12 @@
             "outputLogs": "new-only"
         },
         "check:tsc": {
-            "dependsOn": ["^check:tsc"],
+            "dependsOn": ["^check:tsc", "^gen"],
             "outputLogs": "new-only"
         },
         "dev": {
             "cache": false,
+            "dependsOn": ["^gen"],
             "outputLogs": "new-only",
             "persistent": true
         },
@@ -114,13 +76,13 @@
             "dependsOn": ["^fix:prettier"],
             "outputLogs": "new-only"
         },
+        "gen": {
+            "dependsOn": ["^gen"],
+            "outputLogs": "new-only"
+        },
         "publish-packages": {
             "cache": false,
             "dependsOn": ["check", "build", "^publish-packages"],
-            "outputLogs": "new-only"
-        },
-        "storybook": {
-            "dependsOn": ["^storybook"],
             "outputLogs": "new-only"
         }
     }
