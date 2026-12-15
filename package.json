@@ -27,16 +27,19 @@
         "publish-packages": "turbo publish-packages",
         "sherif": "sherif",
         "storybook": "turbo storybook",
-        "storycap": "turbo storycap:dark && turbo storycap:light"
+        "storycap": "turbo storycap:dark && turbo storycap:light",
+        "vrt": "sh tooling/vrt.sh"
     },
     "devDependencies": {
         "@commitlint/config-conventional": "19.8.1",
         "@eslint/eslintrc": "2.1.4",
         "@eslint/js": "9.19.0",
+        "@tailwindcss/vite": "4.1.10",
         "@types/node": "22.15.17",
         "@typescript-eslint/eslint-plugin": "8.76.0",
         "@typescript-eslint/parser": "8.76.0",
         "@vitejs/plugin-react": "catalog:",
+        "@vitest/browser-playwright": "5.1.2",
         "commitlint": "19.8.1",
         "eslint": "8.57.0",
         "eslint-config-prettier": "9.1.0",
@@ -47,6 +50,7 @@
         "globals": "15.13.0",
         "jsdom": "catalog:",
         "knip": "5.61.0",
+        "playwright": "1.66.0",
         "prettier": "catalog:",
         "prettier-plugin-classnames": "0.7.7",
         "prettier-plugin-merge": "0.7.3",

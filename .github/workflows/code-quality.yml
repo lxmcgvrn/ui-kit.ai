@@ -45,5 +45,8 @@ jobs:
             - name: Install (internal packages)
               run: pnpm i
 
+            - name: Install Chromium (browser tests)
+              run: pnpm exec playwright install --with-deps --only-shell chromium
+
             - name: Code quality
               run: pnpm run check

@@ -55,5 +55,8 @@ jobs:
               run: |
                   echo "//registry.npmjs.org/:_authToken=${{ secrets.NPM_TOKEN }}" >> .npmrc
 
+            - name: Install Chromium (browser tests)
+              run: pnpm exec playwright install --with-deps --only-shell chromium
+
             - name: Publish to NPM
               run: pnpm run publish-packages
