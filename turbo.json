@@ -80,11 +80,6 @@
         "gen": {
             "dependsOn": ["^gen"],
             "outputLogs": "new-only"
-        },
-        "publish-packages": {
-            "cache": false,
-            "dependsOn": ["check", "build", "^publish-packages"],
-            "outputLogs": "new-only"
         }
     }
 }

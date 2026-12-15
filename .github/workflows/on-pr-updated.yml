@@ -1,0 +1,20 @@
+# Runs the pull request's own code, so never give it a secret.
+# Apart from on-pr.yml, so that editing a title doesn't re-run every check.
+name: On PR updated
+
+on:
+    pull_request:
+        types: [opened, reopened, synchronize, edited]
+
+permissions: {}
+
+concurrency:
+    group: on-pr-updated-${{ github.event.pull_request.number }}
+    cancel-in-progress: true
+
+jobs:
+    pr-title:
+        name: PR title
+        uses: ./.github/workflows/_pr-title.yml
+        permissions:
+            contents: read

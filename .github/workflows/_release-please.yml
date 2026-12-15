@@ -1,0 +1,25 @@
+# SENSITIVE: this job holds a token that can write to the repository.
+# Read "GitHub Actions" in AGENTS.md before changing this file.
+name: Release please
+
+on:
+    workflow_call:
+        secrets:
+            AUTOMATION_TOKEN:
+                required: true
+
+permissions: {}
+
+jobs:
+    release-please:
+        name: Release or update the release PR
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        environment: github
+        steps:
+            - name: Run release-please
+              uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
+              with:
+                  token: ${{ secrets.AUTOMATION_TOKEN }}
+                  config-file: release-please-config.json
+                  manifest-file: release-please-manifest.json

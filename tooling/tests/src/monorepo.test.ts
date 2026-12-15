@@ -45,10 +45,10 @@ describe('package.json', () => {
     test.each(packages)('$json.name', ({ isReleased, json }) => {
         expect(json).toMatchObject({
             author: 'Alex McGovern',
-            engines: { node: '22.x' },
+            engines: { node: '>=22' },
             homepage: 'https://ui-kit.ai',
             license: 'MIT',
-            repository: { type: 'git', url: 'https://github.com/alex-mcgovern/ui-kit.ai' },
+            repository: { type: 'git', url: 'https://github.com/lxmcgvrn/ui-kit.ai' },
             type: 'module',
             // Packages that never publish stay at 0.0.0.
             version: isReleased ? rootVersion : '0.0.0',

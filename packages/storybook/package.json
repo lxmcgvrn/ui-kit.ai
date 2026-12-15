@@ -5,7 +5,7 @@
     "homepage": "https://ui-kit.ai",
     "repository": {
         "type": "git",
-        "url": "https://github.com/alex-mcgovern/ui-kit.ai"
+        "url": "https://github.com/lxmcgvrn/ui-kit.ai"
     },
     "license": "MIT",
     "author": "Alex McGovern",
@@ -82,7 +82,7 @@
         "vitest": "catalog:"
     },
     "engines": {
-        "node": "22.x"
+        "node": ">=22"
     },
     "msw": {
         "workerDirectory": [
