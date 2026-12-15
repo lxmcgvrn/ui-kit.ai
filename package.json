@@ -17,7 +17,8 @@
     "scripts": {
         "build": "turbo build",
         "check": "turbo check",
-        "check:eslint": "turbo check:eslint",
+        "check:eslint": "turbo check:eslint check:eslint-root",
+        "check:eslint-root": "eslint *.mjs .github",
         "check:prettier": "turbo check:prettier",
         "check:tsc": "turbo check:tsc",
         "check:vitest": "vitest run",

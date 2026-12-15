@@ -7,6 +7,10 @@
         "vitest.config.mjs"
     ],
     "tasks": {
+        "//#check:eslint-root": {
+            "inputs": ["*.mjs", ".github/**"],
+            "outputLogs": "new-only"
+        },
         "//#check:vitest": {
             "cache": false,
             "dependsOn": ["@ui-kit.ai/theme#gen"],
@@ -28,7 +32,15 @@
             "outputs": ["dist/**", ".next/**", "!.next/cache/**", "!.next/dev/**", "out/**"]
         },
         "check": {
-            "dependsOn": ["build", "check:prettier", "check:site", "check:tsc", "//#check:vitest"],
+            "dependsOn": [
+                "build",
+                "//#check:eslint-root",
+                "check:eslint",
+                "check:prettier",
+                "check:site",
+                "check:tsc",
+                "//#check:vitest"
+            ],
             "outputLogs": "new-only"
         },
         "check:site": {

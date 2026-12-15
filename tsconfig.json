@@ -4,5 +4,5 @@
         "types": ["node"]
     },
     // Only the root configs and scripts live here; every package type-checks itself.
-    "include": ["eslint.config.mjs", ".github/scripts/*.mjs", "vitest.config.mjs"]
+    "include": ["*.mjs", ".github/scripts/*.mjs"]
 }
