@@ -69,6 +69,7 @@ const preview: Preview = {
         layout: 'fullscreen',
         screenshot: screenshotOptions,
     },
+    tags: ['autodocs'],
 }
 
 export default preview

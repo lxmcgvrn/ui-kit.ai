@@ -6,6 +6,6 @@
         "target": "ES2022",
         "types": ["@testing-library/jest-dom"]
     },
-    "include": [".storybook/**/*", "src/**/*", "vite.config.mjs", "vitest.config.mjs"],
+    "include": [".storybook/**/*", "src/**/*", "vite.config.mjs"],
     "exclude": ["node_modules", "public/mockServiceWorker.js"]
 }

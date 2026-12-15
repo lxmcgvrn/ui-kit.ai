@@ -9,6 +9,8 @@ const dependencies = Object.keys({ ...packageJson.dependencies, ...packageJson.d
 
 export default defineConfig({
     build: {
+        // `style.css` is Tailwind input, which Lightning CSS can't parse.
+        cssMinify: false,
         emptyOutDir: true,
         lib: {
             cssFileName: 'style',
@@ -17,7 +19,7 @@ export default defineConfig({
             formats: ['es'],
             name: packageJson.name,
         },
-        rollupOptions: {
+        rolldownOptions: {
             external: [
                 ...dependencies.map((name) => new RegExp(`^${name}`)),
                 'react',
@@ -35,14 +37,10 @@ export default defineConfig({
             },
         },
     },
-    define: {
-        'import.meta.vitest': 'undefined',
-    },
     plugins: [
         react(),
         dts({
-            insertTypesEntry: true,
-            rollupTypes: true,
+            bundleTypes: true,
             tsconfigPath: path.resolve(import.meta.dirname, 'tsconfig.build.json'),
         }),
     ],

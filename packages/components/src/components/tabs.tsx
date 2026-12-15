@@ -34,8 +34,9 @@ const tabListStyles = tv({
     base: 'no-scrollbar relative flex max-w-full',
     variants: {
         orientation: {
+            // prettier-ignore
             horizontal:
-                'after:border-default flex-row after:grow after:border-b after:content-[""]',
+                "after:border-default flex-row after:grow after:border-b after:content-['']",
             vertical: 'flex-col items-start',
         },
     },
