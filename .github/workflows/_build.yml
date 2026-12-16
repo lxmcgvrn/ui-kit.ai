@@ -32,12 +32,7 @@ jobs:
               run: pnpm turbo build
 
             - name: Pack the packages
-              run: >
-                  pnpm
-                  --filter @ui-kit.ai/components
-                  --filter @ui-kit.ai/mcp-server
-                  --filter @ui-kit.ai/metadata
-                  exec pnpm pack --pack-destination "$GITHUB_WORKSPACE/tarballs"
+              run: pnpm --filter @ui-kit.ai/components pack --pack-destination "$GITHUB_WORKSPACE/tarballs"
 
             - name: Upload the packages
               if: inputs.upload

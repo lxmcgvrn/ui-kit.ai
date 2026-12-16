@@ -62,24 +62,11 @@
         "packages/components": {
             "always-update": true,
             "component": "@ui-kit.ai/components"
-        },
-        "packages/mcp-server": {
-            "always-update": true,
-            "component": "@ui-kit.ai/mcp-server"
-        },
-        "packages/metadata": {
-            "always-update": true,
-            "component": "@ui-kit.ai/metadata"
         }
     },
     "plugins": [
         {
-            "components": [
-                "ui-kit.ai-monorepo",
-                "@ui-kit.ai/components",
-                "@ui-kit.ai/mcp-server",
-                "@ui-kit.ai/metadata"
-            ],
+            "components": ["ui-kit.ai-monorepo", "@ui-kit.ai/components"],
             "groupName": "all",
             "type": "linked-versions"
         }

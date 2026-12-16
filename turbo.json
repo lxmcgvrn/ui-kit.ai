@@ -12,28 +12,6 @@
             "dependsOn": ["@ui-kit.ai/theme#gen"],
             "outputLogs": "new-only"
         },
-        "@ui-kit.ai/metadata#gen": {
-            "dependsOn": ["^gen", "@ui-kit.ai/storybook#build"],
-            "inputs": [
-                "$TURBO_DEFAULT$",
-                "$TURBO_ROOT$/packages/components/src/**",
-                "$TURBO_ROOT$/packages/mocks/src/**"
-            ],
-            "outputLogs": "new-only",
-            "outputs": ["dist/**"]
-        },
-        "@ui-kit.ai/storybook#storybook": {
-            "dependsOn": ["^gen"],
-            "outputLogs": "new-only"
-        },
-        "@ui-kit.ai/storybook#storycap:dark": {
-            "dependsOn": ["^gen"],
-            "outputLogs": "new-only"
-        },
-        "@ui-kit.ai/storybook#storycap:light": {
-            "dependsOn": ["^gen"],
-            "outputLogs": "new-only"
-        },
         "@ui-kit.ai/theme#gen": {
             "outputLogs": "new-only",
             "outputs": ["src/style.css"]

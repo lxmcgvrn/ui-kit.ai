@@ -1,6 +1,4 @@
 {
     ".": "0.0.15",
-    "packages/components": "0.0.15",
-    "packages/mcp-server": "0.0.15",
-    "packages/metadata": "0.0.15"
+    "packages/components": "0.0.15"
 }

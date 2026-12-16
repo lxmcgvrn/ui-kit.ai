@@ -24,9 +24,7 @@
         "fix": "turbo fix",
         "fix:eslint": "turbo fix:eslint",
         "fix:prettier": "turbo fix:prettier",
-        "sherif": "sherif",
-        "storybook": "turbo storybook",
-        "storycap": "turbo storycap:dark && turbo storycap:light"
+        "sherif": "sherif"
     },
     "devDependencies": {
         "@commitlint/config-conventional": "19.8.1",

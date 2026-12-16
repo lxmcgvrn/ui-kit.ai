@@ -31,7 +31,6 @@ allowBuilds:
     msw: true
 # TODO: Investigate more elegant solution to hoist these packages
 publicHoistPattern:
-    - '@testing-library/jest-dom'
     - '@types/node'
     - '@vitest*'
     - '*eslint*'
@@ -44,7 +43,6 @@ publicHoistPattern:
     - vitest*
 catalog:
     '@microsoft/api-extractor': 7.61.0
-    '@testing-library/jest-dom': 8.0.0
     '@vitejs/plugin-react': 6.3.1
     prettier: 3.5.3
     typescript: 5.9.3
