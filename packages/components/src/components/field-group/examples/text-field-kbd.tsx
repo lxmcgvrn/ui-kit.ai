@@ -1,5 +1,3 @@
-'use client'
-
 import { FieldGroup, Input, Kbd, SearchField } from '@ui-kit.ai/components'
 import { SearchIcon } from 'lucide-react'
 

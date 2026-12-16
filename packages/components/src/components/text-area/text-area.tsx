@@ -1,3 +1,5 @@
+'use client'
+
 import type { ForwardedRef } from 'react'
 import type { TextAreaProps as RACTextAreaProps } from 'react-aria-components'
 

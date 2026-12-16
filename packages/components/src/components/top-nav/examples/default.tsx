@@ -1,5 +1,3 @@
-'use client'
-
 import { Link, LinkButton, TopNav } from '@ui-kit.ai/components'
 import { GithubIcon } from 'lucide-react'
 

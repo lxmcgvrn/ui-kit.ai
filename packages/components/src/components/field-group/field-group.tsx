@@ -1,3 +1,5 @@
+'use client'
+
 import type { GroupProps as RACGroupProps } from 'react-aria-components'
 
 import { type ForwardedRef } from 'react'

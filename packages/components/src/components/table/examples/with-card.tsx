@@ -1,5 +1,3 @@
-'use client'
-
 import { Card, Cell, Column, Row, Table, TableBody, TableHeader } from '@ui-kit.ai/components'
 
 export default function TableWithCard() {

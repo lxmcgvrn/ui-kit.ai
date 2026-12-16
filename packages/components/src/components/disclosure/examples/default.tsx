@@ -1,5 +1,3 @@
-'use client'
-
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@ui-kit.ai/components'
 
 export default function DisclosureDefault() {

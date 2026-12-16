@@ -42,10 +42,20 @@ export default defineConfig({
     test: {
         globals: true,
         projects: packages.flatMap((root) => [
-            project(root, 'node', { include: ['src/**/*.test.ts'] }),
+            project(root, 'node', {
+                exclude: ['src/**/*.server.test.ts'],
+                include: ['src/**/*.test.ts'],
+            }),
+            {
+                ...project(root, 'server', {
+                    include: ['src/**/*.server.test.ts'],
+                    server: { deps: { inline: ['react-markdown'] } },
+                    testTimeout: 60_000,
+                }),
+                ssr: { resolve: { conditions: ['react-server'] } },
+            },
             project(root, 'browser', {
                 browser: browser(),
-                // Screenshots are only compared when this is 1, since fonts differ by system.
                 env: { VISUAL_REGRESSION: process.env.VISUAL_REGRESSION ?? '' },
                 include: ['src/**/*.test.tsx'],
             }),

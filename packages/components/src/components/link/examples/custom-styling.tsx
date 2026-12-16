@@ -1,5 +1,3 @@
-'use client'
-
 import { Link } from '@ui-kit.ai/components'
 
 export default function LinkCustomStyling() {

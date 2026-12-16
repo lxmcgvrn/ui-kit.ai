@@ -1,3 +1,5 @@
+'use client'
+
 import type { CheckboxProps as AriaCheckboxProps } from 'react-aria-components'
 
 import { Check as IconCheck, Minus as IconMinus } from 'lucide-react'

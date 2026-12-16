@@ -1,5 +1,3 @@
-'use client'
-
 import { TagButton } from '@ui-kit.ai/components'
 
 export default function TagTagButton() {

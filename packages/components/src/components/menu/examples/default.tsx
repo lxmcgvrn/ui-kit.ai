@@ -1,5 +1,3 @@
-'use client'
-
 import { Button, Menu, MenuTrigger, Popover } from '@ui-kit.ai/components'
 import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, MenuIcon } from 'lucide-react'
 

@@ -1,5 +1,3 @@
-'use client'
-
 import { ColorField, Input, Label } from '@ui-kit.ai/components'
 
 export default function ColorFieldDefault() {

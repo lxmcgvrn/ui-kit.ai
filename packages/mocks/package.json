@@ -29,7 +29,7 @@
     "dependencies": {
         "lucide-react": "0.487.0",
         "msw": "2.8.2",
-        "react": "19.1.0",
+        "react": "catalog:",
         "zod": "3.25.62"
     },
     "devDependencies": {

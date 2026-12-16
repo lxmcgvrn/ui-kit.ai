@@ -1,3 +1,5 @@
+'use client'
+
 import type { TabListProps, TabPanelProps, TabProps, TabsProps } from 'react-aria-components'
 
 import {

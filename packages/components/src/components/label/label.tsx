@@ -1,3 +1,5 @@
+'use client'
+
 import type { LabelProps } from 'react-aria-components'
 
 import { Label as RACLabel } from 'react-aria-components'

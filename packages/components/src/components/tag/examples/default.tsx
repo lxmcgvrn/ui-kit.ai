@@ -1,5 +1,3 @@
-'use client'
-
 import { Tag } from '@ui-kit.ai/components'
 
 export default function TagDefault() {

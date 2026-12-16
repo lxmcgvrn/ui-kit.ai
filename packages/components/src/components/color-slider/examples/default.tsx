@@ -1,5 +1,3 @@
-'use client'
-
 import { ColorSlider } from '@ui-kit.ai/components'
 
 export default function ColorSliderDefault() {

@@ -1,3 +1,5 @@
+'use client'
+
 import type { ComponentProps, ForwardedRef } from 'react'
 import type { ComboBoxProps as AriaComboBoxProps } from 'react-aria-components'
 

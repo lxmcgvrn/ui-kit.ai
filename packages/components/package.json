@@ -10,6 +10,9 @@
     },
     "license": "MIT",
     "author": "Alex McGovern",
+    "sideEffects": [
+        "**/*.css"
+    ],
     "type": "module",
     "exports": {
         ".": "./src/index.ts",
@@ -37,9 +40,9 @@
         "lucide-react": "0.487.0",
         "postcss": "8.5.3",
         "prismjs": "1.30.0",
-        "react": "19.1.0",
+        "react": "catalog:",
         "react-aria-components": "1.10.1",
-        "react-dom": "19.1.0",
+        "react-dom": "catalog:",
         "react-hook-form": "7.56.4",
         "react-markdown": "10.1.0",
         "react-syntax-highlighter": "15.6.1",
@@ -63,6 +66,7 @@
         "@ui-kit.ai/theme": "workspace:*",
         "@vitejs/plugin-react": "catalog:",
         "autoprefixer": "10.4.21",
+        "react-server-dom-parcel": "catalog:",
         "typescript": "catalog:",
         "vite": "catalog:",
         "vite-plugin-dts": "catalog:",

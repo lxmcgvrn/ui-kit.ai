@@ -1,3 +1,5 @@
+'use client'
+
 import type { LabelProps } from 'react-aria-components'
 
 import { Text as RACText } from 'react-aria-components'

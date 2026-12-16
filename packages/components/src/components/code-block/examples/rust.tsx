@@ -1,5 +1,3 @@
-'use client'
-
 import { CodeBlock } from '@ui-kit.ai/components'
 
 export default function CodeBlockRust() {

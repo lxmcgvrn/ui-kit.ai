@@ -1,5 +1,3 @@
-'use client'
-
 import { Link } from '@ui-kit.ai/components'
 import { ExternalLinkIcon } from 'lucide-react'
 

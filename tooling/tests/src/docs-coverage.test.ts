@@ -6,8 +6,8 @@ const ROOT = path.join(import.meta.dirname, '../../..')
 const COMPONENTS = path.join(ROOT, 'packages/components/src/components')
 const PAGES = path.join(ROOT, 'apps/docs/src/app/docs/components')
 
-// Shared helpers, documented with the components that use them.
-const HELPERS = new Set(['autocomplete', 'options'])
+// Helpers for other components, with no examples or docs page of their own.
+const HELPERS = new Set(['autocomplete', 'options', 'router-provider'])
 
 const folders = (dir: string) =>
     fs
