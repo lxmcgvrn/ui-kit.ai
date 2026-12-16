@@ -1,5 +1,3 @@
-'use client'
-
 export { Alert } from './components/alert/alert'
 export { Autocomplete } from './components/autocomplete/autocomplete'
 export { Avatar } from './components/avatar/avatar'
@@ -11,9 +9,9 @@ export {
     CardDescription,
     CardFooter,
     CardHeader,
-    CardLink,
     CardTitle,
 } from './components/card/card'
+export { CardLink } from './components/card/card-link'
 export { Chat, ChatMessage } from './components/chat/chat'
 export { CheckboxGroup } from './components/checkbox-group/checkbox-group'
 export { Checkbox } from './components/checkbox/checkbox'
@@ -63,6 +61,7 @@ export { Loader } from './components/loader/loader'
 export { Markdown } from './components/markdown/markdown'
 export { Menu, MenuDecorativeSection, MenuTrigger } from './components/menu/menu'
 export { Popover, PopoverDialog } from './components/popover/popover'
+export { RouterProvider } from './components/router-provider/router-provider'
 export { SearchField, SearchFieldClearButton } from './components/search-field/search-field'
 export { Select, SelectButton } from './components/select/select'
 export { Skeleton } from './components/skeleton/skeleton'
@@ -76,7 +75,9 @@ export {
     TableHeader,
 } from './components/table/table'
 export { Tab, TabList, TabPanel, Tabs } from './components/tabs/tabs'
-export { Tag, TagButton, TagLink } from './components/tag/tag'
+export { Tag } from './components/tag/tag'
+export { TagButton } from './components/tag/tag-button'
+export { TagLink } from './components/tag/tag-link'
 export { TextArea } from './components/text-area/text-area'
 export {
     TextField,
@@ -88,4 +89,3 @@ export { Tooltip, TooltipInfoButton, TooltipTrigger } from './components/tooltip
 export { TopNav } from './components/top-nav/top-nav'
 export { useKbd } from './hooks/use-kbd'
 export { type OptionsSchema } from './types/options'
-export { RouterProvider } from 'react-aria-components'

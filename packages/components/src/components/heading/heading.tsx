@@ -1,3 +1,5 @@
+'use client'
+
 import type { HeadingProps as AriaHeadingProps } from 'react-aria-components'
 
 import { Heading as AriaHeading } from 'react-aria-components'

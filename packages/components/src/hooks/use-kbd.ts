@@ -1,3 +1,5 @@
+'use client'
+
 /**
  * This hook implementation draws heavily form this article by Tania Rascia:
  * https://www.taniarascia.com/keyboard-shortcut-hook-react/#conclusion

@@ -1,3 +1,5 @@
+'use client'
+
 import type {
     PopoverProps as AriaPopoverProps,
     DialogProps as RACDialogProps,

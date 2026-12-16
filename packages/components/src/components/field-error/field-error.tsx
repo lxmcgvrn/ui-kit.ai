@@ -1,3 +1,5 @@
+'use client'
+
 import type { FieldErrorProps as RACFieldErrorProps } from 'react-aria-components'
 
 import { type ForwardedRef } from 'react'

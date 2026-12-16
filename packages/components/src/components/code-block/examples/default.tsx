@@ -1,5 +1,3 @@
-'use client'
-
 import { Card, CardBody, CodeBlock } from '@ui-kit.ai/components'
 
 export default function CodeBlockDefault() {

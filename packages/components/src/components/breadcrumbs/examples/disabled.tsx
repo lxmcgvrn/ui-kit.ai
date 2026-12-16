@@ -1,5 +1,3 @@
-'use client'
-
 import { Breadcrumb, Breadcrumbs } from '@ui-kit.ai/components'
 
 export default function BreadcrumbsDisabled() {

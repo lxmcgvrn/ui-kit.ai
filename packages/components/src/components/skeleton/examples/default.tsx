@@ -1,5 +1,3 @@
-'use client'
-
 import { Card, CardBody, CardHeader, Skeleton } from '@ui-kit.ai/components'
 
 export default function SkeletonDefault() {

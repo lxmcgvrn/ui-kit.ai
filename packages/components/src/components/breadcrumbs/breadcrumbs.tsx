@@ -1,3 +1,5 @@
+'use client'
+
 import type { BreadcrumbProps, BreadcrumbsProps, LinkProps } from 'react-aria-components'
 
 import { ChevronRightIcon } from 'lucide-react'

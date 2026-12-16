@@ -1,5 +1,3 @@
-'use client'
-
 import { Tag } from '@ui-kit.ai/components'
 import { CircleDotIcon } from 'lucide-react'
 

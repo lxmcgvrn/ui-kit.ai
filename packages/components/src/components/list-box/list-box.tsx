@@ -1,3 +1,5 @@
+'use client'
+
 import type { ListBoxProps as AriaListBoxProps } from 'react-aria-components'
 
 import { ListBox as AriaListBox } from 'react-aria-components'

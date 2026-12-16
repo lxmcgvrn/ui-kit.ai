@@ -1,5 +1,3 @@
-'use client'
-
 import { Alert, Button } from '@ui-kit.ai/components'
 import { InfoIcon } from 'lucide-react'
 

@@ -1,3 +1,5 @@
+'use client'
+
 import type { ComponentProps, HTMLProps } from 'react'
 import type {
     DialogProps as RACDialogProps,

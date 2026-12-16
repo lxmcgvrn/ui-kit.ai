@@ -1,3 +1,5 @@
+'use client'
+
 import type {
     ColumnProps as AriaColumnProps,
     RowProps as AriaRowProps,

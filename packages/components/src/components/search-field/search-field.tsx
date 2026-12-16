@@ -1,3 +1,5 @@
+'use client'
+
 import type { ComponentProps, ForwardedRef } from 'react'
 import type { SearchFieldProps as RACSearchFieldProps } from 'react-aria-components'
 

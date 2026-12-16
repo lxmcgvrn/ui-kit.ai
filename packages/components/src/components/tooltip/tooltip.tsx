@@ -1,3 +1,5 @@
+'use client'
+
 import type {
     TooltipProps as RACTooltipProps,
     TooltipTriggerComponentProps as RACTooltipTriggerProps,

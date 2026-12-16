@@ -29,7 +29,6 @@ export default defineConfig({
                 'react/jsx-runtime',
             ],
             output: {
-                banner: '"use client";',
                 globals: {
                     react: 'React',
                     'react-dom': 'ReactDOM',

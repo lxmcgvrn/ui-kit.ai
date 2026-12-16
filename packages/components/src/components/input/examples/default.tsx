@@ -1,5 +1,3 @@
-'use client'
-
 import { Input } from '@ui-kit.ai/components'
 import { SearchIcon } from 'lucide-react'
 

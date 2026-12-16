@@ -1,5 +1,3 @@
-'use client'
-
 import { Tooltip, TooltipInfoButton, TooltipTrigger } from '@ui-kit.ai/components'
 
 export default function TooltipDefault() {

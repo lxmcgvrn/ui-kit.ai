@@ -1,3 +1,5 @@
+'use client'
+
 import { CopyIcon } from 'lucide-react'
 import { useCallback } from 'react'
 import { Prism as SyntaxHighlighter, type SyntaxHighlighterProps } from 'react-syntax-highlighter'

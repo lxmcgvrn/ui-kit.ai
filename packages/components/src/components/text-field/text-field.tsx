@@ -1,3 +1,5 @@
+'use client'
+
 import type { ComponentProps, ComponentPropsWithoutRef, ForwardedRef } from 'react'
 import type { TextFieldProps as AriaTextFieldProps } from 'react-aria-components'
 

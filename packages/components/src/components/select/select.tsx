@@ -1,3 +1,5 @@
+'use client'
+
 import type { ForwardedRef } from 'react'
 import type { SelectProps as AriaSelectProps, ButtonProps } from 'react-aria-components'
 

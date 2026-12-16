@@ -1,3 +1,5 @@
+'use client'
+
 import type { ForwardedRef } from 'react'
 import type { ColorFieldProps as AriaColorFieldProps } from 'react-aria-components'
 

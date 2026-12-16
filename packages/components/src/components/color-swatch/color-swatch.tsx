@@ -1,3 +1,5 @@
+'use client'
+
 import type { ColorSwatchProps as RACColorSwatchProps } from 'react-aria-components'
 
 import { ColorSwatch as RACColorSwatch } from 'react-aria-components'

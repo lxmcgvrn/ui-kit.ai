@@ -1,5 +1,3 @@
-'use client'
-
 import { Button } from '@ui-kit.ai/components'
 
 export default function ButtonDefault() {

@@ -1,5 +1,3 @@
-'use client'
-
 import { Button, Kbd } from '@ui-kit.ai/components'
 
 export default function KbdInButton() {

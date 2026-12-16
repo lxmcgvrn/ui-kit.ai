@@ -1,3 +1,5 @@
+'use client'
+
 import type { ForwardedRef, ReactNode } from 'react'
 import type { InputProps as RACInputProps } from 'react-aria-components'
 
