@@ -136,6 +136,7 @@ export function Markdown({
 }: {
     children: string
     className?: string
+    /** Options for [react-markdown](https://github.com/remarkjs/react-markdown#options). */
     options?: ReactMarkdownOptions
 }) {
     return (

@@ -4,6 +4,7 @@ import ts from 'typescript'
 export interface Prop {
     defaultValue: null | string
     description: string
+    isRequired: boolean
     name: string
     type: string
 }
@@ -18,6 +19,12 @@ const OPTIONS: ts.CompilerOptions = {
     // Skips Node's types, which are big and unused here.
     types: [],
 }
+
+// TypeScript's defaults, without cutting long types short.
+const TYPE_FORMAT =
+    ts.TypeFormatFlags.AllowUniqueESSymbolType |
+    ts.TypeFormatFlags.NoTruncation |
+    ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope
 
 /** The props of a component exported by the library. */
 export const getProps = createPropsReader('@ui-kit.ai/components')
@@ -47,6 +54,14 @@ export function createPropsReader(module: string) {
     }
 }
 
+// Required props first, as they're what it takes to use a component.
+function byRequiredThenName(a: Prop, b: Prop) {
+    return (
+        Number(b.isRequired) - Number(a.isRequired) ||
+        a.name.localeCompare(b.name, 'en', { sensitivity: 'base' })
+    )
+}
+
 /** Stays in memory, so that an edit only re-checks what it changed. */
 function createService(entry: string) {
     return ts.createLanguageService({
@@ -58,6 +73,10 @@ function createService(entry: string) {
         getScriptVersion: (file) => String(ts.sys.getModifiedTime?.(file)?.getTime()),
         useCaseSensitiveFileNames: () => ts.sys.useCaseSensitiveFileNames,
     })
+}
+
+function isFromPackage(declaration: ts.Declaration) {
+    return declaration.getSourceFile().fileName.includes('/node_modules/')
 }
 
 // React's DOM attributes would bury each component's own props.
@@ -100,16 +119,36 @@ function readProps(checker: ts.TypeChecker, component: ts.Symbol): Prop[] {
         .getProperties()
         .filter((prop) => prop.declarations?.every(isReactAttribute) !== true)
         .map((prop) => {
-            const type = checker.typeToString(checker.getTypeOfSymbol(prop))
+            const type =
+                readTypeAsWritten(checker, prop) ??
+                checker.typeToString(checker.getTypeOfSymbol(prop), undefined, TYPE_FORMAT)
             const tag = prop.getJsDocTags(checker).find(({ name }) => name === 'default')
-            const isOptional = prop.flags & ts.SymbolFlags.Optional
+            const isRequired = (prop.flags & ts.SymbolFlags.Optional) === 0
 
             return {
                 defaultValue:
                     defaults.get(prop.name) ?? (tag ? ts.displayPartsToString(tag.text) : null),
                 description: ts.displayPartsToString(prop.getDocumentationComment(checker)),
+                isRequired,
                 name: prop.name,
-                type: isOptional ? type.replace(/ \| undefined$/, '') : type,
+                type: isRequired ? type : type.replace(/ \| undefined$/, ''),
             }
         })
+        .sort(byRequiredThenName)
+}
+
+/**
+ * A type named from another package, such as `UseFormProps<Values>`, as written.
+ * Its package documents it better than its expanded type can.
+ */
+function readTypeAsWritten(checker: ts.TypeChecker, prop: ts.Symbol) {
+    const declaration = prop.valueDeclaration
+    if (declaration == null || !ts.isPropertySignature(declaration)) return
+    const written = declaration.type
+    if (isFromPackage(declaration) || written == null || !ts.isTypeReferenceNode(written)) return
+
+    const name = checker.getSymbolAtLocation(written.typeName)
+    const type = name && name.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(name) : name
+
+    return type?.declarations?.every(isFromPackage) === true ? written.getText() : undefined
 }
