@@ -8,7 +8,6 @@ import type { ColorPaletteInput } from './types'
 
 import { generateThemeVars } from './css-vars'
 import { generatePalette } from './generate-palette'
-import { genSyntaxCssVars } from './generate-syntax-css-vars'
 import { PRESETS } from './presets'
 import { genIntentUtils } from './tw-utils/intent'
 
@@ -38,11 +37,6 @@ ${generateThemeVars({
     error: generatePalette(this.errorHsl, { shouldUseVibrantShades: true }),
     success: generatePalette(this.successHsl, { shouldUseVibrantShades: true }),
     warning: generatePalette(this.warningHsl, { shouldUseVibrantShades: true }),
-})}
-${genSyntaxCssVars({
-    accentHsl: this.accentHsl,
-    errorHsl: this.errorHsl,
-    successHsl: this.successHsl,
 })}
 }
 @utility bg-* {

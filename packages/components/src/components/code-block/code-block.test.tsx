@@ -1,0 +1,30 @@
+import { expect, test } from 'vitest'
+import { render } from 'vitest-browser-react'
+
+import { CodeBlock } from './code-block'
+
+const SOURCE = 'const a = 1\n\n// The end\n'
+
+test('highlights code once its language loads, and keeps the text as written', async () => {
+    const { container } = await render(<CodeBlock language='ts'>{SOURCE}</CodeBlock>)
+
+    expect(container.textContent).toBe(SOURCE.trimEnd())
+    await expect.poll(() => container.querySelectorAll('span').length).toBeGreaterThan(1)
+    expect(container.textContent).toBe(SOURCE.trimEnd())
+})
+
+test.each([undefined, 'not-a-language'])(
+    'code stays plain when language is %s',
+    async (language) => {
+        const { container } = await render(<CodeBlock language={language}>{SOURCE}</CodeBlock>)
+
+        expect(container.querySelector('code')?.innerHTML).toBe(SOURCE.trimEnd())
+    }
+)
+
+test('line numbers are not part of the text', async () => {
+    const { container } = await render(<CodeBlock showLineNumbers>{SOURCE}</CodeBlock>)
+
+    expect(container.textContent).toBe(SOURCE.trimEnd())
+    expect(container.querySelector('pre')).toHaveAttribute('data-lines', '1\n2\n3')
+})

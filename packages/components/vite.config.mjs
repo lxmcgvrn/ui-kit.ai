@@ -16,13 +16,22 @@ export default defineConfig({
         emptyOutDir: true,
         lib: {
             cssFileName: 'style',
-            entry: [entry],
+            entry: {
+                index: entry,
+                'lib/highlighted': path.resolve(import.meta.dirname, 'src/lib/highlighted.tsx'),
+                'lib/highlighted.server': path.resolve(
+                    import.meta.dirname,
+                    'src/lib/highlighted.server.tsx'
+                ),
+            },
             fileName: (_, name) => `${name}.js`,
             formats: ['es'],
             name: packageJson.name,
         },
         rolldownOptions: {
             external: [
+                // An app's bundler picks the version for the server or the browser.
+                '#highlighted',
                 ...dependencies.map((name) => new RegExp(`^${name}`)),
                 'react',
                 'react-dom',

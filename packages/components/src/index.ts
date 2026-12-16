@@ -3,14 +3,7 @@ export { Autocomplete } from './components/autocomplete/autocomplete'
 export { Avatar } from './components/avatar/avatar'
 export { Breadcrumb, Breadcrumbs } from './components/breadcrumbs/breadcrumbs'
 export { Button, LinkButton } from './components/button/button'
-export {
-    Card,
-    CardBody,
-    CardDescription,
-    CardFooter,
-    CardHeader,
-    CardTitle,
-} from './components/card/card'
+export { Card, CardBody, CardFooter, CardHeader, CardTitle } from './components/card/card'
 export { CardLink } from './components/card/card-link'
 export { Chat, ChatMessage } from './components/chat/chat'
 export { CheckboxGroup } from './components/checkbox-group/checkbox-group'
@@ -27,6 +20,7 @@ export {
     ComboBoxFieldGroup,
     ComboBoxInput,
 } from './components/combo-box/combo-box'
+export { CopyButton } from './components/copy-button/copy-button'
 export { Description } from './components/description/description'
 export {
     Dialog,

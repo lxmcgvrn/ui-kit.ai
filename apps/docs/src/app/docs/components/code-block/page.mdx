@@ -1,12 +1,16 @@
 ---
 title: CodeBlock
-description: 'A syntax-highlighted code block component, built using `react-syntax-highlighter`.'
+description: 'Formatted code, with syntax highlighting by Shiki.'
 ---
 
+import CodeBlockCopyButton from '@ui-kit.ai/components/code-block/examples/copy-button'
 import CodeBlockDefault from '@ui-kit.ai/components/code-block/examples/default'
+import CodeBlockDiff from '@ui-kit.ai/components/code-block/examples/diff'
+import CodeBlockLineNumbers from '@ui-kit.ai/components/code-block/examples/line-numbers'
 import CodeBlockPython from '@ui-kit.ai/components/code-block/examples/python'
 import CodeBlockRust from '@ui-kit.ai/components/code-block/examples/rust'
-import CodeBlockTypeScript from '@ui-kit.ai/components/code-block/examples/type-script'
+import CodeBlockTitle from '@ui-kit.ai/components/code-block/examples/title'
+import CodeBlockWrappedLines from '@ui-kit.ai/components/code-block/examples/wrapped-lines'
 
 # CodeBlock
 
@@ -21,22 +25,48 @@ import CodeBlockTypeScript from '@ui-kit.ai/components/code-block/examples/type-
 
 ## Examples
 
-### Python
+### Title
+
+<Preview name='code-block/title'>
+    <CodeBlockTitle />
+</Preview>
+
+### Copy button
+
+<Preview name='code-block/copy-button'>
+    <CodeBlockCopyButton />
+</Preview>
+
+### Line numbers
+
+<Preview name='code-block/line-numbers'>
+    <CodeBlockLineNumbers />
+</Preview>
+
+### Wrapped lines
+
+<Preview name='code-block/wrapped-lines'>
+    <CodeBlockWrappedLines />
+</Preview>
+
+### Language
+
+#### Diff
+
+<Preview name='code-block/diff'>
+    <CodeBlockDiff />
+</Preview>
+
+#### Python
 
 <Preview name='code-block/python'>
     <CodeBlockPython />
 </Preview>
 
-### Rust
+#### Rust
 
 <Preview name='code-block/rust'>
     <CodeBlockRust />
-</Preview>
-
-### TypeScript
-
-<Preview name='code-block/type-script'>
-    <CodeBlockTypeScript />
 </Preview>
 
 ## Props

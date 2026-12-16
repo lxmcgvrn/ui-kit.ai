@@ -3,9 +3,9 @@ import type { ComponentProps, ReactElement } from 'react'
 
 import {
     Card,
-    CardBody,
     CodeBlock,
     CodeInline,
+    CopyButton,
     Heading,
     Link,
     Markdown,
@@ -27,9 +27,7 @@ const mdxComponents: MDXComponents = {
         </Link>
     ),
     Article,
-    code: ({ children }: { children: string }) => (
-        <CodeInline language='plaintext'>{children}</CodeInline>
-    ),
+    code: ({ children }: { children: string }) => <CodeInline>{children}</CodeInline>,
     h1: (props: ComponentProps<'h1'>) => <Heading {...props} level={1} />,
     h2: (props: ComponentProps<'h2'>) => <Heading {...props} level={2} />,
     h3: (props: ComponentProps<'h3'>) => (
@@ -47,20 +45,7 @@ const mdxComponents: MDXComponents = {
     ol: ({ children }: ComponentProps<'ol'>) => (
         <ol className='my-4 list-outside list-decimal pl-4'>{children}</ol>
     ),
-    // A code block is a `code` inside a `pre`, with its language as a class.
-    pre: ({ children }: { children: ReactElement<{ children: string; className?: string }> }) => (
-        <Card className='my-8'>
-            <CardBody>
-                <CodeBlock
-                    className={children.props.className}
-                    language={children.props.className?.replace('language-', '') ?? 'plaintext'}
-                    showLineNumbers={false}
-                >
-                    {children.props.children}
-                </CodeBlock>
-            </CardBody>
-        </Card>
-    ),
+    pre: CodeFence,
     Preview,
     Props,
     ul: ({ children }: ComponentProps<'ul'>) => (
@@ -71,6 +56,30 @@ const mdxComponents: MDXComponents = {
 /** Next's hook for the components every `page.mdx` renders with. */
 export function useMDXComponents(components: MDXComponents): MDXComponents {
     return { ...components, ...mdxComponents }
+}
+
+/** A code block: a `code` inside a `pre`, with its language as a class. */
+function CodeFence({
+    children,
+}: {
+    children: ReactElement<{ children: string; className?: string }>
+}) {
+    const { children: code, className } = children.props
+
+    return (
+        <Card className='my-8 flex items-start'>
+            <CodeBlock
+                className='min-w-0 flex-1 p-4'
+                language={className?.replace('language-', '')}
+            >
+                {code}
+            </CodeBlock>
+            <CopyButton
+                className='m-1.5'
+                value={code}
+            />
+        </Card>
+    )
 }
 
 /** A component's props table. */

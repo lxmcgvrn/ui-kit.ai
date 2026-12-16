@@ -1,46 +1,61 @@
-'use client'
+import type { ComponentProps } from 'react'
 
-import { CopyIcon } from 'lucide-react'
-import { useCallback } from 'react'
-import { Prism as SyntaxHighlighter, type SyntaxHighlighterProps } from 'react-syntax-highlighter'
+import { Highlighted } from '#highlighted'
+import { twMerge } from 'tailwind-merge'
 
-import { FieldButton } from '../field-button/field-button'
-import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
+// The empty text stops screen readers from reading the numbers out.
+const LINE_NUMBERS = "data-lines:before:content-[attr(data-lines)_/_'']"
 
 /**
- * A syntax-highlighted code block component, built using `react-syntax-highlighter`.
+ * Formatted code, with syntax highlighting. It has no frame, so put it in a
+ * `Card` for one.
  */
-export function CodeBlock({ showLineNumbers = true, ...props }: SyntaxHighlighterProps) {
-    const copyValue = useCallback(() => {
-        if (props.children === '' || props.children.length === 0) return
-        const valueToCopy =
-            typeof props.children === 'string' ? props.children : props.children.join('\n')
-
-        return navigator.clipboard.writeText(valueToCopy)
-    }, [props.children])
+export function CodeBlock({
+    children,
+    className,
+    language,
+    showLineNumbers = false,
+    ...props
+}: Omit<ComponentProps<'pre'>, 'children'> & {
+    /**
+     * The code to show.
+     */
+    children: string
+    /**
+     * The language to highlight, such as `tsx`. The code is plain without one.
+     */
+    language?: string
+    /**
+     * Numbers each line. Copied code leaves the numbers out.
+     */
+    showLineNumbers?: boolean
+}) {
+    const code = children.trimEnd()
 
     return (
-        <div className='relative w-full'>
-            <SyntaxHighlighter
-                {...props}
-                PreTag={undefined}
-                showLineNumbers={showLineNumbers}
-                useInlineStyles={false}
-                wrapLines
-            >
-                {typeof props.children === 'string' ? props.children.trim() : props.children}
-            </SyntaxHighlighter>
-            <TooltipTrigger>
-                <FieldButton
-                    aria-label='Copy to clipboard'
-                    className='absolute -top-0.75 -right-0.75'
-                    onPress={() => void copyValue()}
-                >
-                    <CopyIcon />
-                </FieldButton>
-                <Tooltip placement='top'>Copy to clipboard</Tooltip>
-            </TooltipTrigger>
-        </div>
+        <pre
+            {...props}
+            className={twMerge(
+                'text-hi-contrast scrollbar-thin flex overflow-auto font-mono text-sm',
+                '-outline-offset-2 outline-(--theme-default-bg-primary-hover) focus-visible:!outline-2',
+                'data-lines:before:text-placeholder data-lines:before:me-4 data-lines:before:text-end',
+                LINE_NUMBERS,
+                className
+            )}
+            data-lines={showLineNumbers ? numberLines(code) : undefined}
+            dir='ltr'
+        >
+            <code className={language != null ? `language-${language}` : undefined}>
+                {language != null ? <Highlighted language={language}>{code}</Highlighted> : code}
+            </code>
+        </pre>
     )
 }
-CodeBlock.displayName = 'Code'
+CodeBlock.displayName = 'CodeBlock'
+
+function numberLines(code: string) {
+    return code
+        .split('\n')
+        .map((_, index) => index + 1)
+        .join('\n')
+}

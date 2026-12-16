@@ -50,7 +50,7 @@ export function PropsTable({ props }: { props: Prop[] }) {
                             <Row key={prop.name}>
                                 <Cell>
                                     <div className='flex items-center gap-0.5'>
-                                        <CodeInline language='plaintext'>{prop.name}</CodeInline>
+                                        <CodeInline>{prop.name}</CodeInline>
                                         {prop.description !== '' ? (
                                             <TooltipTrigger>
                                                 <TooltipInfoButton />
@@ -69,7 +69,7 @@ export function PropsTable({ props }: { props: Prop[] }) {
                                 </Cell>
                                 <Cell className='text-lo-contrast'>
                                     {prop.defaultValue != null ? (
-                                        <CodeInline language='plaintext'>
+                                        <CodeInline>
                                             {prop.defaultValue}
                                         </CodeInline>
                                     ) : (
@@ -94,7 +94,7 @@ function PropTypes({ children }: { children: string }) {
                 const isLast: boolean = index === propTypes.length - 1
                 return (
                     <Fragment key={type}>
-                        <CodeInline language='plaintext'>{type}</CodeInline>
+                        <CodeInline>{type}</CodeInline>
 
                         {isLast === false ? (
                             <span className='text-placeholder'>{' | '}</span>

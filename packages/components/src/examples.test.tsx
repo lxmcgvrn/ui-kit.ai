@@ -39,6 +39,10 @@ test.each(cases)('$name', async ({ Example, name, scheme }) => {
 
     if (import.meta.env.VISUAL_REGRESSION !== '1') return
     await document.fonts.ready
+    // Code is plain until its language loads.
+    await expect
+        .poll(() => card.element().querySelector('[class*=language-]:not(:has(span))'))
+        .toBeNull()
     await expect.element(card).toMatchScreenshot(name)
 })
 

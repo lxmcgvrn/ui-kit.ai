@@ -3,7 +3,6 @@
 import {
     Card,
     CardBody,
-    CardDescription,
     CardFooter,
     CardHeader,
     CardTitle,
@@ -22,7 +21,6 @@ export default function CardWithForm() {
             <Form onSubmit={() => {}}>
                 <CardHeader>
                     <CardTitle>Card title</CardTitle>
-                    <CardDescription>Card description</CardDescription>
                 </CardHeader>
                 <CardBody>
                     <FormTextField
