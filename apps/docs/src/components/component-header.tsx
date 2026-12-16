@@ -1,5 +1,5 @@
-import { Button, Heading, Link, Markdown } from '@ui-kit.ai/components'
-import { ArrowUpRightIcon, CopyIcon } from 'lucide-react'
+import { Heading, Link, Markdown } from '@ui-kit.ai/components'
+import { ArrowUpRightIcon } from 'lucide-react'
 
 import { hrefs } from '../lib/hrefs'
 import { getComponentPage } from '../lib/pages'
@@ -16,19 +16,12 @@ export function ComponentHeader({ name }: { name: string }) {
 
     return (
         <header className='mb-8'>
-            <div className='flex flex-wrap items-center justify-between gap-x-4 gap-y-2'>
-                <Heading
-                    className='mb-0'
-                    level={1}
-                >
-                    {page.title}
-                </Heading>
-                {/* Not wired up yet: it will copy the page's Markdown. */}
-                <Button variant='secondary'>
-                    <CopyIcon />
-                    Copy page
-                </Button>
-            </div>
+            <Heading
+                className='mb-0'
+                level={1}
+            >
+                {page.title}
+            </Heading>
             <Markdown className='mt-4'>{page.description}</Markdown>
             <nav
                 aria-label='Links'

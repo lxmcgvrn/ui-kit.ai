@@ -67,6 +67,7 @@ export function ComponentPreviewTabs({
                             'bg-[radial-gradient(var(--theme-default-bg-tint)_1px,transparent_1px)] [background-size:16px_16px]',
                             'data-inert:hidden'
                         )}
+                        data-demo
                         id='preview'
                         shouldForceMount
                     >
