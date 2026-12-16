@@ -313,6 +313,11 @@ const components = {
                     'Use single quotes in Tailwind arbitrary values: the build escapes double quotes.',
                 selector: 'Literal[value=/-\\[[^\\]]*"/]',
             },
+            {
+                message: 'Take `ref` as a prop: React 19 no longer needs `forwardRef`.',
+                selector:
+                    ":matches(CallExpression[callee.name='forwardRef'], CallExpression[callee.property.name='forwardRef'])",
+            },
         ],
         'react/display-name': ['error', { checkContextObjects: true, ignoreTranspilerName: true }],
     },

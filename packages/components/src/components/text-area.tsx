@@ -1,4 +1,6 @@
-import { type ComponentProps, type ForwardedRef } from 'react'
+import type { ForwardedRef } from 'react'
+import type { TextAreaProps as RACTextAreaProps } from 'react-aria-components'
+
 import { TextArea as RACTextArea } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
@@ -18,9 +20,9 @@ export const TextArea = ({
     isBorderless,
     ref,
     ...props
-}: ComponentProps<typeof RACTextArea> & {
+}: RACTextAreaProps & {
     isBorderless?: boolean
-    ref?: ForwardedRef<HTMLInputElement>
+    ref?: ForwardedRef<HTMLTextAreaElement>
 }) => {
     return (
         <div className='relative inline-flex w-full items-center'>

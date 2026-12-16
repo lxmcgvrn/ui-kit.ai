@@ -1,4 +1,6 @@
-import { type ComponentProps, type ForwardedRef, type ReactNode } from 'react'
+import type { ForwardedRef, ReactNode } from 'react'
+import type { InputProps as RACInputProps } from 'react-aria-components'
+
 import { Input as RACInput } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
@@ -25,7 +27,7 @@ export const Input = ({
     isBorderless,
     ref,
     ...props
-}: ComponentProps<typeof RACInput> & {
+}: RACInputProps & {
     icon?: ReactNode
     isBorderless?: boolean
     ref?: ForwardedRef<HTMLInputElement>
