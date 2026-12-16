@@ -3,5 +3,4 @@
 
 @plugin "tailwindcss-react-aria-components";
 @source "../node_modules/@ui-kit.ai/components/src";
-@source "../node_modules/@ui-kit.ai/examples/src";
 @source "../node_modules/@ui-kit.ai/theme/src";

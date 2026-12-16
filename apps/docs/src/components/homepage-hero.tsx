@@ -1,7 +1,7 @@
 'use client'
 
 import { Button, Card, Input, TagButton, TextField } from '@ui-kit.ai/components'
-import ChatDefault from '@ui-kit.ai/examples/chat/default'
+import ChatDefault from '@ui-kit.ai/components/chat/examples/default'
 import {
     ArrowUpIcon,
     ClipboardCopyIcon,

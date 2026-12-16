@@ -7,8 +7,7 @@ This project is a [pnpm workspaces](https://pnpm.io/workspaces) monorepo managed
 ## Monorepo Structure
 
 - `apps/docs` - Documentation site, one `page.mdx` per component
-- `packages/components` - Core UI components
-- `packages/examples` - One example per file, shown in the docs
+- `packages/components` - Core UI components, each in a folder with its tests and the examples shown in the docs
 - `packages/mocks` - Mock data and services
 - `packages/theme` - Design tokens and theming
 - `tooling/tests` - Repo-wide checks
@@ -19,7 +18,7 @@ ESLint, Prettier and TypeScript settings live at the root, in `eslint.config.mjs
 
 - Most changes should be made in `packages/components`
 - Try your changes in the docs with `pnpm turbo dev --filter=@ui-kit.ai/docs`, which renders the library from source
-- A new component needs an example in `packages/examples/src/<component>/default.tsx` and a docs page in `apps/docs/src/app/docs/components/<component>/page.mdx`; props tables are read from the source
+- A new component needs an example in `packages/components/src/components/<component>/examples/default.tsx` and a docs page in `apps/docs/src/app/docs/components/<component>/page.mdx`; props tables are read from the source
 - CI compares the examples with their screenshots; to accept changes or add new ones, add the `visual-regression:accept` label to the pull request. The `default` ones are the docs' cards
 
 ## Commits and Releases

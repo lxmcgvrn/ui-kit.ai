@@ -70,12 +70,13 @@ jobs:
                       echo '::error::A symbolic link could redirect the files copied below'
                       exit 1
                   fi
-                  baselines=packages/examples/__screenshots__
+                  baselines=packages/components/__screenshots__
                   cp -R "$RUNNER_TEMP/screenshots/after/." "$baselines"
                   # Delete those of renamed and removed examples.
                   for folder in "$baselines"/*/*; do
                       example=${folder#"$baselines/"}
-                      if [ ! -f "packages/examples/src/$example.tsx" ]; then rm -r "$folder"; fi
+                      source=packages/components/src/components/${example%/*}/examples/${example#*/}.tsx
+                      if [ ! -f "$source" ]; then rm -r "$folder"; fi
                   done
                   git config user.name 'github-actions[bot]'
                   git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

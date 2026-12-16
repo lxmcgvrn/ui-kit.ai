@@ -5,7 +5,7 @@ import path from 'node:path'
 
 import { Code } from './code'
 
-const EXAMPLES = path.join(process.cwd(), 'node_modules/@ui-kit.ai/examples/src')
+const COMPONENTS = path.join(process.cwd(), 'node_modules/@ui-kit.ai/components/src/components')
 
 /** An example, with its source in the Code tab. */
 export function Preview({
@@ -17,7 +17,8 @@ export function Preview({
     className?: string
     name: string
 }) {
-    const source = readFileSync(path.join(EXAMPLES, `${name}.tsx`), 'utf8')
+    const file = `${name.replace('/', '/examples/')}.tsx`
+    const source = readFileSync(path.join(COMPONENTS, file), 'utf8')
 
     return (
         <Code

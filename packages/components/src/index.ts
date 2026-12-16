@@ -1,10 +1,10 @@
 'use client'
 
-export { Alert } from './components/alert'
-export { Autocomplete } from './components/autocomplete'
-export { Avatar } from './components/avatar'
-export { Breadcrumb, Breadcrumbs } from './components/breadcrumbs'
-export { Button, LinkButton } from './components/button'
+export { Alert } from './components/alert/alert'
+export { Autocomplete } from './components/autocomplete/autocomplete'
+export { Avatar } from './components/avatar/avatar'
+export { Breadcrumb, Breadcrumbs } from './components/breadcrumbs/breadcrumbs'
+export { Button, LinkButton } from './components/button/button'
 export {
     Card,
     CardBody,
@@ -13,23 +13,23 @@ export {
     CardHeader,
     CardLink,
     CardTitle,
-} from './components/card'
-export { Chat, ChatMessage } from './components/chat'
-export { Checkbox } from './components/checkbox'
-export { CheckboxGroup } from './components/checkbox-group'
-export { CodeBlock } from './components/code-block'
-export { CodeInline } from './components/code-inline'
-export { ColorField } from './components/color-field'
-export { ColorSlider } from './components/color-slider'
-export { ColorSwatch } from './components/color-swatch'
+} from './components/card/card'
+export { Chat, ChatMessage } from './components/chat/chat'
+export { CheckboxGroup } from './components/checkbox-group/checkbox-group'
+export { Checkbox } from './components/checkbox/checkbox'
+export { CodeBlock } from './components/code-block/code-block'
+export { CodeInline } from './components/code-inline/code-inline'
+export { ColorField } from './components/color-field/color-field'
+export { ColorSlider } from './components/color-slider/color-slider'
+export { ColorSwatch } from './components/color-swatch/color-swatch'
 export {
     ComboBox,
     ComboBoxButton,
     ComboBoxClearButton,
     ComboBoxFieldGroup,
     ComboBoxInput,
-} from './components/combo-box'
-export { Description } from './components/description'
+} from './components/combo-box/combo-box'
+export { Description } from './components/description/description'
 export {
     Dialog,
     DialogCloseButton,
@@ -40,32 +40,32 @@ export {
     DialogModalOverlay,
     DialogTitle,
     DialogTrigger,
-} from './components/dialog'
-export { Disclosure, DisclosureButton, DisclosurePanel } from './components/disclosure'
-export { EmptyState } from './components/empty-state'
-export { FieldButton } from './components/field-button'
-export { FieldError } from './components/field-error'
-export { FieldGroup } from './components/field-group'
-export { Form } from './components/form'
-export { FormCheckboxGroup } from './components/form-checkbox-group'
-export { FormComboBox } from './components/form-combo-box'
-export { FormResetOnSubmit } from './components/form-reset-on-submit'
-export { FormSelect } from './components/form-select'
-export { FormSubmitButton } from './components/form-submit-button'
-export { FormTextField } from './components/form-text-field'
-export { Heading } from './components/heading'
-export { Input } from './components/input'
-export { Kbd } from './components/kbd'
-export { Label } from './components/label'
-export { Link } from './components/link'
-export { ListBox } from './components/list-box'
-export { Loader } from './components/loader'
-export { Markdown } from './components/markdown'
-export { Menu, MenuDecorativeSection, MenuTrigger } from './components/menu'
-export { Popover, PopoverDialog } from './components/popover'
-export { SearchField, SearchFieldClearButton } from './components/search-field'
-export { Select, SelectButton } from './components/select'
-export { Skeleton } from './components/skeleton'
+} from './components/dialog/dialog'
+export { Disclosure, DisclosureButton, DisclosurePanel } from './components/disclosure/disclosure'
+export { EmptyState } from './components/empty-state/empty-state'
+export { FieldButton } from './components/field-button/field-button'
+export { FieldError } from './components/field-error/field-error'
+export { FieldGroup } from './components/field-group/field-group'
+export { FormCheckboxGroup } from './components/form-checkbox-group/form-checkbox-group'
+export { FormComboBox } from './components/form-combo-box/form-combo-box'
+export { FormResetOnSubmit } from './components/form-reset-on-submit/form-reset-on-submit'
+export { FormSelect } from './components/form-select/form-select'
+export { FormSubmitButton } from './components/form-submit-button/form-submit-button'
+export { FormTextField } from './components/form-text-field/form-text-field'
+export { Form } from './components/form/form'
+export { Heading } from './components/heading/heading'
+export { Input } from './components/input/input'
+export { Kbd } from './components/kbd/kbd'
+export { Label } from './components/label/label'
+export { Link } from './components/link/link'
+export { ListBox } from './components/list-box/list-box'
+export { Loader } from './components/loader/loader'
+export { Markdown } from './components/markdown/markdown'
+export { Menu, MenuDecorativeSection, MenuTrigger } from './components/menu/menu'
+export { Popover, PopoverDialog } from './components/popover/popover'
+export { SearchField, SearchFieldClearButton } from './components/search-field/search-field'
+export { Select, SelectButton } from './components/select/select'
+export { Skeleton } from './components/skeleton/skeleton'
 export {
     Cell,
     Column,
@@ -74,18 +74,18 @@ export {
     Table,
     TableBody,
     TableHeader,
-} from './components/table'
-export { Tab, TabList, TabPanel, Tabs } from './components/tabs'
-export { Tag, TagButton, TagLink } from './components/tag'
-export { TextArea } from './components/text-area'
+} from './components/table/table'
+export { Tab, TabList, TabPanel, Tabs } from './components/tabs/tabs'
+export { Tag, TagButton, TagLink } from './components/tag/tag'
+export { TextArea } from './components/text-area/text-area'
 export {
     TextField,
     TextFieldClearButton,
     TextFieldCopyButton,
     TextFieldVisibilityButton,
-} from './components/text-field'
-export { Tooltip, TooltipInfoButton, TooltipTrigger } from './components/tooltip'
-export { TopNav } from './components/top-nav'
+} from './components/text-field/text-field'
+export { Tooltip, TooltipInfoButton, TooltipTrigger } from './components/tooltip/tooltip'
+export { TopNav } from './components/top-nav/top-nav'
 export { useKbd } from './hooks/use-kbd'
 export { type OptionsSchema } from './types/options'
 export { RouterProvider } from 'react-aria-components'

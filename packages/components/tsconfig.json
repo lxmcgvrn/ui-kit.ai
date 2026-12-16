@@ -3,7 +3,8 @@
     "compilerOptions": {
         "jsx": "preserve",
         "lib": ["ES2022", "dom", "dom.iterable"],
-        "target": "ES2022"
+        "target": "ES2022",
+        "types": ["node", "vite/client"]
     },
     "include": ["src/**/*", "vite.config.mjs"],
     "exclude": ["dist", "node_modules"]

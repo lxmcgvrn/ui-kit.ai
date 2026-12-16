@@ -32,8 +32,8 @@ export function AllComponentsCards() {
 async function getImages(slug: string) {
     try {
         const [dark, light] = (await Promise.all([
-            import(`@ui-kit.ai/examples/${slug}/default/dark.png`),
-            import(`@ui-kit.ai/examples/${slug}/default/light.png`),
+            import(`@ui-kit.ai/components/${slug}/default/dark.png`),
+            import(`@ui-kit.ai/components/${slug}/default/light.png`),
         ])) as [ScreenshotModule, ScreenshotModule]
 
         return { dark: dark.default, light: light.default }
