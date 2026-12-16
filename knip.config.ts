@@ -10,9 +10,6 @@ const config: KnipConfig = {
             ignoreDependencies: ['rehype-slug', 'remark-frontmatter', 'remark-mdx-frontmatter'],
             project: '**/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx,mdx}',
         },
-        'packages/examples': {
-            ignoreDependencies: ['tailwindcss', 'tailwindcss-react-aria-components'],
-        },
         '{apps,packages,tooling}/*': {
             entry: ['src/index.{js,cjs,mjs,jsx,ts,cts,mts,tsx}', 'vite.config.{js,cjs,mjs,ts}'],
             project: '**/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx}',

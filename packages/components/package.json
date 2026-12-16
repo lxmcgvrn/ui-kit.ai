@@ -13,6 +13,8 @@
     "type": "module",
     "exports": {
         ".": "./src/index.ts",
+        "./*": "./src/components/*.tsx",
+        "./*.png": "./__screenshots__/*.png",
         "./style.css": "./src/index.css",
         "./package.json": "./package.json"
     },
@@ -26,6 +28,7 @@
         "check:eslint": "eslint .",
         "check:prettier": "prettier . --check",
         "check:tsc": "tsc",
+        "check:visual": "VISUAL_REGRESSION=1 pnpm --workspace-root exec vitest run --project components:browser",
         "fix:eslint": "eslint . --fix",
         "fix:prettier": "prettier . --write"
     },
@@ -48,6 +51,8 @@
         "tailwindcss-react-aria-components": "2.0.0"
     },
     "devDependencies": {
+        "@fontsource-variable/inter": "5.3.2",
+        "@hookform/resolvers": "5.0.1",
         "@microsoft/api-extractor": "catalog:",
         "@tailwindcss/postcss": "4.1.9",
         "@types/hast": "3.0.4",
@@ -62,7 +67,8 @@
         "vite": "catalog:",
         "vite-plugin-dts": "catalog:",
         "vitest": "catalog:",
-        "vitest-browser-react": "catalog:"
+        "vitest-browser-react": "catalog:",
+        "zod": "3.25.62"
     },
     "engines": {
         "node": ">=22"

@@ -300,6 +300,26 @@ const components = {
     },
 }
 
+/** @type {import("eslint").Linter.Config} */
+const examples = {
+    files: ['packages/components/src/components/*/examples/**'],
+    name: 'ui-kit/examples',
+    rules: {
+        'no-restricted-imports': [
+            'error',
+            {
+                patterns: [
+                    {
+                        group: ['./*', '../*'],
+                        message: 'Import from `@ui-kit.ai/components`, as readers copy this code.',
+                    },
+                ],
+            },
+        ],
+        'react/display-name': 'off',
+    },
+}
+
 export default [
     ignores,
     ...presets,
@@ -310,4 +330,5 @@ export default [
     tailwind,
     tests,
     components,
+    examples,
 ]

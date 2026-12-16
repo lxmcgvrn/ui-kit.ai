@@ -4,8 +4,9 @@ import { describe, expect, test } from 'vitest'
 
 const componentsDir = import.meta.dirname
 
-const files = fs.readdirSync(componentsDir)
-const componentFiles = files.filter((file) => file.endsWith('.tsx') && !file.endsWith('.test.tsx'))
+const componentFiles = fs
+    .globSync('*/*.tsx', { cwd: componentsDir })
+    .filter((file) => !file.endsWith('.test.tsx'))
 
 describe.skip('JSDoc comments for named exports', async () => {
     for (const file of componentFiles) {

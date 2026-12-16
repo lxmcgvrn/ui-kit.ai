@@ -37,7 +37,7 @@ jobs:
 
             - name: Add the old screenshots
               if: failure()
-              working-directory: packages/examples/__screenshots__
+              working-directory: packages/components/__screenshots__
               run: |
                   changes=../.vitest-attachments
                   mkdir -p "$changes/before"
@@ -50,6 +50,6 @@ jobs:
               uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
               with:
                   name: screenshots
-                  path: packages/examples/.vitest-attachments
+                  path: packages/components/.vitest-attachments
                   if-no-files-found: ignore
                   include-hidden-files: true
