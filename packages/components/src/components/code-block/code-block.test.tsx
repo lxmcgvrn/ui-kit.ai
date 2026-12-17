@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 
 import { CodeBlock } from './code-block'
@@ -6,10 +6,13 @@ import { CodeBlock } from './code-block'
 const SOURCE = 'const a = 1\n\n// The end\n'
 
 test('highlights code once its language loads, and keeps the text as written', async () => {
-    const { container } = await render(<CodeBlock language='ts'>{SOURCE}</CodeBlock>)
+    const example = <CodeBlock language='ts'>{SOURCE}</CodeBlock>
+    const { container, rerender } = await render(example)
 
     expect(container.textContent).toBe(SOURCE.trimEnd())
-    await expect.poll(() => container.querySelectorAll('span').length).toBeGreaterThan(1)
+    await vi.dynamicImportSettled()
+    await rerender(example)
+    expect(container.querySelectorAll('span').length).toBeGreaterThan(1)
     expect(container.textContent).toBe(SOURCE.trimEnd())
 })
 

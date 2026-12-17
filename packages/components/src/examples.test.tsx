@@ -2,7 +2,7 @@ import type { ComponentType } from 'react'
 
 import '@fontsource-variable/inter/opsz.css'
 import '@fontsource-variable/inter/opsz-italic.css'
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 
 import './examples.test.css'
@@ -23,7 +23,7 @@ const cases = Object.entries(examples).flatMap(([file, { default: Example }]) =>
 
 test.each(cases)('$name', async ({ Example, name, scheme }) => {
     document.documentElement.style.colorScheme = scheme
-    const screen = await render(
+    const example = (
         <div
             className={`bg-base-raised relative isolate flex h-[270px] w-[480px] items-center-safe justify-center px-12 py-6
                 after:absolute after:inset-3 after:-z-10
@@ -34,15 +34,15 @@ test.each(cases)('$name', async ({ Example, name, scheme }) => {
             <Example />
         </div>
     )
+    const screen = await render(example)
     const card = screen.getByTestId('card')
     await expect.element(card).toBeVisible()
 
     if (import.meta.env.VISUAL_REGRESSION !== '1') return
     await document.fonts.ready
-    // Code is plain until its language loads.
-    await expect
-        .poll(() => card.element().querySelector('[class*=language-]:not(:has(span))'))
-        .toBeNull()
+    // Wait for anything that loads lazily, then let React show it.
+    await vi.dynamicImportSettled()
+    await screen.rerender(example)
     await expect.element(card).toMatchScreenshot(name)
 })
 
