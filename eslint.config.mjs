@@ -23,6 +23,7 @@ const ignores = {
     ignores: [
         '**/.next',
         '**/.turbo',
+        '**/__snapshots__',
         '**/dist',
         '**/node_modules',
         '**/out',

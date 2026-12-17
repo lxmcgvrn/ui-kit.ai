@@ -338,6 +338,9 @@ importers:
       next:
         specifier: 16.5.1
         version: 16.5.1(@types/node@22.15.17)(react-dom@19.1.10(react@19.1.10))(react@19.1.10)
+      prettier:
+        specifier: 'catalog:'
+        version: 3.5.3
       react:
         specifier: 'catalog:'
         version: 19.1.10

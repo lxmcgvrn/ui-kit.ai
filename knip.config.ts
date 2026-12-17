@@ -6,7 +6,7 @@ const config: KnipConfig = {
             commitlint: true,
         },
         'apps/docs': {
-            entry: ['rehype-article.mjs', 'src/app/**/page.mdx', 'src/**/*.fixture.tsx'],
+            entry: ['rehype-article.mjs', 'src/app/**/page.mdx', 'src/**/fixtures/*.tsx'],
             ignoreDependencies: ['rehype-slug', 'remark-frontmatter', 'remark-mdx-frontmatter'],
             project: '**/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx,mdx}',
         },
