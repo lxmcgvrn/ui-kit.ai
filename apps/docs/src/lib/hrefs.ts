@@ -1,3 +1,8 @@
+import packageJson from '@ui-kit.ai/components/package.json'
+
+// npm checks this address against the repo on every release.
+const githubUrl = packageJson.repository.url
+
 export const hrefs = {
     component: (slug: string) => `/docs/components/${slug}`,
     docs: {
@@ -8,5 +13,8 @@ export const hrefs = {
             theme: `/docs/getting-started/theme`,
         },
     },
+    githubComponentUrl: (file: string) =>
+        `${githubUrl}/blob/main/packages/components/src/components/${file}`,
+    githubUrl,
     theme: '/theme',
 }

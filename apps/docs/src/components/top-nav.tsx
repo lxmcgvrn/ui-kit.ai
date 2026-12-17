@@ -11,25 +11,27 @@ import { DocsSearchDialog } from './docs-search-dialog'
 export function TopNav() {
     return (
         <UIKitTopNav>
-            <div className='flex gap-6 items-center'>
+            <div className='flex items-center gap-6'>
                 <Link
-                    className='font-semibold flex items-center gap-1 text-hi-contrast hover:text-lo-contrast transition-colors !no-underline'
+                    className='text-hi-contrast hover:text-lo-contrast flex items-center gap-1 font-semibold !no-underline
+                        transition-colors'
                     href='/'
                 >
                     ❖ ui-kit.ai
                 </Link>
-                <div className='hidden md:flex items-center gap-4'>
+                <div className='hidden items-center gap-4 md:flex'>
                     <TopNavLink href={hrefs.docs.getting_started.introduction}>Docs</TopNavLink>
                     <TopNavLink href={hrefs.docs.components}>Components</TopNavLink>
                     <TopNavLink href={hrefs.theme}>Theme</TopNavLink>
                 </div>
                 {/* <Tag className='h-5 text-xs px-1.5'>v{packageJson.version}</Tag> */}
             </div>
-            <div className='flex items-center justify-between gap-1 '>
+            <div className='flex items-center justify-between gap-1'>
                 <DocsSearchDialog />
                 <LinkButton
-                    href='https://github.com/alex-mcgovern/ui-kit.ai'
+                    href={hrefs.githubUrl}
                     isIcon
+                    target='_blank'
                     variant='tertiary'
                 >
                     <Github />
@@ -49,7 +51,7 @@ function TopNavLink(props: ComponentProps<typeof Link>) {
     return (
         <Link
             {...props}
-            className='text-sm  text-hi-contrast hover:text-lo-contrast transition-colors !no-underline'
+            className='text-hi-contrast hover:text-lo-contrast text-sm !no-underline transition-colors'
         />
     )
 }
