@@ -37,7 +37,6 @@ export function CodeBlock({
             {...props}
             className={twMerge(
                 'text-hi-contrast scrollbar-thin flex overflow-auto font-mono text-sm',
-                '-outline-offset-2 outline-(--theme-default-bg-primary-hover) focus-visible:!outline-2',
                 'data-lines:before:text-placeholder data-lines:before:me-4 data-lines:before:text-end',
                 LINE_NUMBERS,
                 className

@@ -31,7 +31,7 @@ function MarkdownPre({ children }: { children?: ReactNode }) {
     return (
         <Card className='my-8 flex items-start'>
             <CodeBlock
-                className='min-w-0 flex-1 p-4'
+                className='m-4 min-w-0 flex-1'
                 language={/language-(\S+)/.exec(className)?.[1]}
             >
                 {code}
