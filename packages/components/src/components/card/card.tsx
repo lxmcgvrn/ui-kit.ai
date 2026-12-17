@@ -1,6 +1,7 @@
 import type { ComponentProps, HTMLProps } from 'react'
 
 import { twMerge } from 'tailwind-merge'
+import { tv } from 'tailwind-variants'
 
 import { Heading } from '../heading/heading'
 
@@ -20,14 +21,39 @@ export function Card(props: HTMLProps<HTMLElement>) {
 }
 Card.displayName = 'Card'
 
+const cardHeaderStyles = tv({
+    base: 'flex items-center justify-between gap-4 px-4',
+    defaultVariants: {
+        variant: 'default',
+    },
+    variants: {
+        variant: {
+            bordered: 'border-default min-h-12 border-b py-2',
+            default: 'my-4',
+        },
+    },
+})
+
 /**
- * A CardHeader is a container for the title of the card.
+ * A CardHeader is a container for the title of the card, with any actions on
+ * the right.
  */
-export const CardHeader = (props: HTMLProps<HTMLElement>) => {
+export function CardHeader({
+    className,
+    variant,
+    ...props
+}: HTMLProps<HTMLElement> & {
+    /**
+     * The visual style of the header. `bordered` is more compact, with a line
+     * below it.
+     * @default 'default'
+     */
+    variant?: 'bordered' | 'default'
+}) {
     return (
         <header
             {...props}
-            className={twMerge('my-4 px-4', props.className)}
+            className={cardHeaderStyles({ className, variant })}
             data-component='header'
         />
     )
@@ -53,25 +79,6 @@ export function CardTitle({
     )
 }
 CardTitle.displayName = 'CardTitle'
-
-/**
- * A CardDescription is an element used to add extra context to a card.
- */
-export function CardDescription({
-    children,
-    ...props
-}: Omit<ComponentProps<'span'>, 'level' | 'slot'>) {
-    return (
-        <span
-            {...props}
-            className={twMerge('text-lo-contrast mb-0 truncate text-base', props.className)}
-            slot='description'
-        >
-            {children}
-        </span>
-    )
-}
-CardDescription.displayName = 'CardDescription'
 
 /**
  * A CardBody is a container for the main content of the card.

@@ -67,7 +67,7 @@ TabList.displayName = 'TabList'
 
 const tabStyles = tv({
     base: [
-        'px-4 py-1.5',
+        'px-5 py-2.5',
         '!-outline-offset-4',
         'text-lo-contrast text-sm whitespace-nowrap',
         'font-medium',

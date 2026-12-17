@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 
+import { CodeBlock } from '@ui-kit.ai/components'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 
@@ -23,7 +24,7 @@ export function Preview({
     return (
         <Code
             className={className}
-            code={source.replace(/^'use client'\n\n/, '')}
+            code={<CodeBlock language='tsx'>{source.replace(/^'use client'\n\n/, '')}</CodeBlock>}
             component={children}
         />
     )

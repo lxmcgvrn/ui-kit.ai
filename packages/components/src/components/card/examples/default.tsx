@@ -1,19 +1,10 @@
-import {
-    Button,
-    Card,
-    CardBody,
-    CardDescription,
-    CardFooter,
-    CardHeader,
-    CardTitle,
-} from '@ui-kit.ai/components'
+import { Button, Card, CardBody, CardFooter, CardHeader, CardTitle } from '@ui-kit.ai/components'
 
 export default function CardDefault() {
     return (
         <Card className='w-full max-w-128'>
             <CardHeader>
                 <CardTitle>Card title</CardTitle>
-                <CardDescription>Card description</CardDescription>
             </CardHeader>
             <CardBody>
                 This is the card body content. Lorem ipsum dolor sit amet, consectetur adipiscing

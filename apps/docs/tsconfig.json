@@ -8,7 +8,7 @@
                 "name": "next"
             }
         ],
-        "target": "es5"
+        "target": "ES2022"
     },
     "include": ["src/**/*", ".next/types/**/*.ts", "postcss.config.mjs"],
     "exclude": ["dist", "node_modules"]

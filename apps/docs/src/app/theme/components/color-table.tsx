@@ -224,10 +224,10 @@ function RowBorder({ className, color }: { className: string; color: Color }) {
     return (
         <Row>
             <Cell className='font-medium border-0'>
-                <CodeInline language='plaintext'>{color}</CodeInline>
+                <CodeInline>{color}</CodeInline>
             </Cell>
             <Cell className='font-medium border-0 pl-0'>
-                <CodeInline language='plaintext'>{`--theme-default-${color}`}</CodeInline>
+                <CodeInline>{`--theme-default-${color}`}</CodeInline>
             </Cell>
             {INTENTS.map((intent) => (
                 <CellBorder
@@ -245,10 +245,10 @@ function RowColor({ className, color }: { className: string; color: Color }) {
     return (
         <Row>
             <Cell className='font-medium border-0'>
-                <CodeInline language='plaintext'>{color}</CodeInline>
+                <CodeInline>{color}</CodeInline>
             </Cell>
             <Cell className='font-medium border-0 pl-0'>
-                <CodeInline language='plaintext'>{`--theme-default-${color}`}</CodeInline>
+                <CodeInline>{`--theme-default-${color}`}</CodeInline>
             </Cell>
             {INTENTS.map((intent) => (
                 <CellColor

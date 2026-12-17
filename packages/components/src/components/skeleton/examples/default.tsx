@@ -3,7 +3,7 @@ import { Card, CardBody, CardHeader, Skeleton } from '@ui-kit.ai/components'
 export default function SkeletonDefault() {
     return (
         <Card className='w-80'>
-            <CardHeader className='flex items-center justify-start gap-2'>
+            <CardHeader className='justify-start gap-2'>
                 <Skeleton className='size-10 rounded-full' />
                 <Skeleton className='h-6 w-24 rounded-sm' />
             </CardHeader>

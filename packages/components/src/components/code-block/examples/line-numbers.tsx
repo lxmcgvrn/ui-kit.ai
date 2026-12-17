@@ -1,8 +1,11 @@
 import { CodeBlock } from '@ui-kit.ai/components'
 
-export default function CodeBlockTypeScript() {
+export default function CodeBlockLineNumbers() {
     return (
-        <CodeBlock language='typescript'>
+        <CodeBlock
+            language='typescript'
+            showLineNumbers
+        >
             {`const greet = (): void => {
     console.log("Hello, world!");
 };

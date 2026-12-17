@@ -13,9 +13,6 @@ interface ReactServer {
 }
 const server = await vi.importActual<ReactServer>('react-server-dom-parcel/server.node')
 
-// Bundlers drop the parts of it that fail on the server, but Vitest doesn't.
-vi.mock('react-syntax-highlighter', () => ({ Prism: 'code' }))
-
 const sources = import.meta.glob<string>(['../**/*.{ts,tsx}', '!**/*.test.*'], {
     eager: true,
     import: 'default',

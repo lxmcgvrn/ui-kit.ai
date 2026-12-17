@@ -1,5 +1,4 @@
-import type { Element } from 'hast'
-import type { JSX } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 
 import ReactMarkdown, {
     type Components as ReactMarkdownComponents,
@@ -8,43 +7,43 @@ import ReactMarkdown, {
 import remarkGfm from 'remark-gfm'
 import { twMerge } from 'tailwind-merge'
 
-import { Card, CardBody } from '../card/card'
+import { Card } from '../card/card'
 import { CodeBlock } from '../code-block/code-block'
 import { CodeInline } from '../code-inline/code-inline'
+import { CopyButton } from '../copy-button/copy-button'
 import { Heading } from '../heading/heading'
 import { Link } from '../link/link'
 
-function MarkdownCode({
-    children,
-    className = '',
-    node,
-}: JSX.IntrinsicElements['code'] & { node?: Element | undefined }) {
-    if (node?.position == null || children == null || typeof children !== 'string') {
-        console.error('Could not parse code node', node)
-        return <>{children}</>
-    }
+/** A code block: a `pre` around one `code`, whose class names the language. */
+function MarkdownPre({ children }: { children?: ReactNode }) {
+    const { children: code = '', className = '' } = (
+        children as ReactElement<{ children?: ReactNode; className?: string }>
+    ).props
 
-    const language: string = /language-(\w+)/.exec(className)?.[1] ?? 'plaintext'
-
-    if (node.position.start.line === node.position.end.line) {
-        return <CodeInline language={language}>{children}</CodeInline>
-    }
+    // A plugin in `options` has already highlighted it.
+    if (typeof code !== 'string')
+        return (
+            <pre className='my-8 overflow-auto'>
+                <code className={className}>{code}</code>
+            </pre>
+        )
 
     return (
-        <Card className='my-8'>
-            <CardBody>
-                <CodeBlock
-                    className={className}
-                    language={language}
-                    showLineNumbers={false}
-                >
-                    {children}
-                </CodeBlock>
-            </CardBody>
+        <Card className='my-8 flex items-start'>
+            <CodeBlock
+                className='m-4 min-w-0 flex-1'
+                language={/language-(\S+)/.exec(className)?.[1]}
+            >
+                {code}
+            </CodeBlock>
+            <CopyButton
+                className='m-1.5'
+                value={code}
+            />
         </Card>
     )
 }
-MarkdownCode.displayName = 'MarkdownCode'
+MarkdownPre.displayName = 'MarkdownPre'
 
 const COMPONENTS = {
     a({ children, href }) {
@@ -57,7 +56,7 @@ const COMPONENTS = {
             </Link>
         )
     },
-    code: MarkdownCode,
+    code: ({ children }) => <CodeInline>{String(children)}</CodeInline>,
     h1: ({ node: _node, ...props }) => (
         <Heading
             {...props}
@@ -121,6 +120,7 @@ const COMPONENTS = {
             className={twMerge('my-4 list-outside list-decimal pl-4', props.className)}
         />
     ),
+    pre: MarkdownPre,
     ul: ({ node: _node, ...props }) => (
         <ul
             {...props}
