@@ -16,6 +16,12 @@ When a job uses a credential, ask for a human review of any change, and:
 In every job, grant the fewest permissions and pin actions to a commit SHA. If you
 rename one, update the required checks in branch protection.
 
+## Tests
+
+`pnpm turbo check:site` loads every page of the built docs in a browser, and
+snapshots each page's size. When a change is meant to grow or shrink pages, run
+`pnpm turbo check:site -- -u` and commit the snapshot.
+
 ## Pull requests
 
 - The PR title becomes the squash commit, which release-please reads:

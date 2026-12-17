@@ -189,6 +189,9 @@ catalogs:
     '@vitejs/plugin-react':
       specifier: 6.3.1
       version: 6.3.1
+    playwright:
+      specifier: 1.66.0
+      version: 1.66.0
     prettier:
       specifier: 3.5.3
       version: 3.5.3
@@ -276,7 +279,7 @@ importers:
         specifier: 5.61.0
         version: 5.61.0(@types/node@22.15.17)(typescript@5.9.3)
       playwright:
-        specifier: 1.66.0
+        specifier: 'catalog:'
         version: 1.66.0
       prettier:
         specifier: 'catalog:'
@@ -390,6 +393,9 @@ importers:
       '@ui-kit.ai/theme':
         specifier: workspace:*
         version: link:../../packages/theme
+      playwright:
+        specifier: 'catalog:'
+        version: 1.66.0
       postcss:
         specifier: 8.5.3
         version: 8.5.3

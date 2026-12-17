@@ -12,6 +12,7 @@
     "type": "module",
     "scripts": {
         "build": "next build",
+        "check:site": "vitest run --testTimeout=30000 site.test",
         "check:tsc": "next typegen && tsc",
         "dev": "next dev",
         "start": "next start"
@@ -44,6 +45,7 @@
         "@types/react-dom": "19.1.5",
         "@ui-kit.ai/mocks": "workspace:*",
         "@ui-kit.ai/theme": "workspace:*",
+        "playwright": "catalog:",
         "postcss": "8.5.3",
         "tailwindcss-react-aria-components": "2.0.0",
         "typescript": "catalog:",

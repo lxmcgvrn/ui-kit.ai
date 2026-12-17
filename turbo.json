@@ -18,11 +18,21 @@
         },
         "build": {
             "dependsOn": ["gen"],
+            "inputs": [
+                "$TURBO_DEFAULT$",
+                "!**/*.test.*",
+                "!**/__snapshots__/**",
+                "!**/__screenshots__/**"
+            ],
             "outputLogs": "new-only",
             "outputs": ["dist/**", ".next/**", "!.next/cache/**", "!.next/dev/**", "out/**"]
         },
         "check": {
-            "dependsOn": ["build", "check:prettier", "check:tsc", "//#check:vitest"],
+            "dependsOn": ["build", "check:prettier", "check:site", "check:tsc", "//#check:vitest"],
+            "outputLogs": "new-only"
+        },
+        "check:site": {
+            "dependsOn": ["build"],
             "outputLogs": "new-only"
         },
         "check:eslint": {
@@ -63,6 +73,12 @@
         },
         "gen": {
             "dependsOn": ["^gen"],
+            "inputs": [
+                "$TURBO_DEFAULT$",
+                "!**/*.test.*",
+                "!**/__snapshots__/**",
+                "!**/__screenshots__/**"
+            ],
             "outputLogs": "new-only"
         }
     }
