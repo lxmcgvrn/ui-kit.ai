@@ -12,9 +12,9 @@ import {
 } from '@ui-kit.ai/components'
 
 import { Article } from './components/article'
-import { Preview } from './components/preview'
-import { PropsTable } from './components/props-table'
-import { getProps } from './lib/props'
+import { ComponentPreview } from './components/component-preview/component-preview'
+import { getProps } from './components/props-table/lib/props'
+import { PropsTable } from './components/props-table/props-table'
 
 // Looks the same as the library's `Markdown`, which can't render MDX.
 const mdxComponents: MDXComponents = {
@@ -28,6 +28,7 @@ const mdxComponents: MDXComponents = {
     ),
     Article,
     code: ({ children }: { children: string }) => <CodeInline>{children}</CodeInline>,
+    ComponentPreview,
     h1: (props: ComponentProps<'h1'>) => <Heading {...props} level={1} />,
     h2: (props: ComponentProps<'h2'>) => <Heading {...props} level={2} />,
     h3: (props: ComponentProps<'h3'>) => (
@@ -46,7 +47,6 @@ const mdxComponents: MDXComponents = {
         <ol className='my-4 list-outside list-decimal pl-4'>{children}</ol>
     ),
     pre: CodeFence,
-    Preview,
     Props,
     ul: ({ children }: ComponentProps<'ul'>) => (
         <ul className='my-4 list-outside list-disc pl-4'>{children}</ul>

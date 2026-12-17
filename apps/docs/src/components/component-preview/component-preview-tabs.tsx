@@ -1,16 +1,11 @@
 'use client'
 
-import type { Dispatch, ReactNode, SetStateAction } from 'react'
+import type { ReactNode } from 'react'
 
 import { Card, CardBody, Tab, TabList, TabPanel, Tabs } from '@ui-kit.ai/components'
-import { createContext } from 'react'
 import { twMerge } from 'tailwind-merge'
 
-export const ShowCodeContext = createContext<[boolean, Dispatch<SetStateAction<boolean>>] | null>(
-    null
-)
-
-export function Code({
+export function ComponentPreviewTabs({
     className,
     code,
     component,

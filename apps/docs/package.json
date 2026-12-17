@@ -25,6 +25,7 @@
         "lucide-react": "0.487.0",
         "msw": "2.8.2",
         "next": "16.5.1",
+        "prettier": "catalog:",
         "react": "catalog:",
         "react-aria-components": "1.10.1",
         "react-dom": "catalog:",

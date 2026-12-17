@@ -17,7 +17,7 @@ import {
 } from '@ui-kit.ai/components'
 import { Fragment } from 'react'
 
-import type { Prop } from '../lib/props'
+import type { Prop } from './lib/props'
 
 export function PropsTable({ props }: { props: Prop[] }) {
     return (

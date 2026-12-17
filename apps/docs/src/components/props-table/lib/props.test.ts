@@ -5,7 +5,7 @@ import { describe, expect, test } from 'vitest'
 
 import { createPropsReader, getProps } from './props'
 
-const getFixtureProps = createPropsReader('./props.fixture')
+const getFixtureProps = createPropsReader('./fixtures/props')
 
 describe('types and defaults', () => {
     const props = getFixtureProps('TypesAndDefaults')
@@ -57,7 +57,7 @@ test('throws when the component is not exported', () => {
 })
 
 test('reads the same props whichever component comes first', () => {
-    const getPropsAgain = createPropsReader('./props.fixture')
+    const getPropsAgain = createPropsReader('./fixtures/props')
     getPropsAgain('Small')
 
     expect(getPropsAgain('LargeOrSmall')).toEqual(getFixtureProps('LargeOrSmall'))
