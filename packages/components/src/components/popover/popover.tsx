@@ -63,6 +63,8 @@ export interface PopoverProps extends Omit<AriaPopoverProps, 'children'> {
 /**
  * {@linkcode Popover} is an overlay positioned next to the element that opens it, such as a {@linkcode Button} or a
  * field.
+ *
+ * @see https://react-aria.adobe.com/Popover
  */
 export function Popover({ children, className, showArrow, ...props }: PopoverProps) {
     const popoverContext = useSlottedContext(PopoverContext)

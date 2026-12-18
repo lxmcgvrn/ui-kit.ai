@@ -1,13 +1,12 @@
----
-title: Input
-description: "An input is a primitive component used when composing fields, like text\nfields, search fields, etc."
----
-
 import InputBorderless from '@ui-kit.ai/components/input/examples/borderless'
 import InputDefault from '@ui-kit.ai/components/input/examples/default'
 import InputDisabled from '@ui-kit.ai/components/input/examples/disabled'
 import InputIcon from '@ui-kit.ai/components/input/examples/icon'
 import InputInvalid from '@ui-kit.ai/components/input/examples/invalid'
+
+import { getComponentMetadata } from '../../../../lib/pages'
+
+export const generateMetadata = () => getComponentMetadata('input')
 
 <ComponentHeader name='input' />
 

@@ -119,6 +119,8 @@ export interface ButtonProps extends ButtonCommonProps, RACButtonProps {
 
 /**
  * {@linkcode Button} performs an action when a user presses it with a mouse, by touch or with the keyboard.
+ *
+ * @see https://react-aria.adobe.com/Button
  */
 export function Button({
     intent,

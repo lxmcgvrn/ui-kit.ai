@@ -1,8 +1,3 @@
----
-title: Avatar
-description: 'Renders an avatar. Falls back to initial letters if no image is provided.'
----
-
 import AvatarDefault from '@ui-kit.ai/components/avatar/examples/default'
 import AvatarLoading from '@ui-kit.ai/components/avatar/examples/loading'
 import AvatarNoName from '@ui-kit.ai/components/avatar/examples/no-name'
@@ -10,6 +5,10 @@ import AvatarSingleName from '@ui-kit.ai/components/avatar/examples/single-name'
 import AvatarSquare from '@ui-kit.ai/components/avatar/examples/square'
 import AvatarSquareWithImage from '@ui-kit.ai/components/avatar/examples/square-with-image'
 import AvatarWithImage from '@ui-kit.ai/components/avatar/examples/with-image'
+
+import { getComponentMetadata } from '../../../../lib/pages'
+
+export const generateMetadata = () => getComponentMetadata('avatar')
 
 <ComponentHeader name='avatar' />
 

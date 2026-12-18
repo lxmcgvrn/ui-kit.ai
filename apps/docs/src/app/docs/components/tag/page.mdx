@@ -1,13 +1,12 @@
----
-title: Tag
-description: "A Tag is a presentational component used to display short snippets of\ninformation, often in a group of tags."
----
-
 import TagDefault from '@ui-kit.ai/components/tag/examples/default'
 import TagSlotLeft from '@ui-kit.ai/components/tag/examples/slot-left'
 import TagSlotRight from '@ui-kit.ai/components/tag/examples/slot-right'
 import TagTagButton from '@ui-kit.ai/components/tag/examples/tag-button'
 import TagTagLink from '@ui-kit.ai/components/tag/examples/tag-link'
+
+import { getComponentMetadata } from '../../../../lib/pages'
+
+export const generateMetadata = () => getComponentMetadata('tag')
 
 <ComponentHeader name='tag' />
 

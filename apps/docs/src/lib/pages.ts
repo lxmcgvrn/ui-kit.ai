@@ -1,28 +1,60 @@
-import { readdirSync, readFileSync } from 'node:fs'
-import path from 'node:path'
-import { parse } from 'yaml'
+import type { Metadata } from 'next'
 
+import { readdirSync } from 'node:fs'
+
+import { getComponent, PAGES } from './components'
 import { hrefs } from './hrefs'
+import { toPlainText } from './links'
 
 export interface Page {
+    /** The component's JSDoc, as Markdown. */
     description: string
+    /** The component's JSDoc as plain text, such as for search. */
+    descriptionText: string
     href: string
-    /** The React Aria page that documents what it wraps. */
-    reactAriaUrl?: string
+    /** The pages its component's `@see` tags link to, such as React Aria's. */
+    see: string[]
     slug: string
     title: string
 }
 
-const COMPONENTS = path.join(process.cwd(), 'src/app/docs/components')
+/** A component page's title and description, for its `<head>`. */
+export function getComponentMetadata(slug: string): Metadata {
+    const { descriptionText, title } = getComponentPage(slug)
+    return { description: descriptionText, title }
+}
 
-/** Every component page, from the frontmatter of its `page.mdx`. */
+/** A component's page, by its slug, such as `card`. */
+export function getComponentPage(slug: string) {
+    const page = getComponentPages().find((page) => page.slug === slug)
+    if (page == null) throw new Error(`There is no page for ${slug}`)
+
+    return page
+}
+
+/** Every component page, a folder each, read from its component. */
 export function getComponentPages(): Page[] {
-    return readdirSync(COMPONENTS)
-        .map((slug) => {
-            const source = readFileSync(path.join(COMPONENTS, slug, 'page.mdx'), 'utf8')
-            const { description, reactAriaUrl, title } = parse(source.split('---')[1] ?? '') as Page
-
-            return { description, href: hrefs.component(slug), reactAriaUrl, slug, title }
-        })
+    return readdirSync(PAGES)
+        .map(readPage)
         .sort((a, b) => a.title.localeCompare(b.title))
+}
+
+function readPage(slug: string): Page {
+    const title = readTitle(slug)
+    const { description, see } = getComponent(title)
+    if (description === '') throw new Error(`${title} has no JSDoc`)
+
+    return {
+        description,
+        descriptionText: toPlainText(description),
+        href: hrefs.component(slug),
+        see,
+        slug,
+        title,
+    }
+}
+
+/** The component a page's folder names in kebab case, such as `CodeBlock` for `code-block`. */
+function readTitle(slug: string) {
+    return slug.replace(/(?:^|-)(\w)/g, (_, letter: string) => letter.toUpperCase())
 }

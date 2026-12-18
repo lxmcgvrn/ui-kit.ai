@@ -1,13 +1,11 @@
----
-title: TextArea
-description: "An TextArea is a primitive component used when composing fields, (e.g.\nTextField, SearchField, NumberField)."
-reactAriaUrl: https://react-aria.adobe.com/TextField
----
-
 import TextAreaBorderless from '@ui-kit.ai/components/text-area/examples/borderless'
 import TextAreaDefault from '@ui-kit.ai/components/text-area/examples/default'
 import TextAreaDisabled from '@ui-kit.ai/components/text-area/examples/disabled'
 import TextAreaInvalid from '@ui-kit.ai/components/text-area/examples/invalid'
+
+import { getComponentMetadata } from '../../../../lib/pages'
+
+export const generateMetadata = () => getComponentMetadata('text-area')
 
 <ComponentHeader name='text-area' />
 

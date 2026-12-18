@@ -134,6 +134,8 @@ export interface ComboBoxProps<T extends OptionsSchema<'listbox'> = OptionsSchem
 
 /**
  * {@linkcode ComboBox} lets a user filter a list of options by typing in its input, then select one of the matches.
+ *
+ * @see https://react-aria.adobe.com/ComboBox
  */
 export function ComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
     children,

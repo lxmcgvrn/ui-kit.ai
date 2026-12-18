@@ -1,6 +1,6 @@
 import { CodeBlock, CodeInline, Markdown } from '@ui-kit.ai/components'
 
-import type { Prop } from './lib/props'
+import type { Prop } from '../../lib/components'
 
 import { formatType } from './lib/format-type'
 

@@ -1,5 +1,10 @@
 # Agent guidelines
 
+## General guidelines
+
+- **Be original**: Don't copy other popular open source libraries
+  like shadcn/ui, MUI (Material UI), Ant Design, Mantine or anything else.
+
 ## GitHub Actions
 
 `on-*` workflows are entry points: they decide when something runs, and hand the
@@ -18,40 +23,59 @@ rename one, update the required checks in branch protection.
 
 ## Documenting components
 
+Documentation starts in the source. Most people meet a component in their
+editor, on hover or through go-to-definition, and agents read the file itself,
+so its comments are written to the standard of the docs site. The site reads
+the same comments, so a component documented well in its source is documented
+well everywhere.
+
+### JSDoc
+
+A component's comment is its page's description, and each prop's is its row in
+the props table.
+
+- Say what the reader sees or gets, in the present tense. The props table
+  already shows each prop's name, type and default.
+- Start a boolean prop with "Whether", an event with "Called when", and any
+  other prop with "The" or "A", as React Aria does, so the two libraries read
+  alike.
+- Add a second sentence only for what the type can't say, such as when to use
+  it.
+- Name other components with `{@linkcode Button}`: it's go-to-definition in the
+  editor, and a link to the component's page in the docs.
+- If the component wraps a React Aria component, end its comment with `@see`
+  and the React Aria page that documents it, such as their TextField page for
+  `TextArea`. Editors show it on hover, and the page's header links to it.
+  [Their `llms.txt`](https://react-aria.adobe.com/llms.txt) lists the pages.
+
+Tests and lint check the rest, such as how a comment starts and how long it
+is, and say what to change.
+
+### Examples
+
 People learn a component from its examples, and people and agents copy them, so
-the examples are the documentation. Keep the words around them few.
+the examples are the documentation. They live in
+`packages/components/src/components/<name>/examples/`, one per file.
 
-A page is `apps/docs/src/app/docs/components/<name>/page.mdx`: a
-`<ComponentHeader>`, the default example, `## Examples`, then `## Props`.
-
-**Examples** live in `packages/components/src/components/<name>/examples/`, one
-per file.
-
-- Show one thing. Name the file after it (`is-disabled.tsx`), say it in plain
-  words in the heading (`### Disabled`), and show exactly that, nothing more.
+- Show one thing. Name the file after it (`is-disabled.tsx`), and say it plainly
+  in its heading (`### Disabled`).
 - Make it as small as it can be: a few plain items, and no state, handlers, fake
-  data or classes unless they're what it shows. If a line can go without
-  changing what the example shows, remove it.
+  data or classes unless they're what it shows.
 - Compose, don't configure. Components are styled React Aria primitives, and
   richer behavior is built from children, so show the composition. Reaching for
   a prop that doesn't exist usually means a composition.
 - `default` is the component as most people will use it. Its screenshot is the
   component's card on the home page.
-- Use your own content, in one plain domain per page. Don't borrow another
-  library's samples, headings or wording.
 
-**Words**
+### Pages
 
-- `description` says what the component is, in a sentence: "Formatted code,
-  with syntax highlighting by Shiki."
-- Write under a heading only what the example can't show, such as when to pick
-  one variant over another. No selling, and no "simply" or "easily".
-- Keep everything in the page's HTML, where agents read it. Don't hide guidance
-  behind a click.
-- If the component wraps a React Aria component, set `reactAriaUrl` to the React
-  Aria page that documents it, such as their TextField page for `TextArea`. Find
-  it in [their `llms.txt`](https://react-aria.adobe.com/llms.txt), and leave it
-  out if there isn't one.
+A component's page is `apps/docs/src/app/docs/components/<name>/page.mdx`, in
+a folder named like the component's own. It exports `generateMetadata`, then
+shows a `<ComponentHeader>`, the default example, `## Examples` and `## Props`.
+
+Write under a heading only what its example can't show, such as when to pick
+one variant over another, and keep it in the page's HTML, where agents can
+read it, not behind a click.
 
 ## Tests
 

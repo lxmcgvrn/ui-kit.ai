@@ -1,15 +1,13 @@
----
-title: Dialog
-description: 'A dialog is an overlay shown above other content in an application.'
-reactAriaUrl: https://react-aria.adobe.com/Modal
----
-
 import DialogDefault from '@ui-kit.ai/components/dialog/examples/default'
 import DialogModal from '@ui-kit.ai/components/dialog/examples/modal'
 import DialogWidthLg from '@ui-kit.ai/components/dialog/examples/width-lg'
 import DialogWidthMd from '@ui-kit.ai/components/dialog/examples/width-md'
 import DialogWidthSm from '@ui-kit.ai/components/dialog/examples/width-sm'
 import DialogWithLongContent from '@ui-kit.ai/components/dialog/examples/with-long-content'
+
+import { getComponentMetadata } from '../../../../lib/pages'
+
+export const generateMetadata = () => getComponentMetadata('dialog')
 
 <ComponentHeader name='dialog' />
 

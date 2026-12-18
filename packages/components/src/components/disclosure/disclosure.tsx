@@ -18,6 +18,8 @@ export interface DisclosureProps extends RACDisclosureProps {}
 
 /**
  * {@linkcode Disclosure} is a section of content that expands and collapses when a user presses its button.
+ *
+ * @see https://react-aria.adobe.com/Disclosure
  */
 export function Disclosure({ children, className, ...props }: DisclosureProps) {
     return (

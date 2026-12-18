@@ -94,6 +94,8 @@ export interface DialogProps extends RACDialogProps {
 
 /**
  * {@linkcode Dialog} shows content in an overlay above the rest of the page, such as a form or a question.
+ *
+ * @see https://react-aria.adobe.com/Modal
  */
 export function Dialog({ width = 'sm', ...props }: DialogProps) {
     return (

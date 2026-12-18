@@ -23,7 +23,10 @@ export function AllComponentsCards() {
                         <CardTitle className='mb-2 group-hover:underline decoration-dotted'>
                             {page.title}
                         </CardTitle>
-                        <Markdown>{page.description}</Markdown>
+                        {/* The card is a link, so its description has none. */}
+                        <Markdown options={{ disallowedElements: ['a'], unwrapDisallowed: true }}>
+                            {page.description}
+                        </Markdown>
                     </CardBody>
                 </CardLink>
             ))}

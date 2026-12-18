@@ -9,6 +9,8 @@ export interface LinkProps extends ComponentProps<typeof AriaLink> {}
 
 /**
  * {@linkcode Link} takes a user to another page or resource, either within the application or on another site.
+ *
+ * @see https://react-aria.adobe.com/Link
  */
 export function Link(props: LinkProps) {
     return (

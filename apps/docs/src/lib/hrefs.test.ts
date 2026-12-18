@@ -1,8 +1,11 @@
+import packageJson from '@ui-kit.ai/components/package.json'
 import { existsSync, globSync } from 'node:fs'
 import path from 'node:path'
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 
-import { hrefs } from './hrefs'
+// `next.config.mjs` sets it for the docs.
+vi.stubEnv('REPOSITORY_URL', packageJson.repository.url)
+const { hrefs } = await import('./hrefs')
 
 const COMPONENTS = path.join(
     import.meta.dirname,

@@ -9,7 +9,10 @@ const packages = ['apps', 'packages', 'tooling']
     .flatMap((group) => fs.readdirSync(group).map((name) => path.join(group, name)))
     .filter((dir) => fs.existsSync(path.join(dir, 'package.json')))
 
-// Chromium, sized and scaled like the docs' cards.
+/**
+ * Chromium, sized and scaled like the docs' cards.
+ * @returns {import('vitest/node').BrowserConfigOptions}
+ */
 const browser = () => ({
     enabled: true,
     expect: {
@@ -30,11 +33,16 @@ const browser = () => ({
     screenshotFailures: false,
 })
 
-// Vitest resolves dependencies from a project's root, so each package is its
-// own root, with a project per environment.
-const project = (root, name, test) => ({
+/**
+ * Vitest resolves dependencies from a project's root, so each package is its
+ * own root, with a project per environment.
+ * @param {string} root
+ * @param {string} name
+ * @param {import('vitest/node').InlineConfig} config
+ */
+const project = (root, name, config) => ({
     extends: true,
-    test: { ...test, name: `${path.basename(root)}:${name}`, root },
+    test: { ...config, name: `${path.basename(root)}:${name}`, root },
 })
 
 export default defineConfig({

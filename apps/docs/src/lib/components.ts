@@ -1,0 +1,239 @@
+import { readdirSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import ts from 'typescript'
+
+import { hrefs } from './hrefs'
+import { toRelativeLinks } from './links'
+
+/** A component's JSDoc and props, as Markdown. */
+export interface Component {
+    /** Its comment, on one line. */
+    description: string
+    props: Prop[]
+    /** The pages its `@see` tags link to. */
+    see: string[]
+}
+
+export interface Prop {
+    defaultValue: null | string
+    description: string
+    isRequired: boolean
+    name: string
+    type: string
+}
+
+const HERE = fileURLToPath(import.meta.url)
+
+/** The docs' component pages, a folder each, named like its component's folder. */
+export const PAGES = path.join(process.cwd(), 'src/app/docs/components')
+
+const OPTIONS: ts.CompilerOptions = {
+    jsx: ts.JsxEmit.Preserve,
+    module: ts.ModuleKind.Preserve,
+    strict: true,
+    target: ts.ScriptTarget.ESNext,
+    // Skips Node's types, which are big and unused here.
+    types: [],
+}
+
+// TypeScript's defaults, without cutting long types short.
+const TYPE_FORMAT =
+    ts.TypeFormatFlags.AllowUniqueESSymbolType |
+    ts.TypeFormatFlags.NoTruncation |
+    ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope
+
+/** A component exported by the library. */
+export const getComponent = createComponentReader('@ui-kit.ai/components', PAGES)
+
+/**
+ * Reads the components that a module exports. Each component their comments
+ * name, such as `{@linkcode Menu}`, links to its page in `pages`, unless that's
+ * the page it's on.
+ */
+export function createComponentReader(module: string, pages: string) {
+    const { resolvedModule } = ts.resolveModuleName(module, HERE, OPTIONS, ts.sys)
+    if (resolvedModule == null) throw new Error(`Cannot find ${module}`)
+
+    const entry = resolvedModule.resolvedFileName
+    const service = createService(entry)
+
+    let program: ts.Program | undefined
+    let components = new Map<string, Component>()
+
+    return (name: string): Component => {
+        const latest = service.getProgram()
+        if (latest && latest !== program) {
+            components = readComponents(latest, entry, pages)
+            program = latest
+        }
+
+        const component = components.get(name)
+        if (component == null) throw new Error(`${name} is not exported by ${module}`)
+
+        return component
+    }
+}
+
+// Required props first, as they're what it takes to use a component.
+function byRequiredThenName(a: Prop, b: Prop) {
+    return (
+        Number(b.isRequired) - Number(a.isRequired) ||
+        a.name.localeCompare(b.name, 'en', { sensitivity: 'base' })
+    )
+}
+
+/** Stays in memory, so that an edit only re-checks what it changed. */
+function createService(entry: string) {
+    return ts.createLanguageService({
+        ...ts.sys,
+        getCompilationSettings: () => OPTIONS,
+        getDefaultLibFileName: ts.getDefaultLibFilePath,
+        getScriptFileNames: () => [entry],
+        getScriptSnapshot: (file) => ts.ScriptSnapshot.fromString(ts.sys.readFile(file) ?? ''),
+        getScriptVersion: (file) => String(ts.sys.getModifiedTime?.(file)?.getTime()),
+        useCaseSensitiveFileNames: () => ts.sys.useCaseSensitiveFileNames,
+    })
+}
+
+function isFromPackage(declaration: ts.Declaration) {
+    return declaration.getSourceFile().fileName.includes('/node_modules/')
+}
+
+// React's DOM attributes would bury each component's own props.
+function isReactAttribute(declaration: ts.Declaration) {
+    return declaration.getSourceFile().fileName.includes('/node_modules/@types/react/')
+}
+
+/**
+ * A component's description and props. Its comments link to the pages in
+ * `linkable`, except its own.
+ */
+function readComponent(checker: ts.TypeChecker, component: ts.Symbol, linkable: Set<string>) {
+    const own = new Set(
+        component.declarations?.map((declaration) => readPage(declaration.getSourceFile()))
+    )
+    const links = linkable.difference(own)
+    const description = readMarkdown(component.getDocumentationComment(checker), links)
+
+    return {
+        description: description.replace(/\s+/g, ' ').trim(),
+        props: readProps(checker, component, links),
+        see: readTags(checker, component, 'see'),
+    }
+}
+
+/** Reads them all at once, as TypeScript sorts types by which it saw first. */
+function readComponents(program: ts.Program, entry: string, pages: string) {
+    const checker = program.getTypeChecker()
+    const source = program.getSourceFile(entry)
+    const module = source && checker.getSymbolAtLocation(source)
+    const exports = module ? checker.getExportsOfModule(module) : []
+    const linkable = new Set(readdirSync(pages))
+
+    return new Map(
+        exports.map((exported) => [
+            exported.name,
+            readComponent(checker, resolve(checker, exported), linkable),
+        ])
+    )
+}
+
+/** The defaults a component destructures, such as `variant = 'primary'`. */
+function readDefaults(props: ts.Symbol) {
+    const pattern = ts.getNameOfDeclaration(props.valueDeclaration)
+    const elements = pattern && ts.isObjectBindingPattern(pattern) ? pattern.elements : []
+
+    return new Map(
+        elements.map(({ initializer, name, propertyName }) => [
+            (propertyName ?? name).getText(),
+            initializer?.getText(),
+        ])
+    )
+}
+
+/**
+ * A comment as Markdown, with each component it names as code, linked to its
+ * page if that's one of `links`.
+ */
+function readMarkdown(parts: ts.SymbolDisplayPart[], links: ReadonlySet<string>) {
+    const markdown = parts.map((part) => {
+        if (part.kind === 'link') return ''
+        if (part.kind !== 'linkName') return part.text
+
+        const code = `\`${part.text}\``
+        const page = readPage((part as ts.JSDocLinkDisplayPart).target)
+        return links.has(page) ? `[${code}](${hrefs.component(page)})` : code
+    })
+
+    return toRelativeLinks(markdown.join(''))
+}
+
+/** The folder a file is in, which names its component's page, such as `card`. */
+function readPage({ fileName }: { fileName: string }) {
+    return path.basename(path.dirname(fileName))
+}
+
+function readProp(
+    checker: ts.TypeChecker,
+    prop: ts.Symbol,
+    defaults: Map<string, string | undefined>,
+    links: ReadonlySet<string>
+): Prop {
+    const isRequired = (prop.flags & ts.SymbolFlags.Optional) === 0
+    const written = readTypeAsWritten(checker, prop)
+    const type =
+        written ?? checker.typeToString(checker.getTypeOfSymbol(prop), undefined, TYPE_FORMAT)
+
+    return {
+        defaultValue: defaults.get(prop.name) ?? readTags(checker, prop, 'default')[0] ?? null,
+        description: readMarkdown(prop.getDocumentationComment(checker), links),
+        isRequired,
+        name: prop.name,
+        type: isRequired ? type : type.replace(/ \| undefined$/, ''),
+    }
+}
+
+function readProps(checker: ts.TypeChecker, component: ts.Symbol, links: ReadonlySet<string>) {
+    const [signature] = checker.getTypeOfSymbol(component).getCallSignatures()
+    const [props] = signature?.getParameters() ?? []
+    if (props == null) return []
+
+    const defaults = readDefaults(props)
+
+    return checker
+        .getTypeOfSymbol(props)
+        .getProperties()
+        .filter((prop) => prop.declarations?.every(isReactAttribute) !== true)
+        .map((prop) => readProp(checker, prop, defaults, links))
+        .sort(byRequiredThenName)
+}
+
+/** The text of each of a symbol's tags called `name`, such as `@default`. */
+function readTags(checker: ts.TypeChecker, symbol: ts.Symbol, name: string) {
+    return symbol
+        .getJsDocTags(checker)
+        .filter((tag) => tag.name === name)
+        .map((tag) => ts.displayPartsToString(tag.text))
+}
+
+/**
+ * A type named from another package, such as `UseFormProps<Values>`, as written.
+ * Its package documents it better than its expanded type can.
+ */
+function readTypeAsWritten(checker: ts.TypeChecker, prop: ts.Symbol) {
+    const declaration = prop.valueDeclaration
+    if (declaration == null || !ts.isPropertySignature(declaration)) return
+    const written = declaration.type
+    if (isFromPackage(declaration) || written == null || !ts.isTypeReferenceNode(written)) return
+
+    const name = checker.getSymbolAtLocation(written.typeName)
+    const type = name && resolve(checker, name)
+
+    return type?.declarations?.every(isFromPackage) === true ? written.getText() : undefined
+}
+
+/** The symbol an export or import names, such as a re-exported component. */
+function resolve(checker: ts.TypeChecker, symbol: ts.Symbol) {
+    return symbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol
+}

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 
 import '../index.css'
 
-import { Inter } from 'next/font/google'
+import { Inter, JetBrains_Mono } from 'next/font/google'
 
 import { PagesProvider } from '../components/providers/pages-provider'
 import { RouterProvider } from '../components/providers/router-provider'
@@ -13,6 +13,12 @@ import { getComponentPages } from '../lib/pages'
 const inter = Inter({
     preload: true,
     subsets: ['latin', 'latin-ext'],
+})
+
+// Code looks, and measures, the same on every system.
+const jetBrainsMono = JetBrains_Mono({
+    subsets: ['latin'],
+    variable: '--font-jetbrains-mono',
 })
 
 export const metadata: Metadata = {
@@ -48,14 +54,23 @@ export default function RootLayout({
 }>) {
     return (
         <html
-            className='scroll-pt-14 scroll-smooth'
+            className={`${jetBrainsMono.variable} scroll-pt-14 scroll-smooth`}
             data-scroll-behavior='smooth'
             lang='en'
         >
             <body className={`${inter.className} antialiased relative overscroll-none`}>
                 <ThemeProvider>
                     <RouterProvider>
-                        <PagesProvider pages={getComponentPages()}>
+                        <PagesProvider
+                            pages={getComponentPages().map(
+                                ({ descriptionText, href, slug, title }) => ({
+                                    descriptionText,
+                                    href,
+                                    slug,
+                                    title,
+                                })
+                            )}
+                        >
                             <TopNav />
                             {children}
                         </PagesProvider>

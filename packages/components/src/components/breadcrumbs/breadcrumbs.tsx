@@ -58,6 +58,8 @@ export interface BreadcrumbsProps<T extends object> extends RACBreadcrumbsProps<
 
 /**
  * {@linkcode Breadcrumbs} show where the current page sits in an application, as a trail of links leading to it.
+ *
+ * @see https://react-aria.adobe.com/Breadcrumbs
  */
 export function Breadcrumbs<T extends object>(props: BreadcrumbsProps<T>) {
     return (

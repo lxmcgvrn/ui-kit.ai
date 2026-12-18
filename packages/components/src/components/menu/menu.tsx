@@ -24,6 +24,8 @@ export interface MenuProps<T extends OptionsSchema<'menu'>>
 /**
  * {@linkcode Menu} shows a list of actions or options for a user to choose from, usually opened in a
  * {@linkcode Popover}.
+ *
+ * @see https://react-aria.adobe.com/Menu
  */
 export function Menu<T extends OptionsSchema<'menu'>>({
     showCheckmarkOnSelected = true,

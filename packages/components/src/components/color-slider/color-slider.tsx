@@ -22,6 +22,8 @@ export interface ColorSliderProps extends RACColorSliderProps {}
 
 /**
  * {@linkcode ColorSlider} lets a user drag a thumb to adjust one channel of a color, such as its hue or alpha.
+ *
+ * @see https://react-aria.adobe.com/ColorSlider
  */
 export function ColorSlider(props: ColorSliderProps) {
     return (

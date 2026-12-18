@@ -1,13 +1,11 @@
----
-title: ColorSlider
-description: "A component for selecting a color using a slider.\nProvides interactive color selection with proper accessibility semantics."
-reactAriaUrl: https://react-aria.adobe.com/ColorSlider
----
-
 import ColorSliderDefault from '@ui-kit.ai/components/color-slider/examples/default'
 import ColorSliderDisabledSlider from '@ui-kit.ai/components/color-slider/examples/disabled-slider'
 import ColorSliderHSLA from '@ui-kit.ai/components/color-slider/examples/hsla'
 import ColorSliderRGBA from '@ui-kit.ai/components/color-slider/examples/rgba'
+
+import { getComponentMetadata } from '../../../../lib/pages'
+
+export const generateMetadata = () => getComponentMetadata('color-slider')
 
 <ComponentHeader name='color-slider' />
 

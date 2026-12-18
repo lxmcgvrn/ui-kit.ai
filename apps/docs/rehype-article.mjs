@@ -1,10 +1,9 @@
 import { headingRank } from 'hast-util-heading-rank'
 import { toString } from 'hast-util-to-string'
 
-/** Wraps a page in `Article`, and gives it the page's headings and component. */
+/** Wraps a page in `Article`, and gives it the page's headings. */
 export default function rehypeArticle() {
-    return (tree, file) => {
-        const component = file.path.match(/docs\/components\/([^/]+)\/page\.mdx$/)?.[1]
+    return (tree) => {
         const headings = tree.children
             .filter((node) => headingRank(node) > 1)
             .map((node) => ({
@@ -20,9 +19,6 @@ export default function rehypeArticle() {
             {
                 attributes: [
                     { name: 'headings', type: 'mdxJsxAttribute', value: JSON.stringify(headings) },
-                    ...(component == null
-                        ? []
-                        : [{ name: 'component', type: 'mdxJsxAttribute', value: component }]),
                 ],
                 children: tree.children.filter((node) => !isModule(node)),
                 name: 'Article',

@@ -1,9 +1,3 @@
----
-title: Button
-description: "A button allows a user to perform an action, with mouse, touch, and\nkeyboard interactions."
-reactAriaUrl: https://react-aria.adobe.com/Button
----
-
 import ButtonDefault from '@ui-kit.ai/components/button/examples/default'
 import ButtonDisabled from '@ui-kit.ai/components/button/examples/disabled'
 import ButtonIconButton from '@ui-kit.ai/components/button/examples/icon-button'
@@ -12,6 +6,10 @@ import ButtonIntentSuccess from '@ui-kit.ai/components/button/examples/intent-su
 import ButtonIntentWarning from '@ui-kit.ai/components/button/examples/intent-warning'
 import ButtonSlotLeft from '@ui-kit.ai/components/button/examples/slot-left'
 import ButtonSlotRight from '@ui-kit.ai/components/button/examples/slot-right'
+
+import { getComponentMetadata } from '../../../../lib/pages'
+
+export const generateMetadata = () => getComponentMetadata('button')
 
 <ComponentHeader name='button' />
 

@@ -1,14 +1,12 @@
----
-title: Select
-description: 'A select displays a collapsible list of options and allows a user to select one of them.'
-reactAriaUrl: https://react-aria.adobe.com/Select
----
-
 import SelectDefault from '@ui-kit.ai/components/select/examples/default'
 import SelectDisabledKeys from '@ui-kit.ai/components/select/examples/disabled-keys'
 import SelectIsBorderless from '@ui-kit.ai/components/select/examples/is-borderless'
 import SelectIsDisabled from '@ui-kit.ai/components/select/examples/is-disabled'
 import SelectIsInvalid from '@ui-kit.ai/components/select/examples/is-invalid'
+
+import { getComponentMetadata } from '../../../../lib/pages'
+
+export const generateMetadata = () => getComponentMetadata('select')
 
 <ComponentHeader name='select' />
 

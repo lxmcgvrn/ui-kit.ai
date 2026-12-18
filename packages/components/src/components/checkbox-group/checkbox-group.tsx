@@ -15,6 +15,8 @@ export interface CheckboxGroupProps extends AriaCheckboxGroupProps {
 
 /**
  * {@linkcode CheckboxGroup} lets a user select any number of options from a list, under a single shared label.
+ *
+ * @see https://react-aria.adobe.com/CheckboxGroup
  */
 export const CheckboxGroup = ({ ref, ...props }: CheckboxGroupProps) => {
     return (

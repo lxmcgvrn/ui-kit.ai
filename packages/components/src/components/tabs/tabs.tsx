@@ -21,6 +21,8 @@ export interface TabsProps extends RACTabsProps {}
 
 /**
  * {@linkcode Tabs} organize content into panels, showing one at a time, which a user picks from a list of tabs.
+ *
+ * @see https://react-aria.adobe.com/Tabs
  */
 export function Tabs(props: TabsProps) {
     return (

@@ -62,6 +62,8 @@ export interface TooltipProps extends Omit<RACTooltipProps, 'children'> {
 
 /**
  * {@linkcode Tooltip} shows a short description of an element while a user hovers over it or has it focused.
+ *
+ * @see https://react-aria.adobe.com/Tooltip
  */
 export function Tooltip({ children, ...props }: TooltipProps) {
     return (

@@ -53,6 +53,8 @@ export interface SelectProps<T extends OptionsSchema<'listbox'> = OptionsSchema<
 /**
  * {@linkcode Select} lets a user choose one option from a list, which opens in a {@linkcode Popover} when they press
  * it.
+ *
+ * @see https://react-aria.adobe.com/Select
  */
 export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
     children = SelectButton,

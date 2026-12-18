@@ -1,13 +1,11 @@
----
-title: TextField
-description: "TextFields are text inputs that allow users to input custom text entries with\na keyboard. Various decorations can be displayed around the field to\ncommunicate the entry requirements."
-reactAriaUrl: https://react-aria.adobe.com/TextField
----
-
 import TextFieldDefault from '@ui-kit.ai/components/text-field/examples/default'
 import TextFieldIsDisabled from '@ui-kit.ai/components/text-field/examples/is-disabled'
 import TextFieldIsInvalid from '@ui-kit.ai/components/text-field/examples/is-invalid'
 import TextFieldIsReadOnly from '@ui-kit.ai/components/text-field/examples/is-read-only'
+
+import { getComponentMetadata } from '../../../../lib/pages'
+
+export const generateMetadata = () => getComponentMetadata('text-field')
 
 <ComponentHeader name='text-field' />
 
