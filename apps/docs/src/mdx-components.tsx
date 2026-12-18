@@ -14,8 +14,8 @@ import {
 import { Article } from './components/article'
 import { ComponentHeader } from './components/component-header'
 import { ComponentPreview } from './components/component-preview/component-preview'
-import { getProps } from './components/props-table/lib/props'
 import { PropsTable } from './components/props-table/props-table'
+import { getComponent } from './lib/components'
 
 // Looks the same as the library's `Markdown`, which can't render MDX.
 const mdxComponents: MDXComponents = {
@@ -88,7 +88,7 @@ function CodeFence({
 
 /** A component's props table. */
 function Props({ component }: { component: string }) {
-    const props = getProps(component)
+    const { props } = getComponent(component)
 
     return (
         <div className='mb-8'>

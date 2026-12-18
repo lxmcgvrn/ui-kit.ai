@@ -3,9 +3,35 @@ import os from 'node:os'
 import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 
-import { createPropsReader, getProps } from './props'
+import { createComponentReader } from './components'
 
-const getFixtureProps = createPropsReader('./fixtures/props')
+// The real pages, as tests don't run from the docs' folder.
+const PAGES = path.join(import.meta.dirname, '../app/docs/components')
+const getComponent = createComponentReader('@ui-kit.ai/components', PAGES)
+const getFixture = createComponentReader('./fixtures/components', PAGES)
+const getFixtureProps = (name: string) => getFixture(name).props
+
+describe('descriptions', () => {
+    test('reads a comment as Markdown on one line', () => {
+        expect(getFixture('Described').description).toBe(
+            '`Described` has a comment over two lines.'
+        )
+    })
+
+    test('links each component a comment names to its page', () => {
+        expect(getComponent('CodeBlock').description).toContain('[`Card`](/docs/components/card)')
+    })
+
+    test("leaves a component as code on its own page, or when it hasn't one", () => {
+        const children = getComponent('Chat').props.find(({ name }) => name === 'children')
+
+        expect(children?.description).toContain('`ChatMessage`')
+        expect(children?.description).not.toContain('](')
+        expect(getFixtureProps('TypesAndDefaults')).toContainEqual(
+            expect.objectContaining({ description: 'Like `FunctionDeclaration`.' })
+        )
+    })
+})
 
 describe('types and defaults', () => {
     const props = getFixtureProps('TypesAndDefaults')
@@ -69,10 +95,10 @@ test('throws when the component is not exported', () => {
 })
 
 test('reads the same props whichever component comes first', () => {
-    const getPropsAgain = createPropsReader('./fixtures/props')
-    getPropsAgain('Small')
+    const getAgain = createComponentReader('./fixtures/components', PAGES)
+    getAgain('Small')
 
-    expect(getPropsAgain('LargeOrSmall')).toEqual(getFixtureProps('LargeOrSmall'))
+    expect(getAgain('LargeOrSmall')).toEqual(getFixture('LargeOrSmall'))
 })
 
 test('reads a file again after an edit', () => {
@@ -83,15 +109,17 @@ test('reads a file again after an edit', () => {
     }
 
     write('before', 1)
-    const getEditedProps = createPropsReader(file)
-    expect(getEditedProps('A')).toMatchObject([{ name: 'before' }])
+    const getEdited = createComponentReader(file, PAGES)
+    expect(getEdited('A').props).toMatchObject([{ name: 'before' }])
 
     write('after', 2)
-    expect(getEditedProps('A')).toMatchObject([{ name: 'after' }])
+    expect(getEdited('A').props).toMatchObject([{ name: 'after' }])
 })
 
 test("includes React Aria's props and types in the library's components", () => {
     const type: unknown = expect.stringContaining('ButtonRenderProps')
 
-    expect(getProps('Button')).toContainEqual(expect.objectContaining({ name: 'children', type }))
+    expect(getComponent('Button').props).toContainEqual(
+        expect.objectContaining({ name: 'children', type })
+    )
 })

@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { parse } from 'yaml'
 
-import { getComponentDescription } from './descriptions'
+import { getComponent, PAGES } from './components'
 import { hrefs } from './hrefs'
 import { toPlainText } from './links'
 
@@ -18,16 +18,15 @@ export interface Page {
     title: string
 }
 
-const COMPONENTS = path.join(process.cwd(), 'src/app/docs/components')
-
 /** Every component page, from the frontmatter of its `page.mdx` and its component. */
 export function getComponentPages(): Page[] {
-    return readdirSync(COMPONENTS)
+    return readdirSync(PAGES)
         .map((slug) => {
-            const source = readFileSync(path.join(COMPONENTS, slug, 'page.mdx'), 'utf8')
+            const source = readFileSync(path.join(PAGES, slug, 'page.mdx'), 'utf8')
             const { reactAriaUrl, title } = parse(source.split('---')[1] ?? '') as Page
 
-            const description = getComponentDescription(slug, title)
+            const { description } = getComponent(title)
+            if (description === '') throw new Error(`${title} has no JSDoc`)
 
             return {
                 description,
@@ -39,4 +38,9 @@ export function getComponentPages(): Page[] {
             }
         })
         .sort((a, b) => a.title.localeCompare(b.title))
+}
+
+/** A component page's description, for its `<meta name="description">`. */
+export function getMetaDescription(slug: string) {
+    return getComponentPages().find((page) => page.slug === slug)?.descriptionText
 }

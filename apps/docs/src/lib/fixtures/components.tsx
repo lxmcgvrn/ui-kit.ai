@@ -26,6 +26,12 @@ export function FunctionDeclaration({ size = 'sm' }: { size?: Size }) {
     return <i>{size}</i>
 }
 
+/**
+ * {@linkcode Described} has a comment
+ * over two lines.
+ */
+export const Described = () => <i />
+
 export const LargeOrSmall = (props: { size: 'large' | 'small' }) => <i>{props.size}</i>
 
 export const MappedProps = (props: Record<'end' | 'start', string>) => <i>{props.end}</i>

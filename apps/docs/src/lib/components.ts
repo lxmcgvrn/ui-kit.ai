@@ -1,7 +1,17 @@
+import { existsSync } from 'node:fs'
+import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 
-import { toComponentLink, toRelativeLinks } from '../../../lib/links'
+import { hrefs } from './hrefs'
+import { toRelativeLinks } from './links'
+
+/** A component's JSDoc and props, as Markdown. */
+export interface Component {
+    /** Its comment, on one line. */
+    description: string
+    props: Prop[]
+}
 
 export interface Prop {
     defaultValue: null | string
@@ -12,6 +22,9 @@ export interface Prop {
 }
 
 const HERE = fileURLToPath(import.meta.url)
+
+/** The docs' component pages, a folder each, named like the component's folder. */
+export const PAGES = path.join(process.cwd(), 'src/app/docs/components')
 
 const OPTIONS: ts.CompilerOptions = {
     jsx: ts.JsxEmit.Preserve,
@@ -28,11 +41,15 @@ const TYPE_FORMAT =
     ts.TypeFormatFlags.NoTruncation |
     ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope
 
-/** The props of a component exported by the library. */
-export const getProps = createPropsReader('@ui-kit.ai/components')
+/** A component exported by the library. */
+export const getComponent = createComponentReader('@ui-kit.ai/components', PAGES)
 
-/** Reads the props of the components that a module exports. */
-export function createPropsReader(module: string) {
+/**
+ * Reads the components that a module exports. Each component their comments
+ * name, such as `{@linkcode Menu}`, links to its page in `pages`, unless that's
+ * the page it's on.
+ */
+export function createComponentReader(module: string, pages: string) {
     const { resolvedModule } = ts.resolveModuleName(module, HERE, OPTIONS, ts.sys)
     if (resolvedModule == null) throw new Error(`Cannot find ${module}`)
 
@@ -40,19 +57,19 @@ export function createPropsReader(module: string) {
     const service = createService(entry)
 
     let program: ts.Program | undefined
-    let components = new Map<string, Prop[]>()
+    let components = new Map<string, Component>()
 
-    return (component: string): Prop[] => {
+    return (name: string): Component => {
         const latest = service.getProgram()
         if (latest && latest !== program) {
-            components = readComponents(latest, entry)
+            components = readComponents(latest, entry, pages)
             program = latest
         }
 
-        const props = components.get(component)
-        if (props == null) throw new Error(`${component} is not exported by ${module}`)
+        const component = components.get(name)
+        if (component == null) throw new Error(`${name} is not exported by ${module}`)
 
-        return props
+        return component
     }
 }
 
@@ -87,13 +104,32 @@ function isReactAttribute(declaration: ts.Declaration) {
 }
 
 /** Reads them all at once, as TypeScript sorts types by which it saw first. */
-function readComponents(program: ts.Program, entry: string) {
+function readComponents(program: ts.Program, entry: string, pages: string) {
     const checker = program.getTypeChecker()
     const source = program.getSourceFile(entry)
     const module = source && checker.getSymbolAtLocation(source)
-    const components = module ? checker.getExportsOfModule(module) : []
+    const exports = module ? checker.getExportsOfModule(module) : []
 
-    return new Map(components.map((symbol) => [symbol.name, readProps(checker, symbol)]))
+    return new Map(
+        exports.map((exported) => {
+            const symbol =
+                exported.flags & ts.SymbolFlags.Alias
+                    ? checker.getAliasedSymbol(exported)
+                    : exported
+            const page = readSlug(symbol.valueDeclaration?.getSourceFile().fileName)
+            const toMarkdown = (parts: ts.SymbolDisplayPart[]) =>
+                toRelativeLinks(readMarkdown(parts, page, pages))
+
+            const description = toMarkdown(symbol.getDocumentationComment(checker))
+            return [
+                exported.name,
+                {
+                    description: description.replace(/\s+/g, ' ').trim(),
+                    props: readProps(checker, symbol, toMarkdown),
+                },
+            ]
+        })
+    )
 }
 
 /** The defaults a component destructures, such as `variant = 'primary'`. */
@@ -110,27 +146,33 @@ function readDefaults(props: ts.Symbol) {
 }
 
 /**
- * A comment as Markdown. Each component it names, such as `{@linkcode Menu}`,
- * links to its page, unless that's the page it's on.
+ * A comment as Markdown, with each component it names as code, linked to its
+ * page if it has one and that isn't `page`.
  */
-function readMarkdown(parts: ts.SymbolDisplayPart[], page: string | undefined) {
+function readMarkdown(parts: ts.SymbolDisplayPart[], page: string | undefined, pages: string) {
     return parts
         .map((part) => {
             if (part.kind === 'link') return ''
             if (part.kind !== 'linkName') return part.text
-            const { target } = part as ts.JSDocLinkDisplayPart
-            return toComponentLink(part.text, target.fileName, page)
+
+            const slug = readSlug((part as ts.JSDocLinkDisplayPart).target.fileName)
+            const hasPage =
+                slug != null && slug !== page && existsSync(path.join(pages, slug, 'page.mdx'))
+            return hasPage ? `[\`${part.text}\`](${hrefs.component(slug)})` : `\`${part.text}\``
         })
         .join('')
 }
 
-function readProps(checker: ts.TypeChecker, component: ts.Symbol): Prop[] {
+function readProps(
+    checker: ts.TypeChecker,
+    component: ts.Symbol,
+    toMarkdown: (parts: ts.SymbolDisplayPart[]) => string
+): Prop[] {
     const [signature] = checker.getTypeOfSymbol(component).getCallSignatures()
     const [props] = signature?.getParameters() ?? []
     if (props == null) return []
 
     const defaults = readDefaults(props)
-    const page = component.valueDeclaration?.getSourceFile().fileName.split('/').at(-2)
 
     return checker
         .getTypeOfSymbol(props)
@@ -146,15 +188,18 @@ function readProps(checker: ts.TypeChecker, component: ts.Symbol): Prop[] {
             return {
                 defaultValue:
                     defaults.get(prop.name) ?? (tag ? ts.displayPartsToString(tag.text) : null),
-                description: toRelativeLinks(
-                    readMarkdown(prop.getDocumentationComment(checker), page)
-                ),
+                description: toMarkdown(prop.getDocumentationComment(checker)),
                 isRequired,
                 name: prop.name,
                 type: isRequired ? type : type.replace(/ \| undefined$/, ''),
             }
         })
         .sort(byRequiredThenName)
+}
+
+/** The folder of the library's component that a file belongs to, such as `card`. */
+function readSlug(file: string | undefined) {
+    return file == null ? undefined : /\/src\/components\/([^/]+)\/[^/]+$/.exec(file)?.[1]
 }
 
 /**

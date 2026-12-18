@@ -21,13 +21,14 @@ const exports = new Map(
     ])
 )
 
-// Our components. Re-exports, such as React Aria's `RouterProvider`, keep their
-// own package's props and docs.
-const ours = [...exports].filter(([name, symbol]) => {
+// Our components, with how each is called. Re-exports, such as React Aria's
+// `RouterProvider`, keep their own package's props and docs.
+const ours = [...exports].flatMap(([name, symbol]) => {
     const [signature] = checker.getTypeOfSymbol(symbol).getCallSignatures()
-    const declaration = signature?.getDeclaration()
+    const isOurComponent =
+        /^[A-Z]/.test(name) && signature != null && isOurs(signature.getDeclaration())
 
-    return /^[A-Z]/.test(name) && declaration != null && isOurs(declaration)
+    return isOurComponent ? [[name, symbol, signature] as const] : []
 })
 
 // Each comment starts with the name it documents, as Go's do, such as
@@ -36,16 +37,13 @@ test.each(ours)('%s has JSDoc that starts with its name', (name, component) => {
     expect(readJSDoc(component)).toMatch(new RegExp(`^${name}\\b`))
 })
 
-const components = ours.filter(([, symbol]) => {
-    const [signature] = checker.getTypeOfSymbol(symbol).getCallSignatures()
-    return (signature?.getDeclaration().parameters.length ?? 0) > 0
+const components = ours.filter(([, , signature]) => signature.parameters.length > 0)
+
+test.each(components)('%s takes its props as an exported interface', (name, _, signature) => {
+    expect(findProblems(name, signature)).toEqual([])
 })
 
-test.each(components)('%s takes its props as an exported interface', (name, component) => {
-    expect(findProblems(name, component)).toEqual([])
-})
-
-function findProblems(name: string, component: ts.Symbol) {
+function findProblems(name: string, signature: ts.Signature) {
     const props = exports.get(`${name}Props`)
     if (props == null) return [`${name}Props is not exported`]
 
@@ -61,8 +59,8 @@ function findProblems(name: string, component: ts.Symbol) {
         problems.push(`${name}Props is not an interface`)
     }
 
-    const expected = `${name}Props${readTypeParameters(component)}`
-    const written = readFirstParameter(component)
+    const expected = `${name}Props${readTypeParameters(signature)}`
+    const written = readFirstParameter(signature)
     if (written !== expected)
         problems.push(`${name} takes ${written ?? 'no props'}, not ${expected}`)
 
@@ -127,12 +125,8 @@ function isOurs(declaration: ts.Declaration) {
 }
 
 /** How the component declares its props, such as `FormProps<TFieldValues>`. */
-function readFirstParameter(component: ts.Symbol) {
-    const [signature] = checker.getTypeOfSymbol(component).getCallSignatures()
-    const declaration = signature?.getDeclaration()
-    if (declaration == null || !isOurs(declaration)) return
-
-    return declaration.parameters[0]?.type?.getText()
+function readFirstParameter(signature: ts.Signature) {
+    return signature.getDeclaration().parameters[0]?.type?.getText()
 }
 
 /** A symbol's JSDoc, with each name it links to as plain text. */
@@ -145,9 +139,8 @@ function readJSDoc(symbol: ts.Symbol) {
 }
 
 /** The component's type parameters, as type arguments, such as `<TFieldValues>`. */
-function readTypeParameters(component: ts.Symbol) {
-    const [signature] = checker.getTypeOfSymbol(component).getCallSignatures()
-    const names = signature?.getTypeParameters()?.map(({ symbol }) => symbol.name) ?? []
+function readTypeParameters(signature: ts.Signature) {
+    const names = signature.getTypeParameters()?.map(({ symbol }) => symbol.name) ?? []
 
     return names.length > 0 ? `<${names.join(', ')}>` : ''
 }
