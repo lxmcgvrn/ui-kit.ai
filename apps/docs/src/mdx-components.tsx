@@ -12,6 +12,7 @@ import {
 } from '@ui-kit.ai/components'
 
 import { Article } from './components/article'
+import { ComponentHeader } from './components/component-header'
 import { ComponentPreview } from './components/component-preview/component-preview'
 import { getProps } from './components/props-table/lib/props'
 import { PropsTable } from './components/props-table/props-table'
@@ -22,12 +23,15 @@ const mdxComponents: MDXComponents = {
         <Link
             className='text-hi-contrast hover:text-lo-contrast'
             href={href}
+            // Other sites open in a new tab.
+            target={href?.startsWith('http') === true ? '_blank' : undefined}
         >
             {children}
         </Link>
     ),
     Article,
     code: ({ children }: { children: string }) => <CodeInline>{children}</CodeInline>,
+    ComponentHeader,
     ComponentPreview,
     h1: (props: ComponentProps<'h1'>) => <Heading {...props} level={1} />,
     h2: (props: ComponentProps<'h2'>) => <Heading {...props} level={2} />,

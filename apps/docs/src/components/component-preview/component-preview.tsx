@@ -4,6 +4,7 @@ import { CodeBlock } from '@ui-kit.ai/components'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 
+import { hrefs } from '../../lib/hrefs'
 import { ComponentPreviewTabs } from './component-preview-tabs'
 import { formatExample } from './lib/format-example'
 
@@ -27,6 +28,8 @@ export async function ComponentPreview({
             className={className}
             code={<CodeBlock language='tsx'>{await formatExample(source)}</CodeBlock>}
             component={children}
+            href={hrefs.githubComponentUrl(file)}
+            source={source}
         />
     )
 }
