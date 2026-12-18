@@ -42,7 +42,7 @@ exports[`/docs/components/disclosure 1`] = `"document 15, font 170, script 240, 
 
 exports[`/docs/components/empty-state 1`] = `"document 15, font 170, script 240, stylesheet 15"`;
 
-exports[`/docs/components/field-button 1`] = `"document 25, font 170, script 240, stylesheet 15"`;
+exports[`/docs/components/field-button 1`] = `"document 30, font 170, script 240, stylesheet 15"`;
 
 exports[`/docs/components/field-error 1`] = `"document 20, font 170, script 250, stylesheet 15"`;
 
@@ -70,7 +70,7 @@ exports[`/docs/components/kbd 1`] = `"document 15, font 170, script 240, stylesh
 
 exports[`/docs/components/label 1`] = `"document 15, font 170, script 240, stylesheet 15"`;
 
-exports[`/docs/components/link 1`] = `"document 20, font 170, script 240, stylesheet 15"`;
+exports[`/docs/components/link 1`] = `"document 25, font 170, script 240, stylesheet 15"`;
 
 exports[`/docs/components/list-box 1`] = `"document 30, font 170, script 240, stylesheet 15"`;
 

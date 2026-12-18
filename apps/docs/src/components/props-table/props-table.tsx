@@ -41,7 +41,7 @@ async function PropRow({
     return (
         <tr className='border-default border-b align-top'>
             <th
-                className='py-3 pr-4 font-normal'
+                className='py-3 pr-4 text-xs/5 font-normal'
                 scope='row'
             >
                 <code className='text-hi-contrast font-mono font-medium'>{name}</code>
