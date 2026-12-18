@@ -31,6 +31,12 @@ jobs:
             - name: Build
               run: pnpm turbo build
 
+            - name: Install Chromium
+              run: pnpm exec playwright install --only-shell chromium
+
+            - name: Check the docs in a browser
+              run: pnpm turbo check:site
+
             - name: Pack the packages
               run: pnpm --filter @ui-kit.ai/components pack --pack-destination "$GITHUB_WORKSPACE/tarballs"
 
