@@ -1,0 +1,70 @@
+# EmptyState
+
+`EmptyState` stands in for missing data, such as a search with no results, and says what to do.
+
+-   [Source](https://github.com/lxmcgvrn/ui-kit.ai/blob/main/packages/components/src/components/empty-state)
+
+```tsx
+import { Button, EmptyState } from "@ui-kit.ai/components";
+import { SearchXIcon } from "lucide-react";
+
+<EmptyState
+  actions={[
+    <Button key="secondary" variant="secondary">
+      Secondary
+    </Button>,
+    <Button key="primary" variant="primary">
+      Primary
+    </Button>,
+  ]}
+  body="This is the body"
+  icon={<SearchXIcon />}
+  title="This is the title"
+/>
+```
+
+## Props
+
+`title`
+
+```ts
+string
+```
+
+Required
+
+The heading, shown as an `h2`.
+
+`actions`
+
+```ts
+ActionNodes
+```
+
+Up to two actions, such as buttons, shown below the text.
+
+`body`
+
+```ts
+React.ReactNode
+```
+
+More detail, shown below the title.
+
+`className`
+
+```ts
+string
+```
+
+The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
+
+`icon`
+
+```ts
+React.JSX.Element
+```
+
+Default: `<InfoIcon />`
+
+The icon shown above the title.

@@ -1,0 +1,277 @@
+# Tooltip
+
+`Tooltip` shows a short description of an element while a user hovers over it or has it focused.
+
+-   [Source](https://github.com/lxmcgvrn/ui-kit.ai/blob/main/packages/components/src/components/tooltip)
+-   [React Aria](https://react-aria.adobe.com/Tooltip)
+
+```tsx
+import { Tooltip, TooltipInfoButton, TooltipTrigger } from "@ui-kit.ai/components";
+
+<TooltipTrigger defaultOpen>
+  <TooltipInfoButton />
+  <Tooltip placement="top">This is the tooltip</Tooltip>
+</TooltipTrigger>
+```
+
+## Examples
+
+### Placement
+
+```tsx
+import { Button, Tooltip, TooltipTrigger } from "@ui-kit.ai/components";
+import { ArrowUpIcon, ArrowUpLeftIcon, ArrowUpRightIcon, MoveDownIcon, MoveDownLeftIcon, MoveDownRightIcon, MoveLeftIcon, MoveRightIcon } from "lucide-react";
+
+<div className="grid grid-cols-3 gap-2">
+  <TooltipTrigger>
+    <Button isIcon variant="secondary">
+      <ArrowUpLeftIcon className="h-4 w-4" />
+    </Button>
+    <Tooltip placement="top left">top left</Tooltip>
+  </TooltipTrigger>
+  <TooltipTrigger>
+    <Button isIcon variant="secondary">
+      <ArrowUpIcon className="h-4 w-4" />
+    </Button>
+    <Tooltip placement="top">top</Tooltip>
+  </TooltipTrigger>
+  <TooltipTrigger>
+    <Button isIcon variant="secondary">
+      <ArrowUpRightIcon className="h-4 w-4" />
+    </Button>
+    <Tooltip placement="top right">top right</Tooltip>
+  </TooltipTrigger>
+  <TooltipTrigger>
+    <Button isIcon variant="secondary">
+      <MoveLeftIcon className="h-4 w-4" />
+    </Button>
+    <Tooltip placement="left">left</Tooltip>
+  </TooltipTrigger>
+  <div />
+  <TooltipTrigger>
+    <Button isIcon variant="secondary">
+      <MoveRightIcon className="h-4 w-4" />
+    </Button>
+    <Tooltip placement="right">right</Tooltip>
+  </TooltipTrigger>
+  <TooltipTrigger>
+    <Button isIcon variant="secondary">
+      <MoveDownLeftIcon className="h-4 w-4" />
+    </Button>
+    <Tooltip placement="bottom left">bottom left</Tooltip>
+  </TooltipTrigger>
+  <TooltipTrigger>
+    <Button isIcon variant="secondary">
+      <MoveDownIcon className="h-4 w-4" />
+    </Button>
+    <Tooltip placement="bottom">bottom</Tooltip>
+  </TooltipTrigger>
+  <TooltipTrigger>
+    <Button isIcon variant="secondary">
+      <MoveDownRightIcon className="h-4 w-4" />
+    </Button>
+    <Tooltip placement="bottom right">bottom right</Tooltip>
+  </TooltipTrigger>
+</div>
+```
+
+### Trigger
+
+```tsx
+import { Button, Tooltip, TooltipTrigger } from "@ui-kit.ai/components";
+
+<TooltipTrigger>
+  <Button>Hover me</Button>
+  <Tooltip>This is the tooltip</Tooltip>
+</TooltipTrigger>
+```
+
+## Props
+
+`children`
+
+```ts
+React.ReactNode
+```
+
+Required
+
+The tooltip's content.
+
+`aria-describedby`
+
+```ts
+string
+```
+
+Identifies the element (or elements) that describes the object.
+
+`aria-details`
+
+```ts
+string
+```
+
+Identifies the element (or elements) that provide a detailed, extended description for the object.
+
+`aria-label`
+
+```ts
+string
+```
+
+Defines a string value that labels the current element.
+
+`aria-labelledby`
+
+```ts
+string
+```
+
+Identifies the element (or elements) that labels the current element.
+
+`arrowBoundaryOffset`
+
+```ts
+number
+```
+
+Default: `0`
+
+The minimum distance the arrow's edge should be from the edge of the overlay element.
+
+`className`
+
+```ts
+| string
+| ((
+    values: TooltipRenderProps & {
+      defaultClassName: string | undefined
+    },
+  ) => string)
+```
+
+The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state.
+
+`containerPadding`
+
+```ts
+number
+```
+
+Default: `12`
+
+The placement padding that should be applied between the element and its surrounding container.
+
+`crossOffset`
+
+```ts
+number
+```
+
+Default: `0`
+
+The additional offset applied along the cross axis between the element and its anchor element.
+
+`defaultOpen`
+
+```ts
+boolean
+```
+
+Whether the overlay is open by default (uncontrolled).
+
+`isEntering`
+
+```ts
+boolean
+```
+
+Whether the tooltip is currently performing an entry animation.
+
+`isExiting`
+
+```ts
+boolean
+```
+
+Whether the tooltip is currently performing an exit animation.
+
+`isOpen`
+
+```ts
+boolean
+```
+
+Whether the element is rendered.
+
+`offset`
+
+```ts
+number
+```
+
+Default: `0`
+
+The additional offset applied along the main axis between the element and its anchor element.
+
+`onOpenChange`
+
+```ts
+(isOpen: boolean) => void
+```
+
+Handler that is called when the overlay's open state changes.
+
+`placement`
+
+```ts
+Placement
+```
+
+Default: `"top"`
+
+The placement of the tooltip with respect to the trigger.
+
+`shouldFlip`
+
+```ts
+boolean
+```
+
+Default: `true`
+
+Whether the element should flip its orientation (e.g. top to bottom or left to right) when there is insufficient room for it to render completely.
+
+`style`
+
+```ts
+| React.CSSProperties
+| ((
+    values: TooltipRenderProps & {
+      defaultStyle: React.CSSProperties
+    },
+  ) => React.CSSProperties | undefined)
+```
+
+The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state.
+
+`triggerRef`
+
+```ts
+RefObject<Element | null>
+```
+
+The ref for the element which the tooltip positions itself with respect to.
+
+When used within a TooltipTrigger this is set automatically. It is only required when used standalone.
+
+`UNSTABLE_portalContainer`
+
+```ts
+Element
+```
+
+Default: `document.body`
+
+The container element in which the overlay portal will be placed. This may have unknown behavior depending on where it is portalled to.

@@ -22,19 +22,9 @@ interface TypesAndDefaultsProps {
 
 export const Arrow = ({ size = 'sm' }: { size?: Size }) => <i>{size}</i>
 
-/** A type it exports, unlike `Size`. */
-export type Intent = 'error' | 'success'
-
 export function FunctionDeclaration({ size = 'sm' }: { size?: Size }) {
     return <i>{size}</i>
 }
-
-export const Imported = (props: { intent?: Intent; size?: Size }) => (
-    <i>
-        {props.intent}
-        {props.size}
-    </i>
-)
 
 export const LargeOrSmall = (props: { size: 'large' | 'small' }) => <i>{props.size}</i>
 
@@ -69,9 +59,4 @@ export const TypesAndDefaults = ({
         {destructured}
         {other}
     </i>
-)
-
-// Its type parameter is the type of a prop.
-export const Generic = <TValue extends object = object>(props: { value: TValue }) => (
-    <i>{String(props.value)}</i>
 )

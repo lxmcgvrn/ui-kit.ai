@@ -70,7 +70,10 @@ function CellBorder({
     intent: Intent
 }) {
     return (
-        <Cell className={twMerge(intent, 'border-0 p-1 size-12')}>
+        <Cell
+            className={twMerge(intent, 'border-0 p-1 size-12')}
+            data-no-markdown
+        >
             <TooltipTrigger>
                 <Button
                     className={twMerge(
@@ -106,7 +109,10 @@ function CellColor({
     intent?: Intent
 }) {
     return (
-        <Cell className={twMerge(intent, 'border-0 p-1 size-12')}>
+        <Cell
+            className={twMerge(intent, 'border-0 p-1 size-12')}
+            data-no-markdown
+        >
             <TooltipTrigger>
                 <Button
                     className={twMerge(
@@ -140,30 +146,35 @@ function ColorTableHeader() {
             <Column
                 alignment='center'
                 className='[writing-mode:vertical-lr] align-bottom'
+                data-no-markdown
             >
                 Default
             </Column>
             <Column
                 alignment='center'
                 className='[writing-mode:vertical-lr] align-bottom'
+                data-no-markdown
             >
                 Info
             </Column>
             <Column
                 alignment='center'
                 className='[writing-mode:vertical-lr] align-bottom'
+                data-no-markdown
             >
                 Success
             </Column>
             <Column
                 alignment='center'
                 className='[writing-mode:vertical-lr] align-bottom'
+                data-no-markdown
             >
                 Warning
             </Column>
             <Column
                 alignment='center'
                 className='[writing-mode:vertical-lr] align-bottom'
+                data-no-markdown
             >
                 Error
             </Column>

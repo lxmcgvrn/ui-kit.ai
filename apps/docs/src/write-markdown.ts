@@ -1,53 +1,55 @@
+import packageJson from '@ui-kit.ai/components/package.json'
 import { globSync, readFileSync, writeFileSync } from 'node:fs'
+import path from 'node:path'
 
-import { getComponent } from './lib/components'
-import { formatInterface } from './lib/format-interface'
-import { SITE } from './lib/links'
 import { toMarkdown } from './lib/markdown'
 
-/** The interface each props table on a page documents, by its component. */
-async function readInterfaces(html: string) {
-    const names = html.matchAll(/data-props="(\w+)"/g).map(([, name = '']) => name)
-    const interfaces = await Promise.all(
-        [...new Set(names)].map(async (name) => {
-            return [name, await formatInterface(name, getComponent(name))] as const
-        })
-    )
+const DOCS = 'out/docs'
+const SITE = packageJson.homepage
 
-    return new Map(interfaces)
+/** The sections of `llms.txt`, by their folder, in the order the docs list them. */
+const SECTIONS = [
+    ['getting-started', 'Getting started'],
+    ['components', 'Components'],
+]
+
+/** Writes a Markdown copy beside a docs page, and returns its entry in `llms.txt`. */
+function writePage(page: string) {
+    const html = readFileSync(page, 'utf8').replaceAll('href="/', `href="${SITE}/`)
+    const markdown = toMarkdown(html)
+    const [, title, description] = /^# (.+)\n\n([^#\n].*)/.exec(markdown) ?? []
+    if (title == null || description == null) {
+        throw new Error(`${page} doesn't start with a title and a paragraph`)
+    }
+
+    const [folder = ''] = path.relative(DOCS, page).split(path.sep)
+    if (!SECTIONS.some(([name]) => name === folder)) {
+        throw new Error(`${page} is in no section of llms.txt`)
+    }
+
+    const file = page.replace(/\.html$/, '.md')
+    writeFileSync(file, markdown)
+
+    return { folder, link: `- [${title}](${file.replace('out', SITE)}): ${description}`, title }
 }
 
-/** Writes a Markdown copy beside each docs page, and returns links to them. */
-async function writePages(section: string) {
-    const pages = globSync(`out/docs/${section}/*.html`).sort()
+const pages = globSync(`${DOCS}/**/*.html`)
+    .map(writePage)
+    .sort((a, b) => a.title.localeCompare(b.title))
 
-    const links = pages.map(async (page) => {
-        const file = page.replace('.html', '.md')
-        const html = readFileSync(page, 'utf8').replaceAll('href="/', `href="${SITE}/`)
-        const markdown = toMarkdown(html, await readInterfaces(html))
-        const [, title, description] = /^# (.+)\n\n(.+)/.exec(markdown) ?? []
-        if (title == null) throw new Error(`${page} does not start with a title`)
+const sections = SECTIONS.map(([folder, heading]) => {
+    const links = pages.filter((page) => page.folder === folder).map(({ link }) => link)
 
-        writeFileSync(file, markdown)
-
-        return `- [${title}](${file.replace('out', SITE)}): ${description}`
-    })
-
-    return (await Promise.all(links)).join('\n')
-}
+    return `## ${heading}\n\n${links.join('\n')}`
+})
 
 // The format is described at https://llmstxt.org.
-const index = `# ui-kit.ai
+writeFileSync(
+    'out/llms.txt',
+    `# ui-kit.ai
 
 > A React component library for building AI-powered applications.
 
-## Getting started
-
-${await writePages('getting-started')}
-
-## Components
-
-${await writePages('components')}
+${sections.join('\n\n')}
 `
-
-writeFileSync('out/llms.txt', index)
+)
