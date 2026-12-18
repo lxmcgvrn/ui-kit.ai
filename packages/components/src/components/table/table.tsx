@@ -38,6 +38,7 @@ const getRandomNumber = (min: number = 0, max: number = 100): number => {
 
 const columnWrapperStyles = tv({
     base: [
+        'group/column',
         'border-default border-b',
         '[&:focus-within]:z-20 [&:hover]:z-20',
         'text-lo-contrast hover:text-hi-contrast',
@@ -51,7 +52,8 @@ const columnStyles = tv({
         'text-sm',
         'text-start',
         'px-4 py-2',
-        'group-data-[compact]/table:first:pl-0 group-data-[compact]/table:last:pr-0',
+        'group-data-[compact]/table:group-first/column:pl-0',
+        'group-data-[compact]/table:group-last/column:pr-0',
         'font-semibold',
         'flex flex-1 items-center gap-1',
         '-outline-offset-2',
