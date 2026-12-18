@@ -14,7 +14,6 @@ describe('types and defaults', () => {
         ['both', 'Size', "'sm'"],
         ['described', 'string', null],
         ['destructured', 'Size', "'sm'"],
-        // Named from another package, so not expanded.
         ['fromPackage', "ComponentProps<'i'>", null],
         ['nullable', 'string | null', null],
         ['renamed', 'number', '1'],
