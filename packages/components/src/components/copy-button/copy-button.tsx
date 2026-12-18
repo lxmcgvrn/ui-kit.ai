@@ -1,7 +1,9 @@
 'use client'
 
+import type { ButtonRenderProps } from 'react-aria-components'
+
 import { CheckIcon, CopyIcon } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { type ReactNode, useRef, useState } from 'react'
 
 import { Button, type ButtonProps } from '../button/button'
 import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
@@ -9,18 +11,34 @@ import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
 export interface CopyButtonProps
     extends Omit<ButtonProps, 'children' | 'isIcon' | 'onPress' | 'value'> {
     /**
+     * The button's content, or a function of its state, such as to show a check once it copies.
+     */
+    children?:
+        | ((values: CopyButtonRenderProps & { defaultChildren: ReactNode }) => ReactNode)
+        | ReactNode
+    /**
      * The text to copy.
      */
     value: string
 }
 
+export interface CopyButtonRenderProps extends ButtonRenderProps {
+    /**
+     * Whether it copied its value in the last moment.
+     */
+    hasCopied: boolean
+}
+
 /**
  * {@linkcode CopyButton} copies text to the clipboard when it's pressed, then shows a check to confirm that.
  */
-export function CopyButton({ value, ...props }: CopyButtonProps) {
+export function CopyButton({ children, value, ...props }: CopyButtonProps) {
     const [hasCopied, setHasCopied] = useState(false)
     const [isOpen, setIsOpen] = useState(false)
     const timeout = useRef<number>(undefined)
+    // With no children, it's its own copy icon, named for what it does.
+    const isIcon = children === undefined
+    const defaultChildren = hasCopied ? <CheckIcon /> : <CopyIcon />
 
     const copy = async () => {
         try {
@@ -43,13 +61,17 @@ export function CopyButton({ value, ...props }: CopyButtonProps) {
                 onOpenChange={setIsOpen}
             >
                 <Button
-                    aria-label='Copy'
+                    aria-label={isIcon ? 'Copy' : undefined}
                     variant='tertiary'
                     {...props}
-                    isIcon
+                    isIcon={isIcon}
                     onPress={() => void copy()}
                 >
-                    {hasCopied ? <CheckIcon /> : <CopyIcon />}
+                    {(values) =>
+                        typeof children === 'function'
+                            ? children({ ...values, defaultChildren, hasCopied })
+                            : (children ?? defaultChildren)
+                    }
                 </Button>
                 <Tooltip placement='top'>{hasCopied ? 'Copied' : 'Copy'}</Tooltip>
             </TooltipTrigger>
