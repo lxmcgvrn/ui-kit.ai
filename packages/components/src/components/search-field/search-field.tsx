@@ -20,6 +20,8 @@ export interface SearchFieldProps extends RACSearchFieldProps {
 
 /**
  * {@linkcode SearchField} lets a user type a search query, and clear it with its button or by pressing Escape.
+ *
+ * @see https://react-aria.adobe.com/SearchField
  */
 export function SearchField({ children = <Input />, ref, ...props }: SearchFieldProps) {
     return (

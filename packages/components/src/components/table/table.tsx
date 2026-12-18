@@ -312,6 +312,8 @@ export interface TableProps extends AriaTableProps {
 
 /**
  * {@linkcode Table} shows data in rows and columns, which a user can select and navigate with arrow keys.
+ *
+ * @see https://react-aria.adobe.com/Table
  */
 export function Table({ className, isCompact, ...props }: TableProps) {
     return (

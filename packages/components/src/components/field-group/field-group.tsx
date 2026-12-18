@@ -26,6 +26,8 @@ export interface FieldGroupProps extends RACGroupProps {
 
 /**
  * {@linkcode FieldGroup} styles several controls as a single field, such as an input together with its buttons.
+ *
+ * @see https://react-aria.adobe.com/Group
  */
 export function FieldGroup({ isBorderless, ref, ...props }: FieldGroupProps) {
     return (

@@ -25,6 +25,8 @@ export interface TextFieldProps extends AriaTextFieldProps {
 
 /**
  * {@linkcode TextField} lets a user enter a single line of plain text with the keyboard, with a label and help.
+ *
+ * @see https://react-aria.adobe.com/TextField
  */
 export function TextField({ children = <Input />, ref, ...props }: TextFieldProps) {
     const [value, setValue] = useState<AriaTextFieldProps['value']>(

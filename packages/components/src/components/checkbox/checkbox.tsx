@@ -100,6 +100,8 @@ const iconStyles = tv({
 
 /**
  * {@linkcode Checkbox} lets a user turn a single option on or off, on its own or as one of a {@linkcode CheckboxGroup}.
+ *
+ * @see https://react-aria.adobe.com/Checkbox
  */
 export function Checkbox({ description, label, textPosition = 'right', ...props }: CheckboxProps) {
     return (

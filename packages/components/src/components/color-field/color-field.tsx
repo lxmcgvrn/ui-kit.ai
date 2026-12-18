@@ -17,6 +17,8 @@ export interface ColorFieldProps extends AriaColorFieldProps {
 
 /**
  * {@linkcode ColorField} lets a user type a color as a hex value, or edit one of its channels, such as the hue.
+ *
+ * @see https://react-aria.adobe.com/ColorField
  */
 export function ColorField({ children = <Input />, ref, ...props }: ColorFieldProps) {
     return (

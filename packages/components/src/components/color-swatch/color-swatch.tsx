@@ -14,6 +14,8 @@ export interface ColorSwatchProps extends RACColorSwatchProps {}
 
 /**
  * {@linkcode ColorSwatch} shows a preview of a color in a small square, such as next to the field that edits it.
+ *
+ * @see https://react-aria.adobe.com/ColorSwatch
  */
 export function ColorSwatch(props: ColorSwatchProps) {
     return (

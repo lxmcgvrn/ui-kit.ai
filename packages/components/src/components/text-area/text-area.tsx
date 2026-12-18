@@ -27,6 +27,8 @@ export interface TextAreaProps extends RACTextAreaProps {
 
 /**
  * {@linkcode TextArea} lets a user enter text that spans several lines, such as a comment or a long message.
+ *
+ * @see https://react-aria.adobe.com/TextField
  */
 export const TextArea = ({ isBorderless, ref, ...props }: TextAreaProps) => {
     return (
