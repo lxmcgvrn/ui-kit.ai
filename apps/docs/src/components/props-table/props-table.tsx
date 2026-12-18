@@ -6,7 +6,11 @@ import { formatType } from './lib/format-type'
 
 export function PropsTable({ props }: { props: Prop[] }) {
     return (
-        <dl className='border-default border-b'>
+        // The Markdown copy writes it as a table, from its `data-*` attributes.
+        <dl
+            className='border-default border-b'
+            data-props
+        >
             {props.map((prop) => (
                 <PropRow
                     key={prop.name}
@@ -30,21 +34,35 @@ async function PropRow({
                     {name}
                 </code>
             </dt>
-            <dd className='min-w-0'>
+            <dd
+                className='min-w-0'
+                data-type={await formatType(type, Infinity)}
+            >
                 <CodeBlock language='ts'>{await formatType(type)}</CodeBlock>
             </dd>
             {/* What happens without it: it's required, or it falls back to a default. */}
             {isRequired ? (
-                <dd className='text-hi-contrast text-sm font-medium md:col-start-2'>Required</dd>
+                <dd
+                    className='text-hi-contrast text-sm font-medium md:col-start-2'
+                    data-required
+                >
+                    Required
+                </dd>
             ) : (
                 defaultValue != null && (
-                    <dd className='text-lo-contrast text-sm md:col-start-2'>
+                    <dd
+                        className='text-lo-contrast text-sm md:col-start-2'
+                        data-default
+                    >
                         Default: <CodeInline>{await formatType(defaultValue)}</CodeInline>
                     </dd>
                 )
             )}
             {description !== '' && (
-                <dd className='min-w-0 text-sm md:col-start-2'>
+                <dd
+                    className='min-w-0 text-sm md:col-start-2'
+                    data-description
+                >
                     <Markdown>{description}</Markdown>
                 </dd>
             )}

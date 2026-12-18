@@ -62,28 +62,8 @@ function greet(user: User) {
 
 ## Props
 
-`children`
-
-```ts
-string
-```
-
-Required
-
-The Markdown to render.
-
-`className`
-
-```ts
-string
-```
-
-The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
-
-`options`
-
-```ts
-Options
-```
-
-Options for [`react-markdown`](https://github.com/remarkjs/react-markdown#options).
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` (required) | `string` |  | The Markdown to render. |
+| `className` | `string` |  | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
+| `options` | `Options` |  | Options for [`react-markdown`](https://github.com/remarkjs/react-markdown#options). |

@@ -48,14 +48,8 @@ import { GithubIcon } from "lucide-react";
 
 ## Props
 
-`sticky`
-
-```ts
-boolean
-```
-
-Default: `true`
-
-Whether the nav stays at the top of the page as it scrolls.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `sticky` | `boolean` | `true` | Whether the nav stays at the top of the page as it scrolls. |
 
 Also takes the standard props of its HTML element.

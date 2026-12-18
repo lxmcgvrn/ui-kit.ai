@@ -39,70 +39,14 @@ import { TextArea } from "@ui-kit.ai/components";
 
 ## Props
 
-`className`
-
-```ts
-| string
-| ((
-    values: InputRenderProps & {
-      defaultClassName: string | undefined
-    },
-  ) => string)
-```
-
-The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state.
-
-`isBorderless`
-
-```ts
-boolean
-```
-
-Whether to hide the field's border, such as when it sits inside another bordered element.
-
-`onHoverChange`
-
-```ts
-(isHovering: boolean) => void
-```
-
-Handler that is called when the hover state changes.
-
-`onHoverEnd`
-
-```ts
-(e: HoverEvent) => void
-```
-
-Handler that is called when a hover interaction ends.
-
-`onHoverStart`
-
-```ts
-(e: HoverEvent) => void
-```
-
-Handler that is called when a hover interaction starts.
-
-`ref`
-
-```ts
-React.ForwardedRef<HTMLTextAreaElement>
-```
-
-A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
-
-`style`
-
-```ts
-| React.CSSProperties
-| ((
-    values: InputRenderProps & {
-      defaultStyle: React.CSSProperties
-    },
-  ) => React.CSSProperties | undefined)
-```
-
-The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string \| ((values: InputRenderProps & { defaultClassName: string \| undefined }) => string)` |  | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
+| `isBorderless` | `boolean` |  | Whether to hide the field's border, such as when it sits inside another bordered element. |
+| `onHoverChange` | `(isHovering: boolean) => void` |  | Handler that is called when the hover state changes. |
+| `onHoverEnd` | `(e: HoverEvent) => void` |  | Handler that is called when a hover interaction ends. |
+| `onHoverStart` | `(e: HoverEvent) => void` |  | Handler that is called when a hover interaction starts. |
+| `ref` | `React.ForwardedRef<HTMLTextAreaElement>` |  | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
+| `style` | `React.CSSProperties \| ((values: InputRenderProps & { defaultStyle: React.CSSProperties }) => React.CSSProperties \| undefined)` |  | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 
 Also takes the standard props of its HTML element.

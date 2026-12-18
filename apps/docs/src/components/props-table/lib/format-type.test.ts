@@ -18,3 +18,10 @@ test.each([
 ])('formats %s', async (_, type, formatted) => {
     expect(await formatType(type)).toBe(formatted)
 })
+
+test('keeps a long type on one line, given an infinite width', async () => {
+    const type =
+        'ReactNode | ((values: RenderProps & { defaultChildren: ReactNode; isOpen: boolean }) => ReactNode)'
+
+    expect(await formatType(type, Infinity)).toBe(type)
+})

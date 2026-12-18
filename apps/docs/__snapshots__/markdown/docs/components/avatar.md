@@ -62,44 +62,10 @@ import { Avatar } from "@ui-kit.ai/components";
 
 ## Props
 
-`className`
-
-```ts
-string
-```
-
-The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
-
-`isLoading`
-
-```ts
-boolean
-```
-
-Whether to show a loader in place of the picture or initials.
-
-`name`
-
-```ts
-string
-```
-
-The person's name. Without a picture, the avatar shows its initials, or `?` without a name.
-
-`src`
-
-```ts
-string
-```
-
-The URL of the person's picture, such as a remote or data URL.
-
-`variant`
-
-```ts
-"circle" | "square"
-```
-
-Default: `"circle"`
-
-The avatar's shape.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` |  | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
+| `isLoading` | `boolean` |  | Whether to show a loader in place of the picture or initials. |
+| `name` | `string` |  | The person's name. Without a picture, the avatar shows its initials, or `?` without a name. |
+| `src` | `string` |  | The URL of the person's picture, such as a remote or data URL. |
+| `variant` | `"circle" \| "square"` | `"circle"` | The avatar's shape. |

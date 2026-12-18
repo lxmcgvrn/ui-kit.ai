@@ -25,46 +25,10 @@ import { SearchXIcon } from "lucide-react";
 
 ## Props
 
-`title`
-
-```ts
-string
-```
-
-Required
-
-The heading, shown as an `h2`.
-
-`actions`
-
-```ts
-ActionNodes
-```
-
-Up to two actions, such as buttons, shown below the text.
-
-`body`
-
-```ts
-React.ReactNode
-```
-
-More detail, shown below the title.
-
-`className`
-
-```ts
-string
-```
-
-The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
-
-`icon`
-
-```ts
-React.JSX.Element
-```
-
-Default: `<InfoIcon />`
-
-The icon shown above the title.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` (required) | `string` |  | The heading, shown as an `h2`. |
+| `actions` | `ActionNodes` |  | Up to two actions, such as buttons, shown below the text. |
+| `body` | `React.ReactNode` |  | More detail, shown below the title. |
+| `className` | `string` |  | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
+| `icon` | `React.JSX.Element` | `<InfoIcon />` | The icon shown above the title. |

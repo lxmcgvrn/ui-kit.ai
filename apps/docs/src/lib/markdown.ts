@@ -1,6 +1,6 @@
 import Turndown from 'turndown'
 
-const turndown = new Turndown({
+const turndown: Turndown = new Turndown({
     bulletListMarker: '-',
     codeBlockStyle: 'fenced',
     headingStyle: 'atx',
@@ -27,7 +27,17 @@ const turndown = new Turndown({
     })
     .addRule('table cell', {
         filter: ['th', 'td'],
-        replacement: (content) => ` ${content.replaceAll('\n', ' ').trim()} |`,
+        replacement: (content) => ` ${toCell(content)} |`,
+    })
+    // A props table, with a row for each prop.
+    .addRule('props', {
+        filter: (node) => node.hasAttribute('data-props'),
+        replacement: (_, node) => {
+            const rows = Array.from((node as HTMLElement).children, toPropRow)
+            const head = ['| Prop | Type | Default | Description |', '| --- | --- | --- | --- |']
+
+            return `\n\n${[...head, ...rows].join('\n')}\n\n`
+        },
     })
     // Added last, so it comes first: turndown's `remove` gives way to any rule
     // that converts the element, such as a list item's.
@@ -42,4 +52,27 @@ export function toMarkdown(html: string): string {
     if (main == null) throw new Error('The page has no <main>')
 
     return `${turndown.turndown(main)}\n`
+}
+
+/** Text as a table's cell, on one line. */
+function toCell(text: string) {
+    return text.replace(/\s+/g, ' ').replaceAll('|', '\\|').trim()
+}
+
+/** A prop's row, from the parts that `PropsTable` marks. */
+function toPropRow(row: Element) {
+    const name = row.querySelector('dt')?.textContent ?? ''
+    const type = row.querySelector('[data-type]')?.getAttribute('data-type') ?? ''
+    const isRequired = row.querySelector('[data-required]') != null
+    const defaultValue = row.querySelector('[data-default] code')?.textContent
+    const description = row.querySelector('[data-description]')
+
+    const cells = [
+        `\`${name}\`${isRequired ? ' (required)' : ''}`,
+        `\`${type}\``,
+        defaultValue == null ? '' : `\`${defaultValue}\``,
+        description == null ? '' : turndown.turndown(description.innerHTML),
+    ]
+
+    return `| ${cells.map(toCell).join(' | ')} |`
 }

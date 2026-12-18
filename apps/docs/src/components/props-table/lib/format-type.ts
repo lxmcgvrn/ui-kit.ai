@@ -1,11 +1,11 @@
 import { format } from 'prettier'
 
-/** Formats a type, or a simple value, with Prettier's defaults. */
-export async function formatType(type: string): Promise<string> {
+/** Formats a type, or a simple value, with Prettier's defaults. An infinite width keeps it on one line. */
+export async function formatType(type: string, width = 60): Promise<string> {
     try {
         const source = await format(`type T = ${type}`, {
             parser: 'typescript',
-            printWidth: 60,
+            printWidth: width,
             semi: false,
         })
         const formatted = source.replace('type T =', '')

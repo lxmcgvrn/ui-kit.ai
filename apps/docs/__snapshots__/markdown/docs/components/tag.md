@@ -197,52 +197,13 @@ import { TagLink } from "@ui-kit.ai/components";
 
 ## Props
 
-`intent`
-
-```ts
-Intent
-```
-
-The [intent](https://ui-kit.ai/docs/getting-started/theme#intent-api) to express, which restyles the element in its semantic color.
-
-`isDashed`
-
-```ts
-boolean
-```
-
-Whether the tag has a dashed border.
-
-`ref`
-
-```ts
-React.ForwardedRef<HTMLDivElement>
-```
-
-A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
-
-`slotLeft`
-
-```ts
-React.JSX.Element
-```
-
-A decorative element, such as an icon, before the content, with less padding on that side.
-
-`slotRight`
-
-```ts
-React.JSX.Element
-```
-
-A decorative element, such as an icon, after the content, with less padding on that side.
-
-`variant`
-
-```ts
-TagVariant
-```
-
-The tag's visual style.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `intent` | `Intent` |  | The [intent](https://ui-kit.ai/docs/getting-started/theme#intent-api) to express, which restyles the element in its semantic color. |
+| `isDashed` | `boolean` |  | Whether the tag has a dashed border. |
+| `ref` | `React.ForwardedRef<HTMLDivElement>` |  | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
+| `slotLeft` | `React.JSX.Element` |  | A decorative element, such as an icon, before the content, with less padding on that side. |
+| `slotRight` | `React.JSX.Element` |  | A decorative element, such as an icon, after the content, with less padding on that side. |
+| `variant` | `TagVariant` |  | The tag's visual style. |
 
 Also takes the standard props of its HTML element.

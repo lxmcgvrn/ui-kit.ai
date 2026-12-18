@@ -100,14 +100,8 @@ Takes the standard props of its HTML element.
 
 ### CardHeader
 
-`variant`
-
-```ts
-"bordered" | "default"
-```
-
-Default: `"default"`
-
-The header's style. `bordered` is more compact, with a line below it.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"bordered" \| "default"` | `"default"` | The header's style. `bordered` is more compact, with a line below it. |
 
 Also takes the standard props of its HTML element.

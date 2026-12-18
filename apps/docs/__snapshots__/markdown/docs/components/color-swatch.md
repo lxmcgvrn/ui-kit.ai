@@ -46,92 +46,15 @@ import { ColorSwatch } from "@ui-kit.ai/components";
 
 ## Props
 
-`aria-describedby`
-
-```ts
-string
-```
-
-Identifies the element (or elements) that describes the object.
-
-`aria-details`
-
-```ts
-string
-```
-
-Identifies the element (or elements) that provide a detailed, extended description for the object.
-
-`aria-label`
-
-```ts
-string
-```
-
-Defines a string value that labels the current element.
-
-`aria-labelledby`
-
-```ts
-string
-```
-
-Identifies the element (or elements) that labels the current element.
-
-`className`
-
-```ts
-| string
-| ((
-    values: ColorSwatchRenderProps & {
-      defaultClassName: string | undefined
-    },
-  ) => string)
-```
-
-The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state.
-
-`color`
-
-```ts
-string | Color
-```
-
-The color value to display in the swatch.
-
-`colorName`
-
-```ts
-string
-```
-
-A localized accessible name for the color. By default, a description is generated from the color value, but this can be overridden if you have a more specific color name (e.g. Pantone colors).
-
-`id`
-
-```ts
-string
-```
-
-The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id).
-
-`slot`
-
-```ts
-string | null
-```
-
-A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent.
-
-`style`
-
-```ts
-| React.CSSProperties
-| ((
-    values: ColorSwatchRenderProps & {
-      defaultStyle: React.CSSProperties
-    },
-  ) => React.CSSProperties | undefined)
-```
-
-The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `aria-describedby` | `string` |  | Identifies the element (or elements) that describes the object. |
+| `aria-details` | `string` |  | Identifies the element (or elements) that provide a detailed, extended description for the object. |
+| `aria-label` | `string` |  | Defines a string value that labels the current element. |
+| `aria-labelledby` | `string` |  | Identifies the element (or elements) that labels the current element. |
+| `className` | `string \| ((values: ColorSwatchRenderProps & { defaultClassName: string \| undefined }) => string)` |  | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
+| `color` | `string \| Color` |  | The color value to display in the swatch. |
+| `colorName` | `string` |  | A localized accessible name for the color. By default, a description is generated from the color value, but this can be overridden if you have a more specific color name (e.g. Pantone colors). |
+| `id` | `string` |  | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |
+| `slot` | `string \| null` |  | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
+| `style` | `React.CSSProperties \| ((values: ColorSwatchRenderProps & { defaultStyle: React.CSSProperties }) => React.CSSProperties \| undefined)` |  | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |

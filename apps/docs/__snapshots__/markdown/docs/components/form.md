@@ -96,46 +96,10 @@ type FieldValues = z.infer<typeof schema>;
 
 ## Props
 
-`children`
-
-```ts
-React.ReactNode
-```
-
-Required
-
-The fields and submit button, which can use the form's `react-hook-form` context.
-
-`onSubmit`
-
-```ts
-SubmitHandler<TFieldValues>
-```
-
-Required
-
-Called by `react-hook-form`'s [`handleSubmit`](https://react-hook-form.com/docs/useform/handlesubmit) with the form's values, once they're valid.
-
-`className`
-
-```ts
-string
-```
-
-The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
-
-`onError`
-
-```ts
-SubmitErrorHandler<TFieldValues>
-```
-
-Called by `react-hook-form`'s [`handleSubmit`](https://react-hook-form.com/docs/useform/handlesubmit) when validation fails.
-
-`options`
-
-```ts
-UseFormProps<TFieldValues>
-```
-
-Options for `react-hook-form`'s [`useForm`](https://react-hook-form.com/docs/useform).
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` (required) | `React.ReactNode` |  | The fields and submit button, which can use the form's `react-hook-form` context. |
+| `onSubmit` (required) | `SubmitHandler<TFieldValues>` |  | Called by `react-hook-form`'s [`handleSubmit`](https://react-hook-form.com/docs/useform/handlesubmit) with the form's values, once they're valid. |
+| `className` | `string` |  | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
+| `onError` | `SubmitErrorHandler<TFieldValues>` |  | Called by `react-hook-form`'s [`handleSubmit`](https://react-hook-form.com/docs/useform/handlesubmit) when validation fails. |
+| `options` | `UseFormProps<TFieldValues>` |  | Options for `react-hook-form`'s [`useForm`](https://react-hook-form.com/docs/useform). |
