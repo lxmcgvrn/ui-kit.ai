@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from 'react'
+import type { ComponentProps, HTMLAttributes } from 'react'
 
 type Size = 'lg' | 'sm'
 
@@ -8,6 +8,7 @@ interface TypesAndDefaultsProps {
     /** What it does. */
     described?: string
     destructured?: Size
+    fromPackage?: ComponentProps<'i'>
     nullable?: null | string
     renamed?: number
     required: string
@@ -36,6 +37,15 @@ export const ReactAttributes = (
 ) => <i {...props} />
 
 export const Small = (props: { size: 'small' }) => <i>{props.size}</i>
+
+// Declared by name, ignoring case, with required props among the optional ones.
+export const Unsorted = (props: {
+    Apple?: string
+    apricot: string
+    banana?: string
+    cherry: string
+    UNSTABLE_date?: string
+}) => <i>{props.cherry}</i>
 
 export const TypesAndDefaults = ({
     both = 'sm',

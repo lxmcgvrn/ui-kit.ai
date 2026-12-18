@@ -28,17 +28,19 @@ export function Form<TFieldValues extends FieldValues = FieldValues>({
     className?: string
 
     /**
-     * Function that will be called when form validation errors occur.
+     * Called by react-hook-form's [`handleSubmit`](https://react-hook-form.com/docs/useform/handlesubmit)
+     * when validation fails.
      */
     onError?: SubmitErrorHandler<TFieldValues>
 
     /**
-     * Function that will be called when the form is submitted.
+     * Called by react-hook-form's [`handleSubmit`](https://react-hook-form.com/docs/useform/handlesubmit)
+     * with the form's values, once they're valid.
      */
     onSubmit: SubmitHandler<TFieldValues>
 
     /**
-     * Additional options passed to `react-hook-forms` `useForm` hook.
+     * Options for react-hook-form's [`useForm`](https://react-hook-form.com/docs/useform).
      */
     options?: UseFormProps<TFieldValues>
 }) {

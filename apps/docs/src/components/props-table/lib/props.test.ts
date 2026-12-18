@@ -14,6 +14,7 @@ describe('types and defaults', () => {
         ['both', 'Size', "'sm'"],
         ['described', 'string', null],
         ['destructured', 'Size', "'sm'"],
+        ['fromPackage', "ComponentProps<'i'>", null],
         ['nullable', 'string | null', null],
         ['renamed', 'number', '1'],
         ['required', 'string', null],
@@ -50,6 +51,16 @@ describe('ways to write a component', () => {
 
         expect(Object.fromEntries(props)).toEqual(defaults)
     })
+})
+
+test('lists required props first, each group by name, ignoring case', () => {
+    expect(getFixtureProps('Unsorted').map(({ isRequired, name }) => [name, isRequired])).toEqual([
+        ['apricot', true],
+        ['cherry', true],
+        ['Apple', false],
+        ['banana', false],
+        ['UNSTABLE_date', false],
+    ])
 })
 
 test('throws when the component is not exported', () => {
