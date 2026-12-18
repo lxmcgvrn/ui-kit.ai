@@ -1,5 +1,5 @@
-import { Button, Heading, LinkButton, Markdown } from '@ui-kit.ai/components'
-import { BookOpenIcon, CopyIcon, FileTextIcon, FolderCodeIcon } from 'lucide-react'
+import { Button, Heading, Markdown, TagLink } from '@ui-kit.ai/components'
+import { ArrowUpRightIcon, CopyIcon } from 'lucide-react'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 
@@ -35,34 +35,30 @@ export function ComponentHeader({ name }: { name: string }) {
                 </Button>
             </div>
             <Markdown className='mt-4'>{page.description}</Markdown>
-            {/* The negative margin lines the first icon up with the text above. */}
-            <div className='mt-2 -ml-4 flex flex-wrap items-center'>
-                <LinkButton
+            <div className='mt-4 flex flex-wrap items-center gap-2'>
+                <TagLink
                     href={hrefs.githubComponentUrl(name)}
                     target='_blank'
-                    variant='tertiary'
                 >
-                    <FolderCodeIcon />
                     Source
-                </LinkButton>
+                    <ArrowUpRightIcon />
+                </TagLink>
                 {isFromReactAria && (
-                    <LinkButton
+                    <TagLink
                         href={`https://react-aria.adobe.com/${page.title}`}
                         target='_blank'
-                        variant='tertiary'
                     >
-                        <BookOpenIcon />
                         React Aria
-                    </LinkButton>
+                        <ArrowUpRightIcon />
+                    </TagLink>
                 )}
-                <LinkButton
+                <TagLink
                     href={`${hrefs.component(name)}.md`}
                     target='_blank'
-                    variant='tertiary'
                 >
-                    <FileTextIcon />
                     Markdown
-                </LinkButton>
+                    <ArrowUpRightIcon />
+                </TagLink>
             </div>
         </header>
     )
