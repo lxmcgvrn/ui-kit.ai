@@ -2,12 +2,11 @@ import { Heading, ListBox } from '@ui-kit.ai/components'
 import { ArrowUpRightIcon } from 'lucide-react'
 
 import { hrefs } from '../lib/hrefs'
-import { getComponentPages } from '../lib/pages'
+import { getComponentPage } from '../lib/pages'
 
 /** Links to a component's code and docs, beside its page. */
 export function ComponentLinks({ name }: { name: string }) {
-    const page = getComponentPages().find(({ slug }) => slug === name)
-    if (page == null) throw new Error(`There is no page for ${name}`)
+    const page = getComponentPage(name)
 
     const links = [
         { href: hrefs.githubComponentUrl(name), text: 'Source' },

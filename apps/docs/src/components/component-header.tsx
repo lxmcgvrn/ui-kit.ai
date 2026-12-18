@@ -1,12 +1,11 @@
 import { Button, Heading, Markdown } from '@ui-kit.ai/components'
 import { CopyIcon } from 'lucide-react'
 
-import { getComponentPages } from '../lib/pages'
+import { getComponentPage } from '../lib/pages'
 
 /** A component page's title and description. */
 export function ComponentHeader({ name }: { name: string }) {
-    const page = getComponentPages().find(({ slug }) => slug === name)
-    if (page == null) throw new Error(`There is no page for ${name}`)
+    const page = getComponentPage(name)
 
     return (
         <header className='mb-8'>
