@@ -1,5 +1,3 @@
-// The components' `repository.url`, which npm checks against the repo on every
-// release. `next.config.mjs` reads it.
 const githubUrl = process.env.REPOSITORY_URL
 
 export const hrefs = {
