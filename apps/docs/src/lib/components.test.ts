@@ -42,7 +42,7 @@ describe('types and defaults', () => {
         ['both', 'Size', "'sm'"],
         ['described', 'string', null],
         ['destructured', 'Size', "'sm'"],
-        ['fromPackage', "ComponentProps<'i'>", null],
+        ['fromPackage', "React.ComponentProps<'i'>", null],
         ['nullable', 'string | null', null],
         ['renamed', 'number', '1'],
         ['required', 'string', null],
@@ -97,6 +97,12 @@ test('reads type parameters as written', () => {
         props: [{ name: 'value', type: 'TValue' }],
         typeParameters: ['TValue extends object = object'],
     })
+})
+
+test('imports each type its props name from the module that exports it', () => {
+    expect(getFixture('Imported').imports).toEqual([
+        "import type { Intent } from './fixtures/components'",
+    ])
 })
 
 test('throws when the component is not exported', () => {

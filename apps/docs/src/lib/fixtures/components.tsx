@@ -22,9 +22,19 @@ interface TypesAndDefaultsProps {
 
 export const Arrow = ({ size = 'sm' }: { size?: Size }) => <i>{size}</i>
 
+/** A type it exports, unlike `Size`. */
+export type Intent = 'error' | 'success'
+
 export function FunctionDeclaration({ size = 'sm' }: { size?: Size }) {
     return <i>{size}</i>
 }
+
+export const Imported = (props: { intent?: Intent; size?: Size }) => (
+    <i>
+        {props.intent}
+        {props.size}
+    </i>
+)
 
 export const LargeOrSmall = (props: { size: 'large' | 'small' }) => <i>{props.size}</i>
 

@@ -3,14 +3,17 @@ import { format } from 'prettier'
 import type { Component, Prop } from '../../../lib/components.ts'
 
 /**
- * A component's props as the interface they make up, such as `interface FormProps`.
- * Throws if it isn't valid TypeScript.
+ * A component's props as the interface they make up, such as `interface FormProps`,
+ * after the imports and declarations of the types they name. Throws if it isn't
+ * valid TypeScript.
  */
-export async function formatInterface(name: string, { props, typeParameters }: Component) {
+export async function formatInterface(name: string, component: Component) {
+    const { declarations, imports, props, typeParameters } = component
     const parameters = typeParameters.length > 0 ? `<${typeParameters.join(', ')}>` : ''
     const members = props.map(toMember).join('\n')
+    const head = [...imports, '', ...declarations].join('\n')
 
-    return format(`interface ${name}Props${parameters} {\n${members}\n}`, {
+    return format(`${head}\n\ninterface ${name}Props${parameters} {\n${members}\n}`, {
         parser: 'typescript',
         semi: false,
     })

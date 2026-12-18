@@ -33,23 +33,39 @@ test('prints a generic component with its type parameters', async () => {
     )
 })
 
-test("prints every component's props as valid TypeScript", async () => {
-    const interfaces = await Promise.all(
-        COMPONENTS.map((name) => formatInterface(name, getComponent(name)))
-    )
-    const file = path.join(import.meta.dirname, 'interfaces.ts')
-    const program = createProgram(file, interfaces.join('\n'))
-    const source = program.getSourceFile(file)
-    const declared = readDeclaredNames(program, file)
+test("prints React's types in its namespace, apart from the DOM's", async () => {
+    const button = await formatInterface('Button', getComponent('Button'))
 
-    // A name the interfaces use, but don't import, must still be a declared type.
-    // So a type parameter they use without declaring it is an error.
-    const errors = [
-        ...program.getSyntacticDiagnostics(source),
-        ...program.getSemanticDiagnostics(source),
-    ].filter(({ code, length = 0, start = 0 }) => {
-        const isUnimported = code === 2304 || code === 2503
-        return !isUnimported || !declared.has(source?.text.slice(start, start + length) ?? '')
+    expect(button).toContain('import type * as React from "react"')
+    expect(button).toContain('(e: React.MouseEvent<FocusableElement, MouseEvent>) => void')
+})
+
+test("copies the types a package doesn't export, such as React Aria's `HoverEvent`", async () => {
+    await expect(formatInterface('Button', getComponent('Button'))).resolves.toMatch(
+        /^interface HoverEvent \{$/m
+    )
+})
+
+test("prints every component's props as valid TypeScript", async () => {
+    // A file each, as interfaces that import the same type would clash in one.
+    const files = new Map(
+        await Promise.all(
+            COMPONENTS.map(
+                async (name) =>
+                    [
+                        path.join(import.meta.dirname, `${name}.ts`),
+                        await formatInterface(name, getComponent(name)),
+                    ] as const
+            )
+        )
+    )
+    const program = createProgram(files)
+    const errors = [...files.keys()].flatMap((file) => {
+        const source = program.getSourceFile(file)
+        return [
+            ...program.getSyntacticDiagnostics(source),
+            ...program.getSemanticDiagnostics(source),
+        ]
     })
 
     expect(COMPONENTS.length).toBeGreaterThan(40)
@@ -58,16 +74,18 @@ test("prints every component's props as valid TypeScript", async () => {
     ).toEqual([])
 })
 
-/** The interfaces, beside the library, in a file that imports nothing. */
-function createProgram(file: string, text: string) {
+/** The interfaces, beside the library, a file each, by its path. */
+function createProgram(files: Map<string, string>) {
     const host = ts.createCompilerHost(OPTIONS)
     const { fileExists, getSourceFile, readFile } = host
-    host.fileExists = (name) => name === file || fileExists(name)
-    host.readFile = (name) => (name === file ? text : readFile(name))
-    host.getSourceFile = (name, ...rest) =>
-        name === file
-            ? ts.createSourceFile(name, text, OPTIONS.target ?? 99)
-            : getSourceFile(name, ...rest)
+    host.fileExists = (name) => files.has(name) || fileExists(name)
+    host.readFile = (name) => files.get(name) ?? readFile(name)
+    host.getSourceFile = (name, ...rest) => {
+        const text = files.get(name)
+        return text == null
+            ? getSourceFile(name, ...rest)
+            : ts.createSourceFile(name, text, OPTIONS.target ?? 99)
+    }
 
     const { resolvedModule } = ts.resolveModuleName(
         '@ui-kit.ai/components',
@@ -76,24 +94,9 @@ function createProgram(file: string, text: string) {
         ts.sys
     )
 
-    return ts.createProgram([resolvedModule?.resolvedFileName ?? '', file], OPTIONS, host)
-}
-
-/** Every type and namespace declared by the library and its dependencies. */
-function readDeclaredNames(program: ts.Program, except: string) {
-    const names = new Set<string>()
-    const visit = (node: ts.Node) => {
-        const isType =
-            ts.isInterfaceDeclaration(node) ||
-            ts.isTypeAliasDeclaration(node) ||
-            ts.isClassDeclaration(node) ||
-            ts.isEnumDeclaration(node) ||
-            ts.isModuleDeclaration(node)
-        if (isType && node.name && ts.isIdentifier(node.name)) names.add(node.name.text)
-        ts.forEachChild(node, visit)
-    }
-
-    for (const source of program.getSourceFiles()) if (source.fileName !== except) visit(source)
-
-    return names
+    return ts.createProgram(
+        [resolvedModule?.resolvedFileName ?? '', ...files.keys()],
+        OPTIONS,
+        host
+    )
 }
