@@ -51,7 +51,7 @@ async function Type({ type }: { type: string }) {
     return (
         <>
             {/* The Markdown copy has the type on one line, as a table's cell must be. */}
-            <code className='hidden'>{line}</code>
+            <code hidden>{line}</code>
             <CodeBlock
                 className='text-xs/5 wrap-anywhere whitespace-pre-wrap'
                 data-no-markdown
