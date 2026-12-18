@@ -175,7 +175,7 @@ export function Cell({
 Cell.displayName = 'Cell'
 
 /**
- * A column within a `<Table>`.
+ * A column within a {@linkcode Table}.
  */
 export function Column({
     alignment,
@@ -247,7 +247,7 @@ function ColumnSortControl({ sortDirection }: { sortDirection: SortDirection | u
 ColumnSortControl.displayName = 'ColumnSortControl'
 
 /**
- * Holds a `Table` whose columns people can resize.
+ * Holds a {@linkcode Table} whose columns people can resize.
  */
 export function ResizableTableContainer(props: ResizableTableContainerProps) {
     return (
@@ -265,7 +265,7 @@ export function ResizableTableContainer(props: ResizableTableContainerProps) {
 ResizableTableContainer.displayName = 'ResizableTableContainer'
 
 /**
- * A row within a `<Table>`.
+ * A row within a {@linkcode Table}.
  */
 export function Row<TColumn extends object>({
     children,
@@ -337,7 +337,7 @@ export function Table({
 Table.displayName = 'Table'
 
 /**
- * The body of a `<Table>`, containing the table rows.
+ * The body of a {@linkcode Table}, containing the table rows.
  */
 export function TableBody<T extends object>(props: AriaTableBodyProps<T>) {
     return <RACTableBody<T> {...props} />
@@ -345,7 +345,7 @@ export function TableBody<T extends object>(props: AriaTableBodyProps<T>) {
 TableBody.displayName = 'TableBody'
 
 /**
- * A header within a `<Table>`, containing the table columns.
+ * A header within a {@linkcode Table}, containing the table columns.
  */
 export function TableHeader<TColumn extends object>({ ...props }: AriaTableHeaderProps<TColumn>) {
     const { allowsDragging, selectionBehavior, selectionMode } = useTableOptions()

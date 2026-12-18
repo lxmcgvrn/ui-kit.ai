@@ -35,7 +35,7 @@ const cardHeaderStyles = tv({
 })
 
 /**
- * The top of a `Card`, which holds its title and any actions.
+ * The top of a {@linkcode Card}, which holds its title and any actions.
  */
 export function CardHeader({
     className,
@@ -59,7 +59,7 @@ export function CardHeader({
 CardHeader.displayName = 'CardHeader'
 
 /**
- * The heading of a `Card`.
+ * The heading of a {@linkcode Card}.
  */
 export function CardTitle({
     children,
@@ -79,7 +79,7 @@ export function CardTitle({
 CardTitle.displayName = 'CardTitle'
 
 /**
- * The main content of a `Card`.
+ * The main content of a {@linkcode Card}.
  */
 export function CardBody(props: HTMLProps<HTMLDivElement>) {
     return (
@@ -92,7 +92,7 @@ export function CardBody(props: HTMLProps<HTMLDivElement>) {
 CardBody.displayName = 'CardBody'
 
 /**
- * The bottom of a `Card`, which holds actions or more information.
+ * The bottom of a {@linkcode Card}, which holds actions or more information.
  */
 export function CardFooter(props: HTMLProps<HTMLElement>) {
     return (

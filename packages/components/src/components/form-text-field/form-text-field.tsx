@@ -4,12 +4,14 @@ import type { ComponentProps } from 'react'
 
 import { useController, useFormContext } from 'react-hook-form'
 
+import type { Form } from '../form/form'
+
 import { FieldError } from '../field-error/field-error'
 import { Input } from '../input/input'
 import { TextField } from '../text-field/text-field'
 
 /**
- * A `TextField` connected to its `Form` with `react-hook-form`.
+ * A {@linkcode TextField} connected to its {@linkcode Form} with `react-hook-form`.
  */
 export function FormTextField({
     children = <Input />,

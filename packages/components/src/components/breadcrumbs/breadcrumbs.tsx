@@ -11,7 +11,7 @@ import {
 import { twMerge } from 'tailwind-merge'
 
 /**
- * A Breadcrumb represents an individual item in a `<Breadcrumbs>` list.
+ * A {@linkcode Breadcrumb} represents an individual item in a {@linkcode Breadcrumbs} list.
  */
 export function Breadcrumb(props: BreadcrumbProps & Omit<LinkProps, 'className'>) {
     return (
@@ -41,7 +41,7 @@ export function Breadcrumb(props: BreadcrumbProps & Omit<LinkProps, 'className'>
 Breadcrumb.displayName = 'Breadcrumb'
 
 /**
- * Breadcrumbs display a hierarchy of links to the current page or resource in an application.
+ * {@linkcode Breadcrumbs} display a hierarchy of links to the current page or resource in an application.
  */
 export function Breadcrumbs<T extends object>(props: BreadcrumbsProps<T>) {
     return (

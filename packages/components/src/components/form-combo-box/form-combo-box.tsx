@@ -5,12 +5,13 @@ import type { ComponentProps } from 'react'
 import { useController, useFormContext } from 'react-hook-form'
 
 import type { OptionsSchema } from '../../types/options'
+import type { Form } from '../form/form'
 
 import { ComboBox } from '../combo-box/combo-box'
 import { FieldError } from '../field-error/field-error'
 
 /**
- * A `ComboBox` connected to its `Form` with `react-hook-form`.
+ * A {@linkcode ComboBox} connected to its {@linkcode Form} with `react-hook-form`.
  */
 export function FormComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
     children,

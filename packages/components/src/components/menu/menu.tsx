@@ -9,6 +9,7 @@ import type {
 import { Menu as RACMenu, MenuTrigger as RACMenuTrigger } from 'react-aria-components'
 
 import type { OptionsSchema } from '../../types/options'
+import type { Popover } from '../popover/popover'
 
 import { OptionRenderer } from '../options/options'
 
@@ -43,8 +44,8 @@ export function Menu<T extends OptionsSchema<'menu'>>({
 Menu.displayName = 'Menu'
 
 /**
- * Content in a menu's `Popover` that isn't an action, such as a heading. Put it in the `Popover`,
- * outside the `Menu`.
+ * Content in a menu's {@linkcode Popover} that isn't an action, such as a heading. Put it in the {@linkcode Popover},
+ * outside the {@linkcode Menu}.
  */
 export function MenuDecorativeSection(props: {
     /**
@@ -62,7 +63,7 @@ export function MenuDecorativeSection(props: {
 MenuDecorativeSection.displayName = 'MenuDecorativeSection'
 
 /**
- * Opens a `Menu` when its trigger is pressed.
+ * Opens a {@linkcode Menu} when its trigger is pressed.
  */
 export function MenuTrigger(props: AriaMenuTriggerProps) {
     return <RACMenuTrigger {...props} />

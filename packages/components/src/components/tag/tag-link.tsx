@@ -7,12 +7,13 @@ import { Link as RACLink } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
 import type { TagProps } from './tag'
+import type { Tag } from './tag'
 
 import { renderSlot, Slot } from '../../types/slotted-node'
 import { tagVariants } from './tag-variants'
 
 /**
- * A `Tag` that's a link.
+ * A {@linkcode Tag} that's a link.
  */
 export const TagLink = ({
     children,

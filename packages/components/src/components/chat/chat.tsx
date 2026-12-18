@@ -28,7 +28,7 @@ export function Chat({
     className,
 }: {
     /**
-     * The messages, as `ChatMessage` elements.
+     * The messages, as {@linkcode ChatMessage} elements.
      */
     children: ReactNode
     /**
@@ -43,7 +43,7 @@ export function Chat({
 Chat.displayName = 'Chat'
 
 /**
- * One message in a `Chat`.
+ * One message in a {@linkcode Chat}.
  */
 export function ChatMessage({
     className,

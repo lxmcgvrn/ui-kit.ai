@@ -98,7 +98,7 @@ export function Popover({ children, className, showArrow, ...props }: PopoverPro
 Popover.displayName = 'Popover'
 
 /**
- * A `Dialog` inside a `Popover`.
+ * A dialog inside a {@linkcode Popover}.
  */
 export function PopoverDialog(props: RACDialogProps) {
     return (

@@ -7,12 +7,13 @@ import { Button as RACButton } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
 import type { TagProps } from './tag'
+import type { Tag } from './tag'
 
 import { renderSlot, Slot } from '../../types/slotted-node'
 import { tagVariants } from './tag-variants'
 
 /**
- * A `Tag` that's a button.
+ * A {@linkcode Tag} that's a button.
  */
 export function TagButton({
     children,

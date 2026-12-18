@@ -5,8 +5,10 @@ import type { ComponentProps } from 'react'
 import { Link } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
+import type { Card } from './card'
+
 /**
- * A `Card` that links to another page.
+ * A {@linkcode Card} that links to another page.
  */
 export function CardLink(props: ComponentProps<typeof Link>) {
     return (

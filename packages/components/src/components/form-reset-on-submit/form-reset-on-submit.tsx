@@ -3,8 +3,10 @@
 import { useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
 
+import type { Form } from '../form/form'
+
 /**
- * Resets its `Form` once it's submitted successfully.
+ * Resets its {@linkcode Form} once it's submitted successfully.
  */
 export function FormResetOnSubmit() {
     const {

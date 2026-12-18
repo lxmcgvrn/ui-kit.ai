@@ -95,7 +95,7 @@ export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listb
 Select.displayName = 'Select'
 
 /**
- * The button that opens a `Select`, which shows the selected option.
+ * The button that opens a {@linkcode Select}, which shows the selected option.
  */
 export function SelectButton({
     isBorderless,

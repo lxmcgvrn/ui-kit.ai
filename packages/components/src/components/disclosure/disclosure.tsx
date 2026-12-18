@@ -36,7 +36,7 @@ export function Disclosure({ children, className, ...props }: RACDisclosureProps
 Disclosure.displayName = 'Disclosure'
 
 /**
- * A DisclosurePanel provides the content for a disclosure.
+ * A {@linkcode DisclosurePanel} provides the content for a disclosure.
  */
 export function DisclosurePanel({ children, className, ...props }: RACDisclosurePanelProps) {
     return (
@@ -56,7 +56,7 @@ export function DisclosurePanel({ children, className, ...props }: RACDisclosure
 DisclosurePanel.displayName = 'DisclosurePanel'
 
 /**
- * The button that expands and collapses a `Disclosure`, with a chevron that turns with it.
+ * The button that expands and collapses a {@linkcode Disclosure}, with a chevron that turns with it.
  */
 export function DisclosureButton({
     children,

@@ -44,7 +44,7 @@ export function SearchField({
 SearchField.displayName = 'SearchField'
 
 /**
- * A button that clears a `SearchField`.
+ * A button that clears a {@linkcode SearchField}.
  */
 export function SearchFieldClearButton(props: ComponentProps<typeof FieldButton>) {
     return (

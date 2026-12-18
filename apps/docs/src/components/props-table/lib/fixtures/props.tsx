@@ -9,6 +9,8 @@ interface TypesAndDefaultsProps {
     described?: string
     destructured?: Size
     fromPackage?: ComponentProps<'i'>
+    /** Like {@linkcode FunctionDeclaration}. */
+    linked?: string
     nullable?: null | string
     renamed?: number
     required: string

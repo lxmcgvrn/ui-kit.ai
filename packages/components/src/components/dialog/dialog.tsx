@@ -107,7 +107,7 @@ export function Dialog({
 Dialog.displayName = 'Dialog'
 
 /**
- * A button that closes its `Dialog`.
+ * A button that closes its {@linkcode Dialog}.
  */
 export function DialogCloseButton(
     props: Omit<ComponentProps<typeof Button>, 'aria-label' | 'name' | 'type' | 'variant'>
@@ -138,7 +138,7 @@ export function DialogCloseButton(
 DialogCloseButton.displayName = 'DialogCloseButton'
 
 /**
- * The scrollable content of a `Dialog`.
+ * The scrollable content of a {@linkcode Dialog}.
  */
 export function DialogContent({ ref, ...props }: HTMLProps<HTMLDivElement>) {
     return (
@@ -162,7 +162,7 @@ export function DialogContent({ ref, ...props }: HTMLProps<HTMLDivElement>) {
 DialogContent.displayName = 'DialogContent'
 
 /**
- * The bottom of a `Dialog`, below its content, usually for actions.
+ * The bottom of a {@linkcode Dialog}, below its content, usually for actions.
  */
 export function DialogFooter({ children, ...props }: HTMLProps<HTMLElement>) {
     return (
@@ -185,7 +185,7 @@ export function DialogFooter({ children, ...props }: HTMLProps<HTMLElement>) {
 DialogFooter.displayName = 'DialogFooter'
 
 /**
- * The top of a `Dialog`, which holds its title.
+ * The top of a {@linkcode Dialog}, which holds its title.
  */
 export function DialogHeader(props: HTMLProps<HTMLElement>) {
     return (
@@ -205,7 +205,7 @@ export function DialogHeader(props: HTMLProps<HTMLElement>) {
 DialogHeader.displayName = 'DialogHeader'
 
 /**
- * The heading of a `Dialog`, which names it for screen readers. Without one, give the `Dialog` an
+ * The heading of a {@linkcode Dialog}, which names it for screen readers. Without one, give the {@linkcode Dialog} an
  * `aria-label`.
  */
 export function DialogTitle({
@@ -226,7 +226,7 @@ export function DialogTitle({
 DialogTitle.displayName = 'DialogTitle'
 
 /**
- * A DialogTrigger opens a dialog when a trigger element is pressed.
+ * A {@linkcode DialogTrigger} opens a dialog when a trigger element is pressed.
  */
 export function DialogTrigger(props: RACDialogTriggerProps) {
     return <RACDialogTrigger {...props} />
@@ -234,7 +234,7 @@ export function DialogTrigger(props: RACDialogTriggerProps) {
 DialogTrigger.displayName = 'DialogTrigger'
 
 /**
- * The modal that holds a `Dialog`, which blocks the rest of the page.
+ * The modal that holds a {@linkcode Dialog}, which blocks the rest of the page.
  */
 export function DialogModal({ isDismissable = true, ...props }: RACModalOverlayProps) {
     return (
@@ -255,7 +255,7 @@ export function DialogModal({ isDismissable = true, ...props }: RACModalOverlayP
 DialogModal.displayName = 'DialogModal'
 
 /**
- * The overlay that dims the page behind a `DialogModal`.
+ * The overlay that dims the page behind a {@linkcode DialogModal}.
  */
 export function DialogModalOverlay({
     isDismissable = true,

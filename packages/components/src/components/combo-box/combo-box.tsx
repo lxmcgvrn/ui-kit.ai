@@ -17,7 +17,7 @@ import { OptionRenderer } from '../options/options'
 import { Popover } from '../popover/popover'
 
 /**
- * The button that opens a `ComboBox`'s list. The `ComboBox` sets its `onPress` and `isDisabled`.
+ * The button that opens a {@linkcode ComboBox}'s list. The {@linkcode ComboBox} sets its `onPress` and `isDisabled`.
  */
 export function ComboBoxButton(
     props: Omit<ComponentProps<typeof FieldButton>, 'children' | 'isDisabled' | 'onPress'>
@@ -31,7 +31,7 @@ export function ComboBoxButton(
 ComboBoxButton.displayName = 'ComboBoxButton'
 
 /**
- * A button that clears a `ComboBox`'s selection, shown only while something is selected.
+ * A button that clears a {@linkcode ComboBox}'s selection, shown only while something is selected.
  */
 export function ComboBoxClearButton(
     props: Omit<ComponentProps<typeof FieldButton>, 'children' | 'isDisabled' | 'onPress' | 'slot'>
@@ -70,7 +70,7 @@ export function ComboBoxClearButton(
 ComboBoxClearButton.displayName = 'ComboBoxClearButton'
 
 /**
- * The group that holds a `ComboBoxInput` and its buttons, which the list's width matches.
+ * The group that holds a {@linkcode ComboBoxInput} and its buttons, which the list's width matches.
  */
 export function ComboBoxFieldGroup(props: ComponentProps<typeof FieldGroup>) {
     return <FieldGroup {...props} />
@@ -78,7 +78,7 @@ export function ComboBoxFieldGroup(props: ComponentProps<typeof FieldGroup>) {
 ComboBoxFieldGroup.displayName = 'ComboBoxFieldGroup'
 
 /**
- * The input of a `ComboBox`, which opens its list when clicked.
+ * The input of a {@linkcode ComboBox}, which opens its list when clicked.
  */
 export const ComboBoxInput = ({
     ref,

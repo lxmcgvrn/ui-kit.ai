@@ -18,6 +18,8 @@ import type {
     OptionsSectionSchema,
     OptionType,
 } from '../../types/options'
+import type { ListBox } from '../list-box/list-box'
+import type { Menu } from '../menu/menu'
 
 type OptionsSectionProps<TType extends OptionType> = OptionsSectionSchema<TType> & {
     type: TType
@@ -47,7 +49,7 @@ const optionStyle = tv({
 })
 
 /**
- * Renders an option, or a section of options, in a `ListBox` or `Menu`.
+ * Renders an option, or a section of options, in a {@linkcode ListBox} or {@linkcode Menu}.
  */
 export function OptionRenderer<
     TType extends OptionType,

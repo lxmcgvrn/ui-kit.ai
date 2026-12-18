@@ -183,7 +183,7 @@ export function Button({
 Button.displayName = 'Button'
 
 /**
- * A link that looks like a `Button`.
+ * A link that looks like a {@linkcode Button}.
  */
 export const LinkButton = ({
     intent,

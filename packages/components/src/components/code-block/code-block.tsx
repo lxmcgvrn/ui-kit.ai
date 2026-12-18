@@ -3,11 +3,13 @@ import type { ComponentProps } from 'react'
 import { Highlighted } from '#highlighted'
 import { twMerge } from 'tailwind-merge'
 
+import type { Card } from '../card/card'
+
 // The empty text stops screen readers from reading the numbers out.
 const LINE_NUMBERS = "data-lines:before:content-[attr(data-lines)_/_'']"
 
 /**
- * Formatted code, with syntax highlighting by Shiki. It has no frame, so put it in a `Card` for
+ * Formatted code, with syntax highlighting by Shiki. It has no frame, so put it in a {@linkcode Card} for
  * one.
  */
 export function CodeBlock({

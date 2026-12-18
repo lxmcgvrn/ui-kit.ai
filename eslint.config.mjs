@@ -5,6 +5,7 @@ import jsPlugin from '@eslint/js'
 import eslintConfigPrettier from 'eslint-config-prettier'
 // import importPlugin from "eslint-plugin-import";
 // // @ts-expect-error - no .dts
+import jsdocPlugin from 'eslint-plugin-jsdoc'
 import perfectionistPlugin from 'eslint-plugin-perfectionist'
 // // @ts-expect-error - no .dts
 // import tailwindPlugin from 'eslint-plugin-tailwindcss'
@@ -321,6 +322,18 @@ const examples = {
     },
 }
 
+const jsdoc = {
+    files: ['packages/components/src/**'],
+    ignores: ['**/examples/**', '**/*.test.*'],
+    name: 'ui-kit/jsdoc',
+    plugins: { jsdoc: jsdocPlugin },
+    rules: {
+        // Counts a type that a comment links to, such as `{@linkcode Menu}`, as
+        // used, and reports links to names that don't exist.
+        'jsdoc/no-undefined-types': 'error',
+    },
+}
+
 export default [
     ignores,
     ...presets,
@@ -331,5 +344,6 @@ export default [
     tailwind,
     tests,
     components,
+    jsdoc,
     examples,
 ]

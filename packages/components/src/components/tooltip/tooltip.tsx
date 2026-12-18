@@ -95,7 +95,7 @@ export function Tooltip({ children, ...props }: TooltipProps) {
 Tooltip.displayName = 'Tooltip'
 
 /**
- * An info icon button that shows a `Tooltip`.
+ * An info icon button that shows a {@linkcode Tooltip}.
  */
 export function TooltipInfoButton({
     ref,
@@ -126,8 +126,8 @@ export function TooltipInfoButton({
 TooltipInfoButton.displayName = 'TooltipInfoButton'
 
 /**
- * TooltipTrigger wraps around a trigger element and a Tooltip. It handles opening and closing
- * the Tooltip when the user hovers over or focuses the trigger, and positioning the Tooltip
+ * {@linkcode TooltipTrigger} wraps around a trigger element and a {@linkcode Tooltip}. It handles opening and closing
+ * the {@linkcode Tooltip} when the user hovers over or focuses the trigger, and positioning the {@linkcode Tooltip}
  * relative to the trigger.
  */
 export function TooltipTrigger({ delay = 0, ...props }: RACTooltipTriggerProps) {
