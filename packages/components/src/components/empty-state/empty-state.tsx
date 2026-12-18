@@ -4,6 +4,7 @@ import { InfoIcon } from 'lucide-react'
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
+import type { ActionNodes } from '../../types/action-nodes'
 import type { SlotNode } from '../../types/slotted-node'
 
 import { renderSlot } from '../../types/slotted-node'
@@ -19,20 +20,11 @@ const actionsStyle = tv({
     },
 })
 
-/**
- * A placeholder for where there's no data, such as a search with no results.
- */
-export function EmptyState({
-    actions,
-    body,
-    className,
-    icon = <InfoIcon />,
-    title,
-}: {
+export interface EmptyStateProps {
     /**
      * Up to two actions, such as buttons, shown below the text.
      */
-    actions?: [ReactNode, ReactNode?]
+    actions?: ActionNodes
     /**
      * More detail, shown below the title.
      */
@@ -49,7 +41,18 @@ export function EmptyState({
      * The heading, shown as an `h2`.
      */
     title: string
-}) {
+}
+
+/**
+ * A placeholder for where there's no data, such as a search with no results.
+ */
+export function EmptyState({
+    actions,
+    body,
+    className,
+    icon = <InfoIcon />,
+    title,
+}: EmptyStateProps) {
     return (
         <div
             className={twMerge(

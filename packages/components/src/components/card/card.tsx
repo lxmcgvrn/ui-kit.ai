@@ -1,14 +1,16 @@
-import type { ComponentProps, HTMLProps } from 'react'
+import type { HTMLProps } from 'react'
 
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
-import { Heading } from '../heading/heading'
+import { Heading, type HeadingProps } from '../heading/heading'
+
+export interface CardProps extends HTMLProps<HTMLElement> {}
 
 /**
  * A container that groups related content.
  */
-export function Card(props: HTMLProps<HTMLElement>) {
+export function Card(props: CardProps) {
     return (
         <section
             {...props}
@@ -34,20 +36,18 @@ const cardHeaderStyles = tv({
     },
 })
 
-/**
- * The top of a {@linkcode Card}, which holds its title and any actions.
- */
-export function CardHeader({
-    className,
-    variant,
-    ...props
-}: HTMLProps<HTMLElement> & {
+export interface CardHeaderProps extends HTMLProps<HTMLElement> {
     /**
      * The header's style. `bordered` is more compact, with a line below it.
      * @default 'default'
      */
     variant?: 'bordered' | 'default'
-}) {
+}
+
+/**
+ * The top of a {@linkcode Card}, which holds its title and any actions.
+ */
+export function CardHeader({ className, variant, ...props }: CardHeaderProps) {
     return (
         <header
             {...props}
@@ -58,13 +58,12 @@ export function CardHeader({
 }
 CardHeader.displayName = 'CardHeader'
 
+export interface CardTitleProps extends Omit<HeadingProps, 'level' | 'slot'> {}
+
 /**
  * The heading of a {@linkcode Card}.
  */
-export function CardTitle({
-    children,
-    ...props
-}: Omit<ComponentProps<typeof Heading>, 'level' | 'slot'>) {
+export function CardTitle({ children, ...props }: CardTitleProps) {
     return (
         <Heading
             {...props}
@@ -78,10 +77,12 @@ export function CardTitle({
 }
 CardTitle.displayName = 'CardTitle'
 
+export interface CardBodyProps extends HTMLProps<HTMLDivElement> {}
+
 /**
  * The main content of a {@linkcode Card}.
  */
-export function CardBody(props: HTMLProps<HTMLDivElement>) {
+export function CardBody(props: CardBodyProps) {
     return (
         <div
             {...props}
@@ -91,10 +92,12 @@ export function CardBody(props: HTMLProps<HTMLDivElement>) {
 }
 CardBody.displayName = 'CardBody'
 
+export interface CardFooterProps extends HTMLProps<HTMLElement> {}
+
 /**
  * The bottom of a {@linkcode Card}, which holds actions or more information.
  */
-export function CardFooter(props: HTMLProps<HTMLElement>) {
+export function CardFooter(props: CardFooterProps) {
     return (
         <footer
             {...props}

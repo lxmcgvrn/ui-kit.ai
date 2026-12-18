@@ -10,10 +10,12 @@ const colorSwatchStyles = tv({
     base: ['inline-block', 'size-8', 'rounded', 'border-default border', 'shadow-sm'],
 })
 
+export interface ColorSwatchProps extends RACColorSwatchProps {}
+
 /**
  * A {@linkcode ColorSwatch} displays a preview of a selected color.
  */
-export function ColorSwatch(props: RACColorSwatchProps) {
+export function ColorSwatch(props: ColorSwatchProps) {
     return (
         <RACColorSwatch
             {...props}

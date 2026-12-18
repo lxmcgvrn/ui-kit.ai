@@ -8,10 +8,13 @@ import type { OptionsSchema } from '../../types/options'
 
 import { OptionRenderer } from '../options/options'
 
-type ListBoxProps<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>> = Omit<
-    AriaListBoxProps<T>,
-    'children' | 'layout' | 'orientation'
->
+export interface ListBoxProps<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>
+    extends Omit<AriaListBoxProps<T>, 'children' | 'layout' | 'orientation'> {
+    /**
+     * Whether to show a checkmark next to the selected options.
+     */
+    showCheckmarkOnSelected?: boolean
+}
 
 /**
  * A listbox displays a list of options and allows a user to select one or more of them.
@@ -19,12 +22,7 @@ type ListBoxProps<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>
 export function ListBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
     showCheckmarkOnSelected = true,
     ...props
-}: ListBoxProps<T> & {
-    /**
-     * Whether to show a checkmark next to the selected options.
-     */
-    showCheckmarkOnSelected?: boolean
-}) {
+}: ListBoxProps<T>) {
     return (
         <AriaListBox
             {...props}

@@ -2,10 +2,12 @@ import type { HTMLProps } from 'react'
 
 import { twMerge } from 'tailwind-merge'
 
+export interface SkeletonProps extends HTMLProps<HTMLDivElement> {}
+
 /**
  * An animated placeholder for content that's loading.
  */
-export function Skeleton(props: HTMLProps<HTMLDivElement>) {
+export function Skeleton(props: SkeletonProps) {
     return (
         <div
             {...props}

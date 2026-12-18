@@ -10,37 +10,38 @@ import { tv } from 'tailwind-variants'
 import { Description } from '../description/description'
 import { Label } from '../label/label'
 
-type CheckboxProps = Omit<AriaCheckboxProps, 'children'> &
-    (
-        | {
-              /**
-               * More detail, shown below the label.
-               */
-              description?: string
-              /**
-               * The text shown next to the checkbox.
-               */
-              label: string
-              /**
-               * Which side of the checkbox the label is on.
-               */
-              textPosition?: 'left' | 'right'
-          }
-        | {
-              /**
-               * More detail, shown below the label.
-               */
-              description?: string
-              /**
-               * The text shown next to the checkbox.
-               */
-              label?: never
-              /**
-               * Which side of the checkbox the label is on.
-               */
-              textPosition?: never
-          }
-    )
+// A union, as only a checkbox with a label can place its text.
+export type CheckboxProps = LabelledCheckboxProps | UnlabelledCheckboxProps
+
+export interface LabelledCheckboxProps extends Omit<AriaCheckboxProps, 'children'> {
+    /**
+     * More detail, shown below the label.
+     */
+    description?: string
+    /**
+     * The text shown next to the checkbox.
+     */
+    label: string
+    /**
+     * Which side of the checkbox the label is on.
+     */
+    textPosition?: 'left' | 'right'
+}
+
+export interface UnlabelledCheckboxProps extends Omit<AriaCheckboxProps, 'children'> {
+    /**
+     * More detail, shown below the label.
+     */
+    description?: never
+    /**
+     * The text shown next to the checkbox.
+     */
+    label?: never
+    /**
+     * Which side of the checkbox the label is on.
+     */
+    textPosition?: never
+}
 
 const checkboxContainerStyles = tv({
     base: [

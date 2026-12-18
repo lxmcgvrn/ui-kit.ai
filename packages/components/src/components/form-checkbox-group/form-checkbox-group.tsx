@@ -1,18 +1,18 @@
 'use client'
 
-import type { ComponentProps } from 'react'
-
 import { useController, useFormContext } from 'react-hook-form'
 
 import type { Form } from '../form/form'
 
-import { CheckboxGroup } from '../checkbox-group/checkbox-group'
+import { CheckboxGroup, type CheckboxGroupProps } from '../checkbox-group/checkbox-group'
 import { FieldError } from '../field-error/field-error'
+
+export interface FormCheckboxGroupProps extends CheckboxGroupProps {}
 
 /**
  * A {@linkcode CheckboxGroup} connected to its {@linkcode Form} with `react-hook-form`.
  */
-export function FormCheckboxGroup({ children, ...props }: ComponentProps<typeof CheckboxGroup>) {
+export function FormCheckboxGroup({ children, ...props }: FormCheckboxGroupProps) {
     if (props.name == null) throw new Error('FormCheckboxGroup requires a name prop')
 
     const { control } = useFormContext()

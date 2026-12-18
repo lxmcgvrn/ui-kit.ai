@@ -2,7 +2,7 @@ import type { OptionsSchema } from '@ui-kit.ai/components'
 
 import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from 'lucide-react'
 
-type Options = {
+interface Options {
     withIcon?: boolean
     withSections?: boolean
 }

@@ -1,6 +1,11 @@
 'use client'
 
-import type { TabListProps, TabPanelProps, TabProps, TabsProps } from 'react-aria-components'
+import type {
+    TabListProps as RACTabListProps,
+    TabPanelProps as RACTabPanelProps,
+    TabProps as RACTabProps,
+    TabsProps as RACTabsProps,
+} from 'react-aria-components'
 
 import {
     composeRenderProps,
@@ -11,6 +16,8 @@ import {
 } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
+
+export interface TabsProps extends RACTabsProps {}
 
 /**
  * {@linkcode Tabs} organize content into multiple sections and allow users to navigate between them.
@@ -43,6 +50,8 @@ const tabListStyles = tv({
         },
     },
 })
+
+export interface TabListProps<T extends object> extends RACTabListProps<T> {}
 
 /**
  * A {@linkcode TabList} is used within {@linkcode Tabs} to group tabs that a user can switch between.
@@ -91,6 +100,8 @@ const tabStyles = tv({
     ],
 })
 
+export interface TabProps extends RACTabProps {}
+
 /**
  * A {@linkcode Tab} provides a title for an individual item within a {@linkcode TabList}.
  */
@@ -108,6 +119,8 @@ export function Tab(props: TabProps) {
     )
 }
 Tab.displayName = 'Tab'
+
+export interface TabPanelProps extends RACTabPanelProps {}
 
 /**
  * A {@linkcode TabPanel} provides the content for a tab.

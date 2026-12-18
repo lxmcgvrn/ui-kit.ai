@@ -7,7 +7,7 @@ import type { Intent } from '../../types/intent'
 import { renderSlot, Slot, type SlotNode } from '../../types/slotted-node'
 import { tagVariants } from './tag-variants'
 
-export type TagProps = {
+export interface TagCommonProps {
     /**
      * The [intent](https://ui-kit.ai/docs/getting-started/theme#intent-api) to express, which restyles the element in its semantic color.
      */
@@ -28,13 +28,20 @@ export type TagProps = {
     /**
      * The tag's visual style.
      */
-    variant?: Variant
+    variant?: TagVariant
+}
+
+export interface TagProps extends HTMLProps<HTMLDivElement>, TagCommonProps {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLDivElement>
 }
 
 /**
  * A tag's visual style.
  */
-type Variant = 'default' | 'solid'
+export type TagVariant = 'default' | 'solid'
 
 /**
  * A short piece of information, such as a status or category, often in a group of tags.
@@ -49,13 +56,7 @@ export function Tag({
     slotRight,
     variant,
     ...props
-}: HTMLProps<HTMLDivElement> &
-    TagProps & {
-        /**
-         * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
-         */
-        ref?: ForwardedRef<HTMLDivElement>
-    }) {
+}: TagProps) {
     return (
         <div
             {...props}

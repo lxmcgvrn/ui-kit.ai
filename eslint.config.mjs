@@ -84,6 +84,11 @@ const typescript = {
         ],
         '@typescript-eslint/no-confusing-non-null-assertion': 'error',
         '@typescript-eslint/no-deprecated': 'error',
+        // Allows `interface CardProps extends HTMLProps<HTMLElement> {}`, to name it.
+        '@typescript-eslint/no-empty-object-type': [
+            'error',
+            { allowInterfaces: 'with-single-extends' },
+        ],
         '@typescript-eslint/no-explicit-any': 'error',
         '@typescript-eslint/no-misused-promises': 'error',
         '@typescript-eslint/no-non-null-assertion': 'error',

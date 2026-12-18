@@ -1,6 +1,10 @@
 'use client'
 
-import type { BreadcrumbProps, BreadcrumbsProps, LinkProps } from 'react-aria-components'
+import type {
+    LinkProps,
+    BreadcrumbProps as RACBreadcrumbProps,
+    BreadcrumbsProps as RACBreadcrumbsProps,
+} from 'react-aria-components'
 
 import { ChevronRightIcon } from 'lucide-react'
 import {
@@ -10,10 +14,20 @@ import {
 } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
+// Its children are the link's, and its style goes to both the item and the link.
+export interface BreadcrumbProps
+    extends Omit<RACBreadcrumbProps, 'children' | 'style'>,
+        Omit<LinkProps, 'className' | 'style'> {
+    /**
+     * The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state.
+     */
+    style?: LinkProps['style'] & RACBreadcrumbProps['style']
+}
+
 /**
  * A {@linkcode Breadcrumb} represents an individual item in a {@linkcode Breadcrumbs} list.
  */
-export function Breadcrumb(props: BreadcrumbProps & Omit<LinkProps, 'className'>) {
+export function Breadcrumb(props: BreadcrumbProps) {
     return (
         <AriaBreadcrumb
             {...props}
@@ -39,6 +53,8 @@ export function Breadcrumb(props: BreadcrumbProps & Omit<LinkProps, 'className'>
     )
 }
 Breadcrumb.displayName = 'Breadcrumb'
+
+export interface BreadcrumbsProps<T extends object> extends RACBreadcrumbsProps<T> {}
 
 /**
  * {@linkcode Breadcrumbs} display a hierarchy of links to the current page or resource in an application.

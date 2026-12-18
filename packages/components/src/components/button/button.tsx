@@ -61,15 +61,11 @@ const buttonStyle = tv({
     },
 })
 
-type ButtonCommonProps = {
+interface ButtonCommonProps {
     /**
      * The [intent](https://ui-kit.ai/docs/getting-started/theme#intent-api) to express, which restyles the element in its semantic color.
      */
     intent?: Intent
-    /**
-     * Has no effect. For a destructive action, use an `intent` of `'error'`.
-     */
-    isDestructive?: boolean
     /**
      * Whether the button is a square that holds only an icon. Give it an `aria-label`, as it has no
      * text to name it.
@@ -89,8 +85,6 @@ type ButtonCommonProps = {
      */
     variant?: 'primary' | 'secondary' | 'tertiary'
 }
-
-type ButtonProps = ButtonCommonProps & RACButtonProps
 
 const ButtonLoadingState = ({
     children,
@@ -116,20 +110,18 @@ const ButtonLoadingState = ({
     )
 ButtonLoadingState.displayName = 'ButtonLoadingState'
 
-type LinkButtonProps = ButtonCommonProps &
-    RACLinkProps & {
-        /**
-         * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
-         */
-        ref?: ForwardedRef<HTMLAnchorElement>
-    }
+export interface ButtonProps extends ButtonCommonProps, RACButtonProps {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLButtonElement>
+}
 
 /**
  * A button allows a user to perform an action, with mouse, touch, and keyboard interactions.
  */
 export function Button({
     intent,
-    isDestructive,
     isIcon = false,
     isPending,
     ref,
@@ -137,12 +129,7 @@ export function Button({
     slotRight,
     variant = 'primary',
     ...props
-}: ButtonProps & {
-    /**
-     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
-     */
-    ref?: ForwardedRef<HTMLButtonElement>
-}) {
+}: ButtonProps) {
     return (
         <RACButton
             {...props}
@@ -181,6 +168,13 @@ export function Button({
     )
 }
 Button.displayName = 'Button'
+
+export interface LinkButtonProps extends ButtonCommonProps, RACLinkProps {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLAnchorElement>
+}
 
 /**
  * A link that looks like a {@linkcode Button}.

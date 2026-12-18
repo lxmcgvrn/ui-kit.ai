@@ -16,19 +16,17 @@ import { FieldButton } from '../field-button/field-button'
 import { Input } from '../input/input'
 import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
 
-/**
- * A text field allows a user to enter a plain text value with a keyboard.
- */
-export function TextField({
-    children = <Input />,
-    ref,
-    ...props
-}: AriaTextFieldProps & {
+export interface TextFieldProps extends AriaTextFieldProps {
     /**
      * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
      */
     ref?: ForwardedRef<HTMLDivElement>
-}) {
+}
+
+/**
+ * A text field allows a user to enter a plain text value with a keyboard.
+ */
+export function TextField({ children = <Input />, ref, ...props }: TextFieldProps) {
     const [value, setValue] = useState<AriaTextFieldProps['value']>(
         props.value ?? props.defaultValue ?? ''
     )
@@ -105,10 +103,12 @@ export function TextField({
 }
 TextField.displayName = 'TextField'
 
+export interface TextFieldClearButtonProps extends ComponentProps<typeof FieldButton> {}
+
 /**
  * A button that clears a {@linkcode TextField}.
  */
-export function TextFieldClearButton(props: ComponentProps<typeof FieldButton>) {
+export function TextFieldClearButton(props: TextFieldClearButtonProps) {
     return (
         <TooltipTrigger delay={0}>
             <FieldButton
@@ -133,10 +133,12 @@ export function TextFieldClearButton(props: ComponentProps<typeof FieldButton>) 
 }
 TextFieldClearButton.displayName = 'TextFieldClearButton'
 
+export interface TextFieldCopyButtonProps extends ComponentProps<typeof FieldButton> {}
+
 /**
  * A button that copies a {@linkcode TextField}'s value.
  */
-export function TextFieldCopyButton(props: ComponentProps<typeof FieldButton>) {
+export function TextFieldCopyButton(props: TextFieldCopyButtonProps) {
     return (
         <TooltipTrigger delay={0}>
             <FieldButton
@@ -152,10 +154,12 @@ export function TextFieldCopyButton(props: ComponentProps<typeof FieldButton>) {
 }
 TextFieldCopyButton.displayName = 'TextFieldCopyButton'
 
+export interface TextFieldVisibilityButtonProps extends ComponentProps<typeof FieldButton> {}
+
 /**
  * A button that shows or hides a {@linkcode TextField}'s value, such as a password.
  */
-export function TextFieldVisibilityButton(props: ComponentProps<typeof FieldButton>) {
+export function TextFieldVisibilityButton(props: TextFieldVisibilityButtonProps) {
     const context = useSlottedContext(FieldButtonContext, 'visibility')
 
     return (

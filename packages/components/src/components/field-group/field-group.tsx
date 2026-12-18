@@ -13,14 +13,7 @@ const fieldGroupStyles = tv({
     extend: fieldVariants,
 })
 
-/**
- * A field made of several controls, such as an input and its buttons, styled as one.
- */
-export function FieldGroup({
-    isBorderless,
-    ref,
-    ...props
-}: RACGroupProps & {
+export interface FieldGroupProps extends RACGroupProps {
     /**
      * Whether to hide the field's border, such as when it sits inside another bordered element.
      */
@@ -29,7 +22,12 @@ export function FieldGroup({
      * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
      */
     ref?: ForwardedRef<HTMLDivElement>
-}) {
+}
+
+/**
+ * A field made of several controls, such as an input and its buttons, styled as one.
+ */
+export function FieldGroup({ isBorderless, ref, ...props }: FieldGroupProps) {
     return (
         <RACGroup
             {...props}

@@ -6,11 +6,18 @@ import type { LinkProps as RACLinkProps } from 'react-aria-components'
 import { Link as RACLink } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
-import type { TagProps } from './tag'
+import type { TagCommonProps } from './tag'
 import type { Tag } from './tag'
 
 import { renderSlot, Slot } from '../../types/slotted-node'
 import { tagVariants } from './tag-variants'
+
+export interface TagLinkProps extends RACLinkProps, TagCommonProps {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLAnchorElement>
+}
 
 /**
  * A {@linkcode Tag} that's a link.
@@ -25,13 +32,7 @@ export const TagLink = ({
     slotRight,
     variant,
     ...props
-}: RACLinkProps &
-    TagProps & {
-        /**
-         * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
-         */
-        ref?: ForwardedRef<HTMLAnchorElement>
-    }) => {
+}: TagLinkProps) => {
     return (
         <RACLink
             {...props}

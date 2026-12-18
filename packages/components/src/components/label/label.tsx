@@ -1,9 +1,16 @@
 'use client'
 
-import type { LabelProps } from 'react-aria-components'
+import type { LabelProps as RACLabelProps } from 'react-aria-components'
 
 import { Label as RACLabel } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
+
+export interface LabelProps extends RACLabelProps {
+    /**
+     * The HTML element to render.
+     */
+    elementType?: string
+}
 
 /**
  * A field's label, which names it for screen readers.

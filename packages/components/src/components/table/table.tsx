@@ -6,8 +6,8 @@ import type {
     TableBodyProps as AriaTableBodyProps,
     TableHeaderProps as AriaTableHeaderProps,
     TableProps as AriaTableProps,
-    CellProps,
-    ResizableTableContainerProps,
+    CellProps as RACCellProps,
+    ResizableTableContainerProps as RACResizableTableContainerProps,
     SortDirection,
 } from 'react-aria-components'
 
@@ -128,16 +128,7 @@ const cellSkeletonStyles = tv({
 //     extend: focusRing,
 // })
 
-/**
- * A cell within a table row.
- */
-export function Cell({
-    alignment,
-    children,
-    className,
-    showSkeleton,
-    ...props
-}: CellProps & {
+export interface CellProps extends RACCellProps {
     /**
      * How the content is aligned horizontally.
      */
@@ -146,7 +137,12 @@ export function Cell({
      * Whether to show a loading placeholder in place of the content.
      */
     showSkeleton?: boolean
-}) {
+}
+
+/**
+ * A cell within a table row.
+ */
+export function Cell({ alignment, children, className, showSkeleton, ...props }: CellProps) {
     return (
         <AriaCell
             {...props}
@@ -174,21 +170,17 @@ export function Cell({
 }
 Cell.displayName = 'Cell'
 
-/**
- * A column within a {@linkcode Table}.
- */
-export function Column({
-    alignment,
-    children,
-    className,
-    textValue,
-    ...props
-}: AriaColumnProps & {
+export interface ColumnProps extends AriaColumnProps {
     /**
      * How the content is aligned horizontally.
      */
     alignment?: 'center' | 'end' | 'start'
-}) {
+}
+
+/**
+ * A column within a {@linkcode Table}.
+ */
+export function Column({ alignment, children, className, textValue, ...props }: ColumnProps) {
     return (
         <AriaColumn
             {...props}
@@ -246,6 +238,8 @@ function ColumnSortControl({ sortDirection }: { sortDirection: SortDirection | u
 }
 ColumnSortControl.displayName = 'ColumnSortControl'
 
+export interface ResizableTableContainerProps extends RACResizableTableContainerProps {}
+
 /**
  * Holds a {@linkcode Table} whose columns people can resize.
  */
@@ -264,6 +258,8 @@ export function ResizableTableContainer(props: ResizableTableContainerProps) {
 }
 ResizableTableContainer.displayName = 'ResizableTableContainer'
 
+export interface RowProps<TColumn extends object> extends AriaRowProps<TColumn> {}
+
 /**
  * A row within a {@linkcode Table}.
  */
@@ -273,7 +269,7 @@ export function Row<TColumn extends object>({
     columns,
     id,
     ...props
-}: AriaRowProps<TColumn>) {
+}: RowProps<TColumn>) {
     const { allowsDragging, selectionBehavior } = useTableOptions()
 
     return (
@@ -307,20 +303,18 @@ export function Row<TColumn extends object>({
 }
 Row.displayName = 'Row'
 
-/**
- * A table displays data in rows and columns and enables a user to navigate its contents via directional navigation keys,
- * and optionally supports row selection and sorting.
- */
-export function Table({
-    className,
-    isCompact,
-    ...props
-}: AriaTableProps & {
+export interface TableProps extends AriaTableProps {
     /**
      * Whether to remove the padding before the first column and after the last, to line the table up with the content around it.
      */
     isCompact?: boolean
-}) {
+}
+
+/**
+ * A table displays data in rows and columns and enables a user to navigate its contents via directional navigation keys,
+ * and optionally supports row selection and sorting.
+ */
+export function Table({ className, isCompact, ...props }: TableProps) {
     return (
         <AriaTable
             {...props}
@@ -336,18 +330,22 @@ export function Table({
 }
 Table.displayName = 'Table'
 
+export interface TableBodyProps<T extends object> extends AriaTableBodyProps<T> {}
+
 /**
  * The body of a {@linkcode Table}, containing the table rows.
  */
-export function TableBody<T extends object>(props: AriaTableBodyProps<T>) {
+export function TableBody<T extends object>(props: TableBodyProps<T>) {
     return <RACTableBody<T> {...props} />
 }
 TableBody.displayName = 'TableBody'
 
+export interface TableHeaderProps<TColumn extends object> extends AriaTableHeaderProps<TColumn> {}
+
 /**
  * A header within a {@linkcode Table}, containing the table columns.
  */
-export function TableHeader<TColumn extends object>({ ...props }: AriaTableHeaderProps<TColumn>) {
+export function TableHeader<TColumn extends object>({ ...props }: TableHeaderProps<TColumn>) {
     const { allowsDragging, selectionBehavior, selectionMode } = useTableOptions()
 
     return (

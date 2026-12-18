@@ -5,11 +5,13 @@ import type { ComponentProps } from 'react'
 import { Link as AriaLink } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
+export interface LinkProps extends ComponentProps<typeof AriaLink> {}
+
 /**
  * A link allows a user to navigate to another page or resource within a web page
  * or application.
  */
-export function Link(props: ComponentProps<typeof AriaLink>) {
+export function Link(props: LinkProps) {
     return (
         <AriaLink
             {...props}

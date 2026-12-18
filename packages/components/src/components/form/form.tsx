@@ -6,16 +6,7 @@ import type { FieldValues, SubmitErrorHandler, SubmitHandler, UseFormProps } fro
 import { FormProvider, useForm } from 'react-hook-form'
 import { twMerge } from 'tailwind-merge'
 
-/**
- * A form, whose fields `react-hook-form` validates.
- */
-export function Form<TFieldValues extends FieldValues = FieldValues>({
-    children,
-    className,
-    onError,
-    onSubmit,
-    options,
-}: {
+export interface FormProps<TFieldValues extends FieldValues = FieldValues> {
     /**
      * The fields and submit button, which can use the form's `react-hook-form` context.
      */
@@ -42,7 +33,18 @@ export function Form<TFieldValues extends FieldValues = FieldValues>({
      * Options for `react-hook-form`'s [`useForm`](https://react-hook-form.com/docs/useform).
      */
     options?: UseFormProps<TFieldValues>
-}) {
+}
+
+/**
+ * A form, whose fields `react-hook-form` validates.
+ */
+export function Form<TFieldValues extends FieldValues = FieldValues>({
+    children,
+    className,
+    onError,
+    onSubmit,
+    options,
+}: FormProps<TFieldValues>) {
     const formMethods = useForm<TFieldValues>(options)
 
     return (

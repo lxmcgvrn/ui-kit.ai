@@ -131,14 +131,7 @@ const COMPONENTS = {
     ),
 } satisfies ReactMarkdownComponents
 
-/**
- * Markdown, including GitHub's extensions, in the library's styles.
- */
-export function Markdown({
-    children,
-    className,
-    options,
-}: {
+export interface MarkdownProps {
     /**
      * The Markdown to render.
      */
@@ -151,7 +144,12 @@ export function Markdown({
      * Options for [`react-markdown`](https://github.com/remarkjs/react-markdown#options).
      */
     options?: ReactMarkdownOptions
-}) {
+}
+
+/**
+ * Markdown, including GitHub's extensions, in the library's styles.
+ */
+export function Markdown({ children, className, options }: MarkdownProps) {
     return (
         <div className={className}>
             <ReactMarkdown

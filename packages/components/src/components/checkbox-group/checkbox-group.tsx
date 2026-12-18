@@ -6,18 +6,17 @@ import { type ForwardedRef } from 'react'
 import { CheckboxGroup as AriaCheckboxGroup } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
-/**
- * A checkbox group allows a user to select multiple items from a list of options.
- */
-export const CheckboxGroup = ({
-    ref,
-    ...props
-}: AriaCheckboxGroupProps & {
+export interface CheckboxGroupProps extends AriaCheckboxGroupProps {
     /**
      * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
      */
     ref?: ForwardedRef<HTMLDivElement>
-}) => {
+}
+
+/**
+ * A checkbox group allows a user to select multiple items from a list of options.
+ */
+export const CheckboxGroup = ({ ref, ...props }: CheckboxGroupProps) => {
     return (
         <AriaCheckboxGroup
             {...props}

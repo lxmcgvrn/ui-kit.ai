@@ -8,7 +8,7 @@ import { Markdown } from '../markdown/markdown'
 /**
  * Who sent a chat message: `us`, or `them`.
  */
-type ChatOrigin = 'them' | 'us'
+export type ChatOrigin = 'them' | 'us'
 
 const messageBubbleStyles = tv({
     base: ['text-hi-contrast relative px-3 py-2 md:max-w-4/5'],
@@ -20,13 +20,7 @@ const messageBubbleStyles = tv({
     },
 })
 
-/**
- * A list of chat messages.
- */
-export function Chat({
-    children,
-    className,
-}: {
+export interface ChatProps {
     /**
      * The messages, as {@linkcode ChatMessage} elements.
      */
@@ -35,22 +29,19 @@ export function Chat({
      * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
      */
     className?: string
-}) {
+}
+
+/**
+ * A list of chat messages.
+ */
+export function Chat({ children, className }: ChatProps) {
     return (
         <section className={twMerge('flex w-full flex-col gap-4', className)}>{children}</section>
     )
 }
 Chat.displayName = 'Chat'
 
-/**
- * One message in a {@linkcode Chat}.
- */
-export function ChatMessage({
-    className,
-    content,
-    id,
-    origin,
-}: {
+export interface ChatMessageProps {
     /**
      * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
      */
@@ -67,7 +58,12 @@ export function ChatMessage({
      * Who sent the message. Messages from `us` are shown on the right, in a bubble.
      */
     origin: ChatOrigin
-}) {
+}
+
+/**
+ * One message in a {@linkcode Chat}.
+ */
+export function ChatMessage({ className, content, id, origin }: ChatMessageProps) {
     return (
         <section
             aria-labelledby={id}

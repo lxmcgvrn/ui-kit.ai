@@ -84,7 +84,7 @@ export interface OptionsSectionSchema<
     /**
      * Only for options.
      */
-    icon?: ReactNode
+    icon?: never
     /**
      * The section's unique id.
      */

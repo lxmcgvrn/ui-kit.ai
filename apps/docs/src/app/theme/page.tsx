@@ -30,7 +30,7 @@ import { Sidebar } from '../../components/sidebar'
 import { hrefs } from '../../lib/hrefs'
 import { Demo } from './components/demo'
 
-type Palette = {
+interface Palette {
     accent: string
     error: string
     success: string

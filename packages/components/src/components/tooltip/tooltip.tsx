@@ -6,7 +6,7 @@ import type {
 } from 'react-aria-components'
 
 import { Info as InfoIcon } from 'lucide-react'
-import { type ComponentProps, type ForwardedRef } from 'react'
+import { type ComponentProps, type ForwardedRef, type ReactNode } from 'react'
 import {
     composeRenderProps,
     OverlayArrow,
@@ -17,13 +17,6 @@ import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
 import { Button } from '../button/button'
-
-interface TooltipProps extends Omit<RACTooltipProps, 'children'> {
-    /**
-     * The tooltip's content.
-     */
-    children: React.ReactNode
-}
 
 const tooltipStyles = tv({
     base: [
@@ -60,6 +53,13 @@ const tooltipStyles = tv({
     ],
 })
 
+export interface TooltipProps extends Omit<RACTooltipProps, 'children'> {
+    /**
+     * The tooltip's content.
+     */
+    children: React.ReactNode
+}
+
 /**
  * A tooltip displays a description of an element on hover or focus.
  */
@@ -94,18 +94,18 @@ export function Tooltip({ children, ...props }: TooltipProps) {
 }
 Tooltip.displayName = 'Tooltip'
 
-/**
- * An info icon button that shows a {@linkcode Tooltip}.
- */
-export function TooltipInfoButton({
-    ref,
-    ...props
-}: Omit<ComponentProps<typeof Button>, 'children' | 'isIcon' | 'variant'> & {
+export interface TooltipInfoButtonProps
+    extends Omit<ComponentProps<typeof Button>, 'children' | 'isIcon' | 'variant'> {
     /**
      * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
      */
     ref?: ForwardedRef<HTMLButtonElement>
-}) {
+}
+
+/**
+ * An info icon button that shows a {@linkcode Tooltip}.
+ */
+export function TooltipInfoButton({ ref, ...props }: TooltipInfoButtonProps) {
     return (
         <Button
             {...props}
@@ -125,12 +125,19 @@ export function TooltipInfoButton({
 }
 TooltipInfoButton.displayName = 'TooltipInfoButton'
 
+export interface TooltipTriggerProps extends RACTooltipTriggerProps {
+    /**
+     * The element that shows the tooltip, and the tooltip.
+     */
+    children: ReactNode
+}
+
 /**
  * {@linkcode TooltipTrigger} wraps around a trigger element and a {@linkcode Tooltip}. It handles opening and closing
  * the {@linkcode Tooltip} when the user hovers over or focuses the trigger, and positioning the {@linkcode Tooltip}
  * relative to the trigger.
  */
-export function TooltipTrigger({ delay = 0, ...props }: RACTooltipTriggerProps) {
+export function TooltipTrigger({ delay = 0, ...props }: TooltipTriggerProps) {
     return (
         <RACTooltipTrigger
             {...props}
