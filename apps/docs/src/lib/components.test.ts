@@ -5,31 +5,26 @@ import { describe, expect, test } from 'vitest'
 
 import { createComponentReader } from './components'
 
-// The real pages, as tests don't run from the docs' folder.
-const PAGES = path.join(import.meta.dirname, '../app/docs/components')
-const getComponent = createComponentReader('@ui-kit.ai/components', PAGES)
+// Pages for some of the fixture library's components, a folder each.
+const PAGES = path.join(import.meta.dirname, 'fixtures/pages')
 const getFixture = createComponentReader('./fixtures/components', PAGES)
 const getFixtureProps = (name: string) => getFixture(name).props
+const getLibraryComponent = createComponentReader('./fixtures/library', PAGES)
 
-describe('descriptions', () => {
-    test('reads a comment as Markdown on one line', () => {
-        expect(getFixture('Described').description).toBe(
-            '`Described` has a comment over two lines.'
+describe('links', () => {
+    // `List` and `Item` share a page, `Card` has its own, and `Unpaged` has none.
+    test("link each component a comment names to its page, unless it's this one or there's none", () => {
+        expect(getLibraryComponent('List').description).toBe(
+            '`List` shows `Item`s in a [`Card`](/docs/components/card), after an `Unpaged`.'
         )
     })
 
-    test('links each component a comment names to its page', () => {
-        expect(getComponent('CodeBlock').description).toContain('[`Card`](/docs/components/card)')
-    })
-
-    test("leaves a component as code on its own page, or when it hasn't one", () => {
-        const children = getComponent('Chat').props.find(({ name }) => name === 'children')
-
-        expect(children?.description).toContain('`ChatMessage`')
-        expect(children?.description).not.toContain('](')
-        expect(getFixtureProps('TypesAndDefaults')).toContainEqual(
-            expect.objectContaining({ description: 'Like `FunctionDeclaration`.' })
-        )
+    test("are the same in a prop's comment", () => {
+        expect(getLibraryComponent('List').props).toEqual([
+            expect.objectContaining({
+                description: 'The `Item`s, in a [`Card`](/docs/components/card).',
+            }),
+        ])
     })
 })
 
@@ -118,6 +113,7 @@ test('reads a file again after an edit', () => {
 
 test("includes React Aria's props and types in the library's components", () => {
     const type: unknown = expect.stringContaining('ButtonRenderProps')
+    const getComponent = createComponentReader('@ui-kit.ai/components', PAGES)
 
     expect(getComponent('Button').props).toContainEqual(
         expect.objectContaining({ name: 'children', type })

@@ -23,7 +23,7 @@ export interface Prop {
 
 const HERE = fileURLToPath(import.meta.url)
 
-/** The docs' component pages, a folder each, named like the component's folder. */
+/** The docs' component pages, a folder each, named like its component's folder. */
 export const PAGES = path.join(process.cwd(), 'src/app/docs/components')
 
 const OPTIONS: ts.CompilerOptions = {
@@ -197,9 +197,9 @@ function readProps(
         .sort(byRequiredThenName)
 }
 
-/** The folder of the library's component that a file belongs to, such as `card`. */
+/** The folder a file is in, which names its component's page, such as `card`. */
 function readSlug(file: string | undefined) {
-    return file == null ? undefined : /\/src\/components\/([^/]+)\/[^/]+$/.exec(file)?.[1]
+    return file == null ? undefined : path.basename(path.dirname(file))
 }
 
 /**
