@@ -51,7 +51,8 @@ export interface SelectProps<T extends OptionsSchema<'listbox'> = OptionsSchema<
 }
 
 /**
- * A select displays a collapsible list of options and allows a user to select one of them.
+ * {@linkcode Select} lets a user choose one option from a list, which opens in a {@linkcode Popover} when they press
+ * it.
  */
 export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
     children = SelectButton,
@@ -113,7 +114,7 @@ export interface SelectButtonProps extends ButtonProps {
 }
 
 /**
- * The button that opens a {@linkcode Select}, which shows the selected option.
+ * {@linkcode SelectButton} opens a {@linkcode Select}, and shows the selected option.
  */
 export function SelectButton({
     isBorderless,

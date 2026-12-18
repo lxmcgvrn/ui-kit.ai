@@ -24,7 +24,7 @@ export interface TextFieldProps extends AriaTextFieldProps {
 }
 
 /**
- * A text field allows a user to enter a plain text value with a keyboard.
+ * {@linkcode TextField} lets a user enter a single line of plain text with the keyboard, with a label and help.
  */
 export function TextField({ children = <Input />, ref, ...props }: TextFieldProps) {
     const [value, setValue] = useState<AriaTextFieldProps['value']>(
@@ -106,7 +106,7 @@ TextField.displayName = 'TextField'
 export interface TextFieldClearButtonProps extends ComponentProps<typeof FieldButton> {}
 
 /**
- * A button that clears a {@linkcode TextField}.
+ * {@linkcode TextFieldClearButton} clears a {@linkcode TextField}.
  */
 export function TextFieldClearButton(props: TextFieldClearButtonProps) {
     return (
@@ -136,7 +136,7 @@ TextFieldClearButton.displayName = 'TextFieldClearButton'
 export interface TextFieldCopyButtonProps extends ComponentProps<typeof FieldButton> {}
 
 /**
- * A button that copies a {@linkcode TextField}'s value.
+ * {@linkcode TextFieldCopyButton} copies a {@linkcode TextField}'s value.
  */
 export function TextFieldCopyButton(props: TextFieldCopyButtonProps) {
     return (
@@ -157,7 +157,7 @@ TextFieldCopyButton.displayName = 'TextFieldCopyButton'
 export interface TextFieldVisibilityButtonProps extends ComponentProps<typeof FieldButton> {}
 
 /**
- * A button that shows or hides a {@linkcode TextField}'s value, such as a password.
+ * {@linkcode TextFieldVisibilityButton} shows or hides a {@linkcode TextField}'s value, such as a password.
  */
 export function TextFieldVisibilityButton(props: TextFieldVisibilityButtonProps) {
     const context = useSlottedContext(FieldButtonContext, 'visibility')

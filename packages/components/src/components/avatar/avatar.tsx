@@ -62,7 +62,7 @@ export interface AvatarProps {
 }
 
 /**
- * A person's picture, or their initials when there's no picture.
+ * {@linkcode Avatar} shows a person's picture, or the initials of their name when there's no picture to show.
  */
 export function Avatar({ className, isLoading, name, src, variant = 'circle' }: AvatarProps) {
     const initials: string | undefined = getInitials(name)

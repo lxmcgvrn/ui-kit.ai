@@ -16,6 +16,8 @@ import {
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
+import type { Button } from '../button/button'
+
 const popoverStyles = tv({
     base: [
         'bg-base-raised rounded',
@@ -59,7 +61,8 @@ export interface PopoverProps extends Omit<AriaPopoverProps, 'children'> {
 }
 
 /**
- * A popover is an overlay element positioned relative to a trigger.
+ * {@linkcode Popover} is an overlay positioned next to the element that opens it, such as a {@linkcode Button} or a
+ * field.
  */
 export function Popover({ children, className, showArrow, ...props }: PopoverProps) {
     const popoverContext = useSlottedContext(PopoverContext)
@@ -100,7 +103,7 @@ Popover.displayName = 'Popover'
 export interface PopoverDialogProps extends RACDialogProps {}
 
 /**
- * A dialog inside a {@linkcode Popover}.
+ * {@linkcode PopoverDialog} is a dialog inside a {@linkcode Popover}.
  */
 export function PopoverDialog(props: PopoverDialogProps) {
     return (

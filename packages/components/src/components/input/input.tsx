@@ -7,6 +7,8 @@ import { Input as RACInput } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
+import type { TextField } from '../text-field/text-field'
+
 import { fieldVariants } from '../../styles/field-variants'
 
 const inputStyles = tv({
@@ -36,7 +38,8 @@ export interface InputProps extends RACInputProps {
 }
 
 /**
- * An input allows a user to input text.
+ * {@linkcode Input} is the text box inside a field, such as a {@linkcode TextField}, with an optional icon at the start
+ * of it.
  */
 export const Input = ({ icon, isBorderless, ref, ...props }: InputProps) => {
     return (

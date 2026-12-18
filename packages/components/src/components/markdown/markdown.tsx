@@ -147,7 +147,7 @@ export interface MarkdownProps {
 }
 
 /**
- * Markdown, including GitHub's extensions, in the library's styles.
+ * {@linkcode Markdown} renders Markdown, with GitHub's extensions, such as tables, in the library's styles.
  */
 export function Markdown({ children, className, options }: MarkdownProps) {
     return (

@@ -13,7 +13,7 @@ const colorSwatchStyles = tv({
 export interface ColorSwatchProps extends RACColorSwatchProps {}
 
 /**
- * A {@linkcode ColorSwatch} displays a preview of a selected color.
+ * {@linkcode ColorSwatch} shows a preview of a color in a small square, such as next to the field that edits it.
  */
 export function ColorSwatch(props: ColorSwatchProps) {
     return (

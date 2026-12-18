@@ -8,7 +8,7 @@ import { Heading, type HeadingProps } from '../heading/heading'
 export interface CardProps extends HTMLProps<HTMLElement> {}
 
 /**
- * A container that groups related content.
+ * {@linkcode Card} groups related content in a framed box, with an optional header, title, body and a footer.
  */
 export function Card(props: CardProps) {
     return (
@@ -45,7 +45,7 @@ export interface CardHeaderProps extends HTMLProps<HTMLElement> {
 }
 
 /**
- * The top of a {@linkcode Card}, which holds its title and any actions.
+ * {@linkcode CardHeader} is the top of a {@linkcode Card}, which holds its title and any actions.
  */
 export function CardHeader({ className, variant, ...props }: CardHeaderProps) {
     return (
@@ -61,7 +61,7 @@ CardHeader.displayName = 'CardHeader'
 export interface CardTitleProps extends Omit<HeadingProps, 'level' | 'slot'> {}
 
 /**
- * The heading of a {@linkcode Card}.
+ * {@linkcode CardTitle} is the heading of a {@linkcode Card}.
  */
 export function CardTitle({ children, ...props }: CardTitleProps) {
     return (
@@ -80,7 +80,7 @@ CardTitle.displayName = 'CardTitle'
 export interface CardBodyProps extends HTMLProps<HTMLDivElement> {}
 
 /**
- * The main content of a {@linkcode Card}.
+ * {@linkcode CardBody} is the main content of a {@linkcode Card}.
  */
 export function CardBody(props: CardBodyProps) {
     return (
@@ -95,7 +95,7 @@ CardBody.displayName = 'CardBody'
 export interface CardFooterProps extends HTMLProps<HTMLElement> {}
 
 /**
- * The bottom of a {@linkcode Card}, which holds actions or more information.
+ * {@linkcode CardFooter} is the bottom of a {@linkcode Card}, which holds actions or more information.
  */
 export function CardFooter(props: CardFooterProps) {
     return (

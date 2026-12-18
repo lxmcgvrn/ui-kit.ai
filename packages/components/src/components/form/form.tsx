@@ -36,7 +36,7 @@ export interface FormProps<TFieldValues extends FieldValues = FieldValues> {
 }
 
 /**
- * A form, whose fields `react-hook-form` validates.
+ * {@linkcode Form} holds a set of fields, which `react-hook-form` validates before it calls its `onSubmit` prop.
  */
 export function Form<TFieldValues extends FieldValues = FieldValues>({
     children,

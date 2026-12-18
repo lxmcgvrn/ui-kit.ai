@@ -25,7 +25,7 @@ export interface FieldGroupProps extends RACGroupProps {
 }
 
 /**
- * A field made of several controls, such as an input and its buttons, styled as one.
+ * {@linkcode FieldGroup} styles several controls as a single field, such as an input together with its buttons.
  */
 export function FieldGroup({ isBorderless, ref, ...props }: FieldGroupProps) {
     return (

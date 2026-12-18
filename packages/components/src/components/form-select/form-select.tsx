@@ -12,7 +12,8 @@ export interface FormSelectProps<T extends OptionsSchema<'listbox'> = OptionsSch
     extends SelectProps<T> {}
 
 /**
- * A {@linkcode Select} connected to its {@linkcode Form} with `react-hook-form`.
+ * {@linkcode FormSelect} is a {@linkcode Select} that gets its value and validation errors from its own
+ * {@linkcode Form}, by `name`.
  */
 export function FormSelect<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
     children,

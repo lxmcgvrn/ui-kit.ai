@@ -44,7 +44,7 @@ export interface TagProps extends HTMLProps<HTMLDivElement>, TagCommonProps {
 export type TagVariant = 'default' | 'solid'
 
 /**
- * A short piece of information, such as a status or category, often in a group of tags.
+ * {@linkcode Tag} is a short piece of information, such as a status or a category, and is often one of a group.
  */
 export function Tag({
     children,

@@ -26,7 +26,7 @@ export interface TextAreaProps extends RACTextAreaProps {
 }
 
 /**
- * A textarea allows a user to input mult-line text.
+ * {@linkcode TextArea} lets a user enter text that spans several lines, such as a comment or a long message.
  */
 export const TextArea = ({ isBorderless, ref, ...props }: TextAreaProps) => {
     return (

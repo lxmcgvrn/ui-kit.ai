@@ -10,7 +10,8 @@ import { FieldError } from '../field-error/field-error'
 export interface FormCheckboxGroupProps extends CheckboxGroupProps {}
 
 /**
- * A {@linkcode CheckboxGroup} connected to its {@linkcode Form} with `react-hook-form`.
+ * {@linkcode FormCheckboxGroup} is a {@linkcode CheckboxGroup} that gets its value and errors from its
+ * {@linkcode Form}, by `name`.
  */
 export function FormCheckboxGroup({ children, ...props }: FormCheckboxGroupProps) {
     if (props.name == null) throw new Error('FormCheckboxGroup requires a name prop')

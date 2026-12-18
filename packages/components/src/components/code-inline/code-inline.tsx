@@ -17,7 +17,7 @@ export interface CodeInlineProps {
 }
 
 /**
- * Code inside a line of text, with syntax highlighting.
+ * {@linkcode CodeInline} shows a short piece of code within a line of text, with syntax highlighting by Shiki.
  */
 export function CodeInline({ children, className, language }: CodeInlineProps) {
     return (

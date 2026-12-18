@@ -19,7 +19,7 @@ export interface SearchFieldProps extends RACSearchFieldProps {
 }
 
 /**
- * A search field allows a user to enter and clear a search query.
+ * {@linkcode SearchField} lets a user type a search query, and clear it with its button or by pressing Escape.
  */
 export function SearchField({ children = <Input />, ref, ...props }: SearchFieldProps) {
     return (
@@ -44,7 +44,7 @@ SearchField.displayName = 'SearchField'
 export interface SearchFieldClearButtonProps extends ComponentProps<typeof FieldButton> {}
 
 /**
- * A button that clears a {@linkcode SearchField}.
+ * {@linkcode SearchFieldClearButton} clears a {@linkcode SearchField}.
  */
 export function SearchFieldClearButton(props: SearchFieldClearButtonProps) {
     return (

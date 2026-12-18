@@ -5,7 +5,7 @@ import { twMerge } from 'tailwind-merge'
 export interface SkeletonProps extends HTMLProps<HTMLDivElement> {}
 
 /**
- * An animated placeholder for content that's loading.
+ * {@linkcode Skeleton} is an animated placeholder in the shape of content that's still loading, such as text.
  */
 export function Skeleton(props: SkeletonProps) {
     return (

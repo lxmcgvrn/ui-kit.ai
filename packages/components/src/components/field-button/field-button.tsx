@@ -8,7 +8,7 @@ export interface FieldButtonProps
     extends Omit<ButtonProps, 'excludeFromTabOrder' | 'isIcon' | 'variant'> {}
 
 /**
- * A button inside a field, such as one that clears or copies its value.
+ * {@linkcode FieldButton} is a small button inside a field, such as one that clears, copies or reveals its value.
  */
 export function FieldButton({ ...props }: FieldButtonProps) {
     return (

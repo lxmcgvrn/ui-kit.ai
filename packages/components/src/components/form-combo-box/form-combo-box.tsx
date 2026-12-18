@@ -12,7 +12,8 @@ export interface FormComboBoxProps<T extends OptionsSchema<'listbox'> = OptionsS
     extends ComboBoxProps<T> {}
 
 /**
- * A {@linkcode ComboBox} connected to its {@linkcode Form} with `react-hook-form`.
+ * {@linkcode FormComboBox} is a {@linkcode ComboBox} that gets its value and validation errors from its
+ * {@linkcode Form}, by `name`.
  */
 export function FormComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
     children,

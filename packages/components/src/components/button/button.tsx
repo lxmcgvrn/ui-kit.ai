@@ -118,7 +118,7 @@ export interface ButtonProps extends ButtonCommonProps, RACButtonProps {
 }
 
 /**
- * A button allows a user to perform an action, with mouse, touch, and keyboard interactions.
+ * {@linkcode Button} performs an action when a user presses it with a mouse, by touch or with the keyboard.
  */
 export function Button({
     intent,
@@ -177,7 +177,7 @@ export interface LinkButtonProps extends ButtonCommonProps, RACLinkProps {
 }
 
 /**
- * A link that looks like a {@linkcode Button}.
+ * {@linkcode LinkButton} is a link that looks like a {@linkcode Button}.
  */
 export const LinkButton = ({
     intent,

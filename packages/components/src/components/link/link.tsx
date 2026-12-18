@@ -8,8 +8,7 @@ import { twMerge } from 'tailwind-merge'
 export interface LinkProps extends ComponentProps<typeof AriaLink> {}
 
 /**
- * A link allows a user to navigate to another page or resource within a web page
- * or application.
+ * {@linkcode Link} takes a user to another page or resource, either within the application or on another site.
  */
 export function Link(props: LinkProps) {
     return (
