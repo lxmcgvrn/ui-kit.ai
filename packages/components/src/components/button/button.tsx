@@ -67,7 +67,7 @@ type ButtonCommonProps = {
      */
     intent?: Intent
     /**
-     * When `isDestructive` is set to `true` the Button will styled in red, to denote a destructive action.
+     * Has no effect. For a destructive action, use an `intent` of `'error'`.
      */
     isDestructive?: boolean
     /**

@@ -46,7 +46,7 @@ const tabListStyles = tv({
 
 /**
  * A {@linkcode TabList} is used within {@linkcode Tabs} to group tabs that a user can switch between.
- * The ids of the items within the {@linkcode TabList} must match up with a corresponding item inside the <TabPanels>.
+ * The ids of the items within the {@linkcode TabList} must match up with a corresponding item inside the `TabPanels`.
  */
 export function TabList<T extends object>(props: TabListProps<T>) {
     return (
