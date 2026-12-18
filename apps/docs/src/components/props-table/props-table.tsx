@@ -6,7 +6,7 @@ import { formatType } from './lib/format-type'
 import { PropRows } from './lib/prop-rows'
 
 /** The length a type's lines wrap at, to fit its column. */
-const TYPE_WIDTH = 32
+const TYPE_WIDTH = 40
 
 export function PropsTable({ props }: { props: Prop[] }) {
     const rows = props.map((prop) => ({
@@ -53,7 +53,7 @@ async function Type({ type }: { type: string }) {
             {/* The Markdown copy has the type on one line, as a table's cell must be. */}
             <code hidden>{line}</code>
             <CodeBlock
-                className='text-xs/5 wrap-anywhere whitespace-pre-wrap'
+                className='text-xs/5 whitespace-pre-wrap'
                 data-no-markdown
                 language='ts'
             >

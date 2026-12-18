@@ -14,22 +14,31 @@ export interface PropRow {
 /**
  * The table's rows, built in the browser's code because {@linkcode Table} can't collect rows that a server
  * component renders. What's in each cell still comes from the server.
+ *
+ * The columns are the same widths on every page, and the table is never narrower than the docs' column at its
+ * widest, so a type always has room for the length it's wrapped to.
  */
 export function PropRows({ rows }: { rows: PropRow[] }) {
     return (
         <Table
             aria-label='Props'
-            className='min-w-2xl'
+            className='min-w-184 table-fixed wrap-anywhere'
             isCompact
         >
             <TableHeader>
                 <Column
                     className='text-xs'
                     isRowHeader
+                    style={{ width: '25%' }}
                 >
                     Prop
                 </Column>
-                <Column className='text-xs'>Type</Column>
+                <Column
+                    className='text-xs'
+                    style={{ width: '44%' }}
+                >
+                    Type
+                </Column>
                 <Column className='text-xs'>Description</Column>
             </TableHeader>
             <TableBody>
@@ -39,7 +48,7 @@ export function PropRows({ rows }: { rows: PropRow[] }) {
                         key={name}
                     >
                         <Cell className='text-xs/5'>{title}</Cell>
-                        <Cell className='w-[48%]'>{type}</Cell>
+                        <Cell>{type}</Cell>
                         <Cell>{description}</Cell>
                     </Row>
                 ))}
