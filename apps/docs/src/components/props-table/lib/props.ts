@@ -1,6 +1,8 @@
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 
+import { toRelativeLinks } from '../../../lib/links'
+
 export interface Prop {
     defaultValue: null | string
     description: string
@@ -141,7 +143,7 @@ function readProps(checker: ts.TypeChecker, component: ts.Symbol): Prop[] {
             return {
                 defaultValue:
                     defaults.get(prop.name) ?? (tag ? ts.displayPartsToString(tag.text) : null),
-                description: readMarkdown(prop.getDocumentationComment(checker)),
+                description: toRelativeLinks(readMarkdown(prop.getDocumentationComment(checker))),
                 isRequired,
                 name: prop.name,
                 type: isRequired ? type : type.replace(/ \| undefined$/, ''),

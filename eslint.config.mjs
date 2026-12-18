@@ -76,6 +76,8 @@ const typescript = {
     files: SOURCE_FILES,
     name: 'ui-kit/typescript',
     rules: {
+        // Interfaces name what they extend, and errors in them name the interface.
+        '@typescript-eslint/consistent-type-definitions': ['error', 'interface'],
         '@typescript-eslint/consistent-type-imports': [
             'error',
             {
@@ -307,6 +309,65 @@ const components = {
     },
 }
 
+// Props that many components share, and the one way each is described. Keep
+// each on one line, as the rule compares a comment's text as written.
+const SHARED_PROPS = {
+    className:
+        'The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.',
+    intent: 'The [intent](https://ui-kit.ai/docs/getting-started/theme#intent-api) to express, which restyles the element in its semantic color.',
+    isBorderless:
+        "Whether to hide the field's border, such as when it sits inside another bordered element.",
+    ref: "A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.",
+    showCheckmarkOnSelected: 'Whether to show a checkmark next to the selected options.',
+    slotLeft:
+        'A decorative element, such as an icon, before the content, with less padding on that side.',
+    slotRight:
+        'A decorative element, such as an icon, after the content, with less padding on that side.',
+}
+
+/** @type {import("eslint").Linter.Config} */
+const jsdoc = {
+    files: ['packages/components/src/**'],
+    ignores: ['**/examples/**', '**/*.test.*'],
+    name: 'ui-kit/jsdoc',
+    plugins: { jsdoc: jsdocPlugin },
+    rules: {
+        // Tags the docs and editors don't know, such as `@note`, show as text.
+        'jsdoc/check-tag-names': ['error', { typed: true }],
+        'jsdoc/multiline-blocks': ['error', { noSingleLineBlocks: true }],
+        'jsdoc/no-restricted-syntax': [
+            'error',
+            {
+                contexts: Object.entries(SHARED_PROPS).map(([name, description]) => ({
+                    comment: `JsdocBlock:not([description=${JSON.stringify(description)}])`,
+                    context: `TSPropertySignature[key.name='${name}']`,
+                    message: `Describe \`${name}\` as: ${description}`,
+                })),
+            },
+        ],
+        // Counts a type that a comment links to, such as `{@linkcode Menu}`, as
+        // used, and reports links to names that don't exist.
+        'jsdoc/no-undefined-types': 'error',
+        // The docs show a component's comment as its page's description, and a
+        // prop's in the props table. A props interface is described by its
+        // component.
+        'jsdoc/require-jsdoc': [
+            'error',
+            {
+                contexts: [
+                    'TSInterfaceBody > TSPropertySignature',
+                    'TSInterfaceBody > TSMethodSignature',
+                    'ExportNamedDeclaration > :matches(TSInterfaceDeclaration, TSTypeAliasDeclaration)[id.name!=/Props$/]',
+                ],
+                // Never insert an empty comment for someone to fill in.
+                enableFixer: false,
+                publicOnly: true,
+                require: { ArrowFunctionExpression: true, FunctionDeclaration: true },
+            },
+        ],
+    },
+}
+
 /** @type {import("eslint").Linter.Config} */
 const examples = {
     files: ['packages/components/src/components/*/examples/**'],
@@ -324,18 +385,6 @@ const examples = {
             },
         ],
         'react/display-name': 'off',
-    },
-}
-
-const jsdoc = {
-    files: ['packages/components/src/**'],
-    ignores: ['**/examples/**', '**/*.test.*'],
-    name: 'ui-kit/jsdoc',
-    plugins: { jsdoc: jsdocPlugin },
-    rules: {
-        // Counts a type that a comment links to, such as `{@linkcode Menu}`, as
-        // used, and reports links to names that don't exist.
-        'jsdoc/no-undefined-types': 'error',
     },
 }
 

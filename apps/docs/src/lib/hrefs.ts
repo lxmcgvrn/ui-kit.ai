@@ -1,7 +1,6 @@
-import packageJson from '@ui-kit.ai/components/package.json'
-
-// npm checks this address against the repo on every release.
-const githubUrl = packageJson.repository.url
+// The components' `repository.url`, which npm checks against the repo on every
+// release. `next.config.mjs` reads it.
+const githubUrl = process.env.REPOSITORY_URL
 
 export const hrefs = {
     component: (slug: string) => `/docs/components/${slug}`,

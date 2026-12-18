@@ -42,8 +42,6 @@ per file.
 
 **Words**
 
-- `description` says what the component is, in a sentence: "Formatted code,
-  with syntax highlighting by Shiki."
 - Write under a heading only what the example can't show, such as when to pick
   one variant over another. No selling, and no "simply" or "easily".
 - Keep everything in the page's HTML, where agents read it. Don't hide guidance
@@ -52,6 +50,29 @@ per file.
   Aria page that documents it, such as their TextField page for `TextArea`. Find
   it in [their `llms.txt`](https://react-aria.adobe.com/llms.txt), and leave it
   out if there isn't one.
+
+**Comments**
+
+The docs show each component's JSDoc as its page's description, and each prop's
+as its description in the props table. Editors show both on hover.
+
+- A component's comment says what it is, in a sentence: "Formatted code, with
+  syntax highlighting by Shiki."
+- A component that renders the React Aria component of the same name, such as
+  `Button`, uses that component's comment, word for word apart from links and
+  code spans. A test checks it.
+- A boolean prop starts "Whether…", an event "Called when…", and any other prop
+  "The…" or "A…", as React Aria's do.
+- Say what the reader sees or gets, in the present tense. Don't repeat the
+  prop's name, type or default: the props table shows them.
+- Add a second sentence only for what the type can't show, such as when to use
+  it. Write it into the sentence, not as a `**Note:**`.
+- Write Markdown that reads the same in the docs and on hover: name components
+  with `{@linkcode Button}`, importing the type when it's in another file, and
+  values in backticks (`` `true` ``). Say "such as", not "e.g.", and link pages
+  with Markdown links.
+- Props many components share read the same in each. ESLint checks the ones in
+  `SHARED_PROPS`, in `eslint.config.mjs`.
 
 ## Tests
 

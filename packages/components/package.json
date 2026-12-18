@@ -44,11 +44,6 @@
     "dependencies": {
         "lucide-react": "0.487.0",
         "postcss": "8.5.3",
-        "react": "catalog:",
-        "react-aria-components": "1.10.1",
-        "react-dom": "catalog:",
-        "react-hook-form": "7.56.4",
-        "react-markdown": "10.1.0",
         "remark-gfm": "4.0.1",
         "shiki": "4.6.1",
         "tailwind-merge": "3.3.0",
@@ -68,6 +63,11 @@
         "@ui-kit.ai/theme": "workspace:*",
         "@vitejs/plugin-react": "catalog:",
         "autoprefixer": "10.4.21",
+        "react": "catalog:",
+        "react-aria-components": "1.10.1",
+        "react-dom": "catalog:",
+        "react-hook-form": "7.56.4",
+        "react-markdown": "10.1.0",
         "react-server-dom-parcel": "catalog:",
         "typescript": "catalog:",
         "vite": "catalog:",
@@ -75,6 +75,19 @@
         "vitest": "catalog:",
         "vitest-browser-react": "catalog:",
         "zod": "3.25.62"
+    },
+    "peerDependencies": {
+        "@types/react": "^19.0.0",
+        "react": "^19.0.0",
+        "react-aria-components": "^1.10.1",
+        "react-dom": "^19.0.0",
+        "react-hook-form": "^7.56.4",
+        "react-markdown": "^10.1.0"
+    },
+    "peerDependenciesMeta": {
+        "@types/react": {
+            "optional": true
+        }
     },
     "engines": {
         "node": ">=22"
