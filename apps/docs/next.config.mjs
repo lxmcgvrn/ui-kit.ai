@@ -4,11 +4,6 @@ import packageJson from '@ui-kit.ai/components/package.json' with { type: 'json'
 const withMDX = createMDX({
     options: {
         rehypePlugins: ['rehype-slug', `${import.meta.dirname}/rehype-article.mjs`],
-        remarkPlugins: [
-            'remark-frontmatter',
-            ['remark-mdx-frontmatter', { name: 'metadata' }],
-            `${import.meta.dirname}/remark-component-description.mjs`,
-        ],
     },
 })
 

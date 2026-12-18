@@ -11,6 +11,8 @@ export interface Component {
     /** Its comment, on one line. */
     description: string
     props: Prop[]
+    /** The pages its `@see` tags link to. */
+    see: string[]
 }
 
 export interface Prop {
@@ -117,6 +119,7 @@ function readComponent(checker: ts.TypeChecker, component: ts.Symbol, linkable: 
     return {
         description: description.replace(/\s+/g, ' ').trim(),
         props: readProps(checker, component, links),
+        see: readTags(checker, component, 'see'),
     }
 }
 
@@ -147,12 +150,6 @@ function readDefaults(props: ts.Symbol) {
             initializer?.getText(),
         ])
     )
-}
-
-/** A prop's `@default` tag, such as `'sm'`. */
-function readDefaultTag(checker: ts.TypeChecker, prop: ts.Symbol) {
-    const tag = prop.getJsDocTags(checker).find(({ name }) => name === 'default')
-    return tag == null ? null : ts.displayPartsToString(tag.text)
 }
 
 /**
@@ -189,7 +186,7 @@ function readProp(
         written ?? checker.typeToString(checker.getTypeOfSymbol(prop), undefined, TYPE_FORMAT)
 
     return {
-        defaultValue: defaults.get(prop.name) ?? readDefaultTag(checker, prop),
+        defaultValue: defaults.get(prop.name) ?? readTags(checker, prop, 'default')[0] ?? null,
         description: readMarkdown(prop.getDocumentationComment(checker), links),
         isRequired,
         name: prop.name,
@@ -210,6 +207,14 @@ function readProps(checker: ts.TypeChecker, component: ts.Symbol, links: Readonl
         .filter((prop) => prop.declarations?.every(isReactAttribute) !== true)
         .map((prop) => readProp(checker, prop, defaults, links))
         .sort(byRequiredThenName)
+}
+
+/** The text of each of a symbol's tags called `name`, such as `@default`. */
+function readTags(checker: ts.TypeChecker, symbol: ts.Symbol, name: string) {
+    return symbol
+        .getJsDocTags(checker)
+        .filter((tag) => tag.name === name)
+        .map((tag) => ts.displayPartsToString(tag.text))
 }
 
 /**

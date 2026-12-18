@@ -16,9 +16,9 @@ exports[`/docs/components/card 1`] = `"document 20, font 170, script 250, styles
 
 exports[`/docs/components/chat 1`] = `"document 15, font 170, script 240, stylesheet 15"`;
 
-exports[`/docs/components/checkbox 1`] = `"document 25, font 170, script 240, stylesheet 15"`;
+exports[`/docs/components/checkbox 1`] = `"document 20, font 170, script 240, stylesheet 15"`;
 
-exports[`/docs/components/checkbox-group 1`] = `"document 25, font 170, script 240, stylesheet 15"`;
+exports[`/docs/components/checkbox-group 1`] = `"document 20, font 170, script 240, stylesheet 15"`;
 
 exports[`/docs/components/code-block 1`] = `"document 20, font 170, script 240, stylesheet 15"`;
 

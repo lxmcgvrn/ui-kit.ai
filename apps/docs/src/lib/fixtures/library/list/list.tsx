@@ -11,6 +11,9 @@ interface ListProps {
 /**
  * {@linkcode List} shows {@linkcode Item}s in a {@linkcode Card},
  * after an {@linkcode Unpaged}.
+ *
+ * @see https://example.com/list
+ * @see https://example.com/item
  */
 export const List = ({ children }: ListProps) => (
     <Card>

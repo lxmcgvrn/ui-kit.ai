@@ -28,6 +28,13 @@ describe('links', () => {
     })
 })
 
+test("reads the pages a component's `@see` tags link to", () => {
+    expect(getLibraryComponent('List').see).toEqual([
+        'https://example.com/list',
+        'https://example.com/item',
+    ])
+})
+
 describe('types and defaults', () => {
     const props = getFixtureProps('TypesAndDefaults')
 
