@@ -15,14 +15,14 @@ describe('links', () => {
     // `List` and `Item` share a page, `Card` has its own, and `Unpaged` has none.
     test("link each component a comment names to its page, unless it's this one or there's none", () => {
         expect(getLibraryComponent('List').description).toBe(
-            '`List` shows `Item`s in a [`Card`](/docs/components/card), after an `Unpaged`.'
+            '`List` shows `Item`s in a [`Card`](https://ui-kit.ai/docs/components/card), after an `Unpaged`.'
         )
     })
 
     test("are the same in a prop's comment", () => {
         expect(getLibraryComponent('List').props).toEqual([
             expect.objectContaining({
-                description: 'The `Item`s, in a [`Card`](/docs/components/card).',
+                description: 'The `Item`s, in a [`Card`](https://ui-kit.ai/docs/components/card).',
             }),
         ])
     })
@@ -103,6 +103,12 @@ test('imports each type its props name from the module that exports it', () => {
     expect(getFixture('Imported').imports).toEqual([
         "import type { Intent } from './fixtures/components'",
     ])
+})
+
+test('throws when two types its props name are written alike', () => {
+    const getClash = createComponentReader('./fixtures/clash', PAGES)
+
+    expect(() => getClash('Clash')).toThrow('Two types are written Element')
 })
 
 test('throws when the component is not exported', () => {

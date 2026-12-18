@@ -2,14 +2,15 @@ import { CodeBlock, CodeInline, Markdown } from '@ui-kit.ai/components'
 
 import type { Prop } from '../../lib/components'
 
+import { toRelativeLinks } from '../../lib/links'
 import { formatType } from './lib/format-type'
 
 export function PropsTable({ component, props }: { component: string; props: Prop[] }) {
     return (
-        // The Markdown copy names the interface after the component.
+        // The Markdown copy prints the interface it documents in its place.
         <dl
             className='border-default border-b'
-            data-component={component}
+            data-props={component}
         >
             {props.map((prop) => (
                 <PropRow
@@ -49,7 +50,7 @@ async function PropRow({
             )}
             {description !== '' && (
                 <dd className='min-w-0 text-sm md:col-start-2'>
-                    <Markdown>{description}</Markdown>
+                    <Markdown>{toRelativeLinks(description)}</Markdown>
                 </dd>
             )}
         </div>

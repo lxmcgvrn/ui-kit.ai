@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 
 import { hrefs } from './hrefs'
-import { toRelativeLinks } from './links'
+import { SITE } from './links'
 
 /** A component's JSDoc and props, as Markdown. */
 export interface Component {
@@ -34,7 +34,8 @@ const HERE = fileURLToPath(import.meta.url)
 /** The docs' component pages, a folder each, named like its component's folder. */
 export const PAGES = path.join(process.cwd(), 'src/app/docs/components')
 
-const OPTIONS: ts.CompilerOptions = {
+/** How the reader compiles the library, as an app that uses it would. */
+export const OPTIONS: ts.CompilerOptions = {
     jsx: ts.JsxEmit.Preserve,
     module: ts.ModuleKind.Preserve,
     strict: true,
@@ -276,18 +277,27 @@ function readImports(
     const types = props.map((prop) => checker.getTypeOfSymbol(prop))
     const symbols = [
         ...readNamedTypes(checker, types),
-        ...readWrittenTypes(checker, declared).values(),
+        ...readWrittenTypes(checker, declared).map(([, symbol]) => symbol),
     ]
     // Each type, by the name `text` writes it with. Grows as each copy names more.
-    const named = new Map(symbols.map((symbol) => [readQualifiedName(checker, symbol), symbol]))
+    const named = symbols.map((symbol) => [readQualifiedName(checker, symbol), symbol] as const)
+    const used = new Map<string, string | ts.Symbol>()
     const declarations: string[] = []
     const namespaceImports = new Map<string, string>()
     const specifiers = new Map<string, Set<string>>()
     let text = written
 
     for (const [name, symbol] of named) {
+        // The module it's imported from, or the type itself, if it's copied or global.
+        const source = exporters.get(symbol) ?? symbol
+        const other = used.get(name)
         // Not `MouseEvent` in `React.MouseEvent`.
-        if (!new RegExp(`(?<![\\w.])${name.replaceAll('.', '\\.')}\\b`).test(text)) continue
+        const isWritten = new RegExp(`(?<![\\w.])${name.replaceAll('.', '\\.')}\\b`).test(text)
+        if (other === source || !isWritten) continue
+        if (other != null)
+            throw new Error(`Two types are written ${name}, so one would hide the other`)
+
+        used.set(name, source)
 
         const [root = name] = name.split('.')
         const namespace = name.includes('.') ? namespaces.get(root) : undefined
@@ -303,9 +313,7 @@ function readImports(
             declarations.push(...copies)
             text += copies.join('\n')
 
-            for (const [copied, type] of readWrittenTypes(checker, symbol.declarations ?? [])) {
-                if (!named.has(copied)) named.set(copied, type)
-            }
+            named.push(...readWrittenTypes(checker, symbol.declarations ?? []))
         }
     }
 
@@ -334,10 +342,10 @@ function readMarkdown(parts: ts.SymbolDisplayPart[], links: ReadonlySet<string>)
 
         const code = `\`${part.text}\``
         const page = readPage((part as ts.JSDocLinkDisplayPart).target)
-        return links.has(page) ? `[${code}](${hrefs.component(page)})` : code
+        return links.has(page) ? `[${code}](${SITE}${hrefs.component(page)})` : code
     })
 
-    return toRelativeLinks(markdown.join(''))
+    return markdown.join('')
 }
 
 /**
@@ -482,13 +490,13 @@ function readTypeParameters(signature: ts.Signature | undefined) {
  * folds in the members of a union it names.
  */
 function readWrittenTypes(checker: ts.TypeChecker, declarations: ts.Node[]) {
-    const written = new Map<string, ts.Symbol>()
+    const written: (readonly [string, ts.Symbol])[] = []
 
     const visit = (node: ts.Node) => {
         if (ts.isTypeReferenceNode(node)) {
             const name = checker.getSymbolAtLocation(node.typeName)
             const type = name && resolve(checker, name)
-            if (type && isType(type)) written.set(node.typeName.getText(), type)
+            if (type && isType(type)) written.push([node.typeName.getText(), type])
         }
 
         ts.forEachChild(node, visit)

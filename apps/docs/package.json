@@ -11,7 +11,7 @@
     "author": "Alex McGovern",
     "type": "module",
     "scripts": {
-        "build": "next build && node src/write-markdown.ts",
+        "build": "next build && tsx src/write-markdown.ts",
         "check:site": "vitest run --testTimeout=30000 site.test",
         "check:tsc": "next typegen && tsc",
         "dev": "next dev",

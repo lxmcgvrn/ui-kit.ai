@@ -36,7 +36,10 @@ export function ComponentPreviewTabs({
     return (
         <Card className={className}>
             <Tabs>
-                <div className='flex'>
+                <div
+                    className='flex'
+                    data-no-markdown
+                >
                     <TabList className='flex-1'>
                         <Tab id='preview'>Preview</Tab>
                         <Tab id='code'>Code</Tab>
@@ -67,7 +70,7 @@ export function ComponentPreviewTabs({
                             'bg-[radial-gradient(var(--theme-default-bg-tint)_1px,transparent_1px)] [background-size:16px_16px]',
                             'data-inert:hidden'
                         )}
-                        data-demo
+                        data-no-markdown
                         id='preview'
                         shouldForceMount
                     >

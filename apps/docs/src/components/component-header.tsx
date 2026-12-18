@@ -2,6 +2,7 @@ import { Heading, Link, Markdown } from '@ui-kit.ai/components'
 import { ArrowUpRightIcon } from 'lucide-react'
 
 import { hrefs } from '../lib/hrefs'
+import { toRelativeLinks } from '../lib/links'
 import { getComponentPage } from '../lib/pages'
 
 /** A component page's title, description, and links to its code and docs. */
@@ -22,7 +23,7 @@ export function ComponentHeader({ name }: { name: string }) {
             >
                 {page.title}
             </Heading>
-            <Markdown className='mt-4'>{page.description}</Markdown>
+            <Markdown className='mt-4'>{toRelativeLinks(page.description)}</Markdown>
             <nav aria-label='Links'>
                 <ul className='mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm'>
                     {links.map(({ href, text }) => (

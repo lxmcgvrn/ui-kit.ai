@@ -1,6 +1,6 @@
 import { format } from 'prettier'
 
-import type { Component, Prop } from '../../../lib/components.ts'
+import type { Component, Prop } from './components'
 
 /**
  * A component's props as the interface they make up, such as `interface FormProps`,

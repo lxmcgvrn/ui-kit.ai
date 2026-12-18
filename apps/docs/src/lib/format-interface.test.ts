@@ -3,23 +3,15 @@ import path from 'node:path'
 import ts from 'typescript'
 import { expect, test } from 'vitest'
 
-import { createComponentReader } from '../../../lib/components'
+import { createComponentReader, OPTIONS } from './components'
 import { formatInterface } from './format-interface'
 
-const OPTIONS: ts.CompilerOptions = {
-    jsx: ts.JsxEmit.Preserve,
-    module: ts.ModuleKind.Preserve,
-    strict: true,
-    target: ts.ScriptTarget.ESNext,
-    types: [],
-}
-
 // The docs' pages, as tests don't run from the docs' folder.
-const PAGES = path.join(import.meta.dirname, '../../../app/docs/components')
+const PAGES = path.join(import.meta.dirname, '../app/docs/components')
 const getComponent = createComponentReader('@ui-kit.ai/components', PAGES)
 
 // The components whose props the docs show.
-const COMPONENTS = globSync('../../../app/docs/**/page.mdx', { cwd: import.meta.dirname }).flatMap(
+const COMPONENTS = globSync('../app/docs/**/page.mdx', { cwd: import.meta.dirname }).flatMap(
     (page) => {
         const mdx = readFileSync(path.join(import.meta.dirname, page), 'utf8')
 
