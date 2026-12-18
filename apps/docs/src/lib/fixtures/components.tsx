@@ -1,4 +1,4 @@
-import type { ComponentProps, HTMLAttributes } from 'react'
+import type { ComponentProps, HTMLAttributes, RefAttributes } from 'react'
 
 type Size = 'lg' | 'sm'
 
@@ -37,6 +37,8 @@ export const NotDestructured = (props: { size?: Size }) => <i>{props.size}</i>
 export const ReactAttributes = (
     props: HTMLAttributes<HTMLElement> & { id?: string; own?: string }
 ) => <i {...props} />
+
+export const ReactRef = (props: RefAttributes<HTMLElement> & { own?: string }) => <i {...props} />
 
 export const Small = (props: { size: 'small' }) => <i>{props.size}</i>
 

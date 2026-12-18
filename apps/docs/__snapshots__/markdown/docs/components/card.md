@@ -96,7 +96,7 @@ import { Card, CardBody, CardFooter, CardHeader, CardTitle, FieldGroup, Form, Fo
 
 ## Props
 
-Takes the standard props of its HTML element.
+Takes the standard props of its element.
 
 ### CardHeader
 
@@ -104,4 +104,4 @@ Takes the standard props of its HTML element.
 | --- | --- | --- |
 | `variant` | `"bordered" \| "default"` | The header's style. `bordered` is more compact, with a line below it. Default: `"default"` |
 
-Also takes the standard props of its HTML element.
+Also takes the standard props of its element.

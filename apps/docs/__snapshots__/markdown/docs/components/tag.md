@@ -206,4 +206,4 @@ import { TagLink } from "@ui-kit.ai/components";
 | `slotRight` | `React.JSX.Element` | A decorative element, such as an icon, after the content, with less padding on that side. |
 | `variant` | `TagVariant` | The tag's visual style. |
 
-Also takes the standard props of its HTML element.
+Also takes the standard props of its element.

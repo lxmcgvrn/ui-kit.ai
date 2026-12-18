@@ -78,4 +78,4 @@ import { SearchIcon } from "lucide-react";
 | `slot` | `string \| null` | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `style` | `React.CSSProperties \| ((values: GroupRenderProps & { defaultStyle: React.CSSProperties }) => React.CSSProperties \| undefined)` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 
-Also takes the standard props of its HTML element.
+Also takes the standard props of its element.

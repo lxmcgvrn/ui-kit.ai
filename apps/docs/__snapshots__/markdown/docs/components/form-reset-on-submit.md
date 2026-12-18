@@ -30,4 +30,4 @@ const schema = z.object({
 
 ## Props
 
-Takes the standard props of its HTML element.
+Takes no props.

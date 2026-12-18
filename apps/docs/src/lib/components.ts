@@ -10,7 +10,7 @@ import { toRelativeLinks } from './links'
 export interface Component {
     /** Its comment, on one line. */
     description: string
-    /** Whether it also takes its HTML element's props, which `props` leaves out. */
+    /** Whether it also takes its element's props, which `props` leaves out. */
     hasElementProps: boolean
     props: Prop[]
     /** The pages its `@see` tags link to. */
@@ -46,6 +46,9 @@ const TYPE_FORMAT =
     ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope |
     // As `React.MouseEvent`, unlike the DOM's `MouseEvent`.
     ts.TypeFormatFlags.UseFullyQualifiedType
+
+/** The props React handles itself, which aren't an element's. */
+const REACT_PROPS = new Set(['key', 'ref'])
 
 /** A component exported by the library. */
 export const getComponent = createComponentReader('@ui-kit.ai/components', PAGES)
@@ -108,9 +111,13 @@ function isFromPackage(declaration: ts.Declaration) {
     return declaration.getSourceFile().fileName.includes('/node_modules/')
 }
 
-// React's DOM attributes would bury each component's own props.
-function isReactAttribute(declaration: ts.Declaration) {
-    return declaration.getSourceFile().fileName.includes('/node_modules/@types/react/')
+/** Whether React declares a prop, as it does each element's, which would bury a component's own. */
+function isFromReact({ declarations }: ts.Symbol) {
+    return (
+        declarations?.every((declaration) =>
+            declaration.getSourceFile().fileName.includes('/node_modules/@types/react/')
+        ) === true
+    )
 }
 
 /**
@@ -126,11 +133,11 @@ function readComponent(checker: ts.TypeChecker, component: ts.Symbol, linkable: 
     const [signature] = checker.getTypeOfSymbol(component).getCallSignatures()
     const [props] = signature?.getParameters() ?? []
     const all = props ? checker.getTypeOfSymbol(props).getProperties() : []
-    const documented = all.filter((prop) => prop.declarations?.every(isReactAttribute) !== true)
+    const documented = all.filter((prop) => !isFromReact(prop))
 
     return {
         description: description.replace(/\s+/g, ' ').trim(),
-        hasElementProps: documented.length < all.length,
+        hasElementProps: all.some((prop) => isFromReact(prop) && !REACT_PROPS.has(prop.name)),
         props: readProps(checker, props, documented, links),
         see: readTags(checker, component, 'see'),
     }

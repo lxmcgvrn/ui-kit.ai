@@ -82,9 +82,14 @@ describe('ways to write a component', () => {
     })
 })
 
-test("says whether a component also takes its HTML element's props", () => {
-    expect(getFixture('ReactAttributes').hasElementProps).toBe(true)
-    expect(getFixture('Arrow').hasElementProps).toBe(false)
+test.each([
+    ['Arrow', false],
+    ['NoProps', false],
+    ['ReactAttributes', true],
+    // Only has React's own `key` and `ref`.
+    ['ReactRef', false],
+])("says whether %s takes its element's props: %s", (name, hasElementProps) => {
+    expect(getFixture(name)).toMatchObject({ hasElementProps })
 })
 
 test('lists required props first, each group by name, ignoring case', () => {

@@ -59,4 +59,4 @@ import { Input } from "@ui-kit.ai/components";
 | `ref` | `React.ForwardedRef<HTMLInputElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 | `style` | `React.CSSProperties \| ((values: InputRenderProps & { defaultStyle: React.CSSProperties }) => React.CSSProperties \| undefined)` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 
-Also takes the standard props of its HTML element.
+Also takes the standard props of its element.

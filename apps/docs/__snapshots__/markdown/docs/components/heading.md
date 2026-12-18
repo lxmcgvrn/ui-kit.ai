@@ -35,4 +35,4 @@ import { Heading } from "@ui-kit.ai/components";
 | --- | --- | --- |
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | The heading's level, from `h1` to `h6`. Default: `3` |
 
-Also takes the standard props of its HTML element.
+Also takes the standard props of its element.
