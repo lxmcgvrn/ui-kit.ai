@@ -129,10 +129,10 @@ import { CodeBlock } from "@ui-kit.ai/components";
 
 ## Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `children` (required) | `string` |  | The code to show. |
-| `language` | `string` |  | The language to highlight, such as `tsx`. The code is plain without one. |
-| `showLineNumbers` | `boolean` | `false` | Whether to number each line. Copied code leaves the numbers out. |
+| Prop | Type | Description |
+| --- | --- | --- |
+| `children` (required) | `string` | The code to show. |
+| `language` | `string` | The language to highlight, such as `tsx`. The code is plain without one. |
+| `showLineNumbers` | `boolean` | Whether to number each line. Copied code leaves the numbers out. Default: `false` |
 
 Also takes the standard props of its HTML element.

@@ -38,8 +38,8 @@ import { CodeInline } from "@ui-kit.ai/components";
 
 ## Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `children` (required) | `string` |  | The code to show. |
-| `className` | `string` |  | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
-| `language` | `string` |  | The language to highlight, such as `tsx`. The code is plain without one. |
+| Prop | Type | Description |
+| --- | --- | --- |
+| `children` (required) | `string` | The code to show. |
+| `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
+| `language` | `string` | The language to highlight, such as `tsx`. The code is plain without one. |

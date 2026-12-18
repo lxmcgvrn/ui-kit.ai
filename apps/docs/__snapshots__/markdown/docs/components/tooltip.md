@@ -88,25 +88,25 @@ import { Button, Tooltip, TooltipTrigger } from "@ui-kit.ai/components";
 
 ## Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `children` (required) | `React.ReactNode` |  | The tooltip's content. |
-| `aria-describedby` | `string` |  | Identifies the element (or elements) that describes the object. |
-| `aria-details` | `string` |  | Identifies the element (or elements) that provide a detailed, extended description for the object. |
-| `aria-label` | `string` |  | Defines a string value that labels the current element. |
-| `aria-labelledby` | `string` |  | Identifies the element (or elements) that labels the current element. |
-| `arrowBoundaryOffset` | `number` | `0` | The minimum distance the arrow's edge should be from the edge of the overlay element. |
-| `className` | `string \| ((values: TooltipRenderProps & { defaultClassName: string \| undefined }) => string)` |  | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
-| `containerPadding` | `number` | `12` | The placement padding that should be applied between the element and its surrounding container. |
-| `crossOffset` | `number` | `0` | The additional offset applied along the cross axis between the element and its anchor element. |
-| `defaultOpen` | `boolean` |  | Whether the overlay is open by default (uncontrolled). |
-| `isEntering` | `boolean` |  | Whether the tooltip is currently performing an entry animation. |
-| `isExiting` | `boolean` |  | Whether the tooltip is currently performing an exit animation. |
-| `isOpen` | `boolean` |  | Whether the element is rendered. |
-| `offset` | `number` | `0` | The additional offset applied along the main axis between the element and its anchor element. |
-| `onOpenChange` | `(isOpen: boolean) => void` |  | Handler that is called when the overlay's open state changes. |
-| `placement` | `Placement` | `"top"` | The placement of the tooltip with respect to the trigger. |
-| `shouldFlip` | `boolean` | `true` | Whether the element should flip its orientation (e.g. top to bottom or left to right) when there is insufficient room for it to render completely. |
-| `style` | `React.CSSProperties \| ((values: TooltipRenderProps & { defaultStyle: React.CSSProperties }) => React.CSSProperties \| undefined)` |  | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
-| `triggerRef` | `RefObject<Element \| null>` |  | The ref for the element which the tooltip positions itself with respect to. When used within a TooltipTrigger this is set automatically. It is only required when used standalone. |
-| `UNSTABLE_portalContainer` | `Element` | `document.body` | The container element in which the overlay portal will be placed. This may have unknown behavior depending on where it is portalled to. |
+| Prop | Type | Description |
+| --- | --- | --- |
+| `children` (required) | `React.ReactNode` | The tooltip's content. |
+| `aria-describedby` | `string` | Identifies the element (or elements) that describes the object. |
+| `aria-details` | `string` | Identifies the element (or elements) that provide a detailed, extended description for the object. |
+| `aria-label` | `string` | Defines a string value that labels the current element. |
+| `aria-labelledby` | `string` | Identifies the element (or elements) that labels the current element. |
+| `arrowBoundaryOffset` | `number` | The minimum distance the arrow's edge should be from the edge of the overlay element. Default: `0` |
+| `className` | `string \| ((values: TooltipRenderProps & { defaultClassName: string \| undefined }) => string)` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
+| `containerPadding` | `number` | The placement padding that should be applied between the element and its surrounding container. Default: `12` |
+| `crossOffset` | `number` | The additional offset applied along the cross axis between the element and its anchor element. Default: `0` |
+| `defaultOpen` | `boolean` | Whether the overlay is open by default (uncontrolled). |
+| `isEntering` | `boolean` | Whether the tooltip is currently performing an entry animation. |
+| `isExiting` | `boolean` | Whether the tooltip is currently performing an exit animation. |
+| `isOpen` | `boolean` | Whether the element is rendered. |
+| `offset` | `number` | The additional offset applied along the main axis between the element and its anchor element. Default: `0` |
+| `onOpenChange` | `(isOpen: boolean) => void` | Handler that is called when the overlay's open state changes. |
+| `placement` | `Placement` | The placement of the tooltip with respect to the trigger. Default: `"top"` |
+| `shouldFlip` | `boolean` | Whether the element should flip its orientation (e.g. top to bottom or left to right) when there is insufficient room for it to render completely. Default: `true` |
+| `style` | `React.CSSProperties \| ((values: TooltipRenderProps & { defaultStyle: React.CSSProperties }) => React.CSSProperties \| undefined)` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `triggerRef` | `RefObject<Element \| null>` | The ref for the element which the tooltip positions itself with respect to. When used within a TooltipTrigger this is set automatically. It is only required when used standalone. |
+| `UNSTABLE_portalContainer` | `Element` | The container element in which the overlay portal will be placed. This may have unknown behavior depending on where it is portalled to. Default: `document.body` |

@@ -158,35 +158,35 @@ import { ArrowUpIcon, ArrowUpLeftIcon, ArrowUpRightIcon, MoveDownIcon, MoveDownL
 
 ## Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `children` (required) | `React.ReactNode` |  | The popover's content. |
-| `aria-describedby` | `string` |  | Identifies the element (or elements) that describes the object. |
-| `aria-details` | `string` |  | Identifies the element (or elements) that provide a detailed, extended description for the object. |
-| `aria-label` | `string` |  | Defines a string value that labels the current element. |
-| `aria-labelledby` | `string` |  | Identifies the element (or elements) that labels the current element. |
-| `arrowBoundaryOffset` | `number` | `0` | The minimum distance the arrow's edge should be from the edge of the overlay element. |
-| `boundaryElement` | `Element` | `document.body` | Element that that serves as the positioning boundary. |
-| `className` | `string \| ((values: PopoverRenderProps & { defaultClassName: string \| undefined }) => string)` |  | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
-| `containerPadding` | `number` | `12` | The placement padding that should be applied between the element and its surrounding container. |
-| `crossOffset` | `number` | `0` | The additional offset applied along the cross axis between the element and its anchor element. |
-| `defaultOpen` | `boolean` |  | Whether the overlay is open by default (uncontrolled). |
-| `isEntering` | `boolean` |  | Whether the popover is currently performing an entry animation. |
-| `isExiting` | `boolean` |  | Whether the popover is currently performing an exit animation. |
-| `isKeyboardDismissDisabled` | `boolean` | `false` | Whether pressing the escape key to close the popover should be disabled. Most popovers should not use this option. When set to true, an alternative way to close the popover with a keyboard must be provided. |
-| `isNonModal` | `boolean` |  | Whether the popover is non-modal, i.e. elements outside the popover may be interacted with by assistive technologies. Most popovers should not use this option as it may negatively impact the screen reader experience. Only use with components such as combobox, which are designed to handle this situation carefully. |
-| `isOpen` | `boolean` |  | Whether the overlay is open by default (controlled). |
-| `maxHeight` | `number` |  | The maxHeight specified for the overlay element. By default, it will take all space up to the current viewport height. |
-| `offset` | `number` | `8` | The additional offset applied along the main axis between the element and its anchor element. |
-| `onOpenChange` | `(isOpen: boolean) => void` |  | Handler that is called when the overlay's open state changes. |
-| `placement` | `Placement` | `"bottom"` | The placement of the element with respect to its anchor element. |
-| `scrollRef` | `RefObject<Element \| null>` | `overlayRef` | A ref for the scrollable region within the overlay. |
-| `shouldCloseOnInteractOutside` | `(element: Element) => boolean` |  | When user interacts with the argument element outside of the popover ref, return true if onClose should be called. This gives you a chance to filter out interaction with elements that should not dismiss the popover. By default, onClose will always be called on interaction outside the popover ref. |
-| `shouldFlip` | `boolean` | `true` | Whether the element should flip its orientation (e.g. top to bottom or left to right) when there is insufficient room for it to render completely. |
-| `shouldUpdatePosition` | `boolean` | `true` | Whether the overlay should update its position automatically. |
-| `showArrow` | `boolean` |  | Whether to show an arrow that points at the trigger. |
-| `slot` | `string \| null` |  | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
-| `style` | `React.CSSProperties \| ((values: PopoverRenderProps & { defaultStyle: React.CSSProperties }) => React.CSSProperties \| undefined)` |  | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
-| `trigger` | `string` |  | The name of the component that triggered the popover. This is reflected on the element as the `data-trigger` attribute, and can be used to provide specific styles for the popover depending on which element triggered it. |
-| `triggerRef` | `RefObject<Element \| null>` |  | The ref for the element which the popover positions itself with respect to. When used within a trigger component such as DialogTrigger, MenuTrigger, Select, etc., this is set automatically. It is only required when used standalone. |
-| `UNSTABLE_portalContainer` | `Element` | `document.body` | The container element in which the overlay portal will be placed. This may have unknown behavior depending on where it is portalled to. |
+| Prop | Type | Description |
+| --- | --- | --- |
+| `children` (required) | `React.ReactNode` | The popover's content. |
+| `aria-describedby` | `string` | Identifies the element (or elements) that describes the object. |
+| `aria-details` | `string` | Identifies the element (or elements) that provide a detailed, extended description for the object. |
+| `aria-label` | `string` | Defines a string value that labels the current element. |
+| `aria-labelledby` | `string` | Identifies the element (or elements) that labels the current element. |
+| `arrowBoundaryOffset` | `number` | The minimum distance the arrow's edge should be from the edge of the overlay element. Default: `0` |
+| `boundaryElement` | `Element` | Element that that serves as the positioning boundary. Default: `document.body` |
+| `className` | `string \| ((values: PopoverRenderProps & { defaultClassName: string \| undefined }) => string)` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
+| `containerPadding` | `number` | The placement padding that should be applied between the element and its surrounding container. Default: `12` |
+| `crossOffset` | `number` | The additional offset applied along the cross axis between the element and its anchor element. Default: `0` |
+| `defaultOpen` | `boolean` | Whether the overlay is open by default (uncontrolled). |
+| `isEntering` | `boolean` | Whether the popover is currently performing an entry animation. |
+| `isExiting` | `boolean` | Whether the popover is currently performing an exit animation. |
+| `isKeyboardDismissDisabled` | `boolean` | Whether pressing the escape key to close the popover should be disabled. Most popovers should not use this option. When set to true, an alternative way to close the popover with a keyboard must be provided. Default: `false` |
+| `isNonModal` | `boolean` | Whether the popover is non-modal, i.e. elements outside the popover may be interacted with by assistive technologies. Most popovers should not use this option as it may negatively impact the screen reader experience. Only use with components such as combobox, which are designed to handle this situation carefully. |
+| `isOpen` | `boolean` | Whether the overlay is open by default (controlled). |
+| `maxHeight` | `number` | The maxHeight specified for the overlay element. By default, it will take all space up to the current viewport height. |
+| `offset` | `number` | The additional offset applied along the main axis between the element and its anchor element. Default: `8` |
+| `onOpenChange` | `(isOpen: boolean) => void` | Handler that is called when the overlay's open state changes. |
+| `placement` | `Placement` | The placement of the element with respect to its anchor element. Default: `"bottom"` |
+| `scrollRef` | `RefObject<Element \| null>` | A ref for the scrollable region within the overlay. Default: `overlayRef` |
+| `shouldCloseOnInteractOutside` | `(element: Element) => boolean` | When user interacts with the argument element outside of the popover ref, return true if onClose should be called. This gives you a chance to filter out interaction with elements that should not dismiss the popover. By default, onClose will always be called on interaction outside the popover ref. |
+| `shouldFlip` | `boolean` | Whether the element should flip its orientation (e.g. top to bottom or left to right) when there is insufficient room for it to render completely. Default: `true` |
+| `shouldUpdatePosition` | `boolean` | Whether the overlay should update its position automatically. Default: `true` |
+| `showArrow` | `boolean` | Whether to show an arrow that points at the trigger. |
+| `slot` | `string \| null` | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
+| `style` | `React.CSSProperties \| ((values: PopoverRenderProps & { defaultStyle: React.CSSProperties }) => React.CSSProperties \| undefined)` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `trigger` | `string` | The name of the component that triggered the popover. This is reflected on the element as the `data-trigger` attribute, and can be used to provide specific styles for the popover depending on which element triggered it. |
+| `triggerRef` | `RefObject<Element \| null>` | The ref for the element which the popover positions itself with respect to. When used within a trigger component such as DialogTrigger, MenuTrigger, Select, etc., this is set automatically. It is only required when used standalone. |
+| `UNSTABLE_portalContainer` | `Element` | The container element in which the overlay portal will be placed. This may have unknown behavior depending on where it is portalled to. Default: `document.body` |

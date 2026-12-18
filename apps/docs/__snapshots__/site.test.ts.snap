@@ -10,7 +10,7 @@ exports[`/docs/components/avatar 1`] = `"document 15, font 170, image 30, script
 
 exports[`/docs/components/breadcrumbs 1`] = `"document 20, font 170, script 240, stylesheet 15"`;
 
-exports[`/docs/components/button 1`] = `"document 30, font 170, script 240, stylesheet 15"`;
+exports[`/docs/components/button 1`] = `"document 35, font 170, script 240, stylesheet 15"`;
 
 exports[`/docs/components/card 1`] = `"document 20, font 170, script 250, stylesheet 15"`;
 
@@ -36,7 +36,7 @@ exports[`/docs/components/copy-button 1`] = `"document 25, font 170, script 240,
 
 exports[`/docs/components/description 1`] = `"document 15, font 170, script 240, stylesheet 15"`;
 
-exports[`/docs/components/dialog 1`] = `"document 30, font 170, script 240, stylesheet 15"`;
+exports[`/docs/components/dialog 1`] = `"document 25, font 170, script 240, stylesheet 15"`;
 
 exports[`/docs/components/disclosure 1`] = `"document 15, font 170, script 240, stylesheet 15"`;
 
@@ -52,7 +52,7 @@ exports[`/docs/components/form 1`] = `"document 25, font 170, script 280, styles
 
 exports[`/docs/components/form-checkbox-group 1`] = `"document 25, font 170, script 250, stylesheet 15"`;
 
-exports[`/docs/components/form-combo-box 1`] = `"document 30, font 170, script 260, stylesheet 15"`;
+exports[`/docs/components/form-combo-box 1`] = `"document 35, font 170, script 260, stylesheet 15"`;
 
 exports[`/docs/components/form-reset-on-submit 1`] = `"document 15, font 170, script 265, stylesheet 15"`;
 

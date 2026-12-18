@@ -169,29 +169,29 @@ import { Card, Cell, Column, Row, Table, TableBody, TableHeader } from "@ui-kit.
 
 ## Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `aria-describedby` | `string` |  | Identifies the element (or elements) that describes the object. |
-| `aria-details` | `string` |  | Identifies the element (or elements) that provide a detailed, extended description for the object. |
-| `aria-label` | `string` |  | Defines a string value that labels the current element. |
-| `aria-labelledby` | `string` |  | Identifies the element (or elements) that labels the current element. |
-| `children` | `React.ReactNode` |  | The elements that make up the table. Includes the TableHeader, TableBody, Columns, and Rows. |
-| `className` | `string \| ((values: TableRenderProps & { defaultClassName: string \| undefined }) => string)` |  | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
-| `defaultSelectedKeys` | `Iterable<Key> \| "all"` |  | The initial selected keys in the collection (uncontrolled). |
-| `disabledBehavior` | `DisabledBehavior` | `"selection"` | Whether `disabledKeys` applies to all interactions, or only selection. |
-| `disabledKeys` | `Iterable<Key>` |  | A list of row keys to disable. |
-| `disallowEmptySelection` | `boolean` |  | Whether the collection allows empty selection. |
-| `dragAndDropHooks` | `DragAndDropHooks` |  | The drag and drop hooks returned by `useDragAndDrop` used to enable drag and drop behavior for the Table. |
-| `escapeKeyBehavior` | `"clearSelection" \| "none"` | `"clearSelection"` | Whether pressing the escape key should clear selection in the table or not. Most experiences should not modify this option as it eliminates a keyboard user's ability to easily clear selection. Only use if the escape key is being handled externally or should not trigger selection clearing contextually. |
-| `isCompact` | `boolean` |  | Whether to remove the padding before the first column and after the last, to line the table up with the content around it. |
-| `onRowAction` | `(key: Key) => void` |  | Handler that is called when a user performs an action on the row. |
-| `onScroll` | `(e: React.UIEvent<HTMLTableElement, UIEvent>) => void` |  | Handler that is called when a user scrolls. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/scroll_event). |
-| `onSelectionChange` | `(keys: Selection) => void` |  | Handler that is called when the selection changes. |
-| `onSortChange` | `(descriptor: SortDescriptor) => any` |  | Handler that is called when the sorted column or direction changes. |
-| `selectedKeys` | `Iterable<Key> \| "all"` |  | The currently selected keys in the collection (controlled). |
-| `selectionBehavior` | `SelectionBehavior` | `"toggle"` | How multiple selection should behave in the collection. |
-| `selectionMode` | `SelectionMode` |  | The type of selection that is allowed in the collection. |
-| `shouldSelectOnPressUp` | `boolean` |  | Whether selection should occur on press up instead of press down. |
-| `slot` | `string \| null` |  | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
-| `sortDescriptor` | `SortDescriptor` |  | The current sorted column and direction. |
-| `style` | `React.CSSProperties \| ((values: TableRenderProps & { defaultStyle: React.CSSProperties }) => React.CSSProperties \| undefined)` |  | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| Prop | Type | Description |
+| --- | --- | --- |
+| `aria-describedby` | `string` | Identifies the element (or elements) that describes the object. |
+| `aria-details` | `string` | Identifies the element (or elements) that provide a detailed, extended description for the object. |
+| `aria-label` | `string` | Defines a string value that labels the current element. |
+| `aria-labelledby` | `string` | Identifies the element (or elements) that labels the current element. |
+| `children` | `React.ReactNode` | The elements that make up the table. Includes the TableHeader, TableBody, Columns, and Rows. |
+| `className` | `string \| ((values: TableRenderProps & { defaultClassName: string \| undefined }) => string)` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
+| `defaultSelectedKeys` | `Iterable<Key> \| "all"` | The initial selected keys in the collection (uncontrolled). |
+| `disabledBehavior` | `DisabledBehavior` | Whether `disabledKeys` applies to all interactions, or only selection. Default: `"selection"` |
+| `disabledKeys` | `Iterable<Key>` | A list of row keys to disable. |
+| `disallowEmptySelection` | `boolean` | Whether the collection allows empty selection. |
+| `dragAndDropHooks` | `DragAndDropHooks` | The drag and drop hooks returned by `useDragAndDrop` used to enable drag and drop behavior for the Table. |
+| `escapeKeyBehavior` | `"clearSelection" \| "none"` | Whether pressing the escape key should clear selection in the table or not. Most experiences should not modify this option as it eliminates a keyboard user's ability to easily clear selection. Only use if the escape key is being handled externally or should not trigger selection clearing contextually. Default: `"clearSelection"` |
+| `isCompact` | `boolean` | Whether to remove the padding before the first column and after the last, to line the table up with the content around it. |
+| `onRowAction` | `(key: Key) => void` | Handler that is called when a user performs an action on the row. |
+| `onScroll` | `(e: React.UIEvent<HTMLTableElement, UIEvent>) => void` | Handler that is called when a user scrolls. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/scroll_event). |
+| `onSelectionChange` | `(keys: Selection) => void` | Handler that is called when the selection changes. |
+| `onSortChange` | `(descriptor: SortDescriptor) => any` | Handler that is called when the sorted column or direction changes. |
+| `selectedKeys` | `Iterable<Key> \| "all"` | The currently selected keys in the collection (controlled). |
+| `selectionBehavior` | `SelectionBehavior` | How multiple selection should behave in the collection. Default: `"toggle"` |
+| `selectionMode` | `SelectionMode` | The type of selection that is allowed in the collection. |
+| `shouldSelectOnPressUp` | `boolean` | Whether selection should occur on press up instead of press down. |
+| `slot` | `string \| null` | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
+| `sortDescriptor` | `SortDescriptor` | The current sorted column and direction. |
+| `style` | `React.CSSProperties \| ((values: TableRenderProps & { defaultStyle: React.CSSProperties }) => React.CSSProperties \| undefined)` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |

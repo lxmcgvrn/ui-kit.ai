@@ -74,10 +74,10 @@ import { InfoIcon } from "lucide-react";
 
 ## Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `text` (required) | `string` |  | The message. |
-| `actions` | `ActionNodes` |  | Up to two actions, such as buttons, shown at the end of the alert. |
-| `className` | `string` |  | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
-| `icon` | `React.JSX.Element` | `<InfoIcon />` | The icon shown before the text. |
-| `intent` | `Intent` |  | The [intent](https://ui-kit.ai/docs/getting-started/theme#intent-api) to express, which restyles the element in its semantic color. |
+| Prop | Type | Description |
+| --- | --- | --- |
+| `text` (required) | `string` | The message. |
+| `actions` | `ActionNodes` | Up to two actions, such as buttons, shown at the end of the alert. |
+| `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
+| `icon` | `React.JSX.Element` | The icon shown before the text. Default: `<InfoIcon />` |
+| `intent` | `Intent` | The [intent](https://ui-kit.ai/docs/getting-started/theme#intent-api) to express, which restyles the element in its semantic color. |

@@ -81,57 +81,57 @@ import { SearchIcon } from "lucide-react";
 
 ## Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `aria-activedescendant` | `string` |  | Identifies the currently active element when DOM focus is on a composite widget, textbox, group, or application. |
-| `aria-autocomplete` | `"none" \| "list" \| "inline" \| "both"` |  | Indicates whether inputting text could trigger display of one or more predictions of the user's intended value for an input and specifies how predictions would be presented if they are made. |
-| `aria-controls` | `string` |  | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
-| `aria-describedby` | `string` |  | Identifies the element (or elements) that describes the object. |
-| `aria-details` | `string` |  | Identifies the element (or elements) that provide a detailed, extended description for the object. |
-| `aria-errormessage` | `string` |  | Identifies the element that provides an error message for the object. |
-| `aria-haspopup` | `boolean \| "true" \| "false" \| "menu" \| "listbox" \| "tree" \| "grid" \| "dialog"` |  | Indicates the availability and type of interactive popup element, such as menu or dialog, that can be triggered by an element. |
-| `aria-label` | `string` |  | Defines a string value that labels the current element. |
-| `aria-labelledby` | `string` |  | Identifies the element (or elements) that labels the current element. |
-| `autoComplete` | `string` |  | Describes the type of autocomplete functionality the input should provide if any. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefautocomplete). |
-| `autoCorrect` | `string` |  | An attribute that takes as its value a space-separated string that describes what, if any, type of autocomplete functionality the input should provide. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#autocomplete). |
-| `autoFocus` | `boolean` |  | Whether the element should receive focus on render. |
-| `children` | `React.ReactNode \| ((values: SearchFieldRenderProps & { defaultChildren: React.ReactNode }) => React.ReactNode)` | `<Input />` | The children of the component. A function may be provided to alter the children based on component state. |
-| `className` | `string \| ((values: SearchFieldRenderProps & { defaultClassName: string \| undefined }) => string)` |  | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
-| `defaultValue` | `string` |  | The default value (uncontrolled). |
-| `enterKeyHint` | `"search" \| "enter" \| "done" \| "go" \| "next" \| "previous" \| "send"` |  | An enumerated attribute that defines what action label or icon to preset for the enter key on virtual keyboards. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/enterkeyhint). |
-| `excludeFromTabOrder` | `boolean` |  | Whether to exclude the element from the sequential tab order. If true, the element will not be focusable via the keyboard by tabbing. This should be avoided except in rare scenarios where an alternative means of accessing the element or its functionality via the keyboard is available. |
-| `id` | `string` |  | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |
-| `inputMode` | `"search" \| "text" \| "none" \| "url" \| "tel" \| "email" \| "numeric" \| "decimal"` |  | Hints at the type of data that might be entered by the user while editing the element or its contents. See [MDN](https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-inputmode-attribute). |
-| `isDisabled` | `boolean` |  | Whether the input is disabled. |
-| `isInvalid` | `boolean` |  | Whether the input value is invalid. |
-| `isReadOnly` | `boolean` |  | Whether the input can be selected but not changed by the user. |
-| `isRequired` | `boolean` |  | Whether user input is required on the input before form submission. |
-| `maxLength` | `number` |  | The maximum number of characters supported by the input. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefmaxlength). |
-| `minLength` | `number` |  | The minimum number of characters required by the input. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefminlength). |
-| `name` | `string` |  | The name of the input element, used when submitting an HTML form. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefname). |
-| `onBeforeInput` | `React.FormEventHandler<HTMLInputElement>` |  | Handler that is called when the input value is about to be modified. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/beforeinput_event). |
-| `onBlur` | `(e: React.FocusEvent<HTMLInputElement, Element>) => void` |  | Handler that is called when the element loses focus. |
-| `onChange` | `(value: string) => void` |  | Handler that is called when the value changes. |
-| `onClear` | `() => void` |  | Handler that is called when the clear button is pressed. |
-| `onCompositionEnd` | `React.CompositionEventHandler<HTMLInputElement>` |  | Handler that is called when a text composition system completes or cancels the current text composition session. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionend_event). |
-| `onCompositionStart` | `React.CompositionEventHandler<HTMLInputElement>` |  | Handler that is called when a text composition system starts a new text composition session. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionstart_event). |
-| `onCompositionUpdate` | `React.CompositionEventHandler<HTMLInputElement>` |  | Handler that is called when a new character is received in the current text composition session. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionupdate_event). |
-| `onCopy` | `React.ClipboardEventHandler<HTMLInputElement>` |  | Handler that is called when the user copies text. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/oncopy). |
-| `onCut` | `React.ClipboardEventHandler<HTMLInputElement>` |  | Handler that is called when the user cuts text. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/oncut). |
-| `onFocus` | `(e: React.FocusEvent<HTMLInputElement, Element>) => void` |  | Handler that is called when the element receives focus. |
-| `onFocusChange` | `(isFocused: boolean) => void` |  | Handler that is called when the element's focus status changes. |
-| `onInput` | `React.FormEventHandler<HTMLInputElement>` |  | Handler that is called when the input value is modified. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event). |
-| `onKeyDown` | `(e: KeyboardEvent) => void` |  | Handler that is called when a key is pressed. |
-| `onKeyUp` | `(e: KeyboardEvent) => void` |  | Handler that is called when a key is released. |
-| `onPaste` | `React.ClipboardEventHandler<HTMLInputElement>` |  | Handler that is called when the user pastes text. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/onpaste). |
-| `onSelect` | `React.ReactEventHandler<HTMLInputElement>` |  | Handler that is called when text in the input is selected. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/select_event). |
-| `onSubmit` | `(value: string) => void` |  | Handler that is called when the SearchField is submitted. |
-| `pattern` | `string` |  | Regex pattern that the value of the input must match to be valid. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefpattern). |
-| `ref` | `React.ForwardedRef<HTMLDivElement>` |  | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
-| `slot` | `string \| null` |  | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
-| `spellCheck` | `string` |  | An enumerated attribute that defines whether the element may be checked for spelling errors. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/spellcheck). |
-| `style` | `React.CSSProperties \| ((values: SearchFieldRenderProps & { defaultStyle: React.CSSProperties }) => React.CSSProperties \| undefined)` |  | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
-| `type` | `(string & {}) \| "search" \| "text" \| "url" \| "tel" \| "email" \| "password"` |  | The type of input to render. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdeftype). |
-| `validate` | `(value: string) => true \| ValidationError \| null \| undefined` |  | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
-| `validationBehavior` | `"native" \| "aria"` | `"native"` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. |
-| `value` | `string` |  | The current value (controlled). |
+| Prop | Type | Description |
+| --- | --- | --- |
+| `aria-activedescendant` | `string` | Identifies the currently active element when DOM focus is on a composite widget, textbox, group, or application. |
+| `aria-autocomplete` | `"none" \| "list" \| "inline" \| "both"` | Indicates whether inputting text could trigger display of one or more predictions of the user's intended value for an input and specifies how predictions would be presented if they are made. |
+| `aria-controls` | `string` | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
+| `aria-describedby` | `string` | Identifies the element (or elements) that describes the object. |
+| `aria-details` | `string` | Identifies the element (or elements) that provide a detailed, extended description for the object. |
+| `aria-errormessage` | `string` | Identifies the element that provides an error message for the object. |
+| `aria-haspopup` | `boolean \| "true" \| "false" \| "menu" \| "listbox" \| "tree" \| "grid" \| "dialog"` | Indicates the availability and type of interactive popup element, such as menu or dialog, that can be triggered by an element. |
+| `aria-label` | `string` | Defines a string value that labels the current element. |
+| `aria-labelledby` | `string` | Identifies the element (or elements) that labels the current element. |
+| `autoComplete` | `string` | Describes the type of autocomplete functionality the input should provide if any. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefautocomplete). |
+| `autoCorrect` | `string` | An attribute that takes as its value a space-separated string that describes what, if any, type of autocomplete functionality the input should provide. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#autocomplete). |
+| `autoFocus` | `boolean` | Whether the element should receive focus on render. |
+| `children` | `React.ReactNode \| ((values: SearchFieldRenderProps & { defaultChildren: React.ReactNode }) => React.ReactNode)` | The children of the component. A function may be provided to alter the children based on component state. Default: `<Input />` |
+| `className` | `string \| ((values: SearchFieldRenderProps & { defaultClassName: string \| undefined }) => string)` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
+| `defaultValue` | `string` | The default value (uncontrolled). |
+| `enterKeyHint` | `"search" \| "enter" \| "done" \| "go" \| "next" \| "previous" \| "send"` | An enumerated attribute that defines what action label or icon to preset for the enter key on virtual keyboards. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/enterkeyhint). |
+| `excludeFromTabOrder` | `boolean` | Whether to exclude the element from the sequential tab order. If true, the element will not be focusable via the keyboard by tabbing. This should be avoided except in rare scenarios where an alternative means of accessing the element or its functionality via the keyboard is available. |
+| `id` | `string` | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |
+| `inputMode` | `"search" \| "text" \| "none" \| "url" \| "tel" \| "email" \| "numeric" \| "decimal"` | Hints at the type of data that might be entered by the user while editing the element or its contents. See [MDN](https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-inputmode-attribute). |
+| `isDisabled` | `boolean` | Whether the input is disabled. |
+| `isInvalid` | `boolean` | Whether the input value is invalid. |
+| `isReadOnly` | `boolean` | Whether the input can be selected but not changed by the user. |
+| `isRequired` | `boolean` | Whether user input is required on the input before form submission. |
+| `maxLength` | `number` | The maximum number of characters supported by the input. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefmaxlength). |
+| `minLength` | `number` | The minimum number of characters required by the input. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefminlength). |
+| `name` | `string` | The name of the input element, used when submitting an HTML form. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefname). |
+| `onBeforeInput` | `React.FormEventHandler<HTMLInputElement>` | Handler that is called when the input value is about to be modified. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/beforeinput_event). |
+| `onBlur` | `(e: React.FocusEvent<HTMLInputElement, Element>) => void` | Handler that is called when the element loses focus. |
+| `onChange` | `(value: string) => void` | Handler that is called when the value changes. |
+| `onClear` | `() => void` | Handler that is called when the clear button is pressed. |
+| `onCompositionEnd` | `React.CompositionEventHandler<HTMLInputElement>` | Handler that is called when a text composition system completes or cancels the current text composition session. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionend_event). |
+| `onCompositionStart` | `React.CompositionEventHandler<HTMLInputElement>` | Handler that is called when a text composition system starts a new text composition session. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionstart_event). |
+| `onCompositionUpdate` | `React.CompositionEventHandler<HTMLInputElement>` | Handler that is called when a new character is received in the current text composition session. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionupdate_event). |
+| `onCopy` | `React.ClipboardEventHandler<HTMLInputElement>` | Handler that is called when the user copies text. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/oncopy). |
+| `onCut` | `React.ClipboardEventHandler<HTMLInputElement>` | Handler that is called when the user cuts text. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/oncut). |
+| `onFocus` | `(e: React.FocusEvent<HTMLInputElement, Element>) => void` | Handler that is called when the element receives focus. |
+| `onFocusChange` | `(isFocused: boolean) => void` | Handler that is called when the element's focus status changes. |
+| `onInput` | `React.FormEventHandler<HTMLInputElement>` | Handler that is called when the input value is modified. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event). |
+| `onKeyDown` | `(e: KeyboardEvent) => void` | Handler that is called when a key is pressed. |
+| `onKeyUp` | `(e: KeyboardEvent) => void` | Handler that is called when a key is released. |
+| `onPaste` | `React.ClipboardEventHandler<HTMLInputElement>` | Handler that is called when the user pastes text. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/onpaste). |
+| `onSelect` | `React.ReactEventHandler<HTMLInputElement>` | Handler that is called when text in the input is selected. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/select_event). |
+| `onSubmit` | `(value: string) => void` | Handler that is called when the SearchField is submitted. |
+| `pattern` | `string` | Regex pattern that the value of the input must match to be valid. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefpattern). |
+| `ref` | `React.ForwardedRef<HTMLDivElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
+| `slot` | `string \| null` | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
+| `spellCheck` | `string` | An enumerated attribute that defines whether the element may be checked for spelling errors. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/spellcheck). |
+| `style` | `React.CSSProperties \| ((values: SearchFieldRenderProps & { defaultStyle: React.CSSProperties }) => React.CSSProperties \| undefined)` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `type` | `(string & {}) \| "search" \| "text" \| "url" \| "tel" \| "email" \| "password"` | The type of input to render. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdeftype). |
+| `validate` | `(value: string) => true \| ValidationError \| null \| undefined` | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
+| `validationBehavior` | `"native" \| "aria"` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. Default: `"native"` |
+| `value` | `string` | The current value (controlled). |

@@ -15,7 +15,7 @@ import { Chat, ChatMessage } from "@ui-kit.ai/components";
 
 ## Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `children` (required) | `React.ReactNode` |  | The messages, as `ChatMessage` elements. |
-| `className` | `string` |  | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
+| Prop | Type | Description |
+| --- | --- | --- |
+| `children` (required) | `React.ReactNode` | The messages, as `ChatMessage` elements. |
+| `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |

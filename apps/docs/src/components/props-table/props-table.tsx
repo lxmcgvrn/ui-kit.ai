@@ -4,20 +4,30 @@ import type { Prop } from '../../lib/components'
 
 import { formatType } from './lib/format-type'
 
+/** The length a type's lines wrap at, to fit its column. */
+const TYPE_WIDTH = 32
+
 export function PropsTable({ props }: { props: Prop[] }) {
     return (
-        // The Markdown copy writes it as a table, from its `data-*` attributes.
-        <dl
-            className='border-default border-b'
-            data-props
-        >
-            {props.map((prop) => (
-                <PropRow
-                    key={prop.name}
-                    prop={prop}
-                />
-            ))}
-        </dl>
+        <div className='overflow-x-auto'>
+            <table className='w-full min-w-2xl text-left text-sm'>
+                <thead>
+                    <tr className='border-default text-lo-contrast border-b'>
+                        <th className='py-2 pr-4 font-semibold'>Prop</th>
+                        <th className='w-[45%] py-2 pr-4 font-semibold'>Type</th>
+                        <th className='py-2 font-semibold'>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {props.map((prop) => (
+                        <PropRow
+                            key={prop.name}
+                            prop={prop}
+                        />
+                    ))}
+                </tbody>
+            </table>
+        </div>
     )
 }
 
@@ -26,46 +36,36 @@ async function PropRow({
 }: {
     prop: Prop
 }) {
+    const line = await formatType(type)
+
     return (
-        // The name on the left, level with its type; the rest stacks under the type.
-        <div className='border-default grid items-baseline gap-x-6 gap-y-3 border-t py-4 md:grid-cols-[1fr_3fr]'>
-            <dt>
-                <code className='text-hi-contrast font-mono text-sm font-medium break-words'>
-                    {name}
-                </code>
-            </dt>
-            <dd
-                className='min-w-0'
-                data-type={await formatType(type, Infinity)}
+        <tr className='border-default border-b align-top'>
+            <th
+                className='py-3 pr-4 font-normal'
+                scope='row'
             >
-                <CodeBlock language='ts'>{await formatType(type)}</CodeBlock>
-            </dd>
-            {/* What happens without it: it's required, or it falls back to a default. */}
-            {isRequired ? (
-                <dd
-                    className='text-hi-contrast text-sm font-medium md:col-start-2'
-                    data-required
+                <code className='text-hi-contrast font-mono font-medium'>{name}</code>
+                {isRequired && ' (required)'}
+            </th>
+            <td className='py-3 pr-4'>
+                {/* The Markdown copy has the type on one line, as a table's cell must be. */}
+                <code className='hidden'>{line}</code>
+                <CodeBlock
+                    className='text-xs/5 wrap-anywhere whitespace-pre-wrap'
+                    data-no-markdown
+                    language='ts'
                 >
-                    Required
-                </dd>
-            ) : (
-                defaultValue != null && (
-                    <dd
-                        className='text-lo-contrast text-sm md:col-start-2'
-                        data-default
-                    >
+                    {line.length > TYPE_WIDTH ? await formatType(type, TYPE_WIDTH) : line}
+                </CodeBlock>
+            </td>
+            <td className='py-3'>
+                <Markdown>{description}</Markdown>
+                {defaultValue != null && (
+                    <p className='text-lo-contrast mt-1'>
                         Default: <CodeInline>{await formatType(defaultValue)}</CodeInline>
-                    </dd>
-                )
-            )}
-            {description !== '' && (
-                <dd
-                    className='min-w-0 text-sm md:col-start-2'
-                    data-description
-                >
-                    <Markdown>{description}</Markdown>
-                </dd>
-            )}
-        </div>
+                    </p>
+                )}
+            </td>
+        </tr>
     )
 }

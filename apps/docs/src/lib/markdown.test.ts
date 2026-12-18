@@ -10,35 +10,43 @@ test.each([
         'Save\n',
     ],
     [
-        'neither list items nor table cells that have data-no-markdown',
-        '<main><ul><li>Source</li><li data-no-markdown>Markdown</li></ul><table><tbody><tr><td>bg-base</td><td data-no-markdown>Aa</td></tr></tbody></table></main>',
-        '-   Source\n\n| bg-base |\n',
-    ],
-    [
-        'a table, with its first row as its header',
-        '<main><table><thead><tr><th>Class</th><th>Variable</th></tr></thead><tbody><tr><td><code>bg-base</code></td><td><code>--bg-base</code></td></tr></tbody></table></main>',
-        '| Class | Variable |\n| --- | --- |\n| `bg-base` | `--bg-base` |\n',
-    ],
-    [
-        'the pipes in a table cell',
-        '<main><table><tbody><tr><td>a | b</td></tr></tbody></table></main>',
-        '| a \\| b |\n',
+        'no list item that has data-no-markdown',
+        '<main><ul><li>Source</li><li data-no-markdown>Markdown</li></ul></main>',
+        '-   Source\n',
     ],
 ])('keeps %s', (_, html, markdown) => {
     expect(toMarkdown(html)).toBe(markdown)
 })
 
-test('writes a props table as a table, with a row for each prop', () => {
-    const html = `<main><dl data-props>
-        <div><dt><code>value</code></dt><dd data-type="string"><pre><code>string</code></pre></dd><dd data-required>Required</dd><dd data-description><p>The text to <a href="/copy">copy</a>.</p></dd></div>
-        <div><dt><code>size</code></dt><dd data-type="'lg' | 'sm'"><pre><code>'lg'\n| 'sm'</code></pre></dd><dd data-default>Default: <code>'lg'</code></dd></div>
-    </dl></main>`
+test.each([
+    [
+        'with a divider under its header',
+        '<tr><th>Class</th><th>Variable</th></tr>',
+        '<tr><td><code>bg-base</code></td><td><code>--bg-base</code></td></tr>',
+        '| Class | Variable |\n| --- | --- |\n| `bg-base` | `--bg-base` |\n',
+    ],
+    [
+        'without a column that has data-no-markdown',
+        '<tr><th>Class</th><th data-no-markdown>Info</th></tr>',
+        '<tr><td>bg-base</td><td data-no-markdown>Aa</td></tr>',
+        '| Class |\n| --- |\n| bg-base |\n',
+    ],
+    [
+        'with the pipes in its cells escaped',
+        '<tr><th>A | B</th></tr>',
+        "<tr><td><code>'lg' | 'sm'</code></td></tr>",
+        "| A \\| B |\n| --- |\n| `'lg' \\| 'sm'` |\n",
+    ],
+    [
+        'with the paragraphs in a cell on one line',
+        '<tr><th>Description</th></tr>',
+        '<tr><td><p>The size.</p><p>Default: <code>1</code></p></td></tr>',
+        '| Description |\n| --- |\n| The size. Default: `1` |\n',
+    ],
+])('writes a table %s', (_, head, body, markdown) => {
+    const html = `<main><table><thead>${head}</thead><tbody>${body}</tbody></table></main>`
 
-    expect(toMarkdown(html)).toBe(`| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| \`value\` (required) | \`string\` |  | The text to [copy](/copy). |
-| \`size\` | \`'lg' \\| 'sm'\` | \`'lg'\` |  |
-`)
+    expect(toMarkdown(html)).toBe(markdown)
 })
 
 test('throws when the page has no main', () => {
