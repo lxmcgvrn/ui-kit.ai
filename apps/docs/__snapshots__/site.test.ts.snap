@@ -2,7 +2,7 @@
 
 exports[`/ 1`] = `"document 30, font 130, image 225, script 285, stylesheet 15"`;
 
-exports[`/404 1`] = `"document 5, font 45, script 235, stylesheet 15"`;
+exports[`/404 1`] = `"document 10, font 45, script 235, stylesheet 15"`;
 
 exports[`/docs/components/alert 1`] = `"document 20, font 130, script 240, stylesheet 15"`;
 
@@ -18,7 +18,7 @@ exports[`/docs/components/chat 1`] = `"document 15, font 130, script 240, styles
 
 exports[`/docs/components/checkbox 1`] = `"document 20, font 130, script 240, stylesheet 15"`;
 
-exports[`/docs/components/checkbox-group 1`] = `"document 20, font 130, script 240, stylesheet 15"`;
+exports[`/docs/components/checkbox-group 1`] = `"document 25, font 130, script 240, stylesheet 15"`;
 
 exports[`/docs/components/code-block 1`] = `"document 20, font 130, script 240, stylesheet 15"`;
 
@@ -72,7 +72,7 @@ exports[`/docs/components/label 1`] = `"document 15, font 130, script 240, style
 
 exports[`/docs/components/link 1`] = `"document 20, font 130, script 240, stylesheet 15"`;
 
-exports[`/docs/components/list-box 1`] = `"document 25, font 130, script 240, stylesheet 15"`;
+exports[`/docs/components/list-box 1`] = `"document 30, font 130, script 240, stylesheet 15"`;
 
 exports[`/docs/components/loader 1`] = `"document 15, font 130, script 240, stylesheet 15"`;
 
@@ -102,7 +102,7 @@ exports[`/docs/components/tooltip 1`] = `"document 25, font 130, script 240, sty
 
 exports[`/docs/components/top-nav 1`] = `"document 15, font 130, script 240, stylesheet 15"`;
 
-exports[`/docs/getting-started/installation 1`] = `"document 10, font 130, script 240, stylesheet 15"`;
+exports[`/docs/getting-started/installation 1`] = `"document 15, font 130, script 240, stylesheet 15"`;
 
 exports[`/docs/getting-started/introduction 1`] = `"document 10, font 130, script 240, stylesheet 15"`;
 

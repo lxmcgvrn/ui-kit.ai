@@ -1,6 +1,7 @@
 import { CardBody, CardLink, CardTitle, Markdown } from '@ui-kit.ai/components'
 import Image, { type StaticImageData } from 'next/image'
 
+import { withoutLinks } from '../lib/links'
 import { getComponentPages, type Page } from '../lib/pages'
 
 interface ScreenshotModule {
@@ -23,7 +24,7 @@ export function AllComponentsCards() {
                         <CardTitle className='mb-2 group-hover:underline decoration-dotted'>
                             {page.title}
                         </CardTitle>
-                        <Markdown>{page.description}</Markdown>
+                        <Markdown>{withoutLinks(page.description)}</Markdown>
                     </CardBody>
                 </CardLink>
             ))}

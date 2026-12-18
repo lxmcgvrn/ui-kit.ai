@@ -2,25 +2,20 @@ import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import ts from 'typescript'
 
-import { toRelativeLinks } from './links'
+import { toComponentLink, toPlainText, toRelativeLinks } from './links'
 
 const COMPONENTS = path.join(process.cwd(), 'node_modules/@ui-kit.ai/components/src/components')
 
-/** A component's JSDoc, from the files in its folder, on one line, with links to the docs relative. */
+/**
+ * A component's JSDoc, from the files in its folder, on one line. Its links to
+ * the docs are relative, and the components it names link to their pages.
+ */
 export function getComponentDescription(slug: string, name: string) {
     const folder = path.join(COMPONENTS, slug)
-    for (const file of readdirSync(folder)) {
-        if (!file.endsWith('.tsx') || file.includes('.test.')) continue
-
-        const source = ts.createSourceFile(
-            file,
-            readFileSync(path.join(folder, file), 'utf8'),
-            ts.ScriptTarget.Latest,
-            true
-        )
-        const statement = source.statements.find((node) => declares(node, name))
+    for (const source of readSources(folder)) {
+        const statement = source.statements.find((node) => readNames(node).includes(name))
         const [jsDoc] = statement ? ts.getJSDocCommentsAndTags(statement) : []
-        const text = jsDoc != null && ts.isJSDoc(jsDoc) ? readMarkdown(jsDoc.comment) : null
+        const text = jsDoc != null && ts.isJSDoc(jsDoc) ? readMarkdown(jsDoc.comment, slug) : null
         if (text != null) return toRelativeLinks(text.replace(/\s+/g, ' '))
     }
 
@@ -29,90 +24,63 @@ export function getComponentDescription(slug: string, name: string) {
 
 /** A component's JSDoc as plain text, for its page's meta description. */
 export function getMetaDescription(slug: string, name: string) {
-    return getComponentDescription(slug, name).replaceAll('`', '')
+    return toPlainText(getComponentDescription(slug, name))
 }
+
+/** The file that declares each component, by name, read once. */
+function findFile(name: string) {
+    files ??= new Map(
+        readdirSync(COMPONENTS, { withFileTypes: true })
+            .filter((entry) => entry.isDirectory())
+            .flatMap((folder) =>
+                readSources(path.join(COMPONENTS, folder.name)).flatMap((source) =>
+                    source.statements.flatMap((statement) =>
+                        readNames(statement).map((declared) => [declared, source.fileName] as const)
+                    )
+                )
+            )
+    )
+
+    return files.get(name)
+}
+let files: Map<string, string> | undefined
 
 /**
- * Gives a component page's `metadata` the component's JSDoc as its
- * `description`. The page reads it when it renders, so a cached build of the
- * page never keeps an old one.
+ * A comment as Markdown. Each component it names, such as `{@linkcode Menu}`,
+ * links to its page, unless that's the page it's on.
  */
-export default function remarkComponentDescription() {
-    return (tree: { children: { data?: { estree?: Program } }[] }, file: { path: string }) => {
-        const slug = /docs\/components\/([^/]+)\/page\.mdx$/.exec(file.path)?.[1]
-        if (slug == null) return
-
-        for (const { data } of tree.children) {
-            const body = data?.estree?.body ?? []
-            const metadata = body
-                .flatMap((statement) => statement.declaration?.declarations ?? [])
-                .find((declarator) => declarator.id.name === 'metadata')?.init?.properties
-            const title = metadata?.find(({ key }) => (key.name ?? key.value) === 'title')
-            if (metadata == null || title == null) continue
-
-            const source = path.relative(
-                path.dirname(file.path),
-                path.join(import.meta.dirname, 'descriptions')
-            )
-            body.unshift({
-                source: { type: 'Literal', value: source.startsWith('.') ? source : `./${source}` },
-                specifiers: [{ imported: META, local: META, type: 'ImportSpecifier' }],
-                type: 'ImportDeclaration',
-            })
-            metadata.push({
-                computed: false,
-                key: { name: 'description', type: 'Identifier' },
-                kind: 'init',
-                method: false,
-                shorthand: false,
-                type: 'Property',
-                value: {
-                    arguments: [{ type: 'Literal', value: slug }, title.value],
-                    callee: META,
-                    optional: false,
-                    type: 'CallExpression',
-                },
-            })
-        }
-    }
-}
-
-const META = { name: 'getMetaDescription', type: 'Identifier' }
-
-// The parts of an MDX page's ESTree that the plugin reads.
-interface Program {
-    body: Statement[]
-}
-interface Property {
-    [field: string]: unknown
-    key: { [field: string]: unknown; name?: string; value?: unknown }
-    value: unknown
-}
-interface Statement {
-    [field: string]: unknown
-    declaration?: null | {
-        declarations?: { id: { name?: string }; init?: { properties?: Property[] } }[]
-    }
-}
-
-function declares(node: ts.Statement, name: string) {
-    if (ts.isFunctionDeclaration(node)) return node.name?.text === name
-    if (ts.isVariableStatement(node)) {
-        return node.declarationList.declarations.some(
-            (declaration) => ts.isIdentifier(declaration.name) && declaration.name.text === name
-        )
-    }
-    return false
-}
-
-/** A comment as Markdown, with each name it links to, such as `{@linkcode Menu}`, as code. */
-function readMarkdown(comment: ts.JSDoc['comment']) {
+function readMarkdown(comment: ts.JSDoc['comment'], page: string) {
     if (typeof comment === 'string' || comment == null) return comment
     return comment
-        .map((part) =>
-            part.kind === ts.SyntaxKind.JSDocText
-                ? part.text
-                : `\`${part.name?.getText() ?? part.text}\``
-        )
+        .map((part) => {
+            if (part.kind === ts.SyntaxKind.JSDocText) return part.text
+            const name = part.name?.getText() ?? part.text
+            return toComponentLink(name, findFile(name), page)
+        })
         .join('')
+}
+
+/** The names a statement declares, such as a function's. */
+function readNames(statement: ts.Statement) {
+    if (ts.isFunctionDeclaration(statement)) return statement.name ? [statement.name.text] : []
+    if (!ts.isVariableStatement(statement)) return []
+    return statement.declarationList.declarations.flatMap(({ name }) =>
+        ts.isIdentifier(name) ? [name.text] : []
+    )
+}
+
+/** The components' source files in a folder, without their tests. */
+function readSources(folder: string) {
+    const isSource = (file: string) => file.endsWith('.tsx') && !file.includes('.test.')
+    return readdirSync(folder)
+        .filter(isSource)
+        .map((file) => {
+            const fileName = path.join(folder, file)
+            return ts.createSourceFile(
+                fileName,
+                readFileSync(fileName, 'utf8'),
+                ts.ScriptTarget.Latest,
+                true
+            )
+        })
 }

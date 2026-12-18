@@ -7,7 +7,7 @@ const withMDX = createMDX({
         remarkPlugins: [
             'remark-frontmatter',
             ['remark-mdx-frontmatter', { name: 'metadata' }],
-            `${import.meta.dirname}/src/lib/descriptions.ts`,
+            `${import.meta.dirname}/remark-component-description.mjs`,
         ],
     },
 })

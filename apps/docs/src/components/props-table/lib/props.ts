@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 
-import { toRelativeLinks } from '../../../lib/links'
+import { toComponentLink, toRelativeLinks } from '../../../lib/links'
 
 export interface Prop {
     defaultValue: null | string
@@ -110,14 +110,16 @@ function readDefaults(props: ts.Symbol) {
 }
 
 /**
- * A comment as Markdown, with each name it links to, such as
- * `{@linkcode Menu}`, as code.
+ * A comment as Markdown. Each component it names, such as `{@linkcode Menu}`,
+ * links to its page, unless that's the page it's on.
  */
-function readMarkdown(parts: ts.SymbolDisplayPart[]) {
+function readMarkdown(parts: ts.SymbolDisplayPart[], page: string | undefined) {
     return parts
-        .map(({ kind, text }) => {
-            if (kind === 'link') return ''
-            return kind === 'linkName' ? `\`${text}\`` : text
+        .map((part) => {
+            if (part.kind === 'link') return ''
+            if (part.kind !== 'linkName') return part.text
+            const { target } = part as ts.JSDocLinkDisplayPart
+            return toComponentLink(part.text, target.fileName, page)
         })
         .join('')
 }
@@ -128,6 +130,7 @@ function readProps(checker: ts.TypeChecker, component: ts.Symbol): Prop[] {
     if (props == null) return []
 
     const defaults = readDefaults(props)
+    const page = component.valueDeclaration?.getSourceFile().fileName.split('/').at(-2)
 
     return checker
         .getTypeOfSymbol(props)
@@ -143,7 +146,9 @@ function readProps(checker: ts.TypeChecker, component: ts.Symbol): Prop[] {
             return {
                 defaultValue:
                     defaults.get(prop.name) ?? (tag ? ts.displayPartsToString(tag.text) : null),
-                description: toRelativeLinks(readMarkdown(prop.getDocumentationComment(checker))),
+                description: toRelativeLinks(
+                    readMarkdown(prop.getDocumentationComment(checker), page)
+                ),
                 isRequired,
                 name: prop.name,
                 type: isRequired ? type : type.replace(/ \| undefined$/, ''),

@@ -23,7 +23,7 @@ import { usePages } from './providers/pages-provider'
 export function DocsSearchDialog() {
     const items: OptionsSchema<'listbox'>[] = usePages().map((page) => ({
         className: 'mb-2',
-        description: page.description,
+        description: page.descriptionText,
         href: page.href,
         id: page.title,
         textValue: page.title,

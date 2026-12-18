@@ -4,10 +4,13 @@ import { parse } from 'yaml'
 
 import { getComponentDescription } from './descriptions'
 import { hrefs } from './hrefs'
+import { toPlainText } from './links'
 
 export interface Page {
-    /** The component's JSDoc. */
+    /** The component's JSDoc, as Markdown. */
     description: string
+    /** The component's JSDoc as plain text, such as for search. */
+    descriptionText: string
     href: string
     /** The React Aria page that documents what it wraps. */
     reactAriaUrl?: string
@@ -24,8 +27,11 @@ export function getComponentPages(): Page[] {
             const source = readFileSync(path.join(COMPONENTS, slug, 'page.mdx'), 'utf8')
             const { reactAriaUrl, title } = parse(source.split('---')[1] ?? '') as Page
 
+            const description = getComponentDescription(slug, title)
+
             return {
-                description: getComponentDescription(slug, title),
+                description,
+                descriptionText: toPlainText(description),
                 href: hrefs.component(slug),
                 reactAriaUrl,
                 slug,
