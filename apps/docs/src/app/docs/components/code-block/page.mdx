@@ -1,7 +1,3 @@
----
-title: CodeBlock
----
-
 import CodeBlockCopyButton from '@ui-kit.ai/components/code-block/examples/copy-button'
 import CodeBlockDefault from '@ui-kit.ai/components/code-block/examples/default'
 import CodeBlockDiff from '@ui-kit.ai/components/code-block/examples/diff'
@@ -10,6 +6,10 @@ import CodeBlockPython from '@ui-kit.ai/components/code-block/examples/python'
 import CodeBlockRust from '@ui-kit.ai/components/code-block/examples/rust'
 import CodeBlockTitle from '@ui-kit.ai/components/code-block/examples/title'
 import CodeBlockWrappedLines from '@ui-kit.ai/components/code-block/examples/wrapped-lines'
+
+import { getComponentMetadata } from '../../../../lib/pages'
+
+export const generateMetadata = () => getComponentMetadata('code-block')
 
 <ComponentHeader name='code-block' />
 
