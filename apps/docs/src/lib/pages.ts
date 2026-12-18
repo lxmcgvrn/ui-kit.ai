@@ -7,6 +7,8 @@ import { hrefs } from './hrefs'
 export interface Page {
     description: string
     href: string
+    /** The React Aria page that documents what it wraps. */
+    reactAriaUrl?: string
     slug: string
     title: string
 }
@@ -18,9 +20,9 @@ export function getComponentPages(): Page[] {
     return readdirSync(COMPONENTS)
         .map((slug) => {
             const source = readFileSync(path.join(COMPONENTS, slug, 'page.mdx'), 'utf8')
-            const { description, title } = parse(source.split('---')[1] ?? '') as Page
+            const { description, reactAriaUrl, title } = parse(source.split('---')[1] ?? '') as Page
 
-            return { description, href: hrefs.component(slug), slug, title }
+            return { description, href: hrefs.component(slug), reactAriaUrl, slug, title }
         })
         .sort((a, b) => a.title.localeCompare(b.title))
 }

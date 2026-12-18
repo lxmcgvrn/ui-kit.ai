@@ -1,23 +1,12 @@
-import { Button, Heading, Markdown, TagLink } from '@ui-kit.ai/components'
-import { ArrowUpRightIcon, CopyIcon } from 'lucide-react'
-import { readFileSync } from 'node:fs'
-import path from 'node:path'
+import { Button, Heading, Markdown } from '@ui-kit.ai/components'
+import { CopyIcon } from 'lucide-react'
 
-import { hrefs } from '../lib/hrefs'
 import { getComponentPages } from '../lib/pages'
 
-const COMPONENTS = path.join(process.cwd(), 'node_modules/@ui-kit.ai/components/src/components')
-
-/** A component page's title and description, with links to its code and docs. */
+/** A component page's title and description. */
 export function ComponentHeader({ name }: { name: string }) {
     const page = getComponentPages().find(({ slug }) => slug === name)
     if (page == null) throw new Error(`There is no page for ${name}`)
-
-    const source = readFileSync(path.join(COMPONENTS, name, `${name}.tsx`), 'utf8')
-    // Wraps React Aria's component of the same name, such as `TextField as RACTextField`.
-    const isFromReactAria = new RegExp(
-        `import \\{[^}]*\\b${page.title}\\b[^}]*\\} from 'react-aria-components'`
-    ).test(source)
 
     return (
         <header className='mb-8'>
@@ -35,31 +24,6 @@ export function ComponentHeader({ name }: { name: string }) {
                 </Button>
             </div>
             <Markdown className='mt-4'>{page.description}</Markdown>
-            <div className='mt-4 flex flex-wrap items-center gap-2'>
-                <TagLink
-                    href={hrefs.githubComponentUrl(name)}
-                    target='_blank'
-                >
-                    Source
-                    <ArrowUpRightIcon />
-                </TagLink>
-                {isFromReactAria && (
-                    <TagLink
-                        href={`https://react-aria.adobe.com/${page.title}`}
-                        target='_blank'
-                    >
-                        React Aria
-                        <ArrowUpRightIcon />
-                    </TagLink>
-                )}
-                <TagLink
-                    href={`${hrefs.component(name)}.md`}
-                    target='_blank'
-                >
-                    Markdown
-                    <ArrowUpRightIcon />
-                </TagLink>
-            </div>
         </header>
     )
 }
