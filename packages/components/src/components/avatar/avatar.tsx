@@ -37,16 +37,7 @@ const avatarStyles = tv({
     },
 })
 
-/**
- * A person's picture, or their initials when there's no picture.
- */
-export function Avatar({
-    className,
-    isLoading,
-    name,
-    src,
-    variant = 'circle',
-}: {
+export interface AvatarProps {
     /**
      * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
      */
@@ -61,10 +52,6 @@ export function Avatar({
      */
     name?: string
     /**
-     * A pixel value for the height and width of the avatar.
-     */
-    size?: number
-    /**
      * The URL of the person's picture, such as a remote or data URL.
      */
     src?: string
@@ -72,7 +59,12 @@ export function Avatar({
      * The avatar's shape.
      */
     variant?: 'circle' | 'square'
-}) {
+}
+
+/**
+ * A person's picture, or their initials when there's no picture.
+ */
+export function Avatar({ className, isLoading, name, src, variant = 'circle' }: AvatarProps) {
     const initials: string | undefined = getInitials(name)
 
     const [img_src, setImgSrc] = useState(src)

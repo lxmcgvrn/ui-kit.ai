@@ -1,17 +1,16 @@
 'use client'
 
-import type { ComponentProps } from 'react'
-
 import { twMerge } from 'tailwind-merge'
 
-import { Button } from '../button/button'
+import { Button, type ButtonProps } from '../button/button'
+
+export interface FieldButtonProps
+    extends Omit<ButtonProps, 'excludeFromTabOrder' | 'isIcon' | 'variant'> {}
 
 /**
  * A button inside a field, such as one that clears or copies its value.
  */
-export function FieldButton({
-    ...props
-}: Omit<ComponentProps<typeof Button>, 'excludeFromTabOrder' | 'isIcon' | 'variant'>) {
+export function FieldButton({ ...props }: FieldButtonProps) {
     return (
         <Button
             isIcon

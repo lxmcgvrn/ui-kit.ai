@@ -34,16 +34,8 @@ const selectButtonStyles = tv({
     extend: fieldVariants,
 })
 
-/**
- * A select displays a collapsible list of options and allows a user to select one of them.
- */
-export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
-    children = SelectButton,
-    items,
-    ref,
-    showCheckmarkOnSelected = true,
-    ...props
-}: AriaSelectProps<T> & {
+export interface SelectProps<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>
+    extends AriaSelectProps<T> {
     /**
      * Item objects in the collection.
      */
@@ -56,7 +48,18 @@ export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listb
      * Whether to show a checkmark next to the selected options.
      */
     showCheckmarkOnSelected?: boolean
-}) {
+}
+
+/**
+ * A select displays a collapsible list of options and allows a user to select one of them.
+ */
+export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
+    children = SelectButton,
+    items,
+    ref,
+    showCheckmarkOnSelected = true,
+    ...props
+}: SelectProps<T>) {
     return (
         <AriaSelect
             {...props}
@@ -94,15 +97,7 @@ export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listb
 }
 Select.displayName = 'Select'
 
-/**
- * The button that opens a {@linkcode Select}, which shows the selected option.
- */
-export function SelectButton({
-    isBorderless,
-    slotLeft,
-    slotRight = <ChevronsUpDownIcon aria-hidden />,
-    ...props
-}: ButtonProps & {
+export interface SelectButtonProps extends ButtonProps {
     /**
      * Whether to hide the field's border, such as when it sits inside another bordered element.
      */
@@ -115,7 +110,17 @@ export function SelectButton({
      * A decorative element, such as an icon, after the content, with less padding on that side.
      */
     slotRight?: SlotNode
-}) {
+}
+
+/**
+ * The button that opens a {@linkcode Select}, which shows the selected option.
+ */
+export function SelectButton({
+    isBorderless,
+    slotLeft,
+    slotRight = <ChevronsUpDownIcon aria-hidden />,
+    ...props
+}: SelectButtonProps) {
     const state = useContext(SelectStateContext)
     const selectedItemIcon: null | SlotNode = state?.selectedItem?.props.icon
 

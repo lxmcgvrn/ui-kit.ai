@@ -1,25 +1,23 @@
 'use client'
 
-import type { ComponentProps } from 'react'
-
 import { CheckIcon, CopyIcon } from 'lucide-react'
 import { useRef, useState } from 'react'
 
-import { Button } from '../button/button'
+import { Button, type ButtonProps } from '../button/button'
 import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
 
-/**
- * An icon button that copies text to the clipboard, then confirms it.
- */
-export function CopyButton({
-    value,
-    ...props
-}: Omit<ComponentProps<typeof Button>, 'children' | 'isIcon' | 'onPress' | 'value'> & {
+export interface CopyButtonProps
+    extends Omit<ButtonProps, 'children' | 'isIcon' | 'onPress' | 'value'> {
     /**
      * The text to copy.
      */
     value: string
-}) {
+}
+
+/**
+ * An icon button that copies text to the clipboard, then confirms it.
+ */
+export function CopyButton({ value, ...props }: CopyButtonProps) {
     const [hasCopied, setHasCopied] = useState(false)
     const [isOpen, setIsOpen] = useState(false)
     const timeout = useRef<number>(undefined)

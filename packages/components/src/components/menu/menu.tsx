@@ -13,18 +13,21 @@ import type { Popover } from '../popover/popover'
 
 import { OptionRenderer } from '../options/options'
 
+export interface MenuProps<T extends OptionsSchema<'menu'>>
+    extends Omit<AriaMenuProps<T>, 'children' | 'className'> {
+    /**
+     * Whether to show a checkmark next to the selected options.
+     */
+    showCheckmarkOnSelected?: boolean
+}
+
 /**
  * A menu displays a list of actions or options that a user can choose.
  */
 export function Menu<T extends OptionsSchema<'menu'>>({
     showCheckmarkOnSelected = true,
     ...props
-}: Omit<AriaMenuProps<T>, 'children' | 'className'> & {
-    /**
-     * Whether to show a checkmark next to the selected options.
-     */
-    showCheckmarkOnSelected?: boolean
-}) {
+}: MenuProps<T>) {
     return (
         <RACMenu
             {...props}
@@ -43,16 +46,18 @@ export function Menu<T extends OptionsSchema<'menu'>>({
 }
 Menu.displayName = 'Menu'
 
-/**
- * Content in a menu's {@linkcode Popover} that isn't an action, such as a heading. Put it in the {@linkcode Popover},
- * outside the {@linkcode Menu}.
- */
-export function MenuDecorativeSection(props: {
+export interface MenuDecorativeSectionProps {
     /**
      * The section's content.
      */
     children: ReactNode
-}) {
+}
+
+/**
+ * Content in a menu's {@linkcode Popover} that isn't an action, such as a heading. Put it in the {@linkcode Popover},
+ * outside the {@linkcode Menu}.
+ */
+export function MenuDecorativeSection(props: MenuDecorativeSectionProps) {
     return (
         <div
             className='p-1'
@@ -62,10 +67,17 @@ export function MenuDecorativeSection(props: {
 }
 MenuDecorativeSection.displayName = 'MenuDecorativeSection'
 
+export interface MenuTriggerProps extends AriaMenuTriggerProps {
+    /**
+     * The element that opens the menu, and the menu.
+     */
+    children: ReactNode
+}
+
 /**
  * Opens a {@linkcode Menu} when its trigger is pressed.
  */
-export function MenuTrigger(props: AriaMenuTriggerProps) {
+export function MenuTrigger(props: MenuTriggerProps) {
     return <RACMenuTrigger {...props} />
 }
 MenuTrigger.displayName = 'MenuTrigger'

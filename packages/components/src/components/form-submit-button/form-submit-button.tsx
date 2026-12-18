@@ -1,12 +1,12 @@
 'use client'
 
-import type { ComponentProps } from 'react'
-
 import { useFormState } from 'react-hook-form'
 
 import type { Form } from '../form/form'
 
-import { Button } from '../button/button'
+import { Button, type ButtonProps } from '../button/button'
+
+export interface FormSubmitButtonProps extends ButtonProps {}
 
 /**
  * A button that submits its {@linkcode Form}. It's disabled until the form changes, and pending while it's
@@ -16,7 +16,7 @@ export function FormSubmitButton({
     children = 'Submit',
     variant = 'primary',
     ...props
-}: ComponentProps<typeof Button>) {
+}: FormSubmitButtonProps) {
     const { isDirty, isSubmitting, isValidating } = useFormState()
 
     return (

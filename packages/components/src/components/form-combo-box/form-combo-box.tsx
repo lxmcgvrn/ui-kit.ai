@@ -1,14 +1,15 @@
 'use client'
 
-import type { ComponentProps } from 'react'
-
 import { useController, useFormContext } from 'react-hook-form'
 
 import type { OptionsSchema } from '../../types/options'
 import type { Form } from '../form/form'
 
-import { ComboBox } from '../combo-box/combo-box'
+import { ComboBox, type ComboBoxProps } from '../combo-box/combo-box'
 import { FieldError } from '../field-error/field-error'
+
+export interface FormComboBoxProps<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>
+    extends ComboBoxProps<T> {}
 
 /**
  * A {@linkcode ComboBox} connected to its {@linkcode Form} with `react-hook-form`.
@@ -16,7 +17,7 @@ import { FieldError } from '../field-error/field-error'
 export function FormComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
     children,
     ...props
-}: ComponentProps<typeof ComboBox<T>>) {
+}: FormComboBoxProps<T>) {
     if (props.name == null) throw new Error('FormComboBox requires a name prop')
 
     const { control } = useFormContext()

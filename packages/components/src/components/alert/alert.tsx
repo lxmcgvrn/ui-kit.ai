@@ -25,17 +25,7 @@ const titleStyles = tv({
     base: 'font-title mb-0 block text-sm font-medium',
 })
 
-/**
- * A short message, which screen readers announce when it appears.
- */
-export function Alert({
-    actions,
-    className,
-    icon = <InfoIcon />,
-    intent,
-    text,
-    ...props
-}: {
+export interface AlertProps {
     /**
      * Up to two actions, such as buttons, shown at the end of the alert.
      */
@@ -56,7 +46,19 @@ export function Alert({
      * The message.
      */
     text: string
-}) {
+}
+
+/**
+ * A short message, which screen readers announce when it appears.
+ */
+export function Alert({
+    actions,
+    className,
+    icon = <InfoIcon />,
+    intent,
+    text,
+    ...props
+}: AlertProps) {
     return (
         <div
             {...props}

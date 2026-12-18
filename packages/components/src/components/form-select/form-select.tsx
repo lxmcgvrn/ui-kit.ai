@@ -1,14 +1,15 @@
 'use client'
 
-import type { ComponentProps } from 'react'
-
 import { useController, useFormContext } from 'react-hook-form'
 
 import type { OptionsSchema } from '../../types/options'
 import type { Form } from '../form/form'
 
 import { FieldError } from '../field-error/field-error'
-import { Select } from '../select/select'
+import { Select, type SelectProps } from '../select/select'
+
+export interface FormSelectProps<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>
+    extends SelectProps<T> {}
 
 /**
  * A {@linkcode Select} connected to its {@linkcode Form} with `react-hook-form`.
@@ -16,7 +17,7 @@ import { Select } from '../select/select'
 export function FormSelect<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
     children,
     ...props
-}: ComponentProps<typeof Select<T>>) {
+}: FormSelectProps<T>) {
     if (props.name == null) throw new Error('FormSelect requires a name prop')
 
     const { control } = useFormContext()

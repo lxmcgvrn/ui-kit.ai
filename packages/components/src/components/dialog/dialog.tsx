@@ -1,6 +1,6 @@
 'use client'
 
-import type { ComponentProps, HTMLProps } from 'react'
+import type { HTMLProps, ReactNode } from 'react'
 import type {
     DialogProps as RACDialogProps,
     DialogTriggerProps as RACDialogTriggerProps,
@@ -19,8 +19,8 @@ import {
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
-import { Button } from '../button/button'
-import { Heading } from '../heading/heading'
+import { Button, type ButtonProps } from '../button/button'
+import { Heading, type HeadingProps } from '../heading/heading'
 
 const modalOverlayStyles = tv({
     base: [
@@ -85,18 +85,17 @@ const dialogStyles = tv({
     },
 })
 
-/**
- * A dialog is an overlay shown above other content in an application.
- */
-export function Dialog({
-    width = 'sm',
-    ...props
-}: RACDialogProps & {
+export interface DialogProps extends RACDialogProps {
     /**
      * How wide the dialog is on larger screens. On small screens, it fills the width.
      */
     width?: 'lg' | 'md' | 'sm'
-}) {
+}
+
+/**
+ * A dialog is an overlay shown above other content in an application.
+ */
+export function Dialog({ width = 'sm', ...props }: DialogProps) {
     return (
         <RACDialog
             {...props}
@@ -106,12 +105,13 @@ export function Dialog({
 }
 Dialog.displayName = 'Dialog'
 
+export interface DialogCloseButtonProps
+    extends Omit<ButtonProps, 'aria-label' | 'name' | 'type' | 'variant'> {}
+
 /**
  * A button that closes its {@linkcode Dialog}.
  */
-export function DialogCloseButton(
-    props: Omit<ComponentProps<typeof Button>, 'aria-label' | 'name' | 'type' | 'variant'>
-) {
+export function DialogCloseButton(props: DialogCloseButtonProps) {
     const { close } = useContext(RACOverlayTriggerStateContext) ?? {}
     return (
         <Button
@@ -137,10 +137,12 @@ export function DialogCloseButton(
 }
 DialogCloseButton.displayName = 'DialogCloseButton'
 
+export interface DialogContentProps extends HTMLProps<HTMLDivElement> {}
+
 /**
  * The scrollable content of a {@linkcode Dialog}.
  */
-export function DialogContent({ ref, ...props }: HTMLProps<HTMLDivElement>) {
+export function DialogContent({ ref, ...props }: DialogContentProps) {
     return (
         <div
             {...props}
@@ -161,10 +163,12 @@ export function DialogContent({ ref, ...props }: HTMLProps<HTMLDivElement>) {
 }
 DialogContent.displayName = 'DialogContent'
 
+export interface DialogFooterProps extends HTMLProps<HTMLElement> {}
+
 /**
  * The bottom of a {@linkcode Dialog}, below its content, usually for actions.
  */
-export function DialogFooter({ children, ...props }: HTMLProps<HTMLElement>) {
+export function DialogFooter({ children, ...props }: DialogFooterProps) {
     return (
         <footer
             {...props}
@@ -184,10 +188,12 @@ export function DialogFooter({ children, ...props }: HTMLProps<HTMLElement>) {
 }
 DialogFooter.displayName = 'DialogFooter'
 
+export interface DialogHeaderProps extends HTMLProps<HTMLElement> {}
+
 /**
  * The top of a {@linkcode Dialog}, which holds its title.
  */
-export function DialogHeader(props: HTMLProps<HTMLElement>) {
+export function DialogHeader(props: DialogHeaderProps) {
     return (
         <header
             {...props}
@@ -204,14 +210,13 @@ export function DialogHeader(props: HTMLProps<HTMLElement>) {
 }
 DialogHeader.displayName = 'DialogHeader'
 
+export interface DialogTitleProps extends Omit<HeadingProps, 'level' | 'slot'> {}
+
 /**
  * The heading of a {@linkcode Dialog}, which names it for screen readers. Without one, give the {@linkcode Dialog} an
  * `aria-label`.
  */
-export function DialogTitle({
-    children,
-    ...props
-}: Omit<ComponentProps<typeof Heading>, 'level' | 'slot'>) {
+export function DialogTitle({ children, ...props }: DialogTitleProps) {
     return (
         <Heading
             {...props}
@@ -225,18 +230,27 @@ export function DialogTitle({
 }
 DialogTitle.displayName = 'DialogTitle'
 
+export interface DialogTriggerProps extends RACDialogTriggerProps {
+    /**
+     * The element that opens the dialog, and the dialog.
+     */
+    children: ReactNode
+}
+
 /**
  * A {@linkcode DialogTrigger} opens a dialog when a trigger element is pressed.
  */
-export function DialogTrigger(props: RACDialogTriggerProps) {
+export function DialogTrigger(props: DialogTriggerProps) {
     return <RACDialogTrigger {...props} />
 }
 DialogTrigger.displayName = 'DialogTrigger'
 
+export interface DialogModalProps extends RACModalOverlayProps {}
+
 /**
  * The modal that holds a {@linkcode Dialog}, which blocks the rest of the page.
  */
-export function DialogModal({ isDismissable = true, ...props }: RACModalOverlayProps) {
+export function DialogModal({ isDismissable = true, ...props }: DialogModalProps) {
     return (
         <RACModal
             {...props}
@@ -254,13 +268,12 @@ export function DialogModal({ isDismissable = true, ...props }: RACModalOverlayP
 }
 DialogModal.displayName = 'DialogModal'
 
+export interface DialogModalOverlayProps extends Omit<RACModalOverlayProps, 'className'> {}
+
 /**
  * The overlay that dims the page behind a {@linkcode DialogModal}.
  */
-export function DialogModalOverlay({
-    isDismissable = true,
-    ...props
-}: Omit<RACModalOverlayProps, 'className'>) {
+export function DialogModalOverlay({ isDismissable = true, ...props }: DialogModalOverlayProps) {
     return (
         <RACModalOverlay
             {...props}

@@ -3,7 +3,9 @@ import Image, { type StaticImageData } from 'next/image'
 
 import { getComponentPages, type Page } from '../lib/pages'
 
-type ScreenshotModule = { default: StaticImageData }
+interface ScreenshotModule {
+    default: StaticImageData
+}
 
 export function AllComponentsCards() {
     return (

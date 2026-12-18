@@ -9,7 +9,12 @@ const ROOT = path.join(import.meta.dirname, '../../..')
 
 const WORKSPACE_DIRS = ['apps', 'packages', 'tooling']
 
-type PackageJson = { [key: string]: unknown; name: string; private?: boolean; version: string }
+interface PackageJson {
+    [key: string]: unknown
+    name: string
+    private?: boolean
+    version: string
+}
 
 function readPackage(dir: string) {
     const json = JSON.parse(

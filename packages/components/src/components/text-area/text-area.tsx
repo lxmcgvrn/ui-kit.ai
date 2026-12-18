@@ -14,14 +14,7 @@ const textAreaStyles = tv({
     extend: fieldVariants,
 })
 
-/**
- * A textarea allows a user to input mult-line text.
- */
-export const TextArea = ({
-    isBorderless,
-    ref,
-    ...props
-}: RACTextAreaProps & {
+export interface TextAreaProps extends RACTextAreaProps {
     /**
      * Whether to hide the field's border, such as when it sits inside another bordered element.
      */
@@ -30,7 +23,12 @@ export const TextArea = ({
      * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
      */
     ref?: ForwardedRef<HTMLTextAreaElement>
-}) => {
+}
+
+/**
+ * A textarea allows a user to input mult-line text.
+ */
+export const TextArea = ({ isBorderless, ref, ...props }: TextAreaProps) => {
     return (
         <div className='relative inline-flex w-full items-center'>
             <RACTextArea

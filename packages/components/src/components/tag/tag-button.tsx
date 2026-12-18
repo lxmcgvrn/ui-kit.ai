@@ -6,11 +6,18 @@ import type { ButtonProps as RACButtonProps } from 'react-aria-components'
 import { Button as RACButton } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
-import type { TagProps } from './tag'
+import type { TagCommonProps } from './tag'
 import type { Tag } from './tag'
 
 import { renderSlot, Slot } from '../../types/slotted-node'
 import { tagVariants } from './tag-variants'
+
+export interface TagButtonProps extends RACButtonProps, TagCommonProps {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLButtonElement>
+}
 
 /**
  * A {@linkcode Tag} that's a button.
@@ -25,13 +32,7 @@ export function TagButton({
     slotRight,
     variant,
     ...props
-}: RACButtonProps &
-    TagProps & {
-        /**
-         * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
-         */
-        ref?: ForwardedRef<HTMLButtonElement>
-    }) {
+}: TagButtonProps) {
     return (
         <RACButton
             {...props}

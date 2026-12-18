@@ -2,10 +2,12 @@ import type { HTMLProps } from 'react'
 
 import { twMerge } from 'tailwind-merge'
 
+export interface KbdProps extends HTMLProps<HTMLDivElement> {}
+
 /**
  * A keyboard shortcut, shown as keys.
  */
-export function Kbd(props: HTMLProps<HTMLDivElement>) {
+export function Kbd(props: KbdProps) {
     return (
         <div
             {...props}

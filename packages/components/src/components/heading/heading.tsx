@@ -20,18 +20,17 @@ const heading = tv({
     },
 })
 
-/**
- * A heading, from `h1` to `h6`, in the library's type styles.
- */
-export function Heading({
-    level = 3,
-    ...props
-}: Omit<AriaHeadingProps, 'level'> & {
+export interface HeadingProps extends Omit<AriaHeadingProps, 'level'> {
     /**
      * The heading's level, from `h1` to `h6`.
      */
     level?: 1 | 2 | 3 | 4 | 5 | 6
-}) {
+}
+
+/**
+ * A heading, from `h1` to `h6`, in the library's type styles.
+ */
+export function Heading({ level = 3, ...props }: HeadingProps) {
     return (
         <AriaHeading
             {...props}

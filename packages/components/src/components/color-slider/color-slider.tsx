@@ -18,10 +18,12 @@ const thumbStyles = tv({
     base: ['size-6', 'inset-y-1/2', 'rounded-full', 'border-3 border-[#ffffff]', 'shadow-lg'],
 })
 
+export interface ColorSliderProps extends RACColorSliderProps {}
+
 /**
  * A color slider allows users to adjust an individual channel of a color value.
  */
-export function ColorSlider(props: RACColorSliderProps) {
+export function ColorSlider(props: ColorSliderProps) {
     return (
         <RACColorSlider
             {...props}

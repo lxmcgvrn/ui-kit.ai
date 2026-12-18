@@ -1,6 +1,5 @@
 'use client'
 
-import type { ComponentProps } from 'react'
 import type {
     DisclosurePanelProps as RACDisclosurePanelProps,
     DisclosureProps as RACDisclosureProps,
@@ -13,12 +12,14 @@ import {
 } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
-import { Button } from '../button/button'
+import { Button, type ButtonProps } from '../button/button'
+
+export interface DisclosureProps extends RACDisclosureProps {}
 
 /**
  * A disclosure is a collapsible section of content. It is composed of a a header with a heading and trigger button, and a panel that contains the content.
  */
-export function Disclosure({ children, className, ...props }: RACDisclosureProps) {
+export function Disclosure({ children, className, ...props }: DisclosureProps) {
     return (
         <RACDisclosure
             {...props}
@@ -35,10 +36,12 @@ export function Disclosure({ children, className, ...props }: RACDisclosureProps
 }
 Disclosure.displayName = 'Disclosure'
 
+export interface DisclosurePanelProps extends RACDisclosurePanelProps {}
+
 /**
  * A {@linkcode DisclosurePanel} provides the content for a disclosure.
  */
-export function DisclosurePanel({ children, className, ...props }: RACDisclosurePanelProps) {
+export function DisclosurePanel({ children, className, ...props }: DisclosurePanelProps) {
     return (
         <RACDisclosurePanel
             {...props}
@@ -55,6 +58,8 @@ export function DisclosurePanel({ children, className, ...props }: RACDisclosure
 }
 DisclosurePanel.displayName = 'DisclosurePanel'
 
+export interface DisclosureButtonProps extends ButtonProps {}
+
 /**
  * The button that expands and collapses a {@linkcode Disclosure}, with a chevron that turns with it.
  */
@@ -63,7 +68,7 @@ export function DisclosureButton({
     className,
     variant = 'tertiary',
     ...props
-}: ComponentProps<typeof Button>) {
+}: DisclosureButtonProps) {
     return (
         <Button
             {...props}

@@ -20,15 +20,7 @@ const inputStyles = tv({
     },
 })
 
-/**
- * An input allows a user to input text.
- */
-export const Input = ({
-    icon,
-    isBorderless,
-    ref,
-    ...props
-}: RACInputProps & {
+export interface InputProps extends RACInputProps {
     /**
      * An icon shown at the start of the input.
      */
@@ -41,7 +33,12 @@ export const Input = ({
      * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
      */
     ref?: ForwardedRef<HTMLInputElement>
-}) => {
+}
+
+/**
+ * An input allows a user to input text.
+ */
+export const Input = ({ icon, isBorderless, ref, ...props }: InputProps) => {
     return (
         <div className='relative inline-flex w-full items-center'>
             {icon != null ? (

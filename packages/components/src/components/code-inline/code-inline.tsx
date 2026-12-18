@@ -1,14 +1,7 @@
 import { Highlighted } from '#highlighted'
 import { twMerge } from 'tailwind-merge'
 
-/**
- * Code inside a line of text, with syntax highlighting.
- */
-export function CodeInline({
-    children,
-    className,
-    language,
-}: {
+export interface CodeInlineProps {
     /**
      * The code to show.
      */
@@ -21,7 +14,12 @@ export function CodeInline({
      * The language to highlight, such as `tsx`. The code is plain without one.
      */
     language?: string
-}) {
+}
+
+/**
+ * Code inside a line of text, with syntax highlighting.
+ */
+export function CodeInline({ children, className, language }: CodeInlineProps) {
     return (
         <code
             className={twMerge(

@@ -16,12 +16,13 @@ import { Input } from '../input/input'
 import { OptionRenderer } from '../options/options'
 import { Popover } from '../popover/popover'
 
+export interface ComboBoxButtonProps
+    extends Omit<ComponentProps<typeof FieldButton>, 'children' | 'isDisabled' | 'onPress'> {}
+
 /**
  * The button that opens a {@linkcode ComboBox}'s list. The {@linkcode ComboBox} sets its `onPress` and `isDisabled`.
  */
-export function ComboBoxButton(
-    props: Omit<ComponentProps<typeof FieldButton>, 'children' | 'isDisabled' | 'onPress'>
-) {
+export function ComboBoxButton(props: ComboBoxButtonProps) {
     return (
         <FieldButton {...props}>
             <ChevronsUpDownIcon aria-hidden />
@@ -30,12 +31,16 @@ export function ComboBoxButton(
 }
 ComboBoxButton.displayName = 'ComboBoxButton'
 
+export interface ComboBoxClearButtonProps
+    extends Omit<
+        ComponentProps<typeof FieldButton>,
+        'children' | 'isDisabled' | 'onPress' | 'slot'
+    > {}
+
 /**
  * A button that clears a {@linkcode ComboBox}'s selection, shown only while something is selected.
  */
-export function ComboBoxClearButton(
-    props: Omit<ComponentProps<typeof FieldButton>, 'children' | 'isDisabled' | 'onPress' | 'slot'>
-) {
+export function ComboBoxClearButton(props: ComboBoxClearButtonProps) {
     const state = useContext(ComboBoxStateContext)
 
     const isEmpty = state?.inputValue == null || state.inputValue === ''
@@ -69,26 +74,27 @@ export function ComboBoxClearButton(
 }
 ComboBoxClearButton.displayName = 'ComboBoxClearButton'
 
+export interface ComboBoxFieldGroupProps extends ComponentProps<typeof FieldGroup> {}
+
 /**
  * The group that holds a {@linkcode ComboBoxInput} and its buttons, which the list's width matches.
  */
-export function ComboBoxFieldGroup(props: ComponentProps<typeof FieldGroup>) {
+export function ComboBoxFieldGroup(props: ComboBoxFieldGroupProps) {
     return <FieldGroup {...props} />
 }
 ComboBoxFieldGroup.displayName = 'ComboBoxFieldGroup'
 
-/**
- * The input of a {@linkcode ComboBox}, which opens its list when clicked.
- */
-export const ComboBoxInput = ({
-    ref,
-    ...props
-}: ComponentProps<typeof Input> & {
+export interface ComboBoxInputProps extends ComponentProps<typeof Input> {
     /**
      * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
      */
     ref?: ForwardedRef<HTMLInputElement>
-}) => {
+}
+
+/**
+ * The input of a {@linkcode ComboBox}, which opens its list when clicked.
+ */
+export const ComboBoxInput = ({ ref, ...props }: ComboBoxInputProps) => {
     const state = useContext(ComboBoxStateContext)
 
     const { selectedItem, toggle } = state ?? {}
@@ -111,6 +117,19 @@ export const ComboBoxInput = ({
 }
 ComboBoxInput.displayName = 'ComboBoxInput'
 
+export interface ComboBoxProps<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>
+    extends AriaComboBoxProps<T>,
+        Pick<ComponentProps<typeof ListBox>, 'renderEmptyState'> {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLDivElement>
+    /**
+     * Whether to show a checkmark next to the selected options.
+     */
+    showCheckmarkOnSelected?: boolean
+}
+
 /**
  * A combo box combines a text input with a listbox, allowing users to filter a list of options to items matching a query.
  */
@@ -121,17 +140,7 @@ export function ComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'lis
     renderEmptyState,
     showCheckmarkOnSelected = true,
     ...props
-}: AriaComboBoxProps<T> &
-    Pick<ComponentProps<typeof ListBox>, 'renderEmptyState'> & {
-        /**
-         * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
-         */
-        ref?: ForwardedRef<HTMLDivElement>
-        /**
-         * Whether to show a checkmark next to the selected options.
-         */
-        showCheckmarkOnSelected?: boolean
-    }) {
+}: ComboBoxProps<T>) {
     return (
         <AriaComboBox<T>
             {...props}

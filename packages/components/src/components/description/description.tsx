@@ -1,14 +1,16 @@
 'use client'
 
-import type { LabelProps } from 'react-aria-components'
-
 import { Text as RACText } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
+
+import type { LabelProps } from '../label/label'
+
+export interface DescriptionProps extends LabelProps {}
 
 /**
  * Help text for a field, which screen readers read with it.
  */
-export function Description(props: LabelProps) {
+export function Description(props: DescriptionProps) {
     return (
         <RACText
             {...props}

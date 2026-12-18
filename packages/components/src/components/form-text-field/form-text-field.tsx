@@ -1,27 +1,24 @@
 'use client'
 
-import type { ComponentProps } from 'react'
-
 import { useController, useFormContext } from 'react-hook-form'
 
 import type { Form } from '../form/form'
 
 import { FieldError } from '../field-error/field-error'
 import { Input } from '../input/input'
-import { TextField } from '../text-field/text-field'
+import { TextField, type TextFieldProps } from '../text-field/text-field'
+
+export interface FormTextFieldProps extends Omit<TextFieldProps, 'children'> {
+    /**
+     * The children of the component. A function may be provided to alter the children based on component state.
+     */
+    children?: TextFieldProps['children']
+}
 
 /**
  * A {@linkcode TextField} connected to its {@linkcode Form} with `react-hook-form`.
  */
-export function FormTextField({
-    children = <Input />,
-    ...props
-}: Omit<ComponentProps<typeof TextField>, 'children'> & {
-    /**
-     * The children of the component. A function may be provided to alter the children based on component state.
-     */
-    children?: ComponentProps<typeof TextField>['children']
-}) {
+export function FormTextField({ children = <Input />, ...props }: FormTextFieldProps) {
     if (props.name == null) throw new Error('Form.TextField requires a name prop')
 
     const { control } = useFormContext()
