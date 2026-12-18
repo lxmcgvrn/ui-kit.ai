@@ -16,6 +16,9 @@ export function ColorField({
     ref,
     ...props
 }: AriaColorFieldProps & {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
     ref?: ForwardedRef<HTMLDivElement>
 }) {
     return (

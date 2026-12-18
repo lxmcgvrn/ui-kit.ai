@@ -7,8 +7,7 @@ import { twMerge } from 'tailwind-merge'
 import { Button } from '../button/button'
 
 /**
- * A field button can used inside a group component
- * to add additional functionality to a field.
+ * A button inside a field, such as one that clears or copies its value.
  */
 export function FieldButton({
     ...props

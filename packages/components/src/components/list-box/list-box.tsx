@@ -19,7 +19,12 @@ type ListBoxProps<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>
 export function ListBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
     showCheckmarkOnSelected = true,
     ...props
-}: ListBoxProps<T> & { showCheckmarkOnSelected?: boolean }) {
+}: ListBoxProps<T> & {
+    /**
+     * Whether to show a checkmark next to the selected options.
+     */
+    showCheckmarkOnSelected?: boolean
+}) {
     return (
         <AriaListBox
             {...props}

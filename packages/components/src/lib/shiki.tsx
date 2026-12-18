@@ -11,7 +11,9 @@ const shiki = createHighlighterCore({
     themes: [import('shiki/themes/github-dark.mjs'), import('shiki/themes/github-light.mjs')],
 })
 
-/** Loads a language, and returns its highlighter. Unknown ones stay plain. */
+/**
+ * Loads a language, and returns its highlighter. Unknown ones stay plain.
+ */
 export async function loadHighlighter(language: string): Promise<(code: string) => ReactNode> {
     if (!isBundled(language)) return (code) => code
 

@@ -19,6 +19,9 @@ export function SearchField({
     ref,
     ...props
 }: RACSearchFieldProps & {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
     ref?: ForwardedRef<HTMLDivElement>
 }) {
     return (
@@ -41,7 +44,7 @@ export function SearchField({
 SearchField.displayName = 'SearchField'
 
 /**
- * A `FieldButton` to clear the text field.
+ * A button that clears a {@linkcode SearchField}.
  */
 export function SearchFieldClearButton(props: ComponentProps<typeof FieldButton>) {
     return (

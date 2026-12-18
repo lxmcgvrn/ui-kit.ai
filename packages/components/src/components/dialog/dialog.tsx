@@ -91,7 +91,12 @@ const dialogStyles = tv({
 export function Dialog({
     width = 'sm',
     ...props
-}: RACDialogProps & { width?: 'lg' | 'md' | 'sm' }) {
+}: RACDialogProps & {
+    /**
+     * How wide the dialog is on larger screens. On small screens, it fills the width.
+     */
+    width?: 'lg' | 'md' | 'sm'
+}) {
     return (
         <RACDialog
             {...props}
@@ -102,7 +107,7 @@ export function Dialog({
 Dialog.displayName = 'Dialog'
 
 /**
- * A button to close the dialog.
+ * A button that closes its {@linkcode Dialog}.
  */
 export function DialogCloseButton(
     props: Omit<ComponentProps<typeof Button>, 'aria-label' | 'name' | 'type' | 'variant'>
@@ -133,7 +138,7 @@ export function DialogCloseButton(
 DialogCloseButton.displayName = 'DialogCloseButton'
 
 /**
- * Wrapper to render scrollable content within the dialog.
+ * The scrollable content of a {@linkcode Dialog}.
  */
 export function DialogContent({ ref, ...props }: HTMLProps<HTMLDivElement>) {
     return (
@@ -157,7 +162,7 @@ export function DialogContent({ ref, ...props }: HTMLProps<HTMLDivElement>) {
 DialogContent.displayName = 'DialogContent'
 
 /**
- * Wrapper to pin content to the bottom of the dialog.
+ * The bottom of a {@linkcode Dialog}, below its content, usually for actions.
  */
 export function DialogFooter({ children, ...props }: HTMLProps<HTMLElement>) {
     return (
@@ -180,7 +185,7 @@ export function DialogFooter({ children, ...props }: HTMLProps<HTMLElement>) {
 DialogFooter.displayName = 'DialogFooter'
 
 /**
- * Wrapper to render the dialog header.
+ * The top of a {@linkcode Dialog}, which holds its title.
  */
 export function DialogHeader(props: HTMLProps<HTMLElement>) {
     return (
@@ -200,12 +205,8 @@ export function DialogHeader(props: HTMLProps<HTMLElement>) {
 DialogHeader.displayName = 'DialogHeader'
 
 /**
- * Wraps a {@link Heading} component and adds the `title` slot which accessibly labels
- * the dialog.
- *
- * @note If a dialog does not have a {@link DialogTitle}, an `aria-label` or
- * `aria-labelledby` prop must be passed instead to identify the element to
- * assistive technology.
+ * The heading of a {@linkcode Dialog}, which names it for screen readers. Without one, give the {@linkcode Dialog} an
+ * `aria-label`.
  */
 export function DialogTitle({
     children,
@@ -225,13 +226,16 @@ export function DialogTitle({
 DialogTitle.displayName = 'DialogTitle'
 
 /**
- * A DialogTrigger opens a dialog when a trigger element is pressed.
+ * A {@linkcode DialogTrigger} opens a dialog when a trigger element is pressed.
  */
 export function DialogTrigger(props: RACDialogTriggerProps) {
     return <RACDialogTrigger {...props} />
 }
 DialogTrigger.displayName = 'DialogTrigger'
 
+/**
+ * The modal that holds a {@linkcode Dialog}, which blocks the rest of the page.
+ */
 export function DialogModal({ isDismissable = true, ...props }: RACModalOverlayProps) {
     return (
         <RACModal
@@ -250,6 +254,9 @@ export function DialogModal({ isDismissable = true, ...props }: RACModalOverlayP
 }
 DialogModal.displayName = 'DialogModal'
 
+/**
+ * The overlay that dims the page behind a {@linkcode DialogModal}.
+ */
 export function DialogModalOverlay({
     isDismissable = true,
     ...props

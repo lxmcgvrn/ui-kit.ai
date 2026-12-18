@@ -4,7 +4,7 @@ import { Loader2 } from 'lucide-react'
 import { twMerge } from 'tailwind-merge'
 
 /**
- * A loader icon to indicate that content is loading.
+ * A spinning icon that shows something is loading.
  */
 export function Loader({ className, ...rest }: SVGProps<SVGSVGElement>) {
     return (

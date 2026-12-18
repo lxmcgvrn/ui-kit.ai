@@ -3,7 +3,7 @@ import type { HTMLProps } from 'react'
 import { twMerge } from 'tailwind-merge'
 
 /**
- * Signals that a keyboard shortcut is available for the user to use.
+ * A keyboard shortcut, shown as keys.
  */
 export function Kbd(props: HTMLProps<HTMLDivElement>) {
     return (

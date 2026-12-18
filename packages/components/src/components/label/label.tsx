@@ -6,8 +6,7 @@ import { Label as RACLabel } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
 /**
- * A Label is used when composing a form field, and handles associating the
- * label with the field via the `id` and `for` attributes on your behalf.
+ * A field's label, which names it for screen readers.
  */
 export function Label(props: LabelProps) {
     return (

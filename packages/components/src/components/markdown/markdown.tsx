@@ -14,7 +14,9 @@ import { CopyButton } from '../copy-button/copy-button'
 import { Heading } from '../heading/heading'
 import { Link } from '../link/link'
 
-/** A code block: a `pre` around one `code`, whose class names the language. */
+/**
+ * A code block: a `pre` around one `code`, whose class names the language.
+ */
 function MarkdownPre({ children }: { children?: ReactNode }) {
     const { children: code = '', className = '' } = (
         children as ReactElement<{ children?: ReactNode; className?: string }>
@@ -129,14 +131,25 @@ const COMPONENTS = {
     ),
 } satisfies ReactMarkdownComponents
 
+/**
+ * Markdown, including GitHub's extensions, in the library's styles.
+ */
 export function Markdown({
     children,
     className,
     options,
 }: {
+    /**
+     * The Markdown to render.
+     */
     children: string
+    /**
+     * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
+     */
     className?: string
-    /** Options for [react-markdown](https://github.com/remarkjs/react-markdown#options). */
+    /**
+     * Options for [`react-markdown`](https://github.com/remarkjs/react-markdown#options).
+     */
     options?: ReactMarkdownOptions
 }) {
     return (

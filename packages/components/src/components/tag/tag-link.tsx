@@ -7,13 +7,13 @@ import { Link as RACLink } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
 import type { TagProps } from './tag'
+import type { Tag } from './tag'
 
 import { renderSlot, Slot } from '../../types/slotted-node'
 import { tagVariants } from './tag-variants'
 
 /**
- * A TagLink is a link used to display short snippets of
- * information, often in a group of tags.
+ * A {@linkcode Tag} that's a link.
  */
 export const TagLink = ({
     children,
@@ -27,6 +27,9 @@ export const TagLink = ({
     ...props
 }: RACLinkProps &
     TagProps & {
+        /**
+         * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+         */
         ref?: ForwardedRef<HTMLAnchorElement>
     }) => {
     return (

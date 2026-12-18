@@ -107,6 +107,19 @@ function readDefaults(props: ts.Symbol) {
     )
 }
 
+/**
+ * A comment as Markdown, with each name it links to, such as
+ * `{@linkcode Menu}`, as code.
+ */
+function readMarkdown(parts: ts.SymbolDisplayPart[]) {
+    return parts
+        .map(({ kind, text }) => {
+            if (kind === 'link') return ''
+            return kind === 'linkName' ? `\`${text}\`` : text
+        })
+        .join('')
+}
+
 function readProps(checker: ts.TypeChecker, component: ts.Symbol): Prop[] {
     const [signature] = checker.getTypeOfSymbol(component).getCallSignatures()
     const [props] = signature?.getParameters() ?? []
@@ -128,7 +141,7 @@ function readProps(checker: ts.TypeChecker, component: ts.Symbol): Prop[] {
             return {
                 defaultValue:
                     defaults.get(prop.name) ?? (tag ? ts.displayPartsToString(tag.text) : null),
-                description: ts.displayPartsToString(prop.getDocumentationComment(checker)),
+                description: readMarkdown(prop.getDocumentationComment(checker)),
                 isRequired,
                 name: prop.name,
                 type: isRequired ? type : type.replace(/ \| undefined$/, ''),

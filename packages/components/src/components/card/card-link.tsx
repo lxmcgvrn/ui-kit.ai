@@ -5,8 +5,10 @@ import type { ComponentProps } from 'react'
 import { Link } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
+import type { Card } from './card'
+
 /**
- * A Card is a container that groups and organizes content in a consistent manner.
+ * A {@linkcode Card} that links to another page.
  */
 export function CardLink(props: ComponentProps<typeof Link>) {
     return (

@@ -63,39 +63,29 @@ const buttonStyle = tv({
 
 type ButtonCommonProps = {
     /**
-     * Convey semantic meaning with color.
+     * The [intent](https://ui-kit.ai/docs/getting-started/theme#intent-api) to express, which restyles the element in its semantic color.
      */
     intent?: Intent
     /**
-     * When `isDestructive` is set to `true` the Button will styled in red, to denote a destructive action.
+     * Has no effect. For a destructive action, use an `intent` of `'error'`.
      */
     isDestructive?: boolean
     /**
-     * When set to `true` the Button will be styled to be square with a fixed
-     * height & width. This should be used in conjunction with passing an icon
-     * component to the `children` prop.
-     *
-     * **Note**: If you aren't passing text to the `children` prop, ensure you
-     * are passing an `aria-label` attribute, so the Button is correctly
-     * labelled to assistive technologies.
+     * Whether the button is a square that holds only an icon. Give it an `aria-label`, as it has no
+     * text to name it.
      */
     isIcon?: boolean
     /**
-     * A decorative node (e.g. an icon) to render on the left side of the
-     * Button. When a node is passed, the padding on the corresponding side is
-     * slightly reduced to maintain visual balance.
+     * A decorative element, such as an icon, before the content, with less padding on that side.
      */
     slotLeft?: SlotNode
     /**
-     * A decorative node (e.g. an icon) to render on the right side of the
-     * Button. When a node is passed, the padding on the corresponding side is
-     * slightly reduced to maintain visual balance.
+     * A decorative element, such as an icon, after the content, with less padding on that side.
      */
     slotRight?: SlotNode
     /**
-     * - **`primary`**: The main action button. Use this for the most important actions on a page, such as "Submit," "Save," or "Continue."
-     * - **`secondary`**: A less prominent button used for secondary actions, like "Cancel" or "Go Back." It should not compete visually with primary buttons.
-     * - **`tertiary`**: A minimal-styled button for low-emphasis actions. Use this for links, "Learn More" buttons, or actions that don't require strong visual weight.
+     * How prominent the button is: `primary` for a page's main action, `secondary` for others, such
+     * as Cancel, and `tertiary` for the least important, such as Learn more.
      */
     variant?: 'primary' | 'secondary' | 'tertiary'
 }
@@ -128,12 +118,14 @@ ButtonLoadingState.displayName = 'ButtonLoadingState'
 
 type LinkButtonProps = ButtonCommonProps &
     RACLinkProps & {
+        /**
+         * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+         */
         ref?: ForwardedRef<HTMLAnchorElement>
     }
 
 /**
- * A button allows a user to perform an action, with mouse, touch, and
- * keyboard interactions.
+ * A button allows a user to perform an action, with mouse, touch, and keyboard interactions.
  */
 export function Button({
     intent,
@@ -146,6 +138,9 @@ export function Button({
     variant = 'primary',
     ...props
 }: ButtonProps & {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
     ref?: ForwardedRef<HTMLButtonElement>
 }) {
     return (
@@ -187,6 +182,9 @@ export function Button({
 }
 Button.displayName = 'Button'
 
+/**
+ * A link that looks like a {@linkcode Button}.
+ */
 export const LinkButton = ({
     intent,
     isIcon,

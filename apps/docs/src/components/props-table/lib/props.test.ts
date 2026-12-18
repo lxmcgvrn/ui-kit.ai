@@ -28,6 +28,7 @@ describe('types and defaults', () => {
     test.each([
         ['described', 'What it does.'],
         ['destructured', ''],
+        ['linked', 'Like `FunctionDeclaration`.'],
         ['tagged', ''],
     ])('%s is described as "%s"', (name, description) => {
         expect(props.find((prop) => prop.name === name)).toMatchObject({ description })

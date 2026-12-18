@@ -13,6 +13,9 @@ export const CheckboxGroup = ({
     ref,
     ...props
 }: AriaCheckboxGroupProps & {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
     ref?: ForwardedRef<HTMLDivElement>
 }) => {
     return (

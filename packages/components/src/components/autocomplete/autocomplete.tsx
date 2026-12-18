@@ -4,8 +4,13 @@ import type { AutocompleteProps as AriaAutocompleteProps } from 'react-aria-comp
 
 import { Autocomplete as AriaAutocomplete, useFilter } from 'react-aria-components'
 
+import type { ListBox } from '../list-box/list-box'
+import type { Menu } from '../menu/menu'
+import type { SearchField } from '../search-field/search-field'
+import type { TextField } from '../text-field/text-field'
+
 /**
- * An `Autocomplete` combines a `TextField` (or `SearchField`) with a `Menu` or `ListBox`, allowing users to search or filter a list of suggestions.
+ * An autocomplete combines a {@linkcode TextField} or {@linkcode SearchField} with a {@linkcode Menu} or {@linkcode ListBox}, allowing users to search or filter a list of suggestions.
  */
 export function Autocomplete(props: AriaAutocompleteProps) {
     const { contains } = useFilter({ sensitivity: 'base' })

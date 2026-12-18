@@ -3,9 +3,17 @@ import type { HTMLProps } from 'react'
 import { twMerge } from 'tailwind-merge'
 
 /**
- * The top nav component is an ready-made nav that appears at the top of the page.
+ * A bar of navigation at the top of the page.
  */
-export function TopNav({ sticky = true, ...props }: HTMLProps<HTMLElement> & { sticky?: boolean }) {
+export function TopNav({
+    sticky = true,
+    ...props
+}: HTMLProps<HTMLElement> & {
+    /**
+     * Whether the nav stays at the top of the page as it scrolls.
+     */
+    sticky?: boolean
+}) {
     return (
         <nav
             {...props}

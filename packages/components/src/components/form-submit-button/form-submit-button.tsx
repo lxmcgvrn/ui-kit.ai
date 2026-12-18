@@ -4,11 +4,13 @@ import type { ComponentProps } from 'react'
 
 import { useFormState } from 'react-hook-form'
 
+import type { Form } from '../form/form'
+
 import { Button } from '../button/button'
 
 /**
- * A FormSubmitButton handles form submission, and listen's to
- * `react-hook-form`'s state to handle disabled * pending states appropriately.
+ * A button that submits its {@linkcode Form}. It's disabled until the form changes, and pending while it's
+ * submitted.
  */
 export function FormSubmitButton({
     children = 'Submit',

@@ -19,8 +19,7 @@ const thumbStyles = tv({
 })
 
 /**
- * A component for selecting a color using a slider.
- * Provides interactive color selection with proper accessibility semantics.
+ * A color slider allows users to adjust an individual channel of a color value.
  */
 export function ColorSlider(props: RACColorSliderProps) {
     return (

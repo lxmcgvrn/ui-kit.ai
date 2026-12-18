@@ -17,7 +17,13 @@ import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
 interface PopoverProps extends Omit<AriaPopoverProps, 'children'> {
+    /**
+     * The popover's content.
+     */
     children: React.ReactNode
+    /**
+     * Whether to show an arrow that points at the trigger.
+     */
     showArrow?: boolean
 }
 
@@ -91,6 +97,9 @@ export function Popover({ children, className, showArrow, ...props }: PopoverPro
 }
 Popover.displayName = 'Popover'
 
+/**
+ * A dialog inside a {@linkcode Popover}.
+ */
 export function PopoverDialog(props: RACDialogProps) {
     return (
         <Dialog

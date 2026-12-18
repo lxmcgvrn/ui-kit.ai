@@ -5,6 +5,9 @@ import { tv } from 'tailwind-variants'
 
 import { Markdown } from '../markdown/markdown'
 
+/**
+ * Who sent a chat message: `us`, or `them`.
+ */
 type ChatOrigin = 'them' | 'us'
 
 const messageBubbleStyles = tv({
@@ -18,9 +21,21 @@ const messageBubbleStyles = tv({
 })
 
 /**
- * A `Chat` contains a list of messages.
+ * A list of chat messages.
  */
-export function Chat({ children, className }: { children: ReactNode; className?: string }) {
+export function Chat({
+    children,
+    className,
+}: {
+    /**
+     * The messages, as {@linkcode ChatMessage} elements.
+     */
+    children: ReactNode
+    /**
+     * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
+     */
+    className?: string
+}) {
     return (
         <section className={twMerge('flex w-full flex-col gap-4', className)}>{children}</section>
     )
@@ -28,7 +43,7 @@ export function Chat({ children, className }: { children: ReactNode; className?:
 Chat.displayName = 'Chat'
 
 /**
- * A `ChatMessage` renders a single message.
+ * One message in a {@linkcode Chat}.
  */
 export function ChatMessage({
     className,
@@ -36,9 +51,21 @@ export function ChatMessage({
     id,
     origin,
 }: {
+    /**
+     * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
+     */
     className?: string
+    /**
+     * The message, as Markdown.
+     */
     content: string
+    /**
+     * A unique id for the message.
+     */
     id: string
+    /**
+     * Who sent the message. Messages from `us` are shown on the right, in a bubble.
+     */
     origin: ChatOrigin
 }) {
     return (

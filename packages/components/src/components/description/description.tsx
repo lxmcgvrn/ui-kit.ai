@@ -6,8 +6,7 @@ import { Text as RACText } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
 /**
- * A Description is text with attributes that improve screen reader
- * announcements, usually used to provide more context on a field or control.
+ * Help text for a field, which screen readers read with it.
  */
 export function Description(props: LabelProps) {
     return (

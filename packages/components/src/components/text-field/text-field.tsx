@@ -17,15 +17,16 @@ import { Input } from '../input/input'
 import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
 
 /**
- * TextFields are text inputs that allow users to input custom text entries with
- * a keyboard. Various decorations can be displayed around the field to
- * communicate the entry requirements.
+ * A text field allows a user to enter a plain text value with a keyboard.
  */
 export function TextField({
     children = <Input />,
     ref,
     ...props
 }: AriaTextFieldProps & {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
     ref?: ForwardedRef<HTMLDivElement>
 }) {
     const [value, setValue] = useState<AriaTextFieldProps['value']>(
@@ -105,7 +106,7 @@ export function TextField({
 TextField.displayName = 'TextField'
 
 /**
- * A `FieldButton` to clear the text field.
+ * A button that clears a {@linkcode TextField}.
  */
 export function TextFieldClearButton(props: ComponentProps<typeof FieldButton>) {
     return (
@@ -133,7 +134,7 @@ export function TextFieldClearButton(props: ComponentProps<typeof FieldButton>) 
 TextFieldClearButton.displayName = 'TextFieldClearButton'
 
 /**
- * A `FieldButton` to copy the text field value to the clipboard.
+ * A button that copies a {@linkcode TextField}'s value.
  */
 export function TextFieldCopyButton(props: ComponentProps<typeof FieldButton>) {
     return (
@@ -152,7 +153,7 @@ export function TextFieldCopyButton(props: ComponentProps<typeof FieldButton>) {
 TextFieldCopyButton.displayName = 'TextFieldCopyButton'
 
 /**
- * A `FieldButton` to toggle the visibility of the text field value.
+ * A button that shows or hides a {@linkcode TextField}'s value, such as a password.
  */
 export function TextFieldVisibilityButton(props: ComponentProps<typeof FieldButton>) {
     const context = useSlottedContext(FieldButtonContext, 'visibility')

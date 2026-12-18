@@ -21,8 +21,7 @@ const inputStyles = tv({
 })
 
 /**
- * An input is a primitive component used when composing fields, like text
- * fields, search fields, etc.
+ * An input allows a user to input text.
  */
 export const Input = ({
     icon,
@@ -30,8 +29,17 @@ export const Input = ({
     ref,
     ...props
 }: RACInputProps & {
+    /**
+     * An icon shown at the start of the input.
+     */
     icon?: ReactNode
+    /**
+     * Whether to hide the field's border, such as when it sits inside another bordered element.
+     */
     isBorderless?: boolean
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
     ref?: ForwardedRef<HTMLInputElement>
 }) => {
     return (

@@ -3,9 +3,10 @@
 import { useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
 
+import type { Form } from '../form/form'
+
 /**
- * A component that resets the form after a successful submission.
- * Used to test that form fields are reset after a successful submission.
+ * Resets its {@linkcode Form} once it's submitted successfully.
  */
 export function FormResetOnSubmit() {
     const {
