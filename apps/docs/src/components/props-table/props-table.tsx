@@ -4,9 +4,13 @@ import type { Prop } from '../../lib/components'
 
 import { formatType } from './lib/format-type'
 
-export function PropsTable({ props }: { props: Prop[] }) {
+export function PropsTable({ component, props }: { component: string; props: Prop[] }) {
     return (
-        <dl className='border-default border-b'>
+        // The Markdown copy names the interface after the component.
+        <dl
+            className='border-default border-b'
+            data-component={component}
+        >
             {props.map((prop) => (
                 <PropRow
                     key={prop.name}

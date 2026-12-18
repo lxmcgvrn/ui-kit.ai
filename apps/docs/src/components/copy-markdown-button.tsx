@@ -33,7 +33,7 @@ export function CopyMarkdownButton({ className }: { className?: string }) {
                 slotLeft={hasCopied ? <CheckIcon /> : <CopyIcon />}
                 variant='secondary'
             >
-                Copy markdown
+                Copy page
             </Button>
             <span
                 className='sr-only'

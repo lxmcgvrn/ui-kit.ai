@@ -13,6 +13,8 @@ export interface Component {
     props: Prop[]
     /** The pages its `@see` tags link to. */
     see: string[]
+    /** Its type parameters, as written, such as `TValue extends object = object`. */
+    typeParameters: string[]
 }
 
 export interface Prop {
@@ -115,11 +117,13 @@ function readComponent(checker: ts.TypeChecker, component: ts.Symbol, linkable: 
     )
     const links = linkable.difference(own)
     const description = readMarkdown(component.getDocumentationComment(checker), links)
+    const [signature] = checker.getTypeOfSymbol(component).getCallSignatures()
 
     return {
         description: description.replace(/\s+/g, ' ').trim(),
-        props: readProps(checker, component, links),
+        props: readProps(checker, signature, links),
         see: readTags(checker, component, 'see'),
+        typeParameters: readTypeParameters(signature),
     }
 }
 
@@ -194,8 +198,11 @@ function readProp(
     }
 }
 
-function readProps(checker: ts.TypeChecker, component: ts.Symbol, links: ReadonlySet<string>) {
-    const [signature] = checker.getTypeOfSymbol(component).getCallSignatures()
+function readProps(
+    checker: ts.TypeChecker,
+    signature: ts.Signature | undefined,
+    links: ReadonlySet<string>
+) {
     const [props] = signature?.getParameters() ?? []
     if (props == null) return []
 
@@ -231,6 +238,13 @@ function readTypeAsWritten(checker: ts.TypeChecker, prop: ts.Symbol) {
     const type = name && resolve(checker, name)
 
     return type?.declarations?.every(isFromPackage) === true ? written.getText() : undefined
+}
+
+function readTypeParameters(signature: ts.Signature | undefined) {
+    const typeParameters = signature?.getTypeParameters() ?? []
+    return typeParameters.flatMap(({ symbol }) =>
+        (symbol.declarations ?? []).map((declaration) => declaration.getText())
+    )
 }
 
 /** The symbol an export or import names, such as a re-exported component. */

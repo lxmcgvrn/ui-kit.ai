@@ -92,6 +92,13 @@ test('lists required props first, each group by name, ignoring case', () => {
     ])
 })
 
+test('reads type parameters as written', () => {
+    expect(getFixture('Generic')).toMatchObject({
+        props: [{ name: 'value', type: 'TValue' }],
+        typeParameters: ['TValue extends object = object'],
+    })
+})
+
 test('throws when the component is not exported', () => {
     expect(() => getFixtureProps('Missing')).toThrow('Missing is not exported')
 })

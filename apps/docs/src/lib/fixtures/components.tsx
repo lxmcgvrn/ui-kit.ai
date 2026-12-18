@@ -60,3 +60,8 @@ export const TypesAndDefaults = ({
         {other}
     </i>
 )
+
+// Its type parameter is the type of a prop.
+export const Generic = <TValue extends object = object>(props: { value: TValue }) => (
+    <i>{String(props.value)}</i>
+)

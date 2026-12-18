@@ -33,8 +33,18 @@ const mdxComponents: MDXComponents = {
     code: ({ children }: { children: string }) => <CodeInline>{children}</CodeInline>,
     ComponentHeader,
     ComponentPreview,
-    h1: (props: ComponentProps<'h1'>) => <Heading {...props} level={1} />,
-    h2: (props: ComponentProps<'h2'>) => <Heading {...props} level={2} />,
+    h1: (props: ComponentProps<'h1'>) => (
+        <Heading
+            {...props}
+            level={1}
+        />
+    ),
+    h2: (props: ComponentProps<'h2'>) => (
+        <Heading
+            {...props}
+            level={2}
+        />
+    ),
     h3: (props: ComponentProps<'h3'>) => (
         <Heading
             {...props}
@@ -42,9 +52,24 @@ const mdxComponents: MDXComponents = {
             level={3}
         />
     ),
-    h4: (props: ComponentProps<'h4'>) => <Heading {...props} level={4} />,
-    h5: (props: ComponentProps<'h5'>) => <Heading {...props} level={5} />,
-    h6: (props: ComponentProps<'h6'>) => <Heading {...props} level={6} />,
+    h4: (props: ComponentProps<'h4'>) => (
+        <Heading
+            {...props}
+            level={4}
+        />
+    ),
+    h5: (props: ComponentProps<'h5'>) => (
+        <Heading
+            {...props}
+            level={5}
+        />
+    ),
+    h6: (props: ComponentProps<'h6'>) => (
+        <Heading
+            {...props}
+            level={6}
+        />
+    ),
     li: ({ children }: ComponentProps<'li'>) => <li className='my-2'>{children}</li>,
     Markdown,
     ol: ({ children }: ComponentProps<'ol'>) => (
@@ -95,7 +120,10 @@ function Props({ component }: { component: string }) {
             {props.length === 0 ? (
                 <p>Takes the standard props of its HTML element.</p>
             ) : (
-                <PropsTable props={props} />
+                <PropsTable
+                    component={component}
+                    props={props}
+                />
             )}
         </div>
     )

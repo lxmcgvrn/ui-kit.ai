@@ -104,7 +104,7 @@ exports[`/docs/components/top-nav 1`] = `"document 15, font 170, script 240, sty
 
 exports[`/docs/getting-started/installation 1`] = `"document 15, font 170, script 240, stylesheet 15"`;
 
-exports[`/docs/getting-started/introduction 1`] = `"document 10, font 170, script 240, stylesheet 15"`;
+exports[`/docs/getting-started/introduction 1`] = `"document 15, font 170, script 240, stylesheet 15"`;
 
 exports[`/docs/getting-started/theme 1`] = `"document 15, font 170, script 270, stylesheet 15"`;
 

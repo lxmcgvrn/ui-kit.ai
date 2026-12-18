@@ -23,21 +23,21 @@ export function ComponentHeader({ name }: { name: string }) {
                 {page.title}
             </Heading>
             <Markdown className='mt-4'>{page.description}</Markdown>
-            <nav
-                aria-label='Links'
-                className='mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm'
-            >
-                {links.map(({ href, text }) => (
-                    <Link
-                        className='flex items-center gap-1'
-                        href={href}
-                        key={href}
-                        target='_blank'
-                    >
-                        {text}
-                        <ArrowUpRightIcon className='size-3' />
-                    </Link>
-                ))}
+            <nav aria-label='Links'>
+                <ul className='mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm'>
+                    {links.map(({ href, text }) => (
+                        <li key={href}>
+                            <Link
+                                className='flex items-center gap-1'
+                                href={href}
+                                target='_blank'
+                            >
+                                {text}
+                                <ArrowUpRightIcon className='size-3' />
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
             </nav>
         </header>
     )
