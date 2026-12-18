@@ -13,7 +13,7 @@ import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
 /**
- * Content in sections, with tabs to switch between them.
+ * Tabs organize content into multiple sections and allow users to navigate between them.
  */
 export function Tabs(props: TabsProps) {
     return (
@@ -45,7 +45,8 @@ const tabListStyles = tv({
 })
 
 /**
- * The tabs in `Tabs`.
+ * A TabList is used within Tabs to group tabs that a user can switch between.
+ * The ids of the items within the <TabList> must match up with a corresponding item inside the <TabPanels>.
  */
 export function TabList<T extends object>(props: TabListProps<T>) {
     return (
@@ -91,7 +92,7 @@ const tabStyles = tv({
 })
 
 /**
- * A tab in a `TabList`, which shows its `TabPanel` when selected.
+ * A Tab provides a title for an individual item within a TabList.
  */
 export function Tab(props: TabProps) {
     return (
@@ -109,7 +110,7 @@ export function Tab(props: TabProps) {
 Tab.displayName = 'Tab'
 
 /**
- * The content of one tab in `Tabs`.
+ * A TabPanel provides the content for a tab.
  */
 export function TabPanel(props: TabPanelProps) {
     return (

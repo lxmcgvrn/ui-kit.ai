@@ -59,7 +59,7 @@ const popoverStyles = tv({
 })
 
 /**
- * An overlay next to the element that opens it.
+ * A popover is an overlay element positioned relative to a trigger.
  */
 export function Popover({ children, className, showArrow, ...props }: PopoverProps) {
     const popoverContext = useSlottedContext(PopoverContext)

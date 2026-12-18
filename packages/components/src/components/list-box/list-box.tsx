@@ -14,7 +14,7 @@ type ListBoxProps<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>
 >
 
 /**
- * A list of options, from which people select one or more.
+ * A listbox displays a list of options and allows a user to select one or more of them.
  */
 export function ListBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
     showCheckmarkOnSelected = true,

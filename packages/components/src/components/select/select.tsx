@@ -35,7 +35,7 @@ const selectButtonStyles = tv({
 })
 
 /**
- * A button that opens a list of options, from which people select one.
+ * A select displays a collapsible list of options and allows a user to select one of them.
  */
 export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
     children = SelectButton,

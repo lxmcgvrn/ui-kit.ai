@@ -7,7 +7,7 @@ import { CheckboxGroup as AriaCheckboxGroup } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
 /**
- * A group of checkboxes, from which people select any number of options.
+ * A checkbox group allows a user to select multiple items from a list of options.
  */
 export const CheckboxGroup = ({
     ref,

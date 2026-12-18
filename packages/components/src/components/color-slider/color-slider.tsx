@@ -19,7 +19,7 @@ const thumbStyles = tv({
 })
 
 /**
- * A slider for picking the value of one color channel.
+ * A color slider allows users to adjust an individual channel of a color value.
  */
 export function ColorSlider(props: RACColorSliderProps) {
     return (

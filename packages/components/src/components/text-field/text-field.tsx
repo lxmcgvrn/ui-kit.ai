@@ -17,7 +17,7 @@ import { Input } from '../input/input'
 import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
 
 /**
- * A field for entering text, with room for a label, a description and errors.
+ * A text field allows a user to enter a plain text value with a keyboard.
  */
 export function TextField({
     children = <Input />,

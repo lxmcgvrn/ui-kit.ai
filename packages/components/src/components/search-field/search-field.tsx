@@ -12,7 +12,7 @@ import { Input } from '../input/input'
 import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
 
 /**
- * A field for a search query, with a button that clears it.
+ * A search field allows a user to enter and clear a search query.
  */
 export function SearchField({
     children = <Input />,

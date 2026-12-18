@@ -129,7 +129,7 @@ const cellSkeletonStyles = tv({
 // })
 
 /**
- * A cell in a `Table` row.
+ * A cell within a table row.
  */
 export function Cell({
     alignment,
@@ -175,7 +175,7 @@ export function Cell({
 Cell.displayName = 'Cell'
 
 /**
- * A column header in a `Table`.
+ * A column within a `<Table>`.
  */
 export function Column({
     alignment,
@@ -265,7 +265,7 @@ export function ResizableTableContainer(props: ResizableTableContainerProps) {
 ResizableTableContainer.displayName = 'ResizableTableContainer'
 
 /**
- * A row in a `Table`.
+ * A row within a `<Table>`.
  */
 export function Row<TColumn extends object>({
     children,
@@ -308,7 +308,8 @@ export function Row<TColumn extends object>({
 Row.displayName = 'Row'
 
 /**
- * Data in rows and columns, which people move through with the arrow keys, and can select and sort.
+ * A table displays data in rows and columns and enables a user to navigate its contents via directional navigation keys,
+ * and optionally supports row selection and sorting.
  */
 export function Table({
     className,
@@ -336,7 +337,7 @@ export function Table({
 Table.displayName = 'Table'
 
 /**
- * The rows of a `Table`.
+ * The body of a `<Table>`, containing the table rows.
  */
 export function TableBody<T extends object>(props: AriaTableBodyProps<T>) {
     return <RACTableBody<T> {...props} />
@@ -344,7 +345,7 @@ export function TableBody<T extends object>(props: AriaTableBodyProps<T>) {
 TableBody.displayName = 'TableBody'
 
 /**
- * The column headers of a `Table`.
+ * A header within a `<Table>`, containing the table columns.
  */
 export function TableHeader<TColumn extends object>({ ...props }: AriaTableHeaderProps<TColumn>) {
     const { allowsDragging, selectionBehavior, selectionMode } = useTableOptions()

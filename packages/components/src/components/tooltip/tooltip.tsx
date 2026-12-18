@@ -61,7 +61,7 @@ const tooltipStyles = tv({
 })
 
 /**
- * A short description of an element, shown on hover or focus.
+ * A tooltip displays a description of an element on hover or focus.
  */
 export function Tooltip({ children, ...props }: TooltipProps) {
     return (
@@ -126,7 +126,9 @@ export function TooltipInfoButton({
 TooltipInfoButton.displayName = 'TooltipInfoButton'
 
 /**
- * Shows a `Tooltip` when its trigger is hovered or focused.
+ * TooltipTrigger wraps around a trigger element and a Tooltip. It handles opening and closing
+ * the Tooltip when the user hovers over or focuses the trigger, and positioning the Tooltip
+ * relative to the trigger.
  */
 export function TooltipTrigger({ delay = 0, ...props }: RACTooltipTriggerProps) {
     return (

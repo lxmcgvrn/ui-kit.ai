@@ -5,7 +5,7 @@ import type { AutocompleteProps as AriaAutocompleteProps } from 'react-aria-comp
 import { Autocomplete as AriaAutocomplete, useFilter } from 'react-aria-components'
 
 /**
- * A `SearchField` or `TextField` that filters a `Menu` or `ListBox` as people type.
+ * An autocomplete combines a TextField or SearchField with a Menu or ListBox, allowing users to search or filter a list of suggestions.
  */
 export function Autocomplete(props: AriaAutocompleteProps) {
     const { contains } = useFilter({ sensitivity: 'base' })

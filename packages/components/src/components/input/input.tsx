@@ -21,7 +21,7 @@ const inputStyles = tv({
 })
 
 /**
- * A text input, for composing fields such as `TextField` and `SearchField`.
+ * An input allows a user to input text.
  */
 export const Input = ({
     icon,

@@ -13,7 +13,7 @@ import type { OptionsSchema } from '../../types/options'
 import { OptionRenderer } from '../options/options'
 
 /**
- * A list of actions or options that people choose from.
+ * A menu displays a list of actions or options that a user can choose.
  */
 export function Menu<T extends OptionsSchema<'menu'>>({
     showCheckmarkOnSelected = true,

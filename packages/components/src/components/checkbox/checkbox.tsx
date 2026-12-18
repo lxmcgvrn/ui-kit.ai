@@ -96,7 +96,8 @@ const iconStyles = tv({
 })
 
 /**
- * A box that people check to select an option, or to turn a setting on.
+ * A checkbox allows a user to select multiple items from a list of individual items, or
+ * to mark one individual item as selected.
  */
 export function Checkbox({ description, label, textPosition = 'right', ...props }: CheckboxProps) {
     return (

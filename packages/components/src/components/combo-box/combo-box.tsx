@@ -112,7 +112,7 @@ export const ComboBoxInput = ({
 ComboBoxInput.displayName = 'ComboBoxInput'
 
 /**
- * A text field with a list of options, which filters as people type.
+ * A combo box combines a text input with a listbox, allowing users to filter a list of options to items matching a query.
  */
 export function ComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
     children,

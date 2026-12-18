@@ -125,7 +125,7 @@ type LinkButtonProps = ButtonCommonProps &
     }
 
 /**
- * A button that performs an action when pressed, with a mouse, touch or keyboard.
+ * A button allows a user to perform an action, with mouse, touch, and keyboard interactions.
  */
 export function Button({
     intent,

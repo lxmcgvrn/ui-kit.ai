@@ -9,7 +9,7 @@ import { twMerge } from 'tailwind-merge'
 import { Input } from '../input/input'
 
 /**
- * A field for editing a hex color, or one channel of a color.
+ * A color field allows users to edit a hex color or individual color channel value.
  */
 export function ColorField({
     children = <Input />,

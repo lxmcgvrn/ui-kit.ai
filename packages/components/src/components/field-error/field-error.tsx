@@ -7,7 +7,7 @@ import { FieldError as RACFieldError } from 'react-aria-components'
 import { twMerge } from 'tailwind-merge'
 
 /**
- * A field's validation errors.
+ * A FieldError displays validation errors for a form field.
  */
 export function FieldError({
     ref,

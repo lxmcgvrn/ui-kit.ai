@@ -15,7 +15,7 @@ const textAreaStyles = tv({
 })
 
 /**
- * A text input for several lines, for composing fields such as `TextField`.
+ * A textarea allows a user to input mult-line text.
  */
 export const TextArea = ({
     isBorderless,

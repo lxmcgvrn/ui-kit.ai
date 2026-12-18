@@ -86,7 +86,7 @@ const dialogStyles = tv({
 })
 
 /**
- * An overlay above the page, for a focused task or message.
+ * A dialog is an overlay shown above other content in an application.
  */
 export function Dialog({
     width = 'sm',
@@ -226,7 +226,7 @@ export function DialogTitle({
 DialogTitle.displayName = 'DialogTitle'
 
 /**
- * Opens a `Dialog` when its trigger is pressed.
+ * A DialogTrigger opens a dialog when a trigger element is pressed.
  */
 export function DialogTrigger(props: RACDialogTriggerProps) {
     return <RACDialogTrigger {...props} />
