@@ -109,7 +109,11 @@ function createService(entry: string) {
         getDefaultLibFileName: ts.getDefaultLibFilePath,
         getScriptFileNames: () => [entry],
         getScriptSnapshot: (file) => ts.ScriptSnapshot.fromString(ts.sys.readFile(file) ?? ''),
-        getScriptVersion: (file) => String(ts.sys.getModifiedTime?.(file)?.getTime()),
+        // Packages only change on an install, so only the library's own files are checked.
+        getScriptVersion: (file) =>
+            file.includes('/node_modules/')
+                ? ''
+                : String(ts.sys.getModifiedTime?.(file)?.getTime()),
         useCaseSensitiveFileNames: () => ts.sys.useCaseSensitiveFileNames,
     })
 }

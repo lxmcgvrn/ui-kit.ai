@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
-import { readdirSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
+import path from 'node:path'
 
 import { getComponent, PAGES } from './components'
 import { hrefs } from './hrefs'
@@ -26,10 +27,9 @@ export function getComponentMetadata(slug: string): Metadata {
 
 /** A component's page, by its slug, such as `card`. */
 export function getComponentPage(slug: string) {
-    const page = getComponentPages().find((page) => page.slug === slug)
-    if (page == null) throw new Error(`There is no page for ${slug}`)
+    if (!existsSync(path.join(PAGES, slug))) throw new Error(`There is no page for ${slug}`)
 
-    return page
+    return readPage(slug)
 }
 
 /** Every component page, a folder each, read from its component. */
