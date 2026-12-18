@@ -11,7 +11,9 @@ const PAGES = globSync('**/*.html', { cwd: OUT })
     .filter((file) => !file.startsWith('_'))
     .map((file) => `/${file.replace(/(index)?\.html$/, '')}`)
 
-const browser = await chromium.launch()
+// Lays text out unhinted, as macOS and Windows do, so a description measures
+// the same on Linux, in CI, as it does for most people.
+const browser = await chromium.launch({ args: ['--font-render-hinting=none'] })
 afterAll(() => browser.close())
 
 // Each page loads without errors, such as a hydration error, and keeps its size.
