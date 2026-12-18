@@ -8,7 +8,7 @@ import type { LabelProps } from '../label/label'
 export interface DescriptionProps extends LabelProps {}
 
 /**
- * Help text for a field, which screen readers read with it.
+ * {@linkcode Description} gives a field a line of help text, which screen readers read out along with the field.
  */
 export function Description(props: DescriptionProps) {
     return (

@@ -140,7 +140,7 @@ export interface CellProps extends RACCellProps {
 }
 
 /**
- * A cell within a table row.
+ * {@linkcode Cell} is one cell in a {@linkcode Row} of a {@linkcode Table}.
  */
 export function Cell({ alignment, children, className, showSkeleton, ...props }: CellProps) {
     return (
@@ -178,7 +178,7 @@ export interface ColumnProps extends AriaColumnProps {
 }
 
 /**
- * A column within a {@linkcode Table}.
+ * {@linkcode Column} is one column of a {@linkcode Table}.
  */
 export function Column({ alignment, children, className, textValue, ...props }: ColumnProps) {
     return (
@@ -241,7 +241,7 @@ ColumnSortControl.displayName = 'ColumnSortControl'
 export interface ResizableTableContainerProps extends RACResizableTableContainerProps {}
 
 /**
- * Holds a {@linkcode Table} whose columns people can resize.
+ * {@linkcode ResizableTableContainer} holds a {@linkcode Table} whose columns people can resize.
  */
 export function ResizableTableContainer(props: ResizableTableContainerProps) {
     return (
@@ -261,7 +261,7 @@ ResizableTableContainer.displayName = 'ResizableTableContainer'
 export interface RowProps<TColumn extends object> extends AriaRowProps<TColumn> {}
 
 /**
- * A row within a {@linkcode Table}.
+ * {@linkcode Row} is one row of a {@linkcode Table}.
  */
 export function Row<TColumn extends object>({
     children,
@@ -311,8 +311,7 @@ export interface TableProps extends AriaTableProps {
 }
 
 /**
- * A table displays data in rows and columns and enables a user to navigate its contents via directional navigation keys,
- * and optionally supports row selection and sorting.
+ * {@linkcode Table} shows data in rows and columns, which a user can select and navigate with arrow keys.
  */
 export function Table({ className, isCompact, ...props }: TableProps) {
     return (
@@ -333,7 +332,7 @@ Table.displayName = 'Table'
 export interface TableBodyProps<T extends object> extends AriaTableBodyProps<T> {}
 
 /**
- * The body of a {@linkcode Table}, containing the table rows.
+ * {@linkcode TableBody} is the body of a {@linkcode Table}, which holds its rows.
  */
 export function TableBody<T extends object>(props: TableBodyProps<T>) {
     return <RACTableBody<T> {...props} />
@@ -343,7 +342,7 @@ TableBody.displayName = 'TableBody'
 export interface TableHeaderProps<TColumn extends object> extends AriaTableHeaderProps<TColumn> {}
 
 /**
- * A header within a {@linkcode Table}, containing the table columns.
+ * {@linkcode TableHeader} is the header of a {@linkcode Table}, which holds its columns.
  */
 export function TableHeader<TColumn extends object>({ ...props }: TableHeaderProps<TColumn>) {
     const { allowsDragging, selectionBehavior, selectionMode } = useTableOptions()

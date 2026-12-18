@@ -9,8 +9,8 @@ import { Button, type ButtonProps } from '../button/button'
 export interface FormSubmitButtonProps extends ButtonProps {}
 
 /**
- * A button that submits its {@linkcode Form}. It's disabled until the form changes, and pending while it's
- * submitted.
+ * {@linkcode FormSubmitButton} submits its {@linkcode Form}. It's disabled until it's edited, and pending while it
+ * submits.
  */
 export function FormSubmitButton({
     children = 'Submit',

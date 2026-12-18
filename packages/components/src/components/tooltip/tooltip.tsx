@@ -61,7 +61,7 @@ export interface TooltipProps extends Omit<RACTooltipProps, 'children'> {
 }
 
 /**
- * A tooltip displays a description of an element on hover or focus.
+ * {@linkcode Tooltip} shows a short description of an element while a user hovers over it or has it focused.
  */
 export function Tooltip({ children, ...props }: TooltipProps) {
     return (
@@ -103,7 +103,7 @@ export interface TooltipInfoButtonProps
 }
 
 /**
- * An info icon button that shows a {@linkcode Tooltip}.
+ * {@linkcode TooltipInfoButton} is an info icon button that shows a {@linkcode Tooltip}.
  */
 export function TooltipInfoButton({ ref, ...props }: TooltipInfoButtonProps) {
     return (
@@ -133,9 +133,8 @@ export interface TooltipTriggerProps extends RACTooltipTriggerProps {
 }
 
 /**
- * {@linkcode TooltipTrigger} wraps around a trigger element and a {@linkcode Tooltip}. It handles opening and closing
- * the {@linkcode Tooltip} when the user hovers over or focuses the trigger, and positioning the {@linkcode Tooltip}
- * relative to the trigger.
+ * {@linkcode TooltipTrigger} shows a {@linkcode Tooltip} while a user hovers over or focuses its trigger, and positions
+ * it next to the trigger.
  */
 export function TooltipTrigger({ delay = 0, ...props }: TooltipTriggerProps) {
     return (

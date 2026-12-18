@@ -6,7 +6,8 @@ import { useFormContext } from 'react-hook-form'
 import type { Form } from '../form/form'
 
 /**
- * Resets its {@linkcode Form} once it's submitted successfully.
+ * {@linkcode FormResetOnSubmit} resets its {@linkcode Form} to its default values each time it's submitted
+ * successfully.
  */
 export function FormResetOnSubmit() {
     const {

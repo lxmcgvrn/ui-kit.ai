@@ -24,8 +24,8 @@ export interface CodeBlockProps extends Omit<ComponentProps<'pre'>, 'children'> 
 }
 
 /**
- * Formatted code, with syntax highlighting by Shiki. It has no frame, so put it in a {@linkcode Card} for
- * one.
+ * {@linkcode CodeBlock} shows code, highlighted by Shiki. It has no frame of its own, so put it inside a
+ * {@linkcode Card}.
  */
 export function CodeBlock({
     children,

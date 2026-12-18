@@ -12,7 +12,8 @@ import type { TextField } from '../text-field/text-field'
 export interface AutocompleteProps extends AriaAutocompleteProps {}
 
 /**
- * An autocomplete combines a {@linkcode TextField} or {@linkcode SearchField} with a {@linkcode Menu} or {@linkcode ListBox}, allowing users to search or filter a list of suggestions.
+ * {@linkcode Autocomplete} filters the suggestions in a {@linkcode Menu} or {@linkcode ListBox} as a user types in a
+ * {@linkcode TextField} or {@linkcode SearchField}.
  */
 export function Autocomplete(props: AutocompleteProps) {
     const { contains } = useFilter({ sensitivity: 'base' })

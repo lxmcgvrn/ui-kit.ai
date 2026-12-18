@@ -14,7 +14,7 @@ export interface CheckboxGroupProps extends AriaCheckboxGroupProps {
 }
 
 /**
- * A checkbox group allows a user to select multiple items from a list of options.
+ * {@linkcode CheckboxGroup} lets a user select any number of options from a list, under a single shared label.
  */
 export const CheckboxGroup = ({ ref, ...props }: CheckboxGroupProps) => {
     return (

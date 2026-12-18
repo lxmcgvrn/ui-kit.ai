@@ -14,7 +14,7 @@ export interface FieldErrorProps extends RACFieldErrorProps {
 }
 
 /**
- * A {@linkcode FieldError} displays validation errors for a form field.
+ * {@linkcode FieldError} shows why a field's value is invalid, and screen readers read it out with the field.
  */
 export function FieldError({ ref, ...props }: FieldErrorProps) {
     return (

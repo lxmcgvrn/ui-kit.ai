@@ -32,7 +32,7 @@ export interface ChatProps {
 }
 
 /**
- * A list of chat messages.
+ * {@linkcode Chat} shows a conversation as a list of messages, with ours on the right and theirs on the left.
  */
 export function Chat({ children, className }: ChatProps) {
     return (
@@ -61,7 +61,7 @@ export interface ChatMessageProps {
 }
 
 /**
- * One message in a {@linkcode Chat}.
+ * {@linkcode ChatMessage} is one message in a {@linkcode Chat}.
  */
 export function ChatMessage({ className, content, id, origin }: ChatMessageProps) {
     return (

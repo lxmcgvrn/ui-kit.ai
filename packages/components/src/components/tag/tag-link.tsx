@@ -20,7 +20,7 @@ export interface TagLinkProps extends RACLinkProps, TagCommonProps {
 }
 
 /**
- * A {@linkcode Tag} that's a link.
+ * {@linkcode TagLink} is a {@linkcode Tag} that's a link.
  */
 export const TagLink = ({
     children,

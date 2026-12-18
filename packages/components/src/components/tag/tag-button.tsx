@@ -20,7 +20,7 @@ export interface TagButtonProps extends RACButtonProps, TagCommonProps {
 }
 
 /**
- * A {@linkcode Tag} that's a button.
+ * {@linkcode TagButton} is a {@linkcode Tag} that's a button.
  */
 export function TagButton({
     children,

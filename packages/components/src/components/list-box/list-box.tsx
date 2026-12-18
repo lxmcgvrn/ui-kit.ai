@@ -17,7 +17,7 @@ export interface ListBoxProps<T extends OptionsSchema<'listbox'> = OptionsSchema
 }
 
 /**
- * A listbox displays a list of options and allows a user to select one or more of them.
+ * {@linkcode ListBox} shows a list of options that a user can select one or more of, by mouse or keyboard.
  */
 export function ListBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
     showCheckmarkOnSelected = true,

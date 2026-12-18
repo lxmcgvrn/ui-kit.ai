@@ -10,7 +10,7 @@ export interface TopNavProps extends HTMLProps<HTMLElement> {
 }
 
 /**
- * A bar of navigation at the top of the page.
+ * {@linkcode TopNav} is a bar of navigation at the top of the page, which stays in view while the page scrolls.
  */
 export function TopNav({ sticky = true, ...props }: TopNavProps) {
     return (

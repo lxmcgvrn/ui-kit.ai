@@ -20,7 +20,8 @@ export interface ComboBoxButtonProps
     extends Omit<ComponentProps<typeof FieldButton>, 'children' | 'isDisabled' | 'onPress'> {}
 
 /**
- * The button that opens a {@linkcode ComboBox}'s list. The {@linkcode ComboBox} sets its `onPress` and `isDisabled`.
+ * {@linkcode ComboBoxButton} opens a {@linkcode ComboBox}'s list. The {@linkcode ComboBox} sets its `onPress` and
+ * `isDisabled`.
  */
 export function ComboBoxButton(props: ComboBoxButtonProps) {
     return (
@@ -38,7 +39,8 @@ export interface ComboBoxClearButtonProps
     > {}
 
 /**
- * A button that clears a {@linkcode ComboBox}'s selection, shown only while something is selected.
+ * {@linkcode ComboBoxClearButton} clears a {@linkcode ComboBox}'s selection, and shows only while something is
+ * selected.
  */
 export function ComboBoxClearButton(props: ComboBoxClearButtonProps) {
     const state = useContext(ComboBoxStateContext)
@@ -77,7 +79,7 @@ ComboBoxClearButton.displayName = 'ComboBoxClearButton'
 export interface ComboBoxFieldGroupProps extends ComponentProps<typeof FieldGroup> {}
 
 /**
- * The group that holds a {@linkcode ComboBoxInput} and its buttons, which the list's width matches.
+ * {@linkcode ComboBoxFieldGroup} holds a {@linkcode ComboBoxInput} and its buttons, and the list matches its width.
  */
 export function ComboBoxFieldGroup(props: ComboBoxFieldGroupProps) {
     return <FieldGroup {...props} />
@@ -92,7 +94,7 @@ export interface ComboBoxInputProps extends ComponentProps<typeof Input> {
 }
 
 /**
- * The input of a {@linkcode ComboBox}, which opens its list when clicked.
+ * {@linkcode ComboBoxInput} is the input of a {@linkcode ComboBox}, which opens its list when clicked.
  */
 export const ComboBoxInput = ({ ref, ...props }: ComboBoxInputProps) => {
     const state = useContext(ComboBoxStateContext)
@@ -131,7 +133,7 @@ export interface ComboBoxProps<T extends OptionsSchema<'listbox'> = OptionsSchem
 }
 
 /**
- * A combo box combines a text input with a listbox, allowing users to filter a list of options to items matching a query.
+ * {@linkcode ComboBox} lets a user filter a list of options by typing in its input, then select one of the matches.
  */
 export function ComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
     children,

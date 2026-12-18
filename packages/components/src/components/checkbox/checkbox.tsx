@@ -7,6 +7,8 @@ import React from 'react'
 import { Checkbox as AriaCheckbox, composeRenderProps } from 'react-aria-components'
 import { tv } from 'tailwind-variants'
 
+import type { CheckboxGroup } from '../checkbox-group/checkbox-group'
+
 import { Description } from '../description/description'
 import { Label } from '../label/label'
 
@@ -97,8 +99,7 @@ const iconStyles = tv({
 })
 
 /**
- * A checkbox allows a user to select multiple items from a list of individual items, or
- * to mark one individual item as selected.
+ * {@linkcode Checkbox} lets a user turn a single option on or off, on its own or as one of a {@linkcode CheckboxGroup}.
  */
 export function Checkbox({ description, label, textPosition = 'right', ...props }: CheckboxProps) {
     return (

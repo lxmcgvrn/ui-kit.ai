@@ -10,7 +10,7 @@ import type { Card } from './card'
 export interface CardLinkProps extends ComponentProps<typeof Link> {}
 
 /**
- * A {@linkcode Card} that links to another page.
+ * {@linkcode CardLink} is a {@linkcode Card} that links to another page.
  */
 export function CardLink(props: CardLinkProps) {
     return (

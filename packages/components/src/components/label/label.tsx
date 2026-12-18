@@ -13,7 +13,7 @@ export interface LabelProps extends RACLabelProps {
 }
 
 /**
- * A field's label, which names it for screen readers.
+ * {@linkcode Label} names a field, on screen and for screen readers, which read it out as the field is focused.
  */
 export function Label(props: LabelProps) {
     return (

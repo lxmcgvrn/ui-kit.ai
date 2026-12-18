@@ -21,7 +21,7 @@ const thumbStyles = tv({
 export interface ColorSliderProps extends RACColorSliderProps {}
 
 /**
- * A color slider allows users to adjust an individual channel of a color value.
+ * {@linkcode ColorSlider} lets a user drag a thumb to adjust one channel of a color, such as its hue or alpha.
  */
 export function ColorSlider(props: ColorSliderProps) {
     return (

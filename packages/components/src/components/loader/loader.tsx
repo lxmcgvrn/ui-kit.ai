@@ -6,7 +6,7 @@ import { twMerge } from 'tailwind-merge'
 export interface LoaderProps extends SVGProps<SVGSVGElement> {}
 
 /**
- * A spinning icon that shows something is loading.
+ * {@linkcode Loader} is a spinning icon that shows something is still loading, at the size of the icons near it.
  */
 export function Loader({ className, ...rest }: LoaderProps) {
     return (

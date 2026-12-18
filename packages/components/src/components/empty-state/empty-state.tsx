@@ -44,7 +44,7 @@ export interface EmptyStateProps {
 }
 
 /**
- * A placeholder for where there's no data, such as a search with no results.
+ * {@linkcode EmptyState} stands in for missing data, such as a search with no results, and says what to do.
  */
 export function EmptyState({
     actions,

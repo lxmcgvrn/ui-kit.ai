@@ -28,7 +28,7 @@ export interface HeadingProps extends Omit<AriaHeadingProps, 'level'> {
 }
 
 /**
- * A heading, from `h1` to `h6`, in the library's type styles.
+ * {@linkcode Heading} titles a section of a page, as an `h1` to an `h6`, in the library's title font and type scale.
  */
 export function Heading({ level = 3, ...props }: HeadingProps) {
     return (

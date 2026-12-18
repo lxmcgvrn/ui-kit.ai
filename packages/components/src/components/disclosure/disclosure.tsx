@@ -17,7 +17,7 @@ import { Button, type ButtonProps } from '../button/button'
 export interface DisclosureProps extends RACDisclosureProps {}
 
 /**
- * A disclosure is a collapsible section of content. It is composed of a a header with a heading and trigger button, and a panel that contains the content.
+ * {@linkcode Disclosure} is a section of content that expands and collapses when a user presses its button.
  */
 export function Disclosure({ children, className, ...props }: DisclosureProps) {
     return (
@@ -39,7 +39,7 @@ Disclosure.displayName = 'Disclosure'
 export interface DisclosurePanelProps extends RACDisclosurePanelProps {}
 
 /**
- * A {@linkcode DisclosurePanel} provides the content for a disclosure.
+ * {@linkcode DisclosurePanel} holds the content of a {@linkcode Disclosure}, shown while it's expanded.
  */
 export function DisclosurePanel({ children, className, ...props }: DisclosurePanelProps) {
     return (
@@ -61,7 +61,7 @@ DisclosurePanel.displayName = 'DisclosurePanel'
 export interface DisclosureButtonProps extends ButtonProps {}
 
 /**
- * The button that expands and collapses a {@linkcode Disclosure}, with a chevron that turns with it.
+ * {@linkcode DisclosureButton} expands and collapses a {@linkcode Disclosure}, with a chevron that turns with it.
  */
 export function DisclosureButton({
     children,

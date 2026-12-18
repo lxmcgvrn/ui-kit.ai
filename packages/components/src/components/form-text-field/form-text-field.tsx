@@ -16,7 +16,8 @@ export interface FormTextFieldProps extends Omit<TextFieldProps, 'children'> {
 }
 
 /**
- * A {@linkcode TextField} connected to its {@linkcode Form} with `react-hook-form`.
+ * {@linkcode FormTextField} is a {@linkcode TextField} that gets its value and errors from its {@linkcode Form}, by its
+ * `name` prop.
  */
 export function FormTextField({ children = <Input />, ...props }: FormTextFieldProps) {
     if (props.name == null) throw new Error('Form.TextField requires a name prop')

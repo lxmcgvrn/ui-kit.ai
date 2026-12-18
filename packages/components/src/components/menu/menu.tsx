@@ -22,7 +22,8 @@ export interface MenuProps<T extends OptionsSchema<'menu'>>
 }
 
 /**
- * A menu displays a list of actions or options that a user can choose.
+ * {@linkcode Menu} shows a list of actions or options for a user to choose from, usually opened in a
+ * {@linkcode Popover}.
  */
 export function Menu<T extends OptionsSchema<'menu'>>({
     showCheckmarkOnSelected = true,
@@ -54,8 +55,8 @@ export interface MenuDecorativeSectionProps {
 }
 
 /**
- * Content in a menu's {@linkcode Popover} that isn't an action, such as a heading. Put it in the {@linkcode Popover},
- * outside the {@linkcode Menu}.
+ * {@linkcode MenuDecorativeSection} holds content in a menu's {@linkcode Popover} that isn't an action, such as a
+ * heading. Put it in the {@linkcode Popover}, outside the {@linkcode Menu}.
  */
 export function MenuDecorativeSection(props: MenuDecorativeSectionProps) {
     return (
@@ -75,7 +76,7 @@ export interface MenuTriggerProps extends AriaMenuTriggerProps {
 }
 
 /**
- * Opens a {@linkcode Menu} when its trigger is pressed.
+ * {@linkcode MenuTrigger} opens a {@linkcode Menu} when its trigger is pressed.
  */
 export function MenuTrigger(props: MenuTriggerProps) {
     return <RACMenuTrigger {...props} />

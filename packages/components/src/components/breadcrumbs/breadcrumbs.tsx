@@ -25,7 +25,7 @@ export interface BreadcrumbProps
 }
 
 /**
- * A {@linkcode Breadcrumb} represents an individual item in a {@linkcode Breadcrumbs} list.
+ * {@linkcode Breadcrumb} is one link in a trail of {@linkcode Breadcrumbs}.
  */
 export function Breadcrumb(props: BreadcrumbProps) {
     return (
@@ -57,7 +57,7 @@ Breadcrumb.displayName = 'Breadcrumb'
 export interface BreadcrumbsProps<T extends object> extends RACBreadcrumbsProps<T> {}
 
 /**
- * {@linkcode Breadcrumbs} display a hierarchy of links to the current page or resource in an application.
+ * {@linkcode Breadcrumbs} show where the current page sits in an application, as a trail of links leading to it.
  */
 export function Breadcrumbs<T extends object>(props: BreadcrumbsProps<T>) {
     return (

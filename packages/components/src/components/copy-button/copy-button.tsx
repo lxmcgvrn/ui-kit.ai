@@ -15,7 +15,7 @@ export interface CopyButtonProps
 }
 
 /**
- * An icon button that copies text to the clipboard, then confirms it.
+ * {@linkcode CopyButton} copies text to the clipboard when it's pressed, then shows a check to confirm that.
  */
 export function CopyButton({ value, ...props }: CopyButtonProps) {
     const [hasCopied, setHasCopied] = useState(false)

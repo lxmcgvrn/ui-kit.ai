@@ -5,7 +5,7 @@ import { twMerge } from 'tailwind-merge'
 export interface KbdProps extends HTMLProps<HTMLDivElement> {}
 
 /**
- * A keyboard shortcut, shown as keys.
+ * {@linkcode Kbd} shows a keyboard shortcut as a row of keys, such as the one that opens a search dialog.
  */
 export function Kbd(props: KbdProps) {
     return (

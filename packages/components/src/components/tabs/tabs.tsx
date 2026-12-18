@@ -20,7 +20,7 @@ import { tv } from 'tailwind-variants'
 export interface TabsProps extends RACTabsProps {}
 
 /**
- * {@linkcode Tabs} organize content into multiple sections and allow users to navigate between them.
+ * {@linkcode Tabs} organize content into panels, showing one at a time, which a user picks from a list of tabs.
  */
 export function Tabs(props: TabsProps) {
     return (
@@ -54,8 +54,8 @@ const tabListStyles = tv({
 export interface TabListProps<T extends object> extends RACTabListProps<T> {}
 
 /**
- * A {@linkcode TabList} is used within {@linkcode Tabs} to group tabs that a user can switch between.
- * The ids of the items within the {@linkcode TabList} must match up with a corresponding item inside the `TabPanels`.
+ * {@linkcode TabList} holds the tabs a user switches between in {@linkcode Tabs}. Give each {@linkcode Tab} the `id` of
+ * its {@linkcode TabPanel}.
  */
 export function TabList<T extends object>(props: TabListProps<T>) {
     return (
@@ -103,7 +103,7 @@ const tabStyles = tv({
 export interface TabProps extends RACTabProps {}
 
 /**
- * A {@linkcode Tab} provides a title for an individual item within a {@linkcode TabList}.
+ * {@linkcode Tab} is the title of one tab, in a {@linkcode TabList}.
  */
 export function Tab(props: TabProps) {
     return (
@@ -123,7 +123,7 @@ Tab.displayName = 'Tab'
 export interface TabPanelProps extends RACTabPanelProps {}
 
 /**
- * A {@linkcode TabPanel} provides the content for a tab.
+ * {@linkcode TabPanel} holds the content of one tab.
  */
 export function TabPanel(props: TabPanelProps) {
     return (

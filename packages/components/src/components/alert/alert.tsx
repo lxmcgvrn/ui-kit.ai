@@ -49,7 +49,7 @@ export interface AlertProps {
 }
 
 /**
- * A short message, which screen readers announce when it appears.
+ * {@linkcode Alert} shows a brief message, with an icon and any actions, which screen readers announce.
  */
 export function Alert({
     actions,
