@@ -13,12 +13,15 @@ import type { OptionsSchema } from '../../types/options'
 import { OptionRenderer } from '../options/options'
 
 /**
- * A menu displays a list of actions or options that a user can choose.
+ * A list of actions or options that people choose from.
  */
 export function Menu<T extends OptionsSchema<'menu'>>({
     showCheckmarkOnSelected = true,
     ...props
 }: Omit<AriaMenuProps<T>, 'children' | 'className'> & {
+    /**
+     * Whether to show a checkmark next to the selected options.
+     */
     showCheckmarkOnSelected?: boolean
 }) {
     return (
@@ -40,13 +43,15 @@ export function Menu<T extends OptionsSchema<'menu'>>({
 Menu.displayName = 'Menu'
 
 /**
- * A <MenuDecorativeSection> defines a section within a
- * `Popover` that is purely decorative and does not contain
- * any interactive elements.
- *
- * **Note** Compose this in the `Dropdown`, not in the `DropdownMenu`
+ * Content in a menu's `Popover` that isn't an action, such as a heading. Put it in the `Popover`,
+ * outside the `Menu`.
  */
-export function MenuDecorativeSection(props: { children: ReactNode }) {
+export function MenuDecorativeSection(props: {
+    /**
+     * The section's content.
+     */
+    children: ReactNode
+}) {
     return (
         <div
             className='p-1'
@@ -57,9 +62,7 @@ export function MenuDecorativeSection(props: { children: ReactNode }) {
 MenuDecorativeSection.displayName = 'MenuDecorativeSection'
 
 /**
- * A `Trigger` component, for use with a `Menu` component.
- *
- * @see https://react-spectrum.adobe.com/react-aria/Menu#menutrigger
+ * Opens a `Menu` when its trigger is pressed.
  */
 export function MenuTrigger(props: AriaMenuTriggerProps) {
     return <RACMenuTrigger {...props} />

@@ -2,7 +2,7 @@ import { Highlighted } from '#highlighted'
 import { twMerge } from 'tailwind-merge'
 
 /**
- * A snippet of code inside a line of text, with syntax highlighting.
+ * Code inside a line of text, with syntax highlighting.
  */
 export function CodeInline({
     children,
@@ -13,6 +13,9 @@ export function CodeInline({
      * The code to show.
      */
     children: string
+    /**
+     * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
+     */
     className?: string
     /**
      * The language to highlight, such as `tsx`. The code is plain without one.

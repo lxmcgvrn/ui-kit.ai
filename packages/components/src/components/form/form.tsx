@@ -7,8 +7,7 @@ import { FormProvider, useForm } from 'react-hook-form'
 import { twMerge } from 'tailwind-merge'
 
 /**
- * A form is a group of inputs that allows users to submit data to a server,
- * with support for providing field validation errors.
+ * A form, whose fields `react-hook-form` validates.
  */
 export function Form<TFieldValues extends FieldValues = FieldValues>({
     children,
@@ -18,29 +17,29 @@ export function Form<TFieldValues extends FieldValues = FieldValues>({
     options,
 }: {
     /**
-     * Form field components & form submit button. They will be able to access `react-hook-form`'s form context.
+     * The fields and submit button, which can use the form's `react-hook-form` context.
      */
     children: ReactNode
 
     /**
-     * Class name for the form.
+     * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
      */
     className?: string
 
     /**
-     * Called by react-hook-form's [`handleSubmit`](https://react-hook-form.com/docs/useform/handlesubmit)
+     * Called by `react-hook-form`'s [`handleSubmit`](https://react-hook-form.com/docs/useform/handlesubmit)
      * when validation fails.
      */
     onError?: SubmitErrorHandler<TFieldValues>
 
     /**
-     * Called by react-hook-form's [`handleSubmit`](https://react-hook-form.com/docs/useform/handlesubmit)
+     * Called by `react-hook-form`'s [`handleSubmit`](https://react-hook-form.com/docs/useform/handlesubmit)
      * with the form's values, once they're valid.
      */
     onSubmit: SubmitHandler<TFieldValues>
 
     /**
-     * Options for react-hook-form's [`useForm`](https://react-hook-form.com/docs/useform).
+     * Options for `react-hook-form`'s [`useForm`](https://react-hook-form.com/docs/useform).
      */
     options?: UseFormProps<TFieldValues>
 }) {

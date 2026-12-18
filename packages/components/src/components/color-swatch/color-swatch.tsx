@@ -11,8 +11,7 @@ const colorSwatchStyles = tv({
 })
 
 /**
- * A component for displaying a color swatch.
- * Provides visual representation of a color with proper accessibility semantics.
+ * A preview of a color.
  */
 export function ColorSwatch(props: RACColorSwatchProps) {
     return (

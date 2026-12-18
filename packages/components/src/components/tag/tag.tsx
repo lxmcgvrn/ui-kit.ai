@@ -9,37 +9,35 @@ import { tagVariants } from './tag-variants'
 
 export type TagProps = {
     /**
-     * Convey semantic meaning with color.
+     * The [intent](https://ui-kit.ai/docs/getting-started/theme#intent-api) to express, which restyles the element in its semantic color.
      */
     intent?: Intent
     /**
-     * Adds an optional dashed border to the tag.
+     * Whether the tag has a dashed border.
      */
     isDashed?: boolean
     /**
-     * A decorative node (e.g. an icon) to render on the left side of the
-     * Tag. When a node is passed, the padding on the corresponding side is
-     * slightly reduced to maintain visual balance.
+     * A decorative element, such as an icon, before the content, with less padding on that side.
      */
     slotLeft?: SlotNode
     /**
-     * A decorative node (e.g. an icon) to render on the right side of the
-     * Tag. When a node is passed, the padding on the corresponding side is
-     * slightly reduced to maintain visual balance.
+     * A decorative element, such as an icon, after the content, with less padding on that side.
      */
     slotRight?: SlotNode
 
     /**
-     * The visual appearance of the tag.
+     * The tag's visual style.
      */
     variant?: Variant
 }
 
+/**
+ * A tag's visual style.
+ */
 type Variant = 'default' | 'solid'
 
 /**
- * A Tag is a presentational component used to display short snippets of
- * information, often in a group of tags.
+ * A short piece of information, such as a status or category, often in a group of tags.
  */
 export function Tag({
     children,
@@ -53,6 +51,9 @@ export function Tag({
     ...props
 }: HTMLProps<HTMLDivElement> &
     TagProps & {
+        /**
+         * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+         */
         ref?: ForwardedRef<HTMLDivElement>
     }) {
     return (

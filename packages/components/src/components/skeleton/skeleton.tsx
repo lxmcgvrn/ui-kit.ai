@@ -3,7 +3,7 @@ import type { HTMLProps } from 'react'
 import { twMerge } from 'tailwind-merge'
 
 /**
- * An animated `Skeleton` component, for use as a loading placeholder.
+ * An animated placeholder for content that's loading.
  */
 export function Skeleton(props: HTMLProps<HTMLDivElement>) {
     return (

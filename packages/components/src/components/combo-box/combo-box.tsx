@@ -17,8 +17,7 @@ import { OptionRenderer } from '../options/options'
 import { Popover } from '../popover/popover'
 
 /**
- * A button that triggers the ComboBox Popover. Props such as onPress and
- * isDisabled will be set by the ComboBox.
+ * The button that opens a `ComboBox`'s list. The `ComboBox` sets its `onPress` and `isDisabled`.
  */
 export function ComboBoxButton(
     props: Omit<ComponentProps<typeof FieldButton>, 'children' | 'isDisabled' | 'onPress'>
@@ -32,9 +31,7 @@ export function ComboBoxButton(
 ComboBoxButton.displayName = 'ComboBoxButton'
 
 /**
- * A button that clears the selected key from the ComboBox. Only visible when
- * the ComboBox has a selected key. Props such as onPress and isDisabled will be
- * set by the ComboBox.
+ * A button that clears a `ComboBox`'s selection, shown only while something is selected.
  */
 export function ComboBoxClearButton(
     props: Omit<ComponentProps<typeof FieldButton>, 'children' | 'isDisabled' | 'onPress' | 'slot'>
@@ -73,9 +70,7 @@ export function ComboBoxClearButton(
 ComboBoxClearButton.displayName = 'ComboBoxClearButton'
 
 /**
- * A group that holds a ComboBoxInput and the related button controls.
- * Responsible for setting a ref used to measure the input and size the Popover
- * correctly.
+ * The group that holds a `ComboBoxInput` and its buttons, which the list's width matches.
  */
 export function ComboBoxFieldGroup(props: ComponentProps<typeof FieldGroup>) {
     return <FieldGroup {...props} />
@@ -83,13 +78,15 @@ export function ComboBoxFieldGroup(props: ComponentProps<typeof FieldGroup>) {
 ComboBoxFieldGroup.displayName = 'ComboBoxFieldGroup'
 
 /**
- * An input that is used to interact with a ComboBox. Is customized to
- * toggle the ComboBox on click.
+ * The input of a `ComboBox`, which opens its list when clicked.
  */
 export const ComboBoxInput = ({
     ref,
     ...props
 }: ComponentProps<typeof Input> & {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
     ref?: ForwardedRef<HTMLInputElement>
 }) => {
     const state = useContext(ComboBoxStateContext)
@@ -115,8 +112,7 @@ export const ComboBoxInput = ({
 ComboBoxInput.displayName = 'ComboBoxInput'
 
 /**
- * A combo box combines a text input with a listbox, allowing users to filter a
- * list of options to items matching a query.
+ * A text field with a list of options, which filters as people type.
  */
 export function ComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
     children,
@@ -127,7 +123,13 @@ export function ComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'lis
     ...props
 }: AriaComboBoxProps<T> &
     Pick<ComponentProps<typeof ListBox>, 'renderEmptyState'> & {
+        /**
+         * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+         */
         ref?: ForwardedRef<HTMLDivElement>
+        /**
+         * Whether to show a checkmark next to the selected options.
+         */
         showCheckmarkOnSelected?: boolean
     }) {
     return (

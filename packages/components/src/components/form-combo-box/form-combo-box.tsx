@@ -10,7 +10,7 @@ import { ComboBox } from '../combo-box/combo-box'
 import { FieldError } from '../field-error/field-error'
 
 /**
- * A `FormComboBox` connects a `ComboBox` to a `Form` component using `react-hook-form`.
+ * A `ComboBox` connected to its `Form` with `react-hook-form`.
  */
 export function FormComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
     children,

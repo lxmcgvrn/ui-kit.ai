@@ -15,15 +15,20 @@ const textAreaStyles = tv({
 })
 
 /**
- * An TextArea is a primitive component used when composing fields, (e.g.
- * TextField, SearchField, NumberField).
+ * A text input for several lines, for composing fields such as `TextField`.
  */
 export const TextArea = ({
     isBorderless,
     ref,
     ...props
 }: RACTextAreaProps & {
+    /**
+     * Whether to hide the field's border, such as when it sits inside another bordered element.
+     */
     isBorderless?: boolean
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
     ref?: ForwardedRef<HTMLTextAreaElement>
 }) => {
     return (

@@ -6,10 +6,8 @@ import { tv } from 'tailwind-variants'
 import { Loader } from '../loader/loader'
 
 /**
- * Get the initials from a given name.
- * @example
- * getInitials("Foo") // "A"
- * getInitials("Foo Bar") // "AM"
+ * The initials of a name: the first letters of its first two words, or `?` without a name.
+ * @example getInitials('Ada Lovelace') // 'AL'
  */
 export function getInitials(name?: string) {
     if (name == null) {
@@ -40,8 +38,7 @@ const avatarStyles = tv({
 })
 
 /**
- * Renders an avatar. Falls back to initial letters if no image is provided.
-
+ * A person's picture, or their initials when there's no picture.
  */
 export function Avatar({
     className,
@@ -51,19 +48,16 @@ export function Avatar({
     variant = 'circle',
 }: {
     /**
-     * Optional className
+     * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
      */
     className?: string
 
     /**
-     * If true, the avatar will be displayed in grayscale.
+     * Whether to show a loader in place of the picture or initials.
      */
     isLoading?: boolean
     /**
-     * The name of the person the avatar represents.
-     * If the name is provided, the avatar will display the initials of the name.
-     * If the name contains a space, the initials will be the first letter of the first 2 words.
-     * **Note:** If no `src` is provided, a `name` must be provided.
+     * The person's name. Without a picture, the avatar shows its initials, or `?` without a name.
      */
     name?: string
     /**
@@ -71,12 +65,11 @@ export function Avatar({
      */
     size?: number
     /**
-     * The URL of the image to display in the avatar. May be a remote URL or a data URL.
-     * **Note:** If no `name` is provided, an `src` must be provided.
+     * The URL of the person's picture, such as a remote or data URL.
      */
     src?: string
     /**
-     * Controls the shape of the avatar.
+     * The avatar's shape.
      */
     variant?: 'circle' | 'square'
 }) {

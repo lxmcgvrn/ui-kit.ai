@@ -13,13 +13,31 @@ import { Label } from '../label/label'
 type CheckboxProps = Omit<AriaCheckboxProps, 'children'> &
     (
         | {
+              /**
+               * More detail, shown below the label.
+               */
               description?: string
+              /**
+               * The text shown next to the checkbox.
+               */
               label: string
+              /**
+               * Which side of the checkbox the label is on.
+               */
               textPosition?: 'left' | 'right'
           }
         | {
+              /**
+               * More detail, shown below the label.
+               */
               description?: string
+              /**
+               * The text shown next to the checkbox.
+               */
               label?: never
+              /**
+               * Which side of the checkbox the label is on.
+               */
               textPosition?: never
           }
     )
@@ -78,8 +96,7 @@ const iconStyles = tv({
 })
 
 /**
- * A checkbox allows a user to select multiple items from a list of individual
- * items, or to mark one individual item as selected.
+ * A box that people check to select an option, or to turn a setting on.
  */
 export function Checkbox({ description, label, textPosition = 'right', ...props }: CheckboxProps) {
     return (

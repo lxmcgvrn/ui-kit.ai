@@ -4,6 +4,9 @@ import { cloneElement, isValidElement } from 'react'
 import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
+/**
+ * Up to two actions, such as buttons.
+ */
 export type ActionNodes = [ReactNode, ReactNode?]
 
 const actionsStyle = tv({
@@ -16,6 +19,9 @@ const actionsStyle = tv({
     },
 })
 
+/**
+ * Renders up to two actions, with the given props merged into each.
+ */
 export function renderActionNodes({
     actions,
     className,

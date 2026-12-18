@@ -9,13 +9,16 @@ import { twMerge } from 'tailwind-merge'
 import { Input } from '../input/input'
 
 /**
- * A color field allows users to edit a hex color or individual color channel value.
+ * A field for editing a hex color, or one channel of a color.
  */
 export function ColorField({
     children = <Input />,
     ref,
     ...props
 }: AriaColorFieldProps & {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
     ref?: ForwardedRef<HTMLDivElement>
 }) {
     return (

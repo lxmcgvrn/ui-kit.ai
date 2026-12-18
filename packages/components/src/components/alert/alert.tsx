@@ -26,9 +26,7 @@ const titleStyles = tv({
 })
 
 /**
- * An alert is a message that is displayed to the user. It makes use of the ARIA
- * role "alert" to highlight the importance of the message to assistive
- * technologies.
+ * A short message, which screen readers announce when it appears.
  */
 export function Alert({
     actions,
@@ -38,13 +36,25 @@ export function Alert({
     text,
     ...props
 }: {
+    /**
+     * Up to two actions, such as buttons, shown at the end of the alert.
+     */
     actions?: ActionNodes
+    /**
+     * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
+     */
     className?: string
+    /**
+     * The icon shown before the text.
+     */
     icon?: React.JSX.Element
     /**
-     * Convey semantic meaning with color.
+     * The [intent](https://ui-kit.ai/docs/getting-started/theme#intent-api) to express, which restyles the element in its semantic color.
      */
     intent?: Intent
+    /**
+     * The message.
+     */
     text: string
 }) {
     return (

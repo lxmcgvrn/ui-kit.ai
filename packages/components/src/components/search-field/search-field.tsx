@@ -12,13 +12,16 @@ import { Input } from '../input/input'
 import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
 
 /**
- * A search field allows a user to enter and clear a search query.
+ * A field for a search query, with a button that clears it.
  */
 export function SearchField({
     children = <Input />,
     ref,
     ...props
 }: RACSearchFieldProps & {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
     ref?: ForwardedRef<HTMLDivElement>
 }) {
     return (
@@ -41,7 +44,7 @@ export function SearchField({
 SearchField.displayName = 'SearchField'
 
 /**
- * A `FieldButton` to clear the text field.
+ * A button that clears a `SearchField`.
  */
 export function SearchFieldClearButton(props: ComponentProps<typeof FieldButton>) {
     return (

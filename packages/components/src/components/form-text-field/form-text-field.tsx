@@ -9,12 +9,15 @@ import { Input } from '../input/input'
 import { TextField } from '../text-field/text-field'
 
 /**
- * A form text field connects a `<TextField />` to a `<Form />` component using `react-hook-form`.
+ * A `TextField` connected to its `Form` with `react-hook-form`.
  */
 export function FormTextField({
     children = <Input />,
     ...props
 }: Omit<ComponentProps<typeof TextField>, 'children'> & {
+    /**
+     * The children of the component. A function may be provided to alter the children based on component state.
+     */
     children?: ComponentProps<typeof TextField>['children']
 }) {
     if (props.name == null) throw new Error('Form.TextField requires a name prop')

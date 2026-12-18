@@ -14,12 +14,17 @@ type ListBoxProps<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>
 >
 
 /**
- * A listbox displays a list of options and allows a user to select one or more of them.
+ * A list of options, from which people select one or more.
  */
 export function ListBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
     showCheckmarkOnSelected = true,
     ...props
-}: ListBoxProps<T> & { showCheckmarkOnSelected?: boolean }) {
+}: ListBoxProps<T> & {
+    /**
+     * Whether to show a checkmark next to the selected options.
+     */
+    showCheckmarkOnSelected?: boolean
+}) {
     return (
         <AriaListBox
             {...props}

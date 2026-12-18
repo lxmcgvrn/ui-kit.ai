@@ -21,12 +21,15 @@ const heading = tv({
 })
 
 /**
- * A heading renders a semantic heading with pre-determined typography styles
+ * A heading, from `h1` to `h6`, in the library's type styles.
  */
 export function Heading({
     level = 3,
     ...props
 }: Omit<AriaHeadingProps, 'level'> & {
+    /**
+     * The heading's level, from `h1` to `h6`.
+     */
     level?: 1 | 2 | 3 | 4 | 5 | 6
 }) {
     return (

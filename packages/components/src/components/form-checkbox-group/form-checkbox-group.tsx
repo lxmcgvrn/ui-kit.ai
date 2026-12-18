@@ -8,7 +8,7 @@ import { CheckboxGroup } from '../checkbox-group/checkbox-group'
 import { FieldError } from '../field-error/field-error'
 
 /**
- * A `FormCheckboxGroup` connects a `CheckboxGroup` to a `Form` component using `react-hook-form`.
+ * A `CheckboxGroup` connected to its `Form` with `react-hook-form`.
  */
 export function FormCheckboxGroup({ children, ...props }: ComponentProps<typeof CheckboxGroup>) {
     if (props.name == null) throw new Error('FormCheckboxGroup requires a name prop')

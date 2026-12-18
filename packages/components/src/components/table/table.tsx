@@ -128,6 +128,9 @@ const cellSkeletonStyles = tv({
 //     extend: focusRing,
 // })
 
+/**
+ * A cell in a `Table` row.
+ */
 export function Cell({
     alignment,
     children,
@@ -135,7 +138,13 @@ export function Cell({
     showSkeleton,
     ...props
 }: CellProps & {
+    /**
+     * How the content is aligned horizontally.
+     */
     alignment?: 'center' | 'end' | 'start'
+    /**
+     * Whether to show a loading placeholder in place of the content.
+     */
     showSkeleton?: boolean
 }) {
     return (
@@ -165,6 +174,9 @@ export function Cell({
 }
 Cell.displayName = 'Cell'
 
+/**
+ * A column header in a `Table`.
+ */
 export function Column({
     alignment,
     children,
@@ -172,6 +184,9 @@ export function Column({
     textValue,
     ...props
 }: AriaColumnProps & {
+    /**
+     * How the content is aligned horizontally.
+     */
     alignment?: 'center' | 'end' | 'start'
 }) {
     return (
@@ -231,6 +246,9 @@ function ColumnSortControl({ sortDirection }: { sortDirection: SortDirection | u
 }
 ColumnSortControl.displayName = 'ColumnSortControl'
 
+/**
+ * Holds a `Table` whose columns people can resize.
+ */
 export function ResizableTableContainer(props: ResizableTableContainerProps) {
     return (
         <AriaTableContainer
@@ -246,6 +264,9 @@ export function ResizableTableContainer(props: ResizableTableContainerProps) {
 }
 ResizableTableContainer.displayName = 'ResizableTableContainer'
 
+/**
+ * A row in a `Table`.
+ */
 export function Row<TColumn extends object>({
     children,
     className,
@@ -287,15 +308,16 @@ export function Row<TColumn extends object>({
 Row.displayName = 'Row'
 
 /**
- * A table displays data in rows and columns and enables a user to navigate its
- * contents via directional navigation keys, and optionally supports row
- * selection and sorting.
+ * Data in rows and columns, which people move through with the arrow keys, and can select and sort.
  */
 export function Table({
     className,
     isCompact,
     ...props
 }: AriaTableProps & {
+    /**
+     * Whether to remove the padding before the first column and after the last, to line the table up with the content around it.
+     */
     isCompact?: boolean
 }) {
     return (
@@ -313,11 +335,17 @@ export function Table({
 }
 Table.displayName = 'Table'
 
+/**
+ * The rows of a `Table`.
+ */
 export function TableBody<T extends object>(props: AriaTableBodyProps<T>) {
     return <RACTableBody<T> {...props} />
 }
 TableBody.displayName = 'TableBody'
 
+/**
+ * The column headers of a `Table`.
+ */
 export function TableHeader<TColumn extends object>({ ...props }: AriaTableHeaderProps<TColumn>) {
     const { allowsDragging, selectionBehavior, selectionMode } = useTableOptions()
 

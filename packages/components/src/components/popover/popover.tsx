@@ -17,7 +17,13 @@ import { twMerge } from 'tailwind-merge'
 import { tv } from 'tailwind-variants'
 
 interface PopoverProps extends Omit<AriaPopoverProps, 'children'> {
+    /**
+     * The popover's content.
+     */
     children: React.ReactNode
+    /**
+     * Whether to show an arrow that points at the trigger.
+     */
     showArrow?: boolean
 }
 
@@ -53,7 +59,7 @@ const popoverStyles = tv({
 })
 
 /**
- * A popover is an overlay element positioned relative to a trigger.
+ * An overlay next to the element that opens it.
  */
 export function Popover({ children, className, showArrow, ...props }: PopoverProps) {
     const popoverContext = useSlottedContext(PopoverContext)
@@ -91,6 +97,9 @@ export function Popover({ children, className, showArrow, ...props }: PopoverPro
 }
 Popover.displayName = 'Popover'
 
+/**
+ * A `Dialog` inside a `Popover`.
+ */
 export function PopoverDialog(props: RACDialogProps) {
     return (
         <Dialog

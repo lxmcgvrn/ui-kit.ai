@@ -3,7 +3,13 @@ import type { ReactNode } from 'react'
 import { Suspense, use } from 'react'
 
 export interface HighlightedProps {
+    /**
+     * The code to show.
+     */
     children: string
+    /**
+     * The language to highlight, such as `tsx`.
+     */
     language: string
 }
 

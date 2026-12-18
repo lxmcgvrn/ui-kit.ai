@@ -12,8 +12,7 @@ import { renderSlot, Slot } from '../../types/slotted-node'
 import { tagVariants } from './tag-variants'
 
 /**
- * A TagButton is a button used to display short snippets of
- * information, often in a group of tags.
+ * A `Tag` that's a button.
  */
 export function TagButton({
     children,
@@ -27,6 +26,9 @@ export function TagButton({
     ...props
 }: RACButtonProps &
     TagProps & {
+        /**
+         * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+         */
         ref?: ForwardedRef<HTMLButtonElement>
     }) {
     return (

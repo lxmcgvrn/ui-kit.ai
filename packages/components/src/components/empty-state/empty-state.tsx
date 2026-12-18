@@ -20,8 +20,7 @@ const actionsStyle = tv({
 })
 
 /**
- * An empty state is a fallback UI shown in the absence of data, e.g. for a search
- * with no results.
+ * A placeholder for where there's no data, such as a search with no results.
  */
 export function EmptyState({
     actions,
@@ -30,10 +29,25 @@ export function EmptyState({
     icon = <InfoIcon />,
     title,
 }: {
+    /**
+     * Up to two actions, such as buttons, shown below the text.
+     */
     actions?: [ReactNode, ReactNode?]
+    /**
+     * More detail, shown below the title.
+     */
     body?: ReactNode
+    /**
+     * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
+     */
     className?: string
+    /**
+     * The icon shown above the title.
+     */
     icon?: SlotNode
+    /**
+     * The heading, shown as an `h2`.
+     */
     title: string
 }) {
     return (

@@ -16,7 +16,7 @@ import { twMerge } from 'tailwind-merge'
 import { Button } from '../button/button'
 
 /**
- * A disclosure component that shows and hides content when triggered.
+ * A section that people expand and collapse.
  */
 export function Disclosure({ children, className, ...props }: RACDisclosureProps) {
     return (
@@ -36,7 +36,7 @@ export function Disclosure({ children, className, ...props }: RACDisclosureProps
 Disclosure.displayName = 'Disclosure'
 
 /**
- * The content that appears/disappears when the disclosure is toggled.
+ * The content a `Disclosure` shows and hides.
  */
 export function DisclosurePanel({ children, className, ...props }: RACDisclosurePanelProps) {
     return (
@@ -56,8 +56,7 @@ export function DisclosurePanel({ children, className, ...props }: RACDisclosure
 DisclosurePanel.displayName = 'DisclosurePanel'
 
 /**
- * A button specifically styled for use with disclosure components.
- * Includes a chevron icon that rotates based on open/closed state.
+ * The button that expands and collapses a `Disclosure`, with a chevron that turns with it.
  */
 export function DisclosureButton({
     children,

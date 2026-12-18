@@ -35,7 +35,7 @@ const selectButtonStyles = tv({
 })
 
 /**
- * A select displays a collapsible list of options and allows a user to select one of them.
+ * A button that opens a list of options, from which people select one.
  */
 export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
     children = SelectButton,
@@ -44,8 +44,17 @@ export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listb
     showCheckmarkOnSelected = true,
     ...props
 }: AriaSelectProps<T> & {
+    /**
+     * Item objects in the collection.
+     */
     items?: Iterable<T>
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
     ref?: ForwardedRef<HTMLDivElement>
+    /**
+     * Whether to show a checkmark next to the selected options.
+     */
     showCheckmarkOnSelected?: boolean
 }) {
     return (
@@ -86,8 +95,7 @@ export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listb
 Select.displayName = 'Select'
 
 /**
- * A SelectButton triggers the Popover for a Select. It usually contains the
- * selected item's text value.
+ * The button that opens a `Select`, which shows the selected option.
  */
 export function SelectButton({
     isBorderless,
@@ -95,17 +103,16 @@ export function SelectButton({
     slotRight = <ChevronsUpDownIcon aria-hidden />,
     ...props
 }: ButtonProps & {
+    /**
+     * Whether to hide the field's border, such as when it sits inside another bordered element.
+     */
     isBorderless?: boolean
     /**
-     * A decorative node (e.g. an icon) to render on the left side of the
-     * Button. When a node is passed, the padding on the corresponding side is
-     * slightly reduced to maintain visual balance.
+     * A decorative element, such as an icon, before the content, with less padding on that side.
      */
     slotLeft?: SlotNode
     /**
-     * A decorative node (e.g. an icon) to render on the right side of the
-     * Button. When a node is passed, the padding on the corresponding side is
-     * slightly reduced to maintain visual balance.
+     * A decorative element, such as an icon, after the content, with less padding on that side.
      */
     slotRight?: SlotNode
 }) {

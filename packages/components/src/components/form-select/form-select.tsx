@@ -10,7 +10,7 @@ import { FieldError } from '../field-error/field-error'
 import { Select } from '../select/select'
 
 /**
- * A `FormSelect` connects a `Select` to a `Form` component using `react-hook-form`.
+ * A `Select` connected to its `Form` with `react-hook-form`.
  */
 export function FormSelect<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
     children,

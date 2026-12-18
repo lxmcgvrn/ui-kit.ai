@@ -19,6 +19,9 @@ import { tv } from 'tailwind-variants'
 import { Button } from '../button/button'
 
 interface TooltipProps extends Omit<RACTooltipProps, 'children'> {
+    /**
+     * The tooltip's content.
+     */
     children: React.ReactNode
 }
 
@@ -58,7 +61,7 @@ const tooltipStyles = tv({
 })
 
 /**
- * A tooltip displays a description of an element on hover or focus.
+ * A short description of an element, shown on hover or focus.
  */
 export function Tooltip({ children, ...props }: TooltipProps) {
     return (
@@ -92,12 +95,15 @@ export function Tooltip({ children, ...props }: TooltipProps) {
 Tooltip.displayName = 'Tooltip'
 
 /**
- * A button with an info icon that triggers a tooltip.
+ * An info icon button that shows a `Tooltip`.
  */
 export function TooltipInfoButton({
     ref,
     ...props
 }: Omit<ComponentProps<typeof Button>, 'children' | 'isIcon' | 'variant'> & {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
     ref?: ForwardedRef<HTMLButtonElement>
 }) {
     return (
@@ -120,7 +126,7 @@ export function TooltipInfoButton({
 TooltipInfoButton.displayName = 'TooltipInfoButton'
 
 /**
- * A wrapper around an element that can receive focus that controls the tooltip.
+ * Shows a `Tooltip` when its trigger is hovered or focused.
  */
 export function TooltipTrigger({ delay = 0, ...props }: RACTooltipTriggerProps) {
     return (

@@ -47,8 +47,7 @@ const optionStyle = tv({
 })
 
 /**
- * An OptionRenderer is an internal implementation detail, that handles
- * rendering ListBox items or Menu items consistently.
+ * Renders an option, or a section of options, in a `ListBox` or `Menu`.
  */
 export function OptionRenderer<
     TType extends OptionType,

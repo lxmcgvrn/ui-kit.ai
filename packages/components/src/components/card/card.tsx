@@ -6,7 +6,7 @@ import { tv } from 'tailwind-variants'
 import { Heading } from '../heading/heading'
 
 /**
- * A Card is a container that groups and organizes content in a consistent manner.
+ * A container that groups related content.
  */
 export function Card(props: HTMLProps<HTMLElement>) {
     return (
@@ -35,8 +35,7 @@ const cardHeaderStyles = tv({
 })
 
 /**
- * A CardHeader is a container for the title of the card, with any actions on
- * the right.
+ * The top of a `Card`, which holds its title and any actions.
  */
 export function CardHeader({
     className,
@@ -44,8 +43,7 @@ export function CardHeader({
     ...props
 }: HTMLProps<HTMLElement> & {
     /**
-     * The visual style of the header. `bordered` is more compact, with a line
-     * below it.
+     * The header's style. `bordered` is more compact, with a line below it.
      * @default 'default'
      */
     variant?: 'bordered' | 'default'
@@ -61,7 +59,7 @@ export function CardHeader({
 CardHeader.displayName = 'CardHeader'
 
 /**
- * A CardTitle is a heading element that is used to display the title of the card.
+ * The heading of a `Card`.
  */
 export function CardTitle({
     children,
@@ -81,7 +79,7 @@ export function CardTitle({
 CardTitle.displayName = 'CardTitle'
 
 /**
- * A CardBody is a container for the main content of the card.
+ * The main content of a `Card`.
  */
 export function CardBody(props: HTMLProps<HTMLDivElement>) {
     return (
@@ -94,7 +92,7 @@ export function CardBody(props: HTMLProps<HTMLDivElement>) {
 CardBody.displayName = 'CardBody'
 
 /**
- * A CardFooter is a container for additional actions or information related to the card.
+ * The bottom of a `Card`, which holds actions or more information.
  */
 export function CardFooter(props: HTMLProps<HTMLElement>) {
     return (

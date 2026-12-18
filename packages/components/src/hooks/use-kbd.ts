@@ -10,10 +10,20 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 
+/**
+ * Options for `useKbd`.
+ */
 export interface UseKbdShortcutsOptions {
+    /**
+     * Whether to ignore shortcuts while a text input has focus.
+     */
     disableTextInputs?: boolean
 }
 
+/**
+ * Calls a function when its keyboard shortcut is pressed. By default, shortcuts typed into a text
+ * input are ignored.
+ */
 export function useKbd(
     map: [string, () => void][],
     options: UseKbdShortcutsOptions = { disableTextInputs: true }
