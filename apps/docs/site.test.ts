@@ -15,14 +15,29 @@ const browser = await chromium.launch()
 afterAll(() => browser.close())
 
 // Each page loads without errors, such as a hydration error, and keeps its size.
+// A component's description fills one line of its page's header, but no more.
 test.concurrent.for(PAGES)('%s', async (url, { expect }) => {
-    const { errors, files } = await visit(url)
+    const { errors, files, fill } = await visit(url)
     expect.soft(errors).toEqual([])
+    if (fill != null) {
+        expect.soft(fill, 'the description is too short').toBeGreaterThanOrEqual(0.95)
+        expect.soft(fill, 'the description wraps').toBeLessThanOrEqual(1)
+    }
     expect(weigh(files)).toMatchSnapshot()
 })
 
+/** How much of its line a paragraph's text fills, from 0 to 1, or more when it wraps. */
+async function measureFill(paragraph: HTMLElement) {
+    await document.fonts.ready
+    paragraph.style.whiteSpace = 'nowrap'
+    const text = document.createRange()
+    text.selectNodeContents(paragraph)
+    return text.getBoundingClientRect().width / paragraph.getBoundingClientRect().width
+}
+
 async function visit(url: string) {
-    const page = await browser.newPage()
+    // The narrowest width at which the docs' column is at its widest.
+    const page = await browser.newPage({ viewport: { height: 800, width: 1280 } })
     const errors: string[] = []
     // Each file the page loads, and its type, such as `script` or `font`.
     const files = new Map<string, string>()
@@ -46,8 +61,11 @@ async function visit(url: string) {
     // Waits for code loaded later, such as Shiki, then for hydration to finish.
     await page.goto(ORIGIN + url, { waitUntil: 'networkidle' })
     await page.evaluate(() => new Promise((resolve) => requestIdleCallback(resolve)))
+    const fill = url.startsWith('/docs/components/')
+        ? await page.locator('main header p').evaluate(measureFill)
+        : null
     await page.close()
-    return { errors, files }
+    return { errors, files, fill }
 }
 
 // Kilobytes of each type after gzip, rounded to 5. Accept a change with `vitest -u`.

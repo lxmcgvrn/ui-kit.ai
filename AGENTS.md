@@ -56,11 +56,11 @@ per file.
 The docs show each component's JSDoc as its page's description, and each prop's
 as its description in the props table. Editors show both on hover.
 
-- A component's comment says what it is, in a sentence: "Formatted code, with
-  syntax highlighting by Shiki."
-- A component that renders the React Aria component of the same name, such as
-  `Button`, uses that component's comment, word for word apart from links and
-  code spans. A test checks it.
+- A component's comment starts with its name, as Go's do, and says what it is
+  or does: "{@linkcode CodeBlock} shows code, highlighted by Shiki." A test
+  checks it.
+- A component with a page fills one line of the page's header at desktop width,
+  and no more. `check:site` measures it, so reword it until it fits.
 - A boolean prop starts "Whether…", an event "Called when…", and any other prop
   "The…" or "A…", as React Aria's do.
 - Say what the reader sees or gets, in the present tense. Don't repeat the

@@ -6,7 +6,7 @@ exports[`/404 1`] = `"document 10, font 45, script 235, stylesheet 15"`;
 
 exports[`/docs/components/alert 1`] = `"document 20, font 130, script 240, stylesheet 15"`;
 
-exports[`/docs/components/avatar 1`] = `"document 15, font 130, image 30, script 240, stylesheet 15"`;
+exports[`/docs/components/avatar 1`] = `"document 20, font 130, image 30, script 240, stylesheet 15"`;
 
 exports[`/docs/components/breadcrumbs 1`] = `"document 20, font 130, script 240, stylesheet 15"`;
 
@@ -16,11 +16,11 @@ exports[`/docs/components/card 1`] = `"document 20, font 130, script 250, styles
 
 exports[`/docs/components/chat 1`] = `"document 15, font 130, script 240, stylesheet 15"`;
 
-exports[`/docs/components/checkbox 1`] = `"document 20, font 130, script 240, stylesheet 15"`;
+exports[`/docs/components/checkbox 1`] = `"document 25, font 130, script 240, stylesheet 15"`;
 
 exports[`/docs/components/checkbox-group 1`] = `"document 25, font 130, script 240, stylesheet 15"`;
 
-exports[`/docs/components/code-block 1`] = `"document 20, font 130, script 240, stylesheet 15"`;
+exports[`/docs/components/code-block 1`] = `"document 25, font 130, script 240, stylesheet 15"`;
 
 exports[`/docs/components/code-inline 1`] = `"document 15, font 130, script 240, stylesheet 15"`;
 
@@ -36,9 +36,9 @@ exports[`/docs/components/copy-button 1`] = `"document 25, font 130, script 240,
 
 exports[`/docs/components/description 1`] = `"document 15, font 130, script 240, stylesheet 15"`;
 
-exports[`/docs/components/dialog 1`] = `"document 25, font 130, script 240, stylesheet 15"`;
+exports[`/docs/components/dialog 1`] = `"document 30, font 130, script 240, stylesheet 15"`;
 
-exports[`/docs/components/disclosure 1`] = `"document 15, font 130, script 240, stylesheet 15"`;
+exports[`/docs/components/disclosure 1`] = `"document 20, font 130, script 240, stylesheet 15"`;
 
 exports[`/docs/components/empty-state 1`] = `"document 15, font 130, script 240, stylesheet 15"`;
 
@@ -58,9 +58,9 @@ exports[`/docs/components/form-reset-on-submit 1`] = `"document 15, font 130, sc
 
 exports[`/docs/components/form-select 1`] = `"document 30, font 130, script 255, stylesheet 15"`;
 
-exports[`/docs/components/form-submit-button 1`] = `"document 25, font 130, script 250, stylesheet 15"`;
+exports[`/docs/components/form-submit-button 1`] = `"document 30, font 130, script 250, stylesheet 15"`;
 
-exports[`/docs/components/form-text-field 1`] = `"document 25, font 130, script 250, stylesheet 15"`;
+exports[`/docs/components/form-text-field 1`] = `"document 30, font 130, script 250, stylesheet 15"`;
 
 exports[`/docs/components/heading 1`] = `"document 15, font 130, script 240, stylesheet 15"`;
 
@@ -92,19 +92,19 @@ exports[`/docs/components/table 1`] = `"document 35, font 130, script 275, style
 
 exports[`/docs/components/tabs 1`] = `"document 25, font 130, script 240, stylesheet 15"`;
 
-exports[`/docs/components/tag 1`] = `"document 25, font 130, script 240, stylesheet 15"`;
+exports[`/docs/components/tag 1`] = `"document 30, font 130, script 240, stylesheet 15"`;
 
-exports[`/docs/components/text-area 1`] = `"document 15, font 130, script 240, stylesheet 15"`;
+exports[`/docs/components/text-area 1`] = `"document 20, font 130, script 240, stylesheet 15"`;
 
 exports[`/docs/components/text-field 1`] = `"document 30, font 130, script 240, stylesheet 15"`;
 
 exports[`/docs/components/tooltip 1`] = `"document 25, font 130, script 240, stylesheet 15"`;
 
-exports[`/docs/components/top-nav 1`] = `"document 15, font 130, script 240, stylesheet 15"`;
+exports[`/docs/components/top-nav 1`] = `"document 20, font 130, script 240, stylesheet 15"`;
 
 exports[`/docs/getting-started/installation 1`] = `"document 15, font 130, script 240, stylesheet 15"`;
 
-exports[`/docs/getting-started/introduction 1`] = `"document 10, font 130, script 240, stylesheet 15"`;
+exports[`/docs/getting-started/introduction 1`] = `"document 15, font 130, script 240, stylesheet 15"`;
 
 exports[`/docs/getting-started/theme 1`] = `"document 15, font 130, script 270, stylesheet 15"`;
 
