@@ -1,58 +1,29 @@
 'use client'
 
+import type { ColorPaletteInput } from '@ui-kit.ai/theme'
 import type { Dispatch, SetStateAction } from 'react'
 
-import { ColorPalette, DEFAULT_COLOR_PALETTE_INPUT } from '@ui-kit.ai/theme'
 import { createContext, useState } from 'react'
 
-export const ThemeContext = createContext<null | {
-    accent: string
-    error: string
-    setAccent: Dispatch<SetStateAction<string>>
-    setError: Dispatch<SetStateAction<string>>
-    setSuccess: Dispatch<SetStateAction<string>>
-    setWarning: Dispatch<SetStateAction<string>>
-    success: string
-    warning: string
-}>(null)
+/** A theme the reader made on the theme page. */
+interface Theme {
+    colors: ColorPaletteInput
+    css: string
+}
 
+/** The reader's theme, or `null` for the default, whose CSS is in the stylesheet. */
+export const ThemeContext = createContext<[null | Theme, Dispatch<SetStateAction<null | Theme>>]>([
+    null,
+    () => {},
+])
+
+/** Keeps the reader's theme as they go from page to page. */
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-    const [accent, setAccent] = useState<string>(DEFAULT_COLOR_PALETTE_INPUT.accent)
-    const [error, setError] = useState<string>(DEFAULT_COLOR_PALETTE_INPUT.error)
-    const [success, setSuccess] = useState<string>(DEFAULT_COLOR_PALETTE_INPUT.success)
-    const [warning, setWarning] = useState<string>(DEFAULT_COLOR_PALETTE_INPUT.warning)
-
-    const palette = new ColorPalette({
-        accent: accent,
-        error: error,
-        success: success,
-        warning: warning,
-    })
-
-    // const cssVars = palette.cssVars()
-    const css = palette.css({
-        overrideTwColors: true,
-        selector: ':root',
-    })
+    const [theme, setTheme] = useState<null | Theme>(null)
 
     return (
-        <ThemeContext.Provider
-            value={{
-                accent,
-                error,
-                setAccent,
-                setError,
-                setSuccess,
-                setWarning,
-                success,
-                warning,
-            }}
-        >
-            <style
-                dangerouslySetInnerHTML={{
-                    __html: css,
-                }}
-            />
+        <ThemeContext.Provider value={[theme, setTheme]}>
+            {theme && <style dangerouslySetInnerHTML={{ __html: theme.css }} />}
             {children}
         </ThemeContext.Provider>
     )
