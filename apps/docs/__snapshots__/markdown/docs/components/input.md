@@ -6,9 +6,8 @@
 
 ```tsx
 import { Input } from "@ui-kit.ai/components";
-import { LucideSearch } from "lucide-react";
 
-<Input icon={<LucideSearch />} placeholder="This is a placeholder" />
+<Input placeholder="This is a placeholder" />
 ```
 
 ## Examples
@@ -26,7 +25,7 @@ import { Input } from "@ui-kit.ai/components";
 ```tsx
 import { Input } from "@ui-kit.ai/components";
 
-<Input aria-disabled placeholder="This is a placeholder" />
+<Input disabled placeholder="This is a placeholder" />
 ```
 
 ### With Icon

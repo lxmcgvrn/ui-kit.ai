@@ -44,7 +44,7 @@ exports[`/docs/components/empty-state 1`] = `"document 15, font 170, script 265,
 
 exports[`/docs/components/field-button 1`] = `"document 30, font 170, script 265, stylesheet 10"`;
 
-exports[`/docs/components/field-error 1`] = `"document 20, font 170, script 285, stylesheet 10"`;
+exports[`/docs/components/field-error 1`] = `"document 15, font 170, script 270, stylesheet 10"`;
 
 exports[`/docs/components/field-group 1`] = `"document 25, font 170, script 275, stylesheet 10"`;
 
@@ -72,7 +72,7 @@ exports[`/docs/components/label 1`] = `"document 15, font 170, script 265, style
 
 exports[`/docs/components/link 1`] = `"document 25, font 170, script 265, stylesheet 10"`;
 
-exports[`/docs/components/list-box 1`] = `"document 30, font 170, script 265, stylesheet 10"`;
+exports[`/docs/components/list-box 1`] = `"document 25, font 170, script 265, stylesheet 10"`;
 
 exports[`/docs/components/loader 1`] = `"document 15, font 170, script 265, stylesheet 10"`;
 
