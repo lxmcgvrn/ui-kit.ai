@@ -15,7 +15,7 @@ const schema = z.object({
     z.enum(["account_updates", "newsletter", "promotions"]),
   ),
   country_of_residence: z.string().nonempty(),
-  email: z.string().email().nonempty(),
+  email: z.email().nonempty(),
 });
 
 type FieldValues = z.infer<typeof schema>;
