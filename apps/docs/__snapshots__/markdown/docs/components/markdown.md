@@ -7,57 +7,20 @@
 ```tsx
 import { Markdown } from "@ui-kit.ai/components";
 
-<Markdown>
-  {`
-# Markdown Component Example
+const RELEASE_NOTES = `
+## Version 2.0
 
-This component renders **markdown** content with support for *various* features including \`inline code\`.
+This release makes **search** _much_ faster. Read the [guide](https://example.com) to upgrade.
 
-## Basic Text Formatting
+- Results appear as you type
+- \`Escape\` clears the field
 
-You can use **bold**, *italic*, or ***both***. You can also use ~~strikethrough~~ text.
-
-## Lists and Tasks
-
-1. First ordered item
-2. Second ordered item
-   * Nested unordered item
-   * Another nested item
-
-- [x] Completed task
-- [ ] Pending task
-
-## Code Examples
-
-Inline code: \`const greeting = "Hello, World!"\`
-
-\`\`\`typescript
-interface User {
-    name: string;
-    age: number;
-}
-
-function greet(user: User) {
-    return \`Hello, \${user.name}!\`;
-}
+\`\`\`ts
+const results = search('shoes')
 \`\`\`
+`;
 
-## Tables and Quotes
-
-| Feature | Support |
-|---------|---------|
-| Tables  | ✅      |
-| Lists   | ✅      |
-| Code    | ✅      |
-
-> This is a blockquote that can contain
-> multiple lines of text.
-
-### Links and Images
-
-[Visit our website](https://example.com)
-`}
-</Markdown>
+<Markdown>{RELEASE_NOTES}</Markdown>
 ```
 
 ## Props

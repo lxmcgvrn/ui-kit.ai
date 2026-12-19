@@ -3,18 +3,14 @@ import { LucidePlus } from 'lucide-react'
 
 export default function KbdInTooltip() {
     return (
-        <TooltipTrigger>
+        <TooltipTrigger defaultOpen>
             <Button
                 aria-label='Create'
                 isIcon
             >
                 <LucidePlus />
             </Button>
-            <Tooltip
-                defaultOpen
-                isOpen
-                placement='right'
-            >
+            <Tooltip placement='right'>
                 Create
                 <Kbd>C</Kbd>
             </Tooltip>

@@ -26,11 +26,11 @@ import { Button, Kbd } from "@ui-kit.ai/components";
 import { Button, Kbd, Tooltip, TooltipTrigger } from "@ui-kit.ai/components";
 import { LucidePlus } from "lucide-react";
 
-<TooltipTrigger>
+<TooltipTrigger defaultOpen>
   <Button aria-label="Create" isIcon>
     <LucidePlus />
   </Button>
-  <Tooltip defaultOpen isOpen placement="right">
+  <Tooltip placement="right">
     Create
     <Kbd>C</Kbd>
   </Tooltip>

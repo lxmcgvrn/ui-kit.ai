@@ -48,13 +48,13 @@ exports[`/docs/components/field-error 1`] = `"document 15, font 170, script 270,
 
 exports[`/docs/components/field-group 1`] = `"document 25, font 170, script 275, stylesheet 10"`;
 
-exports[`/docs/components/form 1`] = `"document 25, font 170, script 325, stylesheet 10"`;
+exports[`/docs/components/form 1`] = `"document 15, font 170, script 315, stylesheet 10"`;
 
 exports[`/docs/components/form-checkbox-group 1`] = `"document 25, font 170, script 280, stylesheet 10"`;
 
 exports[`/docs/components/form-combo-box 1`] = `"document 30, font 170, script 295, stylesheet 10"`;
 
-exports[`/docs/components/form-reset-on-submit 1`] = `"document 15, font 170, script 315, stylesheet 10"`;
+exports[`/docs/components/form-reset-on-submit 1`] = `"document 15, font 170, script 285, stylesheet 10"`;
 
 exports[`/docs/components/form-select 1`] = `"document 30, font 170, script 285, stylesheet 10"`;
 

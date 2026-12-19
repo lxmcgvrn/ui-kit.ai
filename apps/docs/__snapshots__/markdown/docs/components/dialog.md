@@ -13,18 +13,13 @@ import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogH
     <DialogTitle>Delete account</DialogTitle>
     <DialogCloseButton />
   </DialogHeader>
-  <DialogContent>
-    <p>
-      <b>This action cannot be undone.</b> All of your account data will be
-      permanently deleted.
-    </p>
-  </DialogContent>
-  <DialogFooter>
-    <Button className="ml-auto" slot="close" variant="secondary">
+  <DialogContent>All of your data will be permanently deleted.</DialogContent>
+  <DialogFooter className="justify-end">
+    <Button slot="close" variant="secondary">
       Cancel
     </Button>
-    <Button className="error" onPress={() => alert("Confirmed")} type="submit">
-      Confirm
+    <Button intent="error" slot="close">
+      Delete
     </Button>
   </DialogFooter>
 </Dialog>
@@ -38,7 +33,7 @@ import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogH
 import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogHeader, DialogModal, DialogModalOverlay, DialogTitle, DialogTrigger } from "@ui-kit.ai/components";
 
 <DialogTrigger>
-  <Button className="error">Delete account</Button>
+  <Button intent="error">Delete account</Button>
   <DialogModalOverlay>
     <DialogModal>
       <Dialog>
@@ -47,21 +42,14 @@ import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogH
           <DialogCloseButton />
         </DialogHeader>
         <DialogContent>
-          <p>
-            <b>This action cannot be undone.</b> All of your account data will
-            be permanently deleted.
-          </p>
+          All of your data will be permanently deleted.
         </DialogContent>
-        <DialogFooter>
-          <Button className="ml-auto" slot="close" variant="secondary">
+        <DialogFooter className="justify-end">
+          <Button slot="close" variant="secondary">
             Cancel
           </Button>
-          <Button
-            className="error"
-            onPress={() => alert("Confirmed")}
-            type="submit"
-          >
-            Confirm
+          <Button intent="error" slot="close">
+            Delete
           </Button>
         </DialogFooter>
       </Dialog>
@@ -73,81 +61,39 @@ import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogH
 ### Width: \`lg\`
 
 ```tsx
-import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@ui-kit.ai/components";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@ui-kit.ai/components";
 
 <Dialog width="lg">
   <DialogHeader>
-    <DialogTitle>Delete account</DialogTitle>
-    <DialogCloseButton />
+    <DialogTitle>Account deleted</DialogTitle>
   </DialogHeader>
-  <DialogContent>
-    <p>
-      <b>This action cannot be undone.</b> All of your account data will be
-      permanently deleted.
-    </p>
-  </DialogContent>
-  <DialogFooter>
-    <Button className="ml-auto" slot="close" variant="secondary">
-      Cancel
-    </Button>
-    <Button className="error" onPress={() => alert("Confirmed")} type="submit">
-      Confirm
-    </Button>
-  </DialogFooter>
+  <DialogContent>You can close this window.</DialogContent>
 </Dialog>
 ```
 
 ### Width: \`md\`
 
 ```tsx
-import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@ui-kit.ai/components";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@ui-kit.ai/components";
 
 <Dialog width="md">
   <DialogHeader>
-    <DialogTitle>Delete account</DialogTitle>
-    <DialogCloseButton />
+    <DialogTitle>Account deleted</DialogTitle>
   </DialogHeader>
-  <DialogContent>
-    <p>
-      <b>This action cannot be undone.</b> All of your account data will be
-      permanently deleted.
-    </p>
-  </DialogContent>
-  <DialogFooter>
-    <Button className="ml-auto" slot="close" variant="secondary">
-      Cancel
-    </Button>
-    <Button className="error" onPress={() => alert("Confirmed")} type="submit">
-      Confirm
-    </Button>
-  </DialogFooter>
+  <DialogContent>You can close this window.</DialogContent>
 </Dialog>
 ```
 
 ### Width: \`sm\`
 
 ```tsx
-import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@ui-kit.ai/components";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@ui-kit.ai/components";
 
 <Dialog width="sm">
   <DialogHeader>
-    <DialogTitle>Delete account</DialogTitle>
-    <DialogCloseButton />
+    <DialogTitle>Account deleted</DialogTitle>
   </DialogHeader>
-  <DialogContent>
-    <p>
-      <b>This action cannot be undone.</b> All of your account data will be
-      permanently deleted.
-    </p>
-  </DialogContent>
-  <DialogFooter>
-    <Button className="ml-auto" slot="close" variant="secondary">
-      Cancel
-    </Button>
-    <Button className="error" onPress={() => alert("Confirmed")} type="submit">
-      Confirm
-    </Button>
-  </DialogFooter>
+  <DialogContent>You can close this window.</DialogContent>
 </Dialog>
 ```
 
@@ -157,7 +103,7 @@ import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogH
 import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogHeader, DialogModal, DialogModalOverlay, DialogTitle, DialogTrigger } from "@ui-kit.ai/components";
 
 <DialogTrigger>
-  <Button className="error">Delete account</Button>
+  <Button intent="error">Delete account</Button>
   <DialogModalOverlay>
     <DialogModal>
       <Dialog>
@@ -166,44 +112,14 @@ import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogH
           <DialogCloseButton />
         </DialogHeader>
         <DialogContent>
-          <p className="mb-2">
-            Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque
-            faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi
-            pretium tellus duis convallis. Tempus leo eu aenean sed diam urna
-            tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas.
-            Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut
-            hendrerit semper vel class aptent taciti sociosqu. Ad litora
-            torquent per conubia nostra inceptos himenaeos.
-          </p>
-          <p className="mb-2">
-            Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque
-            faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi
-            pretium tellus duis convallis. Tempus leo eu aenean sed diam urna
-            tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas.
-            Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut
-            hendrerit semper vel class aptent taciti sociosqu. Ad litora
-            torquent per conubia nostra inceptos himenaeos.
-          </p>
-          <p className="mb-2">
-            Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque
-            faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi
-            pretium tellus duis convallis. Tempus leo eu aenean sed diam urna
-            tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas.
-            Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut
-            hendrerit semper vel class aptent taciti sociosqu. Ad litora
-            torquent per conubia nostra inceptos himenaeos.
-          </p>
+          {"All of your data will be permanently deleted. ".repeat(50)}
         </DialogContent>
-        <DialogFooter>
-          <Button className="ml-auto" slot="close" variant="secondary">
+        <DialogFooter className="justify-end">
+          <Button slot="close" variant="secondary">
             Cancel
           </Button>
-          <Button
-            className="error"
-            onPress={() => alert("Confirmed")}
-            type="submit"
-          >
-            Confirm
+          <Button intent="error" slot="close">
+            Delete
           </Button>
         </DialogFooter>
       </Dialog>
