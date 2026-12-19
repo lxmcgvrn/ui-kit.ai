@@ -6,12 +6,12 @@
 -   [React Aria](https://react-aria.adobe.com/SearchField)
 
 ```tsx
+import { IconSearch } from "@tabler/icons-react";
 import { FieldGroup, Input, SearchField, SearchFieldClearButton } from "@ui-kit.ai/components";
-import { SearchIcon } from "lucide-react";
 
 <SearchField aria-label="Search">
   <FieldGroup>
-    <Input icon={<SearchIcon />} isBorderless placeholder="Search..." />
+    <Input icon={<IconSearch />} isBorderless placeholder="Search..." />
     <SearchFieldClearButton />
   </FieldGroup>
 </SearchField>
@@ -22,12 +22,12 @@ import { SearchIcon } from "lucide-react";
 ### Disabled
 
 ```tsx
+import { IconSearch } from "@tabler/icons-react";
 import { FieldGroup, Input, SearchField, SearchFieldClearButton } from "@ui-kit.ai/components";
-import { SearchIcon } from "lucide-react";
 
 <SearchField aria-label="Search" isDisabled>
   <FieldGroup>
-    <Input icon={<SearchIcon />} isBorderless placeholder="Search..." />
+    <Input icon={<IconSearch />} isBorderless placeholder="Search..." />
     <SearchFieldClearButton />
   </FieldGroup>
 </SearchField>
@@ -36,8 +36,8 @@ import { SearchIcon } from "lucide-react";
 ### Read only
 
 ```tsx
+import { IconSearch } from "@tabler/icons-react";
 import { FieldGroup, Input, SearchField, SearchFieldClearButton } from "@ui-kit.ai/components";
-import { SearchIcon } from "lucide-react";
 
 <SearchField
   aria-label="Search"
@@ -45,7 +45,7 @@ import { SearchIcon } from "lucide-react";
   isReadOnly
 >
   <FieldGroup>
-    <Input icon={<SearchIcon />} isBorderless placeholder="Search..." />
+    <Input icon={<IconSearch />} isBorderless placeholder="Search..." />
     <SearchFieldClearButton />
   </FieldGroup>
 </SearchField>
@@ -54,12 +54,12 @@ import { SearchIcon } from "lucide-react";
 ### With custom width
 
 ```tsx
+import { IconSearch } from "@tabler/icons-react";
 import { FieldGroup, Input, SearchField, SearchFieldClearButton } from "@ui-kit.ai/components";
-import { SearchIcon } from "lucide-react";
 
 <SearchField aria-label="Search" className="w-[300px]">
   <FieldGroup>
-    <Input icon={<SearchIcon />} isBorderless placeholder="Search..." />
+    <Input icon={<IconSearch />} isBorderless placeholder="Search..." />
     <SearchFieldClearButton />
   </FieldGroup>
 </SearchField>
@@ -68,12 +68,12 @@ import { SearchIcon } from "lucide-react";
 ### With default value
 
 ```tsx
+import { IconSearch } from "@tabler/icons-react";
 import { FieldGroup, Input, SearchField, SearchFieldClearButton } from "@ui-kit.ai/components";
-import { SearchIcon } from "lucide-react";
 
 <SearchField aria-label="Search" defaultValue="Initial search term">
   <FieldGroup>
-    <Input icon={<SearchIcon />} isBorderless placeholder="Search..." />
+    <Input icon={<IconSearch />} isBorderless placeholder="Search..." />
     <SearchFieldClearButton />
   </FieldGroup>
 </SearchField>

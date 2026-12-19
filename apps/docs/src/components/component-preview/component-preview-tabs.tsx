@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react'
 
+import { IconArrowUpRight } from '@tabler/icons-react'
 import {
     Card,
     CardBody,
@@ -14,7 +15,6 @@ import {
     Tooltip,
     TooltipTrigger,
 } from '@ui-kit.ai/components'
-import { ArrowUpRightIcon } from 'lucide-react'
 import { twMerge } from 'tailwind-variants'
 
 export function ComponentPreviewTabs({
@@ -53,7 +53,7 @@ export function ComponentPreviewTabs({
                                 target='_blank'
                                 variant='tertiary'
                             >
-                                <ArrowUpRightIcon />
+                                <IconArrowUpRight />
                             </LinkButton>
                             <Tooltip placement='top'>View source</Tooltip>
                         </TooltipTrigger>

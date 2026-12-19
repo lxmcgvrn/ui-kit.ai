@@ -1,5 +1,5 @@
+import { IconArrowUpRight } from '@tabler/icons-react'
 import { Heading, Link, Markdown } from '@ui-kit.ai/components'
-import { ArrowUpRightIcon } from 'lucide-react'
 
 import { hrefs } from '../lib/hrefs'
 import { getComponentPage } from '../lib/pages'
@@ -37,7 +37,7 @@ export function ComponentHeader({ name }: { name: string }) {
                                 target='_blank'
                             >
                                 {text}
-                                <ArrowUpRightIcon className='size-3' />
+                                <IconArrowUpRight className='size-3' />
                             </Link>
                         </li>
                     ))}

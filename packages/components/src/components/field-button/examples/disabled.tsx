@@ -1,5 +1,5 @@
+import { IconClipboardCopy, IconEye, IconX } from '@tabler/icons-react'
 import { FieldButton } from '@ui-kit.ai/components'
-import { ClipboardCopyIcon, EyeIcon, XIcon } from 'lucide-react'
 
 export default function FieldButtonDisabled() {
     return (
@@ -8,19 +8,19 @@ export default function FieldButtonDisabled() {
                 aria-label='Clear field'
                 isDisabled
             >
-                <XIcon />
+                <IconX />
             </FieldButton>
             <FieldButton
                 aria-label='Toggle visibility'
                 isDisabled
             >
-                <EyeIcon />
+                <IconEye />
             </FieldButton>
             <FieldButton
                 aria-label='Copy to clipboard'
                 isDisabled
             >
-                <ClipboardCopyIcon />
+                <IconClipboardCopy />
             </FieldButton>
         </div>
     )

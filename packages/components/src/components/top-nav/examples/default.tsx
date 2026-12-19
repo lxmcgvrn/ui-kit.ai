@@ -1,5 +1,5 @@
+import { IconBrandGithub } from '@tabler/icons-react'
 import { Link, LinkButton, TopNav } from '@ui-kit.ai/components'
-import { GithubIcon } from 'lucide-react'
 
 export default function TopNavDefault() {
     return (
@@ -35,12 +35,12 @@ export default function TopNavDefault() {
             </div>
             <div className='flex items-center gap-2'>
                 <LinkButton
+                    aria-label='GitHub'
                     href='#'
                     isIcon
                     variant='tertiary'
                 >
-                    {/* eslint-disable-next-line @typescript-eslint/no-deprecated */}
-                    <GithubIcon size={18} />
+                    <IconBrandGithub />
                 </LinkButton>
             </div>
         </TopNav>

@@ -8,7 +8,6 @@ This project is a [pnpm workspaces](https://pnpm.io/workspaces) monorepo managed
 
 - `apps/docs` - Documentation site, one `page.mdx` per component
 - `packages/components` - Core UI components, each in a folder with its tests and the examples shown in the docs
-- `packages/mocks` - Mock data and services
 - `packages/theme` - Design tokens and theming
 - `tooling/tests` - Repo-wide checks
 

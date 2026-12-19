@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { InfoIcon } from 'lucide-react'
+import { IconInfoCircle } from '@tabler/icons-react'
 import { tv, twMerge } from 'tailwind-variants'
 
 import type { ActionNodes } from '../../types/action-nodes'
@@ -49,7 +49,7 @@ export function EmptyState({
     actions,
     body,
     className,
-    icon = <InfoIcon />,
+    icon = <IconInfoCircle />,
     title,
 }: EmptyStateProps) {
     return (

@@ -1,10 +1,10 @@
+import { IconSearch } from '@tabler/icons-react'
 import { Input } from '@ui-kit.ai/components'
-import { SearchIcon } from 'lucide-react'
 
 export default function InputDefault() {
     return (
         <Input
-            icon={<SearchIcon />}
+            icon={<IconSearch />}
             placeholder='This is a placeholder'
         />
     )

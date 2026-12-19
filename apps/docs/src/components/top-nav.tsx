@@ -2,8 +2,8 @@
 
 import type { ComponentProps } from 'react'
 
+import { IconBrandGithub } from '@tabler/icons-react'
 import { Link, LinkButton, TopNav as UIKitTopNav } from '@ui-kit.ai/components'
-import { Github } from 'lucide-react'
 
 import { hrefs } from '../lib/hrefs'
 import { DocsSearchDialog } from './docs-search-dialog'
@@ -29,13 +29,13 @@ export function TopNav() {
             <div className='flex items-center justify-between gap-1'>
                 <DocsSearchDialog />
                 <LinkButton
+                    aria-label='GitHub'
                     href={hrefs.githubUrl}
                     isIcon
                     target='_blank'
                     variant='tertiary'
                 >
-                    {/* eslint-disable-next-line @typescript-eslint/no-deprecated */}
-                    <Github />
+                    <IconBrandGithub />
                 </LinkButton>
                 {/* <Button
                         isIcon

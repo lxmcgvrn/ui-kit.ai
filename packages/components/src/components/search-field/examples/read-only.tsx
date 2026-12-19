@@ -1,5 +1,5 @@
+import { IconSearch } from '@tabler/icons-react'
 import { FieldGroup, Input, SearchField, SearchFieldClearButton } from '@ui-kit.ai/components'
-import { SearchIcon } from 'lucide-react'
 
 export default function SearchFieldReadOnly() {
     return (
@@ -10,7 +10,7 @@ export default function SearchFieldReadOnly() {
         >
             <FieldGroup>
                 <Input
-                    icon={<SearchIcon />}
+                    icon={<IconSearch />}
                     isBorderless
                     placeholder='Search...'
                 />

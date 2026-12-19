@@ -6,21 +6,21 @@
 -   [React Aria](https://react-aria.adobe.com/ComboBox)
 
 ```tsx
+import { IconApple, IconBanana, IconCarrot, IconLeaf, IconSearch } from "@tabler/icons-react";
 import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput, Description, Label } from "@ui-kit.ai/components";
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, SearchIcon } from "lucide-react";
 
 <ComboBox
   items={[
-    { icon: <AppleIcon />, id: "apple", textValue: "Apple" },
-    { icon: <BananaIcon />, id: "banana", textValue: "Banana" },
-    { icon: <CarrotIcon />, id: "carrot", textValue: "Carrot" },
-    { icon: <LeafyGreenIcon />, id: "spinach", textValue: "Spinach" },
+    { icon: <IconApple />, id: "apple", textValue: "Apple" },
+    { icon: <IconBanana />, id: "banana", textValue: "Banana" },
+    { icon: <IconCarrot />, id: "carrot", textValue: "Carrot" },
+    { icon: <IconLeaf />, id: "spinach", textValue: "Spinach" },
   ]}
 >
   <Label>This is a label for a field</Label>
   <ComboBoxFieldGroup>
     <ComboBoxInput
-      icon={<SearchIcon />}
+      icon={<IconSearch />}
       isBorderless
       placeholder="Type to search..."
     />
@@ -36,8 +36,8 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, SearchIcon } from "l
 ### With disabled keys
 
 ```tsx
+import { IconApple, IconBanana, IconCarrot, IconLeaf, IconSearch } from "@tabler/icons-react";
 import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput, Description, Label } from "@ui-kit.ai/components";
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, SearchIcon } from "lucide-react";
 
 <ComboBox
   disabledKeys={["carrot", "spinach"]}
@@ -45,16 +45,16 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, SearchIcon } from "l
     {
       id: "fruits",
       items: [
-        { icon: <BananaIcon />, id: "banana", textValue: "Banana" },
-        { icon: <AppleIcon />, id: "apple", textValue: "Apple" },
+        { icon: <IconBanana />, id: "banana", textValue: "Banana" },
+        { icon: <IconApple />, id: "apple", textValue: "Apple" },
       ],
       textValue: "Fruits",
     },
     {
       id: "vegetables",
       items: [
-        { icon: <CarrotIcon />, id: "carrot", textValue: "Carrot" },
-        { icon: <LeafyGreenIcon />, id: "spinach", textValue: "Spinach" },
+        { icon: <IconCarrot />, id: "carrot", textValue: "Carrot" },
+        { icon: <IconLeaf />, id: "spinach", textValue: "Spinach" },
       ],
       textValue: "Vegetables",
     },
@@ -63,7 +63,7 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, SearchIcon } from "l
   <Label>This is a label for a field</Label>
   <ComboBoxFieldGroup>
     <ComboBoxInput
-      icon={<SearchIcon />}
+      icon={<IconSearch />}
       isBorderless
       placeholder="Type to search..."
     />
@@ -77,8 +77,8 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, SearchIcon } from "l
 ### Borderless
 
 ```tsx
+import { IconApple, IconBanana, IconCarrot, IconLeaf, IconSearch } from "@tabler/icons-react";
 import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput, Description, Label } from "@ui-kit.ai/components";
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, SearchIcon } from "lucide-react";
 
 <ComboBox
   isDisabled
@@ -86,16 +86,16 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, SearchIcon } from "l
     {
       id: "fruits",
       items: [
-        { icon: <BananaIcon />, id: "banana", textValue: "Banana" },
-        { icon: <AppleIcon />, id: "apple", textValue: "Apple" },
+        { icon: <IconBanana />, id: "banana", textValue: "Banana" },
+        { icon: <IconApple />, id: "apple", textValue: "Apple" },
       ],
       textValue: "Fruits",
     },
     {
       id: "vegetables",
       items: [
-        { icon: <CarrotIcon />, id: "carrot", textValue: "Carrot" },
-        { icon: <LeafyGreenIcon />, id: "spinach", textValue: "Spinach" },
+        { icon: <IconCarrot />, id: "carrot", textValue: "Carrot" },
+        { icon: <IconLeaf />, id: "spinach", textValue: "Spinach" },
       ],
       textValue: "Vegetables",
     },
@@ -104,7 +104,7 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, SearchIcon } from "l
   <Label>This is a label for a field</Label>
   <ComboBoxFieldGroup>
     <ComboBoxInput
-      icon={<SearchIcon />}
+      icon={<IconSearch />}
       isBorderless
       placeholder="Type to search..."
     />
@@ -118,8 +118,8 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, SearchIcon } from "l
 ### Disabled
 
 ```tsx
+import { IconApple, IconBanana, IconCarrot, IconLeaf, IconSearch } from "@tabler/icons-react";
 import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput, Description, Label } from "@ui-kit.ai/components";
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, SearchIcon } from "lucide-react";
 
 <ComboBox
   isDisabled
@@ -127,16 +127,16 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, SearchIcon } from "l
     {
       id: "fruits",
       items: [
-        { icon: <BananaIcon />, id: "banana", textValue: "Banana" },
-        { icon: <AppleIcon />, id: "apple", textValue: "Apple" },
+        { icon: <IconBanana />, id: "banana", textValue: "Banana" },
+        { icon: <IconApple />, id: "apple", textValue: "Apple" },
       ],
       textValue: "Fruits",
     },
     {
       id: "vegetables",
       items: [
-        { icon: <CarrotIcon />, id: "carrot", textValue: "Carrot" },
-        { icon: <LeafyGreenIcon />, id: "spinach", textValue: "Spinach" },
+        { icon: <IconCarrot />, id: "carrot", textValue: "Carrot" },
+        { icon: <IconLeaf />, id: "spinach", textValue: "Spinach" },
       ],
       textValue: "Vegetables",
     },
@@ -145,7 +145,7 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, SearchIcon } from "l
   <Label>This is a label for a field</Label>
   <ComboBoxFieldGroup>
     <ComboBoxInput
-      icon={<SearchIcon />}
+      icon={<IconSearch />}
       isBorderless
       placeholder="Type to search..."
     />
@@ -159,8 +159,8 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, SearchIcon } from "l
 ### Invalid
 
 ```tsx
+import { IconApple, IconBanana, IconCarrot, IconLeaf, IconSearch } from "@tabler/icons-react";
 import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput, Description, Label } from "@ui-kit.ai/components";
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, SearchIcon } from "lucide-react";
 
 <ComboBox
   isInvalid
@@ -168,16 +168,16 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, SearchIcon } from "l
     {
       id: "fruits",
       items: [
-        { icon: <BananaIcon />, id: "banana", textValue: "Banana" },
-        { icon: <AppleIcon />, id: "apple", textValue: "Apple" },
+        { icon: <IconBanana />, id: "banana", textValue: "Banana" },
+        { icon: <IconApple />, id: "apple", textValue: "Apple" },
       ],
       textValue: "Fruits",
     },
     {
       id: "vegetables",
       items: [
-        { icon: <CarrotIcon />, id: "carrot", textValue: "Carrot" },
-        { icon: <LeafyGreenIcon />, id: "spinach", textValue: "Spinach" },
+        { icon: <IconCarrot />, id: "carrot", textValue: "Carrot" },
+        { icon: <IconLeaf />, id: "spinach", textValue: "Spinach" },
       ],
       textValue: "Vegetables",
     },
@@ -186,7 +186,7 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, SearchIcon } from "l
   <Label>This is a label for a field</Label>
   <ComboBoxFieldGroup>
     <ComboBoxInput
-      icon={<SearchIcon />}
+      icon={<IconSearch />}
       isBorderless
       placeholder="Type to search..."
     />
@@ -200,24 +200,24 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, SearchIcon } from "l
 ### Sections
 
 ```tsx
+import { IconApple, IconBanana, IconCarrot, IconLeaf, IconSearch } from "@tabler/icons-react";
 import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput, Description, Label } from "@ui-kit.ai/components";
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, SearchIcon } from "lucide-react";
 
 <ComboBox
   items={[
     {
       id: "fruits",
       items: [
-        { icon: <BananaIcon />, id: "banana", textValue: "Banana" },
-        { icon: <AppleIcon />, id: "apple", textValue: "Apple" },
+        { icon: <IconBanana />, id: "banana", textValue: "Banana" },
+        { icon: <IconApple />, id: "apple", textValue: "Apple" },
       ],
       textValue: "Fruits",
     },
     {
       id: "vegetables",
       items: [
-        { icon: <CarrotIcon />, id: "carrot", textValue: "Carrot" },
-        { icon: <LeafyGreenIcon />, id: "spinach", textValue: "Spinach" },
+        { icon: <IconCarrot />, id: "carrot", textValue: "Carrot" },
+        { icon: <IconLeaf />, id: "spinach", textValue: "Spinach" },
       ],
       textValue: "Vegetables",
     },
@@ -226,7 +226,7 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, SearchIcon } from "l
   <Label>This is a label for a field</Label>
   <ComboBoxFieldGroup>
     <ComboBoxInput
-      icon={<SearchIcon />}
+      icon={<IconSearch />}
       isBorderless
       placeholder="Type to search..."
     />

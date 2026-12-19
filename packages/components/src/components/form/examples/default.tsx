@@ -1,6 +1,7 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
+import { IconAt, IconWorld } from '@tabler/icons-react'
 import {
     Checkbox,
     ComboBoxButton,
@@ -18,7 +19,6 @@ import {
     Label,
     TextFieldClearButton,
 } from '@ui-kit.ai/components'
-import { AtSignIcon, GlobeIcon } from 'lucide-react'
 import { z } from 'zod'
 
 const schema = z.object({
@@ -50,7 +50,7 @@ export default function FormDefault() {
                 <Label>Email address</Label>
                 <FieldGroup>
                     <Input
-                        icon={<AtSignIcon />}
+                        icon={<IconAt />}
                         isBorderless
                         placeholder='Enter your email address'
                     />
@@ -71,7 +71,7 @@ export default function FormDefault() {
                 <Label>Country of residence</Label>
                 <ComboBoxFieldGroup>
                     <ComboBoxInput
-                        icon={<GlobeIcon />}
+                        icon={<IconWorld />}
                         isBorderless
                         placeholder='Type to search...'
                     />

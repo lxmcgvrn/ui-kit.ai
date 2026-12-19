@@ -1,15 +1,15 @@
 'use client'
 
+import {
+    IconArrowUp,
+    IconClipboardCopy,
+    IconPaperclip,
+    IconPlus,
+    IconThumbDown,
+    IconThumbUp,
+} from '@tabler/icons-react'
 import { Button, Card, Input, TagButton, TextField } from '@ui-kit.ai/components'
 import ChatDefault from '@ui-kit.ai/components/chat/examples/default'
-import {
-    ArrowUpIcon,
-    ClipboardCopyIcon,
-    PaperclipIcon,
-    PlusIcon,
-    ThumbsDownIcon,
-    ThumbsUpIcon,
-} from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { twMerge } from 'tailwind-variants'
 
@@ -68,21 +68,21 @@ function ChatReactionControls() {
                 isIcon
                 variant='tertiary'
             >
-                <ClipboardCopyIcon />
+                <IconClipboardCopy />
             </Button>
             <Button
                 excludeFromTabOrder
                 isIcon
                 variant='tertiary'
             >
-                <ThumbsUpIcon />
+                <IconThumbUp />
             </Button>
             <Button
                 excludeFromTabOrder
                 isIcon
                 variant='tertiary'
             >
-                <ThumbsDownIcon />
+                <IconThumbDown />
             </Button>
         </Card>
     )
@@ -107,20 +107,20 @@ function ChatTextArea() {
                     className='bg-base-raised/20 w-6 px-1.5'
                     excludeFromTabOrder
                 >
-                    <PlusIcon />
+                    <IconPlus />
                 </TagButton>
                 <TagButton
                     className='bg-base-raised/20 w-6 px-1.5'
                     excludeFromTabOrder
                 >
-                    <PaperclipIcon />
+                    <IconPaperclip />
                 </TagButton>
                 <Button
                     className='!size-6 ml-auto rounded-full'
                     excludeFromTabOrder
                     isIcon
                 >
-                    <ArrowUpIcon />
+                    <IconArrowUp />
                 </Button>
             </div>
         </Card>

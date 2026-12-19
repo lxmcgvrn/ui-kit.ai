@@ -1,5 +1,6 @@
 'use client'
 
+import { IconAt } from '@tabler/icons-react'
 import {
     FieldGroup,
     Form,
@@ -9,7 +10,6 @@ import {
     Label,
     TextFieldClearButton,
 } from '@ui-kit.ai/components'
-import { AtSignIcon } from 'lucide-react'
 
 export default function FormSubmitButtonCustomLabel() {
     return (
@@ -26,7 +26,7 @@ export default function FormSubmitButtonCustomLabel() {
                 <Label>This is a label for a field</Label>
                 <FieldGroup>
                     <Input
-                        icon={<AtSignIcon />}
+                        icon={<IconAt />}
                         isBorderless
                         placeholder='Enter your email address'
                     />

@@ -5,15 +5,15 @@
 -   [Source](https://github.com/lxmcgvrn/ui-kit.ai/blob/main/packages/components/src/components/form-text-field)
 
 ```tsx
+import { IconAt } from "@tabler/icons-react";
 import { FieldGroup, Form, FormTextField, Input, Label, TextFieldClearButton } from "@ui-kit.ai/components";
-import { AtSignIcon } from "lucide-react";
 
 <Form onSubmit={() => {}}>
   <FormTextField name="email">
     <Label>This is a label for a field</Label>
     <FieldGroup>
       <Input
-        icon={<AtSignIcon />}
+        icon={<IconAt />}
         isBorderless
         placeholder="Enter your email address"
       />
@@ -28,15 +28,15 @@ import { AtSignIcon } from "lucide-react";
 ### Invalid
 
 ```tsx
+import { IconAt } from "@tabler/icons-react";
 import { FieldGroup, Form, FormTextField, Input, Label, TextFieldClearButton } from "@ui-kit.ai/components";
-import { AtSignIcon } from "lucide-react";
 
 <Form onSubmit={() => {}}>
   <FormTextField isInvalid name="email">
     <Label>This is a label for a field</Label>
     <FieldGroup>
       <Input
-        icon={<AtSignIcon />}
+        icon={<IconAt />}
         isBorderless
         placeholder="Enter your email address"
       />

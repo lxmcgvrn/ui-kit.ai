@@ -11,7 +11,7 @@ import type {
     SortDirection,
 } from 'react-aria-components'
 
-import { ArrowUpDown as IconArrowsUpDown, ArrowUp as IconArrowUp } from 'lucide-react'
+import { IconArrowsUpDown, IconArrowUp } from '@tabler/icons-react'
 import {
     Button as AriaButton,
     Cell as AriaCell,

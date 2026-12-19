@@ -5,7 +5,7 @@ import type {
     DisclosureProps as RACDisclosureProps,
 } from 'react-aria-components'
 
-import { ChevronRightIcon } from 'lucide-react'
+import { IconChevronRight } from '@tabler/icons-react'
 import {
     Disclosure as RACDisclosure,
     DisclosurePanel as RACDisclosurePanel,
@@ -82,7 +82,10 @@ export function DisclosureButton({
             }
             slot='trigger'
             slotLeft={
-                <ChevronRightIcon className='group-expanded:rotate-90 transition-transform ease-out' />
+                <IconChevronRight
+                    aria-hidden
+                    className='group-expanded:rotate-90 transition-transform ease-out'
+                />
             }
             variant={variant}
         >

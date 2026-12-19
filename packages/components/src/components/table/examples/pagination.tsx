@@ -1,4 +1,10 @@
 import {
+    IconChevronLeft,
+    IconChevronRight,
+    IconChevronsLeft,
+    IconChevronsRight,
+} from '@tabler/icons-react'
+import {
     Button,
     Cell,
     Column,
@@ -10,12 +16,6 @@ import {
     TableBody,
     TableHeader,
 } from '@ui-kit.ai/components'
-import {
-    ChevronLeftIcon,
-    ChevronRightIcon,
-    ChevronsLeftIcon,
-    ChevronsRightIcon,
-} from 'lucide-react'
 
 export default function TablePagination() {
     return (
@@ -62,14 +62,14 @@ export default function TablePagination() {
                         isIcon
                         variant='tertiary'
                     >
-                        <ChevronsLeftIcon />
+                        <IconChevronsLeft />
                     </Button>
                     <Button
                         aria-label='Previous page'
                         isIcon
                         variant='tertiary'
                     >
-                        <ChevronLeftIcon />
+                        <IconChevronLeft />
                     </Button>
                     <Button
                         aria-label='Page 2'
@@ -98,14 +98,14 @@ export default function TablePagination() {
                         isIcon
                         variant='tertiary'
                     >
-                        <ChevronRightIcon />
+                        <IconChevronRight />
                     </Button>
                     <Button
                         aria-label='Last page'
                         isIcon
                         variant='tertiary'
                     >
-                        <ChevronsRightIcon />
+                        <IconChevronsRight />
                     </Button>
                 </div>
                 <Select

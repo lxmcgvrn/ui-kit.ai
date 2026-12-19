@@ -3,7 +3,7 @@
 import type { ComponentProps, ForwardedRef } from 'react'
 import type { SearchFieldProps as RACSearchFieldProps } from 'react-aria-components'
 
-import { X as IconX } from 'lucide-react'
+import { IconX } from '@tabler/icons-react'
 import { SearchField as RACSearchField } from 'react-aria-components'
 import { twMerge } from 'tailwind-variants'
 

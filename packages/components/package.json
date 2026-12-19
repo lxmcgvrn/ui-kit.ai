@@ -42,7 +42,7 @@
         "fix:prettier": "prettier . --write"
     },
     "dependencies": {
-        "lucide-react": "0.487.0",
+        "@tabler/icons-react": "3.57.0",
         "remark-gfm": "4.0.1",
         "shiki": "4.6.1",
         "tailwind-variants": "4.1.0",

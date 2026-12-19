@@ -1,10 +1,10 @@
+import { IconInfoCircle } from '@tabler/icons-react'
 import { Alert } from '@ui-kit.ai/components'
-import { InfoIcon } from 'lucide-react'
 
 export default function AlertIntentSuccess() {
     return (
         <Alert
-            icon={<InfoIcon />}
+            icon={<IconInfoCircle />}
             intent='success'
             text='You do not have any active subscriptions.'
         />

@@ -3,7 +3,7 @@
 import type { ComponentProps, ComponentPropsWithoutRef, ForwardedRef } from 'react'
 import type { TextFieldProps as AriaTextFieldProps } from 'react-aria-components'
 
-import { ClipboardIcon, EyeIcon, EyeOffIcon, XIcon } from 'lucide-react'
+import { IconClipboard, IconEye, IconEyeOff, IconX } from '@tabler/icons-react'
 import { useCallback, useMemo, useState } from 'react'
 import {
     TextField as AriaTextField,
@@ -126,7 +126,7 @@ export function TextFieldClearButton(props: TextFieldClearButtonProps) {
                 }
                 slot='clear'
             >
-                <XIcon />
+                <IconX aria-hidden />
             </FieldButton>
 
             <Tooltip placement='top'>Clear</Tooltip>
@@ -148,7 +148,7 @@ export function TextFieldCopyButton(props: TextFieldCopyButtonProps) {
                 {...props}
                 slot='copy'
             >
-                <ClipboardIcon />
+                <IconClipboard aria-hidden />
             </FieldButton>
 
             <Tooltip placement='top'>Copy to clipboard</Tooltip>
@@ -174,7 +174,7 @@ export function TextFieldVisibilityButton(props: TextFieldVisibilityButtonProps)
                 {...props}
                 slot='visibility'
             >
-                {isHidden ? <EyeOffIcon /> : <EyeIcon />}
+                {isHidden ? <IconEyeOff aria-hidden /> : <IconEye aria-hidden />}
             </FieldButton>
 
             <Tooltip placement='top'>{label}</Tooltip>

@@ -23,12 +23,12 @@ import { Button, Kbd } from "@ui-kit.ai/components";
 ### In a tooltip
 
 ```tsx
+import { IconPlus } from "@tabler/icons-react";
 import { Button, Kbd, Tooltip, TooltipTrigger } from "@ui-kit.ai/components";
-import { PlusIcon } from "lucide-react";
 
 <TooltipTrigger>
   <Button aria-label="Create" isIcon>
-    <PlusIcon />
+    <IconPlus />
   </Button>
   <Tooltip defaultOpen isOpen placement="right">
     Create

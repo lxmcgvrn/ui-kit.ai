@@ -1,14 +1,14 @@
-import { Button, Tooltip, TooltipTrigger } from '@ui-kit.ai/components'
 import {
-    ArrowUpIcon,
-    ArrowUpLeftIcon,
-    ArrowUpRightIcon,
-    MoveDownIcon,
-    MoveDownLeftIcon,
-    MoveDownRightIcon,
-    MoveLeftIcon,
-    MoveRightIcon,
-} from 'lucide-react'
+    IconArrowDown,
+    IconArrowDownLeft,
+    IconArrowDownRight,
+    IconArrowLeft,
+    IconArrowRight,
+    IconArrowUp,
+    IconArrowUpLeft,
+    IconArrowUpRight,
+} from '@tabler/icons-react'
+import { Button, Tooltip, TooltipTrigger } from '@ui-kit.ai/components'
 
 export default function TooltipPlacement() {
     return (
@@ -18,7 +18,7 @@ export default function TooltipPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <ArrowUpLeftIcon className='h-4 w-4' />
+                    <IconArrowUpLeft className='h-4 w-4' />
                 </Button>
                 <Tooltip placement='top left'>top left</Tooltip>
             </TooltipTrigger>
@@ -27,7 +27,7 @@ export default function TooltipPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <ArrowUpIcon className='h-4 w-4' />
+                    <IconArrowUp className='h-4 w-4' />
                 </Button>
                 <Tooltip placement='top'>top</Tooltip>
             </TooltipTrigger>
@@ -36,7 +36,7 @@ export default function TooltipPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <ArrowUpRightIcon className='h-4 w-4' />
+                    <IconArrowUpRight className='h-4 w-4' />
                 </Button>
                 <Tooltip placement='top right'>top right</Tooltip>
             </TooltipTrigger>
@@ -45,7 +45,7 @@ export default function TooltipPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <MoveLeftIcon className='h-4 w-4' />
+                    <IconArrowLeft className='h-4 w-4' />
                 </Button>
                 <Tooltip placement='left'>left</Tooltip>
             </TooltipTrigger>
@@ -55,7 +55,7 @@ export default function TooltipPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <MoveRightIcon className='h-4 w-4' />
+                    <IconArrowRight className='h-4 w-4' />
                 </Button>
                 <Tooltip placement='right'>right</Tooltip>
             </TooltipTrigger>
@@ -64,7 +64,7 @@ export default function TooltipPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <MoveDownLeftIcon className='h-4 w-4' />
+                    <IconArrowDownLeft className='h-4 w-4' />
                 </Button>
                 <Tooltip placement='bottom left'>bottom left</Tooltip>
             </TooltipTrigger>
@@ -73,7 +73,7 @@ export default function TooltipPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <MoveDownIcon className='h-4 w-4' />
+                    <IconArrowDown className='h-4 w-4' />
                 </Button>
                 <Tooltip placement='bottom'>bottom</Tooltip>
             </TooltipTrigger>
@@ -82,7 +82,7 @@ export default function TooltipPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <MoveDownRightIcon className='h-4 w-4' />
+                    <IconArrowDownRight className='h-4 w-4' />
                 </Button>
                 <Tooltip placement='bottom right'>bottom right</Tooltip>
             </TooltipTrigger>

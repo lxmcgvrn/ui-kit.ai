@@ -1,39 +1,39 @@
+import { IconCircleDot } from '@tabler/icons-react'
 import { Tag } from '@ui-kit.ai/components'
-import { CircleDotIcon } from 'lucide-react'
 
 export default function TagSlotRight() {
     return (
         <div className='grid grid-cols-4 gap-4'>
             <Tag
                 className='capitalize'
-                slotRight={<CircleDotIcon />}
+                slotRight={<IconCircleDot />}
             >
                 default
             </Tag>
             <Tag
                 className='capitalize'
                 intent='success'
-                slotRight={<CircleDotIcon />}
+                slotRight={<IconCircleDot />}
             >
                 success
             </Tag>
             <Tag
                 className='capitalize'
                 intent='warning'
-                slotRight={<CircleDotIcon />}
+                slotRight={<IconCircleDot />}
             >
                 warning
             </Tag>
             <Tag
                 className='capitalize'
                 intent='error'
-                slotRight={<CircleDotIcon />}
+                slotRight={<IconCircleDot />}
             >
                 error
             </Tag>
             <Tag
                 className='capitalize'
-                slotRight={<CircleDotIcon />}
+                slotRight={<IconCircleDot />}
                 variant='solid'
             >
                 default
@@ -41,7 +41,7 @@ export default function TagSlotRight() {
             <Tag
                 className='capitalize'
                 intent='success'
-                slotRight={<CircleDotIcon />}
+                slotRight={<IconCircleDot />}
                 variant='solid'
             >
                 success
@@ -49,7 +49,7 @@ export default function TagSlotRight() {
             <Tag
                 className='capitalize'
                 intent='warning'
-                slotRight={<CircleDotIcon />}
+                slotRight={<IconCircleDot />}
                 variant='solid'
             >
                 warning
@@ -57,7 +57,7 @@ export default function TagSlotRight() {
             <Tag
                 className='capitalize'
                 intent='error'
-                slotRight={<CircleDotIcon />}
+                slotRight={<IconCircleDot />}
                 variant='solid'
             >
                 error

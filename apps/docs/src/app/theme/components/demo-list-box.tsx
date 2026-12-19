@@ -1,7 +1,7 @@
 'use client'
 
+import { IconApple, IconBanana, IconCarrot, IconLeaf } from '@tabler/icons-react'
 import { Card, CardBody, ListBox, type OptionsSchema } from '@ui-kit.ai/components'
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from 'lucide-react'
 
 import { DemoContainer } from './demo-container'
 
@@ -28,22 +28,22 @@ function ListBoxes() {
                 defaultSelectedKeys={['apple']}
                 items={[
                     {
-                        icon: <AppleIcon />,
+                        icon: <IconApple />,
                         id: 'apple',
                         textValue: 'Apple',
                     },
                     {
-                        icon: <BananaIcon />,
+                        icon: <IconBanana />,
                         id: 'banana',
                         textValue: 'Banana',
                     },
                     {
-                        icon: <CarrotIcon />,
+                        icon: <IconCarrot />,
                         id: 'carrot',
                         textValue: 'Carrot',
                     },
                     {
-                        icon: <LeafyGreenIcon />,
+                        icon: <IconLeaf />,
                         id: 'spinach',
                         textValue: 'Spinach',
                     },
@@ -55,25 +55,25 @@ function ListBoxes() {
                 items={
                     [
                         {
-                            icon: <AppleIcon />,
+                            icon: <IconApple />,
                             id: 'apple',
                             intent: 'error',
                             textValue: 'Apple',
                         },
                         {
-                            icon: <BananaIcon />,
+                            icon: <IconBanana />,
                             id: 'banana',
                             intent: 'error',
                             textValue: 'Banana',
                         },
                         {
-                            icon: <CarrotIcon />,
+                            icon: <IconCarrot />,
                             id: 'carrot',
                             intent: 'error',
                             textValue: 'Carrot',
                         },
                         {
-                            icon: <LeafyGreenIcon />,
+                            icon: <IconLeaf />,
                             id: 'spinach',
                             intent: 'error',
                             textValue: 'Spinach',

@@ -1,6 +1,6 @@
 import type { SVGProps } from 'react'
 
-import { Loader2 } from 'lucide-react'
+import { IconLoader2 } from '@tabler/icons-react'
 import { twMerge } from 'tailwind-variants'
 
 export interface LoaderProps extends SVGProps<SVGSVGElement> {}
@@ -10,7 +10,7 @@ export interface LoaderProps extends SVGProps<SVGSVGElement> {}
  */
 export function Loader({ className, ...rest }: LoaderProps) {
     return (
-        <Loader2
+        <IconLoader2
             {...rest}
             className={twMerge('animate-spin', className)}
         />

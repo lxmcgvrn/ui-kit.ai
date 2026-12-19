@@ -1,6 +1,6 @@
 import type { HeadingProps } from 'react-aria-components'
 
-import { Check as IconCheck } from 'lucide-react'
+import { IconCheck } from '@tabler/icons-react'
 import {
     ListBoxItem as AriaListBoxItem,
     ListBoxSection as AriaListBoxSection,
@@ -140,7 +140,10 @@ function OptionsItem<TType extends OptionType>({
                         ) : null}
                     </div>
                     {showCheckmarkOnSelected === true && isSelected ? (
-                        <IconCheck className='text-lo-contrast size-3' />
+                        <IconCheck
+                            aria-hidden
+                            className='text-lo-contrast size-3'
+                        />
                     ) : null}
                 </>
             )}

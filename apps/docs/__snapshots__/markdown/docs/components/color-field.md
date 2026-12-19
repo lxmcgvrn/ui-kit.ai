@@ -32,8 +32,8 @@ import { ColorField, Input, Label } from "@ui-kit.ai/components";
 ```tsx
 import type { ComponentProps } from "react";
 
+import { IconColorPicker } from "@tabler/icons-react";
 import { ColorField, ColorSlider, ColorSwatch, DialogTrigger, FieldButton, FieldGroup, Input, Label, Popover, PopoverDialog } from "@ui-kit.ai/components";
-import { PipetteIcon } from "lucide-react";
 import { useState } from "react";
 
 export default function ColorFieldThemePicker() {
@@ -56,7 +56,7 @@ export default function ColorFieldThemePicker() {
           />
           <DialogTrigger>
             <FieldButton>
-              <PipetteIcon />
+              <IconColorPicker />
             </FieldButton>
             <Popover>
               <PopoverDialog className="min-w-64">
