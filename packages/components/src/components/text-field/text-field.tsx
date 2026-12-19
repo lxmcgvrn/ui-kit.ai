@@ -1,13 +1,13 @@
 'use client'
 
 import type { ComponentProps, ComponentPropsWithoutRef, ForwardedRef } from 'react'
-import type { TextFieldProps as AriaTextFieldProps } from 'react-aria-components'
+import type { TextFieldProps as RACTextFieldProps } from 'react-aria-components'
 
 import { ClipboardIcon, EyeIcon, EyeOffIcon, XIcon } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
 import {
-    TextField as AriaTextField,
-    ButtonContext as FieldButtonContext,
+    ButtonContext as RACButtonContext,
+    TextField as RACTextField,
     useSlottedContext,
 } from 'react-aria-components'
 import { twMerge } from 'tailwind-variants'
@@ -16,7 +16,7 @@ import { FieldButton } from '../field-button/field-button'
 import { Input } from '../input/input'
 import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
 
-export interface TextFieldProps extends AriaTextFieldProps {
+export interface TextFieldProps extends RACTextFieldProps {
     /**
      * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
      */
@@ -30,7 +30,7 @@ export interface TextFieldProps extends AriaTextFieldProps {
  */
 export function TextField({ children = <Input />, ref, ...props }: TextFieldProps) {
     const givenValue = props.value ?? props.defaultValue ?? ''
-    const [value, setValue] = useState<AriaTextFieldProps['value']>(givenValue)
+    const [value, setValue] = useState<RACTextFieldProps['value']>(givenValue)
     const [previousGivenValue, setPreviousGivenValue] = useState(givenValue)
 
     if (givenValue !== previousGivenValue) {
@@ -38,7 +38,7 @@ export function TextField({ children = <Input />, ref, ...props }: TextFieldProp
         setValue(givenValue)
     }
 
-    const [type, setType] = useState<AriaTextFieldProps['type']>(props.type)
+    const [type, setType] = useState<RACTextFieldProps['type']>(props.type)
 
     const clearValue = useCallback(() => {
         setValue('')
@@ -78,8 +78,8 @@ export function TextField({ children = <Input />, ref, ...props }: TextFieldProp
     }, [value, props.isDisabled, props.isReadOnly, clearValue, copyValue, toggleVisibility, type])
 
     return (
-        <FieldButtonContext.Provider value={buttonContext}>
-            <AriaTextField
+        <RACButtonContext.Provider value={buttonContext}>
+            <RACTextField
                 {...props}
                 className={(rp) =>
                     twMerge(
@@ -100,8 +100,8 @@ export function TextField({ children = <Input />, ref, ...props }: TextFieldProp
                 {(renderProps) =>
                     typeof children === 'function' ? children(renderProps) : children
                 }
-            </AriaTextField>
-        </FieldButtonContext.Provider>
+            </RACTextField>
+        </RACButtonContext.Provider>
     )
 }
 TextField.displayName = 'TextField'
@@ -162,7 +162,7 @@ export interface TextFieldVisibilityButtonProps extends ComponentProps<typeof Fi
  * {@linkcode TextFieldVisibilityButton} shows or hides a {@linkcode TextField}'s value, such as a password.
  */
 export function TextFieldVisibilityButton(props: TextFieldVisibilityButtonProps) {
-    const context = useSlottedContext(FieldButtonContext, 'visibility')
+    const context = useSlottedContext(RACButtonContext, 'visibility')
 
     return (
         <TooltipTrigger delay={0}>
