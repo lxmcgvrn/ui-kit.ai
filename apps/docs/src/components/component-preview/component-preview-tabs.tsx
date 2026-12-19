@@ -15,7 +15,7 @@ import {
     TooltipTrigger,
 } from '@ui-kit.ai/components'
 import { LucideArrowUpRight } from 'lucide-react'
-import { twMerge } from 'tailwind-variants'
+import { tv } from 'tailwind-variants'
 
 export function ComponentPreviewTabs({
     className,
@@ -63,13 +63,7 @@ export function ComponentPreviewTabs({
                 <CardBody>
                     {/* Both stay mounted: demos keep their state, and the HTML has the code. */}
                     <TabPanel
-                        className={twMerge(
-                            // Code fills the width. Anything else is centered at its own size.
-                            'p-8',
-                            'flex items-center justify-center has-[pre]:block',
-                            'bg-[radial-gradient(var(--theme-default-bg-tint)_1px,transparent_1px)] bg-size-[16px_16px]',
-                            'data-inert:hidden'
-                        )}
+                        className={previewStyles()}
                         data-no-markdown
                         id='preview'
                         shouldForceMount
@@ -88,3 +82,15 @@ export function ComponentPreviewTabs({
         </Card>
     )
 }
+
+const previewStyles = tv({
+    base: [
+        'p-8',
+        // Code fills the width. Anything else is centered at its own size.
+        'flex items-center justify-center has-[pre]:block',
+        // dots
+        'bg-[radial-gradient(var(--theme-default-bg-tint)_1px,transparent_1px)]',
+        'bg-size-[16px_16px]',
+        'data-inert:hidden',
+    ],
+})

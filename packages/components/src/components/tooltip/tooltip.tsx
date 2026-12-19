@@ -13,8 +13,9 @@ import {
     Tooltip as RACTooltip,
     TooltipTrigger as RACTooltipTrigger,
 } from 'react-aria-components'
-import { tv, twMerge } from 'tailwind-variants'
+import { tv } from 'tailwind-variants'
 
+import { mergeClassName } from '../../lib/merge-class-name'
 import { Button } from '../button/button'
 
 export interface TooltipProps extends Omit<RACTooltipProps, 'children'> {
@@ -43,9 +44,7 @@ export function Tooltip({ children, ...props }: TooltipProps) {
         >
             <RACOverlayArrow>
                 <svg
-                    className='group-placement-left:-rotate-90 group-placement-right:rotate-90
-                        group-placement-bottom:rotate-180 fill-(--theme-default-text-hi-contrast)
-                        forced-colors:fill-[Canvas] forced-colors:stroke-[ButtonBorder]'
+                    className={arrowStyles()}
                     height={8}
                     viewBox='0 0 8 8'
                     width={8}
@@ -95,6 +94,16 @@ const tooltipStyles = tv({
     ],
 })
 
+const arrowStyles = tv({
+    base: [
+        'fill-(--theme-default-text-hi-contrast)',
+        'group-placement-left:-rotate-90',
+        'group-placement-right:rotate-90',
+        'group-placement-bottom:rotate-180',
+        'forced-colors:fill-[Canvas] forced-colors:stroke-[ButtonBorder]',
+    ],
+})
+
 export interface TooltipInfoButtonProps extends Omit<
     ComponentProps<typeof Button>,
     'children' | 'isIcon' | 'variant'
@@ -112,12 +121,7 @@ export function TooltipInfoButton({ ref, ...props }: TooltipInfoButtonProps) {
     return (
         <Button
             {...props}
-            className={(rp) =>
-                twMerge(
-                    'size-6',
-                    typeof props.className === 'function' ? props.className(rp) : props.className
-                )
-            }
+            className={mergeClassName('size-6', props.className)}
             isIcon
             ref={ref}
             variant='tertiary'

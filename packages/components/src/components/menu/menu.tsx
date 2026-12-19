@@ -7,6 +7,7 @@ import type {
 } from 'react-aria-components'
 
 import { Menu as RACMenu, MenuTrigger as RACMenuTrigger } from 'react-aria-components'
+import { tv } from 'tailwind-variants'
 
 import type { OptionsSchema } from '../../types/options'
 import type { Popover } from '../popover/popover'
@@ -36,8 +37,7 @@ export function Menu<T extends OptionsSchema<'menu'>>({
     return (
         <RACMenu
             {...props}
-            className='max-h-[inherit] scrollbar-thin overflow-auto p-1 outline-0
-                [clip-path:inset(0_0_0_0_round_.25rem)]'
+            className={menuStyles()}
         >
             {(renderProps) => (
                 <OptionRenderer<'menu'>
@@ -50,6 +50,14 @@ export function Menu<T extends OptionsSchema<'menu'>>({
     )
 }
 Menu.displayName = 'Menu'
+
+const menuStyles = tv({
+    base: [
+        'max-h-[inherit] scrollbar-thin overflow-auto',
+        'p-1 outline-0',
+        '[clip-path:inset(0_0_0_0_round_.25rem)]',
+    ],
+})
 
 export interface MenuDecorativeSectionProps {
     /**

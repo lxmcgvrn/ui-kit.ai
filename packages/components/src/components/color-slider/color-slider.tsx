@@ -7,7 +7,9 @@ import {
     ColorThumb as RACColorThumb,
     SliderTrack as RACSliderTrack,
 } from 'react-aria-components'
-import { tv, twMerge } from 'tailwind-variants'
+import { tv } from 'tailwind-variants'
+
+import { mergeClassName } from '../../lib/merge-class-name'
 
 export interface ColorSliderProps extends RACColorSliderProps {}
 
@@ -20,14 +22,7 @@ export function ColorSlider(props: ColorSliderProps) {
     return (
         <RACColorSlider
             {...props}
-            className={(renderProps) =>
-                twMerge(
-                    sliderStyles(),
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className
-                )
-            }
+            className={mergeClassName(sliderStyles(), props.className)}
         >
             {(renderProps) => (
                 <>

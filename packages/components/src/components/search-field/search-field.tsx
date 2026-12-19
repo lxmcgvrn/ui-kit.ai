@@ -5,8 +5,8 @@ import type { SearchFieldProps as RACSearchFieldProps } from 'react-aria-compone
 
 import { LucideX } from 'lucide-react'
 import { SearchField as RACSearchField } from 'react-aria-components'
-import { twMerge } from 'tailwind-variants'
 
+import { mergeClassName } from '../../lib/merge-class-name'
 import { FieldButton } from '../field-button/field-button'
 import { Input } from '../input/input'
 import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
@@ -27,14 +27,7 @@ export function SearchField({ children = <Input />, ref, ...props }: SearchField
     return (
         <RACSearchField
             {...props}
-            className={(renderProps) =>
-                twMerge(
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className,
-                    'group relative w-full grow'
-                )
-            }
+            className={mergeClassName('group relative w-full grow', props.className)}
             ref={ref}
         >
             {children}

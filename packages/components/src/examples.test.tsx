@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 
 import '@fontsource-variable/inter/opsz.css'
 import '@fontsource-variable/inter/opsz-italic.css'
+import { tv } from 'tailwind-variants'
 import { expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 
@@ -9,6 +10,19 @@ import './examples.test.css'
 
 const examples = import.meta.glob<{ default: ComponentType }>('./components/*/examples/*.tsx', {
     eager: true,
+})
+
+const cardStyles = tv({
+    base: [
+        'relative isolate',
+        'flex items-center-safe justify-center',
+        'h-[270px] w-[480px] px-12 py-6',
+        'bg-base-raised',
+        // dots
+        'after:absolute after:inset-3 after:-z-10',
+        'after:bg-[radial-gradient(var(--theme-default-bg-tint)_1px,transparent_1px)]',
+        'after:bg-size-[16px_16px]',
+    ],
 })
 
 // Each example is compared with its baselines in `__screenshots__`, which also
@@ -25,10 +39,7 @@ test.each(cases)('$name', async ({ Example, name, scheme }) => {
     document.documentElement.style.colorScheme = scheme
     const example = (
         <div
-            className={`bg-base-raised relative isolate flex h-[270px] w-[480px] items-center-safe
-                justify-center px-12 py-6 after:absolute after:inset-3 after:-z-10
-                after:bg-[radial-gradient(var(--theme-default-bg-tint)_1px,transparent_1px)]
-                after:bg-size-[16px_16px]`}
+            className={cardStyles()}
             data-testid='card'
         >
             <Example />

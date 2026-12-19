@@ -14,7 +14,9 @@ import {
     TabPanel as RACTabPanel,
     Tabs as RACTabs,
 } from 'react-aria-components'
-import { tv, twMerge } from 'tailwind-variants'
+import { tv } from 'tailwind-variants'
+
+import { mergeClassName } from '../../lib/merge-class-name'
 
 export interface TabsProps extends RACTabsProps {}
 
@@ -27,14 +29,10 @@ export function Tabs(props: TabsProps) {
     return (
         <RACTabs
             {...props}
-            className={(renderProps) =>
-                twMerge(
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className,
-                    'group/tabs orientation-horizontal:flex-col flex outline-0!'
-                )
-            }
+            className={mergeClassName(
+                'group/tabs orientation-horizontal:flex-col flex outline-0!',
+                props.className
+            )}
         />
     )
 }
@@ -130,12 +128,7 @@ export function TabPanel(props: TabPanelProps) {
     return (
         <RACTabPanel
             {...props}
-            className={(rp) =>
-                twMerge(
-                    'flex-1 outline-0',
-                    typeof props.className === 'function' ? props.className(rp) : props.className
-                )
-            }
+            className={mergeClassName('flex-1 outline-0', props.className)}
         />
     )
 }

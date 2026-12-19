@@ -10,10 +10,11 @@ import {
     ComboBoxStateContext as RACComboBoxStateContext,
     ListBox as RACListBox,
 } from 'react-aria-components'
-import { twMerge } from 'tailwind-variants'
+import { tv } from 'tailwind-variants'
 
 import type { OptionsSchema } from '../../types/options'
 
+import { mergeClassName } from '../../lib/merge-class-name'
 import { FieldButton } from '../field-button/field-button'
 import { FieldGroup } from '../field-group/field-group'
 import { Input } from '../input/input'
@@ -50,14 +51,7 @@ export function ComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'lis
     return (
         <RACComboBox<T>
             {...props}
-            className={(renderProps) =>
-                twMerge(
-                    'group relative w-full grow',
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className
-                )
-            }
+            className={mergeClassName('group relative w-full grow', props.className)}
             ref={ref}
         >
             {(rp) => (
@@ -68,7 +62,7 @@ export function ComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'lis
                         className='w-[calc(var(--trigger-width)+var(--spacing))]' // Account for the margin on the combobox button
                     >
                         <RACListBox<T>
-                            className='max-h-[inherit] overflow-auto p-1 outline-0 [clip-path:inset(0_0_0_0_round_.25rem)]'
+                            className={listStyles()}
                             items={items}
                             renderEmptyState={renderEmptyState}
                         >
@@ -87,6 +81,14 @@ export function ComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'lis
     )
 }
 ComboBox.displayName = 'ComboBox'
+
+const listStyles = tv({
+    base: [
+        'max-h-[inherit] overflow-auto',
+        'p-1 outline-0',
+        '[clip-path:inset(0_0_0_0_round_.25rem)]',
+    ],
+})
 
 export interface ComboBoxButtonProps extends Omit<
     ComponentProps<typeof FieldButton>,
@@ -124,15 +126,10 @@ export function ComboBoxClearButton(props: ComboBoxClearButtonProps) {
         <FieldButton
             {...props}
             aria-label='Clear'
-            className={(renderProps) =>
-                twMerge(
-                    'transition-opacity',
-                    isEmpty ? 'invisible hidden opacity-0' : 'opacity-100',
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className
-                )
-            }
+            className={mergeClassName(
+                ['transition-opacity', isEmpty ? 'invisible hidden opacity-0' : 'opacity-100'],
+                props.className
+            )}
             isDisabled={isEmpty}
             onPress={() => {
                 state?.setInputValue('')

@@ -4,8 +4,9 @@ import type { ForwardedRef } from 'react'
 import type { TextAreaProps as RACTextAreaProps } from 'react-aria-components'
 
 import { TextArea as RACTextArea } from 'react-aria-components'
-import { tv, twMerge } from 'tailwind-variants'
+import { tv } from 'tailwind-variants'
 
+import { mergeClassName } from '../../lib/merge-class-name'
 import { fieldVariants } from '../../styles/field-variants'
 
 export interface TextAreaProps extends RACTextAreaProps {
@@ -29,17 +30,7 @@ export const TextArea = ({ isBorderless, ref, ...props }: TextAreaProps) => {
         <div className='relative inline-flex w-full items-center'>
             <RACTextArea
                 {...props}
-                className={(rp) =>
-                    twMerge(
-                        textAreaStyles({
-                            ...rp,
-                            isBorderless,
-                        }),
-                        typeof props.className === 'function'
-                            ? props.className(rp)
-                            : props.className
-                    )
-                }
+                className={mergeClassName(textAreaStyles({ isBorderless }), props.className)}
                 data-variant-borderless={isBorderless}
                 ref={ref}
             />

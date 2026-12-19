@@ -19,6 +19,7 @@ import { tv, twMerge } from 'tailwind-variants'
 
 import type { OptionsSchema } from '../../types/options'
 
+import { mergeClassName } from '../../lib/merge-class-name'
 import { fieldVariants } from '../../styles/field-variants'
 import { renderSlot, type SlotNode } from '../../types/slotted-node'
 import { OptionRenderer } from '../options/options'
@@ -57,12 +58,10 @@ export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listb
     return (
         <RACSelect
             {...props}
-            className={(rp) =>
-                twMerge(
-                    'group invalid:error relative w-full outline-0!',
-                    typeof props.className === 'function' ? props.className(rp) : props.className
-                )
-            }
+            className={mergeClassName(
+                'group invalid:error relative w-full outline-0!',
+                props.className
+            )}
             ref={ref}
         >
             {(rp) => {
@@ -71,7 +70,7 @@ export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listb
                         {typeof children === 'function' ? children(rp) : children}
                         <Popover className='min-w-(--trigger-width)'>
                             <RACListBox<T>
-                                className='max-h-[inherit] overflow-auto p-1 outline-none [clip-path:inset(0_0_0_0_round_.25rem)]'
+                                className={listStyles()}
                                 items={items}
                             >
                                 {(props) => (
@@ -90,6 +89,14 @@ export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listb
     )
 }
 Select.displayName = 'Select'
+
+const listStyles = tv({
+    base: [
+        'max-h-[inherit] overflow-auto',
+        'p-1 outline-none',
+        '[clip-path:inset(0_0_0_0_round_.25rem)]',
+    ],
+})
 
 export interface SelectButtonProps extends RACButtonProps {
     /**
@@ -121,14 +128,7 @@ export function SelectButton({
     return (
         <RACButton
             {...props}
-            className={(rp) =>
-                twMerge(
-                    selectButtonStyles({
-                        isBorderless,
-                    }),
-                    typeof props.className === 'function' ? props.className(rp) : props.className
-                )
-            }
+            className={mergeClassName(selectButtonStyles({ isBorderless }), props.className)}
             data-variant-borderless={isBorderless}
         >
             {renderSlot(selectedItemIcon ?? slotLeft, {

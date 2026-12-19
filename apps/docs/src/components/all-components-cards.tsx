@@ -1,5 +1,6 @@
 import { CardTitle, Link, Markdown } from '@ui-kit.ai/components'
 import Image, { type StaticImageData } from 'next/image'
+import { tv } from 'tailwind-variants'
 
 import { getComponentPages, type Page } from '../lib/pages'
 
@@ -15,13 +16,12 @@ export function AllComponentsCards() {
                     className='group relative'
                     key={page.slug}
                 >
-                    <div className='overflow-hidden rounded-lg border border-default group-hover:border-field transition-colors'>
+                    <div className={frameStyles()}>
                         <Screenshot page={page} />
                     </div>
                     <CardTitle className='mt-4 mb-2 overflow-visible'>
-                        {/* Covers the card, so all of it is clickable. */}
                         <Link
-                            className='text-hi-contrast no-underline group-hover:underline after:absolute after:inset-0'
+                            className={linkStyles()}
                             href={page.href}
                         >
                             {page.title}
@@ -36,6 +36,22 @@ export function AllComponentsCards() {
         </>
     )
 }
+
+const frameStyles = tv({
+    base: [
+        'overflow-hidden rounded-lg',
+        'border-default group-hover:border-field border',
+        'transition-colors',
+    ],
+})
+
+const linkStyles = tv({
+    base: [
+        'text-hi-contrast no-underline group-hover:underline',
+        // Covers the card, so all of it is clickable.
+        'after:absolute after:inset-0',
+    ],
+})
 
 async function getImages(slug: string) {
     try {

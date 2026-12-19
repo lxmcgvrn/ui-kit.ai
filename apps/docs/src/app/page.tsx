@@ -20,7 +20,7 @@ import {
     LucidePersonStanding,
     LucideZap,
 } from 'lucide-react'
-import { twMerge } from 'tailwind-variants'
+import { tv, twMerge } from 'tailwind-variants'
 
 import { AllComponentsCards } from '../components/all-components-cards'
 import { HomepageHero } from '../components/homepage-hero'
@@ -31,12 +31,7 @@ const COMPONENTS_COUNT = getComponentPages().length
 
 export default function Home() {
     return (
-        <main
-            className={twMerge(
-                'before:h-[200dvh] before:inset-0 before:-z-10 before:absolute',
-                'before:bg-radial-[at_100%_0%] before:from-(--theme-error-bg-tint) before:via-40% before:via-(--theme-info-bg-tint) before:to-70% before:to-(--theme-default-bg-base)'
-            )}
-        >
+        <main className={pageStyles()}>
             <HomepageSection className='grid grid-cols-1 md:grid-cols-[3fr_2fr] gap-8 items-center'>
                 <div>
                     <HeroContent />
@@ -107,6 +102,16 @@ export default function Home() {
     )
 }
 
+const pageStyles = tv({
+    base: [
+        'before:absolute before:inset-0 before:-z-10 before:h-[200dvh]',
+        'before:bg-radial-[at_100%_0%]',
+        'before:from-(--theme-error-bg-tint)',
+        'before:via-(--theme-info-bg-tint) before:via-40%',
+        'before:to-(--theme-default-bg-base) before:to-70%',
+    ],
+})
+
 function HeroContent() {
     return (
         <>
@@ -117,7 +122,7 @@ function HeroContent() {
                 Beautiful UI components
                 <br />
                 for
-                <span className='bg-linear-to-br from-(--theme-error-text-placeholder) via-(--theme-info-text-lo-contrast) to-(--theme-info-text-hi-contrast) bg-clip-text text-transparent'>
+                <span className={gradientTextStyles()}>
                     {' '}
                     AI-powered
                 </span>{' '}
@@ -130,6 +135,15 @@ function HeroContent() {
         </>
     )
 }
+
+const gradientTextStyles = tv({
+    base: [
+        'bg-linear-to-br bg-clip-text text-transparent',
+        'from-(--theme-error-text-placeholder)',
+        'via-(--theme-info-text-lo-contrast)',
+        'to-(--theme-info-text-hi-contrast)',
+    ],
+})
 
 function HeroCtaPrimary({ className }: { className?: string }) {
     return (
@@ -174,15 +188,7 @@ function HomepageCard({
     return (
         <section>
             <div
-                className={twMerge(
-                    'border-default',
-                    'flex items-center justify-center ',
-                    'rounded-xl size-16',
-                    'mb-4',
-                    'shadow-xl',
-                    'bg-linear-to-tr from-(--theme-info-bg-primary) via-(--theme-info-bg-primary-hover) to-(--theme-error-bg-primary)',
-                    gradientClassName
-                )}
+                className={cardIconStyles({ className: gradientClassName })}
             >
                 <Icon
                     className='size-8 *:stroke-[1.5] text-accent'
@@ -199,6 +205,18 @@ function HomepageCard({
         </section>
     )
 }
+
+const cardIconStyles = tv({
+    base: [
+        'flex items-center justify-center',
+        'mb-4 size-16',
+        'border-default rounded-xl shadow-xl',
+        'bg-linear-to-tr',
+        'from-(--theme-info-bg-primary)',
+        'via-(--theme-info-bg-primary-hover)',
+        'to-(--theme-error-bg-primary)',
+    ],
+})
 
 function HomepageSection({ children, className }: { children: ReactNode; className?: string }) {
     return (

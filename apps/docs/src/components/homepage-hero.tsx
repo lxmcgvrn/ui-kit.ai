@@ -11,21 +11,14 @@ import {
     LucideThumbsUp,
 } from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
-import { twMerge } from 'tailwind-variants'
+import { tv, twMerge } from 'tailwind-variants'
 
 export function HomepageHero({ className }: { className?: string }) {
     const [parallaxChat, parallaxControls, parallaxTextArea] = useParallaxTilt([0.2, 0.25, 0.2], 25)
 
     return (
         <div
-            className={twMerge(
-                'relative w-[360px] h-[180px]', // dots overlay
-                'after:absolute after:inset-[-75%] after:-z-10',
-                'after:bg-[radial-gradient(var(--theme-info-border-field-hover)_1px,transparent_1px)]',
-                'after:bg-size-[16px_16px]',
-                'after:mask-[radial-gradient(ellipse_50%_50%_at_50%_50%,#000_30%,transparent_150%)]',
-                className
-            )}
+            className={heroStyles({ className })}
         >
             <ParallaxTiltContainer
                 className='origin-center'
@@ -52,6 +45,17 @@ export function HomepageHero({ className }: { className?: string }) {
     )
 }
 
+const heroStyles = tv({
+    base: [
+        'relative h-[180px] w-[360px]',
+        // dots overlay
+        'after:absolute after:inset-[-75%] after:-z-10',
+        'after:bg-[radial-gradient(var(--theme-info-border-field-hover)_1px,transparent_1px)]',
+        'after:bg-size-[16px_16px]',
+        'after:mask-[radial-gradient(ellipse_50%_50%_at_50%_50%,#000_30%,transparent_150%)]',
+    ],
+})
+
 function ChatMessages() {
     return (
         <Card className='bg-base-raised/50 backdrop-blur-3xl w-[360px] h-[180px] shadow-xl'>
@@ -62,7 +66,7 @@ function ChatMessages() {
 
 function ChatReactionControls() {
     return (
-        <Card className='flex gap-2 p-1 rounded-lg shadow-2xl bg-tint/50 backdrop-blur-3xl w-min'>
+        <Card className={reactionControlsStyles()}>
             <Button
                 excludeFromTabOrder
                 isIcon
@@ -88,9 +92,17 @@ function ChatReactionControls() {
     )
 }
 
+const reactionControlsStyles = tv({
+    base: [
+        'flex w-min gap-2 p-1',
+        'rounded-lg shadow-2xl',
+        'bg-tint/50 backdrop-blur-3xl',
+    ],
+})
+
 function ChatTextArea() {
     return (
-        <Card className='max-w-64 bg-tint/50 backdrop-blur-sm w-full shadow-2xl px-3 py-2 rounded-2xl'>
+        <Card className={textAreaStyles()}>
             <TextField
                 aria-label='AI chat input'
                 excludeFromTabOrder
@@ -126,6 +138,14 @@ function ChatTextArea() {
         </Card>
     )
 }
+
+const textAreaStyles = tv({
+    base: [
+        'w-full max-w-64 px-3 py-2',
+        'rounded-2xl shadow-2xl',
+        'bg-tint/50 backdrop-blur-sm',
+    ],
+})
 
 function ParallaxTiltContainer({
     children,
