@@ -34,7 +34,7 @@ export interface OptionsItemSchema<
      */
     icon?: ReactNode
     /**
-     * The option's unique id, as used in `selectedKey` and `disabledKeys`.
+     * The option's unique id, as used in `value` and `disabledKeys`.
      */
     id: TItemId
     /**
@@ -112,12 +112,12 @@ export type OptionType = 'listbox' | 'menu'
 
 type AriaItemProps<TValue extends object = object> = Omit<
     AriaListBoxItemProps<TValue> & AriaMenuItemProps<TValue>,
-    'children' | 'id' | 'textValue'
+    'children' | 'id' | 'render' | 'textValue'
 >
 
 type AriaSectionProps<TValue extends object = object> = Omit<
     AriaListBoxSectionProps<TValue> & AriaMenuSectionProps<TValue>,
-    'children' | 'id' | 'title'
+    'children' | 'id' | 'render' | 'title'
 >
 
 interface OptionSchemaBase<TType extends OptionType, TItemId extends string = string> {
@@ -138,7 +138,7 @@ interface OptionSchemaBase<TType extends OptionType, TItemId extends string = st
      */
     icon?: ReactNode
     /**
-     * The option's unique id, as used in `selectedKey` and `disabledKeys`.
+     * The option's unique id, as used in `value` and `disabledKeys`.
      */
     id: string | TItemId
     /**

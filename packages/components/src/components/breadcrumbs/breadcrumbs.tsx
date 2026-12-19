@@ -10,13 +10,16 @@ import { ChevronRightIcon } from 'lucide-react'
 import {
     Breadcrumb as AriaBreadcrumb,
     Breadcrumbs as AriaBreadcrumbs,
+    composeRenderProps,
     Link,
 } from 'react-aria-components'
 import { twMerge } from 'tailwind-variants'
 
 // Its children are the link's, and its style goes to both the item and the link.
 export interface BreadcrumbProps
-    extends Omit<RACBreadcrumbProps, 'children' | 'style'>, Omit<LinkProps, 'className' | 'style'> {
+    extends
+        Omit<LinkProps, 'className' | 'render' | 'style'>,
+        Pick<RACBreadcrumbProps, 'className'> {
     /**
      * The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state.
      */
@@ -26,18 +29,14 @@ export interface BreadcrumbProps
 /**
  * {@linkcode Breadcrumb} is one link in a trail of {@linkcode Breadcrumbs}.
  */
-export function Breadcrumb(props: BreadcrumbProps) {
+export function Breadcrumb({ className, style, ...props }: BreadcrumbProps) {
     return (
         <AriaBreadcrumb
-            {...props}
-            className={(renderProps) =>
-                twMerge(
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className,
-                    'flex items-center gap-2'
-                )
-            }
+            className={composeRenderProps(className, (className) =>
+                twMerge(className, 'flex items-center gap-2')
+            )}
+            id={props.id}
+            style={style}
         >
             <Link
                 {...props}
@@ -46,6 +45,7 @@ export function Breadcrumb(props: BreadcrumbProps) {
                         ? 'text-lo-contrast hover:text-hi-contrast underline decoration-dotted'
                         : 'text-placeholder'
                 )}
+                style={style}
             />
             {props.href != null && <ChevronRightIcon className='text-hi-contrast size-3' />}
         </AriaBreadcrumb>

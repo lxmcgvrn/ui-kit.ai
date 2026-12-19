@@ -1,4 +1,4 @@
-import type { HeadingProps } from 'react-aria-components'
+import type { HeaderProps } from 'react-aria-components'
 
 import { Check as IconCheck } from 'lucide-react'
 import {
@@ -87,11 +87,14 @@ function OptionsItem<TType extends OptionType>({
     showCheckmarkOnSelected,
     type,
     ...props
-}: OptionsSchema<TType> & {
+}: OptionsItemSchema<TType> & {
     showCheckmarkOnSelected?: boolean
     type: TType
 }) {
-    const Component = type === 'listbox' ? AriaListBoxItem : AriaMenuItem
+    // They take the same props, except for `render`, which options don't have.
+    const Component = (
+        type === 'listbox' ? AriaListBoxItem : AriaMenuItem
+    ) as typeof AriaListBoxItem
 
     return (
         <Component
@@ -171,7 +174,7 @@ function OptionsSection<TType extends OptionType>({ type, ...props }: OptionsSec
 }
 OptionsSection.displayName = 'OptionsSection'
 
-function OptionsSectionHeader(props: HeadingProps) {
+function OptionsSectionHeader(props: HeaderProps) {
     return (
         <Header
             className='text-lo-contrast px-1.5 py-1 text-xs font-medium tracking-wide uppercase'
