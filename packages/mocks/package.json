@@ -30,7 +30,7 @@
         "lucide-react": "0.487.0",
         "msw": "2.8.2",
         "react": "catalog:",
-        "zod": "3.25.62"
+        "zod": "4.6.7"
     },
     "devDependencies": {
         "@microsoft/api-extractor": "catalog:",

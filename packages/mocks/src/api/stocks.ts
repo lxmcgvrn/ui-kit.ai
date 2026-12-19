@@ -179,7 +179,7 @@ const DATA = [
 ] as const satisfies StockWatchlistItem[]
 
 const searchParamsSchema = z.object({
-    page: z.string().pipe(z.coerce.number()).optional().default('0'),
+    page: z.string().pipe(z.coerce.number()).optional().default(0),
     search: z.string().optional(),
 })
 
