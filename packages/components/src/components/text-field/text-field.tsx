@@ -113,6 +113,7 @@ export function TextFieldClearButton(props: TextFieldClearButtonProps) {
     return (
         <TooltipTrigger delay={0}>
             <FieldButton
+                aria-label='Clear'
                 {...props}
                 className={(renderProps) =>
                     twMerge(
@@ -143,6 +144,7 @@ export function TextFieldCopyButton(props: TextFieldCopyButtonProps) {
     return (
         <TooltipTrigger delay={0}>
             <FieldButton
+                aria-label='Copy to clipboard'
                 {...props}
                 slot='copy'
             >
@@ -162,17 +164,20 @@ export interface TextFieldVisibilityButtonProps extends ComponentProps<typeof Fi
  */
 export function TextFieldVisibilityButton(props: TextFieldVisibilityButtonProps) {
     const context = useSlottedContext(FieldButtonContext, 'visibility')
+    const isHidden = context?.value === 'hidden'
+    const label = isHidden ? 'Show' : 'Hide'
 
     return (
         <TooltipTrigger delay={0}>
             <FieldButton
+                aria-label={label}
                 {...props}
                 slot='visibility'
             >
-                {context?.value === 'hidden' ? <EyeOffIcon /> : <EyeIcon />}
+                {isHidden ? <EyeOffIcon /> : <EyeIcon />}
             </FieldButton>
 
-            <Tooltip placement='top'>{context?.value === 'hidden' ? 'Show' : 'Hide'}</Tooltip>
+            <Tooltip placement='top'>{label}</Tooltip>
         </TooltipTrigger>
     )
 }

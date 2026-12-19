@@ -18,9 +18,9 @@ const children = (
         <Label>City</Label>
         <FieldGroup>
             <Input isBorderless />
-            <TextFieldClearButton aria-label='Clear' />
-            <TextFieldCopyButton aria-label='Copy' />
-            <TextFieldVisibilityButton aria-label='Show or hide' />
+            <TextFieldClearButton />
+            <TextFieldCopyButton />
+            <TextFieldVisibilityButton />
         </FieldGroup>
     </>
 )
@@ -119,18 +119,17 @@ test('copies what was typed', async () => {
     const screen = await render(<TextField defaultValue='Pari'>{children}</TextField>)
 
     await userEvent.type(screen.getByLabelText('City'), 's')
-    await userEvent.click(screen.getByRole('button', { name: 'Copy' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Copy to clipboard' }))
 
     expect(writeText).toHaveBeenCalledExactlyOnceWith('Paris')
 })
 
 test('shows and hides a password', async () => {
     const screen = await render(<TextField type='password'>{children}</TextField>)
-    const button = screen.getByRole('button', { name: 'Show or hide' })
 
-    await userEvent.click(button)
+    await userEvent.click(screen.getByRole('button', { name: 'Show' }))
     await expect.element(screen.getByLabelText('City')).toHaveAttribute('type', 'text')
 
-    await userEvent.click(button)
+    await userEvent.click(screen.getByRole('button', { name: 'Hide' }))
     await expect.element(screen.getByLabelText('City')).toHaveAttribute('type', 'password')
 })

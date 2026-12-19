@@ -202,7 +202,7 @@ it('submits an empty value once `FormTextField` is cleared', async () => {
                 <Label>Email address</Label>
                 <FieldGroup>
                     <Input isBorderless />
-                    <TextFieldClearButton aria-label='Clear' />
+                    <TextFieldClearButton />
                 </FieldGroup>
             </FormTextField>
             <FormTextField name='name'>
