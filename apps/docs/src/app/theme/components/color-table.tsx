@@ -81,15 +81,15 @@ function CellBorder({
                         className
                     )}
                 >
-                    <CircleSlash2 className='stroke-current [&>*]:stroke-1' />
+                    <CircleSlash2 className='stroke-current *:stroke-1' />
                 </Button>
                 <Tooltip>
                     <p>
-                        <strong className='text-[var(--theme-default-bg-base)]'>
+                        <strong className='text-(--theme-default-bg-base)'>
                             Utility class
                         </strong>
                         : {colorName} <br />
-                        <strong className='text-[var(--theme-default-bg-base)]'>
+                        <strong className='text-(--theme-default-bg-base)'>
                             Intent
                         </strong>: <span className='capitalize'>{intent ?? 'default'}</span> <br />
                     </p>
@@ -124,11 +124,11 @@ function CellColor({
                 </Button>
                 <Tooltip>
                     <p>
-                        <strong className='text-[var(--theme-default-bg-base)]'>
+                        <strong className='text-(--theme-default-bg-base)'>
                             Utility class
                         </strong>
                         : {colorName} <br />
-                        <strong className='text-[var(--theme-default-bg-base)]'>
+                        <strong className='text-(--theme-default-bg-base)'>
                             Intent
                         </strong>: <span className='capitalize'>{intent ?? 'default'}</span> <br />
                     </p>
@@ -288,21 +288,21 @@ function RowRenderBorder(color: Color) {
         case Color.BORDER_DEFAULT:
             return (
                 <RowBorder
-                    className='text-[var(--theme-default-border-default)]'
+                    className='text-(--theme-default-border-default)'
                     color={color}
                 />
             )
         case Color.BORDER_FIELD:
             return (
                 <RowBorder
-                    className='text-[var(--theme-default-border-field)]'
+                    className='text-(--theme-default-border-field)'
                     color={color}
                 />
             )
         case Color.BORDER_FIELD_HOVER:
             return (
                 <RowBorder
-                    className='text-[var(--theme-default-border-field-hover)]'
+                    className='text-(--theme-default-border-field-hover)'
                     color={color}
                 />
             )

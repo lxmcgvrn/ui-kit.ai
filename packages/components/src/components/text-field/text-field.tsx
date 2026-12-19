@@ -119,7 +119,6 @@ export function TextFieldClearButton(props: TextFieldClearButtonProps) {
                 className={(renderProps) =>
                     twMerge(
                         'transition-opacity',
-                        'group:placeholder-shown:invisible group:placeholder-shown:hidden group:placeholder-shown:opacity-0',
                         typeof props.className === 'function'
                             ? props.className(renderProps)
                             : props.className

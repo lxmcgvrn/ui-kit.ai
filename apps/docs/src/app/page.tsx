@@ -34,7 +34,7 @@ export default function Home() {
         <main
             className={twMerge(
                 'before:h-[200dvh] before:inset-0 before:-z-10 before:absolute',
-                'before:bg-radial-[at_100%_0%] before:from-[var(--theme-error-bg-tint)] before:via-40% before:via-[var(--theme-info-bg-tint)] before:to-70% before:to-[var(--theme-default-bg-base)]'
+                'before:bg-radial-[at_100%_0%] before:from-(--theme-error-bg-tint) before:via-40% before:via-(--theme-info-bg-tint) before:to-70% before:to-(--theme-default-bg-base)'
             )}
         >
             <HomepageSection className='grid grid-cols-1 md:grid-cols-[3fr_2fr] gap-8 items-center'>
@@ -117,7 +117,7 @@ function HeroContent() {
                 Beautiful UI components
                 <br />
                 for
-                <span className='bg-gradient-to-br from-[var(--theme-error-text-placeholder)] via-[var(--theme-info-text-lo-contrast)] to-[var(--theme-info-text-hi-contrast)] bg-clip-text text-transparent'>
+                <span className='bg-linear-to-br from-(--theme-error-text-placeholder) via-(--theme-info-text-lo-contrast) to-(--theme-info-text-hi-contrast) bg-clip-text text-transparent'>
                     {' '}
                     AI-powered
                 </span>{' '}
@@ -135,7 +135,7 @@ function HeroCtaPrimary({ className }: { className?: string }) {
     return (
         <div className={twMerge('flex gap-2 w-min', className)}>
             <LinkButton
-                className='!h-10'
+                className='h-10!'
                 href={hrefs.docs.getting_started.installation}
                 slotRight={<ChevronRightIcon />}
             >
@@ -146,12 +146,12 @@ function HeroCtaPrimary({ className }: { className?: string }) {
                 isReadOnly
                 value='npm i @ui-kit.ai/components'
             >
-                <FieldGroup className='!h-10'>
+                <FieldGroup className='h-10!'>
                     <Input
                         className='font-mono'
                         isBorderless
                     />
-                    <TextFieldCopyButton className='!size-7.5' />
+                    <TextFieldCopyButton className='size-7.5!' />
                 </FieldGroup>
             </TextField>
         </div>
@@ -180,12 +180,12 @@ function HomepageCard({
                     'rounded-xl size-16',
                     'mb-4',
                     'shadow-xl',
-                    'bg-gradient-to-tr from-[var(--theme-info-bg-primary)] via-[var(--theme-info-bg-primary-hover)] to-[var(--theme-error-bg-primary)]',
+                    'bg-linear-to-tr from-(--theme-info-bg-primary) via-(--theme-info-bg-primary-hover) to-(--theme-error-bg-primary)',
                     gradientClassName
                 )}
             >
                 <Icon
-                    className='size-8 [&>*]:stroke-[1.5] text-accent'
+                    className='size-8 *:stroke-[1.5] text-accent'
                     nonScalingStroke
                 />
             </div>

@@ -2,7 +2,7 @@ import { Button, Card, CardBody, CardHeader, CardTitle } from '@ui-kit.ai/compon
 
 export default function CardBorderedHeader() {
     return (
-        <Card className='w-full max-w-128'>
+        <Card className='w-full max-w-lg'>
             <CardHeader variant='bordered'>
                 <CardTitle>Card title</CardTitle>
                 <Button variant='tertiary'>Edit</Button>

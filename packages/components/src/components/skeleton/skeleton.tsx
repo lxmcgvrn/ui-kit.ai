@@ -15,7 +15,7 @@ export function Skeleton(props: SkeletonProps) {
                 'animate-pulse',
                 'h-4 max-w-full',
                 'rounded-sm',
-                'bg-tint bg-position-x:[180%] bg-gradient-to-r bg-size-[200%_100%]',
+                'bg-tint bg-linear-to-r bg-size-[200%_100%]',
                 'from-(--theme-default-bg-tint) via-(--theme-default-bg-tint) to-(--theme-default-bg-tint)',
                 props.className
             )}

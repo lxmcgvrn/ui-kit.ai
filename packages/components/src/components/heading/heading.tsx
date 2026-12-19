@@ -6,14 +6,13 @@ import { Heading as AriaHeading } from 'react-aria-components'
 import { tv, twMerge } from 'tailwind-variants'
 
 const heading = tv({
-    base: 'font-title',
     variants: {
         level: {
-            1: 'letter-spacing-[-0.35px] text-3xl font-bold',
-            2: 'letter-spacing-[-0.21px] text-2xl font-bold',
-            3: 'letter-spacing-[-0.15px] text-xl font-semibold',
-            4: 'letter-spacing-[-0.1px] text-lg font-semibold',
-            5: 'letter-spacing-[-0.045px] text-base font-semibold',
+            1: 'text-3xl font-bold',
+            2: 'text-2xl font-bold',
+            3: 'text-xl font-semibold',
+            4: 'text-lg font-semibold',
+            5: 'text-base font-semibold',
             6: 'text-base font-semibold',
         },
     },

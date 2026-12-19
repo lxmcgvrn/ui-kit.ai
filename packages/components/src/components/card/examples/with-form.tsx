@@ -17,7 +17,7 @@ import {
 
 export default function CardWithForm() {
     return (
-        <Card className='w-full max-w-128'>
+        <Card className='w-full max-w-lg'>
             <Form onSubmit={() => {}}>
                 <CardHeader>
                     <CardTitle>Card title</CardTitle>

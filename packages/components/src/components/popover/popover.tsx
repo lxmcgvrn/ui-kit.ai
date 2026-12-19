@@ -19,7 +19,7 @@ import type { Button } from '../button/button'
 
 const popoverStyles = tv({
     base: [
-        'bg-base-raised rounded',
+        'bg-base-raised rounded-sm',
         'text-hi-contrast shadow-2xl forced-colors:bg-[Canvas]',
         'border-default border',
         // transition
@@ -31,8 +31,8 @@ const popoverStyles = tv({
         '[--origin-y:0]',
         // placement
         'placement-top:[--origin-y:var(--spacing)]',
-        'placement-right:[--origin-x:calc(var(--spacing)_*_-1)]',
-        'placement-bottom:[--origin-y:calc(var(--spacing)_*_-1)]',
+        'placement-right:[--origin-x:--spacing(-1)]',
+        'placement-bottom:[--origin-y:--spacing(-1)]',
         'placement-left:[--origin-x:var(--spacing)]',
         // entering
         'entering:ease-out',
