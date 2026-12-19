@@ -67,7 +67,7 @@ export function ComponentPreviewTabs({
                             // Code fills the width. Anything else is centered at its own size.
                             'p-8',
                             'flex items-center justify-center has-[pre]:block',
-                            'bg-[radial-gradient(var(--theme-default-bg-tint)_1px,transparent_1px)] [background-size:16px_16px]',
+                            'bg-[radial-gradient(var(--theme-default-bg-tint)_1px,transparent_1px)] bg-size-[16px_16px]',
                             'data-inert:hidden'
                         )}
                         data-no-markdown

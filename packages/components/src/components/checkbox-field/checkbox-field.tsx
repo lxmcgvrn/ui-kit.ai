@@ -19,11 +19,11 @@ import type { CheckboxGroup } from '../checkbox-group/checkbox-group'
 const fieldStyles = tv({
     base: [
         'group flex flex-col',
-        '[[role=group]_&]:mb-1',
-        '[[role=group]_&]:last-of-type:mb-2',
+        'in-[[role=group]]:mb-1',
+        'in-[[role=group]]:last-of-type:mb-2',
         // Line the description and error up with the label.
-        '[&>[slot]]:ms-7',
-        '[&>[slot=description]]:mt-0!',
+        '*:[[slot]]:ms-7',
+        '*:[[slot=description]]:mt-0!',
     ],
 })
 
@@ -47,7 +47,7 @@ const boxStyles = tv({
         'border-field border',
         'size-4',
         'transition-colors',
-        'flex flex-shrink-0 items-center justify-center',
+        'flex shrink-0 items-center justify-center',
         'rounded-sm',
         // hover
         'group-hover:bg-tint',
@@ -55,13 +55,9 @@ const boxStyles = tv({
         // selected
         'group-selected:bg-primary',
         'group-selected:group-hover:bg-primary',
-        'group-selected:border-accent',
-        'group-selected:group-hover:border-accent',
         // indeterminate
         'group-indeterminate:bg-primary',
         'group-indeterminate:group-hover:bg-primary',
-        'group-indeterminate:border-accent',
-        'group-indeterminate:group-hover:border-accent',
     ],
 })
 
@@ -71,10 +67,10 @@ const iconStyles = tv({
         'transition-colors',
         'stroke-transparent',
         // hover
-        'group-hover:stroke-[var(--theme-default-text-lo-contrast)]',
-        'group-hover/row:stroke-[var(--theme-default-text-lo-contrast)]',
-        'group-selected:stroke-[var(--theme-default-text-accent)]',
-        'group-indeterminate:stroke-[var(--theme-default-text-accent)]',
+        'group-hover:stroke-(--theme-default-text-lo-contrast)',
+        'group-hover/row:stroke-(--theme-default-text-lo-contrast)',
+        'group-selected:stroke-(--theme-default-text-accent)',
+        'group-indeterminate:stroke-(--theme-default-text-accent)',
     ],
 })
 

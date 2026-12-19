@@ -13,7 +13,7 @@ const messageBubbleStyles = tv({
     base: ['text-hi-contrast relative px-3 py-2 md:max-w-4/5'],
     variants: {
         origin: {
-            them: ['justify-self-start-safe left-0'],
+            them: ['left-0'],
             us: ['bg-tint right-0 justify-self-end-safe rounded-xl rounded-tr-none'],
         },
     },

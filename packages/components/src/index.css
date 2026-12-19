@@ -154,19 +154,3 @@ pre:focus-visible {
 [aria-disabled='true'] {
     cursor: not-allowed;
 }
-
-/* Re-usable class for thing scrollbars (e.g. dialog, dropdown, etc) */
-.scrollbar-thin {
-    scrollbar-width: thin;
-    /* scrollbar-color: var(--gray-400) transparent; */
-}
-
-/* Chrome, Safari and Opera */
-.no-scrollbar::-webkit-scrollbar {
-    display: none;
-}
-
-.no-scrollbar {
-    -ms-overflow-style: none; /* IE and Edge */
-    scrollbar-width: none; /* Firefox */
-}

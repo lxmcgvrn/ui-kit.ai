@@ -1,5 +1,6 @@
 import jsPlugin from '@eslint/js'
 import eslintConfigPrettier from 'eslint-config-prettier'
+import tailwindPlugin from 'eslint-plugin-better-tailwindcss'
 import jsdocPlugin from 'eslint-plugin-jsdoc'
 import perfectionistPlugin from 'eslint-plugin-perfectionist'
 import react from 'eslint-plugin-react'
@@ -125,6 +126,28 @@ const perfectionist = {
 }
 
 /** @type {import('eslint').Linter.Config} */
+const tailwind = {
+    files: SOURCE_FILES,
+    name: 'ui-kit/tailwind',
+    plugins: { 'better-tailwindcss': tailwindPlugin },
+    // Prettier's plugins sort and wrap classes.
+    rules: {
+        'better-tailwindcss/enforce-canonical-classes': 'error',
+        'better-tailwindcss/enforce-shorthand-classes': 'error',
+        'better-tailwindcss/no-conflicting-classes': 'error',
+        'better-tailwindcss/no-deprecated-classes': 'error',
+        'better-tailwindcss/no-duplicate-classes': 'error',
+        'better-tailwindcss/no-unknown-classes': 'error',
+    },
+    settings: {
+        'better-tailwindcss': {
+            cwd: import.meta.dirname,
+            entryPoint: 'apps/docs/src/index.css',
+        },
+    },
+}
+
+/** @type {import('eslint').Linter.Config} */
 const sonarjs = {
     name: 'ui-kit/sonarjs',
     rules: {
@@ -242,6 +265,7 @@ export default defineConfig([
     javascript,
     perfectionist,
     sonarjs,
+    tailwind,
     components,
     jsdoc,
     examples,

@@ -31,7 +31,7 @@ import { Link } from "@ui-kit.ai/components";
 
 <Link className="flex items-center gap-1" href="#">
   Learn more
-  <IconExternalLink className="h-4 w-4" />
+  <IconExternalLink className="size-4" />
 </Link>
 ```
 
