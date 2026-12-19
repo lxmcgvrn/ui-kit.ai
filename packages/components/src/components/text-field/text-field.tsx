@@ -29,28 +29,30 @@ export interface TextFieldProps extends AriaTextFieldProps {
  * @see https://react-aria.adobe.com/TextField
  */
 export function TextField({ children = <Input />, ref, ...props }: TextFieldProps) {
-    const givenValue = props.value ?? props.defaultValue ?? ''
-    const [value, setValue] = useState<AriaTextFieldProps['value']>(givenValue)
-    const [previousGivenValue, setPreviousGivenValue] = useState(givenValue)
+    const { onChange } = props
+    const [ownValue, setOwnValue] = useState(props.defaultValue ?? '')
+    const value = props.value ?? ownValue
 
-    if (givenValue !== previousGivenValue) {
-        setPreviousGivenValue(givenValue)
-        setValue(givenValue)
-    }
+    // React Aria keeps its value to itself, and the clear and copy buttons need it.
+    const setValue = useCallback(
+        (newValue: string) => {
+            setOwnValue(newValue)
+            onChange?.(newValue)
+        },
+        [onChange]
+    )
 
     const [type, setType] = useState<AriaTextFieldProps['type']>(props.type)
 
     const clearValue = useCallback(() => {
         setValue('')
-    }, [])
+    }, [setValue])
 
     const toggleVisibility = useCallback(() => {
         setType((c) => (c === 'password' ? 'text' : 'password'))
     }, [])
 
     const copyValue = useCallback(() => {
-        if (value == null) return
-
         return navigator.clipboard.writeText(value)
         // .then(() => toast.success(i18n.copied_to_clipboard)) // ToDo: Add toast
     }, [value])
@@ -62,11 +64,10 @@ export function TextField({ children = <Input />, ref, ...props }: TextFieldProp
         return {
             slots: {
                 clear: {
-                    isDisabled: value == null || props.isDisabled === true || props.isReadOnly,
+                    isDisabled: props.isDisabled === true || props.isReadOnly,
                     onPress: clearValue,
                 },
                 copy: {
-                    isDisabled: value == null,
                     onPress: copyValue,
                 },
                 visibility: {
@@ -75,7 +76,7 @@ export function TextField({ children = <Input />, ref, ...props }: TextFieldProp
                 },
             },
         }
-    }, [value, props.isDisabled, props.isReadOnly, clearValue, copyValue, toggleVisibility, type])
+    }, [props.isDisabled, props.isReadOnly, clearValue, copyValue, toggleVisibility, type])
 
     return (
         <FieldButtonContext.Provider value={buttonContext}>
@@ -89,10 +90,7 @@ export function TextField({ children = <Input />, ref, ...props }: TextFieldProp
                             : props.className
                     )
                 }
-                onChange={(v) => {
-                    setValue(v)
-                    props.onChange?.(v)
-                }}
+                onChange={setValue}
                 ref={ref}
                 type={type}
                 value={value}

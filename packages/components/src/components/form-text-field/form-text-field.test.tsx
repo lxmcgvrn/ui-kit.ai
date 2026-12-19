@@ -192,3 +192,33 @@ it('handles `defaultValue` prop passed to `FormTextField`', async () => {
         .poll(() => onSubmit)
         .toHaveBeenCalledWith({ email: 'test@example.com' }, expect.anything())
 })
+
+it('submits an empty value once `FormTextField` is cleared', async () => {
+    const onSubmit = vi.fn()
+
+    const screen = await render(
+        <Form onSubmit={onSubmit}>
+            <FormTextField name='email'>
+                <Label>Email address</Label>
+                <FieldGroup>
+                    <Input isBorderless />
+                    <TextFieldClearButton aria-label='Clear' />
+                </FieldGroup>
+            </FormTextField>
+            <FormTextField name='name'>
+                <Label>Name</Label>
+                <Input />
+            </FormTextField>
+            <Button type='submit'>Submit</Button>
+        </Form>
+    )
+
+    await userEvent.type(screen.getByLabelText('Email address'), 'test@example.com')
+    await userEvent.type(screen.getByLabelText('Name'), 'Ada')
+    await userEvent.click(screen.getByRole('button', { name: 'Clear' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Submit' }))
+
+    await expect
+        .poll(() => onSubmit)
+        .toHaveBeenCalledWith({ email: '', name: 'Ada' }, expect.anything())
+})
