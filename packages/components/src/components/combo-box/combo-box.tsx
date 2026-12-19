@@ -22,6 +22,74 @@ import { Input } from '../input/input'
 import { OptionRenderer } from '../options/options'
 import { Popover } from '../popover/popover'
 
+export interface ComboBoxProps<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>
+    extends
+        Omit<AriaComboBoxProps<T>, 'defaultSelectedKey' | 'onSelectionChange' | 'selectedKey'>,
+        Pick<ComponentProps<typeof ListBox>, 'renderEmptyState'> {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLDivElement>
+    /**
+     * Whether to show a checkmark next to the selected options.
+     */
+    showCheckmarkOnSelected?: boolean
+}
+
+/**
+ * {@linkcode ComboBox} lets a user filter a list of options by typing in its input, then select one of the matches.
+ *
+ * @see https://react-aria.adobe.com/ComboBox
+ */
+export function ComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
+    children,
+    items,
+    ref,
+    renderEmptyState,
+    showCheckmarkOnSelected = true,
+    ...props
+}: ComboBoxProps<T>) {
+    return (
+        <AriaComboBox<T>
+            {...props}
+            className={(renderProps) =>
+                twMerge(
+                    'group relative w-full grow',
+                    typeof props.className === 'function'
+                        ? props.className(renderProps)
+                        : props.className
+                )
+            }
+            ref={ref}
+        >
+            {(rp) => (
+                <>
+                    {typeof children === 'function' ? children(rp) : children}
+
+                    <Popover
+                        className='w-[calc(var(--trigger-width)+var(--spacing))]' // Account for the margin on the combobox button
+                    >
+                        <ListBox<T>
+                            className='max-h-[inherit] overflow-auto p-1 outline-0 [clip-path:inset(0_0_0_0_round_.25rem)]'
+                            items={items}
+                            renderEmptyState={renderEmptyState}
+                        >
+                            {(props) => (
+                                <OptionRenderer
+                                    {...props}
+                                    showCheckmarkOnSelected={showCheckmarkOnSelected}
+                                    type='listbox'
+                                />
+                            )}
+                        </ListBox>
+                    </Popover>
+                </>
+            )}
+        </AriaComboBox>
+    )
+}
+ComboBox.displayName = 'ComboBox'
+
 export interface ComboBoxButtonProps extends Omit<
     ComponentProps<typeof FieldButton>,
     'children' | 'isDisabled' | 'onPress'
@@ -127,71 +195,3 @@ export const ComboBoxInput = ({ ref, ...props }: ComboBoxInputProps) => {
     )
 }
 ComboBoxInput.displayName = 'ComboBoxInput'
-
-export interface ComboBoxProps<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>
-    extends
-        Omit<AriaComboBoxProps<T>, 'defaultSelectedKey' | 'onSelectionChange' | 'selectedKey'>,
-        Pick<ComponentProps<typeof ListBox>, 'renderEmptyState'> {
-    /**
-     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
-     */
-    ref?: ForwardedRef<HTMLDivElement>
-    /**
-     * Whether to show a checkmark next to the selected options.
-     */
-    showCheckmarkOnSelected?: boolean
-}
-
-/**
- * {@linkcode ComboBox} lets a user filter a list of options by typing in its input, then select one of the matches.
- *
- * @see https://react-aria.adobe.com/ComboBox
- */
-export function ComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>({
-    children,
-    items,
-    ref,
-    renderEmptyState,
-    showCheckmarkOnSelected = true,
-    ...props
-}: ComboBoxProps<T>) {
-    return (
-        <AriaComboBox<T>
-            {...props}
-            className={(renderProps) =>
-                twMerge(
-                    'group relative w-full grow',
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className
-                )
-            }
-            ref={ref}
-        >
-            {(rp) => (
-                <>
-                    {typeof children === 'function' ? children(rp) : children}
-
-                    <Popover
-                        className='w-[calc(var(--trigger-width)+var(--spacing))]' // Account for the margin on the combobox button
-                    >
-                        <ListBox<T>
-                            className='max-h-[inherit] overflow-auto p-1 outline-0 [clip-path:inset(0_0_0_0_round_.25rem)]'
-                            items={items}
-                            renderEmptyState={renderEmptyState}
-                        >
-                            {(props) => (
-                                <OptionRenderer
-                                    {...props}
-                                    showCheckmarkOnSelected={showCheckmarkOnSelected}
-                                    type='listbox'
-                                />
-                            )}
-                        </ListBox>
-                    </Popover>
-                </>
-            )}
-        </AriaComboBox>
-    )
-}
-ComboBox.displayName = 'ComboBox'

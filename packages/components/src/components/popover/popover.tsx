@@ -17,37 +17,6 @@ import { tv, twMerge } from 'tailwind-variants'
 
 import type { Button } from '../button/button'
 
-const popoverStyles = tv({
-    base: [
-        'bg-base-raised rounded-sm',
-        'text-hi-contrast shadow-2xl forced-colors:bg-[Canvas]',
-        'border-default border',
-        // transition
-        'transition-all duration-200 will-change-transform',
-        'translate-y-0',
-        'translate-x-0',
-        // transform origin
-        '[--origin-x:0]',
-        '[--origin-y:0]',
-        // placement
-        'placement-top:[--origin-y:var(--spacing)]',
-        'placement-right:[--origin-x:--spacing(-1)]',
-        'placement-bottom:[--origin-y:--spacing(-1)]',
-        'placement-left:[--origin-x:var(--spacing)]',
-        // entering
-        'entering:ease-out',
-        'entering:opacity-0',
-        'entering:translate-y-(--origin-y)',
-        'entering:translate-x-(--origin-x)',
-        // exiting
-        'entering:ease-in',
-        'exiting:opacity-0',
-        'exiting:translate-y-(--origin-y)',
-        'exiting:translate-x-(--origin-x)',
-        'exiting:pointer-events-none', // ensure content behind is immediately interactive
-    ],
-})
-
 export interface PopoverProps extends Omit<AriaPopoverProps, 'children'> {
     /**
      * The popover's content.
@@ -101,6 +70,37 @@ export function Popover({ children, className, showArrow, ...props }: PopoverPro
     )
 }
 Popover.displayName = 'Popover'
+
+const popoverStyles = tv({
+    base: [
+        'bg-base-raised rounded-sm',
+        'text-hi-contrast shadow-2xl forced-colors:bg-[Canvas]',
+        'border-default border',
+        // transition
+        'transition-all duration-200 will-change-transform',
+        'translate-y-0',
+        'translate-x-0',
+        // transform origin
+        '[--origin-x:0]',
+        '[--origin-y:0]',
+        // placement
+        'placement-top:[--origin-y:var(--spacing)]',
+        'placement-right:[--origin-x:--spacing(-1)]',
+        'placement-bottom:[--origin-y:--spacing(-1)]',
+        'placement-left:[--origin-x:var(--spacing)]',
+        // entering
+        'entering:ease-out',
+        'entering:opacity-0',
+        'entering:translate-y-(--origin-y)',
+        'entering:translate-x-(--origin-x)',
+        // exiting
+        'entering:ease-in',
+        'exiting:opacity-0',
+        'exiting:translate-y-(--origin-y)',
+        'exiting:translate-x-(--origin-x)',
+        'exiting:pointer-events-none', // ensure content behind is immediately interactive
+    ],
+})
 
 export interface PopoverDialogProps extends RACDialogProps {}
 
