@@ -1,48 +1,45 @@
-import AlertDefault from '@ui-kit.ai/components/alert/examples/default'
-import AlertIntentError from '@ui-kit.ai/components/alert/examples/intent-error'
-import AlertIntentSuccess from '@ui-kit.ai/components/alert/examples/intent-success'
-import AlertIntentWarning from '@ui-kit.ai/components/alert/examples/intent-warning'
-import AlertWithActions from '@ui-kit.ai/components/alert/examples/with-actions'
+import AlertDefault from "@ui-kit.ai/components/alert/examples/default";
+import AlertIntentError from "@ui-kit.ai/components/alert/examples/intent-error";
+import AlertIntentSuccess from "@ui-kit.ai/components/alert/examples/intent-success";
+import AlertIntentWarning from "@ui-kit.ai/components/alert/examples/intent-warning";
+import AlertWithActions from "@ui-kit.ai/components/alert/examples/with-actions";
 
-import { getComponentMetadata } from '../../../../lib/pages'
+import { getComponentMetadata } from "../../../../lib/pages";
 
-export const generateMetadata = () => getComponentMetadata('alert')
+export const generateMetadata = () => getComponentMetadata("alert");
 
-<ComponentHeader name='alert' />
+<ComponentHeader name="alert" />
 
-<ComponentPreview
-    className='mb-8'
-    name='alert/default'
->
-    <AlertDefault />
+<ComponentPreview className="mb-8" name="alert/default">
+  <AlertDefault />
 </ComponentPreview>
 
 ## Examples
 
 ### Intent: Error
 
-<ComponentPreview name='alert/intent-error'>
-    <AlertIntentError />
+<ComponentPreview name="alert/intent-error">
+  <AlertIntentError />
 </ComponentPreview>
 
 ### Intent: Success
 
-<ComponentPreview name='alert/intent-success'>
-    <AlertIntentSuccess />
+<ComponentPreview name="alert/intent-success">
+  <AlertIntentSuccess />
 </ComponentPreview>
 
 ### Intent: Warning
 
-<ComponentPreview name='alert/intent-warning'>
-    <AlertIntentWarning />
+<ComponentPreview name="alert/intent-warning">
+  <AlertIntentWarning />
 </ComponentPreview>
 
 ### Default
 
-<ComponentPreview name='alert/with-actions'>
-    <AlertWithActions />
+<ComponentPreview name="alert/with-actions">
+  <AlertWithActions />
 </ComponentPreview>
 
 ## Props
 
-<Props component='Alert' />
+<Props component="Alert" />

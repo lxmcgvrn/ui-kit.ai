@@ -1,11 +1,6 @@
-import { Input } from '@ui-kit.ai/components'
-import { LucideSearch } from 'lucide-react'
+import { Input } from "@ui-kit.ai/components";
+import { LucideSearch } from "lucide-react";
 
 export default function InputIcon() {
-    return (
-        <Input
-            icon={<LucideSearch />}
-            placeholder='Search'
-        />
-    )
+  return <Input icon={<LucideSearch />} placeholder="Search" />;
 }

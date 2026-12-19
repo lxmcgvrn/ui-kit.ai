@@ -1,41 +1,38 @@
-import TextAreaBorderless from '@ui-kit.ai/components/text-area/examples/borderless'
-import TextAreaDefault from '@ui-kit.ai/components/text-area/examples/default'
-import TextAreaDisabled from '@ui-kit.ai/components/text-area/examples/disabled'
-import TextAreaInvalid from '@ui-kit.ai/components/text-area/examples/invalid'
+import TextAreaBorderless from "@ui-kit.ai/components/text-area/examples/borderless";
+import TextAreaDefault from "@ui-kit.ai/components/text-area/examples/default";
+import TextAreaDisabled from "@ui-kit.ai/components/text-area/examples/disabled";
+import TextAreaInvalid from "@ui-kit.ai/components/text-area/examples/invalid";
 
-import { getComponentMetadata } from '../../../../lib/pages'
+import { getComponentMetadata } from "../../../../lib/pages";
 
-export const generateMetadata = () => getComponentMetadata('text-area')
+export const generateMetadata = () => getComponentMetadata("text-area");
 
-<ComponentHeader name='text-area' />
+<ComponentHeader name="text-area" />
 
-<ComponentPreview
-    className='mb-8'
-    name='text-area/default'
->
-    <TextAreaDefault />
+<ComponentPreview className="mb-8" name="text-area/default">
+  <TextAreaDefault />
 </ComponentPreview>
 
 ## Examples
 
 ### Borderless
 
-<ComponentPreview name='text-area/borderless'>
-    <TextAreaBorderless />
+<ComponentPreview name="text-area/borderless">
+  <TextAreaBorderless />
 </ComponentPreview>
 
 ### Disabled
 
-<ComponentPreview name='text-area/disabled'>
-    <TextAreaDisabled />
+<ComponentPreview name="text-area/disabled">
+  <TextAreaDisabled />
 </ComponentPreview>
 
 ### Invalid
 
-<ComponentPreview name='text-area/invalid'>
-    <TextAreaInvalid />
+<ComponentPreview name="text-area/invalid">
+  <TextAreaInvalid />
 </ComponentPreview>
 
 ## Props
 
-<Props component='TextArea' />
+<Props component="TextArea" />

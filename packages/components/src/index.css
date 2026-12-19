@@ -1,4 +1,4 @@
-@import '@ui-kit.ai/theme/style.css';
+@import "@ui-kit.ai/theme/style.css";
 
 /*
 ████████╗██╗  ██╗███████╗███╗   ███╗███████╗
@@ -10,8 +10,8 @@
 */
 
 @theme {
-    --height-ui-element: 2rem;
-    --default-transition-duration: 50ms;
+  --height-ui-element: 2rem;
+  --default-transition-duration: 50ms;
 }
 
 /*
@@ -24,62 +24,62 @@
 
 /* Scale up hit targets on high resolution mobile devices. */
 @media (min-resolution: 200dpi) {
-    :root {
-        font-size: 18px;
-    }
+  :root {
+    font-size: 18px;
+  }
 }
 
 :root {
-    @apply bg-base text-lo-contrast;
-    color-scheme: dark light;
+  @apply bg-base text-lo-contrast;
+  color-scheme: dark light;
 
-    scrollbar-color: var(--gray-400) transparent;
-    accent-color: var(--color-accent);
-    overscroll-behavior: none; /* Prevents scroll chaining */
+  scrollbar-color: var(--gray-400) transparent;
+  accent-color: var(--color-accent);
+  overscroll-behavior: none; /* Prevents scroll chaining */
 
-    font-size: 16px; /* Basis for REM units */
+  font-size: 16px; /* Basis for REM units */
 
-    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
-    -webkit-text-size-adjust: 100%; /* Prevents iOS from resizing text */
-    -webkit-tap-highlight-color: transparent; /* Prevents iOS from highlighting text on tap */
+  -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+  -webkit-text-size-adjust: 100%; /* Prevents iOS from resizing text */
+  -webkit-tap-highlight-color: transparent; /* Prevents iOS from highlighting text on tap */
 
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased; /* Smoother fonts on webkit browsers */
-    -moz-osx-font-smoothing: grayscale; /* Smoother fonts on Firefox */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased; /* Smoother fonts on webkit browsers */
+  -moz-osx-font-smoothing: grayscale; /* Smoother fonts on Firefox */
 }
 
 * {
-    outline-color: transparent; /* Prevents outline flicker on focus */
-    outline-width: 0;
+  outline-color: transparent; /* Prevents outline flicker on focus */
+  outline-width: 0;
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
 }
 
 p:not(:last-child) {
-    margin-bottom: calc(var(--spacing) * 4);
+  margin-bottom: calc(var(--spacing) * 4);
 }
 
 strong {
-    font-weight: 500;
-    color: var(--theme-default-text-hi-contrast);
+  font-weight: 500;
+  color: var(--theme-default-text-hi-contrast);
 }
 
 /* Global colors for highlighted text */
 ::selection {
-    background: var(--theme-default-bg-primary);
-    color: var(--theme-default-text-accent);
+  background: var(--theme-default-bg-primary);
+  color: var(--theme-default-text-accent);
 }
 
 textarea {
-    resize: vertical; /* user can resize vertically, but width is fixed */
+  resize: vertical; /* user can resize vertically, but width is fixed */
 }
 
 :focus,
 [data-focus] {
-    outline: 0;
+  outline: 0;
 }
 
 /*
@@ -88,27 +88,29 @@ and to any focus-within element that has a focus-visible child.
 An input inside one has no ring of its own. Also to code blocks,
 which browsers focus when they scroll.
 */
-[data-focus-visible]:not(:is([aria-autocomplete='list'], [role='menuitem'], [role='listitem'])),
+[data-focus-visible]:not(
+  :is([aria-autocomplete="list"], [role="menuitem"], [role="listitem"])
+),
 [data-focus-within]:has([data-focus-visible]),
 pre:focus-visible {
-    outline: 2px solid;
-    outline-color: var(--theme-default-bg-primary-hover);
-    outline-offset: 2px;
+  outline: 2px solid;
+  outline-color: var(--theme-default-bg-primary-hover);
+  outline-offset: 2px;
 }
 
 [data-focus-within] input[data-focus-visible] {
-    outline: 0;
+  outline: 0;
 }
 
 /* Hide the user agent default clear button on search inputs */
-[type='search']::-webkit-search-cancel-button,
-[type='search']::-webkit-search-decoration {
-    -webkit-appearance: none;
-    appearance: none;
+[type="search"]::-webkit-search-cancel-button,
+[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 /* Override cursor for all disabled elements */
 [disabled],
-[aria-disabled='true'] {
-    cursor: not-allowed;
+[aria-disabled="true"] {
+  cursor: not-allowed;
 }

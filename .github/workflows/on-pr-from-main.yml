@@ -7,84 +7,84 @@
 name: On PR from main
 
 on:
-    workflow_run:
-        workflows: [On PR, On PR labeled]
-        types: [completed]
-        # Accepting pushes to the branch, so never do it to main.
-        branches-ignore: [main, 'dependabot/**']
+  workflow_run:
+    workflows: [On PR, On PR labeled]
+    types: [completed]
+    # Accepting pushes to the branch, so never do it to main.
+    branches-ignore: [main, "dependabot/**"]
 
 permissions: {}
 
 # One run at a time for each pull request, so that no label is handled twice.
 concurrency:
-    group: on-pr-from-main-${{ github.event.workflow.name }}-${{ github.event.workflow_run.pull_requests[0].number || github.run_id }}
+  group: on-pr-from-main-${{ github.event.workflow.name }}-${{ github.event.workflow_run.pull_requests[0].number || github.run_id }}
 
 jobs:
-    visual-report:
-        name: Visual report
-        if: >-
-            github.event.workflow.name == 'On PR'
-            && github.event.workflow_run.conclusion != 'cancelled'
-            && github.event.workflow_run.head_repository.full_name == github.repository
-        uses: ./.github/workflows/_visual-report.yml
-        permissions:
-            actions: read
-            contents: read
-        secrets:
-            AUTOMATION_TOKEN: ${{ secrets.AUTOMATION_TOKEN }}
+  visual-report:
+    name: Visual report
+    if: >-
+      github.event.workflow.name == 'On PR'
+      && github.event.workflow_run.conclusion != 'cancelled'
+      && github.event.workflow_run.head_repository.full_name == github.repository
+    uses: ./.github/workflows/_visual-report.yml
+    permissions:
+      actions: read
+      contents: read
+    secrets:
+      AUTOMATION_TOKEN: ${{ secrets.AUTOMATION_TOKEN }}
 
-    # Read from GitHub, because on-pr-labeled.yml can't be trusted to say. Whatever a
-    # label starts removes it when done.
-    labels:
-        name: Read the labels
-        if: >-
-            github.event.workflow.name == 'On PR labeled'
-            && github.event.workflow_run.head_repository.full_name == github.repository
-        runs-on: ubuntu-latest
-        timeout-minutes: 5
-        permissions:
-            pull-requests: read
-        outputs:
-            names: ${{ steps.read.outputs.names }}
-        steps:
-            - name: Read the labels
-              id: read
-              env:
-                  GH_REPO: ${{ github.repository }}
-                  GH_TOKEN: ${{ github.token }}
-                  PR: ${{ github.event.workflow_run.pull_requests[0].number }}
-              run: |
-                  names=$(gh pr view "$PR" --json labels --jq '[.labels[].name]')
-                  echo "names=$names" >> "$GITHUB_OUTPUT"
+  # Read from GitHub, because on-pr-labeled.yml can't be trusted to say. Whatever a
+  # label starts removes it when done.
+  labels:
+    name: Read the labels
+    if: >-
+      github.event.workflow.name == 'On PR labeled'
+      && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    outputs:
+      names: ${{ steps.read.outputs.names }}
+    steps:
+      - name: Read the labels
+        id: read
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.workflow_run.pull_requests[0].number }}
+        run: |
+          names=$(gh pr view "$PR" --json labels --jq '[.labels[].name]')
+          echo "names=$names" >> "$GITHUB_OUTPUT"
 
-    visual-accept:
-        name: Visual accept
-        needs: labels
-        if: contains(fromJSON(needs.labels.outputs.names), 'visual-regression:accept')
-        uses: ./.github/workflows/_visual-accept.yml
-        permissions:
-            actions: read
-            contents: read
-            pull-requests: read
-        secrets:
-            AUTOMATION_TOKEN: ${{ secrets.AUTOMATION_TOKEN }}
+  visual-accept:
+    name: Visual accept
+    needs: labels
+    if: contains(fromJSON(needs.labels.outputs.names), 'visual-regression:accept')
+    uses: ./.github/workflows/_visual-accept.yml
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    secrets:
+      AUTOMATION_TOKEN: ${{ secrets.AUTOMATION_TOKEN }}
 
-    # These runs belong to main, so the pull request doesn't show when one fails.
-    report-failure:
-        name: Report a failure
-        needs: [visual-report, labels, visual-accept]
-        if: failure()
-        runs-on: ubuntu-latest
-        timeout-minutes: 5
-        permissions:
-            pull-requests: write
-        steps:
-            - name: Comment on the pull request
-              env:
-                  GH_REPO: ${{ github.repository }}
-                  GH_TOKEN: ${{ github.token }}
-                  PR: ${{ github.event.workflow_run.pull_requests[0].number }}
-                  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-              run: |
-                  gh pr comment "$PR" --body "On PR from main failed, and [its run]($RUN_URL) says why. \
-                  If you added a label, add it again once that's fixed."
+  # These runs belong to main, so the pull request doesn't show when one fails.
+  report-failure:
+    name: Report a failure
+    needs: [visual-report, labels, visual-accept]
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Comment on the pull request
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.workflow_run.pull_requests[0].number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh pr comment "$PR" --body "On PR from main failed, and [its run]($RUN_URL) says why. \
+          If you added a label, add it again once that's fixed."

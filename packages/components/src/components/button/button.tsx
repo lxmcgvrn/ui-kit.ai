@@ -1,25 +1,25 @@
-'use client'
+"use client";
 
-import type { ForwardedRef } from 'react'
+import type { ForwardedRef } from "react";
 import type {
-    ButtonProps as RACButtonProps,
-    LinkProps as RACLinkProps,
-} from 'react-aria-components'
+  ButtonProps as RACButtonProps,
+  LinkProps as RACLinkProps,
+} from "react-aria-components";
 
-import { Button as RACButton, Link as RACLink } from 'react-aria-components'
-import { tv } from 'tailwind-variants'
+import { Button as RACButton, Link as RACLink } from "react-aria-components";
+import { tv } from "tailwind-variants";
 
-import type { Intent } from '../../types/intent'
+import type { Intent } from "../../types/intent";
 
-import { mergeClassName } from '../../lib/merge-class-name'
-import { renderSlot, type SlotNode } from '../../types/slotted-node'
-import { Loader } from '../loader/loader'
+import { mergeClassName } from "../../lib/merge-class-name";
+import { renderSlot, type SlotNode } from "../../types/slotted-node";
+import { Loader } from "../loader/loader";
 
 export interface ButtonProps extends ButtonCommonProps, RACButtonProps {
-    /**
-     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
-     */
-    ref?: ForwardedRef<HTMLButtonElement>
+  /**
+   * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+   */
+  ref?: ForwardedRef<HTMLButtonElement>;
 }
 
 /**
@@ -28,196 +28,193 @@ export interface ButtonProps extends ButtonCommonProps, RACButtonProps {
  * @see https://react-aria.adobe.com/Button
  */
 export function Button({
-    intent,
-    isIcon = false,
-    isPending,
-    ref,
-    slotLeft,
-    slotRight,
-    variant = 'primary',
-    ...props
+  intent,
+  isIcon = false,
+  isPending,
+  ref,
+  slotLeft,
+  slotRight,
+  variant = "primary",
+  ...props
 }: ButtonProps) {
-    return (
-        <RACButton
-            {...props}
-            className={mergeClassName(
-                [
-                    buttonStyle({
-                        isIcon,
-                        variant,
-                    }),
-                    intent,
-                ],
-                props.className
-            )}
-            isPending={isPending}
-            ref={ref}
-        >
-            {(renderProps) => (
-                <ButtonLoadingState isPending={isPending}>
-                    {renderSlot(slotLeft, {
-                        'data-slot': 'slot-left',
-                    })}
+  return (
+    <RACButton
+      {...props}
+      className={mergeClassName(
+        [
+          buttonStyle({
+            isIcon,
+            variant,
+          }),
+          intent,
+        ],
+        props.className,
+      )}
+      isPending={isPending}
+      ref={ref}
+    >
+      {(renderProps) => (
+        <ButtonLoadingState isPending={isPending}>
+          {renderSlot(slotLeft, {
+            "data-slot": "slot-left",
+          })}
 
-                    {typeof props.children === 'function'
-                        ? props.children(renderProps)
-                        : props.children}
+          {typeof props.children === "function"
+            ? props.children(renderProps)
+            : props.children}
 
-                    {renderSlot(slotRight, {
-                        'data-slot': 'slot-right',
-                    })}
-                </ButtonLoadingState>
-            )}
-        </RACButton>
-    )
+          {renderSlot(slotRight, {
+            "data-slot": "slot-right",
+          })}
+        </ButtonLoadingState>
+      )}
+    </RACButton>
+  );
 }
-Button.displayName = 'Button'
+Button.displayName = "Button";
 
 interface ButtonCommonProps {
-    /**
-     * The [intent](https://ui-kit.ai/docs/getting-started/theme#intent-api) to express, which restyles the element in its semantic color.
-     */
-    intent?: Intent
-    /**
-     * Whether the button is a square that holds only an icon. Give it an `aria-label`, as it has no
-     * text to name it.
-     */
-    isIcon?: boolean
-    /**
-     * A decorative element, such as an icon, before the content, with less padding on that side.
-     */
-    slotLeft?: SlotNode
-    /**
-     * A decorative element, such as an icon, after the content, with less padding on that side.
-     */
-    slotRight?: SlotNode
-    /**
-     * How prominent the button is: `primary` for a page's main action, `secondary` for others, such
-     * as Cancel, and `tertiary` for the least important, such as Learn more.
-     */
-    variant?: 'primary' | 'secondary' | 'tertiary'
+  /**
+   * The [intent](https://ui-kit.ai/docs/getting-started/theme#intent-api) to express, which restyles the element in its semantic color.
+   */
+  intent?: Intent;
+  /**
+   * Whether the button is a square that holds only an icon. Give it an `aria-label`, as it has no
+   * text to name it.
+   */
+  isIcon?: boolean;
+  /**
+   * A decorative element, such as an icon, before the content, with less padding on that side.
+   */
+  slotLeft?: SlotNode;
+  /**
+   * A decorative element, such as an icon, after the content, with less padding on that side.
+   */
+  slotRight?: SlotNode;
+  /**
+   * How prominent the button is: `primary` for a page's main action, `secondary` for others, such
+   * as Cancel, and `tertiary` for the least important, such as Learn more.
+   */
+  variant?: "primary" | "secondary" | "tertiary";
 }
 
 const buttonStyle = tv({
-    base: [
-        'rounded-sm',
-        'border',
-        'inline-flex shrink-0 items-center justify-center gap-1.5',
-        'h-ui-element',
-        'text-center text-sm font-medium',
-        'cursor-pointer',
-        'transition-colors',
-        'px-4 py-2',
-        'has-data-[slot=slot-left]:pl-3',
-        'has-data-[slot=slot-right]:pr-3',
-        '[&_svg]:size-3 [&_svg]:shrink-0',
-        'disabled:cursor-not-allowed',
-        'disabled:opacity-50',
-    ],
-    defaultVariants: {
-        variant: 'primary',
+  base: [
+    "rounded-sm",
+    "border",
+    "inline-flex shrink-0 items-center justify-center gap-1.5",
+    "h-ui-element",
+    "text-center text-sm font-medium",
+    "cursor-pointer",
+    "transition-colors",
+    "px-4 py-2",
+    "has-data-[slot=slot-left]:pl-3",
+    "has-data-[slot=slot-right]:pr-3",
+    "[&_svg]:size-3 [&_svg]:shrink-0",
+    "disabled:cursor-not-allowed",
+    "disabled:opacity-50",
+  ],
+  defaultVariants: {
+    variant: "primary",
+  },
+  variants: {
+    isIcon: {
+      true: "aspect-square w-(--height-ui-element) px-2 [&_svg]:mx-auto",
     },
-    variants: {
-        isIcon: {
-            true: 'aspect-square w-(--height-ui-element) px-2 [&_svg]:mx-auto',
-        },
-        variant: {
-            primary: [
-                'text-accent',
-                'shadow-xs',
-                'border-field bg-primary',
-                'hover:bg-primary-hover',
-                'pressed:bg-primary',
-            ],
-            secondary: [
-                'shadow-xs',
-                'border-field text-lo-contrast bg-transparent',
-                'hover:bg-tint',
-                'pressed:bg-tint',
-            ],
-            tertiary: [
-                'text-lo-contrast border-transparent bg-transparent',
-                'hover:bg-tint',
-                'pressed:bg-tint',
-            ],
-        },
+    variant: {
+      primary: [
+        "text-accent",
+        "shadow-xs",
+        "border-field bg-primary",
+        "hover:bg-primary-hover",
+        "pressed:bg-primary",
+      ],
+      secondary: [
+        "shadow-xs",
+        "border-field text-lo-contrast bg-transparent",
+        "hover:bg-tint",
+        "pressed:bg-tint",
+      ],
+      tertiary: [
+        "text-lo-contrast border-transparent bg-transparent",
+        "hover:bg-tint",
+        "pressed:bg-tint",
+      ],
     },
-})
+  },
+});
 
 const ButtonLoadingState = ({
-    children,
-    isPending,
+  children,
+  isPending,
 }: {
-    children: React.ReactNode
-    isPending?: boolean
+  children: React.ReactNode;
+  isPending?: boolean;
 }) =>
-    isPending === true ? (
-        <div className='relative'>
-            <div
-                aria-hidden
-                className='opacity-0'
-            >
-                {children}
-            </div>
-            <div className='absolute inset-0 flex items-center justify-center'>
-                <Loader className='size-4!' />
-            </div>
-        </div>
-    ) : (
-        children
-    )
-ButtonLoadingState.displayName = 'ButtonLoadingState'
+  isPending === true ? (
+    <div className="relative">
+      <div aria-hidden className="opacity-0">
+        {children}
+      </div>
+      <div className="absolute inset-0 flex items-center justify-center">
+        <Loader className="size-4!" />
+      </div>
+    </div>
+  ) : (
+    children
+  );
+ButtonLoadingState.displayName = "ButtonLoadingState";
 
 export interface LinkButtonProps extends ButtonCommonProps, RACLinkProps {
-    /**
-     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
-     */
-    ref?: ForwardedRef<HTMLAnchorElement>
+  /**
+   * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+   */
+  ref?: ForwardedRef<HTMLAnchorElement>;
 }
 
 /**
  * {@linkcode LinkButton} is a link that looks like a {@linkcode Button}.
  */
 export const LinkButton = ({
-    intent,
-    isIcon,
-    ref,
-    slotLeft,
-    slotRight,
-    variant,
-    ...props
+  intent,
+  isIcon,
+  ref,
+  slotLeft,
+  slotRight,
+  variant,
+  ...props
 }: LinkButtonProps) => {
-    return (
-        <RACLink
-            {...props}
-            className={mergeClassName(
-                [
-                    buttonStyle({
-                        isIcon,
-                        variant,
-                    }),
-                    intent,
-                ],
-                props.className
-            )}
-            ref={ref}
-        >
-            {(renderProps) => (
-                <>
-                    {renderSlot(slotLeft, {
-                        'data-slot': 'slot-left',
-                    })}
+  return (
+    <RACLink
+      {...props}
+      className={mergeClassName(
+        [
+          buttonStyle({
+            isIcon,
+            variant,
+          }),
+          intent,
+        ],
+        props.className,
+      )}
+      ref={ref}
+    >
+      {(renderProps) => (
+        <>
+          {renderSlot(slotLeft, {
+            "data-slot": "slot-left",
+          })}
 
-                    {typeof props.children === 'function'
-                        ? props.children(renderProps)
-                        : props.children}
+          {typeof props.children === "function"
+            ? props.children(renderProps)
+            : props.children}
 
-                    {renderSlot(slotRight, {
-                        'data-slot': 'slot-right',
-                    })}
-                </>
-            )}
-        </RACLink>
-    )
-}
-LinkButton.displayName = 'LinkButton'
+          {renderSlot(slotRight, {
+            "data-slot": "slot-right",
+          })}
+        </>
+      )}
+    </RACLink>
+  );
+};
+LinkButton.displayName = "LinkButton";

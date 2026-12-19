@@ -1,98 +1,107 @@
 {
-    "$schema": "https://turbo.build/schema.json",
-    "globalDependencies": [
-        ".prettierrc",
-        ".tsconfig.base.json",
-        "eslint.config.mjs",
-        "tooling/eslint-rules/src/*.mjs",
-        "vitest.config.mjs"
-    ],
-    "tasks": {
-        "//#check:eslint-root": {
-            "inputs": ["*.mjs", ".github/**"],
-            "outputLogs": "new-only"
-        },
-        "//#check:prettier": {
-            "cache": false,
-            "outputLogs": "new-only"
-        },
-        "//#check:vitest": {
-            "cache": false,
-            "dependsOn": ["@ui-kit.ai/theme#gen"],
-            "outputLogs": "new-only"
-        },
-        "//#fix:prettier": {
-            "cache": false,
-            "outputLogs": "new-only"
-        },
-        "@ui-kit.ai/theme#gen": {
-            "outputLogs": "new-only",
-            "outputs": ["src/style.css"]
-        },
-        "build": {
-            "dependsOn": ["gen"],
-            "inputs": [
-                "$TURBO_DEFAULT$",
-                "!**/*.test.*",
-                "!**/__snapshots__/**",
-                "!**/__screenshots__/**"
-            ],
-            "outputLogs": "new-only",
-            "outputs": ["dist/**", ".next/**", "!.next/cache/**", "!.next/dev/**", "out/**"]
-        },
-        "check": {
-            "dependsOn": [
-                "build",
-                "//#check:eslint-root",
-                "//#check:prettier",
-                "check:eslint",
-                "check:site",
-                "check:tsc",
-                "//#check:vitest"
-            ],
-            "outputLogs": "new-only"
-        },
-        "check:site": {
-            "dependsOn": ["build"],
-            "outputLogs": "new-only"
-        },
-        "check:eslint": {
-            "dependsOn": ["^check:eslint"],
-            "outputLogs": "new-only"
-        },
-        "check:tsc": {
-            "dependsOn": ["^check:tsc", "^gen"],
-            "outputLogs": "new-only"
-        },
-        "check:visual": {
-            "dependsOn": ["^gen"],
-            "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/.github/workflows/_visual-regression.yml"],
-            "outputLogs": "new-only",
-            "passThroughEnv": ["PLAYWRIGHT_BROWSERS_PATH"]
-        },
-        "dev": {
-            "cache": false,
-            "dependsOn": ["^gen"],
-            "outputLogs": "new-only",
-            "persistent": true
-        },
-        "fix": {
-            "dependsOn": ["//#fix:prettier", "fix:eslint"],
-            "outputLogs": "new-only"
-        },
-        "fix:eslint": {
-            "dependsOn": ["^fix:eslint"],
-            "outputLogs": "new-only"
-        },
-        "gen": {
-            "dependsOn": ["^gen"],
-            "inputs": [
-                "$TURBO_DEFAULT$",
-                "!**/*.test.*",
-                "!**/__snapshots__/**",
-                "!**/__screenshots__/**"
-            ],
-            "outputLogs": "new-only"
-        }
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": [
+    ".prettierrc",
+    ".tsconfig.base.json",
+    "eslint.config.mjs",
+    "tooling/eslint-rules/src/*.mjs",
+    "vitest.config.mjs"
+  ],
+  "tasks": {
+    "//#check:eslint-root": {
+      "inputs": ["*.mjs", ".github/**"],
+      "outputLogs": "new-only"
+    },
+    "//#check:prettier": {
+      "cache": false,
+      "outputLogs": "new-only"
+    },
+    "//#check:vitest": {
+      "cache": false,
+      "dependsOn": ["@ui-kit.ai/theme#gen"],
+      "outputLogs": "new-only"
+    },
+    "//#fix:prettier": {
+      "cache": false,
+      "outputLogs": "new-only"
+    },
+    "@ui-kit.ai/theme#gen": {
+      "outputLogs": "new-only",
+      "outputs": ["src/style.css"]
+    },
+    "build": {
+      "dependsOn": ["gen"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!**/*.test.*",
+        "!**/__snapshots__/**",
+        "!**/__screenshots__/**"
+      ],
+      "outputLogs": "new-only",
+      "outputs": [
+        "dist/**",
+        ".next/**",
+        "!.next/cache/**",
+        "!.next/dev/**",
+        "out/**"
+      ]
+    },
+    "check": {
+      "dependsOn": [
+        "build",
+        "//#check:eslint-root",
+        "//#check:prettier",
+        "check:eslint",
+        "check:site",
+        "check:tsc",
+        "//#check:vitest"
+      ],
+      "outputLogs": "new-only"
+    },
+    "check:site": {
+      "dependsOn": ["build"],
+      "outputLogs": "new-only"
+    },
+    "check:eslint": {
+      "dependsOn": ["^check:eslint"],
+      "outputLogs": "new-only"
+    },
+    "check:tsc": {
+      "dependsOn": ["^check:tsc", "^gen"],
+      "outputLogs": "new-only"
+    },
+    "check:visual": {
+      "dependsOn": ["^gen"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/.github/workflows/_visual-regression.yml"
+      ],
+      "outputLogs": "new-only",
+      "passThroughEnv": ["PLAYWRIGHT_BROWSERS_PATH"]
+    },
+    "dev": {
+      "cache": false,
+      "dependsOn": ["^gen"],
+      "outputLogs": "new-only",
+      "persistent": true
+    },
+    "fix": {
+      "dependsOn": ["//#fix:prettier", "fix:eslint"],
+      "outputLogs": "new-only"
+    },
+    "fix:eslint": {
+      "dependsOn": ["^fix:eslint"],
+      "outputLogs": "new-only"
+    },
+    "gen": {
+      "dependsOn": ["^gen"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!**/*.test.*",
+        "!**/__snapshots__/**",
+        "!**/__screenshots__/**"
+      ],
+      "outputLogs": "new-only"
     }
+  }
 }

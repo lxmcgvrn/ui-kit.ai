@@ -1,160 +1,170 @@
-'use client'
+"use client";
 
-import type { CheckboxProps as RACCheckboxProps } from 'react-aria-components'
+import type { CheckboxProps as RACCheckboxProps } from "react-aria-components";
 
-import { LucideCheck, LucideMinus } from 'lucide-react'
-import React from 'react'
-import { composeRenderProps, Checkbox as RACCheckbox } from 'react-aria-components'
-import { tv } from 'tailwind-variants'
+import { LucideCheck, LucideMinus } from "lucide-react";
+import React from "react";
+import {
+  composeRenderProps,
+  Checkbox as RACCheckbox,
+} from "react-aria-components";
+import { tv } from "tailwind-variants";
 
-import type { CheckboxGroup } from '../checkbox-group/checkbox-group'
+import type { CheckboxGroup } from "../checkbox-group/checkbox-group";
 
-import { Description } from '../description/description'
-import { Label } from '../label/label'
+import { Description } from "../description/description";
+import { Label } from "../label/label";
 
 // A union, as only a checkbox with a label can place its text.
-export type CheckboxProps = LabelledCheckboxProps | UnlabelledCheckboxProps
+export type CheckboxProps = LabelledCheckboxProps | UnlabelledCheckboxProps;
 
 /**
  * {@linkcode Checkbox} lets a user turn a single option on or off, on its own or as one of a {@linkcode CheckboxGroup}.
  *
  * @see https://react-aria.adobe.com/Checkbox
  */
-export function Checkbox({ description, label, textPosition = 'right', ...props }: CheckboxProps) {
-    return (
-        // eslint-disable-next-line @typescript-eslint/no-deprecated -- its replacement changes our API: see #476
-        <RACCheckbox
-            {...props}
-            className={composeRenderProps(props.className, (className, renderProps) =>
-                checkboxContainerStyles({
-                    ...renderProps,
-                    className,
-                })
-            )}
-        >
-            {(renderProps) => (
-                <>
-                    {textPosition === 'left' && label != null ? (
-                        <CheckboxLabel
-                            description={description}
-                            label={label}
-                        />
-                    ) : null}
+export function Checkbox({
+  description,
+  label,
+  textPosition = "right",
+  ...props
+}: CheckboxProps) {
+  return (
+    // eslint-disable-next-line @typescript-eslint/no-deprecated -- its replacement changes our API: see #476
+    <RACCheckbox
+      {...props}
+      className={composeRenderProps(props.className, (className, renderProps) =>
+        checkboxContainerStyles({
+          ...renderProps,
+          className,
+        }),
+      )}
+    >
+      {(renderProps) => (
+        <>
+          {textPosition === "left" && label != null ? (
+            <CheckboxLabel description={description} label={label} />
+          ) : null}
 
-                    <div className={boxStyles()}>
-                        {renderProps.isIndeterminate ? (
-                            <LucideMinus
-                                aria-hidden
-                                className={iconStyles()}
-                            />
-                        ) : (
-                            <LucideCheck
-                                aria-hidden
-                                className={iconStyles()}
-                            />
-                        )}
-                    </div>
-
-                    {textPosition === 'right' && label != null ? (
-                        <CheckboxLabel
-                            description={description}
-                            label={label}
-                        />
-                    ) : null}
-                </>
+          <div className={boxStyles()}>
+            {renderProps.isIndeterminate ? (
+              <LucideMinus aria-hidden className={iconStyles()} />
+            ) : (
+              <LucideCheck aria-hidden className={iconStyles()} />
             )}
-        </RACCheckbox>
-    )
+          </div>
+
+          {textPosition === "right" && label != null ? (
+            <CheckboxLabel description={description} label={label} />
+          ) : null}
+        </>
+      )}
+    </RACCheckbox>
+  );
 }
-Checkbox.displayName = 'Checkbox'
+Checkbox.displayName = "Checkbox";
 
-export interface LabelledCheckboxProps extends Omit<RACCheckboxProps, 'children'> {
-    /**
-     * More detail, shown below the label.
-     */
-    description?: string
-    /**
-     * The text shown next to the checkbox.
-     */
-    label: string
-    /**
-     * Which side of the checkbox the label is on.
-     */
-    textPosition?: 'left' | 'right'
+export interface LabelledCheckboxProps extends Omit<
+  RACCheckboxProps,
+  "children"
+> {
+  /**
+   * More detail, shown below the label.
+   */
+  description?: string;
+  /**
+   * The text shown next to the checkbox.
+   */
+  label: string;
+  /**
+   * Which side of the checkbox the label is on.
+   */
+  textPosition?: "left" | "right";
 }
 
-export interface UnlabelledCheckboxProps extends Omit<RACCheckboxProps, 'children'> {
-    /**
-     * More detail, shown below the label.
-     */
-    description?: never
-    /**
-     * The text shown next to the checkbox.
-     */
-    label?: never
-    /**
-     * Which side of the checkbox the label is on.
-     */
-    textPosition?: never
+export interface UnlabelledCheckboxProps extends Omit<
+  RACCheckboxProps,
+  "children"
+> {
+  /**
+   * More detail, shown below the label.
+   */
+  description?: never;
+  /**
+   * The text shown next to the checkbox.
+   */
+  label?: never;
+  /**
+   * Which side of the checkbox the label is on.
+   */
+  textPosition?: never;
 }
 
 const checkboxContainerStyles = tv({
-    base: [
-        'flex gap-3',
-        'items-center',
-        '-mx-1 px-1',
-        'rounded-sm transition',
-        'group',
-        'in-[[role=group]]:mb-1',
-        'in-[[role=group]]:last-of-type:mb-2',
-        'hover:cursor-pointer disabled:cursor-not-allowed',
-        'invalid:error',
-    ],
-})
+  base: [
+    "flex gap-3",
+    "items-center",
+    "-mx-1 px-1",
+    "rounded-sm transition",
+    "group",
+    "in-[[role=group]]:mb-1",
+    "in-[[role=group]]:last-of-type:mb-2",
+    "hover:cursor-pointer disabled:cursor-not-allowed",
+    "invalid:error",
+  ],
+});
 
-function CheckboxLabel({ description, label }: { description?: string; label: string }) {
-    return (
-        <div>
-            <Label className='text-hi-contrast mb-0 flex items-center gap-1'>{label}</Label>
-            {description != null ? (
-                <Description className='mt-0!'>{description}</Description>
-            ) : null}
-        </div>
-    )
+function CheckboxLabel({
+  description,
+  label,
+}: {
+  description?: string;
+  label: string;
+}) {
+  return (
+    <div>
+      <Label className="text-hi-contrast mb-0 flex items-center gap-1">
+        {label}
+      </Label>
+      {description != null ? (
+        <Description className="mt-0!">{description}</Description>
+      ) : null}
+    </div>
+  );
 }
-CheckboxLabel.displayName = 'CheckboxLabel'
+CheckboxLabel.displayName = "CheckboxLabel";
 
 const boxStyles = tv({
-    base: [
-        'bg-base',
-        'border-field border',
-        'size-4',
-        'transition-colors',
-        'flex shrink-0 items-center justify-center',
-        'rounded-sm',
-        // disabled
-        'group-disabled:opacity-50',
-        // hover
-        'group-hover:bg-tint',
-        'group-hover:border-field-hover',
-        // selected
-        'group-selected:bg-primary',
-        'group-selected:group-hover:bg-primary',
-        // indeterminate
-        'group-indeterminate:bg-primary',
-        'group-indeterminate:group-hover:bg-primary',
-    ],
-})
+  base: [
+    "bg-base",
+    "border-field border",
+    "size-4",
+    "transition-colors",
+    "flex shrink-0 items-center justify-center",
+    "rounded-sm",
+    // disabled
+    "group-disabled:opacity-50",
+    // hover
+    "group-hover:bg-tint",
+    "group-hover:border-field-hover",
+    // selected
+    "group-selected:bg-primary",
+    "group-selected:group-hover:bg-primary",
+    // indeterminate
+    "group-indeterminate:bg-primary",
+    "group-indeterminate:group-hover:bg-primary",
+  ],
+});
 
 const iconStyles = tv({
-    base: [
-        'size-3',
-        'transition-colors',
-        'stroke-transparent',
-        // hover
-        'group-hover:stroke-(--theme-default-text-lo-contrast)',
-        'group-hover/row:stroke-(--theme-default-text-lo-contrast)',
-        'group-selected:stroke-(--theme-default-text-accent)',
-        'group-indeterminate:stroke-(--theme-default-text-accent)',
-    ],
-})
+  base: [
+    "size-3",
+    "transition-colors",
+    "stroke-transparent",
+    // hover
+    "group-hover:stroke-(--theme-default-text-lo-contrast)",
+    "group-hover/row:stroke-(--theme-default-text-lo-contrast)",
+    "group-selected:stroke-(--theme-default-text-accent)",
+    "group-indeterminate:stroke-(--theme-default-text-accent)",
+  ],
+});

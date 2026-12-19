@@ -1,41 +1,47 @@
 /* eslint-disable perfectionist/sort-objects */
-import type { Hsl } from 'culori'
+import type { Hsl } from "culori";
 
-import { converter } from 'culori'
+import { converter } from "culori";
 
-import type { ColorPaletteInput } from './types'
+import type { ColorPaletteInput } from "./types";
 
-import { generateThemeVars } from './css-vars'
-import { generatePalette } from './generate-palette'
-import { PRESETS } from './presets'
-import { genIntentUtils } from './tw-utils/intent'
+import { generateThemeVars } from "./css-vars";
+import { generatePalette } from "./generate-palette";
+import { PRESETS } from "./presets";
+import { genIntentUtils } from "./tw-utils/intent";
 
-export const DEFAULT_COLOR_PALETTE_INPUT = PRESETS.professional
+export const DEFAULT_COLOR_PALETTE_INPUT = PRESETS.professional;
 
 export class ColorPalette {
-    public accentHsl: Hsl
-    public errorHsl: Hsl
-    public successHsl: Hsl
-    public warningHsl: Hsl
-    private readonly vendorToHsl = converter('hsl')
+  public accentHsl: Hsl;
+  public errorHsl: Hsl;
+  public successHsl: Hsl;
+  public warningHsl: Hsl;
+  private readonly vendorToHsl = converter("hsl");
 
-    constructor({ accent, error, success, warning }: ColorPaletteInput) {
-        this.accentHsl = this._clrHexToHsl(accent)
-        this.successHsl = this._clrHexToHsl(success)
-        this.warningHsl = this._clrHexToHsl(warning)
-        this.errorHsl = this._clrHexToHsl(error)
-    }
+  constructor({ accent, error, success, warning }: ColorPaletteInput) {
+    this.accentHsl = this._clrHexToHsl(accent);
+    this.successHsl = this._clrHexToHsl(success);
+    this.warningHsl = this._clrHexToHsl(warning);
+    this.errorHsl = this._clrHexToHsl(error);
+  }
 
-    public css({ overrideTwColors, selector }: { overrideTwColors: boolean; selector: string }) {
-        return `
+  public css({
+    overrideTwColors,
+    selector,
+  }: {
+    overrideTwColors: boolean;
+    selector: string;
+  }) {
+    return `
 ${selector} {
-    ${overrideTwColors ? `--color-*: initial; /* override/reset tailwind colors */` : ''}
+    ${overrideTwColors ? `--color-*: initial; /* override/reset tailwind colors */` : ""}
 ${generateThemeVars({
-    default: generatePalette(this.accentHsl, { shouldUseVibrantShades: false }),
-    info: generatePalette(this.accentHsl, { shouldUseVibrantShades: true }),
-    error: generatePalette(this.errorHsl, { shouldUseVibrantShades: true }),
-    success: generatePalette(this.successHsl, { shouldUseVibrantShades: true }),
-    warning: generatePalette(this.warningHsl, { shouldUseVibrantShades: true }),
+  default: generatePalette(this.accentHsl, { shouldUseVibrantShades: false }),
+  info: generatePalette(this.accentHsl, { shouldUseVibrantShades: true }),
+  error: generatePalette(this.errorHsl, { shouldUseVibrantShades: true }),
+  success: generatePalette(this.successHsl, { shouldUseVibrantShades: true }),
+  warning: generatePalette(this.warningHsl, { shouldUseVibrantShades: true }),
 })}
 }
 @utility bg-* {
@@ -52,14 +58,14 @@ ${generateThemeVars({
 }
 
 ${genIntentUtils()}
-`
-    }
+`;
+  }
 
-    private _clrHexToHsl(hex: string): Hsl {
-        const hslRepr = this.vendorToHsl(hex)
-        if (hslRepr == null) {
-            throw new Error(`Invalid hex color: ${hex}`)
-        }
-        return hslRepr
+  private _clrHexToHsl(hex: string): Hsl {
+    const hslRepr = this.vendorToHsl(hex);
+    if (hslRepr == null) {
+      throw new Error(`Invalid hex color: ${hex}`);
     }
+    return hslRepr;
+  }
 }

@@ -1,42 +1,39 @@
-import MenuDefault from '@ui-kit.ai/components/menu/examples/default'
-import MenuDisabledKeys from '@ui-kit.ai/components/menu/examples/disabled-keys'
-import MenuWithSections from '@ui-kit.ai/components/menu/examples/with-sections'
+import MenuDefault from "@ui-kit.ai/components/menu/examples/default";
+import MenuDisabledKeys from "@ui-kit.ai/components/menu/examples/disabled-keys";
+import MenuWithSections from "@ui-kit.ai/components/menu/examples/with-sections";
 
-import { getComponentMetadata } from '../../../../lib/pages'
+import { getComponentMetadata } from "../../../../lib/pages";
 
-export const generateMetadata = () => getComponentMetadata('menu')
+export const generateMetadata = () => getComponentMetadata("menu");
 
-<ComponentHeader name='menu' />
+<ComponentHeader name="menu" />
 
-<ComponentPreview
-    className='mb-8'
-    name='menu/default'
->
-    <MenuDefault />
+<ComponentPreview className="mb-8" name="menu/default">
+  <MenuDefault />
 </ComponentPreview>
 
 ## Examples
 
 ### Disabled keys
 
-<ComponentPreview name='menu/disabled-keys'>
-    <MenuDisabledKeys />
+<ComponentPreview name="menu/disabled-keys">
+  <MenuDisabledKeys />
 </ComponentPreview>
 
 ### Sections
 
-<ComponentPreview name='menu/with-sections'>
-    <MenuWithSections />
+<ComponentPreview name="menu/with-sections">
+  <MenuWithSections />
 </ComponentPreview>
 
 ## Props
 
-<Props component='Menu' />
+<Props component="Menu" />
 
 ### MenuDecorativeSection
 
-<Props component='MenuDecorativeSection' />
+<Props component="MenuDecorativeSection" />
 
 ### MenuTrigger
 
-<Props component='MenuTrigger' />
+<Props component="MenuTrigger" />

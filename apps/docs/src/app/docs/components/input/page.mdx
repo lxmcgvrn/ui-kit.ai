@@ -1,48 +1,45 @@
-import InputBorderless from '@ui-kit.ai/components/input/examples/borderless'
-import InputDefault from '@ui-kit.ai/components/input/examples/default'
-import InputDisabled from '@ui-kit.ai/components/input/examples/disabled'
-import InputIcon from '@ui-kit.ai/components/input/examples/icon'
-import InputInvalid from '@ui-kit.ai/components/input/examples/invalid'
+import InputBorderless from "@ui-kit.ai/components/input/examples/borderless";
+import InputDefault from "@ui-kit.ai/components/input/examples/default";
+import InputDisabled from "@ui-kit.ai/components/input/examples/disabled";
+import InputIcon from "@ui-kit.ai/components/input/examples/icon";
+import InputInvalid from "@ui-kit.ai/components/input/examples/invalid";
 
-import { getComponentMetadata } from '../../../../lib/pages'
+import { getComponentMetadata } from "../../../../lib/pages";
 
-export const generateMetadata = () => getComponentMetadata('input')
+export const generateMetadata = () => getComponentMetadata("input");
 
-<ComponentHeader name='input' />
+<ComponentHeader name="input" />
 
-<ComponentPreview
-    className='mb-8'
-    name='input/default'
->
-    <InputDefault />
+<ComponentPreview className="mb-8" name="input/default">
+  <InputDefault />
 </ComponentPreview>
 
 ## Examples
 
 ### Borderless
 
-<ComponentPreview name='input/borderless'>
-    <InputBorderless />
+<ComponentPreview name="input/borderless">
+  <InputBorderless />
 </ComponentPreview>
 
 ### Disabled
 
-<ComponentPreview name='input/disabled'>
-    <InputDisabled />
+<ComponentPreview name="input/disabled">
+  <InputDisabled />
 </ComponentPreview>
 
 ### With Icon
 
-<ComponentPreview name='input/icon'>
-    <InputIcon />
+<ComponentPreview name="input/icon">
+  <InputIcon />
 </ComponentPreview>
 
 ### Invalid
 
-<ComponentPreview name='input/invalid'>
-    <InputInvalid />
+<ComponentPreview name="input/invalid">
+  <InputInvalid />
 </ComponentPreview>
 
 ## Props
 
-<Props component='Input' />
+<Props component="Input" />

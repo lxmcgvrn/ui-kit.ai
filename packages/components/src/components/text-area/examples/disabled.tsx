@@ -1,10 +1,5 @@
-import { TextArea } from '@ui-kit.ai/components'
+import { TextArea } from "@ui-kit.ai/components";
 
 export default function TextAreaDisabled() {
-    return (
-        <TextArea
-            disabled
-            placeholder='Add a comment'
-        />
-    )
+  return <TextArea disabled placeholder="Add a comment" />;
 }

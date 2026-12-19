@@ -1,34 +1,31 @@
-import LoaderCustomColor from '@ui-kit.ai/components/loader/examples/custom-color'
-import LoaderCustomSize from '@ui-kit.ai/components/loader/examples/custom-size'
-import LoaderDefault from '@ui-kit.ai/components/loader/examples/default'
+import LoaderCustomColor from "@ui-kit.ai/components/loader/examples/custom-color";
+import LoaderCustomSize from "@ui-kit.ai/components/loader/examples/custom-size";
+import LoaderDefault from "@ui-kit.ai/components/loader/examples/default";
 
-import { getComponentMetadata } from '../../../../lib/pages'
+import { getComponentMetadata } from "../../../../lib/pages";
 
-export const generateMetadata = () => getComponentMetadata('loader')
+export const generateMetadata = () => getComponentMetadata("loader");
 
-<ComponentHeader name='loader' />
+<ComponentHeader name="loader" />
 
-<ComponentPreview
-    className='mb-8'
-    name='loader/default'
->
-    <LoaderDefault />
+<ComponentPreview className="mb-8" name="loader/default">
+  <LoaderDefault />
 </ComponentPreview>
 
 ## Examples
 
 ### Custom Color
 
-<ComponentPreview name='loader/custom-color'>
-    <LoaderCustomColor />
+<ComponentPreview name="loader/custom-color">
+  <LoaderCustomColor />
 </ComponentPreview>
 
 ### Custom Size
 
-<ComponentPreview name='loader/custom-size'>
-    <LoaderCustomSize />
+<ComponentPreview name="loader/custom-size">
+  <LoaderCustomSize />
 </ComponentPreview>
 
 ## Props
 
-<Props component='Loader' />
+<Props component="Loader" />

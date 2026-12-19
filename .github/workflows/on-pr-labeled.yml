@@ -1,16 +1,16 @@
 name: On PR labeled
 
 on:
-    pull_request:
-        types: [labeled]
+  pull_request:
+    types: [labeled]
 
 permissions: {}
 
 jobs:
-    labeled:
-        name: Label added
-        runs-on: ubuntu-latest
-        timeout-minutes: 5
-        steps:
-            - name: Start On PR from main
-              run: echo 'On PR from main reads the labels next.'
+  labeled:
+    name: Label added
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Start On PR from main
+        run: echo 'On PR from main reads the labels next.'

@@ -1,10 +1,5 @@
-import { Checkbox } from '@ui-kit.ai/components'
+import { Checkbox } from "@ui-kit.ai/components";
 
 export default function CheckboxTextPositionLeft() {
-    return (
-        <Checkbox
-            label='Remember me'
-            textPosition='left'
-        />
-    )
+  return <Checkbox label="Remember me" textPosition="left" />;
 }

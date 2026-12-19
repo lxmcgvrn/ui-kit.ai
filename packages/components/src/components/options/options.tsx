@@ -1,188 +1,187 @@
 import type {
-    HeaderProps as RACHeaderProps,
-    ListBoxItemProps as RACListBoxItemProps,
-} from 'react-aria-components'
+  HeaderProps as RACHeaderProps,
+  ListBoxItemProps as RACListBoxItemProps,
+} from "react-aria-components";
 
-import { LucideCheck } from 'lucide-react'
+import { LucideCheck } from "lucide-react";
 import {
-    Collection as RACCollection,
-    Header as RACHeader,
-    ListBoxItem as RACListBoxItem,
-    ListBoxSection as RACListBoxSection,
-    MenuItem as RACMenuItem,
-    MenuSection as RACMenuSection,
-} from 'react-aria-components'
-import { tv, twMerge } from 'tailwind-variants'
+  Collection as RACCollection,
+  Header as RACHeader,
+  ListBoxItem as RACListBoxItem,
+  ListBoxSection as RACListBoxSection,
+  MenuItem as RACMenuItem,
+  MenuSection as RACMenuSection,
+} from "react-aria-components";
+import { tv, twMerge } from "tailwind-variants";
 
 import type {
-    OptionsItemSchema,
-    OptionsSchema,
-    OptionsSectionSchema,
-    OptionType,
-} from '../../types/options'
-import type { ListBox } from '../list-box/list-box'
-import type { Menu } from '../menu/menu'
+  OptionsItemSchema,
+  OptionsSchema,
+  OptionsSectionSchema,
+  OptionType,
+} from "../../types/options";
+import type { ListBox } from "../list-box/list-box";
+import type { Menu } from "../menu/menu";
 
-import { mergeClassName } from '../../lib/merge-class-name'
+import { mergeClassName } from "../../lib/merge-class-name";
 
 /**
  * Renders an option, or a section of options, in a {@linkcode ListBox} or {@linkcode Menu}.
  */
 export function OptionRenderer<
-    TType extends OptionType,
-    TItemId extends string = string,
-    TValue extends object = object,
+  TType extends OptionType,
+  TItemId extends string = string,
+  TValue extends object = object,
 >(
-    props: OptionsSchema<TType, TItemId, TValue> & {
-        showCheckmarkOnSelected?: boolean
-        type: TType
-    }
+  props: OptionsSchema<TType, TItemId, TValue> & {
+    showCheckmarkOnSelected?: boolean;
+    type: TType;
+  },
 ) {
-    if (isItem(props)) {
-        return <OptionsItem {...props} />
-    } else if (isSection(props)) {
-        return <OptionsSection<TType> {...props} />
-    }
+  if (isItem(props)) {
+    return <OptionsItem {...props} />;
+  } else if (isSection(props)) {
+    return <OptionsSection<TType> {...props} />;
+  }
 
-    return null
+  return null;
 }
-OptionRenderer.displayName = 'OptionRenderer'
+OptionRenderer.displayName = "OptionRenderer";
 
 function isItem<TType extends OptionType>(
-    props: OptionsSchema<TType>
+  props: OptionsSchema<TType>,
 ): props is OptionsItemSchema<TType> {
-    return !('items' in props)
+  return !("items" in props);
 }
 
 function OptionsItem<TType extends OptionType>({
-    intent,
-    showCheckmarkOnSelected,
-    type,
-    ...props
+  intent,
+  showCheckmarkOnSelected,
+  type,
+  ...props
 }: OptionsItemSchema<TType> & {
-    showCheckmarkOnSelected?: boolean
-    type: TType
+  showCheckmarkOnSelected?: boolean;
+  type: TType;
 }) {
-    // They take the same props, except for `render`, which options don't have.
-    const Component = (type === 'listbox' ? RACListBoxItem : RACMenuItem) as typeof RACListBoxItem
-    const { className } = props as RACListBoxItemProps
+  // They take the same props, except for `render`, which options don't have.
+  const Component = (
+    type === "listbox" ? RACListBoxItem : RACMenuItem
+  ) as typeof RACListBoxItem;
+  const { className } = props as RACListBoxItemProps;
 
-    return (
-        <Component
-            {...props}
-            aria-label={props.textValue}
-            className={mergeClassName([optionStyle(), intent], className)}
-        >
-            {({ isSelected }) => (
-                <>
-                    {props.icon != null ? (
-                        <div
-                            className={twMerge(
-                                'flex items-center justify-center',
-                                'text-lo-contrast',
-                                'pointer-events-none',
-                                'size-4 [&_svg]:size-3 [&_svg]:shrink-0'
-                            )}
-                        >
-                            {props.icon}
-                        </div>
-                    ) : null}
-                    <div className='flex-1 truncate'>
-                        <span
-                            className={twMerge(
-                                'flex items-center gap-1',
-                                'truncate font-normal',
-                                'group-selected/options-item:font-medium'
-                            )}
-                        >
-                            {props.children ?? props.textValue}
-                        </span>
-                        {props.description != null ? (
-                            <span className={descriptionStyles()}>{props.description}</span>
-                        ) : null}
-                    </div>
-                    {showCheckmarkOnSelected === true && isSelected ? (
-                        <LucideCheck className='text-lo-contrast size-3' />
-                    ) : null}
-                </>
-            )}
-        </Component>
-    )
+  return (
+    <Component
+      {...props}
+      aria-label={props.textValue}
+      className={mergeClassName([optionStyle(), intent], className)}
+    >
+      {({ isSelected }) => (
+        <>
+          {props.icon != null ? (
+            <div
+              className={twMerge(
+                "flex items-center justify-center",
+                "text-lo-contrast",
+                "pointer-events-none",
+                "size-4 [&_svg]:size-3 [&_svg]:shrink-0",
+              )}
+            >
+              {props.icon}
+            </div>
+          ) : null}
+          <div className="flex-1 truncate">
+            <span
+              className={twMerge(
+                "flex items-center gap-1",
+                "truncate font-normal",
+                "group-selected/options-item:font-medium",
+              )}
+            >
+              {props.children ?? props.textValue}
+            </span>
+            {props.description != null ? (
+              <span className={descriptionStyles()}>{props.description}</span>
+            ) : null}
+          </div>
+          {showCheckmarkOnSelected === true && isSelected ? (
+            <LucideCheck className="text-lo-contrast size-3" />
+          ) : null}
+        </>
+      )}
+    </Component>
+  );
 }
-OptionsItem.displayName = 'OptionsItem'
+OptionsItem.displayName = "OptionsItem";
 
 const optionStyle = tv({
-    base: [
-        'group/options-item',
-        'flex items-center gap-1.5',
-        'cursor-default',
-        'text-hi-contrast text-sm',
-        'outline-0',
-        'rounded-sm select-none',
-        'px-2 py-0.5',
-        'forced-color-adjust-none',
-        // disabled
-        'disabled:text-placeholder',
-        // hover
-        'hover:bg-tint',
-        // focus
-        'focus:bg-tint',
-        // pressed
-        'pressed:bg-tint',
-        // selected
-        'selected:bg-tint',
-    ],
-})
+  base: [
+    "group/options-item",
+    "flex items-center gap-1.5",
+    "cursor-default",
+    "text-hi-contrast text-sm",
+    "outline-0",
+    "rounded-sm select-none",
+    "px-2 py-0.5",
+    "forced-color-adjust-none",
+    // disabled
+    "disabled:text-placeholder",
+    // hover
+    "hover:bg-tint",
+    // focus
+    "focus:bg-tint",
+    // pressed
+    "pressed:bg-tint",
+    // selected
+    "selected:bg-tint",
+  ],
+});
 
 const descriptionStyles = tv({
-    base: [
-        'truncate text-sm font-normal',
-        'text-lo-contrast group-focus/options-item:text-hi-contrast',
-    ],
-})
+  base: [
+    "truncate text-sm font-normal",
+    "text-lo-contrast group-focus/options-item:text-hi-contrast",
+  ],
+});
 
-type OptionsSectionProps<TType extends OptionType> = OptionsSectionSchema<TType> & {
-    type: TType
-}
+type OptionsSectionProps<TType extends OptionType> =
+  OptionsSectionSchema<TType> & {
+    type: TType;
+  };
 
 function isSection<TType extends OptionType>(
-    item: OptionsSchema<TType> & { type: TType }
+  item: OptionsSchema<TType> & { type: TType },
 ): item is OptionsSectionProps<TType> {
-    return 'items' in item === true
+  return "items" in item === true;
 }
 
-function OptionsSection<TType extends OptionType>({ type, ...props }: OptionsSectionProps<TType>) {
-    const Component = type === 'listbox' ? RACListBoxSection : RACMenuSection
+function OptionsSection<TType extends OptionType>({
+  type,
+  ...props
+}: OptionsSectionProps<TType>) {
+  const Component = type === "listbox" ? RACListBoxSection : RACMenuSection;
 
-    return (
-        <Component className='mb-2 last:mb-0'>
-            {props.textValue != null ? (
-                <OptionsSectionHeader>{props.textValue}</OptionsSectionHeader>
-            ) : null}
+  return (
+    <Component className="mb-2 last:mb-0">
+      {props.textValue != null ? (
+        <OptionsSectionHeader>{props.textValue}</OptionsSectionHeader>
+      ) : null}
 
-            <RACCollection items={props.items}>
-                {(props) => (
-                    <OptionsItem
-                        {...props}
-                        type={type}
-                    />
-                )}
-            </RACCollection>
-        </Component>
-    )
+      <RACCollection items={props.items}>
+        {(props) => <OptionsItem {...props} type={type} />}
+      </RACCollection>
+    </Component>
+  );
 }
-OptionsSection.displayName = 'OptionsSection'
+OptionsSection.displayName = "OptionsSection";
 
 function OptionsSectionHeader(props: RACHeaderProps) {
-    return (
-        <RACHeader
-            className={sectionHeaderStyles()}
-            {...props}
-        />
-    )
+  return <RACHeader className={sectionHeaderStyles()} {...props} />;
 }
-OptionsSectionHeader.displayName = 'OptionsSectionHeader'
+OptionsSectionHeader.displayName = "OptionsSectionHeader";
 
 const sectionHeaderStyles = tv({
-    base: ['px-1.5 py-1', 'text-lo-contrast text-xs font-medium tracking-wide uppercase'],
-})
+  base: [
+    "px-1.5 py-1",
+    "text-lo-contrast text-xs font-medium tracking-wide uppercase",
+  ],
+});

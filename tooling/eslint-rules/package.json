@@ -1,29 +1,29 @@
 {
-    "name": "@ui-kit.ai/eslint-rules",
-    "version": "0.0.0",
-    "private": true,
-    "homepage": "https://ui-kit.ai",
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/lxmcgvrn/ui-kit.ai"
-    },
-    "license": "MIT",
-    "author": "Alex McGovern",
-    "type": "module",
-    "exports": "./src/module-order.mjs",
-    "scripts": {
-        "check:eslint": "eslint .",
-        "check:tsc": "tsc",
-        "fix:eslint": "eslint . --fix"
-    },
-    "devDependencies": {
-        "@typescript-eslint/utils": "8.76.0",
-        "eslint": "10.17.0",
-        "typescript": "catalog:",
-        "typescript-eslint": "8.75.0",
-        "vitest": "catalog:"
-    },
-    "engines": {
-        "node": ">=22"
-    }
+  "name": "@ui-kit.ai/eslint-rules",
+  "version": "0.0.0",
+  "private": true,
+  "homepage": "https://ui-kit.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lxmcgvrn/ui-kit.ai"
+  },
+  "license": "MIT",
+  "author": "Alex McGovern",
+  "type": "module",
+  "exports": "./src/module-order.mjs",
+  "scripts": {
+    "check:eslint": "eslint .",
+    "check:tsc": "tsc",
+    "fix:eslint": "eslint . --fix"
+  },
+  "devDependencies": {
+    "@typescript-eslint/utils": "8.76.0",
+    "eslint": "10.17.0",
+    "typescript": "catalog:",
+    "typescript-eslint": "8.75.0",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=22"
+  }
 }

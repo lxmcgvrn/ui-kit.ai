@@ -1,34 +1,31 @@
-import CheckboxGroupDefault from '@ui-kit.ai/components/checkbox-group/examples/default'
-import CheckboxGroupIsDisabled from '@ui-kit.ai/components/checkbox-group/examples/is-disabled'
-import CheckboxGroupIsInvalid from '@ui-kit.ai/components/checkbox-group/examples/is-invalid'
+import CheckboxGroupDefault from "@ui-kit.ai/components/checkbox-group/examples/default";
+import CheckboxGroupIsDisabled from "@ui-kit.ai/components/checkbox-group/examples/is-disabled";
+import CheckboxGroupIsInvalid from "@ui-kit.ai/components/checkbox-group/examples/is-invalid";
 
-import { getComponentMetadata } from '../../../../lib/pages'
+import { getComponentMetadata } from "../../../../lib/pages";
 
-export const generateMetadata = () => getComponentMetadata('checkbox-group')
+export const generateMetadata = () => getComponentMetadata("checkbox-group");
 
-<ComponentHeader name='checkbox-group' />
+<ComponentHeader name="checkbox-group" />
 
-<ComponentPreview
-    className='mb-8'
-    name='checkbox-group/default'
->
-    <CheckboxGroupDefault />
+<ComponentPreview className="mb-8" name="checkbox-group/default">
+  <CheckboxGroupDefault />
 </ComponentPreview>
 
 ## Examples
 
 ### Disabled
 
-<ComponentPreview name='checkbox-group/is-disabled'>
-    <CheckboxGroupIsDisabled />
+<ComponentPreview name="checkbox-group/is-disabled">
+  <CheckboxGroupIsDisabled />
 </ComponentPreview>
 
 ### Invalid
 
-<ComponentPreview name='checkbox-group/is-invalid'>
-    <CheckboxGroupIsInvalid />
+<ComponentPreview name="checkbox-group/is-invalid">
+  <CheckboxGroupIsInvalid />
 </ComponentPreview>
 
 ## Props
 
-<Props component='CheckboxGroup' />
+<Props component="CheckboxGroup" />

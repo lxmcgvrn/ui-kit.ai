@@ -1,41 +1,38 @@
-import ColorSliderDefault from '@ui-kit.ai/components/color-slider/examples/default'
-import ColorSliderDisabledSlider from '@ui-kit.ai/components/color-slider/examples/disabled-slider'
-import ColorSliderHSLA from '@ui-kit.ai/components/color-slider/examples/hsla'
-import ColorSliderRGBA from '@ui-kit.ai/components/color-slider/examples/rgba'
+import ColorSliderDefault from "@ui-kit.ai/components/color-slider/examples/default";
+import ColorSliderDisabledSlider from "@ui-kit.ai/components/color-slider/examples/disabled-slider";
+import ColorSliderHSLA from "@ui-kit.ai/components/color-slider/examples/hsla";
+import ColorSliderRGBA from "@ui-kit.ai/components/color-slider/examples/rgba";
 
-import { getComponentMetadata } from '../../../../lib/pages'
+import { getComponentMetadata } from "../../../../lib/pages";
 
-export const generateMetadata = () => getComponentMetadata('color-slider')
+export const generateMetadata = () => getComponentMetadata("color-slider");
 
-<ComponentHeader name='color-slider' />
+<ComponentHeader name="color-slider" />
 
-<ComponentPreview
-    className='mb-8'
-    name='color-slider/default'
->
-    <ColorSliderDefault />
+<ComponentPreview className="mb-8" name="color-slider/default">
+  <ColorSliderDefault />
 </ComponentPreview>
 
 ## Examples
 
 ### Disabled
 
-<ComponentPreview name='color-slider/disabled-slider'>
-    <ColorSliderDisabledSlider />
+<ComponentPreview name="color-slider/disabled-slider">
+  <ColorSliderDisabledSlider />
 </ComponentPreview>
 
 ### HSLA
 
-<ComponentPreview name='color-slider/hsla'>
-    <ColorSliderHSLA />
+<ComponentPreview name="color-slider/hsla">
+  <ColorSliderHSLA />
 </ComponentPreview>
 
 ### RGBA
 
-<ComponentPreview name='color-slider/rgba'>
-    <ColorSliderRGBA />
+<ComponentPreview name="color-slider/rgba">
+  <ColorSliderRGBA />
 </ComponentPreview>
 
 ## Props
 
-<Props component='ColorSlider' />
+<Props component="ColorSlider" />

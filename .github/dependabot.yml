@@ -1,15 +1,15 @@
 version: 2
 updates:
-    - package-ecosystem: "npm"
-      directory: "/"
-      schedule:
-          interval: "daily"
-      cooldown:
-          default-days: 7
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    cooldown:
+      default-days: 7
 
-    - package-ecosystem: "github-actions"
-      directories: ["/", "/.github/actions/setup"]
-      schedule:
-          interval: "weekly"
-      cooldown:
-          default-days: 7
+  - package-ecosystem: "github-actions"
+    directories: ["/", "/.github/actions/setup"]
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7

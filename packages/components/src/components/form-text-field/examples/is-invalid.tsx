@@ -1,32 +1,29 @@
-'use client'
+"use client";
 
 import {
-    FieldGroup,
-    Form,
-    FormTextField,
-    Input,
-    Label,
-    TextFieldClearButton,
-} from '@ui-kit.ai/components'
-import { LucideAtSign } from 'lucide-react'
+  FieldGroup,
+  Form,
+  FormTextField,
+  Input,
+  Label,
+  TextFieldClearButton,
+} from "@ui-kit.ai/components";
+import { LucideAtSign } from "lucide-react";
 
 export default function FormTextFieldIsInvalid() {
-    return (
-        <Form onSubmit={() => {}}>
-            <FormTextField
-                isInvalid
-                name='email'
-            >
-                <Label>Email</Label>
-                <FieldGroup>
-                    <Input
-                        icon={<LucideAtSign />}
-                        isBorderless
-                        placeholder='Enter your email address'
-                    />
-                    <TextFieldClearButton />
-                </FieldGroup>
-            </FormTextField>
-        </Form>
-    )
+  return (
+    <Form onSubmit={() => {}}>
+      <FormTextField isInvalid name="email">
+        <Label>Email</Label>
+        <FieldGroup>
+          <Input
+            icon={<LucideAtSign />}
+            isBorderless
+            placeholder="Enter your email address"
+          />
+          <TextFieldClearButton />
+        </FieldGroup>
+      </FormTextField>
+    </Form>
+  );
 }

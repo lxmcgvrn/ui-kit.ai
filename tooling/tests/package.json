@@ -1,25 +1,25 @@
 {
-    "name": "@ui-kit.ai/tests",
-    "version": "0.0.0",
-    "private": true,
-    "homepage": "https://ui-kit.ai",
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/lxmcgvrn/ui-kit.ai"
-    },
-    "license": "MIT",
-    "author": "Alex McGovern",
-    "type": "module",
-    "scripts": {
-        "check:eslint": "eslint .",
-        "check:tsc": "tsc",
-        "fix:eslint": "eslint . --fix"
-    },
-    "devDependencies": {
-        "typescript": "catalog:",
-        "vitest": "catalog:"
-    },
-    "engines": {
-        "node": ">=22"
-    }
+  "name": "@ui-kit.ai/tests",
+  "version": "0.0.0",
+  "private": true,
+  "homepage": "https://ui-kit.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lxmcgvrn/ui-kit.ai"
+  },
+  "license": "MIT",
+  "author": "Alex McGovern",
+  "type": "module",
+  "scripts": {
+    "check:eslint": "eslint .",
+    "check:tsc": "tsc",
+    "fix:eslint": "eslint . --fix"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=22"
+  }
 }

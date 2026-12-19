@@ -1,5 +1,5 @@
-import { Avatar } from '@ui-kit.ai/components'
+import { Avatar } from "@ui-kit.ai/components";
 
 export default function AvatarDefault() {
-    return <Avatar name='Alex McGovern' />
+  return <Avatar name="Alex McGovern" />;
 }

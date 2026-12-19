@@ -1,21 +1,21 @@
 {
-    "extends": "../../.tsconfig.base.json",
-    "compilerOptions": {
-        "jsx": "preserve",
-        "lib": ["dom", "dom.iterable", "esnext"],
-        "plugins": [
-            {
-                "name": "next"
-            }
-        ],
-        "target": "ES2022"
-    },
-    "include": [
-        "src/**/*",
-        ".next/types/**/*.ts",
-        "next.config.mjs",
-        "postcss.config.mjs",
-        "*site.test.ts"
+  "extends": "../../.tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "preserve",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "plugins": [
+      {
+        "name": "next"
+      }
     ],
-    "exclude": ["dist", "node_modules"]
+    "target": "ES2022"
+  },
+  "include": [
+    "src/**/*",
+    ".next/types/**/*.ts",
+    "next.config.mjs",
+    "postcss.config.mjs",
+    "*site.test.ts"
+  ],
+  "exclude": ["dist", "node_modules"]
 }

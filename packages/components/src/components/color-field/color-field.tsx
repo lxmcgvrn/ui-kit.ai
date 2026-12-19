@@ -1,18 +1,18 @@
-'use client'
+"use client";
 
-import type { ForwardedRef } from 'react'
-import type { ColorFieldProps as RACColorFieldProps } from 'react-aria-components'
+import type { ForwardedRef } from "react";
+import type { ColorFieldProps as RACColorFieldProps } from "react-aria-components";
 
-import { ColorField as RACColorField } from 'react-aria-components'
+import { ColorField as RACColorField } from "react-aria-components";
 
-import { mergeClassName } from '../../lib/merge-class-name'
-import { Input } from '../input/input'
+import { mergeClassName } from "../../lib/merge-class-name";
+import { Input } from "../input/input";
 
 export interface ColorFieldProps extends RACColorFieldProps {
-    /**
-     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
-     */
-    ref?: ForwardedRef<HTMLDivElement>
+  /**
+   * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+   */
+  ref?: ForwardedRef<HTMLDivElement>;
 }
 
 /**
@@ -20,15 +20,21 @@ export interface ColorFieldProps extends RACColorFieldProps {
  *
  * @see https://react-aria.adobe.com/ColorField
  */
-export function ColorField({ children = <Input />, ref, ...props }: ColorFieldProps) {
-    return (
-        <RACColorField
-            {...props}
-            className={mergeClassName('group relative w-full grow', props.className)}
-            ref={ref}
-        >
-            {(renderProps) => (typeof children === 'function' ? children(renderProps) : children)}
-        </RACColorField>
-    )
+export function ColorField({
+  children = <Input />,
+  ref,
+  ...props
+}: ColorFieldProps) {
+  return (
+    <RACColorField
+      {...props}
+      className={mergeClassName("group relative w-full grow", props.className)}
+      ref={ref}
+    >
+      {(renderProps) =>
+        typeof children === "function" ? children(renderProps) : children
+      }
+    </RACColorField>
+  );
 }
-ColorField.displayName = 'ColorField'
+ColorField.displayName = "ColorField";

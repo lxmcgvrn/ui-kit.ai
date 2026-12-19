@@ -1,15 +1,15 @@
-import { Label, Select, SelectButton } from '@ui-kit.ai/components'
+import { Label, Select, SelectButton } from "@ui-kit.ai/components";
 
 export default function SelectIsBorderless() {
-    return (
-        <Select
-            items={[
-                { id: 'apple', textValue: 'Apple' },
-                { id: 'banana', textValue: 'Banana' },
-            ]}
-        >
-            <Label>Favorite fruit</Label>
-            <SelectButton isBorderless />
-        </Select>
-    )
+  return (
+    <Select
+      items={[
+        { id: "apple", textValue: "Apple" },
+        { id: "banana", textValue: "Banana" },
+      ]}
+    >
+      <Label>Favorite fruit</Label>
+      <SelectButton isBorderless />
+    </Select>
+  );
 }

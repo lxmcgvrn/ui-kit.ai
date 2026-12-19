@@ -1,31 +1,31 @@
-'use client'
+"use client";
 
 import type {
-    DialogProps as RACDialogProps,
-    PopoverProps as RACPopoverProps,
-} from 'react-aria-components'
+  DialogProps as RACDialogProps,
+  PopoverProps as RACPopoverProps,
+} from "react-aria-components";
 
 import {
-    composeRenderProps,
-    Dialog as RACDialog,
-    OverlayArrow as RACOverlayArrow,
-    Popover as RACPopover,
-    PopoverContext as RACPopoverContext,
-    useSlottedContext,
-} from 'react-aria-components'
-import { tv, twMerge } from 'tailwind-variants'
+  composeRenderProps,
+  Dialog as RACDialog,
+  OverlayArrow as RACOverlayArrow,
+  Popover as RACPopover,
+  PopoverContext as RACPopoverContext,
+  useSlottedContext,
+} from "react-aria-components";
+import { tv, twMerge } from "tailwind-variants";
 
-import type { Button } from '../button/button'
+import type { Button } from "../button/button";
 
-export interface PopoverProps extends Omit<RACPopoverProps, 'children'> {
-    /**
-     * The popover's content.
-     */
-    children: React.ReactNode
-    /**
-     * Whether to show an arrow that points at the trigger.
-     */
-    showArrow?: boolean
+export interface PopoverProps extends Omit<RACPopoverProps, "children"> {
+  /**
+   * The popover's content.
+   */
+  children: React.ReactNode;
+  /**
+   * Whether to show an arrow that points at the trigger.
+   */
+  showArrow?: boolean;
 }
 
 /**
@@ -34,81 +34,86 @@ export interface PopoverProps extends Omit<RACPopoverProps, 'children'> {
  *
  * @see https://react-aria.adobe.com/Popover
  */
-export function Popover({ children, className, showArrow, ...props }: PopoverProps) {
-    const popoverContext = useSlottedContext(RACPopoverContext)
-    const isSubmenu = popoverContext?.trigger === 'SubmenuTrigger'
-    let offset = showArrow === true ? 12 : 8
-    offset = isSubmenu ? offset - 6 : offset
-    return (
-        <RACPopover
-            offset={offset}
-            {...props}
-            className={composeRenderProps(className, (className, renderProps) =>
-                popoverStyles({
-                    ...renderProps,
-                    className,
-                })
-            )}
-        >
-            {(showArrow ?? false) && (
-                <RACOverlayArrow className='group'>
-                    <svg
-                        className={arrowStyles()}
-                        height={12}
-                        viewBox='0 0 12 12'
-                        width={12}
-                    >
-                        <path d='M0 0 L6 6 L12 0' />
-                    </svg>
-                </RACOverlayArrow>
-            )}
-            {children}
-        </RACPopover>
-    )
+export function Popover({
+  children,
+  className,
+  showArrow,
+  ...props
+}: PopoverProps) {
+  const popoverContext = useSlottedContext(RACPopoverContext);
+  const isSubmenu = popoverContext?.trigger === "SubmenuTrigger";
+  let offset = showArrow === true ? 12 : 8;
+  offset = isSubmenu ? offset - 6 : offset;
+  return (
+    <RACPopover
+      offset={offset}
+      {...props}
+      className={composeRenderProps(className, (className, renderProps) =>
+        popoverStyles({
+          ...renderProps,
+          className,
+        }),
+      )}
+    >
+      {(showArrow ?? false) && (
+        <RACOverlayArrow className="group">
+          <svg
+            className={arrowStyles()}
+            height={12}
+            viewBox="0 0 12 12"
+            width={12}
+          >
+            <path d="M0 0 L6 6 L12 0" />
+          </svg>
+        </RACOverlayArrow>
+      )}
+      {children}
+    </RACPopover>
+  );
 }
-Popover.displayName = 'Popover'
+Popover.displayName = "Popover";
 
 const popoverStyles = tv({
-    base: [
-        'bg-base-raised rounded-sm',
-        'text-hi-contrast shadow-2xl forced-colors:bg-[Canvas]',
-        'border-default border',
-        // transition
-        'transition-all duration-200 will-change-transform',
-        'translate-y-0',
-        'translate-x-0',
-        // transform origin
-        '[--origin-x:0]',
-        '[--origin-y:0]',
-        // placement
-        'placement-top:[--origin-y:var(--spacing)]',
-        'placement-right:[--origin-x:--spacing(-1)]',
-        'placement-bottom:[--origin-y:--spacing(-1)]',
-        'placement-left:[--origin-x:var(--spacing)]',
-        // entering
-        'entering:ease-out',
-        'entering:opacity-0',
-        'entering:translate-y-(--origin-y)',
-        'entering:translate-x-(--origin-x)',
-        // exiting
-        'entering:ease-in',
-        'exiting:opacity-0',
-        'exiting:translate-y-(--origin-y)',
-        'exiting:translate-x-(--origin-x)',
-        'exiting:pointer-events-none', // ensure content behind is immediately interactive
-    ],
-})
+  base: [
+    "bg-base-raised rounded-sm",
+    "text-hi-contrast shadow-2xl forced-colors:bg-[Canvas]",
+    "border-default border",
+    // transition
+    "transition-all duration-200 will-change-transform",
+    "translate-y-0",
+    "translate-x-0",
+    // transform origin
+    "[--origin-x:0]",
+    "[--origin-y:0]",
+    // placement
+    "placement-top:[--origin-y:var(--spacing)]",
+    "placement-right:[--origin-x:--spacing(-1)]",
+    "placement-bottom:[--origin-y:--spacing(-1)]",
+    "placement-left:[--origin-x:var(--spacing)]",
+    // entering
+    "entering:ease-out",
+    "entering:opacity-0",
+    "entering:translate-y-(--origin-y)",
+    "entering:translate-x-(--origin-x)",
+    // exiting
+    "entering:ease-in",
+    "exiting:opacity-0",
+    "exiting:translate-y-(--origin-y)",
+    "exiting:translate-x-(--origin-x)",
+    "exiting:pointer-events-none", // ensure content behind is immediately interactive
+  ],
+});
 
 const arrowStyles = tv({
-    base: [
-        'block fill-(--theme-default-bg-base-raised)',
-        'stroke-(--theme-default-border-default) stroke-1',
-        'group-placement-left:-rotate-90',
-        'group-placement-right:rotate-90',
-        'group-placement-bottom:rotate-180',
-        'forced-colors:fill-[Canvas] forced-colors:stroke-[ButtonBorder]',
-    ],
-})
+  base: [
+    "block fill-(--theme-default-bg-base-raised)",
+    "stroke-(--theme-default-border-default) stroke-1",
+    "group-placement-left:-rotate-90",
+    "group-placement-right:rotate-90",
+    "group-placement-bottom:rotate-180",
+    "forced-colors:fill-[Canvas] forced-colors:stroke-[ButtonBorder]",
+  ],
+});
 
 export interface PopoverDialogProps extends RACDialogProps {}
 
@@ -116,11 +121,11 @@ export interface PopoverDialogProps extends RACDialogProps {}
  * {@linkcode PopoverDialog} is a dialog inside a {@linkcode Popover}.
  */
 export function PopoverDialog(props: PopoverDialogProps) {
-    return (
-        <RACDialog
-            {...props}
-            className={twMerge(props.className, 'p-4 outline-0')}
-        />
-    )
+  return (
+    <RACDialog
+      {...props}
+      className={twMerge(props.className, "p-4 outline-0")}
+    />
+  );
 }
-PopoverDialog.displayName = 'PopoverDialog'
+PopoverDialog.displayName = "PopoverDialog";

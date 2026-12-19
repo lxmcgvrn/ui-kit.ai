@@ -1,11 +1,11 @@
-'use client'
+"use client";
 
-import type { ComponentProps } from 'react'
+import type { ComponentProps } from "react";
 
-import { Link as RACLink } from 'react-aria-components'
-import { tv } from 'tailwind-variants'
+import { Link as RACLink } from "react-aria-components";
+import { tv } from "tailwind-variants";
 
-import { mergeClassName } from '../../lib/merge-class-name'
+import { mergeClassName } from "../../lib/merge-class-name";
 
 export interface LinkProps extends ComponentProps<typeof RACLink> {}
 
@@ -15,19 +15,19 @@ export interface LinkProps extends ComponentProps<typeof RACLink> {}
  * @see https://react-aria.adobe.com/Link
  */
 export function Link(props: LinkProps) {
-    return (
-        <RACLink
-            {...props}
-            className={mergeClassName(linkStyles(), props.className)}
-        />
-    )
+  return (
+    <RACLink
+      {...props}
+      className={mergeClassName(linkStyles(), props.className)}
+    />
+  );
 }
-Link.displayName = 'Link'
+Link.displayName = "Link";
 
 const linkStyles = tv({
-    base: [
-        'text-lo-contrast hover:text-hi-contrast',
-        'underline decoration-dotted hover:no-underline',
-        'transition-colors',
-    ],
-})
+  base: [
+    "text-lo-contrast hover:text-hi-contrast",
+    "underline decoration-dotted hover:no-underline",
+    "transition-colors",
+  ],
+});

@@ -2,18 +2,18 @@
 name: On PR updated
 
 on:
-    pull_request:
-        types: [opened, reopened, synchronize, edited]
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
 
 permissions: {}
 
 concurrency:
-    group: on-pr-updated-${{ github.event.pull_request.number }}
-    cancel-in-progress: true
+  group: on-pr-updated-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
-    pr-title:
-        name: PR title
-        uses: ./.github/workflows/_pr-title.yml
-        permissions:
-            contents: read
+  pr-title:
+    name: PR title
+    uses: ./.github/workflows/_pr-title.yml
+    permissions:
+      contents: read
