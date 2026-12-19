@@ -6,8 +6,7 @@ import type { LinkProps as RACLinkProps } from 'react-aria-components'
 import { Link as RACLink } from 'react-aria-components'
 import { twMerge } from 'tailwind-variants'
 
-import type { TagCommonProps } from './tag'
-import type { Tag } from './tag'
+import type { Tag, TagCommonProps } from './tag'
 
 import { renderSlot, Slot } from '../../types/slotted-node'
 import { tagVariants } from './tag-variants'

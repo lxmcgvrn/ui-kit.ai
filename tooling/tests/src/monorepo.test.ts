@@ -2,9 +2,6 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 
-import config from '../../../release-please-config.json' assert { type: 'json' }
-import manifest from '../../../release-please-manifest.json' assert { type: 'json' }
-
 const ROOT = path.join(import.meta.dirname, '../../..')
 
 const WORKSPACE_DIRS = ['apps', 'packages', 'tooling']
@@ -16,10 +13,17 @@ interface PackageJson {
     version: string
 }
 
+interface ReleaseConfig {
+    packages: Record<string, { component: string }>
+    plugins: { components?: string[] }[]
+}
+
+function readJson(file: string): unknown {
+    return JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'))
+}
+
 function readPackage(dir: string) {
-    const json = JSON.parse(
-        fs.readFileSync(path.join(ROOT, dir, 'package.json'), 'utf8')
-    ) as PackageJson
+    const json = readJson(`${dir}/package.json`) as PackageJson
     // Published to npm, or the root package whose tag drives releases.
     return { dir, isReleased: dir === '.' || json.private !== true, json }
 }
@@ -44,6 +48,8 @@ const released = packages
     .map(({ dir }) => dir)
     .sort()
 
+const config = readJson('release-please-config.json') as ReleaseConfig
+const manifest = readJson('release-please-manifest.json') as Record<string, string>
 const entries = Object.entries(config.packages)
 
 describe('package.json', () => {
