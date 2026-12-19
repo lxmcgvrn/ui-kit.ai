@@ -1,12 +1,12 @@
 'use client'
 
-import type { CheckboxGroupProps as AriaCheckboxGroupProps } from 'react-aria-components'
+import type { CheckboxGroupProps as RACCheckboxGroupProps } from 'react-aria-components'
 
 import { type ForwardedRef } from 'react'
-import { CheckboxGroup as AriaCheckboxGroup } from 'react-aria-components'
+import { CheckboxGroup as RACCheckboxGroup } from 'react-aria-components'
 import { twMerge } from 'tailwind-variants'
 
-export interface CheckboxGroupProps extends AriaCheckboxGroupProps {
+export interface CheckboxGroupProps extends RACCheckboxGroupProps {
     /**
      * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
      */
@@ -20,7 +20,7 @@ export interface CheckboxGroupProps extends AriaCheckboxGroupProps {
  */
 export const CheckboxGroup = ({ ref, ...props }: CheckboxGroupProps) => {
     return (
-        <AriaCheckboxGroup
+        <RACCheckboxGroup
             {...props}
             className={(renderProps) =>
                 twMerge(
@@ -34,7 +34,7 @@ export const CheckboxGroup = ({ ref, ...props }: CheckboxGroupProps) => {
             ref={ref}
         >
             {props.children}
-        </AriaCheckboxGroup>
+        </RACCheckboxGroup>
     )
 }
 CheckboxGroup.displayName = 'CheckboxGroup'

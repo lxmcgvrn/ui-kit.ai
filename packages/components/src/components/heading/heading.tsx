@@ -1,11 +1,11 @@
 'use client'
 
-import type { HeadingProps as AriaHeadingProps } from 'react-aria-components'
+import type { HeadingProps as RACHeadingProps } from 'react-aria-components'
 
-import { Heading as AriaHeading } from 'react-aria-components'
+import { Heading as RACHeading } from 'react-aria-components'
 import { tv, twMerge } from 'tailwind-variants'
 
-export interface HeadingProps extends Omit<AriaHeadingProps, 'level'> {
+export interface HeadingProps extends Omit<RACHeadingProps, 'level'> {
     /**
      * The heading's level, from `h1` to `h6`.
      */
@@ -17,7 +17,7 @@ export interface HeadingProps extends Omit<AriaHeadingProps, 'level'> {
  */
 export function Heading({ level = 3, ...props }: HeadingProps) {
     return (
-        <AriaHeading
+        <RACHeading
             {...props}
             className={twMerge(heading({ level }), 'text-hi-contrast mb-4', props.className)}
             level={level}

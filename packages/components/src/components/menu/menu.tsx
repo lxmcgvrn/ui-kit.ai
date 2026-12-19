@@ -2,8 +2,8 @@
 
 import type { ReactNode } from 'react'
 import type {
-    MenuProps as AriaMenuProps,
-    MenuTriggerProps as AriaMenuTriggerProps,
+    MenuProps as RACMenuProps,
+    MenuTriggerProps as RACMenuTriggerProps,
 } from 'react-aria-components'
 
 import { Menu as RACMenu, MenuTrigger as RACMenuTrigger } from 'react-aria-components'
@@ -14,7 +14,7 @@ import type { Popover } from '../popover/popover'
 import { OptionRenderer } from '../options/options'
 
 export interface MenuProps<T extends OptionsSchema<'menu'>> extends Omit<
-    AriaMenuProps<T>,
+    RACMenuProps<T>,
     'children' | 'className'
 > {
     /**
@@ -72,7 +72,7 @@ export function MenuDecorativeSection(props: MenuDecorativeSectionProps) {
 }
 MenuDecorativeSection.displayName = 'MenuDecorativeSection'
 
-export interface MenuTriggerProps extends AriaMenuTriggerProps {
+export interface MenuTriggerProps extends RACMenuTriggerProps {
     /**
      * The element that opens the menu, and the menu.
      */

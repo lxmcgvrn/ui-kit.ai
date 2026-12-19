@@ -1,6 +1,6 @@
 'use client'
 
-import type { ButtonRenderProps } from 'react-aria-components'
+import type { ButtonRenderProps as RACButtonRenderProps } from 'react-aria-components'
 
 import { CheckIcon, CopyIcon } from 'lucide-react'
 import { type ReactNode, useRef, useState } from 'react'
@@ -81,7 +81,7 @@ export function CopyButton({ children, value, ...props }: CopyButtonProps) {
 }
 CopyButton.displayName = 'CopyButton'
 
-export interface CopyButtonRenderProps extends ButtonRenderProps {
+export interface CopyButtonRenderProps extends RACButtonRenderProps {
     /**
      * Whether it copied its value in the last moment.
      */
