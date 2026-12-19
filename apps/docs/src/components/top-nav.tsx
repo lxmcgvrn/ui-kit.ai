@@ -2,11 +2,11 @@
 
 import type { ComponentProps } from 'react'
 
+import { SiGithub } from '@icons-pack/react-simple-icons'
 import { Link, LinkButton, TopNav as UIKitTopNav } from '@ui-kit.ai/components'
 
 import { hrefs } from '../lib/hrefs'
 import { DocsSearchDialog } from './docs-search-dialog'
-import { GithubIcon } from './github-icon'
 
 export function TopNav() {
     return (
@@ -35,7 +35,7 @@ export function TopNav() {
                     target='_blank'
                     variant='tertiary'
                 >
-                    <GithubIcon />
+                    <SiGithub />
                 </LinkButton>
                 {/* <Button
                         isIcon

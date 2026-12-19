@@ -28,7 +28,6 @@ minimumReleaseAgeExclude:
 allowBuilds:
     '@tailwindcss/oxide': false
     esbuild: true
-    msw: true
 # TODO: Investigate more elegant solution to hoist these packages
 publicHoistPattern:
     - '@types/node'

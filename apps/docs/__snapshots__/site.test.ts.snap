@@ -32,7 +32,7 @@ exports[`/docs/components/color-swatch 1`] = `"document 20, font 170, script 290
 
 exports[`/docs/components/combo-box 1`] = `"document 35, font 170, script 285, stylesheet 15"`;
 
-exports[`/docs/components/copy-button 1`] = `"document 25, font 170, script 275, stylesheet 15"`;
+exports[`/docs/components/copy-button 1`] = `"document 30, font 170, script 275, stylesheet 15"`;
 
 exports[`/docs/components/description 1`] = `"document 15, font 170, script 275, stylesheet 15"`;
 
@@ -84,13 +84,13 @@ exports[`/docs/components/popover 1`] = `"document 30, font 170, script 275, sty
 
 exports[`/docs/components/search-field 1`] = `"document 35, font 170, script 275, stylesheet 15"`;
 
-exports[`/docs/components/select 1`] = `"document 30, font 170, script 275, stylesheet 15"`;
+exports[`/docs/components/select 1`] = `"document 30, font 170, script 280, stylesheet 15"`;
 
 exports[`/docs/components/skeleton 1`] = `"document 15, font 170, script 275, stylesheet 15"`;
 
-exports[`/docs/components/table 1`] = `"document 40, font 170, script 275, stylesheet 15"`;
+exports[`/docs/components/table 1`] = `"document 40, font 170, script 280, stylesheet 15"`;
 
-exports[`/docs/components/tabs 1`] = `"document 25, font 170, script 275, stylesheet 15"`;
+exports[`/docs/components/tabs 1`] = `"document 30, font 170, script 275, stylesheet 15"`;
 
 exports[`/docs/components/tag 1`] = `"document 30, font 170, script 275, stylesheet 15"`;
 
