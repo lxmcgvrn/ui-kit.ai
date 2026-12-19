@@ -14,31 +14,6 @@ import { FieldError, Input, Label, TextField } from "@ui-kit.ai/components";
 </TextField>
 ```
 
-## Examples
-
-### Long Message
-
-```tsx
-import { Form, FormTextField, Input, Label } from "@ui-kit.ai/components";
-
-<Form
-  onSubmit={() => {}}
-  options={{
-    errors: {
-      name: {
-        message: "Full name is required",
-        type: "invalid_type",
-      },
-    },
-  }}
->
-  <FormTextField name="name">
-    <Label className="opacity-50">Full Name</Label>
-    <Input className="opacity-50" placeholder="e.g. John Doe" />
-  </FormTextField>
-</Form>
-```
-
 ## Props
 
 | Prop | Type | Description |

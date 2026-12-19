@@ -26,7 +26,7 @@ import { TextArea } from "@ui-kit.ai/components";
 ```tsx
 import { TextArea } from "@ui-kit.ai/components";
 
-<TextArea aria-disabled placeholder="This is a placeholder" />
+<TextArea disabled placeholder="This is a placeholder" />
 ```
 
 ### Invalid

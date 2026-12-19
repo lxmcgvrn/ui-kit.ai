@@ -8,7 +8,7 @@
 ```tsx
 import { Checkbox } from "@ui-kit.ai/components";
 
-<Checkbox label="This is the label" textPosition="right" />
+<Checkbox label="This is the label" />
 ```
 
 ## Examples
@@ -27,14 +27,6 @@ import { Checkbox } from "@ui-kit.ai/components";
 import { Checkbox } from "@ui-kit.ai/components";
 
 <Checkbox label="This is the label" textPosition="left" />
-```
-
-### Right
-
-```tsx
-import { Checkbox } from "@ui-kit.ai/components";
-
-<Checkbox label="This is the label" textPosition="right" />
 ```
 
 ## Props
