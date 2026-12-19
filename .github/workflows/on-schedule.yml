@@ -1,0 +1,26 @@
+name: On schedule
+
+on:
+    schedule:
+        # Mondays, 06:17 UTC
+        - cron: '17 6 * * 1'
+    workflow_dispatch:
+
+permissions: {}
+
+jobs:
+    build:
+        name: Build
+        uses: ./.github/workflows/_build.yml
+        permissions:
+            contents: read
+        with:
+            upload: true
+
+    # Links to other sites break when those sites change, so pull requests don't check them.
+    check-links:
+        name: Check links
+        needs: build
+        uses: ./.github/workflows/_check-links.yml
+        permissions:
+            contents: read
