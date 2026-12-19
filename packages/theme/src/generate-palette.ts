@@ -15,99 +15,24 @@ export function generatePalette(
         shouldUseVibrantShades: boolean
     }
 ) {
+    const tone = shouldUseVibrantShades ? 'vibrant' : 'muted'
+
+    /** A color's light and dark shades. Accent colors are always vibrant. */
+    const shades = (name: Color, nameTone: 'muted' | 'vibrant' = tone) =>
+        [SHADES[name].light[nameTone](color), SHADES[name].dark[nameTone](color)] as const
+
     return {
-        [Color.BG_BASE]: [
-            shouldUseVibrantShades
-                ? SHADES[Color.BG_BASE].light.vibrant(color)
-                : SHADES[Color.BG_BASE].light.muted(color),
-
-            shouldUseVibrantShades
-                ? SHADES[Color.BG_BASE].dark.vibrant(color)
-                : SHADES[Color.BG_BASE].dark.muted(color),
-        ],
-        [Color.BG_BASE_RAISED]: [
-            shouldUseVibrantShades
-                ? SHADES[Color.BG_BASE_RAISED].light.vibrant(color)
-                : SHADES[Color.BG_BASE_RAISED].light.muted(color),
-
-            shouldUseVibrantShades
-                ? SHADES[Color.BG_BASE_RAISED].dark.vibrant(color)
-                : SHADES[Color.BG_BASE_RAISED].dark.muted(color),
-        ],
-        [Color.BG_PRIMARY]: [
-            SHADES[Color.BG_PRIMARY].light.vibrant(color),
-            SHADES[Color.BG_PRIMARY].dark.vibrant(color),
-        ],
-        [Color.BG_PRIMARY_HOVER]: [
-            SHADES[Color.BG_PRIMARY_HOVER].light.vibrant(color),
-            SHADES[Color.BG_PRIMARY_HOVER].dark.vibrant(color),
-        ],
-        [Color.BG_TINT]: [
-            shouldUseVibrantShades
-                ? SHADES[Color.BG_TINT].light.vibrant(color)
-                : SHADES[Color.BG_TINT].light.muted(color),
-
-            shouldUseVibrantShades
-                ? SHADES[Color.BG_TINT].dark.vibrant(color)
-                : SHADES[Color.BG_TINT].dark.muted(color),
-        ],
-        [Color.BORDER_DEFAULT]: [
-            shouldUseVibrantShades
-                ? SHADES[Color.BORDER_DEFAULT].light.vibrant(color)
-                : SHADES[Color.BORDER_DEFAULT].light.muted(color),
-
-            shouldUseVibrantShades
-                ? SHADES[Color.BORDER_DEFAULT].dark.vibrant(color)
-                : SHADES[Color.BORDER_DEFAULT].dark.muted(color),
-        ],
-        [Color.BORDER_FIELD]: [
-            shouldUseVibrantShades
-                ? SHADES[Color.BORDER_FIELD].light.vibrant(color)
-                : SHADES[Color.BORDER_FIELD].light.muted(color),
-
-            shouldUseVibrantShades
-                ? SHADES[Color.BORDER_FIELD].dark.vibrant(color)
-                : SHADES[Color.BORDER_FIELD].dark.muted(color),
-        ],
-        [Color.BORDER_FIELD_HOVER]: [
-            shouldUseVibrantShades
-                ? SHADES[Color.BORDER_FIELD_HOVER].light.vibrant(color)
-                : SHADES[Color.BORDER_FIELD_HOVER].light.muted(color),
-
-            shouldUseVibrantShades
-                ? SHADES[Color.BORDER_FIELD_HOVER].dark.vibrant(color)
-                : SHADES[Color.BORDER_FIELD_HOVER].dark.muted(color),
-        ],
-        [Color.TEXT_ACCENT]: [
-            SHADES[Color.TEXT_ACCENT].light.vibrant(color),
-            SHADES[Color.TEXT_ACCENT].dark.vibrant(color),
-        ],
-        [Color.TEXT_HI_CONTRAST]: [
-            shouldUseVibrantShades
-                ? SHADES[Color.TEXT_HI_CONTRAST].light.vibrant(color)
-                : SHADES[Color.TEXT_HI_CONTRAST].light.muted(color),
-
-            shouldUseVibrantShades
-                ? SHADES[Color.TEXT_HI_CONTRAST].dark.vibrant(color)
-                : SHADES[Color.TEXT_HI_CONTRAST].dark.muted(color),
-        ],
-        [Color.TEXT_LO_CONTRAST]: [
-            shouldUseVibrantShades
-                ? SHADES[Color.TEXT_LO_CONTRAST].light.vibrant(color)
-                : SHADES[Color.TEXT_LO_CONTRAST].light.muted(color),
-
-            shouldUseVibrantShades
-                ? SHADES[Color.TEXT_LO_CONTRAST].dark.vibrant(color)
-                : SHADES[Color.TEXT_LO_CONTRAST].dark.muted(color),
-        ],
-        [Color.TEXT_PLACEHOLDER]: [
-            shouldUseVibrantShades
-                ? SHADES[Color.TEXT_PLACEHOLDER].light.vibrant(color)
-                : SHADES[Color.TEXT_PLACEHOLDER].light.muted(color),
-
-            shouldUseVibrantShades
-                ? SHADES[Color.TEXT_PLACEHOLDER].dark.vibrant(color)
-                : SHADES[Color.TEXT_PLACEHOLDER].dark.muted(color),
-        ],
+        [Color.BG_BASE]: shades(Color.BG_BASE),
+        [Color.BG_BASE_RAISED]: shades(Color.BG_BASE_RAISED),
+        [Color.BG_PRIMARY]: shades(Color.BG_PRIMARY, 'vibrant'),
+        [Color.BG_PRIMARY_HOVER]: shades(Color.BG_PRIMARY_HOVER, 'vibrant'),
+        [Color.BG_TINT]: shades(Color.BG_TINT),
+        [Color.BORDER_DEFAULT]: shades(Color.BORDER_DEFAULT),
+        [Color.BORDER_FIELD]: shades(Color.BORDER_FIELD),
+        [Color.BORDER_FIELD_HOVER]: shades(Color.BORDER_FIELD_HOVER),
+        [Color.TEXT_ACCENT]: shades(Color.TEXT_ACCENT, 'vibrant'),
+        [Color.TEXT_HI_CONTRAST]: shades(Color.TEXT_HI_CONTRAST),
+        [Color.TEXT_LO_CONTRAST]: shades(Color.TEXT_LO_CONTRAST),
+        [Color.TEXT_PLACEHOLDER]: shades(Color.TEXT_PLACEHOLDER),
     } as const
 }
