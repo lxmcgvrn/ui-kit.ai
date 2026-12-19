@@ -96,7 +96,7 @@ import { Card, CardBody, CardFooter, CardHeader, CardTitle, FieldGroup, Form, Fo
 
 ## Props
 
-Takes the standard props of its element.
+Takes the standard props of its [`<section>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/section) element.
 
 ### CardHeader
 
@@ -104,7 +104,7 @@ Takes the standard props of its element.
 | --- | --- | --- |
 | `variant` | `"bordered" \| "default"` | The header's style. `bordered` is more compact, with a line below it. Default: `"default"` |
 
-Also takes the standard props of its element.
+Also takes the standard props of its [`<header>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/header) element.
 
 ### CardTitle
 
@@ -113,15 +113,15 @@ Also takes the standard props of its element.
 | `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. Default: `"react-aria-Heading"` |
 | `render` | `DOMRenderFunction<"h1", undefined>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 
-Also takes the standard props of its element.
+Also takes the standard props of its [heading](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements) element.
 
 ### CardBody
 
-Takes the standard props of its element.
+Takes the standard props of its [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div) element.
 
 ### CardFooter
 
-Takes the standard props of its element.
+Takes the standard props of its [`<footer>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/footer) element.
 
 ### CardLink
 
@@ -163,4 +163,4 @@ Takes the standard props of its element.
 | `style` | `StyleOrFunction<LinkRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 | `target` | `React.HTMLAttributeAnchorTarget` | The target window for the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#target). |
 
-Also takes the standard props of its element.
+Also takes the [attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes) and events that every element does.

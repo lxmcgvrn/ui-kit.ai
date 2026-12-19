@@ -10,8 +10,8 @@ import { toRelativeLinks } from './links'
 export interface Component {
     /** Its comment, on one line. */
     description: string
-    /** Whether it also takes its element's props, which `props` leaves out. */
-    hasElementProps: boolean
+    /** Which of its element's props it also takes, which `props` leaves out: `global` ones are every element's. */
+    elementProps: 'all' | 'global' | 'none'
     props: Prop[]
     /** The pages its `@see` tags link to. */
     see: string[]
@@ -114,16 +114,21 @@ function createService(entry: string) {
 function isElementProp({ declarations }: ts.Symbol) {
     return (
         declarations?.every(
-            ({ parent }) =>
-                parent.getSourceFile().fileName.includes('/node_modules/@types/react/') ||
-                (ts.isInterfaceDeclaration(parent) &&
-                    REACT_ARIA_ELEMENT_PROPS.has(parent.name.text))
+            (declaration) => isReactType(declaration) || isGlobalProp(declaration)
         ) === true
     )
 }
 
 function isFromPackage(declaration: ts.Declaration) {
     return declaration.getSourceFile().fileName.includes('/node_modules/')
+}
+
+function isGlobalProp({ parent }: ts.Declaration) {
+    return ts.isInterfaceDeclaration(parent) && REACT_ARIA_ELEMENT_PROPS.has(parent.name.text)
+}
+
+function isReactType(declaration: ts.Declaration) {
+    return declaration.getSourceFile().fileName.includes('/node_modules/@types/react/')
 }
 
 /**
@@ -143,7 +148,7 @@ function readComponent(checker: ts.TypeChecker, component: ts.Symbol, linkable: 
 
     return {
         description: description.replace(/\s+/g, ' ').trim(),
-        hasElementProps: all.some((prop) => isElementProp(prop) && !REACT_PROPS.has(prop.name)),
+        elementProps: readElementProps(all),
         props: readProps(checker, props, documented, links),
         see: readTags(checker, component, 'see'),
     }
@@ -176,6 +181,14 @@ function readDefaults(props: ts.Symbol) {
             initializer?.getText(),
         ])
     )
+}
+
+function readElementProps(props: ts.Symbol[]): Component['elementProps'] {
+    const elementProps = props.filter((prop) => isElementProp(prop) && !REACT_PROPS.has(prop.name))
+    const declarations = elementProps.flatMap((prop) => prop.declarations ?? [])
+
+    if (declarations.some(isReactType)) return 'all'
+    return elementProps.length > 0 ? 'global' : 'none'
 }
 
 /**

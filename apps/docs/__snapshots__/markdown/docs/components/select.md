@@ -199,7 +199,7 @@ import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen } from "lucid
 | `validationBehavior` | `"native" \| "aria"` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. Default: `"native"` |
 | `value` | `Key \| null` | The current value (controlled). |
 
-Also takes the standard props of its element.
+Also takes the [attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes) and events that every element does.
 
 ### SelectButton
 
@@ -253,4 +253,4 @@ Also takes the standard props of its element.
 | `type` | `"button" \| "submit" \| "reset"` | The behavior of the button when used in an HTML form. Default: `"button"` |
 | `value` | `string` | The value associated with the button's name when it's submitted with the form data. |
 
-Also takes the standard props of its element.
+Also takes the [attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes) and events that every element does.
