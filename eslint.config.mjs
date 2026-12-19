@@ -1,326 +1,339 @@
-import jsPlugin from '@eslint/js'
-import { moduleOrder } from '@ui-kit.ai/eslint-rules'
-import eslintConfigPrettier from 'eslint-config-prettier'
-import tailwindPlugin from 'eslint-plugin-better-tailwindcss'
-import { getDefaultSelectors } from 'eslint-plugin-better-tailwindcss/defaults'
-import { flatConfigs as importConfigs } from 'eslint-plugin-import-x'
-import jsdocPlugin from 'eslint-plugin-jsdoc'
-import { configs as perfectionistConfigs } from 'eslint-plugin-perfectionist'
-import react from 'eslint-plugin-react'
-import reactHooksPlugin from 'eslint-plugin-react-hooks'
-import { configs as sonarjsConfigs } from 'eslint-plugin-sonarjs'
-import { defineConfig } from 'eslint/config'
-import globals from 'globals'
-import { configs as tseslintConfigs } from 'typescript-eslint'
+import jsPlugin from "@eslint/js";
+import { moduleOrder } from "@ui-kit.ai/eslint-rules";
+import eslintConfigPrettier from "eslint-config-prettier";
+import tailwindPlugin from "eslint-plugin-better-tailwindcss";
+import { getDefaultSelectors } from "eslint-plugin-better-tailwindcss/defaults";
+import { flatConfigs as importConfigs } from "eslint-plugin-import-x";
+import jsdocPlugin from "eslint-plugin-jsdoc";
+import { configs as perfectionistConfigs } from "eslint-plugin-perfectionist";
+import react from "eslint-plugin-react";
+import reactHooksPlugin from "eslint-plugin-react-hooks";
+import { configs as sonarjsConfigs } from "eslint-plugin-sonarjs";
+import { defineConfig } from "eslint/config";
+import globals from "globals";
+import { configs as tseslintConfigs } from "typescript-eslint";
 
-const SOURCE_FILES = ['**/*.{ts,tsx,js,jsx,mjs,cjs}']
+const SOURCE_FILES = ["**/*.{ts,tsx,js,jsx,mjs,cjs}"];
 
 /** @type {import('eslint').Linter.Config} */
 const ignores = {
-    ignores: [
-        '**/.next',
-        '**/.turbo',
-        '**/__snapshots__',
-        '**/dist',
-        '**/next-env.d.ts',
-        '**/node_modules',
-        '**/out',
-        '**/vite.config.mjs.timestamp-*.mjs',
-    ],
-}
+  ignores: [
+    "**/.next",
+    "**/.turbo",
+    "**/__snapshots__",
+    "**/dist",
+    "**/next-env.d.ts",
+    "**/node_modules",
+    "**/out",
+    "**/vite.config.mjs.timestamp-*.mjs",
+  ],
+};
 
 /** @type {import('eslint').Linter.Config[]} */
 const presets = [
-    jsPlugin.configs.recommended,
-    sonarjsConfigs.recommended,
-    // Every rule but `sort-arrays` and `sort-constructor-parameters`, as their order can change what code does.
-    perfectionistConfigs['recommended-natural'],
-    ...tseslintConfigs.recommended,
-    importConfigs.recommended,
-    importConfigs.typescript,
-    reactHooksPlugin.configs.flat.recommended,
-    eslintConfigPrettier,
-]
+  jsPlugin.configs.recommended,
+  sonarjsConfigs.recommended,
+  // Every rule but `sort-arrays` and `sort-constructor-parameters`, as their order can change what code does.
+  perfectionistConfigs["recommended-natural"],
+  ...tseslintConfigs.recommended,
+  importConfigs.recommended,
+  importConfigs.typescript,
+  reactHooksPlugin.configs.flat.recommended,
+  eslintConfigPrettier,
+];
 
 /** @type {import('eslint').Linter.Config} */
 const language = {
-    languageOptions: {
-        globals: {
-            ...globals.browser,
-            ...globals.node,
-        },
-        parserOptions: {
-            ecmaFeatures: {
-                jsx: true,
-            },
-            // In no `tsconfig.json`, as its MDX nodes have no types.
-            projectService: { allowDefaultProject: ['apps/docs/rehype-article.mjs'] },
-            tsconfigRootDir: import.meta.dirname,
-        },
+  languageOptions: {
+    globals: {
+      ...globals.browser,
+      ...globals.node,
     },
-    linterOptions: {
-        reportUnusedDisableDirectives: 'error',
+    parserOptions: {
+      ecmaFeatures: {
+        jsx: true,
+      },
+      // In no `tsconfig.json`, as its MDX nodes have no types.
+      projectService: { allowDefaultProject: ["apps/docs/rehype-article.mjs"] },
+      tsconfigRootDir: import.meta.dirname,
     },
-    name: 'ui-kit/language',
-    plugins: {
-        react,
-    },
-    settings: {
-        react: { version: '19' },
-    },
-}
+  },
+  linterOptions: {
+    reportUnusedDisableDirectives: "error",
+  },
+  name: "ui-kit/language",
+  plugins: {
+    react,
+  },
+  settings: {
+    react: { version: "19" },
+  },
+};
 
 /** @type {import('eslint').Linter.Config} */
 const typescript = {
-    files: SOURCE_FILES,
-    name: 'ui-kit/typescript',
-    rules: {
-        '@typescript-eslint/consistent-type-definitions': ['error', 'interface'],
-        '@typescript-eslint/consistent-type-imports': 'error',
-        '@typescript-eslint/no-confusing-non-null-assertion': 'error',
-        '@typescript-eslint/no-deprecated': 'error',
-        '@typescript-eslint/no-empty-object-type': [
-            'error',
-            { allowInterfaces: 'with-single-extends' },
-        ],
-        '@typescript-eslint/no-misused-promises': 'error',
-        '@typescript-eslint/no-non-null-assertion': 'error',
-        '@typescript-eslint/no-unnecessary-condition': 'error',
-        '@typescript-eslint/no-unused-vars': [
-            'error',
-            {
-                args: 'all',
-                argsIgnorePattern: '^_',
-                caughtErrors: 'all',
-                caughtErrorsIgnorePattern: '^_',
-                destructuredArrayIgnorePattern: '^_',
-                ignoreRestSiblings: true,
-                varsIgnorePattern: '^_',
-            },
-        ],
-        '@typescript-eslint/prefer-nullish-coalescing': 'error',
-        '@typescript-eslint/require-await': 'error',
-        '@typescript-eslint/strict-boolean-expressions': 'error',
-        '@typescript-eslint/switch-exhaustiveness-check': 'error',
-    },
-}
+  files: SOURCE_FILES,
+  name: "ui-kit/typescript",
+  rules: {
+    "@typescript-eslint/consistent-type-definitions": ["error", "interface"],
+    "@typescript-eslint/consistent-type-imports": "error",
+    "@typescript-eslint/no-confusing-non-null-assertion": "error",
+    "@typescript-eslint/no-deprecated": "error",
+    "@typescript-eslint/no-empty-object-type": [
+      "error",
+      { allowInterfaces: "with-single-extends" },
+    ],
+    "@typescript-eslint/no-misused-promises": "error",
+    "@typescript-eslint/no-non-null-assertion": "error",
+    "@typescript-eslint/no-unnecessary-condition": "error",
+    "@typescript-eslint/no-unused-vars": [
+      "error",
+      {
+        args: "all",
+        argsIgnorePattern: "^_",
+        caughtErrors: "all",
+        caughtErrorsIgnorePattern: "^_",
+        destructuredArrayIgnorePattern: "^_",
+        ignoreRestSiblings: true,
+        varsIgnorePattern: "^_",
+      },
+    ],
+    "@typescript-eslint/prefer-nullish-coalescing": "error",
+    "@typescript-eslint/require-await": "error",
+    "@typescript-eslint/strict-boolean-expressions": "error",
+    "@typescript-eslint/switch-exhaustiveness-check": "error",
+  },
+};
 
 /** Syntax that no file may use. A config that restricts more has to include it. */
 const RESTRICTED_SYNTAX = [
-    {
-        message:
-            'Alias React Aria components with `RAC`, as in `Button as RACButton`, so they read apart from ours.',
-        selector:
-            "ImportDeclaration[source.value='react-aria-components'] ImportSpecifier[imported.name=/^[A-Z]/]:not([local.name=/^RAC/])",
-    },
-    {
-        message:
-            'Import Lucide icons by their `Lucide` name, as in `LucideSearch`, so they read apart from our components.',
-        selector:
-            "ImportDeclaration[source.value='lucide-react'] ImportSpecifier[imported.name=/^[A-Z]/]:not([imported.name=/^Lucide/][local.name=/^Lucide/])",
-    },
-    {
-        // Prettier wraps most class lists longer than this.
-        message:
-            'Move a class list of over 70 characters to `tv`, as an array with a string for each group of related classes.',
-        selector:
-            'JSXAttribute[name.name=/[cC]lassName$/] :matches(Literal[value=/^[^]{71,}$/], TemplateElement[value.raw=/^[^]{71,}$/])',
-    },
-]
+  {
+    message:
+      "Alias React Aria components with `RAC`, as in `Button as RACButton`, so they read apart from ours.",
+    selector:
+      "ImportDeclaration[source.value='react-aria-components'] ImportSpecifier[imported.name=/^[A-Z]/]:not([local.name=/^RAC/])",
+  },
+  {
+    message:
+      "Import Lucide icons by their `Lucide` name, as in `LucideSearch`, so they read apart from our components.",
+    selector:
+      "ImportDeclaration[source.value='lucide-react'] ImportSpecifier[imported.name=/^[A-Z]/]:not([imported.name=/^Lucide/][local.name=/^Lucide/])",
+  },
+  {
+    // A longer class list rarely fits on a line.
+    message:
+      "Move a class list of over 70 characters to `tv`, as an array with a string for each group of related classes.",
+    selector:
+      "JSXAttribute[name.name=/[cC]lassName$/] :matches(Literal[value=/^[^]{71,}$/], TemplateElement[value.raw=/^[^]{71,}$/])",
+  },
+];
 
 /** @type {import('eslint').Linter.Config} */
 const imports = {
-    files: SOURCE_FILES,
-    name: 'ui-kit/imports',
-    // The rules that are off check what TypeScript does.
-    rules: {
-        'import-x/default': 'off',
-        'import-x/first': 'error',
-        'import-x/namespace': 'off',
-        'import-x/newline-after-import': 'error',
-        'import-x/no-cycle': 'error',
-        'import-x/no-duplicates': ['error', { considerQueryString: true }],
-        'import-x/no-extraneous-dependencies': 'error',
-        'import-x/no-mutable-exports': 'error',
-        'import-x/no-relative-packages': 'error',
-        'import-x/no-self-import': 'error',
-        'import-x/no-unresolved': 'off',
-        'import-x/no-useless-path-segments': ['error', { noUselessIndex: true }],
-    },
-}
+  files: SOURCE_FILES,
+  name: "ui-kit/imports",
+  // The rules that are off check what TypeScript does.
+  rules: {
+    "import-x/default": "off",
+    "import-x/first": "error",
+    "import-x/namespace": "off",
+    "import-x/newline-after-import": "error",
+    "import-x/no-cycle": "error",
+    "import-x/no-duplicates": ["error", { considerQueryString: true }],
+    "import-x/no-extraneous-dependencies": "error",
+    "import-x/no-mutable-exports": "error",
+    "import-x/no-relative-packages": "error",
+    "import-x/no-self-import": "error",
+    "import-x/no-unresolved": "off",
+    "import-x/no-useless-path-segments": ["error", { noUselessIndex: true }],
+  },
+};
 
 /** @type {import('eslint').Linter.Config} */
 const javascript = {
-    files: SOURCE_FILES,
-    name: 'ui-kit/javascript',
-    rules: {
-        eqeqeq: ['error', 'smart'],
-        'no-console': ['error', { allow: ['warn', 'error', 'info'] }],
-        'no-implicit-coercion': 'error',
-        'no-restricted-syntax': ['error', ...RESTRICTED_SYNTAX],
-        'no-useless-rename': 'error',
-    },
-}
+  files: SOURCE_FILES,
+  name: "ui-kit/javascript",
+  rules: {
+    eqeqeq: ["error", "smart"],
+    "no-console": ["error", { allow: ["warn", "error", "info"] }],
+    "no-implicit-coercion": "error",
+    "no-restricted-syntax": ["error", ...RESTRICTED_SYNTAX],
+    "no-useless-rename": "error",
+  },
+};
 
 /** @type {import('eslint').Linter.Config} */
 const tailwind = {
-    files: SOURCE_FILES,
-    name: 'ui-kit/tailwind',
-    plugins: { 'better-tailwindcss': tailwindPlugin },
-    // Prettier's plugins sort and wrap classes.
-    rules: {
-        'better-tailwindcss/enforce-canonical-classes': 'error',
-        'better-tailwindcss/enforce-shorthand-classes': 'error',
-        'better-tailwindcss/no-conflicting-classes': 'error',
-        'better-tailwindcss/no-deprecated-classes': 'error',
-        'better-tailwindcss/no-duplicate-classes': 'error',
-        'better-tailwindcss/no-unknown-classes': 'error',
-    },
-    settings: {
-        'better-tailwindcss': {
-            cwd: import.meta.dirname,
-            entryPoint: 'apps/docs/src/index.css',
-            selectors: [
-                ...getDefaultSelectors(),
-                { kind: 'callee', match: [{ type: 'strings' }], name: '^mergeClassName$' },
-            ],
+  files: SOURCE_FILES,
+  name: "ui-kit/tailwind",
+  plugins: { "better-tailwindcss": tailwindPlugin },
+  // Prettier's plugin sorts classes.
+  rules: {
+    "better-tailwindcss/enforce-canonical-classes": "error",
+    "better-tailwindcss/enforce-shorthand-classes": "error",
+    "better-tailwindcss/no-conflicting-classes": "error",
+    "better-tailwindcss/no-deprecated-classes": "error",
+    "better-tailwindcss/no-duplicate-classes": "error",
+    "better-tailwindcss/no-unknown-classes": "error",
+  },
+  settings: {
+    "better-tailwindcss": {
+      cwd: import.meta.dirname,
+      entryPoint: "apps/docs/src/index.css",
+      selectors: [
+        ...getDefaultSelectors(),
+        {
+          kind: "callee",
+          match: [{ type: "strings" }],
+          name: "^mergeClassName$",
         },
+      ],
     },
-}
+  },
+};
 
 /** @type {import('eslint').Linter.Config} */
 const sonarjs = {
-    name: 'ui-kit/sonarjs',
-    rules: {
-        // `@typescript-eslint/no-deprecated` reports these.
-        'sonarjs/deprecation': 'off',
-        'sonarjs/function-return-type': 'off',
-        // The default order is the same in every locale.
-        'sonarjs/no-alphabetical-sort': 'off',
-        'sonarjs/no-os-command-from-path': 'off',
-        'sonarjs/prefer-read-only-props': 'off',
-        'sonarjs/todo-tag': 'off',
-    },
-}
+  name: "ui-kit/sonarjs",
+  rules: {
+    // `@typescript-eslint/no-deprecated` reports these.
+    "sonarjs/deprecation": "off",
+    "sonarjs/function-return-type": "off",
+    // The default order is the same in every locale.
+    "sonarjs/no-alphabetical-sort": "off",
+    "sonarjs/no-os-command-from-path": "off",
+    "sonarjs/prefer-read-only-props": "off",
+    "sonarjs/todo-tag": "off",
+  },
+};
 
 /** @type {import('eslint').Linter.Config} */
 const components = {
-    files: ['packages/components/**'],
-    name: 'ui-kit/components',
-    rules: {
-        'no-restricted-syntax': [
-            'error',
-            ...RESTRICTED_SYNTAX,
-            {
-                message:
-                    'Use single quotes in Tailwind arbitrary values: the build escapes double quotes.',
-                selector: 'Literal[value=/-\\[[^\\]]*"/]',
-            },
-            {
-                message: 'Take `ref` as a prop: React 19 no longer needs `forwardRef`.',
-                selector:
-                    ":matches(CallExpression[callee.name='forwardRef'], CallExpression[callee.property.name='forwardRef'])",
-            },
-        ],
-        'react/display-name': ['error', { checkContextObjects: true, ignoreTranspilerName: true }],
-    },
-}
+  files: ["packages/components/**"],
+  name: "ui-kit/components",
+  rules: {
+    "no-restricted-syntax": [
+      "error",
+      ...RESTRICTED_SYNTAX,
+      {
+        message:
+          "Use single quotes in Tailwind arbitrary values: the build escapes double quotes.",
+        selector: 'Literal[value=/-\\[[^\\]]*"/]',
+      },
+      {
+        message: "Take `ref` as a prop: React 19 no longer needs `forwardRef`.",
+        selector:
+          ":matches(CallExpression[callee.name='forwardRef'], CallExpression[callee.property.name='forwardRef'])",
+      },
+    ],
+    "react/display-name": [
+      "error",
+      { checkContextObjects: true, ignoreTranspilerName: true },
+    ],
+  },
+};
 
 /** How each prop that many components share is described, word for word. */
 const SHARED_PROPS = {
-    className:
-        'The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.',
-    intent: 'The [intent](https://ui-kit.ai/docs/getting-started/theme#intent-api) to express, which restyles the element in its semantic color.',
-    isBorderless:
-        "Whether to hide the field's border, such as when it sits inside another bordered element.",
-    ref: "A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.",
-    showCheckmarkOnSelected: 'Whether to show a checkmark next to the selected options.',
-    slotLeft:
-        'A decorative element, such as an icon, before the content, with less padding on that side.',
-    slotRight:
-        'A decorative element, such as an icon, after the content, with less padding on that side.',
-}
+  className:
+    "The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.",
+  intent:
+    "The [intent](https://ui-kit.ai/docs/getting-started/theme#intent-api) to express, which restyles the element in its semantic color.",
+  isBorderless:
+    "Whether to hide the field's border, such as when it sits inside another bordered element.",
+  ref: "A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.",
+  showCheckmarkOnSelected:
+    "Whether to show a checkmark next to the selected options.",
+  slotLeft:
+    "A decorative element, such as an icon, before the content, with less padding on that side.",
+  slotRight:
+    "A decorative element, such as an icon, after the content, with less padding on that side.",
+};
 
 /** @type {import('eslint').Linter.Config} */
 const modules = {
-    files: ['packages/components/src/components/*/*.tsx', 'tooling/eslint-rules/src/*.mjs'],
-    ignores: ['**/*.test.*'],
-    name: 'ui-kit/modules',
-    plugins: { 'ui-kit': { rules: { 'module-order': moduleOrder } } },
-    rules: {
-        'perfectionist/sort-modules': 'off',
-        'ui-kit/module-order': 'error',
-    },
-}
+  files: [
+    "packages/components/src/components/*/*.tsx",
+    "tooling/eslint-rules/src/*.mjs",
+  ],
+  ignores: ["**/*.test.*"],
+  name: "ui-kit/modules",
+  plugins: { "ui-kit": { rules: { "module-order": moduleOrder } } },
+  rules: {
+    "perfectionist/sort-modules": "off",
+    "ui-kit/module-order": "error",
+  },
+};
 
 /** @type {import('eslint').Linter.Config} */
 const jsdoc = {
-    files: ['packages/components/src/**'],
-    ignores: ['**/examples/**', '**/*.test.*'],
-    name: 'ui-kit/jsdoc',
-    plugins: { jsdoc: jsdocPlugin },
-    rules: {
-        'jsdoc/check-tag-names': ['error', { typed: true }],
-        'jsdoc/multiline-blocks': ['error', { noSingleLineBlocks: true }],
-        'jsdoc/no-restricted-syntax': [
-            'error',
-            {
-                contexts: Object.entries(SHARED_PROPS).map(([name, description]) => ({
-                    comment: `JsdocBlock:not([description=${JSON.stringify(description)}])`,
-                    context: `TSPropertySignature[key.name='${name}']`,
-                    message: `Describe \`${name}\` as: ${description}`,
-                })),
-            },
+  files: ["packages/components/src/**"],
+  ignores: ["**/examples/**", "**/*.test.*"],
+  name: "ui-kit/jsdoc",
+  plugins: { jsdoc: jsdocPlugin },
+  rules: {
+    "jsdoc/check-tag-names": ["error", { typed: true }],
+    "jsdoc/multiline-blocks": ["error", { noSingleLineBlocks: true }],
+    "jsdoc/no-restricted-syntax": [
+      "error",
+      {
+        contexts: Object.entries(SHARED_PROPS).map(([name, description]) => ({
+          comment: `JsdocBlock:not([description=${JSON.stringify(description)}])`,
+          context: `TSPropertySignature[key.name='${name}']`,
+          message: `Describe \`${name}\` as: ${description}`,
+        })),
+      },
+    ],
+    // Also counts a name that `{@linkcode}` links to as used.
+    "jsdoc/no-undefined-types": "error",
+    "jsdoc/require-jsdoc": [
+      "error",
+      {
+        contexts: [
+          "TSInterfaceBody > TSPropertySignature",
+          "TSInterfaceBody > TSMethodSignature",
+          "ExportNamedDeclaration > :matches(TSInterfaceDeclaration, TSTypeAliasDeclaration)[id.name!=/Props$/]",
         ],
-        // Also counts a name that `{@linkcode}` links to as used.
-        'jsdoc/no-undefined-types': 'error',
-        'jsdoc/require-jsdoc': [
-            'error',
-            {
-                contexts: [
-                    'TSInterfaceBody > TSPropertySignature',
-                    'TSInterfaceBody > TSMethodSignature',
-                    'ExportNamedDeclaration > :matches(TSInterfaceDeclaration, TSTypeAliasDeclaration)[id.name!=/Props$/]',
-                ],
-                enableFixer: false,
-                publicOnly: true,
-                require: { ArrowFunctionExpression: true, FunctionDeclaration: true },
-            },
-        ],
-    },
-}
+        enableFixer: false,
+        publicOnly: true,
+        require: { ArrowFunctionExpression: true, FunctionDeclaration: true },
+      },
+    ],
+  },
+};
 
 /** @type {import('eslint').Linter.Config} */
 const examples = {
-    files: ['packages/components/src/components/*/examples/**'],
-    name: 'ui-kit/examples',
-    rules: {
-        'no-restricted-imports': [
-            'error',
-            {
-                patterns: [
-                    {
-                        group: ['./*', '../*'],
-                        message: 'Import from `@ui-kit.ai/components`, as readers copy this code.',
-                    },
-                ],
-            },
+  files: ["packages/components/src/components/*/examples/**"],
+  name: "ui-kit/examples",
+  rules: {
+    "no-restricted-imports": [
+      "error",
+      {
+        patterns: [
+          {
+            group: ["./*", "../*"],
+            message:
+              "Import from `@ui-kit.ai/components`, as readers copy this code.",
+          },
         ],
-        'react/display-name': 'off',
-    },
-}
+      },
+    ],
+    "react/display-name": "off",
+  },
+};
 
 export default defineConfig([
-    ignores,
-    ...presets,
-    language,
-    typescript,
-    javascript,
-    imports,
-    sonarjs,
-    tailwind,
-    components,
-    modules,
-    jsdoc,
-    examples,
-])
+  ignores,
+  ...presets,
+  language,
+  typescript,
+  javascript,
+  imports,
+  sonarjs,
+  tailwind,
+  components,
+  modules,
+  jsdoc,
+  examples,
+]);

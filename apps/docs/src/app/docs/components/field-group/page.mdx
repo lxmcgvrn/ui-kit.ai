@@ -1,34 +1,31 @@
-import FieldGroupDefault from '@ui-kit.ai/components/field-group/examples/default'
-import FieldGroupSelectTextField from '@ui-kit.ai/components/field-group/examples/select-text-field'
-import FieldGroupTextFieldKbd from '@ui-kit.ai/components/field-group/examples/text-field-kbd'
+import FieldGroupDefault from "@ui-kit.ai/components/field-group/examples/default";
+import FieldGroupSelectTextField from "@ui-kit.ai/components/field-group/examples/select-text-field";
+import FieldGroupTextFieldKbd from "@ui-kit.ai/components/field-group/examples/text-field-kbd";
 
-import { getComponentMetadata } from '../../../../lib/pages'
+import { getComponentMetadata } from "../../../../lib/pages";
 
-export const generateMetadata = () => getComponentMetadata('field-group')
+export const generateMetadata = () => getComponentMetadata("field-group");
 
-<ComponentHeader name='field-group' />
+<ComponentHeader name="field-group" />
 
-<ComponentPreview
-    className='mb-8'
-    name='field-group/default'
->
-    <FieldGroupDefault />
+<ComponentPreview className="mb-8" name="field-group/default">
+  <FieldGroupDefault />
 </ComponentPreview>
 
 ## Examples
 
 ### Select + TextField
 
-<ComponentPreview name='field-group/select-text-field'>
-    <FieldGroupSelectTextField />
+<ComponentPreview name="field-group/select-text-field">
+  <FieldGroupSelectTextField />
 </ComponentPreview>
 
 ### SearchField + Kbd
 
-<ComponentPreview name='field-group/text-field-kbd'>
-    <FieldGroupTextFieldKbd />
+<ComponentPreview name="field-group/text-field-kbd">
+  <FieldGroupTextFieldKbd />
 </ComponentPreview>
 
 ## Props
 
-<Props component='FieldGroup' />
+<Props component="FieldGroup" />

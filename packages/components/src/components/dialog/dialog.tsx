@@ -1,32 +1,32 @@
-'use client'
+"use client";
 
-import type { HTMLProps, ReactNode } from 'react'
+import type { HTMLProps, ReactNode } from "react";
 import type {
-    DialogProps as RACDialogProps,
-    DialogTriggerProps as RACDialogTriggerProps,
-    ModalOverlayProps as RACModalOverlayProps,
-} from 'react-aria-components'
+  DialogProps as RACDialogProps,
+  DialogTriggerProps as RACDialogTriggerProps,
+  ModalOverlayProps as RACModalOverlayProps,
+} from "react-aria-components";
 
-import { LucideX } from 'lucide-react'
-import { useContext } from 'react'
+import { LucideX } from "lucide-react";
+import { useContext } from "react";
 import {
-    Dialog as RACDialog,
-    DialogTrigger as RACDialogTrigger,
-    Modal as RACModal,
-    ModalOverlay as RACModalOverlay,
-    OverlayTriggerStateContext as RACOverlayTriggerStateContext,
-} from 'react-aria-components'
-import { tv, twMerge } from 'tailwind-variants'
+  Dialog as RACDialog,
+  DialogTrigger as RACDialogTrigger,
+  Modal as RACModal,
+  ModalOverlay as RACModalOverlay,
+  OverlayTriggerStateContext as RACOverlayTriggerStateContext,
+} from "react-aria-components";
+import { tv, twMerge } from "tailwind-variants";
 
-import { mergeClassName } from '../../lib/merge-class-name'
-import { Button, type ButtonProps } from '../button/button'
-import { Heading, type HeadingProps } from '../heading/heading'
+import { mergeClassName } from "../../lib/merge-class-name";
+import { Button, type ButtonProps } from "../button/button";
+import { Heading, type HeadingProps } from "../heading/heading";
 
 export interface DialogProps extends RACDialogProps {
-    /**
-     * How wide the dialog is on larger screens. On small screens, it fills the width.
-     */
-    width?: 'lg' | 'md' | 'sm'
+  /**
+   * How wide the dialog is on larger screens. On small screens, it fills the width.
+   */
+  width?: "lg" | "md" | "sm";
 }
 
 /**
@@ -34,71 +34,71 @@ export interface DialogProps extends RACDialogProps {
  *
  * @see https://react-aria.adobe.com/Modal
  */
-export function Dialog({ width = 'sm', ...props }: DialogProps) {
-    return (
-        <RACDialog
-            {...props}
-            className={twMerge(dialogStyles({ width }), props.className)}
-        />
-    )
+export function Dialog({ width = "sm", ...props }: DialogProps) {
+  return (
+    <RACDialog
+      {...props}
+      className={twMerge(dialogStyles({ width }), props.className)}
+    />
+  );
 }
-Dialog.displayName = 'Dialog'
+Dialog.displayName = "Dialog";
 
 const dialogStyles = tv({
-    base: [
-        'group/dialog',
-        'flex flex-col',
-        'md:shadow-2xl',
-        'outline-0!',
-        'relative',
-        'text-left',
-        'bg-base-raised',
-        // height
-        'h-dvh max-h-dvh md:h-[unset]',
-        'w-full max-w-dvw',
-        // border
-        'rounded-none md:rounded-lg',
-        'sm:max-sm:border-0',
-        'border-default border',
-        '[[data-placement]>&]:p-4',
-    ],
-    variants: {
-        width: {
-            lg: 'md:w-[max(50rem,50dvw)]',
-            md: 'md:w-[max(35rem,35dvw)]',
-            sm: 'md:w-96',
-        },
+  base: [
+    "group/dialog",
+    "flex flex-col",
+    "md:shadow-2xl",
+    "outline-0!",
+    "relative",
+    "text-left",
+    "bg-base-raised",
+    // height
+    "h-dvh max-h-dvh md:h-[unset]",
+    "w-full max-w-dvw",
+    // border
+    "rounded-none md:rounded-lg",
+    "sm:max-sm:border-0",
+    "border-default border",
+    "[[data-placement]>&]:p-4",
+  ],
+  variants: {
+    width: {
+      lg: "md:w-[max(50rem,50dvw)]",
+      md: "md:w-[max(35rem,35dvw)]",
+      sm: "md:w-96",
     },
-})
+  },
+});
 
 export interface DialogCloseButtonProps extends Omit<
-    ButtonProps,
-    'aria-label' | 'name' | 'type' | 'variant'
+  ButtonProps,
+  "aria-label" | "name" | "type" | "variant"
 > {}
 
 /**
  * {@linkcode DialogCloseButton} closes its {@linkcode Dialog}.
  */
 export function DialogCloseButton(props: DialogCloseButtonProps) {
-    const { close } = useContext(RACOverlayTriggerStateContext) ?? {}
-    return (
-        <Button
-            {...props}
-            aria-label='Close'
-            isIcon
-            name='close'
-            onPress={(e) => {
-                props.onPress?.(e)
-                close?.()
-            }}
-            type='button'
-            variant='tertiary'
-        >
-            <LucideX />
-        </Button>
-    )
+  const { close } = useContext(RACOverlayTriggerStateContext) ?? {};
+  return (
+    <Button
+      {...props}
+      aria-label="Close"
+      isIcon
+      name="close"
+      onPress={(e) => {
+        props.onPress?.(e);
+        close?.();
+      }}
+      type="button"
+      variant="tertiary"
+    >
+      <LucideX />
+    </Button>
+  );
 }
-DialogCloseButton.displayName = 'DialogCloseButton'
+DialogCloseButton.displayName = "DialogCloseButton";
 
 export interface DialogContentProps extends HTMLProps<HTMLDivElement> {}
 
@@ -106,25 +106,25 @@ export interface DialogContentProps extends HTMLProps<HTMLDivElement> {}
  * {@linkcode DialogContent} is the scrollable content of a {@linkcode Dialog}.
  */
 export function DialogContent({ ref, ...props }: DialogContentProps) {
-    return (
-        <div
-            {...props}
-            className={twMerge(
-                'scrollbar-thin overflow-y-auto',
-                'text-base',
-                'shrink grow',
-                // padding
-                'p-4',
-                'group-has-data-dialog-footer/dialog:pb-2',
-                'group-has-data-dialog-header/dialog:pt-2',
-                props.className
-            )}
-            data-dialog-content
-            ref={ref}
-        />
-    )
+  return (
+    <div
+      {...props}
+      className={twMerge(
+        "scrollbar-thin overflow-y-auto",
+        "text-base",
+        "shrink grow",
+        // padding
+        "p-4",
+        "group-has-data-dialog-footer/dialog:pb-2",
+        "group-has-data-dialog-header/dialog:pt-2",
+        props.className,
+      )}
+      data-dialog-content
+      ref={ref}
+    />
+  );
 }
-DialogContent.displayName = 'DialogContent'
+DialogContent.displayName = "DialogContent";
 
 export interface DialogFooterProps extends HTMLProps<HTMLElement> {}
 
@@ -132,24 +132,24 @@ export interface DialogFooterProps extends HTMLProps<HTMLElement> {}
  * {@linkcode DialogFooter} is the bottom of a {@linkcode Dialog}, below its content, usually for actions.
  */
 export function DialogFooter({ children, ...props }: DialogFooterProps) {
-    return (
-        <footer
-            {...props}
-            className={twMerge(
-                'min-h-10',
-                'flex shrink-0 items-center justify-between gap-2',
-                // padding
-                'p-4',
-                'group-has-data-dialog-content/dialog:pt-2',
-                props.className
-            )}
-            data-dialog-header
-        >
-            {children}
-        </footer>
-    )
+  return (
+    <footer
+      {...props}
+      className={twMerge(
+        "min-h-10",
+        "flex shrink-0 items-center justify-between gap-2",
+        // padding
+        "p-4",
+        "group-has-data-dialog-content/dialog:pt-2",
+        props.className,
+      )}
+      data-dialog-header
+    >
+      {children}
+    </footer>
+  );
 }
-DialogFooter.displayName = 'DialogFooter'
+DialogFooter.displayName = "DialogFooter";
 
 export interface DialogHeaderProps extends HTMLProps<HTMLElement> {}
 
@@ -157,121 +157,133 @@ export interface DialogHeaderProps extends HTMLProps<HTMLElement> {}
  * {@linkcode DialogHeader} is the top of a {@linkcode Dialog}, which holds its title.
  */
 export function DialogHeader(props: DialogHeaderProps) {
-    return (
-        <header
-            {...props}
-            className={twMerge(
-                'flex shrink-0 items-center justify-between gap-4',
-                // padding
-                'p-4',
-                'group-has-data-dialog-content/dialog:pb-2',
-                props.className
-            )}
-            data-dialog-header
-        />
-    )
+  return (
+    <header
+      {...props}
+      className={twMerge(
+        "flex shrink-0 items-center justify-between gap-4",
+        // padding
+        "p-4",
+        "group-has-data-dialog-content/dialog:pb-2",
+        props.className,
+      )}
+      data-dialog-header
+    />
+  );
 }
-DialogHeader.displayName = 'DialogHeader'
+DialogHeader.displayName = "DialogHeader";
 
-export interface DialogTitleProps extends Omit<HeadingProps, 'level' | 'slot'> {}
+export interface DialogTitleProps extends Omit<
+  HeadingProps,
+  "level" | "slot"
+> {}
 
 /**
  * {@linkcode DialogTitle} is the heading of a {@linkcode Dialog}, which names it for screen readers. Without one, give
  * the {@linkcode Dialog} an `aria-label`.
  */
 export function DialogTitle({ children, ...props }: DialogTitleProps) {
-    return (
-        <Heading
-            {...props}
-            className={twMerge('mb-0 truncate text-base', props.className)}
-            level={3}
-            slot='title'
-        >
-            {children}
-        </Heading>
-    )
+  return (
+    <Heading
+      {...props}
+      className={twMerge("mb-0 truncate text-base", props.className)}
+      level={3}
+      slot="title"
+    >
+      {children}
+    </Heading>
+  );
 }
-DialogTitle.displayName = 'DialogTitle'
+DialogTitle.displayName = "DialogTitle";
 
 export interface DialogTriggerProps extends RACDialogTriggerProps {
-    /**
-     * The element that opens the dialog, and the dialog.
-     */
-    children: ReactNode
+  /**
+   * The element that opens the dialog, and the dialog.
+   */
+  children: ReactNode;
 }
 
 /**
  * {@linkcode DialogTrigger} opens a {@linkcode Dialog} when its trigger is pressed.
  */
 export function DialogTrigger(props: DialogTriggerProps) {
-    return <RACDialogTrigger {...props} />
+  return <RACDialogTrigger {...props} />;
 }
-DialogTrigger.displayName = 'DialogTrigger'
+DialogTrigger.displayName = "DialogTrigger";
 
 export interface DialogModalProps extends RACModalOverlayProps {}
 
 /**
  * {@linkcode DialogModal} holds a {@linkcode Dialog}, and blocks the rest of the page while it's open.
  */
-export function DialogModal({ isDismissable = true, ...props }: DialogModalProps) {
-    return (
-        <RACModal
-            {...props}
-            className={mergeClassName(modalStyles(), props.className)}
-            isDismissable={isDismissable}
-        />
-    )
+export function DialogModal({
+  isDismissable = true,
+  ...props
+}: DialogModalProps) {
+  return (
+    <RACModal
+      {...props}
+      className={mergeClassName(modalStyles(), props.className)}
+      isDismissable={isDismissable}
+    />
+  );
 }
-DialogModal.displayName = 'DialogModal'
+DialogModal.displayName = "DialogModal";
 
 const modalStyles = tv({
-    base: [
-        'h-dvh w-dvw md:size-auto md:max-h-[75dvh]',
-        'flex items-center justify-center',
-        'relative',
-        'forced-colors:bg-[Canvas]',
-        // transition
-        'transition-transform duration-200',
-        // entering
-        // 'md:entering:translate-y-4',
-        'entering:ease-out',
-        'md:entering:scale-95',
-        // exiting
-        // 'md:exiting:translate-y-4',
-        'entering:ease-in',
-        'md:entering:scale-98',
-        'exiting:pointer-events-none', // ensure content behind is immediately interactive
-    ],
-})
+  base: [
+    "h-dvh w-dvw md:size-auto md:max-h-[75dvh]",
+    "flex items-center justify-center",
+    "relative",
+    "forced-colors:bg-[Canvas]",
+    // transition
+    "transition-transform duration-200",
+    // entering
+    // 'md:entering:translate-y-4',
+    "entering:ease-out",
+    "md:entering:scale-95",
+    // exiting
+    // 'md:exiting:translate-y-4',
+    "entering:ease-in",
+    "md:entering:scale-98",
+    "exiting:pointer-events-none", // ensure content behind is immediately interactive
+  ],
+});
 
-export interface DialogModalOverlayProps extends Omit<RACModalOverlayProps, 'className'> {}
+export interface DialogModalOverlayProps extends Omit<
+  RACModalOverlayProps,
+  "className"
+> {}
 
 /**
  * {@linkcode DialogModalOverlay} dims the page behind a {@linkcode DialogModal}.
  */
-export function DialogModalOverlay({ isDismissable = true, ...props }: DialogModalOverlayProps) {
-    return (
-        <RACModalOverlay
-            {...props}
-            className={modalOverlayStyles()}
-            isDismissable={isDismissable}
-        />
-    )
+export function DialogModalOverlay({
+  isDismissable = true,
+  ...props
+}: DialogModalOverlayProps) {
+  return (
+    <RACModalOverlay
+      {...props}
+      className={modalOverlayStyles()}
+      isDismissable={isDismissable}
+    />
+  );
 }
-DialogModalOverlay.displayName = 'DialogModalOverlay'
+DialogModalOverlay.displayName = "DialogModalOverlay";
 
 const modalOverlayStyles = tv({
-    base: [
-        'fixed inset-0 z-50',
-        'h-dvh w-dvw',
-        'flex items-center justify-center text-center',
-        // 'bg-[#000000]/25 backdrop-blur-3xl',
-        // transition properties
-        'transition-opacity ease-out',
-        // entering
-        'entering:opacity-0',
-        // exiting
-        'exiting:opacity-0',
-        'exiting:pointer-events-none', // ensure content behind is immediately interactive
-    ],
-})
+  base: [
+    "fixed inset-0 z-50",
+    "h-dvh w-dvw",
+    "flex items-center justify-center text-center",
+    // 'bg-[#000000]/25 backdrop-blur-3xl',
+    // transition properties
+    "transition-opacity ease-out",
+    // entering
+    "entering:opacity-0",
+    // exiting
+    "exiting:opacity-0",
+    "exiting:pointer-events-none", // ensure content behind is immediately interactive
+  ],
+});

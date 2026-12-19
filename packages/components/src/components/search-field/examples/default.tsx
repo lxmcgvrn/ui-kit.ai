@@ -1,17 +1,18 @@
-import { FieldGroup, Input, SearchField, SearchFieldClearButton } from '@ui-kit.ai/components'
-import { LucideSearch } from 'lucide-react'
+import {
+  FieldGroup,
+  Input,
+  SearchField,
+  SearchFieldClearButton,
+} from "@ui-kit.ai/components";
+import { LucideSearch } from "lucide-react";
 
 export default function SearchFieldDefault() {
-    return (
-        <SearchField aria-label='Search'>
-            <FieldGroup>
-                <Input
-                    icon={<LucideSearch />}
-                    isBorderless
-                    placeholder='Search...'
-                />
-                <SearchFieldClearButton />
-            </FieldGroup>
-        </SearchField>
-    )
+  return (
+    <SearchField aria-label="Search">
+      <FieldGroup>
+        <Input icon={<LucideSearch />} isBorderless placeholder="Search..." />
+        <SearchFieldClearButton />
+      </FieldGroup>
+    </SearchField>
+  );
 }

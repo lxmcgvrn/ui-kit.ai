@@ -1,15 +1,15 @@
-import * as fs from 'node:fs'
-import * as path from 'node:path'
+import * as fs from "node:fs";
+import * as path from "node:path";
 
-import { ColorPalette, DEFAULT_COLOR_PALETTE_INPUT } from './palette'
+import { ColorPalette, DEFAULT_COLOR_PALETTE_INPUT } from "./palette";
 
-const outputPath = path.resolve(import.meta.dirname, 'style.css')
+const outputPath = path.resolve(import.meta.dirname, "style.css");
 
-const palette = new ColorPalette(DEFAULT_COLOR_PALETTE_INPUT)
+const palette = new ColorPalette(DEFAULT_COLOR_PALETTE_INPUT);
 
 const css = palette.css({
-    overrideTwColors: true,
-    selector: '@theme',
-})
+  overrideTwColors: true,
+  selector: "@theme",
+});
 
-fs.writeFileSync(outputPath, css)
+fs.writeFileSync(outputPath, css);

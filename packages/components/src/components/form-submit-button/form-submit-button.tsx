@@ -1,10 +1,10 @@
-'use client'
+"use client";
 
-import { useFormState } from 'react-hook-form'
+import { useFormState } from "react-hook-form";
 
-import type { Form } from '../form/form'
+import type { Form } from "../form/form";
 
-import { Button, type ButtonProps } from '../button/button'
+import { Button, type ButtonProps } from "../button/button";
 
 export interface FormSubmitButtonProps extends ButtonProps {}
 
@@ -13,22 +13,26 @@ export interface FormSubmitButtonProps extends ButtonProps {}
  * submits.
  */
 export function FormSubmitButton({
-    children = 'Submit',
-    variant = 'primary',
-    ...props
+  children = "Submit",
+  variant = "primary",
+  ...props
 }: FormSubmitButtonProps) {
-    const { isDirty, isSubmitting, isValidating } = useFormState()
+  const { isDirty, isSubmitting, isValidating } = useFormState();
 
-    return (
-        <Button
-            {...props}
-            isDisabled={isDirty === false}
-            isPending={props.isPending === true || isSubmitting === true || isValidating === true}
-            type='submit'
-            variant={variant}
-        >
-            {children}
-        </Button>
-    )
+  return (
+    <Button
+      {...props}
+      isDisabled={isDirty === false}
+      isPending={
+        props.isPending === true ||
+        isSubmitting === true ||
+        isValidating === true
+      }
+      type="submit"
+      variant={variant}
+    >
+      {children}
+    </Button>
+  );
 }
-FormSubmitButton.displayName = 'FormSubmitButton'
+FormSubmitButton.displayName = "FormSubmitButton";

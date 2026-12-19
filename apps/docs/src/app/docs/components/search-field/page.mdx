@@ -1,52 +1,49 @@
-import SearchFieldDefault from '@ui-kit.ai/components/search-field/examples/default'
-import SearchFieldDisabled from '@ui-kit.ai/components/search-field/examples/disabled'
-import SearchFieldReadOnly from '@ui-kit.ai/components/search-field/examples/read-only'
-import SearchFieldWithCustomWidth from '@ui-kit.ai/components/search-field/examples/with-custom-width'
-import SearchFieldWithDefaultValue from '@ui-kit.ai/components/search-field/examples/with-default-value'
+import SearchFieldDefault from "@ui-kit.ai/components/search-field/examples/default";
+import SearchFieldDisabled from "@ui-kit.ai/components/search-field/examples/disabled";
+import SearchFieldReadOnly from "@ui-kit.ai/components/search-field/examples/read-only";
+import SearchFieldWithCustomWidth from "@ui-kit.ai/components/search-field/examples/with-custom-width";
+import SearchFieldWithDefaultValue from "@ui-kit.ai/components/search-field/examples/with-default-value";
 
-import { getComponentMetadata } from '../../../../lib/pages'
+import { getComponentMetadata } from "../../../../lib/pages";
 
-export const generateMetadata = () => getComponentMetadata('search-field')
+export const generateMetadata = () => getComponentMetadata("search-field");
 
-<ComponentHeader name='search-field' />
+<ComponentHeader name="search-field" />
 
-<ComponentPreview
-    className='mb-8'
-    name='search-field/default'
->
-    <SearchFieldDefault />
+<ComponentPreview className="mb-8" name="search-field/default">
+  <SearchFieldDefault />
 </ComponentPreview>
 
 ## Examples
 
 ### Disabled
 
-<ComponentPreview name='search-field/disabled'>
-    <SearchFieldDisabled />
+<ComponentPreview name="search-field/disabled">
+  <SearchFieldDisabled />
 </ComponentPreview>
 
 ### Read only
 
-<ComponentPreview name='search-field/read-only'>
-    <SearchFieldReadOnly />
+<ComponentPreview name="search-field/read-only">
+  <SearchFieldReadOnly />
 </ComponentPreview>
 
 ### With custom width
 
-<ComponentPreview name='search-field/with-custom-width'>
-    <SearchFieldWithCustomWidth />
+<ComponentPreview name="search-field/with-custom-width">
+  <SearchFieldWithCustomWidth />
 </ComponentPreview>
 
 ### With default value
 
-<ComponentPreview name='search-field/with-default-value'>
-    <SearchFieldWithDefaultValue />
+<ComponentPreview name="search-field/with-default-value">
+  <SearchFieldWithDefaultValue />
 </ComponentPreview>
 
 ## Props
 
-<Props component='SearchField' />
+<Props component="SearchField" />
 
 ### SearchFieldClearButton
 
-<Props component='SearchFieldClearButton' />
+<Props component="SearchFieldClearButton" />

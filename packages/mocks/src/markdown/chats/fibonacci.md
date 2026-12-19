@@ -6,21 +6,21 @@ Here are implementations of the Fibonacci sequence in TypeScript, Python, and Ru
 
 ```typescript
 function fibonacci(n: number): number {
-    if (n <= 1) return n
+  if (n <= 1) return n;
 
-    let a = 0,
-        b = 1
-    for (let i = 2; i <= n; i++) {
-        ;[a, b] = [b, a + b]
-    }
-    return b
+  let a = 0,
+    b = 1;
+  for (let i = 2; i <= n; i++) {
+    [a, b] = [b, a + b];
+  }
+  return b;
 }
 
 // Generate sequence
 function fibonacciSequence(n: number): number[] {
-    return Array(n)
-        .fill(0)
-        .map((_, i) => fibonacci(i))
+  return Array(n)
+    .fill(0)
+    .map((_, i) => fibonacci(i));
 }
 ```
 

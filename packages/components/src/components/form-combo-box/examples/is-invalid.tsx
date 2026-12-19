@@ -1,35 +1,32 @@
-'use client'
+"use client";
 
 import {
-    ComboBoxButton,
-    ComboBoxFieldGroup,
-    ComboBoxInput,
-    Form,
-    FormComboBox,
-    Label,
-} from '@ui-kit.ai/components'
+  ComboBoxButton,
+  ComboBoxFieldGroup,
+  ComboBoxInput,
+  Form,
+  FormComboBox,
+  Label,
+} from "@ui-kit.ai/components";
 
 export default function FormComboBoxIsInvalid() {
-    return (
-        <Form onSubmit={() => {}}>
-            <FormComboBox
-                isInvalid
-                items={[
-                    { id: 'apple', textValue: 'Apple' },
-                    { id: 'banana', textValue: 'Banana' },
-                    { id: 'cherry', textValue: 'Cherry' },
-                ]}
-                name='fruit'
-            >
-                <Label>Favorite fruit</Label>
-                <ComboBoxFieldGroup>
-                    <ComboBoxInput
-                        isBorderless
-                        placeholder='Type to search...'
-                    />
-                    <ComboBoxButton />
-                </ComboBoxFieldGroup>
-            </FormComboBox>
-        </Form>
-    )
+  return (
+    <Form onSubmit={() => {}}>
+      <FormComboBox
+        isInvalid
+        items={[
+          { id: "apple", textValue: "Apple" },
+          { id: "banana", textValue: "Banana" },
+          { id: "cherry", textValue: "Cherry" },
+        ]}
+        name="fruit"
+      >
+        <Label>Favorite fruit</Label>
+        <ComboBoxFieldGroup>
+          <ComboBoxInput isBorderless placeholder="Type to search..." />
+          <ComboBoxButton />
+        </ComboBoxFieldGroup>
+      </FormComboBox>
+    </Form>
+  );
 }

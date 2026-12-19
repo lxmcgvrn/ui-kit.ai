@@ -1,10 +1,5 @@
-import { Input } from '@ui-kit.ai/components'
+import { Input } from "@ui-kit.ai/components";
 
 export default function InputBorderless() {
-    return (
-        <Input
-            isBorderless
-            placeholder='Enter your name'
-        />
-    )
+  return <Input isBorderless placeholder="Enter your name" />;
 }

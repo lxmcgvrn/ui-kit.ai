@@ -1,24 +1,12 @@
-import { ColorSwatch } from '@ui-kit.ai/components'
+import { ColorSwatch } from "@ui-kit.ai/components";
 
 export default function ColorSwatchCustomSize() {
-    return (
-        <div className='flex items-center gap-2'>
-            <ColorSwatch
-                className='size-16'
-                color='#3E63DD'
-            />
-            <ColorSwatch
-                className='size-16'
-                color='#E54666'
-            />
-            <ColorSwatch
-                className='size-16'
-                color='#29A383'
-            />
-            <ColorSwatch
-                className='size-16'
-                color='#FFC53D'
-            />
-        </div>
-    )
+  return (
+    <div className="flex items-center gap-2">
+      <ColorSwatch className="size-16" color="#3E63DD" />
+      <ColorSwatch className="size-16" color="#E54666" />
+      <ColorSwatch className="size-16" color="#29A383" />
+      <ColorSwatch className="size-16" color="#FFC53D" />
+    </div>
+  );
 }

@@ -1,39 +1,36 @@
-'use client'
+"use client";
 
 import {
-    FieldGroup,
-    Form,
-    FormSubmitButton,
-    FormTextField,
-    Input,
-    Label,
-    TextFieldClearButton,
-} from '@ui-kit.ai/components'
-import { LucideAtSign } from 'lucide-react'
+  FieldGroup,
+  Form,
+  FormSubmitButton,
+  FormTextField,
+  Input,
+  Label,
+  TextFieldClearButton,
+} from "@ui-kit.ai/components";
+import { LucideAtSign } from "lucide-react";
 
 export default function FormSubmitButtonDefault() {
-    return (
-        <Form
-            className='flex flex-col'
-            onSubmit={async () => {
-                await new Promise((resolve) => setTimeout(resolve, 1000))
-            }}
-        >
-            <FormTextField
-                className='mb-4'
-                name='email'
-            >
-                <Label>Email</Label>
-                <FieldGroup>
-                    <Input
-                        icon={<LucideAtSign />}
-                        isBorderless
-                        placeholder='Enter your email address'
-                    />
-                    <TextFieldClearButton />
-                </FieldGroup>
-            </FormTextField>
-            <FormSubmitButton className='ml-auto'>Submit</FormSubmitButton>
-        </Form>
-    )
+  return (
+    <Form
+      className="flex flex-col"
+      onSubmit={async () => {
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+      }}
+    >
+      <FormTextField className="mb-4" name="email">
+        <Label>Email</Label>
+        <FieldGroup>
+          <Input
+            icon={<LucideAtSign />}
+            isBorderless
+            placeholder="Enter your email address"
+          />
+          <TextFieldClearButton />
+        </FieldGroup>
+      </FormTextField>
+      <FormSubmitButton className="ml-auto">Submit</FormSubmitButton>
+    </Form>
+  );
 }

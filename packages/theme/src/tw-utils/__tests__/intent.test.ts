@@ -1,6 +1,6 @@
-import { expect, test } from 'vitest'
+import { expect, test } from "vitest";
 
-import { genIntentUtils } from '../intent'
+import { genIntentUtils } from "../intent";
 
 const EXPECTED = `
 @utility default {
@@ -73,8 +73,8 @@ const EXPECTED = `
 	--theme-default-text-lo-contrast: var(--theme-warning-text-lo-contrast);
 	--theme-default-text-placeholder: var(--theme-warning-text-placeholder);
 }
-`
+`;
 
-test('genIntentUtils', async () => {
-    expect(`\n${await genIntentUtils()}\n`).toEqual(EXPECTED)
-})
+test("genIntentUtils", async () => {
+  expect(`\n${await genIntentUtils()}\n`).toEqual(EXPECTED);
+});

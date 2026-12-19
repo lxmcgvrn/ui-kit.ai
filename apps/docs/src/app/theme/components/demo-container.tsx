@@ -1,17 +1,22 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react";
 
-import { twMerge } from 'tailwind-variants'
+import { twMerge } from "tailwind-variants";
 
 export function DemoContainer({
-    children,
-    className,
+  children,
+  className,
 }: {
-    children: ReactNode
-    className?: string
+  children: ReactNode;
+  className?: string;
 }) {
-    return (
-        <div className={twMerge('border border-dashed border-default rounded-lg p-4', className)}>
-            {children}
-        </div>
-    )
+  return (
+    <div
+      className={twMerge(
+        "border-default rounded-lg border border-dashed p-4",
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
 }

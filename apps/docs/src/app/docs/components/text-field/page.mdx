@@ -1,53 +1,50 @@
-import TextFieldDefault from '@ui-kit.ai/components/text-field/examples/default'
-import TextFieldIsDisabled from '@ui-kit.ai/components/text-field/examples/is-disabled'
-import TextFieldIsInvalid from '@ui-kit.ai/components/text-field/examples/is-invalid'
-import TextFieldIsReadOnly from '@ui-kit.ai/components/text-field/examples/is-read-only'
+import TextFieldDefault from "@ui-kit.ai/components/text-field/examples/default";
+import TextFieldIsDisabled from "@ui-kit.ai/components/text-field/examples/is-disabled";
+import TextFieldIsInvalid from "@ui-kit.ai/components/text-field/examples/is-invalid";
+import TextFieldIsReadOnly from "@ui-kit.ai/components/text-field/examples/is-read-only";
 
-import { getComponentMetadata } from '../../../../lib/pages'
+import { getComponentMetadata } from "../../../../lib/pages";
 
-export const generateMetadata = () => getComponentMetadata('text-field')
+export const generateMetadata = () => getComponentMetadata("text-field");
 
-<ComponentHeader name='text-field' />
+<ComponentHeader name="text-field" />
 
-<ComponentPreview
-    className='mb-8'
-    name='text-field/default'
->
-    <TextFieldDefault />
+<ComponentPreview className="mb-8" name="text-field/default">
+  <TextFieldDefault />
 </ComponentPreview>
 
 ## Examples
 
 ### Disabled
 
-<ComponentPreview name='text-field/is-disabled'>
-    <TextFieldIsDisabled />
+<ComponentPreview name="text-field/is-disabled">
+  <TextFieldIsDisabled />
 </ComponentPreview>
 
 ### Invalid
 
-<ComponentPreview name='text-field/is-invalid'>
-    <TextFieldIsInvalid />
+<ComponentPreview name="text-field/is-invalid">
+  <TextFieldIsInvalid />
 </ComponentPreview>
 
 ### Read only
 
-<ComponentPreview name='text-field/is-read-only'>
-    <TextFieldIsReadOnly />
+<ComponentPreview name="text-field/is-read-only">
+  <TextFieldIsReadOnly />
 </ComponentPreview>
 
 ## Props
 
-<Props component='TextField' />
+<Props component="TextField" />
 
 ### TextFieldClearButton
 
-<Props component='TextFieldClearButton' />
+<Props component="TextFieldClearButton" />
 
 ### TextFieldCopyButton
 
-<Props component='TextFieldCopyButton' />
+<Props component="TextFieldCopyButton" />
 
 ### TextFieldVisibilityButton
 
-<Props component='TextFieldVisibilityButton' />
+<Props component="TextFieldVisibilityButton" />

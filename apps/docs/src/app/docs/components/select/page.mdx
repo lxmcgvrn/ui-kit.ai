@@ -1,52 +1,49 @@
-import SelectDefault from '@ui-kit.ai/components/select/examples/default'
-import SelectDisabledKeys from '@ui-kit.ai/components/select/examples/disabled-keys'
-import SelectIsBorderless from '@ui-kit.ai/components/select/examples/is-borderless'
-import SelectIsDisabled from '@ui-kit.ai/components/select/examples/is-disabled'
-import SelectIsInvalid from '@ui-kit.ai/components/select/examples/is-invalid'
+import SelectDefault from "@ui-kit.ai/components/select/examples/default";
+import SelectDisabledKeys from "@ui-kit.ai/components/select/examples/disabled-keys";
+import SelectIsBorderless from "@ui-kit.ai/components/select/examples/is-borderless";
+import SelectIsDisabled from "@ui-kit.ai/components/select/examples/is-disabled";
+import SelectIsInvalid from "@ui-kit.ai/components/select/examples/is-invalid";
 
-import { getComponentMetadata } from '../../../../lib/pages'
+import { getComponentMetadata } from "../../../../lib/pages";
 
-export const generateMetadata = () => getComponentMetadata('select')
+export const generateMetadata = () => getComponentMetadata("select");
 
-<ComponentHeader name='select' />
+<ComponentHeader name="select" />
 
-<ComponentPreview
-    className='mb-8'
-    name='select/default'
->
-    <SelectDefault />
+<ComponentPreview className="mb-8" name="select/default">
+  <SelectDefault />
 </ComponentPreview>
 
 ## Examples
 
 ### Disabled keys
 
-<ComponentPreview name='select/disabled-keys'>
-    <SelectDisabledKeys />
+<ComponentPreview name="select/disabled-keys">
+  <SelectDisabledKeys />
 </ComponentPreview>
 
 ### Borderless
 
-<ComponentPreview name='select/is-borderless'>
-    <SelectIsBorderless />
+<ComponentPreview name="select/is-borderless">
+  <SelectIsBorderless />
 </ComponentPreview>
 
 ### Disabled
 
-<ComponentPreview name='select/is-disabled'>
-    <SelectIsDisabled />
+<ComponentPreview name="select/is-disabled">
+  <SelectIsDisabled />
 </ComponentPreview>
 
 ### Invalid
 
-<ComponentPreview name='select/is-invalid'>
-    <SelectIsInvalid />
+<ComponentPreview name="select/is-invalid">
+  <SelectIsInvalid />
 </ComponentPreview>
 
 ## Props
 
-<Props component='Select' />
+<Props component="Select" />
 
 ### SelectButton
 
-<Props component='SelectButton' />
+<Props component="SelectButton" />

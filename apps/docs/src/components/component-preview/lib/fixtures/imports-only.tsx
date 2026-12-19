@@ -1,5 +1,5 @@
-import { Button } from '@ui-kit.ai/components'
+import { Button } from "@ui-kit.ai/components";
 
 export default function ImportsOnly() {
-    return <Button variant='primary'>Save</Button>
+  return <Button variant="primary">Save</Button>;
 }

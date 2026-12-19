@@ -1,106 +1,104 @@
 {
-    "name": "@ui-kit.ai/components",
-    "version": "0.0.15",
-    "description": "",
-    "keywords": [],
-    "homepage": "https://ui-kit.ai",
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/lxmcgvrn/ui-kit.ai"
-    },
-    "license": "MIT",
-    "author": "Alex McGovern",
-    "sideEffects": [
-        "**/*.css"
-    ],
-    "type": "module",
-    "imports": {
-        "#highlighted": {
-            "react-server": "./src/lib/highlighted.server.tsx",
-            "default": "./src/lib/highlighted.tsx"
-        }
-    },
-    "exports": {
-        ".": "./src/index.ts",
-        "./*": "./src/components/*.tsx",
-        "./*.png": "./__screenshots__/*.png",
-        "./style.css": "./src/index.css",
-        "./package.json": "./package.json"
-    },
-    "main": "src/index.ts",
-    "types": "src/index.ts",
-    "files": [
-        "dist"
-    ],
-    "scripts": {
-        "build": "vite build",
-        "check:eslint": "eslint .",
-        "check:prettier": "prettier . --check",
-        "check:tsc": "tsc",
-        "check:visual": "VISUAL_REGRESSION=1 pnpm --workspace-root exec vitest run --project components:browser",
-        "fix:eslint": "eslint . --fix",
-        "fix:prettier": "prettier . --write"
-    },
-    "dependencies": {
-        "lucide-react": "1.91.0",
-        "remark-gfm": "4.0.1",
-        "shiki": "4.6.1",
-        "tailwind-variants": "4.1.0",
-        "tailwindcss": "4.3.5",
-        "tailwindcss-animate": "1.0.7",
-        "tailwindcss-react-aria-components": "2.2.0"
-    },
-    "devDependencies": {
-        "@fontsource-variable/inter": "5.3.2",
-        "@hookform/resolvers": "7.0.14",
-        "@microsoft/api-extractor": "catalog:",
-        "@types/node": "22.20.8",
-        "@types/react": "19.3.3",
-        "@types/react-dom": "19.3.0",
-        "@ui-kit.ai/theme": "workspace:*",
-        "@vitejs/plugin-react": "catalog:",
-        "react": "catalog:",
-        "react-aria-components": "1.23.0",
-        "react-dom": "catalog:",
-        "react-hook-form": "7.93.0",
-        "react-markdown": "10.1.0",
-        "react-server-dom-parcel": "catalog:",
-        "typescript": "catalog:",
-        "vite": "catalog:",
-        "vite-plugin-dts": "catalog:",
-        "vitest": "catalog:",
-        "vitest-browser-react": "catalog:",
-        "zod": "4.6.7"
-    },
-    "peerDependencies": {
-        "@types/react": "^19.0.0",
-        "react": "^19.0.0",
-        "react-aria-components": "^1.23.0",
-        "react-dom": "^19.0.0",
-        "react-hook-form": "^7.56.4",
-        "react-markdown": "^10.1.0"
-    },
-    "peerDependenciesMeta": {
-        "@types/react": {
-            "optional": true
-        }
-    },
-    "engines": {
-        "node": ">=22"
-    },
-    "publishConfig": {
-        "exports": {
-            ".": "./dist/index.js",
-            "./style.css": "./dist/style.css",
-            "./package.json": "./package.json"
-        },
-        "imports": {
-            "#highlighted": {
-                "react-server": "./dist/lib/highlighted.server.js",
-                "default": "./dist/lib/highlighted.js"
-            }
-        },
-        "main": "dist/index.js",
-        "types": "dist/index.d.ts"
+  "name": "@ui-kit.ai/components",
+  "version": "0.0.15",
+  "description": "",
+  "keywords": [],
+  "homepage": "https://ui-kit.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lxmcgvrn/ui-kit.ai"
+  },
+  "license": "MIT",
+  "author": "Alex McGovern",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "type": "module",
+  "imports": {
+    "#highlighted": {
+      "react-server": "./src/lib/highlighted.server.tsx",
+      "default": "./src/lib/highlighted.tsx"
     }
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/components/*.tsx",
+    "./*.png": "./__screenshots__/*.png",
+    "./style.css": "./src/index.css",
+    "./package.json": "./package.json"
+  },
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "check:eslint": "eslint .",
+    "check:tsc": "tsc",
+    "check:visual": "VISUAL_REGRESSION=1 pnpm --workspace-root exec vitest run --project components:browser",
+    "fix:eslint": "eslint . --fix"
+  },
+  "dependencies": {
+    "lucide-react": "1.91.0",
+    "remark-gfm": "4.0.1",
+    "shiki": "4.6.1",
+    "tailwind-variants": "4.1.0",
+    "tailwindcss": "4.3.5",
+    "tailwindcss-animate": "1.0.7",
+    "tailwindcss-react-aria-components": "2.2.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "5.3.2",
+    "@hookform/resolvers": "7.0.14",
+    "@microsoft/api-extractor": "catalog:",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@ui-kit.ai/theme": "workspace:*",
+    "@vitejs/plugin-react": "catalog:",
+    "react": "catalog:",
+    "react-aria-components": "1.23.0",
+    "react-dom": "catalog:",
+    "react-hook-form": "7.93.0",
+    "react-markdown": "10.1.0",
+    "react-server-dom-parcel": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plugin-dts": "catalog:",
+    "vitest": "catalog:",
+    "vitest-browser-react": "catalog:",
+    "zod": "4.6.7"
+  },
+  "peerDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "react-aria-components": "^1.23.0",
+    "react-dom": "^19.0.0",
+    "react-hook-form": "^7.56.4",
+    "react-markdown": "^10.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@types/react": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./style.css": "./dist/style.css",
+      "./package.json": "./package.json"
+    },
+    "imports": {
+      "#highlighted": {
+        "react-server": "./dist/lib/highlighted.server.js",
+        "default": "./dist/lib/highlighted.js"
+      }
+    },
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts"
+  }
 }

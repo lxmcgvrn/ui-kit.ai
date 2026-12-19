@@ -1,3 +1,5 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react";
 
-export const Card = ({ children }: { children?: ReactNode }) => <div>{children}</div>
+export const Card = ({ children }: { children?: ReactNode }) => (
+  <div>{children}</div>
+);

@@ -1,42 +1,39 @@
-import TooltipDefault from '@ui-kit.ai/components/tooltip/examples/default'
-import TooltipPlacement from '@ui-kit.ai/components/tooltip/examples/placement'
-import TooltipTrigger from '@ui-kit.ai/components/tooltip/examples/trigger'
+import TooltipDefault from "@ui-kit.ai/components/tooltip/examples/default";
+import TooltipPlacement from "@ui-kit.ai/components/tooltip/examples/placement";
+import TooltipTrigger from "@ui-kit.ai/components/tooltip/examples/trigger";
 
-import { getComponentMetadata } from '../../../../lib/pages'
+import { getComponentMetadata } from "../../../../lib/pages";
 
-export const generateMetadata = () => getComponentMetadata('tooltip')
+export const generateMetadata = () => getComponentMetadata("tooltip");
 
-<ComponentHeader name='tooltip' />
+<ComponentHeader name="tooltip" />
 
-<ComponentPreview
-    className='mb-8'
-    name='tooltip/default'
->
-    <TooltipDefault />
+<ComponentPreview className="mb-8" name="tooltip/default">
+  <TooltipDefault />
 </ComponentPreview>
 
 ## Examples
 
 ### Placement
 
-<ComponentPreview name='tooltip/placement'>
-    <TooltipPlacement />
+<ComponentPreview name="tooltip/placement">
+  <TooltipPlacement />
 </ComponentPreview>
 
 ### Trigger
 
-<ComponentPreview name='tooltip/trigger'>
-    <TooltipTrigger />
+<ComponentPreview name="tooltip/trigger">
+  <TooltipTrigger />
 </ComponentPreview>
 
 ## Props
 
-<Props component='Tooltip' />
+<Props component="Tooltip" />
 
 ### TooltipInfoButton
 
-<Props component='TooltipInfoButton' />
+<Props component="TooltipInfoButton" />
 
 ### TooltipTrigger
 
-<Props component='TooltipTrigger' />
+<Props component="TooltipTrigger" />

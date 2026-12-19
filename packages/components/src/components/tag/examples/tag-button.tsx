@@ -1,5 +1,5 @@
-import { TagButton } from '@ui-kit.ai/components'
+import { TagButton } from "@ui-kit.ai/components";
 
 export default function TagTagButton() {
-    return <TagButton>In stock</TagButton>
+  return <TagButton>In stock</TagButton>;
 }

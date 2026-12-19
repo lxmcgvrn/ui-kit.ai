@@ -1,27 +1,24 @@
-import CardBorderedHeader from '@ui-kit.ai/components/card/examples/bordered-header'
-import CardDefault from '@ui-kit.ai/components/card/examples/default'
-import CardLinked from '@ui-kit.ai/components/card/examples/linked'
-import CardWithForm from '@ui-kit.ai/components/card/examples/with-form'
+import CardBorderedHeader from "@ui-kit.ai/components/card/examples/bordered-header";
+import CardDefault from "@ui-kit.ai/components/card/examples/default";
+import CardLinked from "@ui-kit.ai/components/card/examples/linked";
+import CardWithForm from "@ui-kit.ai/components/card/examples/with-form";
 
-import { getComponentMetadata } from '../../../../lib/pages'
+import { getComponentMetadata } from "../../../../lib/pages";
 
-export const generateMetadata = () => getComponentMetadata('card')
+export const generateMetadata = () => getComponentMetadata("card");
 
-<ComponentHeader name='card' />
+<ComponentHeader name="card" />
 
-<ComponentPreview
-    className='mb-8'
-    name='card/default'
->
-    <CardDefault />
+<ComponentPreview className="mb-8" name="card/default">
+  <CardDefault />
 </ComponentPreview>
 
 ## Examples
 
 ### Bordered header
 
-<ComponentPreview name='card/bordered-header'>
-    <CardBorderedHeader />
+<ComponentPreview name="card/bordered-header">
+  <CardBorderedHeader />
 </ComponentPreview>
 
 ### Linked
@@ -29,32 +26,32 @@ export const generateMetadata = () => getComponentMetadata('card')
 The link is only the card's title, so that's all a screen reader reads out, but clicking anywhere in the card follows it.
 Give other links and buttons in the card `className='relative'`, so they still work.
 
-<ComponentPreview name='card/linked'>
-    <CardLinked />
+<ComponentPreview name="card/linked">
+  <CardLinked />
 </ComponentPreview>
 
 ### Card with form
 
-<ComponentPreview name='card/with-form'>
-    <CardWithForm />
+<ComponentPreview name="card/with-form">
+  <CardWithForm />
 </ComponentPreview>
 
 ## Props
 
-<Props component='Card' />
+<Props component="Card" />
 
 ### CardHeader
 
-<Props component='CardHeader' />
+<Props component="CardHeader" />
 
 ### CardTitle
 
-<Props component='CardTitle' />
+<Props component="CardTitle" />
 
 ### CardBody
 
-<Props component='CardBody' />
+<Props component="CardBody" />
 
 ### CardFooter
 
-<Props component='CardFooter' />
+<Props component="CardFooter" />

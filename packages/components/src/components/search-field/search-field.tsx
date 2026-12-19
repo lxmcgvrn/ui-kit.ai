@@ -1,21 +1,21 @@
-'use client'
+"use client";
 
-import type { ComponentProps, ForwardedRef } from 'react'
-import type { SearchFieldProps as RACSearchFieldProps } from 'react-aria-components'
+import type { ComponentProps, ForwardedRef } from "react";
+import type { SearchFieldProps as RACSearchFieldProps } from "react-aria-components";
 
-import { LucideX } from 'lucide-react'
-import { SearchField as RACSearchField } from 'react-aria-components'
+import { LucideX } from "lucide-react";
+import { SearchField as RACSearchField } from "react-aria-components";
 
-import { mergeClassName } from '../../lib/merge-class-name'
-import { FieldButton } from '../field-button/field-button'
-import { Input } from '../input/input'
-import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
+import { mergeClassName } from "../../lib/merge-class-name";
+import { FieldButton } from "../field-button/field-button";
+import { Input } from "../input/input";
+import { Tooltip, TooltipTrigger } from "../tooltip/tooltip";
 
 export interface SearchFieldProps extends RACSearchFieldProps {
-    /**
-     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
-     */
-    ref?: ForwardedRef<HTMLDivElement>
+  /**
+   * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+   */
+  ref?: ForwardedRef<HTMLDivElement>;
 }
 
 /**
@@ -23,37 +23,39 @@ export interface SearchFieldProps extends RACSearchFieldProps {
  *
  * @see https://react-aria.adobe.com/SearchField
  */
-export function SearchField({ children = <Input />, ref, ...props }: SearchFieldProps) {
-    return (
-        <RACSearchField
-            {...props}
-            className={mergeClassName('group relative w-full grow', props.className)}
-            ref={ref}
-        >
-            {children}
-        </RACSearchField>
-    )
+export function SearchField({
+  children = <Input />,
+  ref,
+  ...props
+}: SearchFieldProps) {
+  return (
+    <RACSearchField
+      {...props}
+      className={mergeClassName("group relative w-full grow", props.className)}
+      ref={ref}
+    >
+      {children}
+    </RACSearchField>
+  );
 }
-SearchField.displayName = 'SearchField'
+SearchField.displayName = "SearchField";
 
-export interface SearchFieldClearButtonProps extends ComponentProps<typeof FieldButton> {}
+export interface SearchFieldClearButtonProps extends ComponentProps<
+  typeof FieldButton
+> {}
 
 /**
  * {@linkcode SearchFieldClearButton} clears a {@linkcode SearchField}.
  */
 export function SearchFieldClearButton(props: SearchFieldClearButtonProps) {
-    return (
-        <TooltipTrigger delay={0}>
-            <FieldButton
-                {...props}
-                className='group-empty:invisible'
-                slot='clear'
-            >
-                <LucideX aria-hidden />
-            </FieldButton>
+  return (
+    <TooltipTrigger delay={0}>
+      <FieldButton {...props} className="group-empty:invisible" slot="clear">
+        <LucideX aria-hidden />
+      </FieldButton>
 
-            <Tooltip placement='top'>Clear</Tooltip>
-        </TooltipTrigger>
-    )
+      <Tooltip placement="top">Clear</Tooltip>
+    </TooltipTrigger>
+  );
 }
-SearchFieldClearButton.displayName = 'SearchFieldClearButton'
+SearchFieldClearButton.displayName = "SearchFieldClearButton";

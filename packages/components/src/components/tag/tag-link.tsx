@@ -1,65 +1,65 @@
-'use client'
+"use client";
 
-import type { ForwardedRef } from 'react'
-import type { LinkProps as RACLinkProps } from 'react-aria-components'
+import type { ForwardedRef } from "react";
+import type { LinkProps as RACLinkProps } from "react-aria-components";
 
-import { Link as RACLink } from 'react-aria-components'
+import { Link as RACLink } from "react-aria-components";
 
-import type { Tag, TagCommonProps } from './tag'
+import type { Tag, TagCommonProps } from "./tag";
 
-import { mergeClassName } from '../../lib/merge-class-name'
-import { renderSlot, Slot } from '../../types/slotted-node'
-import { tagVariants } from './tag-variants'
+import { mergeClassName } from "../../lib/merge-class-name";
+import { renderSlot, Slot } from "../../types/slotted-node";
+import { tagVariants } from "./tag-variants";
 
 export interface TagLinkProps extends RACLinkProps, TagCommonProps {
-    /**
-     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
-     */
-    ref?: ForwardedRef<HTMLAnchorElement>
+  /**
+   * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+   */
+  ref?: ForwardedRef<HTMLAnchorElement>;
 }
 
 /**
  * {@linkcode TagLink} is a {@linkcode Tag} that's a link.
  */
 export const TagLink = ({
-    children,
-    className,
-    intent,
-    isDashed,
-    ref,
-    slotLeft,
-    slotRight,
-    variant,
-    ...props
+  children,
+  className,
+  intent,
+  isDashed,
+  ref,
+  slotLeft,
+  slotRight,
+  variant,
+  ...props
 }: TagLinkProps) => {
-    return (
-        <RACLink
-            {...props}
-            className={mergeClassName(
-                [
-                    tagVariants({
-                        isDashed,
-                        variant,
-                    }),
-                    intent,
-                ],
-                className
-            )}
-            ref={ref}
-        >
-            {(renderProps) => (
-                <>
-                    {renderSlot(slotLeft, {
-                        'data-slot': Slot.LEFT,
-                    })}
-                    {typeof children === 'function' ? children(renderProps) : children}
+  return (
+    <RACLink
+      {...props}
+      className={mergeClassName(
+        [
+          tagVariants({
+            isDashed,
+            variant,
+          }),
+          intent,
+        ],
+        className,
+      )}
+      ref={ref}
+    >
+      {(renderProps) => (
+        <>
+          {renderSlot(slotLeft, {
+            "data-slot": Slot.LEFT,
+          })}
+          {typeof children === "function" ? children(renderProps) : children}
 
-                    {renderSlot(slotRight, {
-                        'data-slot': Slot.RIGHT,
-                    })}
-                </>
-            )}
-        </RACLink>
-    )
-}
-TagLink.displayName = 'TagLink'
+          {renderSlot(slotRight, {
+            "data-slot": Slot.RIGHT,
+          })}
+        </>
+      )}
+    </RACLink>
+  );
+};
+TagLink.displayName = "TagLink";
