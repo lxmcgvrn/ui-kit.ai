@@ -54,4 +54,4 @@ import { Link, LinkButton, TopNav } from "@ui-kit.ai/components";
 | --- | --- | --- |
 | `sticky` | `boolean` | Whether the nav stays at the top of the page as it scrolls. Default: `true` |
 
-Also takes the standard props of its element.
+Also takes the standard props of its [`<nav>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav) element.

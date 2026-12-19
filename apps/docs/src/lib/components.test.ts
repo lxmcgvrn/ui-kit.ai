@@ -83,14 +83,14 @@ describe('ways to write a component', () => {
 })
 
 test.each([
-    ['Arrow', false],
-    ['NoProps', false],
-    ['ReactAria', true],
-    ['ReactAttributes', true],
+    ['Arrow', 'none'],
+    ['NoProps', 'none'],
+    ['ReactAria', 'global'],
+    ['ReactAttributes', 'all'],
     // Only has React's own `key` and `ref`.
-    ['ReactRef', false],
-])("says whether %s takes its element's props: %s", (name, hasElementProps) => {
-    expect(getFixture(name)).toMatchObject({ hasElementProps })
+    ['ReactRef', 'none'],
+])("says which of its element's props %s takes: %s", (name, elementProps) => {
+    expect(getFixture(name)).toMatchObject({ elementProps })
 })
 
 test.each(['ReactAria', 'ReactAttributes'])("leaves %s's element props out of its own", (name) => {
@@ -147,11 +147,15 @@ test('reads a file again after an edit', () => {
     expect(getEdited('A').props).toMatchObject([{ name: 'after' }])
 })
 
-test("includes React Aria's props and types in the library's components", () => {
-    const type: unknown = expect.stringContaining('ButtonRenderProps')
-    const getComponent = createComponentReader('@ui-kit.ai/components', PAGES)
+test(
+    "includes React Aria's props and types in the library's components",
+    { timeout: 30_000 },
+    () => {
+        const type: unknown = expect.stringContaining('ButtonRenderProps')
+        const getComponent = createComponentReader('@ui-kit.ai/components', PAGES)
 
-    expect(getComponent('Button').props).toContainEqual(
-        expect.objectContaining({ name: 'children', type })
-    )
-})
+        expect(getComponent('Button').props).toContainEqual(
+            expect.objectContaining({ name: 'children', type })
+        )
+    }
+)

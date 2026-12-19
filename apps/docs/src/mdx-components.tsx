@@ -17,21 +17,13 @@ import { ComponentPreview } from './components/component-preview/component-previ
 import { Do, Dont, Guidelines } from './components/guidelines'
 import { PropsTable } from './components/props-table/props-table'
 import { getComponent } from './lib/components'
+import { getElement, GLOBAL_ATTRIBUTES } from './lib/elements'
 
 // Looks the same as the library's `Markdown`, which can't render MDX. A heading sets the space above it, which is
 // more than below it, so that it sits with what it heads. Text leaves less space below it than a figure, such as a
 // preview or a code block. Where two margins meet, the larger one wins.
 const mdxComponents: MDXComponents = {
-    a: ({ children, href }: ComponentProps<'a'>) => (
-        <Link
-            className='text-hi-contrast hover:text-lo-contrast'
-            href={href}
-            // Other sites open in a new tab.
-            target={href?.startsWith('http') === true ? '_blank' : undefined}
-        >
-            {children}
-        </Link>
-    ),
+    a: Anchor,
     Article,
     code: ({ children }: { children: string }) => <CodeInline>{children}</CodeInline>,
     ComponentHeader,
@@ -97,6 +89,19 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     return { ...components, ...mdxComponents }
 }
 
+function Anchor({ children, href }: ComponentProps<'a'>) {
+    return (
+        <Link
+            className='text-hi-contrast hover:text-lo-contrast'
+            href={href}
+            // Other sites open in a new tab.
+            target={href?.startsWith('http') === true ? '_blank' : undefined}
+        >
+            {children}
+        </Link>
+    )
+}
+
 /** A code block: a `code` inside a `pre`, with its language as a class. */
 function CodeFence({
     children,
@@ -121,23 +126,34 @@ function CodeFence({
     )
 }
 
-/** A component's props table, or what it takes instead. */
-function Props({ component }: { component: string }) {
-    const { hasElementProps, props } = getComponent(component)
-
-    if (props.length === 0) {
+function ElementLink({ component }: { component: string }) {
+    const { href, name } = getElement(component)
         return (
-            <p className='mb-8'>
-                {hasElementProps ? 'Takes the standard props of its element.' : 'Takes no props.'}
-            </p>
+        <Anchor href={href}>{name.startsWith('<') ? <CodeInline>{name}</CodeInline> : name}</Anchor>
         )
-    }
+}
+
+/** A component's props table, and the props it passes on to its element. */
+function Props({ component }: { component: string }) {
+    const { elementProps, props } = getComponent(component)
+    const takes = props.length > 0 ? 'Also takes' : 'Takes'
 
     return (
         <div className='mb-8'>
-            <PropsTable props={props} />
-            {hasElementProps && (
-                <p className='mt-4'>Also takes the standard props of its element.</p>
+            {props.length > 0 && <PropsTable props={props} />}
+            {elementProps === 'all' && (
+                <p className='mt-4'>
+                    {takes} the standard props of its <ElementLink component={component} /> element.
+                </p>
+            )}
+            {elementProps === 'global' && (
+                <p className='mt-4'>
+                    {takes} the <Anchor href={GLOBAL_ATTRIBUTES}>attributes</Anchor> and events that
+                    every element does.
+                </p>
+            )}
+            {elementProps === 'none' && props.length === 0 && (
+                <p className='mt-4'>Takes no props.</p>
             )}
         </div>
     )

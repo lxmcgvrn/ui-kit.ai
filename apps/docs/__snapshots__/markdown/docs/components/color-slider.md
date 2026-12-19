@@ -70,4 +70,4 @@ import { ColorSlider } from "@ui-kit.ai/components";
 | `style` | `StyleOrFunction<ColorSliderRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 | `value` | `string \| Color` | The current value (controlled). |
 
-Also takes the standard props of its element.
+Also takes the [attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes) and events that every element does.

@@ -47,6 +47,4 @@ import { Kbd } from "@ui-kit.ai/components";
 
 ## Props
 
-### Kbd
-
-Takes the standard props of its element.
+Takes the standard props of its [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div) element.
