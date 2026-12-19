@@ -32,3 +32,79 @@ import { Disclosure, DisclosureButton, DisclosurePanel } from "@ui-kit.ai/compon
 | `style` | `StyleOrFunction<DisclosureRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 
 Also takes the standard props of its element.
+
+### DisclosurePanel
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `children` (required) | `React.ReactNode` | The children of the component. |
+| `aria-describedby` | `string` | Identifies the element (or elements) that describes the object. |
+| `aria-details` | `string` | Identifies the element (or elements) that provide a detailed, extended description for the object. |
+| `aria-label` | `string` | Defines a string value that labels the current element. |
+| `aria-labelledby` | `string` | Identifies the element (or elements) that labels the current element. |
+| `className` | `ClassNameOrFunction<DisclosurePanelRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
+| `id` | `string` | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |
+| `label` | `React.ReactNode` | The content to display as the label. |
+| `labelElementType` | `React.ElementType` | The HTML element used to render the label, e.g. 'label', or 'span'. Default: `"label"` |
+| `render` | `DOMRenderFunction<"div", DisclosurePanelRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
+| `role` | `"group" \| "region"` | The accessibility role for the disclosure's panel. Default: `"group"` |
+| `style` | `StyleOrFunction<DisclosurePanelRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+
+Also takes the standard props of its element.
+
+### DisclosureButton
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `aria-controls` | `string` | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
+| `aria-current` | `"date" \| "false" \| "location" \| "page" \| "step" \| "time" \| "true" \| boolean` | Indicates whether this element represents the current item within a container or set of related elements. |
+| `aria-describedby` | `string` | Identifies the element (or elements) that describes the object. |
+| `aria-details` | `string` | Identifies the element (or elements) that provide a detailed, extended description for the object. |
+| `aria-disabled` | `"false" \| "true" \| boolean` | Indicates whether the element is disabled to users of assistive technology. |
+| `aria-expanded` | `"false" \| "true" \| boolean` | Indicates whether the element, or another grouping element it controls, is currently expanded or collapsed. |
+| `aria-haspopup` | `"dialog" \| "false" \| "grid" \| "listbox" \| "menu" \| "tree" \| "true" \| boolean` | Indicates the availability and type of interactive popup element, such as menu or dialog, that can be triggered by an element. |
+| `aria-label` | `string` | Defines a string value that labels the current element. |
+| `aria-labelledby` | `string` | Identifies the element (or elements) that labels the current element. |
+| `aria-pressed` | `"false" \| "mixed" \| "true" \| boolean` | Indicates the current "pressed" state of toggle buttons. |
+| `autoFocus` | `boolean` | Whether the element should receive focus on render. |
+| `children` | `ChildrenOrFunction<ButtonRenderProps>` | The children of the component. A function may be provided to alter the children based on component state. |
+| `className` | `ClassNameOrFunction<ButtonRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
+| `excludeFromTabOrder` | `boolean` | Whether to exclude the element from the sequential tab order. If true, the element will not be focusable via the keyboard by tabbing. This should be avoided except in rare scenarios where an alternative means of accessing the element or its functionality via the keyboard is available. |
+| `form` | `string` | The `<form>` element to associate the button with. The value of this attribute must be the id of a `<form>` in the same document. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button#form). |
+| `formAction` | `string \| ((formData: FormData) => void \| Promise<void>)` | The URL that processes the information submitted by the button. Overrides the action attribute of the button's form owner. |
+| `formEncType` | `string` | Indicates how to encode the form data that is submitted. |
+| `formMethod` | `string` | Indicates the HTTP method used to submit the form. |
+| `formNoValidate` | `boolean` | Indicates that the form is not to be validated when it is submitted. |
+| `formTarget` | `string` | Overrides the target attribute of the button's form owner. |
+| `id` | `string` | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |
+| `intent` | `Intent` | The [intent](https://ui-kit.ai/docs/getting-started/theme#intent-api) to express, which restyles the element in its semantic color. |
+| `isDisabled` | `boolean` | Whether the button is disabled. |
+| `isIcon` | `boolean` | Whether the button is a square that holds only an icon. Give it an `aria-label`, as it has no text to name it. |
+| `isPending` | `boolean` | Whether the button is in a pending state. This disables press and hover events while retaining focusability, and announces the pending state to screen readers. |
+| `name` | `string` | Submitted as a pair with the button's value as part of the form data. |
+| `onBlur` | `(e: React.FocusEvent<Element, Element>) => void` | Handler that is called when the element loses focus. |
+| `onClick` | `(e: React.MouseEvent<FocusableElement, MouseEvent>) => void` | **Not recommended – use `onPress` instead.** `onClick` is an alias for `onPress` provided for compatibility with other libraries. `onPress` provides additional event details for non-mouse interactions. |
+| `onFocus` | `(e: React.FocusEvent<Element, Element>) => void` | Handler that is called when the element receives focus. |
+| `onFocusChange` | `(isFocused: boolean) => void` | Handler that is called when the element's focus status changes. |
+| `onHoverChange` | `(isHovering: boolean) => void` | Handler that is called when the hover state changes. |
+| `onHoverEnd` | `(e: HoverEvent) => void` | Handler that is called when a hover interaction ends. |
+| `onHoverStart` | `(e: HoverEvent) => void` | Handler that is called when a hover interaction starts. |
+| `onKeyDown` | `(e: KeyboardEvent) => void` | Handler that is called when a key is pressed. |
+| `onKeyUp` | `(e: KeyboardEvent) => void` | Handler that is called when a key is released. |
+| `onPress` | `(e: PressEvent) => void` | Handler that is called when the press is released over the target. |
+| `onPressChange` | `(isPressed: boolean) => void` | Handler that is called when the press state changes. |
+| `onPressEnd` | `(e: PressEvent) => void` | Handler that is called when a press interaction ends, either over the target or when the pointer leaves the target. |
+| `onPressStart` | `(e: PressEvent) => void` | Handler that is called when a press interaction starts. |
+| `onPressUp` | `(e: PressEvent) => void` | Handler that is called when a press is released over the target, regardless of whether it started on the target or not. |
+| `preventFocusOnPress` | `boolean` | Whether to prevent focus from moving to the button when pressing it. Caution, this can make the button inaccessible and should only be used when alternative keyboard interaction is provided, such as ComboBox's MenuTrigger or a NumberField's increment/decrement control. |
+| `ref` | `React.ForwardedRef<HTMLButtonElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
+| `render` | `DOMRenderFunction<"button", ButtonRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
+| `slot` | `string \| null` | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
+| `slotLeft` | `React.JSX.Element` | A decorative element, such as an icon, before the content, with less padding on that side. |
+| `slotRight` | `React.JSX.Element` | A decorative element, such as an icon, after the content, with less padding on that side. |
+| `style` | `StyleOrFunction<ButtonRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `type` | `"button" \| "reset" \| "submit"` | The behavior of the button when used in an HTML form. Default: `"button"` |
+| `value` | `string` | The value associated with the button's name when it's submitted with the form data. |
+| `variant` | `"primary" \| "secondary" \| "tertiary"` | How prominent the button is: `primary` for a page's main action, `secondary` for others, such as Cancel, and `tertiary` for the least important, such as Learn more. Default: `"tertiary"` |
+
+Also takes the standard props of its element.

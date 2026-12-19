@@ -33,7 +33,7 @@ import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from "@ui-kit.
 
 <DialogTrigger>
   <Button isIcon variant="secondary">
-    <IconArrowUpLeft />
+      <IconArrowUpLeft />
   </Button>
   <Popover placement="top left">
     <PopoverDialog>
@@ -48,7 +48,7 @@ import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from "@ui-kit.
 </DialogTrigger>
 <DialogTrigger>
   <Button isIcon variant="secondary">
-    <IconArrowUp />
+      <IconArrowUp />
   </Button>
   <Popover placement="top">
     <PopoverDialog>
@@ -63,7 +63,7 @@ import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from "@ui-kit.
 </DialogTrigger>
 <DialogTrigger>
   <Button isIcon variant="secondary">
-    <IconArrowUpRight />
+      <IconArrowUpRight />
   </Button>
   <Popover placement="top right">
     <PopoverDialog>
@@ -78,7 +78,7 @@ import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from "@ui-kit.
 </DialogTrigger>
 <DialogTrigger>
   <Button isIcon variant="secondary">
-    <IconArrowLeft />
+      <IconArrowLeft />
   </Button>
   <Popover placement="left">
     <PopoverDialog>
@@ -94,7 +94,7 @@ import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from "@ui-kit.
 <div />
 <DialogTrigger>
   <Button isIcon variant="secondary">
-    <IconArrowRight />
+      <IconArrowRight />
   </Button>
   <Popover placement="right">
     <PopoverDialog>
@@ -109,7 +109,7 @@ import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from "@ui-kit.
 </DialogTrigger>
 <DialogTrigger>
   <Button isIcon variant="secondary">
-    <IconArrowDownLeft />
+      <IconArrowDownLeft />
   </Button>
   <Popover placement="bottom left">
     <PopoverDialog>
@@ -124,7 +124,7 @@ import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from "@ui-kit.
 </DialogTrigger>
 <DialogTrigger>
   <Button isIcon variant="secondary">
-    <IconArrowDown />
+      <IconArrowDown />
   </Button>
   <Popover placement="bottom">
     <PopoverDialog>
@@ -139,7 +139,7 @@ import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from "@ui-kit.
 </DialogTrigger>
 <DialogTrigger>
   <Button isIcon variant="secondary">
-    <IconArrowDownRight />
+      <IconArrowDownRight />
   </Button>
   <Popover placement="bottom right">
     <PopoverDialog>
@@ -196,5 +196,24 @@ import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from "@ui-kit.
 | `trigger` | `string` | The name of the component that triggered the popover. This is reflected on the element as the `data-trigger` attribute, and can be used to provide specific styles for the popover depending on which element triggered it. |
 | `triggerRef` | `RefObject<Element \| null>` | The ref for the element which the popover positions itself with respect to. When used within a trigger component such as DialogTrigger, MenuTrigger, Select, etc., this is set automatically. It is only required when used standalone. |
 | `UNSTABLE_portalContainer` | `Element` | The container element in which the overlay portal will be placed. This may have unknown behavior depending on where it is portalled to. Default: `document.body` |
+
+Also takes the standard props of its element.
+
+### PopoverDialog
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `aria-describedby` | `string` | Identifies the element (or elements) that describes the object. |
+| `aria-details` | `string` | Identifies the element (or elements) that provide a detailed, extended description for the object. |
+| `aria-label` | `string` | Defines a string value that labels the current element. |
+| `aria-labelledby` | `string` | Identifies the element (or elements) that labels the current element. |
+| `children` | `React.ReactNode \| ((opts: DialogRenderProps) => React.ReactNode)` | Children of the dialog. A function may be provided to access a function to close the dialog. |
+| `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
+| `id` | `string` | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |
+| `isEntering` | `boolean` | Whether the dialog is currently performing an entry animation. Focus is not moved into the dialog until the animation completes, since moving the screen reader cursor may cause scrolling that interrupts the animation. |
+| `render` | `DOMRenderFunction<"section", undefined>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
+| `role` | `"alertdialog" \| "dialog"` | The accessibility role for the dialog. Default: `"dialog"` |
+| `slot` | `string \| null` | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
+| `style` | `React.CSSProperties` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. |
 
 Also takes the standard props of its element.

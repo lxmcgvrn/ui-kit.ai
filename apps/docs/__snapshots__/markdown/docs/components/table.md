@@ -209,3 +209,128 @@ import { Card, Cell, Column, Row, Table, TableBody, TableHeader } from "@ui-kit.
 | `treeColumn` | `Key` | The id of the column that displays hierarchical data. |
 
 Also takes the standard props of its element.
+
+### Cell
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `alignment` | `"center" \| "end" \| "start"` | How the content is aligned horizontally. |
+| `allowsArrowNavigation` | `boolean` | Whether the cell should support arrow key navigation even when the containing table uses tab keyboard navigation. Allows users to navigate between cells and rows with arrow keys while focus is on an interactive child element within the cell. |
+| `children` | `ChildrenOrFunction<CellRenderProps>` | The children of the component. A function may be provided to alter the children based on component state. |
+| `className` | `ClassNameOrFunction<CellRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
+| `colSpan` | `number` | Indicates how many columns the data cell spans. |
+| `focusMode` | `"cell" \| "child"` | Whether the cell or its first focusable child element should be focused when the cell is focused. Defaults to 'child' in arrow keyboard navigation mode and 'cell' in tab keyboard navigation mode. |
+| `id` | `Key` | The unique id of the cell. |
+| `render` | `DOMRenderFunction<"div" \| "td", CellRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
+| `showSkeleton` | `boolean` | Whether to show a loading placeholder in place of the content. |
+| `style` | `StyleOrFunction<CellRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `textValue` | `string` | A string representation of the cell's contents, used for features like typeahead. |
+
+Also takes the standard props of its element.
+
+### Column
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `alignment` | `"center" \| "end" \| "start"` | How the content is aligned horizontally. |
+| `allowsArrowNavigation` | `boolean` | Whether the column should support arrow key navigation even when the containing table uses tab keyboard navigation. Allows users to navigate between columns and rows with arrow keys while focus is on an interactive child element within the column header. |
+| `allowsSorting` | `boolean` | Whether the column allows sorting. |
+| `children` | `ChildrenOrFunction<ColumnRenderProps>` | The children of the component. A function may be provided to alter the children based on component state. |
+| `className` | `ClassNameOrFunction<ColumnRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
+| `defaultWidth` | `ColumnSize \| null` | The default width of the column. This prop only applies when the `<Table>` is wrapped in a `<ResizableTableContainer>`. |
+| `focusMode` | `"cell" \| "child"` | Whether the column header or its first focusable child element should be focused when the column header is focused. Defaults to 'child' in arrow keyboard navigation mode and 'cell' in tab keyboard navigation mode. |
+| `id` | `Key` | The unique id of the column. |
+| `isRowHeader` | `boolean` | Whether a column is a [row header](https://www.w3.org/TR/wai-aria-1.1/#rowheader) and should be announced by assistive technology during row navigation. |
+| `maxWidth` | `ColumnStaticSize \| null` | The maximum width of the column. This prop only applies when the `<Table>` is wrapped in a `<ResizableTableContainer>`. |
+| `minWidth` | `ColumnStaticSize \| null` | The minimum width of the column. This prop only applies when the `<Table>` is wrapped in a `<ResizableTableContainer>`. |
+| `render` | `DOMRenderFunction<"div" \| "th", ColumnRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
+| `style` | `StyleOrFunction<ColumnRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `textValue` | `string` | A string representation of the column's contents, used for accessibility announcements. |
+| `width` | `ColumnSize \| null` | The width of the column. This prop only applies when the `<Table>` is wrapped in a `<ResizableTableContainer>`. |
+
+Also takes the standard props of its element.
+
+### ResizableTableContainer
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `children` | `React.ReactNode` | The children of the component. |
+| `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
+| `id` | `string` | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |
+| `onResize` | `(widths: Map<Key, ColumnSize>) => void` | Handler that is called when a user performs a column resize. Can be used with the width property on columns to put the column widths into a controlled state. |
+| `onResizeEnd` | `(widths: Map<Key, ColumnSize>) => void` | Handler that is called after a user performs a column resize. Can be used to store the widths of columns for another future session. |
+| `onResizeStart` | `(widths: Map<Key, ColumnSize>) => void` | Handler that is called when a user starts a column resize. |
+| `render` | `DOMRenderFunction<"div", undefined>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
+| `style` | `React.CSSProperties` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. |
+
+Also takes the standard props of its element.
+
+### Row
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `children` | `React.ReactNode \| ((item: TColumn) => React.ReactElement<unknown, string \| React.JSXElementConstructor<any>>)` | The cells within the row. Supports static items or a function for dynamic rendering. |
+| `className` | `ClassNameOrFunction<RowRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
+| `columns` | `Iterable<TColumn>` | A list of columns used when dynamically rendering cells. |
+| `dependencies` | `readonly any[]` | Values that should invalidate the cell cache when using dynamic collections. |
+| `disabledBehavior` | `DisabledBehavior` | Whether `disabledKeys` applies to all interactions, or only selection. |
+| `download` | `string \| boolean` | Causes the browser to download the linked URL. A string may be provided to suggest a file name. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#download). |
+| `hasChildItems` | `boolean` | Whether this row has children, even if not loaded yet. |
+| `href` | `string` | A URL to link to. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#href). |
+| `hrefLang` | `string` | Hints at the human language of the linked URL. See[MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#hreflang). |
+| `id` | `Key` | The unique id of the row. |
+| `isDisabled` | `boolean` | Whether the row is disabled. |
+| `onAction` | `() => void` | Handler that is called when a user performs an action on the row. The exact user event depends on the collection's `selectionBehavior` prop and the interaction modality. |
+| `onBlur` | `(e: React.FocusEvent<HTMLDivElement \| HTMLTableRowElement, Element>) => void` | Handler that is called when the element loses focus. |
+| `onClick` | `(e: React.MouseEvent<FocusableElement, MouseEvent>) => void` | **Not recommended – use `onPress` instead.** `onClick` is an alias for `onPress` provided for compatibility with other libraries. `onPress` provides additional event details for non-mouse interactions. |
+| `onFocus` | `(e: React.FocusEvent<HTMLDivElement \| HTMLTableRowElement, Element>) => void` | Handler that is called when the element receives focus. |
+| `onFocusChange` | `(isFocused: boolean) => void` | Handler that is called when the element's focus status changes. |
+| `onHoverChange` | `(isHovering: boolean) => void` | Handler that is called when the hover state changes. |
+| `onHoverEnd` | `(e: HoverEvent) => void` | Handler that is called when a hover interaction ends. |
+| `onHoverStart` | `(e: HoverEvent) => void` | Handler that is called when a hover interaction starts. |
+| `onPress` | `(e: PressEvent) => void` | Handler that is called when the press is released over the target. |
+| `onPressChange` | `(isPressed: boolean) => void` | Handler that is called when the press state changes. |
+| `onPressEnd` | `(e: PressEvent) => void` | Handler that is called when a press interaction ends, either over the target or when the pointer leaves the target. |
+| `onPressStart` | `(e: PressEvent) => void` | Handler that is called when a press interaction starts. |
+| `onPressUp` | `(e: PressEvent) => void` | Handler that is called when a press is released over the target, regardless of whether it started on the target or not. |
+| `ping` | `string` | A space-separated list of URLs to ping when the link is followed. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#ping). |
+| `referrerPolicy` | `React.HTMLAttributeReferrerPolicy` | How much of the referrer to send when following the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#referrerpolicy). |
+| `rel` | `string` | The relationship between the linked resource and the current page. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel). |
+| `render` | `DOMRenderFunction<"div" \| "tr", RowRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
+| `routerOptions` | `undefined` | Options for the configured client side router. |
+| `style` | `StyleOrFunction<RowRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `target` | `React.HTMLAttributeAnchorTarget` | The target window for the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#target). |
+| `textValue` | `string` | A string representation of the row's contents, used for features like typeahead. |
+| `value` | `TColumn` | The object value that this row represents. When using dynamic collections, this is set automatically. |
+
+Also takes the standard props of its element.
+
+### TableBody
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `children` | `React.ReactNode \| ((item: T) => React.ReactNode)` | The contents of the collection. |
+| `className` | `ClassNameOrFunction<TableBodyRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
+| `dependencies` | `readonly any[]` | Values that should invalidate the item cache when using dynamic collections. |
+| `items` | `Iterable<T>` | Item objects in the collection. |
+| `render` | `DOMRenderFunction<"div" \| "tbody", TableBodyRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
+| `renderEmptyState` | `(props: TableBodyRenderProps) => React.ReactNode` | Provides content to display when there are no rows in the table. |
+| `style` | `StyleOrFunction<TableBodyRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+
+Also takes the standard props of its element.
+
+### TableHeader
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `children` | `React.ReactNode \| ((item: TColumn) => React.ReactElement<unknown, string \| React.JSXElementConstructor<any>>)` | A list of `Column(s)` or a function. If the latter, a list of columns must be provided using the `columns` prop. |
+| `className` | `ClassNameOrFunction<TableHeaderRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
+| `columns` | `Iterable<TColumn>` | A list of table columns. |
+| `dependencies` | `readonly any[]` | Values that should invalidate the column cache when using dynamic collections. |
+| `onHoverChange` | `(isHovering: boolean) => void` | Handler that is called when the hover state changes. |
+| `onHoverEnd` | `(e: HoverEvent) => void` | Handler that is called when a hover interaction ends. |
+| `onHoverStart` | `(e: HoverEvent) => void` | Handler that is called when a hover interaction starts. |
+| `render` | `DOMRenderFunction<"div" \| "thead", TableHeaderRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
+| `style` | `StyleOrFunction<TableHeaderRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+
+Also takes the standard props of its element.

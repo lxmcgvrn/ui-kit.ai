@@ -92,3 +92,19 @@ import { CheckboxButton, CheckboxField } from "@ui-kit.ai/components";
 | `value` | `string` | The value of the input element, used when submitting an HTML form. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefvalue). |
 
 Also takes the standard props of its element.
+
+### CheckboxButton
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `children` | `ChildrenOrFunction<CheckboxButtonRenderProps>` | The children of the component. A function may be provided to alter the children based on component state. |
+| `className` | `ClassNameOrFunction<CheckboxButtonRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
+| `onHoverChange` | `(isHovering: boolean) => void` | Handler that is called when the hover state changes. |
+| `onHoverEnd` | `(e: HoverEvent) => void` | Handler that is called when a hover interaction ends. |
+| `onHoverStart` | `(e: HoverEvent) => void` | Handler that is called when a hover interaction starts. |
+| `ref` | `React.ForwardedRef<HTMLLabelElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
+| `render` | `DOMRenderFunction<"label", CheckboxButtonRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
+| `slot` | `string \| null` | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
+| `style` | `StyleOrFunction<CheckboxButtonRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+
+Also takes the standard props of its element.
