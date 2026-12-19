@@ -110,6 +110,7 @@ export interface TooltipInfoButtonProps
 export function TooltipInfoButton({ ref, ...props }: TooltipInfoButtonProps) {
     return (
         <Button
+            aria-label='More information'
             {...props}
             className={(rp) =>
                 twMerge(
