@@ -17,7 +17,7 @@ import {
     TextField,
     TextFieldClearButton,
 } from '@ui-kit.ai/components'
-import { GlobeIcon, MailIcon } from 'lucide-react'
+import { LucideGlobe, LucideMail } from 'lucide-react'
 
 import { DemoContainer } from './demo-container'
 
@@ -63,7 +63,7 @@ export function DemoForm() {
                 <Label>Email address</Label>
                 <FieldGroup>
                     <Input
-                        icon={<MailIcon />}
+                        icon={<LucideMail />}
                         isBorderless
                         placeholder='e.g. john@doe.com'
                     />
@@ -82,7 +82,7 @@ export function DemoForm() {
                 name='country_of_birth'
             >
                 <Label>Country of birth (Select)</Label>
-                <SelectButton slotLeft={<GlobeIcon />} />
+                <SelectButton slotLeft={<LucideGlobe />} />
             </Select>
 
             <ComboBox
@@ -98,7 +98,7 @@ export function DemoForm() {
                 <Label>Country of residence (ComboBox)</Label>
                 <ComboBoxFieldGroup>
                     <ComboBoxInput
-                        icon={<GlobeIcon />}
+                        icon={<LucideGlobe />}
                         isBorderless
                         placeholder='Type to search...'
                     />

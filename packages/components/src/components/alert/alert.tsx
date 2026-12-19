@@ -1,4 +1,4 @@
-import { InfoIcon } from 'lucide-react'
+import { LucideInfo } from 'lucide-react'
 import { tv, twMerge } from 'tailwind-variants'
 
 import type { ActionNodes } from '../../types/action-nodes'
@@ -36,7 +36,7 @@ export interface AlertProps {
 export function Alert({
     actions,
     className,
-    icon = <InfoIcon />,
+    icon = <LucideInfo />,
     intent,
     text,
     ...props

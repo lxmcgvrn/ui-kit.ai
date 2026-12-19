@@ -1,6 +1,6 @@
 import type { HeaderProps as RACHeaderProps } from 'react-aria-components'
 
-import { Check as IconCheck } from 'lucide-react'
+import { LucideCheck } from 'lucide-react'
 import {
     Collection as RACCollection,
     Header as RACHeader,
@@ -108,7 +108,7 @@ function OptionsItem<TType extends OptionType>({
                         ) : null}
                     </div>
                     {showCheckmarkOnSelected === true && isSelected ? (
-                        <IconCheck className='text-lo-contrast size-3' />
+                        <LucideCheck className='text-lo-contrast size-3' />
                     ) : null}
                 </>
             )}

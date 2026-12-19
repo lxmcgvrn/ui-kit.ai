@@ -1,10 +1,10 @@
 import { Alert } from '@ui-kit.ai/components'
-import { InfoIcon } from 'lucide-react'
+import { LucideInfo } from 'lucide-react'
 
 export default function AlertIntentSuccess() {
     return (
         <Alert
-            icon={<InfoIcon />}
+            icon={<LucideInfo />}
             intent='success'
             text='You do not have any active subscriptions.'
         />

@@ -6,9 +6,12 @@
 
 ```tsx
 import { Alert } from "@ui-kit.ai/components";
-import { InfoIcon } from "lucide-react";
+import { LucideInfo } from "lucide-react";
 
-<Alert icon={<InfoIcon />} text="You do not have any active subscriptions." />
+<Alert
+  icon={<LucideInfo />}
+  text="You do not have any active subscriptions."
+/>
 ```
 
 ## Examples
@@ -17,10 +20,10 @@ import { InfoIcon } from "lucide-react";
 
 ```tsx
 import { Alert } from "@ui-kit.ai/components";
-import { InfoIcon } from "lucide-react";
+import { LucideInfo } from "lucide-react";
 
 <Alert
-  icon={<InfoIcon />}
+  icon={<LucideInfo />}
   intent="error"
   text="You do not have any active subscriptions."
 />
@@ -30,10 +33,10 @@ import { InfoIcon } from "lucide-react";
 
 ```tsx
 import { Alert } from "@ui-kit.ai/components";
-import { InfoIcon } from "lucide-react";
+import { LucideInfo } from "lucide-react";
 
 <Alert
-  icon={<InfoIcon />}
+  icon={<LucideInfo />}
   intent="success"
   text="You do not have any active subscriptions."
 />
@@ -43,10 +46,10 @@ import { InfoIcon } from "lucide-react";
 
 ```tsx
 import { Alert } from "@ui-kit.ai/components";
-import { InfoIcon } from "lucide-react";
+import { LucideInfo } from "lucide-react";
 
 <Alert
-  icon={<InfoIcon />}
+  icon={<LucideInfo />}
   intent="warning"
   text="You do not have any active subscriptions."
 />
@@ -56,7 +59,7 @@ import { InfoIcon } from "lucide-react";
 
 ```tsx
 import { Alert, Button } from "@ui-kit.ai/components";
-import { InfoIcon } from "lucide-react";
+import { LucideInfo } from "lucide-react";
 
 <Alert
   actions={[
@@ -67,7 +70,7 @@ import { InfoIcon } from "lucide-react";
       Primary
     </Button>,
   ]}
-  icon={<InfoIcon />}
+  icon={<LucideInfo />}
   text="You do not have any active subscriptions."
 />
 ```
@@ -79,5 +82,5 @@ import { InfoIcon } from "lucide-react";
 | `text` (required) | `string` | The message. |
 | `actions` | `ActionNodes` | Up to two actions, such as buttons, shown at the end of the alert. |
 | `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
-| `icon` | `React.JSX.Element` | The icon shown before the text. Default: `<InfoIcon />` |
+| `icon` | `React.JSX.Element` | The icon shown before the text. Default: `<LucideInfo />` |
 | `intent` | `Intent` | The [intent](https://ui-kit.ai/docs/getting-started/theme#intent-api) to express, which restyles the element in its semantic color. |

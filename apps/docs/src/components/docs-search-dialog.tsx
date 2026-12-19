@@ -15,7 +15,7 @@ import {
     SearchField,
     useKbd,
 } from '@ui-kit.ai/components'
-import { SearchIcon } from 'lucide-react'
+import { LucideSearch } from 'lucide-react'
 import { useState } from 'react'
 
 import { usePages } from './providers/pages-provider'
@@ -47,7 +47,7 @@ export function DocsSearchDialog() {
                 className='h-7! px-2 rounded-full justify-between shadow-none'
                 variant='secondary'
             >
-                <SearchIcon className='text-lo-contrast' />
+                <LucideSearch className='text-lo-contrast' />
                 <span className='shrink-0 text-lo-contrast text-xs'>⌘K</span>
             </Button>
             <DialogModalOverlay>
@@ -63,7 +63,7 @@ export function DocsSearchDialog() {
                                     autoFocus
                                 >
                                     <Input
-                                        icon={<SearchIcon />}
+                                        icon={<LucideSearch />}
                                         isBorderless
                                         placeholder='Search...'
                                     />
@@ -77,7 +77,7 @@ export function DocsSearchDialog() {
                                             <EmptyState
                                                 body='Try searching for something else.'
                                                 className=''
-                                                icon={<SearchIcon />}
+                                                icon={<LucideSearch />}
                                                 title='No results found'
                                             />
                                         </div>

@@ -2,7 +2,7 @@
 
 import type { CheckboxProps as RACCheckboxProps } from 'react-aria-components'
 
-import { Check as IconCheck, Minus as IconMinus } from 'lucide-react'
+import { LucideCheck, LucideMinus } from 'lucide-react'
 import React from 'react'
 import { composeRenderProps, Checkbox as RACCheckbox } from 'react-aria-components'
 import { tv } from 'tailwind-variants'
@@ -43,12 +43,12 @@ export function Checkbox({ description, label, textPosition = 'right', ...props 
 
                     <div className={boxStyles()}>
                         {renderProps.isIndeterminate ? (
-                            <IconMinus
+                            <LucideMinus
                                 aria-hidden
                                 className={iconStyles()}
                             />
                         ) : (
-                            <IconCheck
+                            <LucideCheck
                                 aria-hidden
                                 className={iconStyles()}
                             />
