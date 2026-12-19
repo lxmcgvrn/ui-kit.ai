@@ -10,7 +10,7 @@ import {
     Disclosure as RACDisclosure,
     DisclosurePanel as RACDisclosurePanel,
 } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-variants'
 
 import { Button, type ButtonProps } from '../button/button'
 

@@ -12,8 +12,7 @@ import {
     SelectValue as AriaSelectValue,
     SelectStateContext,
 } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
-import { tv } from 'tailwind-variants'
+import { tv, twMerge } from 'tailwind-variants'
 
 import type { OptionsSchema } from '../../types/options'
 

@@ -26,8 +26,7 @@ import {
     TableBody as RACTableBody,
     useTableOptions,
 } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
-import { tv } from 'tailwind-variants'
+import { tv, twMerge } from 'tailwind-variants'
 
 import { Checkbox } from '../checkbox/checkbox'
 import { Skeleton } from '../skeleton/skeleton'

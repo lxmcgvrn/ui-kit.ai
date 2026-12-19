@@ -5,7 +5,7 @@ import type { SearchFieldProps as RACSearchFieldProps } from 'react-aria-compone
 
 import { X as IconX } from 'lucide-react'
 import { SearchField as RACSearchField } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-variants'
 
 import { FieldButton } from '../field-button/field-button'
 import { Input } from '../input/input'
