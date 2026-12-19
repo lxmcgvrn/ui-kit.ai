@@ -31,6 +31,7 @@ export function FormTextField({ children = <Input />, ...props }: FormTextFieldP
     } = useController({
         control,
         defaultValue: props.value ?? props.defaultValue,
+        disabled: props.isDisabled,
         name: props.name,
     })
 
@@ -39,7 +40,7 @@ export function FormTextField({ children = <Input />, ...props }: FormTextFieldP
             {...props}
             defaultValue={value}
             isDisabled={isDisabled}
-            isInvalid={invalid}
+            isInvalid={props.isInvalid === true || invalid}
             name={name}
             onBlur={onBlur}
             onChange={(v) => {

@@ -17,6 +17,8 @@ import { Form } from './form'
 const ITEMS = [{ id: 'fr', textValue: 'France' }]
 
 interface FieldProps {
+    isDisabled?: boolean
+    isInvalid?: boolean
     name: string
     ref?: Ref<HTMLDivElement>
 }
@@ -100,6 +102,32 @@ describe.each(FIELDS.map((Field) => ({ Field, name: Field.displayName })))('$nam
         const field = screen.container.querySelector('[data-invalid]')
         expect(field?.contains(document.activeElement)).toBe(true)
         expect(document.activeElement).not.toHaveAccessibleName('Help')
+    })
+
+    it('is disabled by `isDisabled`', async () => {
+        const screen = await render(
+            <Form onSubmit={vi.fn()}>
+                <Field
+                    isDisabled
+                    name='country'
+                />
+            </Form>
+        )
+
+        expect(screen.container.querySelector('form > div')).toHaveAttribute('data-disabled')
+    })
+
+    it('is invalid by `isInvalid`', async () => {
+        const screen = await render(
+            <Form onSubmit={vi.fn()}>
+                <Field
+                    isInvalid
+                    name='country'
+                />
+            </Form>
+        )
+
+        expect(screen.container.querySelector('form > div')).toHaveAttribute('data-invalid')
     })
 
     it('gives its outer element to its `ref`', async () => {

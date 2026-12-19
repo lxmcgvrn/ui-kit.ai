@@ -39,7 +39,7 @@ export function FormComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<
         <ComboBox
             {...props}
             isDisabled={disabled}
-            isInvalid={invalid}
+            isInvalid={props.isInvalid === true || invalid}
             name={name}
             onBlur={onBlur}
             onChange={(key) => {

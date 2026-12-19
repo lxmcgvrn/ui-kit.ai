@@ -25,6 +25,7 @@ export function FormCheckboxGroup({ children, ...props }: FormCheckboxGroupProps
     } = useController({
         control,
         defaultValue: props.value ?? props.defaultValue ?? [],
+        disabled: props.isDisabled,
         name: props.name,
     })
 
@@ -32,7 +33,7 @@ export function FormCheckboxGroup({ children, ...props }: FormCheckboxGroupProps
         <CheckboxGroup
             {...props}
             isDisabled={isDisabled}
-            isInvalid={invalid}
+            isInvalid={props.isInvalid === true || invalid}
             name={name}
             onBlur={onBlur}
             onChange={(k) => {
