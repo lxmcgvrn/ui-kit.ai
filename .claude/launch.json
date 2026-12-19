@@ -6,6 +6,12 @@
             "runtimeExecutable": "zsh",
             "runtimeArgs": ["-lic", "pnpm --filter @ui-kit.ai/docs dev"],
             "port": 3000
+        },
+        {
+            "name": "docs-build",
+            "runtimeExecutable": "zsh",
+            "runtimeArgs": ["-lic", "pnpm exec vite preview apps/docs --outDir out --port 4000 --strictPort"],
+            "port": 4000
         }
     ]
 }
