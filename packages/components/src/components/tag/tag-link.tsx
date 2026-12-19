@@ -4,10 +4,10 @@ import type { ForwardedRef } from 'react'
 import type { LinkProps as RACLinkProps } from 'react-aria-components'
 
 import { Link as RACLink } from 'react-aria-components'
-import { twMerge } from 'tailwind-variants'
 
 import type { Tag, TagCommonProps } from './tag'
 
+import { mergeClassName } from '../../lib/merge-class-name'
 import { renderSlot, Slot } from '../../types/slotted-node'
 import { tagVariants } from './tag-variants'
 
@@ -35,16 +35,16 @@ export const TagLink = ({
     return (
         <RACLink
             {...props}
-            className={(rp) =>
-                twMerge(
+            className={mergeClassName(
+                [
                     tagVariants({
                         isDashed,
                         variant,
                     }),
                     intent,
-                    typeof className === 'function' ? className(rp) : className
-                )
-            }
+                ],
+                className
+            )}
             ref={ref}
         >
             {(renderProps) => (

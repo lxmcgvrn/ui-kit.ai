@@ -3,7 +3,9 @@
 import type { ComponentProps } from 'react'
 
 import { Link as RACLink } from 'react-aria-components'
-import { twMerge } from 'tailwind-variants'
+import { tv } from 'tailwind-variants'
+
+import { mergeClassName } from '../../lib/merge-class-name'
 
 export interface LinkProps extends ComponentProps<typeof RACLink> {}
 
@@ -16,16 +18,16 @@ export function Link(props: LinkProps) {
     return (
         <RACLink
             {...props}
-            className={(renderProps) =>
-                twMerge(
-                    `text-lo-contrast hover:text-hi-contrast underline decoration-dotted transition-colors
-                    hover:no-underline`,
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className
-                )
-            }
+            className={mergeClassName(linkStyles(), props.className)}
         />
     )
 }
 Link.displayName = 'Link'
+
+const linkStyles = tv({
+    base: [
+        'text-lo-contrast hover:text-hi-contrast',
+        'underline decoration-dotted hover:no-underline',
+        'transition-colors',
+    ],
+})

@@ -1,5 +1,5 @@
 {
-    "customFunctions": ["tv", "twMerge", "composeTailwindRenderProps"],
+    "customFunctions": ["tv", "twMerge", "mergeClassName"],
     "endingPosition": "relative",
     "jsxSingleQuote": true,
     "plugins": [
@@ -14,7 +14,7 @@
     "singleAttributePerLine": true,
     "singleQuote": true,
     "tabWidth": 4,
-    "tailwindFunctions": ["tv", "twMerge", "composeTailwindRenderProps"],
+    "tailwindFunctions": ["tv", "twMerge", "mergeClassName"],
     "trailingComma": "es5",
     "useTabs": false
 }

@@ -13,14 +13,19 @@ export function Card(props: CardProps) {
     return (
         <section
             {...props}
-            className={twMerge(
-                'border-default bg-base-raised relative overflow-hidden rounded-lg border shadow-xs',
-                props.className
-            )}
+            className={cardStyles({ className: props.className })}
         />
     )
 }
 Card.displayName = 'Card'
+
+const cardStyles = tv({
+    base: [
+        'relative overflow-hidden',
+        'border-default rounded-lg border',
+        'bg-base-raised shadow-xs',
+    ],
+})
 
 export interface CardHeaderProps extends HTMLProps<HTMLElement> {
     /**

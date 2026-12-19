@@ -3,6 +3,7 @@
 import type { ComponentProps } from 'react'
 
 import { Link, LinkButton, TopNav as UIKitTopNav } from '@ui-kit.ai/components'
+import { tv } from 'tailwind-variants'
 
 import { hrefs } from '../lib/hrefs'
 import { DocsSearch } from './docs-search'
@@ -13,8 +14,7 @@ export function TopNav() {
         <UIKitTopNav>
             <div className='flex items-center gap-6'>
                 <Link
-                    className='text-hi-contrast hover:text-lo-contrast flex items-center gap-1 font-semibold no-underline!
-                        transition-colors'
+                    className={homeLinkStyles()}
                     href='/'
                 >
                     ❖ ui-kit.ai
@@ -48,11 +48,26 @@ export function TopNav() {
     )
 }
 
+const homeLinkStyles = tv({
+    base: [
+        'flex items-center gap-1',
+        'font-semibold no-underline!',
+        'text-hi-contrast hover:text-lo-contrast transition-colors',
+    ],
+})
+
 function TopNavLink(props: ComponentProps<typeof Link>) {
     return (
         <Link
             {...props}
-            className='text-hi-contrast hover:text-lo-contrast text-sm no-underline! transition-colors'
+            className={navLinkStyles()}
         />
     )
 }
+
+const navLinkStyles = tv({
+    base: [
+        'text-sm no-underline!',
+        'text-hi-contrast hover:text-lo-contrast transition-colors',
+    ],
+})

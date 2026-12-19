@@ -4,7 +4,8 @@ import type { CheckboxGroupProps as RACCheckboxGroupProps } from 'react-aria-com
 
 import { type ForwardedRef } from 'react'
 import { CheckboxGroup as RACCheckboxGroup } from 'react-aria-components'
-import { twMerge } from 'tailwind-variants'
+
+import { mergeClassName } from '../../lib/merge-class-name'
 
 export interface CheckboxGroupProps extends RACCheckboxGroupProps {
     /**
@@ -22,15 +23,10 @@ export const CheckboxGroup = ({ ref, ...props }: CheckboxGroupProps) => {
     return (
         <RACCheckboxGroup
             {...props}
-            className={(renderProps) =>
-                twMerge(
-                    'group',
-                    props.isInvalid === true ? 'error' : '',
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className
-                )
-            }
+            className={mergeClassName(
+                ['group', props.isInvalid === true ? 'error' : ''],
+                props.className
+            )}
             ref={ref}
         >
             {props.children}

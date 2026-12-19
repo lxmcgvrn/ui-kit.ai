@@ -64,7 +64,7 @@ exports[`/docs/components/form-text-field 1`] = `"document 30, font 170, script 
 
 exports[`/docs/components/heading 1`] = `"document 15, font 170, script 265, stylesheet 10"`;
 
-exports[`/docs/components/input 1`] = `"document 15, font 170, script 265, stylesheet 10"`;
+exports[`/docs/components/input 1`] = `"document 15, font 170, script 270, stylesheet 10"`;
 
 exports[`/docs/components/kbd 1`] = `"document 15, font 170, script 265, stylesheet 10"`;
 

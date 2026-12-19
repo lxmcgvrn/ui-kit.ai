@@ -6,6 +6,7 @@ import { ListBox as RACListBox } from 'react-aria-components'
 
 import type { OptionsSchema } from '../../types/options'
 
+import { mergeClassName } from '../../lib/merge-class-name'
 import { OptionRenderer } from '../options/options'
 
 export interface ListBoxProps<
@@ -29,12 +30,7 @@ export function ListBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'list
     return (
         <RACListBox
             {...props}
-            className={(renderProps) => (
-                typeof props.className === 'function'
-                    ? props.className(renderProps)
-                    : props.className,
-                'outline-0'
-            )}
+            className={mergeClassName('outline-0', props.className)}
         >
             {(props) => (
                 <OptionRenderer

@@ -8,12 +8,13 @@ import type {
 
 import { LucideChevronRight } from 'lucide-react'
 import {
-    composeRenderProps,
     Breadcrumb as RACBreadcrumb,
     Breadcrumbs as RACBreadcrumbs,
     Link as RACLink,
 } from 'react-aria-components'
 import { twMerge } from 'tailwind-variants'
+
+import { mergeClassName } from '../../lib/merge-class-name'
 
 export interface BreadcrumbsProps<T extends object> extends RACBreadcrumbsProps<T> {}
 
@@ -49,9 +50,7 @@ export interface BreadcrumbProps
 export function Breadcrumb({ className, style, ...props }: BreadcrumbProps) {
     return (
         <RACBreadcrumb
-            className={composeRenderProps(className, (className) =>
-                twMerge(className, 'flex items-center gap-2')
-            )}
+            className={mergeClassName('flex items-center gap-2', className)}
             id={props.id}
             style={style}
         >

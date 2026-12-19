@@ -1,4 +1,7 @@
-import type { HeaderProps as RACHeaderProps } from 'react-aria-components'
+import type {
+    HeaderProps as RACHeaderProps,
+    ListBoxItemProps as RACListBoxItemProps,
+} from 'react-aria-components'
 
 import { LucideCheck } from 'lucide-react'
 import {
@@ -19,6 +22,8 @@ import type {
 } from '../../types/options'
 import type { ListBox } from '../list-box/list-box'
 import type { Menu } from '../menu/menu'
+
+import { mergeClassName } from '../../lib/merge-class-name'
 
 /**
  * Renders an option, or a section of options, in a {@linkcode ListBox} or {@linkcode Menu}.
@@ -60,20 +65,13 @@ function OptionsItem<TType extends OptionType>({
 }) {
     // They take the same props, except for `render`, which options don't have.
     const Component = (type === 'listbox' ? RACListBoxItem : RACMenuItem) as typeof RACListBoxItem
+    const { className } = props as RACListBoxItemProps
 
     return (
         <Component
             {...props}
             aria-label={props.textValue}
-            className={(renderProps) =>
-                twMerge(
-                    optionStyle(),
-                    intent,
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className
-                )
-            }
+            className={mergeClassName([optionStyle(), intent], className)}
         >
             {({ isSelected }) => (
                 <>
@@ -100,11 +98,7 @@ function OptionsItem<TType extends OptionType>({
                             {props.children ?? props.textValue}
                         </span>
                         {props.description != null ? (
-                            <span
-                                className='text-lo-contrast group-focus/options-item:text-hi-contrast truncate text-sm font-normal'
-                            >
-                                {props.description}
-                            </span>
+                            <span className={descriptionStyles()}>{props.description}</span>
                         ) : null}
                     </div>
                     {showCheckmarkOnSelected === true && isSelected ? (
@@ -137,6 +131,13 @@ const optionStyle = tv({
         'pressed:bg-tint',
         // selected
         'selected:bg-tint',
+    ],
+})
+
+const descriptionStyles = tv({
+    base: [
+        'truncate text-sm font-normal',
+        'text-lo-contrast group-focus/options-item:text-hi-contrast',
     ],
 })
 
@@ -175,9 +176,13 @@ OptionsSection.displayName = 'OptionsSection'
 function OptionsSectionHeader(props: RACHeaderProps) {
     return (
         <RACHeader
-            className='text-lo-contrast px-1.5 py-1 text-xs font-medium tracking-wide uppercase'
+            className={sectionHeaderStyles()}
             {...props}
         />
     )
 }
 OptionsSectionHeader.displayName = 'OptionsSectionHeader'
+
+const sectionHeaderStyles = tv({
+    base: ['px-1.5 py-1', 'text-lo-contrast text-xs font-medium tracking-wide uppercase'],
+})

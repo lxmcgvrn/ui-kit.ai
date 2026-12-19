@@ -53,10 +53,7 @@ export function Popover({ children, className, showArrow, ...props }: PopoverPro
             {(showArrow ?? false) && (
                 <RACOverlayArrow className='group'>
                     <svg
-                        className='group-placement-left:-rotate-90 group-placement-right:rotate-90
-                            group-placement-bottom:rotate-180 block fill-(--theme-default-bg-base-raised)
-                            stroke-(--theme-default-border-default) stroke-1 forced-colors:fill-[Canvas]
-                            forced-colors:stroke-[ButtonBorder]'
+                        className={arrowStyles()}
                         height={12}
                         viewBox='0 0 12 12'
                         width={12}
@@ -99,6 +96,17 @@ const popoverStyles = tv({
         'exiting:translate-y-(--origin-y)',
         'exiting:translate-x-(--origin-x)',
         'exiting:pointer-events-none', // ensure content behind is immediately interactive
+    ],
+})
+
+const arrowStyles = tv({
+    base: [
+        'block fill-(--theme-default-bg-base-raised)',
+        'stroke-(--theme-default-border-default) stroke-1',
+        'group-placement-left:-rotate-90',
+        'group-placement-right:rotate-90',
+        'group-placement-bottom:rotate-180',
+        'forced-colors:fill-[Canvas] forced-colors:stroke-[ButtonBorder]',
     ],
 })
 

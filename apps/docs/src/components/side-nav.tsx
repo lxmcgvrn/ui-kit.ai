@@ -2,6 +2,7 @@
 
 import { Heading, Link } from '@ui-kit.ai/components'
 import { usePathname } from 'next/navigation'
+import { tv } from 'tailwind-variants'
 
 import { hrefs } from '../lib/hrefs'
 import { usePages } from './providers/pages-provider'
@@ -57,8 +58,7 @@ function SideNavSection({
                     >
                         <Link
                             aria-current={link.href === pathname ? 'page' : undefined}
-                            className='text-hi-contrast hover:bg-tint aria-[current]:bg-tint block rounded-sm px-2 py-0.5
-                                text-sm no-underline'
+                            className={linkStyles()}
                             href={link.href}
                         >
                             {link.title}
@@ -69,3 +69,11 @@ function SideNavSection({
         </section>
     )
 }
+
+const linkStyles = tv({
+    base: [
+        'block rounded-sm px-2 py-0.5',
+        'text-hi-contrast text-sm no-underline',
+        'hover:bg-tint aria-[current]:bg-tint',
+    ],
+})

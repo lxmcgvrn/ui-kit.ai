@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 
-import { twMerge } from 'tailwind-variants'
+import { tv } from 'tailwind-variants'
 
 import { Highlighted } from '#highlighted'
 
@@ -37,12 +37,7 @@ export function CodeBlock({
     return (
         <pre
             {...props}
-            className={twMerge(
-                'text-hi-contrast flex scrollbar-thin overflow-auto font-mono text-sm',
-                'data-lines:before:text-placeholder data-lines:before:me-4 data-lines:before:text-end',
-                LINE_NUMBERS,
-                className
-            )}
+            className={codeBlockStyles({ className })}
             data-lines={showLineNumbers ? numberLines(code) : undefined}
             dir='ltr'
         >
@@ -56,6 +51,16 @@ CodeBlock.displayName = 'CodeBlock'
 
 // The empty text stops screen readers from reading the numbers out.
 const LINE_NUMBERS = "data-lines:before:content-[attr(data-lines)_/_'']"
+
+const codeBlockStyles = tv({
+    base: [
+        'flex scrollbar-thin overflow-auto',
+        'text-hi-contrast font-mono text-sm',
+        // line numbers
+        'data-lines:before:text-placeholder data-lines:before:me-4 data-lines:before:text-end',
+        LINE_NUMBERS,
+    ],
+})
 
 function numberLines(code: string) {
     return code

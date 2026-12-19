@@ -14,7 +14,7 @@ import {
 import { Color } from '@ui-kit.ai/theme'
 import { LucideCircleSlash2 } from 'lucide-react'
 import { Button as RACButton } from 'react-aria-components'
-import { twMerge } from 'tailwind-variants'
+import { tv, twMerge } from 'tailwind-variants'
 
 const INTENTS = [null, 'info', 'success', 'warning', 'error'] as const
 type Intent = (typeof INTENTS)[number]
@@ -76,10 +76,7 @@ function CellBorder({
         >
             <TooltipTrigger>
                 <RACButton
-                    className={twMerge(
-                        'flex items-center justify-center size-10 border border-default rounded-sm',
-                        className
-                    )}
+                    className={swatchStyles({ className })}
                 >
                     <LucideCircleSlash2 className='stroke-current *:stroke-1' />
                 </RACButton>
@@ -99,6 +96,14 @@ function CellBorder({
     )
 }
 
+const swatchStyles = tv({
+    base: [
+        'flex items-center justify-center',
+        'size-10',
+        'border-default rounded-sm border',
+    ],
+})
+
 function CellColor({
     className,
     colorName,
@@ -115,10 +120,7 @@ function CellColor({
         >
             <TooltipTrigger>
                 <RACButton
-                    className={twMerge(
-                        'flex items-center justify-center size-10 border border-default rounded-sm',
-                        className
-                    )}
+                    className={swatchStyles({ className })}
                 >
                     Aa
                 </RACButton>
