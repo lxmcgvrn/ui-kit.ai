@@ -13,8 +13,10 @@ import type { Popover } from '../popover/popover'
 
 import { OptionRenderer } from '../options/options'
 
-export interface MenuProps<T extends OptionsSchema<'menu'>>
-    extends Omit<AriaMenuProps<T>, 'children' | 'className'> {
+export interface MenuProps<T extends OptionsSchema<'menu'>> extends Omit<
+    AriaMenuProps<T>,
+    'children' | 'className'
+> {
     /**
      * Whether to show a checkmark next to the selected options.
      */

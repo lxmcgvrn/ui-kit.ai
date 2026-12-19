@@ -79,9 +79,9 @@ export function Tooltip({ children, ...props }: TooltipProps) {
         >
             <OverlayArrow>
                 <svg
-                    className='group-placement-left:-rotate-90 group-placement-right:rotate-90 group-placement-bottom:rotate-180
-                        fill-[var(--theme-default-text-hi-contrast)] forced-colors:fill-[Canvas]
-                        forced-colors:stroke-[ButtonBorder]'
+                    className='group-placement-left:-rotate-90 group-placement-right:rotate-90
+                        group-placement-bottom:rotate-180 fill-[var(--theme-default-text-hi-contrast)]
+                        forced-colors:fill-[Canvas] forced-colors:stroke-[ButtonBorder]'
                     height={8}
                     viewBox='0 0 8 8'
                     width={8}
@@ -96,8 +96,10 @@ export function Tooltip({ children, ...props }: TooltipProps) {
 }
 Tooltip.displayName = 'Tooltip'
 
-export interface TooltipInfoButtonProps
-    extends Omit<ComponentProps<typeof Button>, 'children' | 'isIcon' | 'variant'> {
+export interface TooltipInfoButtonProps extends Omit<
+    ComponentProps<typeof Button>,
+    'children' | 'isIcon' | 'variant'
+> {
     /**
      * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
      */

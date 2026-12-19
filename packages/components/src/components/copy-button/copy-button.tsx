@@ -8,14 +8,15 @@ import { type ReactNode, useRef, useState } from 'react'
 import { Button, type ButtonProps } from '../button/button'
 import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
 
-export interface CopyButtonProps
-    extends Omit<ButtonProps, 'children' | 'isIcon' | 'onPress' | 'value'> {
+export interface CopyButtonProps extends Omit<
+    ButtonProps,
+    'children' | 'isIcon' | 'onPress' | 'value'
+> {
     /**
      * The button's content, or a function of its state, such as to show a check once it copies.
      */
     children?:
-        | ((values: CopyButtonRenderProps & { defaultChildren: ReactNode }) => ReactNode)
-        | ReactNode
+        ((values: CopyButtonRenderProps & { defaultChildren: ReactNode }) => ReactNode) | ReactNode
     /**
      * The text to copy.
      */
