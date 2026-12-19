@@ -31,7 +31,7 @@ import { Disclosure, DisclosureButton, DisclosurePanel } from "@ui-kit.ai/compon
 | `slot` | `string \| null` | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `style` | `StyleOrFunction<DisclosureRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 
-Also takes the standard props of its element.
+Also takes the [attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes) and events that every element does.
 
 ### DisclosurePanel
 
@@ -50,7 +50,7 @@ Also takes the standard props of its element.
 | `role` | `"group" \| "region"` | The accessibility role for the disclosure's panel. Default: `"group"` |
 | `style` | `StyleOrFunction<DisclosurePanelRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 
-Also takes the standard props of its element.
+Also takes the [attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes) and events that every element does.
 
 ### DisclosureButton
 
@@ -107,4 +107,4 @@ Also takes the standard props of its element.
 | `value` | `string` | The value associated with the button's name when it's submitted with the form data. |
 | `variant` | `"primary" \| "secondary" \| "tertiary"` | How prominent the button is: `primary` for a page's main action, `secondary` for others, such as Cancel, and `tertiary` for the least important, such as Learn more. Default: `"tertiary"` |
 
-Also takes the standard props of its element.
+Also takes the [attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes) and events that every element does.

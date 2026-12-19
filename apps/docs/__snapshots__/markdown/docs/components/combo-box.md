@@ -286,7 +286,7 @@ import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen, LucideSearch
 | `validationBehavior` | `"native" \| "aria"` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. Default: `"native"` |
 | `value` | `Key \| null` | The current value (controlled). |
 
-Also takes the standard props of its element.
+Also takes the [attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes) and events that every element does.
 
 ### ComboBoxButton
 
@@ -337,7 +337,7 @@ Also takes the standard props of its element.
 | `type` | `"button" \| "submit" \| "reset"` | The behavior of the button when used in an HTML form. Default: `"button"` |
 | `value` | `string` | The value associated with the button's name when it's submitted with the form data. |
 
-Also takes the standard props of its element.
+Also takes the [attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes) and events that every element does.
 
 ### ComboBoxClearButton
 
@@ -387,7 +387,7 @@ Also takes the standard props of its element.
 | `type` | `"button" \| "submit" \| "reset"` | The behavior of the button when used in an HTML form. Default: `"button"` |
 | `value` | `string` | The value associated with the button's name when it's submitted with the form data. |
 
-Also takes the standard props of its element.
+Also takes the [attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes) and events that every element does.
 
 ### ComboBoxFieldGroup
 
@@ -412,7 +412,7 @@ Also takes the standard props of its element.
 | `slot` | `string \| null` | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `style` | `StyleOrFunction<GroupRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 
-Also takes the standard props of its element.
+Also takes the standard props of its [`<div>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div) element.
 
 ### ComboBoxInput
 
@@ -429,4 +429,4 @@ Also takes the standard props of its element.
 | `render` | `DOMRenderFunction<"input", InputRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `style` | `StyleOrFunction<InputRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 
-Also takes the standard props of its element.
+Also takes the standard props of its [`<input>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input) element.

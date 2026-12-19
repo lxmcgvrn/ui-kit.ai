@@ -94,7 +94,7 @@ exports[`/docs/components/tabs 1`] = `"document 40, font 170, script 265, styles
 
 exports[`/docs/components/tag 1`] = `"document 50, font 170, script 265, stylesheet 10"`;
 
-exports[`/docs/components/text-area 1`] = `"document 15, font 170, script 265, stylesheet 10"`;
+exports[`/docs/components/text-area 1`] = `"document 20, font 170, script 265, stylesheet 10"`;
 
 exports[`/docs/components/text-field 1`] = `"document 60, font 170, script 270, stylesheet 10"`;
 
