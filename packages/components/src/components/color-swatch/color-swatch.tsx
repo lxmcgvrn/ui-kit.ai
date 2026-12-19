@@ -3,8 +3,7 @@
 import type { ColorSwatchProps as RACColorSwatchProps } from 'react-aria-components'
 
 import { ColorSwatch as RACColorSwatch } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
-import { tv } from 'tailwind-variants'
+import { tv, twMerge } from 'tailwind-variants'
 
 const colorSwatchStyles = tv({
     base: ['inline-block', 'size-8', 'rounded', 'border-default border', 'shadow-sm'],

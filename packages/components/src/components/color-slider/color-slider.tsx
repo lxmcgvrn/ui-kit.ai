@@ -3,8 +3,7 @@
 import type { ColorSliderProps as RACColorSliderProps } from 'react-aria-components'
 
 import { ColorThumb, ColorSlider as RACColorSlider, SliderTrack } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
-import { tv } from 'tailwind-variants'
+import { tv, twMerge } from 'tailwind-variants'
 
 const sliderStyles = tv({
     base: ['w-full'],

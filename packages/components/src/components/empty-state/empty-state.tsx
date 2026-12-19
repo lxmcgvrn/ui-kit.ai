@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react'
 
 import { InfoIcon } from 'lucide-react'
-import { twMerge } from 'tailwind-merge'
-import { tv } from 'tailwind-variants'
+import { tv, twMerge } from 'tailwind-variants'
 
 import type { ActionNodes } from '../../types/action-nodes'
 import type { SlotNode } from '../../types/slotted-node'

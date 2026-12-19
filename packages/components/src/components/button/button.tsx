@@ -7,8 +7,7 @@ import type {
 } from 'react-aria-components'
 
 import { Button as RACButton, Link as RACLink } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
-import { tv } from 'tailwind-variants'
+import { tv, twMerge } from 'tailwind-variants'
 
 import type { Intent } from '../../types/intent'
 

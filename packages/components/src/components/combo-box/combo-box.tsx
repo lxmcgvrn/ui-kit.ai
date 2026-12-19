@@ -6,7 +6,7 @@ import type { ComboBoxProps as AriaComboBoxProps } from 'react-aria-components'
 import { ChevronsUpDownIcon, XIcon } from 'lucide-react'
 import React, { useContext } from 'react'
 import { ComboBox as AriaComboBox, ComboBoxStateContext, ListBox } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-variants'
 
 import type { OptionsSchema } from '../../types/options'
 

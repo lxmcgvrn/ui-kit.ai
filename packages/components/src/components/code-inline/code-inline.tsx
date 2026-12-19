@@ -1,5 +1,5 @@
 import { Highlighted } from '#highlighted'
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-variants'
 
 export interface CodeInlineProps {
     /**

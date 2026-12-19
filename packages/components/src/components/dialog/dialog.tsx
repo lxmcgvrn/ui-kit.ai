@@ -16,8 +16,7 @@ import {
     ModalOverlay as RACModalOverlay,
     OverlayTriggerStateContext as RACOverlayTriggerStateContext,
 } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
-import { tv } from 'tailwind-variants'
+import { tv, twMerge } from 'tailwind-variants'
 
 import { Button, type ButtonProps } from '../button/button'
 import { Heading, type HeadingProps } from '../heading/heading'

@@ -11,7 +11,7 @@ import {
     ThumbsUpIcon,
 } from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-variants'
 
 export function HomepageHero({ className }: { className?: string }) {
     const [parallaxChat, parallaxControls, parallaxTextArea] = useParallaxTilt([0.2, 0.25, 0.2], 25)

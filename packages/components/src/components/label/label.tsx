@@ -3,7 +3,7 @@
 import type { LabelProps as RACLabelProps } from 'react-aria-components'
 
 import { Label as RACLabel } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-variants'
 
 export interface LabelProps extends RACLabelProps {
     /**

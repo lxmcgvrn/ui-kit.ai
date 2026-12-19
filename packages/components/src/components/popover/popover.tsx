@@ -13,8 +13,7 @@ import {
     PopoverContext,
     useSlottedContext,
 } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
-import { tv } from 'tailwind-variants'
+import { tv, twMerge } from 'tailwind-variants'
 
 import type { Button } from '../button/button'
 

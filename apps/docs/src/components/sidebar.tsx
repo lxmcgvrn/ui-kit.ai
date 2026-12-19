@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-variants'
 
 export function Sidebar({ children, className }: { children: ReactNode; className?: string }) {
     return (

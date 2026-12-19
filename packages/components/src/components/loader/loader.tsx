@@ -1,7 +1,7 @@
 import type { SVGProps } from 'react'
 
 import { Loader2 } from 'lucide-react'
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-variants'
 
 export interface LoaderProps extends SVGProps<SVGSVGElement> {}
 

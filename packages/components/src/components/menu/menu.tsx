@@ -36,7 +36,7 @@ export function Menu<T extends OptionsSchema<'menu'>>({
     return (
         <RACMenu
             {...props}
-            className='scrollbar-thin max-h-[inherit] overflow-auto p-1 outline outline-0
+            className='max-h-[inherit] scrollbar-thin overflow-auto p-1 outline outline-0
                 [clip-path:inset(0_0_0_0_round_.25rem)]'
         >
             {(renderProps) => (
