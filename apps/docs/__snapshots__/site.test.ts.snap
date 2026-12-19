@@ -12,7 +12,7 @@ exports[`/docs/components/breadcrumbs 1`] = `{"document":29986,"font":173580,"st
 
 exports[`/docs/components/button 1`] = `{"document":46458,"font":173580,"stylesheet":13294,"script":287901}`;
 
-exports[`/docs/components/card 1`] = `{"document":31072,"font":173580,"stylesheet":13294,"script":289490}`;
+exports[`/docs/components/card 1`] = `{"document":22692,"font":173580,"stylesheet":13329,"script":289618}`;
 
 exports[`/docs/components/chat 1`] = `{"document":16419,"font":173580,"stylesheet":13294,"script":287737}`;
 
