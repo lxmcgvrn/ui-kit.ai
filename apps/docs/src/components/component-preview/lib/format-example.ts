@@ -9,11 +9,10 @@ import { withoutLayout } from './without-layout'
  */
 export async function formatExample(source: string) {
     const code = withoutLayout(source)
-        .replace(/^'use client'\n/, '')
-        // The `;` ends the line above, which would otherwise run into the JSX.
-        .replace(/export default function \w+\(\) \{\n\s+return (.*)\n\}\n$/s, ';\n\n$1')
+        .replace(/^"use client";\n/, '')
+        .replace(/export default function \w+\(\) \{\n\s+return (.*)\n\}\n$/s, '$1')
 
-    // Prettier's defaults are the style most readers know.
+    // The JSX moves left, so more of it can fit on a line.
     const formatted = await format(code, { parser: 'typescript' })
     // A fragment around the whole JSX only groups what's in it, which is what people use.
     return formatted

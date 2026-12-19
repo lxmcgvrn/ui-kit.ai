@@ -6,9 +6,17 @@
             "inputs": ["*.mjs", ".github/**"],
             "outputLogs": "new-only"
         },
+        "//#check:prettier": {
+            "cache": false,
+            "outputLogs": "new-only"
+        },
         "//#check:vitest": {
             "cache": false,
             "dependsOn": ["@ui-kit.ai/theme#gen"],
+            "outputLogs": "new-only"
+        },
+        "//#fix:prettier": {
+            "cache": false,
             "outputLogs": "new-only"
         },
         "@ui-kit.ai/theme#gen": {
@@ -30,8 +38,8 @@
             "dependsOn": [
                 "build",
                 "//#check:eslint-root",
+                "//#check:prettier",
                 "check:eslint",
-                "check:prettier",
                 "check:site",
                 "check:tsc",
                 "//#check:vitest"
@@ -45,10 +53,6 @@
         "check:eslint": {
             "dependsOn": ["^check:eslint"],
             "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/eslint.config.mjs"],
-            "outputLogs": "new-only"
-        },
-        "check:prettier": {
-            "dependsOn": ["^check:prettier"],
             "outputLogs": "new-only"
         },
         "check:tsc": {
@@ -72,17 +76,12 @@
             "persistent": true
         },
         "fix": {
-            "dependsOn": ["fix:prettier", "fix:eslint"],
+            "dependsOn": ["//#fix:prettier", "fix:eslint"],
             "outputLogs": "new-only"
         },
         "fix:eslint": {
             "cache": false,
             "dependsOn": ["^fix:eslint"],
-            "outputLogs": "new-only"
-        },
-        "fix:prettier": {
-            "cache": false,
-            "dependsOn": ["^fix:prettier"],
             "outputLogs": "new-only"
         },
         "gen": {

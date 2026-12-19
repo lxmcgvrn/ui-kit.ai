@@ -7,7 +7,10 @@ import type {
 } from 'react-aria-components'
 
 import { IconChevronRight } from '@tabler/icons-react'
-import { Breadcrumb as RACBreadcrumb, Breadcrumbs as RACBreadcrumbs } from 'react-aria-components'
+import {
+    Breadcrumb as RACBreadcrumb,
+    Breadcrumbs as RACBreadcrumbs,
+} from 'react-aria-components'
 import { twMerge } from 'tailwind-variants'
 
 import { mergeClassName } from '../../lib/merge-class-name'
