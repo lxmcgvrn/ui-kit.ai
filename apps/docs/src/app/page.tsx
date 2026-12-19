@@ -57,19 +57,19 @@ export default function Home() {
                         title='Themeable'
                     />
                     <HomepageCard
-                        description='Simple component APIs that can be combined into powerful [recipes](/recipes).'
+                        description='Simple component APIs that you can combine into powerful features.'
                         gradientClassName='from-0% via-20% to-166%'
                         icon={BlocksIcon}
                         title='Composable'
                     />
                     <HomepageCard
-                        description='Built with [React Aria](https://react-spectrum.adobe.com/react-aria), the foremost accessibility-first UI primitives library.'
+                        description='Built with [React Aria](https://react-aria.adobe.com), the foremost accessibility-first UI primitives library.'
                         gradientClassName='from-0% via-10% to-133%'
                         icon={PersonStandingIcon}
                         title='Accessible'
                     />
                     <HomepageCard
-                        description='Thoroughly documented with [examples](/docs/components/alert) and [recipes](/recipes).'
+                        description='Thoroughly documented with [examples](/docs/components/alert).'
                         gradientClassName='from-0% via-0% to-100%'
                         icon={CodeIcon}
                         title='Developer experience'
