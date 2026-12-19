@@ -3,7 +3,7 @@
 import type { ComponentProps } from 'react'
 
 import { Link } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-variants'
 
 import type { Card } from './card'
 

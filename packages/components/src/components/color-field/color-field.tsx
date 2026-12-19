@@ -4,7 +4,7 @@ import type { ForwardedRef } from 'react'
 import type { ColorFieldProps as AriaColorFieldProps } from 'react-aria-components'
 
 import { ColorField as AriaColorField } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-variants'
 
 import { Input } from '../input/input'
 

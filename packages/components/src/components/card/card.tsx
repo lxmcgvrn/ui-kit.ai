@@ -1,7 +1,6 @@
 import type { HTMLProps } from 'react'
 
-import { twMerge } from 'tailwind-merge'
-import { tv } from 'tailwind-variants'
+import { tv, twMerge } from 'tailwind-variants'
 
 import { Heading, type HeadingProps } from '../heading/heading'
 

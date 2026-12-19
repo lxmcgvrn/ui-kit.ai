@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react'
 
 import { Highlighted } from '#highlighted'
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-variants'
 
 import type { Card } from '../card/card'
 
@@ -40,7 +40,7 @@ export function CodeBlock({
         <pre
             {...props}
             className={twMerge(
-                'text-hi-contrast scrollbar-thin flex overflow-auto font-mono text-sm',
+                'text-hi-contrast flex scrollbar-thin overflow-auto font-mono text-sm',
                 'data-lines:before:text-placeholder data-lines:before:me-4 data-lines:before:text-end',
                 LINE_NUMBERS,
                 className

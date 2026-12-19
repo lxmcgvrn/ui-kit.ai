@@ -4,7 +4,7 @@ import type { FieldErrorProps as RACFieldErrorProps } from 'react-aria-component
 
 import { type ForwardedRef } from 'react'
 import { FieldError as RACFieldError } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-variants'
 
 export interface FieldErrorProps extends RACFieldErrorProps {
     /**

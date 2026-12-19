@@ -12,7 +12,7 @@ import {
     Breadcrumbs as AriaBreadcrumbs,
     Link,
 } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-variants'
 
 // Its children are the link's, and its style goes to both the item and the link.
 export interface BreadcrumbProps

@@ -14,7 +14,7 @@ import {
 import { Color } from '@ui-kit.ai/theme'
 import { CircleSlash2 } from 'lucide-react'
 import { Button } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-variants'
 
 const INTENTS = [null, 'info', 'success', 'warning', 'error'] as const
 type Intent = (typeof INTENTS)[number]

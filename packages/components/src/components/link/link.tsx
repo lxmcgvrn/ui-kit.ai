@@ -3,7 +3,7 @@
 import type { ComponentProps } from 'react'
 
 import { Link as AriaLink } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-variants'
 
 export interface LinkProps extends ComponentProps<typeof AriaLink> {}
 

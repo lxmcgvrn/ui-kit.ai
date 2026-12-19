@@ -1,6 +1,6 @@
 import type { HTMLProps } from 'react'
 
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-variants'
 
 export interface TopNavProps extends HTMLProps<HTMLElement> {
     /**
