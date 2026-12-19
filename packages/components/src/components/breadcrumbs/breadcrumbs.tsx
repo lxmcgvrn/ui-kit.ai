@@ -1,17 +1,17 @@
 'use client'
 
 import type {
-    LinkProps,
     BreadcrumbProps as RACBreadcrumbProps,
     BreadcrumbsProps as RACBreadcrumbsProps,
+    LinkProps as RACLinkProps,
 } from 'react-aria-components'
 
 import { ChevronRightIcon } from 'lucide-react'
 import {
-    Breadcrumb as AriaBreadcrumb,
-    Breadcrumbs as AriaBreadcrumbs,
     composeRenderProps,
-    Link,
+    Breadcrumb as RACBreadcrumb,
+    Breadcrumbs as RACBreadcrumbs,
+    Link as RACLink,
 } from 'react-aria-components'
 import { twMerge } from 'tailwind-variants'
 
@@ -24,7 +24,7 @@ export interface BreadcrumbsProps<T extends object> extends RACBreadcrumbsProps<
  */
 export function Breadcrumbs<T extends object>(props: BreadcrumbsProps<T>) {
     return (
-        <AriaBreadcrumbs
+        <RACBreadcrumbs
             {...props}
             className={twMerge('flex gap-2', props.className)}
         />
@@ -35,12 +35,12 @@ Breadcrumbs.displayName = 'Breadcrumbs'
 // Its children are the link's, and its style goes to both the item and the link.
 export interface BreadcrumbProps
     extends
-        Omit<LinkProps, 'className' | 'render' | 'style'>,
+        Omit<RACLinkProps, 'className' | 'render' | 'style'>,
         Pick<RACBreadcrumbProps, 'className'> {
     /**
      * The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state.
      */
-    style?: NonNullable<LinkProps['style'] & RACBreadcrumbProps['style']>
+    style?: NonNullable<RACBreadcrumbProps['style'] & RACLinkProps['style']>
 }
 
 /**
@@ -48,14 +48,14 @@ export interface BreadcrumbProps
  */
 export function Breadcrumb({ className, style, ...props }: BreadcrumbProps) {
     return (
-        <AriaBreadcrumb
+        <RACBreadcrumb
             className={composeRenderProps(className, (className) =>
                 twMerge(className, 'flex items-center gap-2')
             )}
             id={props.id}
             style={style}
         >
-            <Link
+            <RACLink
                 {...props}
                 className={twMerge(
                     props.href != null
@@ -65,7 +65,7 @@ export function Breadcrumb({ className, style, ...props }: BreadcrumbProps) {
                 style={style}
             />
             {props.href != null && <ChevronRightIcon className='text-hi-contrast size-3' />}
-        </AriaBreadcrumb>
+        </RACBreadcrumb>
     )
 }
 Breadcrumb.displayName = 'Breadcrumb'

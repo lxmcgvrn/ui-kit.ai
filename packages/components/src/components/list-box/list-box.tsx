@@ -1,8 +1,8 @@
 'use client'
 
-import type { ListBoxProps as AriaListBoxProps } from 'react-aria-components'
+import type { ListBoxProps as RACListBoxProps } from 'react-aria-components'
 
-import { ListBox as AriaListBox } from 'react-aria-components'
+import { ListBox as RACListBox } from 'react-aria-components'
 
 import type { OptionsSchema } from '../../types/options'
 
@@ -10,7 +10,7 @@ import { OptionRenderer } from '../options/options'
 
 export interface ListBoxProps<
     T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>,
-> extends Omit<AriaListBoxProps<T>, 'children' | 'layout' | 'orientation'> {
+> extends Omit<RACListBoxProps<T>, 'children' | 'layout' | 'orientation'> {
     /**
      * Whether to show a checkmark next to the selected options.
      */
@@ -27,7 +27,7 @@ export function ListBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'list
     ...props
 }: ListBoxProps<T>) {
     return (
-        <AriaListBox
+        <RACListBox
             {...props}
             className={(renderProps) => (
                 typeof props.className === 'function'
@@ -43,7 +43,7 @@ export function ListBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'list
                     type='listbox'
                 />
             )}
-        </AriaListBox>
+        </RACListBox>
     )
 }
 ListBox.displayName = 'ListBox'

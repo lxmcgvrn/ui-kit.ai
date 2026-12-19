@@ -1,10 +1,10 @@
 'use client'
 
-import type { CheckboxProps as AriaCheckboxProps } from 'react-aria-components'
+import type { CheckboxProps as RACCheckboxProps } from 'react-aria-components'
 
 import { Check as IconCheck, Minus as IconMinus } from 'lucide-react'
 import React from 'react'
-import { Checkbox as AriaCheckbox, composeRenderProps } from 'react-aria-components'
+import { composeRenderProps, Checkbox as RACCheckbox } from 'react-aria-components'
 import { tv } from 'tailwind-variants'
 
 import type { CheckboxGroup } from '../checkbox-group/checkbox-group'
@@ -23,7 +23,7 @@ export type CheckboxProps = LabelledCheckboxProps | UnlabelledCheckboxProps
 export function Checkbox({ description, label, textPosition = 'right', ...props }: CheckboxProps) {
     return (
         // eslint-disable-next-line @typescript-eslint/no-deprecated -- its replacement changes our API: see #476
-        <AriaCheckbox
+        <RACCheckbox
             {...props}
             className={composeRenderProps(props.className, (className, renderProps) =>
                 checkboxContainerStyles({
@@ -63,12 +63,12 @@ export function Checkbox({ description, label, textPosition = 'right', ...props 
                     ) : null}
                 </>
             )}
-        </AriaCheckbox>
+        </RACCheckbox>
     )
 }
 Checkbox.displayName = 'Checkbox'
 
-export interface LabelledCheckboxProps extends Omit<AriaCheckboxProps, 'children'> {
+export interface LabelledCheckboxProps extends Omit<RACCheckboxProps, 'children'> {
     /**
      * More detail, shown below the label.
      */
@@ -83,7 +83,7 @@ export interface LabelledCheckboxProps extends Omit<AriaCheckboxProps, 'children
     textPosition?: 'left' | 'right'
 }
 
-export interface UnlabelledCheckboxProps extends Omit<AriaCheckboxProps, 'children'> {
+export interface UnlabelledCheckboxProps extends Omit<RACCheckboxProps, 'children'> {
     /**
      * More detail, shown below the label.
      */

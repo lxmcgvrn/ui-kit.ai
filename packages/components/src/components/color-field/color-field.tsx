@@ -1,14 +1,14 @@
 'use client'
 
 import type { ForwardedRef } from 'react'
-import type { ColorFieldProps as AriaColorFieldProps } from 'react-aria-components'
+import type { ColorFieldProps as RACColorFieldProps } from 'react-aria-components'
 
-import { ColorField as AriaColorField } from 'react-aria-components'
+import { ColorField as RACColorField } from 'react-aria-components'
 import { twMerge } from 'tailwind-variants'
 
 import { Input } from '../input/input'
 
-export interface ColorFieldProps extends AriaColorFieldProps {
+export interface ColorFieldProps extends RACColorFieldProps {
     /**
      * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
      */
@@ -22,7 +22,7 @@ export interface ColorFieldProps extends AriaColorFieldProps {
  */
 export function ColorField({ children = <Input />, ref, ...props }: ColorFieldProps) {
     return (
-        <AriaColorField
+        <RACColorField
             {...props}
             className={(rp) =>
                 twMerge(
@@ -33,7 +33,7 @@ export function ColorField({ children = <Input />, ref, ...props }: ColorFieldPr
             ref={ref}
         >
             {(renderProps) => (typeof children === 'function' ? children(renderProps) : children)}
-        </AriaColorField>
+        </RACColorField>
     )
 }
 ColorField.displayName = 'ColorField'

@@ -1,13 +1,13 @@
-import type { HeaderProps } from 'react-aria-components'
+import type { HeaderProps as RACHeaderProps } from 'react-aria-components'
 
 import { Check as IconCheck } from 'lucide-react'
 import {
-    ListBoxItem as AriaListBoxItem,
-    ListBoxSection as AriaListBoxSection,
-    MenuItem as AriaMenuItem,
-    MenuSection as AriaMenuSection,
-    Collection,
-    Header,
+    Collection as RACCollection,
+    Header as RACHeader,
+    ListBoxItem as RACListBoxItem,
+    ListBoxSection as RACListBoxSection,
+    MenuItem as RACMenuItem,
+    MenuSection as RACMenuSection,
 } from 'react-aria-components'
 import { tv, twMerge } from 'tailwind-variants'
 
@@ -59,9 +59,7 @@ function OptionsItem<TType extends OptionType>({
     type: TType
 }) {
     // They take the same props, except for `render`, which options don't have.
-    const Component = (
-        type === 'listbox' ? AriaListBoxItem : AriaMenuItem
-    ) as typeof AriaListBoxItem
+    const Component = (type === 'listbox' ? RACListBoxItem : RACMenuItem) as typeof RACListBoxItem
 
     return (
         <Component
@@ -153,7 +151,7 @@ function isSection<TType extends OptionType>(
 }
 
 function OptionsSection<TType extends OptionType>({ type, ...props }: OptionsSectionProps<TType>) {
-    const Component = type === 'listbox' ? AriaListBoxSection : AriaMenuSection
+    const Component = type === 'listbox' ? RACListBoxSection : RACMenuSection
 
     return (
         <Component className='mb-2 last:mb-0'>
@@ -161,22 +159,22 @@ function OptionsSection<TType extends OptionType>({ type, ...props }: OptionsSec
                 <OptionsSectionHeader>{props.textValue}</OptionsSectionHeader>
             ) : null}
 
-            <Collection items={props.items}>
+            <RACCollection items={props.items}>
                 {(props) => (
                     <OptionsItem
                         {...props}
                         type={type}
                     />
                 )}
-            </Collection>
+            </RACCollection>
         </Component>
     )
 }
 OptionsSection.displayName = 'OptionsSection'
 
-function OptionsSectionHeader(props: HeaderProps) {
+function OptionsSectionHeader(props: RACHeaderProps) {
     return (
-        <Header
+        <RACHeader
             className='text-lo-contrast px-1.5 py-1 text-xs font-medium tracking-wide uppercase'
             {...props}
         />
