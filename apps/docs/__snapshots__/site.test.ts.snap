@@ -54,7 +54,7 @@ exports[`/docs/components/form-checkbox-group 1`] = `"document 25, font 170, scr
 
 exports[`/docs/components/form-combo-box 1`] = `"document 35, font 170, script 310, stylesheet 10"`;
 
-exports[`/docs/components/form-reset-on-submit 1`] = `"document 15, font 170, script 330, stylesheet 10"`;
+exports[`/docs/components/form-reset-on-submit 1`] = `"document 15, font 170, script 335, stylesheet 10"`;
 
 exports[`/docs/components/form-select 1`] = `"document 35, font 170, script 305, stylesheet 10"`;
 
@@ -106,6 +106,6 @@ exports[`/docs/getting-started/installation 1`] = `"document 15, font 170, scrip
 
 exports[`/docs/getting-started/introduction 1`] = `"document 10, font 170, script 285, stylesheet 10"`;
 
-exports[`/docs/getting-started/theme 1`] = `"document 15, font 170, script 285, stylesheet 10"`;
+exports[`/docs/getting-started/theme 1`] = `"document 15, font 170, script 290, stylesheet 10"`;
 
 exports[`/theme 1`] = `"document 15, font 170, script 330, stylesheet 10"`;
