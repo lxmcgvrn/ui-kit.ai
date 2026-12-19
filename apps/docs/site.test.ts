@@ -1,8 +1,10 @@
+import type { DomainSnapshotAdapter } from 'vitest'
+
 import { globSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { chromium } from 'playwright'
-import { afterAll, test } from 'vitest'
+import { afterAll, expect, Snapshots, test } from 'vitest'
 
 // The built docs, served from disk. Nothing goes to the network.
 const OUT = path.join(import.meta.dirname, 'out')
@@ -16,6 +18,34 @@ const PAGES = globSync('**/*.html', { cwd: OUT })
 const browser = await chromium.launch({ args: ['--font-render-hinting=none'] })
 afterAll(() => browser.close())
 
+type Sizes = Record<string, number>
+
+// A size may differ from the recorded one by 3 kB, as builds of the same code vary a
+// little. Accept a bigger change with `vitest -u`.
+const sizes: DomainSnapshotAdapter<Sizes, Sizes> = {
+    capture: (files) => weigh(files as Map<string, string>),
+    match: (actual, recorded) => ({
+        pass: Object.keys({ ...actual, ...recorded }).every(
+            (type) => Math.abs((actual[type] ?? 0) - (recorded[type] ?? 0)) <= 3000
+        ),
+    }),
+    name: 'sizes',
+    parseExpected: JSON.parse,
+    render: JSON.stringify,
+}
+
+declare module 'vitest' {
+    interface Matchers {
+        toMatchSizes: () => void
+    }
+}
+
+expect.extend({
+    toMatchSizes(files) {
+        return Snapshots.toMatchDomainSnapshot.call(this, sizes, files)
+    },
+})
+
 // Each page loads without errors, such as a hydration error, and keeps its size.
 // A component's description fills one line of its page's header, but no more.
 test.concurrent.for(PAGES)('%s', async (url, { expect }) => {
@@ -25,7 +55,7 @@ test.concurrent.for(PAGES)('%s', async (url, { expect }) => {
         expect.soft(fill, 'the description is too short').toBeGreaterThanOrEqual(0.95)
         expect.soft(fill, 'the description wraps').toBeLessThanOrEqual(1)
     }
-    expect(weigh(files)).toMatchSnapshot()
+    expect(files).toMatchSizes()
 })
 
 /** How much of its line a paragraph's text fills, from 0 to 1, or more when it wraps. */
@@ -70,14 +100,11 @@ async function visit(url: string) {
     return { errors, files, fill }
 }
 
-// Kilobytes of each type after gzip, rounded to 5. Accept a change with `vitest -u`.
+/** The bytes of each type of file, after gzip. */
 function weigh(files: Map<string, string>) {
-    const bytes = new Map<string, number>()
+    const bytes: Sizes = {}
     for (const [file, type] of files) {
-        bytes.set(type, (bytes.get(type) ?? 0) + gzipSync(readFileSync(file)).length)
+        bytes[type] = (bytes[type] ?? 0) + gzipSync(readFileSync(file)).length
     }
-    return [...bytes]
-        .sort(([a], [b]) => a.localeCompare(b))
-        .map(([type, total]) => `${type} ${Math.round(total / 1024 / 5) * 5}`)
-        .join(', ')
+    return bytes
 }
