@@ -7,57 +7,20 @@
 ```tsx
 import { Markdown } from "@ui-kit.ai/components";
 
-<Markdown>
-  {`
-# Markdown Component Example
+const README = `
+## ui-kit.ai
 
-This component renders **markdown** content with support for *various* features including \`inline code\`.
+A React component library for building **AI apps**. It works with a mouse, keyboard and _screen reader_.
 
-## Basic Text Formatting
-
-You can use **bold**, *italic*, or ***both***. You can also use ~~strikethrough~~ text.
-
-## Lists and Tasks
-
-1. First ordered item
-2. Second ordered item
-   * Nested unordered item
-   * Another nested item
-
-- [x] Completed task
-- [ ] Pending task
-
-## Code Examples
-
-Inline code: \`const greeting = "Hello, World!"\`
-
-\`\`\`typescript
-interface User {
-    name: string;
-    age: number;
-}
-
-function greet(user: User) {
-    return \`Hello, \${user.name}!\`;
-}
+\`\`\`bash
+npm i @ui-kit.ai/components
 \`\`\`
 
-## Tables and Quotes
+- Import \`Button\` or any other component
+- Read the [docs](https://ui-kit.ai/docs/getting-started/introduction)
+`;
 
-| Feature | Support |
-|---------|---------|
-| Tables  | ✅      |
-| Lists   | ✅      |
-| Code    | ✅      |
-
-> This is a blockquote that can contain
-> multiple lines of text.
-
-### Links and Images
-
-[Visit our website](https://example.com)
-`}
-</Markdown>
+<Markdown>{README}</Markdown>
 ```
 
 ## Props

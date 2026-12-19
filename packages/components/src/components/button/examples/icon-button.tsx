@@ -8,21 +8,21 @@ export default function ButtonIconButton() {
             data-example-layout
         >
             <Button
-                aria-label='button'
+                aria-label='Favorite'
                 isIcon
                 variant='primary'
             >
                 <IconStar />
             </Button>
             <Button
-                aria-label='button'
+                aria-label='Favorite'
                 isIcon
                 variant='secondary'
             >
                 <IconStar />
             </Button>
             <Button
-                aria-label='button'
+                aria-label='Favorite'
                 isIcon
                 variant='tertiary'
             >

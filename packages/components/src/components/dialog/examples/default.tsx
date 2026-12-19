@@ -1,5 +1,3 @@
-'use client'
-
 import {
     Button,
     Dialog,
@@ -23,20 +21,18 @@ export default function DialogDefault() {
                     permanently deleted.
                 </p>
             </DialogContent>
-            <DialogFooter>
+            <DialogFooter className='justify-end'>
                 <Button
-                    className='ml-auto'
                     slot='close'
                     variant='secondary'
                 >
                     Cancel
                 </Button>
                 <Button
-                    className='error'
-                    onPress={() => alert('Confirmed')}
-                    type='submit'
+                    intent='error'
+                    slot='close'
                 >
-                    Confirm
+                    Delete
                 </Button>
             </DialogFooter>
         </Dialog>

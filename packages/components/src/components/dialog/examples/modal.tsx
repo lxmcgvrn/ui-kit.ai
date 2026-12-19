@@ -1,5 +1,3 @@
-'use client'
-
 import {
     Button,
     Dialog,
@@ -16,7 +14,7 @@ import {
 export default function DialogModalExample() {
     return (
         <DialogTrigger>
-            <Button className='error'>Delete account</Button>
+            <Button intent='error'>Delete account</Button>
             <DialogModalOverlay>
                 <DialogModal>
                     <Dialog>
@@ -30,20 +28,18 @@ export default function DialogModalExample() {
                                 be permanently deleted.
                             </p>
                         </DialogContent>
-                        <DialogFooter>
+                        <DialogFooter className='justify-end'>
                             <Button
-                                className='ml-auto'
                                 slot='close'
                                 variant='secondary'
                             >
                                 Cancel
                             </Button>
                             <Button
-                                className='error'
-                                onPress={() => alert('Confirmed')}
-                                type='submit'
+                                intent='error'
+                                slot='close'
                             >
-                                Confirm
+                                Delete
                             </Button>
                         </DialogFooter>
                     </Dialog>

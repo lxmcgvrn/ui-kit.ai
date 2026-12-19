@@ -19,12 +19,12 @@ import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogH
       permanently deleted.
     </p>
   </DialogContent>
-  <DialogFooter>
-    <Button className="ml-auto" slot="close" variant="secondary">
+  <DialogFooter className="justify-end">
+    <Button slot="close" variant="secondary">
       Cancel
     </Button>
-    <Button className="error" onPress={() => alert("Confirmed")} type="submit">
-      Confirm
+    <Button intent="error" slot="close">
+      Delete
     </Button>
   </DialogFooter>
 </Dialog>
@@ -38,7 +38,7 @@ import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogH
 import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogHeader, DialogModal, DialogModalOverlay, DialogTitle, DialogTrigger } from "@ui-kit.ai/components";
 
 <DialogTrigger>
-  <Button className="error">Delete account</Button>
+  <Button intent="error">Delete account</Button>
   <DialogModalOverlay>
     <DialogModal>
       <Dialog>
@@ -52,16 +52,12 @@ import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogH
             be permanently deleted.
           </p>
         </DialogContent>
-        <DialogFooter>
-          <Button className="ml-auto" slot="close" variant="secondary">
+        <DialogFooter className="justify-end">
+          <Button slot="close" variant="secondary">
             Cancel
           </Button>
-          <Button
-            className="error"
-            onPress={() => alert("Confirmed")}
-            type="submit"
-          >
-            Confirm
+          <Button intent="error" slot="close">
+            Delete
           </Button>
         </DialogFooter>
       </Dialog>
@@ -73,81 +69,51 @@ import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogH
 ### Width: \`lg\`
 
 ```tsx
-import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@ui-kit.ai/components";
+import { Dialog, DialogCloseButton, DialogContent, DialogHeader, DialogTitle } from "@ui-kit.ai/components";
 
 <Dialog width="lg">
   <DialogHeader>
-    <DialogTitle>Delete account</DialogTitle>
+    <DialogTitle>About ui-kit.ai</DialogTitle>
     <DialogCloseButton />
   </DialogHeader>
   <DialogContent>
-    <p>
-      <b>This action cannot be undone.</b> All of your account data will be
-      permanently deleted.
-    </p>
+    ui-kit.ai is an open source React component library for building AI apps. It
+    has everything from buttons and forms to chat, ready to use.
   </DialogContent>
-  <DialogFooter>
-    <Button className="ml-auto" slot="close" variant="secondary">
-      Cancel
-    </Button>
-    <Button className="error" onPress={() => alert("Confirmed")} type="submit">
-      Confirm
-    </Button>
-  </DialogFooter>
 </Dialog>
 ```
 
 ### Width: \`md\`
 
 ```tsx
-import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@ui-kit.ai/components";
+import { Dialog, DialogCloseButton, DialogContent, DialogHeader, DialogTitle } from "@ui-kit.ai/components";
 
 <Dialog width="md">
   <DialogHeader>
-    <DialogTitle>Delete account</DialogTitle>
+    <DialogTitle>About ui-kit.ai</DialogTitle>
     <DialogCloseButton />
   </DialogHeader>
   <DialogContent>
-    <p>
-      <b>This action cannot be undone.</b> All of your account data will be
-      permanently deleted.
-    </p>
+    ui-kit.ai is an open source React component library for building AI apps. It
+    has everything from buttons and forms to chat, ready to use.
   </DialogContent>
-  <DialogFooter>
-    <Button className="ml-auto" slot="close" variant="secondary">
-      Cancel
-    </Button>
-    <Button className="error" onPress={() => alert("Confirmed")} type="submit">
-      Confirm
-    </Button>
-  </DialogFooter>
 </Dialog>
 ```
 
 ### Width: \`sm\`
 
 ```tsx
-import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@ui-kit.ai/components";
+import { Dialog, DialogCloseButton, DialogContent, DialogHeader, DialogTitle } from "@ui-kit.ai/components";
 
 <Dialog width="sm">
   <DialogHeader>
-    <DialogTitle>Delete account</DialogTitle>
+    <DialogTitle>About ui-kit.ai</DialogTitle>
     <DialogCloseButton />
   </DialogHeader>
   <DialogContent>
-    <p>
-      <b>This action cannot be undone.</b> All of your account data will be
-      permanently deleted.
-    </p>
+    ui-kit.ai is an open source React component library for building AI apps. It
+    has everything from buttons and forms to chat, ready to use.
   </DialogContent>
-  <DialogFooter>
-    <Button className="ml-auto" slot="close" variant="secondary">
-      Cancel
-    </Button>
-    <Button className="error" onPress={() => alert("Confirmed")} type="submit">
-      Confirm
-    </Button>
-  </DialogFooter>
 </Dialog>
 ```
 
@@ -157,53 +123,26 @@ import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogH
 import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogHeader, DialogModal, DialogModalOverlay, DialogTitle, DialogTrigger } from "@ui-kit.ai/components";
 
 <DialogTrigger>
-  <Button className="error">Delete account</Button>
+  <Button variant="secondary">About ui-kit.ai</Button>
   <DialogModalOverlay>
     <DialogModal>
       <Dialog>
         <DialogHeader>
-          <DialogTitle>Delete account</DialogTitle>
+          <DialogTitle>About ui-kit.ai</DialogTitle>
           <DialogCloseButton />
         </DialogHeader>
-        <DialogContent>
-          <p className="mb-2">
-            Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque
-            faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi
-            pretium tellus duis convallis. Tempus leo eu aenean sed diam urna
-            tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas.
-            Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut
-            hendrerit semper vel class aptent taciti sociosqu. Ad litora
-            torquent per conubia nostra inceptos himenaeos.
-          </p>
-          <p className="mb-2">
-            Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque
-            faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi
-            pretium tellus duis convallis. Tempus leo eu aenean sed diam urna
-            tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas.
-            Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut
-            hendrerit semper vel class aptent taciti sociosqu. Ad litora
-            torquent per conubia nostra inceptos himenaeos.
-          </p>
-          <p className="mb-2">
-            Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque
-            faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi
-            pretium tellus duis convallis. Tempus leo eu aenean sed diam urna
-            tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas.
-            Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut
-            hendrerit semper vel class aptent taciti sociosqu. Ad litora
-            torquent per conubia nostra inceptos himenaeos.
-          </p>
+        <DialogContent className="flex flex-col gap-4">
+          {Array.from({ length: 20 }, (_, index) => (
+            <p key={index}>
+              ui-kit.ai is an open source React component library for building
+              AI apps. It has everything from buttons and forms to chat, ready
+              to use.
+            </p>
+          ))}
         </DialogContent>
-        <DialogFooter>
-          <Button className="ml-auto" slot="close" variant="secondary">
-            Cancel
-          </Button>
-          <Button
-            className="error"
-            onPress={() => alert("Confirmed")}
-            type="submit"
-          >
-            Confirm
+        <DialogFooter className="justify-end">
+          <Button slot="close" variant="secondary">
+            Close
           </Button>
         </DialogFooter>
       </Dialog>

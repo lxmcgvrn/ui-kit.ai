@@ -21,13 +21,6 @@ export default function CardWithForm() {
                 <Form id='invite'>
                     <TextField
                         isRequired
-                        name='username'
-                    >
-                        <Label>Username</Label>
-                        <Input />
-                    </TextField>
-                    <TextField
-                        isRequired
                         name='email'
                         type='email'
                     >
@@ -36,7 +29,7 @@ export default function CardWithForm() {
                     </TextField>
                 </Form>
             </CardBody>
-            <CardFooter className='flex justify-end'>
+            <CardFooter className='justify-end'>
                 <Button
                     form='invite'
                     type='submit'
