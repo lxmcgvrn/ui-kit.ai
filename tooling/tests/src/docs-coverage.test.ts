@@ -20,7 +20,7 @@ const folders = (dir: string) =>
 function readParts(component: string) {
   const index = fs.readFileSync(path.join(COMPONENTS, "../index.ts"), "utf8");
   return Array.from(
-    index.matchAll(/export \{([^}]*)\} from '\.\/components\/([^/]+)/g),
+    index.matchAll(/export \{([^}]*)\} from "\.\/components\/([^/]+)/g),
   )
     .filter(([, , folder]) => folder === component)
     .flatMap(([, names = ""]) => names.split(",").map((name) => name.trim()))
@@ -46,10 +46,10 @@ describe.each(components)("%s", (component) => {
   });
 
   test.each(examples)("shows its %s example", (example) => {
-    expect(page).toContain(`name='${component}/${example}'`);
+    expect(page).toContain(`name="${component}/${example}"`);
   });
 
   test.each(readParts(component))("shows the props of %s", (part) => {
-    expect(page).toContain(`<Props component='${part}' />`);
+    expect(page).toContain(`<Props component="${part}" />`);
   });
 });
