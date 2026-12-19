@@ -4,7 +4,9 @@ import type { ForwardedRef } from 'react'
 import type { ColorSwatchProps as RACColorSwatchProps } from 'react-aria-components'
 
 import { ColorSwatch as RACColorSwatch } from 'react-aria-components'
-import { tv, twMerge } from 'tailwind-variants'
+import { tv } from 'tailwind-variants'
+
+import { mergeClassName } from '../../lib/merge-class-name'
 
 export interface ColorSwatchProps extends RACColorSwatchProps {
     /**
@@ -22,14 +24,7 @@ export function ColorSwatch(props: ColorSwatchProps) {
     return (
         <RACColorSwatch
             {...props}
-            className={(renderProps) =>
-                twMerge(
-                    colorSwatchStyles(),
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className
-                )
-            }
+            className={mergeClassName(colorSwatchStyles(), props.className)}
         />
     )
 }

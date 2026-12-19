@@ -11,8 +11,8 @@ import {
     Disclosure as RACDisclosure,
     DisclosurePanel as RACDisclosurePanel,
 } from 'react-aria-components'
-import { twMerge } from 'tailwind-variants'
 
+import { mergeClassName } from '../../lib/merge-class-name'
 import { Button, type ButtonProps } from '../button/button'
 
 /* -----------------------------------------------------------------------------
@@ -35,12 +35,7 @@ export function Disclosure({ children, className, ...props }: DisclosureProps) {
     return (
         <RACDisclosure
             {...props}
-            className={(renderProps) =>
-                twMerge(
-                    'group flex w-full flex-col gap-2',
-                    typeof className === 'function' ? className(renderProps) : className
-                )
-            }
+            className={mergeClassName('group flex w-full flex-col gap-2', className)}
         >
             {children}
         </RACDisclosure>
@@ -66,12 +61,7 @@ export function DisclosurePanel({ children, className, ...props }: DisclosurePan
     return (
         <RACDisclosurePanel
             {...props}
-            className={(renderProps) =>
-                twMerge(
-                    'text-sm',
-                    typeof className === 'function' ? className(renderProps) : className
-                )
-            }
+            className={mergeClassName('text-sm', className)}
         >
             {children}
         </RACDisclosurePanel>
@@ -97,12 +87,7 @@ export function DisclosureButton({
     return (
         <Button
             {...props}
-            className={(renderProps) =>
-                twMerge(
-                    'w-full justify-start',
-                    typeof className === 'function' ? className(renderProps) : className
-                )
-            }
+            className={mergeClassName('w-full justify-start', className)}
             slot='trigger'
             slotLeft={
                 <IconChevronRight

@@ -20,7 +20,7 @@ import {
     TextField,
     TextFieldCopyButton,
 } from '@ui-kit.ai/components'
-import { twMerge } from 'tailwind-variants'
+import { tv, twMerge } from 'tailwind-variants'
 
 import { AllComponentsCards } from '../components/all-components-cards'
 import { HomepageHero } from '../components/homepage-hero'
@@ -31,13 +31,8 @@ const COMPONENTS_COUNT = getComponentPages().length
 
 export default function Home() {
     return (
-        <main
-            className={twMerge(
-                'before:h-[200dvh] before:inset-0 before:-z-10 before:absolute',
-                'before:bg-radial-[at_100%_0%] before:from-(--theme-error-bg-tint-hi-contrast) before:via-40% before:via-(--theme-info-bg-tint-hi-contrast) before:to-70% before:to-(--theme-default-bg-base)'
-            )}
-        >
-            <HomepageSection className='grid grid-cols-1 md:grid-cols-[3fr_2fr] gap-8 items-center'>
+        <main className={pageStyles()}>
+            <HomepageSection className='grid grid-cols-1 items-center gap-8 md:grid-cols-[3fr_2fr]'>
                 <div>
                     <HeroContent />
                     <HeroCtaPrimary className='mt-6' />
@@ -45,11 +40,11 @@ export default function Home() {
 
                 <HomepageHero className='hidden md:block' />
             </HomepageSection>
-            <HomepageSection className='flex flex-col justify-center relative'>
-                <Heading className='text-5xl font-bold tracking-tight mb-12'>
+            <HomepageSection className='relative flex flex-col justify-center'>
+                <Heading className='mb-12 text-5xl font-bold tracking-tight'>
                     Everything you need...
                 </Heading>
-                <div className='grid grid-cols-1 gap-8 md:grid-cols-4 items-start'>
+                <div className='grid grid-cols-1 items-start gap-8 md:grid-cols-4'>
                     <HomepageCard
                         description="Quickly customize your app's look & feel with our [theme editor](/theme)."
                         gradientClassName='from-0% via-30% to-200%'
@@ -96,10 +91,10 @@ export default function Home() {
                 </div>
             </HomepageSection>
             <HomepageSection>
-                <Heading className='text-5xl font-bold tracking-tight mb-12'>
+                <Heading className='mb-12 text-5xl font-bold tracking-tight'>
                     {COMPONENTS_COUNT} beautifully designed components...
                 </Heading>
-                <div className='grid grid-cols-1 gap-8 md:grid-cols-3 items-stretch'>
+                <div className='grid grid-cols-1 items-stretch gap-8 md:grid-cols-3'>
                     <AllComponentsCards />
                 </div>
             </HomepageSection>
@@ -107,21 +102,27 @@ export default function Home() {
     )
 }
 
+const pageStyles = tv({
+    base: [
+        'before:absolute before:inset-0 before:-z-10 before:h-[200dvh]',
+        'before:bg-radial-[at_100%_0%]',
+        'before:from-(--theme-error-bg-tint-hi-contrast)',
+        'before:via-(--theme-info-bg-tint-hi-contrast) before:via-40%',
+        'before:to-(--theme-default-bg-base) before:to-70%',
+    ],
+})
+
 function HeroContent() {
     return (
         <>
             <Heading
-                className='text-5xl md:text-6xl font-bold tracking-tight mb-6'
+                className='mb-6 text-5xl font-bold tracking-tight md:text-6xl'
                 level={1}
             >
                 Beautiful UI components
                 <br />
                 for
-                <span className='bg-linear-to-br from-(--theme-error-text-placeholder) via-(--theme-info-text-lo-contrast) to-(--theme-info-text-hi-contrast) bg-clip-text text-transparent'>
-                    {' '}
-                    AI-powered
-                </span>{' '}
-                apps
+                <span className={gradientTextStyles()}> AI-powered</span> apps
             </Heading>
             <p className='mb-2 text-xl text-balance'>
                 Professionally designed components, optimized for fast iteration in AI workflows.
@@ -131,9 +132,18 @@ function HeroContent() {
     )
 }
 
+const gradientTextStyles = tv({
+    base: [
+        'bg-linear-to-br bg-clip-text text-transparent',
+        'from-(--theme-error-text-placeholder)',
+        'via-(--theme-info-text-lo-contrast)',
+        'to-(--theme-info-text-hi-contrast)',
+    ],
+})
+
 function HeroCtaPrimary({ className }: { className?: string }) {
     return (
-        <div className={twMerge('flex gap-2 w-min', className)}>
+        <div className={twMerge('flex w-min gap-2', className)}>
             <LinkButton
                 href={hrefs.docs.getting_started.installation}
                 slotRight={<IconChevronRight />}
@@ -141,7 +151,7 @@ function HeroCtaPrimary({ className }: { className?: string }) {
                 Get started
             </LinkButton>
             <TextField
-                className='min-w-46 shrink-0 hidden md:block'
+                className='hidden min-w-46 shrink-0 md:block'
                 isReadOnly
                 value='npm i @ui-kit.ai/components'
             >
@@ -167,24 +177,14 @@ function HomepageCard({
 }) {
     return (
         <section>
-            <div
-                className={twMerge(
-                    'border-lo-contrast',
-                    'flex items-center justify-center ',
-                    'rounded-xl size-16',
-                    'mb-4',
-                    'shadow-xl',
-                    'bg-linear-to-tr from-(--theme-info-bg-primary) via-(--theme-info-bg-primary-hover) to-(--theme-error-bg-primary)',
-                    gradientClassName
-                )}
-            >
+            <div className={cardIconStyles({ className: gradientClassName })}>
                 <Icon
-                    className='size-8 text-accent'
+                    className='text-accent size-8'
                     stroke={1.25}
                 />
             </div>
             <Heading
-                className='text-xl font-bold text-hi-contrast mb-2'
+                className='text-hi-contrast mb-2 text-xl font-bold'
                 level={4}
             >
                 {title}
@@ -194,11 +194,23 @@ function HomepageCard({
     )
 }
 
+const cardIconStyles = tv({
+    base: [
+        'flex items-center justify-center',
+        'mb-4 size-16',
+        'border-lo-contrast rounded-xl shadow-xl',
+        'bg-linear-to-tr',
+        'from-(--theme-info-bg-primary)',
+        'via-(--theme-info-bg-primary-hover)',
+        'to-(--theme-error-bg-primary)',
+    ],
+})
+
 function HomepageSection({ children, className }: { children: ReactNode; className?: string }) {
     return (
         <section
             className={twMerge(
-                'mx-auto max-w-7xl px-6 min-h-[calc(100dvh-3rem)] relative',
+                'relative mx-auto min-h-[calc(100dvh-3rem)] max-w-7xl px-6',
                 className
             )}
         >

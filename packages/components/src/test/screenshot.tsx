@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 
 import '@fontsource-variable/inter/opsz.css'
 import '@fontsource-variable/inter/opsz-italic.css'
+import { tv } from 'tailwind-variants'
 import { expect, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 
@@ -12,6 +13,19 @@ import './screenshot.css'
  */
 export const COLOR_SCHEMES = ['light', 'dark'] as const
 
+const cardStyles = tv({
+    base: [
+        'relative isolate',
+        'flex items-center-safe justify-center',
+        'h-[270px] w-[480px] px-12 py-6',
+        'bg-base-raised',
+        // dots
+        'after:absolute after:inset-3 after:-z-10',
+        'after:bg-[radial-gradient(var(--theme-default-bg-tint-hi-contrast)_1px,transparent_1px)]',
+        'after:bg-size-[16px_16px]',
+    ],
+})
+
 /**
  * Renders its children on a card like the docs' own, in a color scheme. Its
  * `toMatchScreenshot` compares the card with `__screenshots__/<name>.png`.
@@ -21,10 +35,7 @@ export async function renderCard(children: ReactNode, scheme: (typeof COLOR_SCHE
     document.documentElement.style.colorScheme = scheme
     const card = (
         <div
-            className={`bg-base-raised relative isolate flex h-[270px] w-[480px] items-center-safe
-                justify-center px-12 py-6 after:absolute after:inset-3 after:-z-10
-                after:bg-[radial-gradient(var(--theme-default-bg-tint-hi-contrast)_1px,transparent_1px)]
-                after:bg-size-[16px_16px]`}
+            className={cardStyles()}
             data-testid='card'
         >
             {children}

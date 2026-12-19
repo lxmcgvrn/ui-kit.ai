@@ -1,7 +1,6 @@
 'use client'
 
-import { twMerge } from 'tailwind-variants'
-
+import { mergeClassName } from '../../lib/merge-class-name'
 import { Button, type ButtonProps } from '../button/button'
 
 export interface FieldButtonProps extends Omit<
@@ -18,17 +17,15 @@ export function FieldButton({ ...props }: FieldButtonProps) {
             isIcon
             variant='tertiary'
             {...props}
-            className={(renderProps) =>
-                twMerge(
+            className={mergeClassName(
+                [
                     'px-1 py-px',
                     'text-placeholder',
                     'group-invalid:error',
                     'not-last-of-type:mr-px last-of-type:mr-1',
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className
-                )
-            }
+                ],
+                props.className
+            )}
             excludeFromTabOrder
         />
     )

@@ -15,7 +15,7 @@ import {
     Tooltip,
     TooltipTrigger,
 } from '@ui-kit.ai/components'
-import { twMerge } from 'tailwind-variants'
+import { tv } from 'tailwind-variants'
 
 export function ComponentPreviewTabs({
     code,
@@ -61,11 +61,7 @@ export function ComponentPreviewTabs({
                 <CardBody>
                     {/* Both stay mounted: demos keep their state, and the HTML has the code for crawlers/agents. */}
                     <TabPanel
-                        className={twMerge(
-                            'flex items-center-safe justify-center p-8 text-base',
-                            'bg-[radial-gradient(var(--theme-default-bg-tint-hi-contrast)_1px,transparent_1px)] bg-size-[16px_16px]',
-                            'data-inert:hidden'
-                        )}
+                        className={previewStyles()}
                         data-no-markdown
                         id='preview'
                         shouldForceMount
@@ -84,3 +80,14 @@ export function ComponentPreviewTabs({
         </Card>
     )
 }
+
+const previewStyles = tv({
+    base: [
+        'p-8 text-base',
+        'flex items-center-safe justify-center',
+        // dots
+        'bg-[radial-gradient(var(--theme-default-bg-tint-hi-contrast)_1px,transparent_1px)]',
+        'bg-size-[16px_16px]',
+        'data-inert:hidden',
+    ],
+})

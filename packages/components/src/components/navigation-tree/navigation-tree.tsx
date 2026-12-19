@@ -18,8 +18,9 @@ import {
     NavigationTreeItemContent as RACNavigationTreeItemContent,
     NavigationTreeSection as RACNavigationTreeSection,
 } from 'react-aria-components'
-import { twMerge } from 'tailwind-variants'
+import { tv, twMerge } from 'tailwind-variants'
 
+import { mergeClassName } from '../../lib/merge-class-name'
 import {
     collectionHeaderStyles,
     collectionItemStyles,
@@ -47,15 +48,7 @@ export function NavigationTree<T extends object>(props: NavigationTreeProps<T>) 
     return (
         <RACNavigationTree
             {...props}
-            className={(renderProps) =>
-                twMerge(
-                    collectionStyles(),
-                    'w-full',
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className
-                )
-            }
+            className={mergeClassName([collectionStyles(), 'w-full'], props.className)}
         />
     )
 }
@@ -137,8 +130,8 @@ export function NavigationTreeItem<T extends object>(props: NavigationTreeItemPr
     return (
         <RACNavigationTreeItem
             {...props}
-            className={(renderProps) =>
-                twMerge(
+            className={mergeClassName(
+                [
                     collectionItemStyles(),
                     'group/navigation-tree-item',
                     'flex',
@@ -146,11 +139,9 @@ export function NavigationTreeItem<T extends object>(props: NavigationTreeItemPr
                     'pl-[calc((var(--tree-item-level)-1)*(--spacing(5))+(--spacing(1.5)))]',
                     // the folded item that hides the current page
                     'data-current-ancestor:not-expanded:font-medium',
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className
-                )
-            }
+                ],
+                props.className
+            )}
         />
     )
 }
@@ -183,7 +174,7 @@ export function NavigationTreeItemContent({ children }: NavigationTreeItemConten
                         >
                             <IconChevronRight
                                 aria-hidden
-                                className='group-expanded/navigation-tree-item:rotate-90 transition-transform ease-out'
+                                className={chevronStyles()}
                             />
                         </RACButton>
                     ) : null}
@@ -193,6 +184,10 @@ export function NavigationTreeItemContent({ children }: NavigationTreeItemConten
     )
 }
 NavigationTreeItemContent.displayName = 'NavigationTreeItemContent'
+
+const chevronStyles = tv({
+    base: ['transition-transform ease-out', 'group-expanded/navigation-tree-item:rotate-90'],
+})
 
 /* -----------------------------------------------------------------------------
  * NavigationTreeItemLink
@@ -207,15 +202,10 @@ export function NavigationTreeItemLink(props: NavigationTreeItemLinkProps) {
     return (
         <RACLink
             {...props}
-            className={(renderProps) =>
-                twMerge(
-                    collectionItemTextStyles(),
-                    'flex-1 cursor-default outline-0',
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className
-                )
-            }
+            className={mergeClassName(
+                [collectionItemTextStyles(), 'flex-1 cursor-default outline-0'],
+                props.className
+            )}
         />
     )
 }

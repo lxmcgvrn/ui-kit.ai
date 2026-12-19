@@ -2,6 +2,7 @@ import jsPlugin from '@eslint/js'
 import { moduleOrder } from '@ui-kit.ai/eslint-rules'
 import eslintConfigPrettier from 'eslint-config-prettier'
 import tailwindPlugin from 'eslint-plugin-better-tailwindcss'
+import { getDefaultSelectors } from 'eslint-plugin-better-tailwindcss/defaults'
 import { flatConfigs as importConfigs } from 'eslint-plugin-import-x'
 import jsdocPlugin from 'eslint-plugin-jsdoc'
 import { configs as perfectionistConfigs } from 'eslint-plugin-perfectionist'
@@ -116,6 +117,13 @@ const RESTRICTED_SYNTAX = [
         selector:
             "ImportDeclaration[source.value='react-aria-components'] ImportSpecifier[imported.name=/^[A-Z]/]:not([local.name=/^RAC/])",
     },
+    {
+        // Prettier wraps most class lists longer than this.
+        message:
+            'Move a class list of over 70 characters to `tv`, as an array with a string for each group of related classes.',
+        selector:
+            'JSXAttribute[name.name=/[cC]lassName$/] :matches(Literal[value=/^[^]{71,}$/], TemplateElement[value.raw=/^[^]{71,}$/])',
+    },
 ]
 
 /** @type {import('eslint').Linter.Config} */
@@ -171,6 +179,10 @@ const tailwind = {
         'better-tailwindcss': {
             cwd: import.meta.dirname,
             entryPoint: 'apps/docs/src/index.css',
+            selectors: [
+                ...getDefaultSelectors(),
+                { kind: 'callee', match: [{ type: 'strings' }], name: '^mergeClassName$' },
+            ],
         },
     },
 }

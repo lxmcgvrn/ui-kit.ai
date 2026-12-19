@@ -14,7 +14,7 @@ import {
 } from '@ui-kit.ai/components'
 import { Color } from '@ui-kit.ai/theme'
 import { Button as RACButton } from 'react-aria-components'
-import { twMerge } from 'tailwind-variants'
+import { tv, twMerge } from 'tailwind-variants'
 
 const INTENTS = [null, 'info', 'success', 'warning', 'error'] as const
 type Intent = (typeof INTENTS)[number]
@@ -94,10 +94,7 @@ function CellBorder({
         >
             <TooltipTrigger>
                 <RACButton
-                    className={twMerge(
-                        'border-lo-contrast focus-ring mx-auto flex size-10 items-center justify-center rounded-sm border sm:size-13',
-                        className
-                    )}
+                    className={swatchStyles({ className: ['border-lo-contrast border', className] })}
                 >
                     <IconCircleOff className='stroke-current *:stroke-1' />
                 </RACButton>
@@ -114,6 +111,14 @@ function CellBorder({
     )
 }
 
+const swatchStyles = tv({
+    base: [
+        'mx-auto flex items-center justify-center',
+        'size-10 sm:size-13',
+        'focus-ring rounded-sm',
+    ],
+})
+
 function CellColor({
     className,
     colorName,
@@ -129,14 +134,7 @@ function CellColor({
             data-no-markdown
         >
             <TooltipTrigger>
-                <RACButton
-                    className={twMerge(
-                        'focus-ring mx-auto flex size-10 items-center justify-center rounded-sm sm:size-13',
-                        className
-                    )}
-                >
-                    Aa
-                </RACButton>
+                <RACButton className={swatchStyles({ className })}>Aa</RACButton>
                 <Tooltip>
                     <p>
                         <strong className='text-(--theme-default-bg-base)'>Utility class</strong>:{' '}
@@ -314,6 +312,10 @@ function RowRenderBorder(color: Color) {
     }
 }
 
+const focusRingStyles = tv({
+    base: ['text-(--theme-default-outline-focus)', 'outline-focus outline-2 -outline-offset-2'],
+})
+
 function RowRenderOutline(color: Color) {
     switch (color) {
         case Color.BG_BASE:
@@ -333,7 +335,7 @@ function RowRenderOutline(color: Color) {
         case Color.OUTLINE_FOCUS:
             return (
                 <RowBorder
-                    className='outline-focus text-(--theme-default-outline-focus) outline-2 -outline-offset-2'
+                    className={focusRingStyles()}
                     color={color}
                 />
             )

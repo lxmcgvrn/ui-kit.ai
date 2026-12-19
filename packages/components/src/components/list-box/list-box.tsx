@@ -4,10 +4,10 @@ import type { ForwardedRef } from 'react'
 import type { ListBoxProps as RACListBoxProps } from 'react-aria-components'
 
 import { ListBox as RACListBox } from 'react-aria-components'
-import { twMerge } from 'tailwind-variants'
 
 import type { OptionsSchema } from '../../types/options'
 
+import { mergeClassName } from '../../lib/merge-class-name'
 import { collectionGridStyles } from '../../styles/collection'
 import { OptionRenderer } from '../options/options'
 
@@ -36,14 +36,7 @@ export function ListBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'list
     return (
         <RACListBox
             {...props}
-            className={(renderProps) =>
-                twMerge(
-                    collectionGridStyles(),
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className
-                )
-            }
+            className={mergeClassName(collectionGridStyles(), props.className)}
         >
             {(props) => (
                 <OptionRenderer

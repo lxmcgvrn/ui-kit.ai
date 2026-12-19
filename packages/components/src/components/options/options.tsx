@@ -1,3 +1,5 @@
+import type { ListBoxItemProps as RACListBoxItemProps } from 'react-aria-components'
+
 import { IconCheck } from '@tabler/icons-react'
 import {
     Collection as RACCollection,
@@ -19,6 +21,7 @@ import type {
 import type { ListBox } from '../list-box/list-box'
 import type { Menu } from '../menu/menu'
 
+import { mergeClassName } from '../../lib/merge-class-name'
 import {
     collectionHeaderStyles,
     collectionItemStyles,
@@ -66,21 +69,16 @@ function OptionsItem<TType extends OptionType>({
 }) {
     // They take the same props, except for `render`, which options don't have.
     const Component = (type === 'listbox' ? RACListBoxItem : RACMenuItem) as typeof RACListBoxItem
+    const { className } = props as RACListBoxItemProps
 
     return (
         <Component
             {...props}
             aria-label={props.textValue}
-            className={(renderProps) =>
-                twMerge(
-                    collectionItemStyles(),
-                    collectionSubgridStyles(),
-                    intent,
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className
-                )
-            }
+            className={mergeClassName(
+                [collectionItemStyles(), collectionSubgridStyles(), intent],
+                className
+            )}
         >
             {({ isSelected, selectionMode }) => (
                 <>

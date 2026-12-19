@@ -15,7 +15,9 @@ import {
     TabPanel as RACTabPanel,
     Tabs as RACTabs,
 } from 'react-aria-components'
-import { tv, twMerge } from 'tailwind-variants'
+import { tv } from 'tailwind-variants'
+
+import { mergeClassName } from '../../lib/merge-class-name'
 
 /* -----------------------------------------------------------------------------
  * Tabs
@@ -37,14 +39,10 @@ export function Tabs(props: TabsProps) {
     return (
         <RACTabs
             {...props}
-            className={(renderProps) =>
-                twMerge(
-                    'orientation-horizontal:flex-col flex w-full',
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className
-                )
-            }
+            className={mergeClassName(
+                'orientation-horizontal:flex-col flex w-full',
+                props.className
+            )}
         />
     )
 }
@@ -171,14 +169,7 @@ export function TabPanel(props: TabPanelProps) {
     return (
         <RACTabPanel
             {...props}
-            className={(renderProps) =>
-                twMerge(
-                    'focus-ring flex-1 rounded-sm',
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className
-                )
-            }
+            className={mergeClassName('focus-ring flex-1 rounded-sm', props.className)}
         />
     )
 }

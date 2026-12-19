@@ -18,6 +18,7 @@ import {
 } from 'react-aria-components'
 import { tv, twMerge } from 'tailwind-variants'
 
+import { mergeClassName } from '../../lib/merge-class-name'
 import { Button, type ButtonProps } from '../button/button'
 import { Heading, type HeadingProps } from '../heading/heading'
 
@@ -96,13 +97,6 @@ export function DialogCloseButton(props: DialogCloseButtonProps) {
         <Button
             {...props}
             aria-label='Close'
-            className={(renderProps) =>
-                twMerge(
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className
-                )
-            }
             isIcon
             name='close'
             onPress={(e) => {
@@ -264,14 +258,7 @@ export function DialogModal({ isDismissable = true, ...props }: DialogModalProps
     return (
         <RACModal
             {...props}
-            className={(renderProps) =>
-                twMerge(
-                    modalStyles(),
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className
-                )
-            }
+            className={mergeClassName(modalStyles(), props.className)}
             isDismissable={isDismissable}
         />
     )
