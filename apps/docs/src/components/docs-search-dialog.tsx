@@ -33,10 +33,7 @@ export function DocsSearchDialog() {
         setIsOpen(open)
     }
 
-    useKbd([
-        ['Command+K', () => setIsOpen((prev) => !prev)],
-        ['Control+K', () => setIsOpen((prev) => !prev)],
-    ])
+    useKbd([['Mod+K', () => setIsOpen((prev) => !prev)]], { disableTextInputs: false })
 
     return (
         <DialogTrigger
