@@ -5,7 +5,7 @@ import type { ComponentProps } from 'react'
 import { Link, LinkButton, TopNav as UIKitTopNav } from '@ui-kit.ai/components'
 
 import { hrefs } from '../lib/hrefs'
-import { DocsSearchDialog } from './docs-search-dialog'
+import { DocsSearch } from './docs-search'
 import { GithubIcon } from './github-icon'
 
 export function TopNav() {
@@ -27,7 +27,7 @@ export function TopNav() {
                 {/* <Tag className='h-5 text-xs px-1.5'>v{packageJson.version}</Tag> */}
             </div>
             <div className='flex items-center justify-between gap-1'>
-                <DocsSearchDialog />
+                <DocsSearch />
                 <LinkButton
                     aria-label='GitHub'
                     href={hrefs.githubUrl}
