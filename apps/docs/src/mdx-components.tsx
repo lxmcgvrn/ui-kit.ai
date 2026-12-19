@@ -86,16 +86,23 @@ function CodeFence({
     )
 }
 
-/** A component's props table. */
+/** A component's props table, or what it takes instead. */
 function Props({ component }: { component: string }) {
-    const { props } = getComponent(component)
+    const { hasElementProps, props } = getComponent(component)
+
+    if (props.length === 0) {
+        return (
+            <p className='mb-8'>
+                {hasElementProps ? 'Takes the standard props of its element.' : 'Takes no props.'}
+            </p>
+        )
+    }
 
     return (
         <div className='mb-8'>
-            {props.length === 0 ? (
-                <p>Takes the standard props of its HTML element.</p>
-            ) : (
-                <PropsTable props={props} />
+            <PropsTable props={props} />
+            {hasElementProps && (
+                <p className='mt-4'>Also takes the standard props of its element.</p>
             )}
         </div>
     )

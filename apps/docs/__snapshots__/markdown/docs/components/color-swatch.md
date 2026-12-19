@@ -1,0 +1,60 @@
+# ColorSwatch
+
+`ColorSwatch` shows a preview of a color in a small square, such as next to the field that edits it.
+
+-   [Source](https://github.com/lxmcgvrn/ui-kit.ai/blob/main/packages/components/src/components/color-swatch)
+-   [React Aria](https://react-aria.adobe.com/ColorSwatch)
+
+```tsx
+import { ColorSwatch } from "@ui-kit.ai/components";
+
+<div className="flex items-center gap-2">
+  <ColorSwatch color="#3E63DD" />
+  <ColorSwatch color="#E54666" />
+  <ColorSwatch color="#29A383" />
+  <ColorSwatch color="#FFC53D" />
+</div>
+```
+
+## Examples
+
+### Custom Size
+
+```tsx
+import { ColorSwatch } from "@ui-kit.ai/components";
+
+<div className="flex items-center gap-2">
+  <ColorSwatch className="size-16" color="#3E63DD" />
+  <ColorSwatch className="size-16" color="#E54666" />
+  <ColorSwatch className="size-16" color="#29A383" />
+  <ColorSwatch className="size-16" color="#FFC53D" />
+</div>
+```
+
+### With Custom Border
+
+```tsx
+import { ColorSwatch } from "@ui-kit.ai/components";
+
+<div className="flex items-center gap-2">
+  <ColorSwatch className="border-2 border-black" color="#3E63DD" />
+  <ColorSwatch className="border-2 border-black" color="#E54666" />
+  <ColorSwatch className="border-2 border-black" color="#29A383" />
+  <ColorSwatch className="border-2 border-black" color="#FFC53D" />
+</div>
+```
+
+## Props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `aria-describedby` | `string` | Identifies the element (or elements) that describes the object. |
+| `aria-details` | `string` | Identifies the element (or elements) that provide a detailed, extended description for the object. |
+| `aria-label` | `string` | Defines a string value that labels the current element. |
+| `aria-labelledby` | `string` | Identifies the element (or elements) that labels the current element. |
+| `className` | `string \| ((values: ColorSwatchRenderProps & { defaultClassName: string \| undefined }) => string)` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
+| `color` | `string \| Color` | The color value to display in the swatch. |
+| `colorName` | `string` | A localized accessible name for the color. By default, a description is generated from the color value, but this can be overridden if you have a more specific color name (e.g. Pantone colors). |
+| `id` | `string` | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |
+| `slot` | `string \| null` | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
+| `style` | `React.CSSProperties \| ((values: ColorSwatchRenderProps & { defaultStyle: React.CSSProperties }) => React.CSSProperties \| undefined)` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |

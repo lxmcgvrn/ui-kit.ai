@@ -80,8 +80,8 @@ read it, not behind a click.
 ## Tests
 
 `pnpm turbo check:site` loads every page of the built docs in a browser, and
-snapshots each page's size. When a change is meant to grow or shrink pages, run
-`pnpm turbo check:site -- -u` and commit the snapshot.
+snapshots each page's size and its Markdown copy. When a change is meant to
+change them, run `pnpm turbo check:site -- -u` and commit the snapshots.
 
 ## Pull requests
 

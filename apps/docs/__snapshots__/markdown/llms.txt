@@ -1,0 +1,61 @@
+# ui-kit.ai
+
+> A React component library for building AI-powered applications.
+
+## Getting started
+
+- [Installation](https://ui-kit.ai/docs/getting-started/installation.md): Getting up and running is quick and easy.
+- [Introduction](https://ui-kit.ai/docs/getting-started/introduction.md): **@ui-kit.ai** is a comprehensive UI framework made for building rich, AI-powered applications.
+- [Theme](https://ui-kit.ai/docs/getting-started/theme.md): @ui-kit.ai uses a **design token** based theming system to provide a consistent look and feel across components. The theme is customizable, allowing you to adjust colors, typography, and other design elements to match your brand or personal preferences.
+
+## Components
+
+- [Alert](https://ui-kit.ai/docs/components/alert.md): `Alert` shows a brief message, with an icon and any actions, which screen readers announce.
+- [Avatar](https://ui-kit.ai/docs/components/avatar.md): `Avatar` shows a person's picture, or the initials of their name when there's no picture to show.
+- [Breadcrumbs](https://ui-kit.ai/docs/components/breadcrumbs.md): `Breadcrumbs` show where the current page sits in an application, as a trail of links leading to it.
+- [Button](https://ui-kit.ai/docs/components/button.md): `Button` performs an action when a user presses it with a mouse, by touch or with the keyboard.
+- [Card](https://ui-kit.ai/docs/components/card.md): `Card` groups related content in a framed box, with an optional header, title, body and a footer.
+- [Chat](https://ui-kit.ai/docs/components/chat.md): `Chat` shows a conversation as a list of messages, with ours on the right and theirs on the left.
+- [Checkbox](https://ui-kit.ai/docs/components/checkbox.md): `Checkbox` lets a user turn a single option on or off, on its own or as one of a [`CheckboxGroup`](https://ui-kit.ai/docs/components/checkbox-group).
+- [CheckboxGroup](https://ui-kit.ai/docs/components/checkbox-group.md): `CheckboxGroup` lets a user select any number of options from a list, under a single shared label.
+- [CodeBlock](https://ui-kit.ai/docs/components/code-block.md): `CodeBlock` shows code, highlighted by Shiki. It has no frame of its own, so put it inside a [`Card`](https://ui-kit.ai/docs/components/card).
+- [CodeInline](https://ui-kit.ai/docs/components/code-inline.md): `CodeInline` shows a short piece of code within a line of text, with syntax highlighting by Shiki.
+- [ColorField](https://ui-kit.ai/docs/components/color-field.md): `ColorField` lets a user type a color as a hex value, or edit one of its channels, such as the hue.
+- [ColorSlider](https://ui-kit.ai/docs/components/color-slider.md): `ColorSlider` lets a user drag a thumb to adjust one channel of a color, such as its hue or alpha.
+- [ColorSwatch](https://ui-kit.ai/docs/components/color-swatch.md): `ColorSwatch` shows a preview of a color in a small square, such as next to the field that edits it.
+- [ComboBox](https://ui-kit.ai/docs/components/combo-box.md): `ComboBox` lets a user filter a list of options by typing in its input, then select one of the matches.
+- [CopyButton](https://ui-kit.ai/docs/components/copy-button.md): `CopyButton` copies text to the clipboard when it's pressed, then shows a check to confirm that.
+- [Description](https://ui-kit.ai/docs/components/description.md): `Description` gives a field a line of help text, which screen readers read out along with the field.
+- [Dialog](https://ui-kit.ai/docs/components/dialog.md): `Dialog` shows content in an overlay above the rest of the page, such as a form or a question.
+- [Disclosure](https://ui-kit.ai/docs/components/disclosure.md): `Disclosure` is a section of content that expands and collapses when a user presses its button.
+- [EmptyState](https://ui-kit.ai/docs/components/empty-state.md): `EmptyState` stands in for missing data, such as a search with no results, and says what to do.
+- [FieldButton](https://ui-kit.ai/docs/components/field-button.md): `FieldButton` is a small button inside a field, such as one that clears, copies or reveals its value.
+- [FieldError](https://ui-kit.ai/docs/components/field-error.md): `FieldError` shows why a field's value is invalid, and screen readers read it out with the field.
+- [FieldGroup](https://ui-kit.ai/docs/components/field-group.md): `FieldGroup` styles several controls as a single field, such as an input together with its buttons.
+- [Form](https://ui-kit.ai/docs/components/form.md): `Form` holds a set of fields, which `react-hook-form` validates before it calls its `onSubmit` prop.
+- [FormCheckboxGroup](https://ui-kit.ai/docs/components/form-checkbox-group.md): `FormCheckboxGroup` is a [`CheckboxGroup`](https://ui-kit.ai/docs/components/checkbox-group) that gets its value and errors from its [`Form`](https://ui-kit.ai/docs/components/form), by `name`.
+- [FormComboBox](https://ui-kit.ai/docs/components/form-combo-box.md): `FormComboBox` is a [`ComboBox`](https://ui-kit.ai/docs/components/combo-box) that gets its value and validation errors from its [`Form`](https://ui-kit.ai/docs/components/form), by `name`.
+- [FormResetOnSubmit](https://ui-kit.ai/docs/components/form-reset-on-submit.md): `FormResetOnSubmit` resets its [`Form`](https://ui-kit.ai/docs/components/form) to its default values each time it's submitted successfully.
+- [FormSelect](https://ui-kit.ai/docs/components/form-select.md): `FormSelect` is a [`Select`](https://ui-kit.ai/docs/components/select) that gets its value and validation errors from its own [`Form`](https://ui-kit.ai/docs/components/form), by `name`.
+- [FormSubmitButton](https://ui-kit.ai/docs/components/form-submit-button.md): `FormSubmitButton` submits its [`Form`](https://ui-kit.ai/docs/components/form). It's disabled until it's edited, and pending while it submits.
+- [FormTextField](https://ui-kit.ai/docs/components/form-text-field.md): `FormTextField` is a [`TextField`](https://ui-kit.ai/docs/components/text-field) that gets its value and errors from its [`Form`](https://ui-kit.ai/docs/components/form), by its `name` prop.
+- [Heading](https://ui-kit.ai/docs/components/heading.md): `Heading` titles a section of a page, as an `h1` to an `h6`, in the library's title font and type scale.
+- [Input](https://ui-kit.ai/docs/components/input.md): `Input` is the text box inside a field, such as a [`TextField`](https://ui-kit.ai/docs/components/text-field), with an optional icon at the start of it.
+- [Kbd](https://ui-kit.ai/docs/components/kbd.md): `Kbd` shows a keyboard shortcut as a row of keys, such as the one that opens a search dialog.
+- [Label](https://ui-kit.ai/docs/components/label.md): `Label` names a field, on screen and for screen readers, which read it out as the field is focused.
+- [Link](https://ui-kit.ai/docs/components/link.md): `Link` takes a user to another page or resource, either within the application or on another site.
+- [ListBox](https://ui-kit.ai/docs/components/list-box.md): `ListBox` shows a list of options that a user can select one or more of, by mouse or keyboard.
+- [Loader](https://ui-kit.ai/docs/components/loader.md): `Loader` is a spinning icon that shows something is still loading, at the size of the icons near it.
+- [Markdown](https://ui-kit.ai/docs/components/markdown.md): `Markdown` renders Markdown, with GitHub's extensions, such as tables, in the library's styles.
+- [Menu](https://ui-kit.ai/docs/components/menu.md): `Menu` shows a list of actions or options for a user to choose from, usually opened in a [`Popover`](https://ui-kit.ai/docs/components/popover).
+- [Popover](https://ui-kit.ai/docs/components/popover.md): `Popover` is an overlay positioned next to the element that opens it, such as a [`Button`](https://ui-kit.ai/docs/components/button) or a field.
+- [SearchField](https://ui-kit.ai/docs/components/search-field.md): `SearchField` lets a user type a search query, and clear it with its button or by pressing Escape.
+- [Select](https://ui-kit.ai/docs/components/select.md): `Select` lets a user choose one option from a list, which opens in a [`Popover`](https://ui-kit.ai/docs/components/popover) when they press it.
+- [Skeleton](https://ui-kit.ai/docs/components/skeleton.md): `Skeleton` is an animated placeholder in the shape of content that's still loading, such as text.
+- [Table](https://ui-kit.ai/docs/components/table.md): `Table` shows data in rows and columns, which a user can select and navigate with arrow keys.
+- [Tabs](https://ui-kit.ai/docs/components/tabs.md): `Tabs` organize content into panels, showing one at a time, which a user picks from a list of tabs.
+- [Tag](https://ui-kit.ai/docs/components/tag.md): `Tag` is a short piece of information, such as a status or a category, and is often one of a group.
+- [TextArea](https://ui-kit.ai/docs/components/text-area.md): `TextArea` lets a user enter text that spans several lines, such as a comment or a long message.
+- [TextField](https://ui-kit.ai/docs/components/text-field.md): `TextField` lets a user enter a single line of plain text with the keyboard, with a label and help.
+- [Tooltip](https://ui-kit.ai/docs/components/tooltip.md): `Tooltip` shows a short description of an element while a user hovers over it or has it focused.
+- [TopNav](https://ui-kit.ai/docs/components/top-nav.md): `TopNav` is a bar of navigation at the top of the page, which stays in view while the page scrolls.

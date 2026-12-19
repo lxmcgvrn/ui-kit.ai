@@ -10,6 +10,8 @@ import { toRelativeLinks } from './links'
 export interface Component {
     /** Its comment, on one line. */
     description: string
+    /** Whether it also takes its element's props, which `props` leaves out. */
+    hasElementProps: boolean
     props: Prop[]
     /** The pages its `@see` tags link to. */
     see: string[]
@@ -41,7 +43,12 @@ const OPTIONS: ts.CompilerOptions = {
 const TYPE_FORMAT =
     ts.TypeFormatFlags.AllowUniqueESSymbolType |
     ts.TypeFormatFlags.NoTruncation |
-    ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope
+    ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope |
+    // As `React.MouseEvent`, unlike the DOM's `MouseEvent`.
+    ts.TypeFormatFlags.UseFullyQualifiedType
+
+/** The props React handles itself, which aren't an element's. */
+const REACT_PROPS = new Set(['key', 'ref'])
 
 /** A component exported by the library. */
 export const getComponent = createComponentReader('@ui-kit.ai/components', PAGES)
@@ -91,7 +98,11 @@ function createService(entry: string) {
         getDefaultLibFileName: ts.getDefaultLibFilePath,
         getScriptFileNames: () => [entry],
         getScriptSnapshot: (file) => ts.ScriptSnapshot.fromString(ts.sys.readFile(file) ?? ''),
-        getScriptVersion: (file) => String(ts.sys.getModifiedTime?.(file)?.getTime()),
+        // Packages only change on an install, so only the library's own files are checked.
+        getScriptVersion: (file) =>
+            file.includes('/node_modules/')
+                ? ''
+                : String(ts.sys.getModifiedTime?.(file)?.getTime()),
         useCaseSensitiveFileNames: () => ts.sys.useCaseSensitiveFileNames,
     })
 }
@@ -100,9 +111,13 @@ function isFromPackage(declaration: ts.Declaration) {
     return declaration.getSourceFile().fileName.includes('/node_modules/')
 }
 
-// React's DOM attributes would bury each component's own props.
-function isReactAttribute(declaration: ts.Declaration) {
-    return declaration.getSourceFile().fileName.includes('/node_modules/@types/react/')
+/** Whether React declares a prop, as it does each element's, which would bury a component's own. */
+function isFromReact({ declarations }: ts.Symbol) {
+    return (
+        declarations?.every((declaration) =>
+            declaration.getSourceFile().fileName.includes('/node_modules/@types/react/')
+        ) === true
+    )
 }
 
 /**
@@ -115,10 +130,15 @@ function readComponent(checker: ts.TypeChecker, component: ts.Symbol, linkable: 
     )
     const links = linkable.difference(own)
     const description = readMarkdown(component.getDocumentationComment(checker), links)
+    const [signature] = checker.getTypeOfSymbol(component).getCallSignatures()
+    const [props] = signature?.getParameters() ?? []
+    const all = props ? checker.getTypeOfSymbol(props).getProperties() : []
+    const documented = all.filter((prop) => !isFromReact(prop))
 
     return {
         description: description.replace(/\s+/g, ' ').trim(),
-        props: readProps(checker, component, links),
+        hasElementProps: all.some((prop) => isFromReact(prop) && !REACT_PROPS.has(prop.name)),
+        props: readProps(checker, props, documented, links),
         see: readTags(checker, component, 'see'),
     }
 }
@@ -194,19 +214,27 @@ function readProp(
     }
 }
 
-function readProps(checker: ts.TypeChecker, component: ts.Symbol, links: ReadonlySet<string>) {
-    const [signature] = checker.getTypeOfSymbol(component).getCallSignatures()
-    const [props] = signature?.getParameters() ?? []
-    if (props == null) return []
+/** The props a component's table shows, from the `props` parameter it destructures them from. */
+function readProps(
+    checker: ts.TypeChecker,
+    props: ts.Symbol | undefined,
+    documented: ts.Symbol[],
+    links: ReadonlySet<string>
+) {
+    const defaults = props ? readDefaults(props) : new Map<string, string | undefined>()
 
-    const defaults = readDefaults(props)
-
-    return checker
-        .getTypeOfSymbol(props)
-        .getProperties()
-        .filter((prop) => prop.declarations?.every(isReactAttribute) !== true)
+    return documented
         .map((prop) => readProp(checker, prop, defaults, links))
         .sort(byRequiredThenName)
+}
+
+/**
+ * A type's name as `typeToString` writes it, such as `React.FocusEvent` for a type
+ * in a namespace, or `HoverEvent` for one in a module.
+ */
+function readQualifiedName(checker: ts.TypeChecker, symbol: ts.Symbol) {
+    const qualified = checker.getFullyQualifiedName(symbol)
+    return qualified.startsWith('"') ? symbol.name : qualified
 }
 
 /** The text of each of a symbol's tags called `name`, such as `@default`. */
@@ -218,8 +246,9 @@ function readTags(checker: ts.TypeChecker, symbol: ts.Symbol, name: string) {
 }
 
 /**
- * A type named from another package, such as `UseFormProps<Values>`, as written.
- * Its package documents it better than its expanded type can.
+ * A type named from another package, such as `UseFormProps<Values>`, as written,
+ * but by the name its package exports. Its package documents it better than its
+ * expanded type can.
  */
 function readTypeAsWritten(checker: ts.TypeChecker, prop: ts.Symbol) {
     const declaration = prop.valueDeclaration
@@ -230,7 +259,10 @@ function readTypeAsWritten(checker: ts.TypeChecker, prop: ts.Symbol) {
     const name = checker.getSymbolAtLocation(written.typeName)
     const type = name && resolve(checker, name)
 
-    return type?.declarations?.every(isFromPackage) === true ? written.getText() : undefined
+    if (type?.declarations?.every(isFromPackage) !== true) return
+
+    const typeArguments = written.getText().slice(written.typeName.getEnd() - written.getStart())
+    return `${readQualifiedName(checker, type)}${typeArguments}`
 }
 
 /** The symbol an export or import names, such as a re-exported component. */

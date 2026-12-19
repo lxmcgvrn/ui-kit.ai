@@ -3,51 +3,62 @@ import { CodeBlock, CodeInline, Markdown } from '@ui-kit.ai/components'
 import type { Prop } from '../../lib/components'
 
 import { formatType } from './lib/format-type'
+import { PropRows } from './lib/prop-rows'
+
+/** The length a type's lines wrap at, to fit its column. */
+const TYPE_WIDTH = 40
 
 export function PropsTable({ props }: { props: Prop[] }) {
+    const rows = props.map((prop) => ({
+        description: <Description prop={prop} />,
+        name: prop.name,
+        title: <Title prop={prop} />,
+        type: <Type type={prop.type} />,
+    }))
+
     return (
-        <dl className='border-default border-b'>
-            {props.map((prop) => (
-                <PropRow
-                    key={prop.name}
-                    prop={prop}
-                />
-            ))}
-        </dl>
+        <div className='overflow-x-auto'>
+            <PropRows rows={rows} />
+        </div>
     )
 }
 
-async function PropRow({
-    prop: { defaultValue, description, isRequired, name, type },
-}: {
-    prop: Prop
-}) {
+async function Description({ prop: { defaultValue, description } }: { prop: Prop }) {
     return (
-        // The name on the left, level with its type; the rest stacks under the type.
-        <div className='border-default grid items-baseline gap-x-6 gap-y-3 border-t py-4 md:grid-cols-[1fr_3fr]'>
-            <dt>
-                <code className='text-hi-contrast font-mono text-sm font-medium break-words'>
-                    {name}
-                </code>
-            </dt>
-            <dd className='min-w-0'>
-                <CodeBlock language='ts'>{await formatType(type)}</CodeBlock>
-            </dd>
-            {/* What happens without it: it's required, or it falls back to a default. */}
-            {isRequired ? (
-                <dd className='text-hi-contrast text-sm font-medium md:col-start-2'>Required</dd>
-            ) : (
-                defaultValue != null && (
-                    <dd className='text-lo-contrast text-sm md:col-start-2'>
-                        Default: <CodeInline>{await formatType(defaultValue)}</CodeInline>
-                    </dd>
-                )
+        <>
+            <Markdown>{description}</Markdown>
+            {defaultValue != null && (
+                <p className='text-lo-contrast mt-1'>
+                    Default: <CodeInline>{await formatType(defaultValue)}</CodeInline>
+                </p>
             )}
-            {description !== '' && (
-                <dd className='min-w-0 text-sm md:col-start-2'>
-                    <Markdown>{description}</Markdown>
-                </dd>
-            )}
-        </div>
+        </>
+    )
+}
+
+function Title({ prop: { isRequired, name } }: { prop: Prop }) {
+    return (
+        <>
+            <code className='text-hi-contrast font-mono font-medium'>{name}</code>
+            {isRequired && ' (required)'}
+        </>
+    )
+}
+
+async function Type({ type }: { type: string }) {
+    const line = await formatType(type)
+
+    return (
+        <>
+            {/* The Markdown copy has the type on one line, as a table's cell must be. */}
+            <code hidden>{line}</code>
+            <CodeBlock
+                className='text-xs/5 whitespace-pre-wrap'
+                data-no-markdown
+                language='ts'
+            >
+                {line.length > TYPE_WIDTH ? await formatType(type, TYPE_WIDTH) : line}
+            </CodeBlock>
+        </>
     )
 }

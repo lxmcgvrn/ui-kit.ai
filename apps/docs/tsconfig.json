@@ -10,6 +10,6 @@
         ],
         "target": "ES2022"
     },
-    "include": ["src/**/*", ".next/types/**/*.ts", "postcss.config.mjs", "site.test.ts"],
+    "include": ["src/**/*", ".next/types/**/*.ts", "postcss.config.mjs", "*site.test.ts"],
     "exclude": ["dist", "node_modules"]
 }

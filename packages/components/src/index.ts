@@ -57,7 +57,11 @@ export {
     type ComboBoxInputProps,
     type ComboBoxProps,
 } from './components/combo-box/combo-box'
-export { CopyButton, type CopyButtonProps } from './components/copy-button/copy-button'
+export {
+    CopyButton,
+    type CopyButtonProps,
+    type CopyButtonRenderProps,
+} from './components/copy-button/copy-button'
 export { Description, type DescriptionProps } from './components/description/description'
 export {
     Dialog,

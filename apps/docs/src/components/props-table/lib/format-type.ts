@@ -1,13 +1,14 @@
 import { format } from 'prettier'
 
-/** Formats a type, or a simple value, with Prettier's defaults. */
-export async function formatType(type: string): Promise<string> {
+/** Formats a type, or a simple value, with Prettier's defaults, on one line unless given a width. */
+export async function formatType(type: string, width = Infinity): Promise<string> {
     try {
         const source = await format(`type T = ${type}`, {
             parser: 'typescript',
-            printWidth: 60,
+            printWidth: width,
             semi: false,
         })
+
         const formatted = source.replace('type T =', '')
 
         // A long union starts on its own line, indented.
