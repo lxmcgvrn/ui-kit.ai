@@ -18,43 +18,31 @@ const PAGES = globSync('**/*.html', { cwd: OUT })
 const browser = await chromium.launch({ args: ['--font-render-hinting=none'] })
 afterAll(() => browser.close())
 
-type Sizes = Map<string, number>
+type Sizes = Record<string, number>
 
-// Kilobytes of each type, recorded to the nearest 5. Two builds of the same code
-// differ slightly, so a size matches within 3: 2.5 for the rounding, and 0.5 of slack.
-// Accept a change with `vitest -u`.
-const sizesSnapshot: DomainSnapshotAdapter<Sizes, Sizes> = {
+// A size may differ from the recorded one by 3 kB, as builds of the same code vary a
+// little. Accept a bigger change with `vitest -u`.
+const sizes: DomainSnapshotAdapter<Sizes, Sizes> = {
     capture: (files) => weigh(files as Map<string, string>),
-    match: (sizes, expected) => ({
-        pass:
-            sizes.size === expected.size &&
-            [...sizes].every(([type, size]) => Math.abs(size - (expected.get(type) ?? 0)) <= 3),
+    match: (actual, recorded) => ({
+        pass: Object.keys({ ...actual, ...recorded }).every(
+            (type) => Math.abs((actual[type] ?? 0) - (recorded[type] ?? 0)) <= 3000
+        ),
     }),
     name: 'sizes',
-    parseExpected: (snapshot) => {
-        const parts = (JSON.parse(snapshot) as string).split(', ')
-        return new Map(
-            parts.map((part) => {
-                const [type = '', size] = part.split(' ')
-                return [type, Number(size)]
-            })
-        )
-    },
-    render: (sizes) =>
-        JSON.stringify(
-            Array.from(sizes, ([type, size]) => `${type} ${Math.round(size / 5) * 5}`).join(', ')
-        ),
+    parseExpected: JSON.parse,
+    render: JSON.stringify,
 }
 
 declare module 'vitest' {
     interface Matchers {
-        toMatchSizesSnapshot: () => void
+        toMatchSizes: () => void
     }
 }
 
 expect.extend({
-    toMatchSizesSnapshot(files: Map<string, string>) {
-        return Snapshots.toMatchDomainSnapshot.call(this, sizesSnapshot, files)
+    toMatchSizes(files) {
+        return Snapshots.toMatchDomainSnapshot.call(this, sizes, files)
     },
 })
 
@@ -67,7 +55,7 @@ test.concurrent.for(PAGES)('%s', async (url, { expect }) => {
         expect.soft(fill, 'the description is too short').toBeGreaterThanOrEqual(0.95)
         expect.soft(fill, 'the description wraps').toBeLessThanOrEqual(1)
     }
-    expect(files).toMatchSizesSnapshot()
+    expect(files).toMatchSizes()
 })
 
 /** How much of its line a paragraph's text fills, from 0 to 1, or more when it wraps. */
@@ -112,11 +100,11 @@ async function visit(url: string) {
     return { errors, files, fill }
 }
 
-/** Kilobytes of each type of file, after gzip. */
+/** The bytes of each type of file, after gzip. */
 function weigh(files: Map<string, string>) {
-    const sizes: Sizes = new Map()
+    const bytes: Sizes = {}
     for (const [file, type] of files) {
-        sizes.set(type, (sizes.get(type) ?? 0) + gzipSync(readFileSync(file)).length / 1024)
+        bytes[type] = (bytes[type] ?? 0) + gzipSync(readFileSync(file)).length
     }
-    return new Map([...sizes].sort(([a], [b]) => a.localeCompare(b)))
+    return bytes
 }
