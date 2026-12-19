@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`/ 1`] = `"document 30, font 170, image 225, script 275, stylesheet 10"`;
+exports[`/ 1`] = `"document 25, font 170, image 255, script 275, stylesheet 10"`;
 
 exports[`/404 1`] = `"document 5, font 45, script 220, stylesheet 10"`;
 
@@ -12,7 +12,7 @@ exports[`/docs/components/breadcrumbs 1`] = `"document 25, font 170, script 270,
 
 exports[`/docs/components/button 1`] = `"document 40, font 170, script 265, stylesheet 10"`;
 
-exports[`/docs/components/card 1`] = `"document 25, font 170, script 285, stylesheet 10"`;
+exports[`/docs/components/card 1`] = `"document 20, font 170, script 285, stylesheet 10"`;
 
 exports[`/docs/components/chat 1`] = `"document 15, font 170, script 265, stylesheet 10"`;
 
