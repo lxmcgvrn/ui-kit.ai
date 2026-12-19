@@ -20,7 +20,7 @@ exports[`/docs/components/checkbox 1`] = `"document 25, font 170, script 285, st
 
 exports[`/docs/components/checkbox-group 1`] = `"document 25, font 170, script 285, stylesheet 15"`;
 
-exports[`/docs/components/code-block 1`] = `"document 25, font 170, script 285, stylesheet 15"`;
+exports[`/docs/components/code-block 1`] = `"document 20, font 170, script 285, stylesheet 15"`;
 
 exports[`/docs/components/code-inline 1`] = `"document 15, font 170, script 285, stylesheet 15"`;
 
@@ -92,7 +92,7 @@ exports[`/docs/components/table 1`] = `"document 40, font 170, script 290, style
 
 exports[`/docs/components/tabs 1`] = `"document 25, font 170, script 285, stylesheet 15"`;
 
-exports[`/docs/components/tag 1`] = `"document 30, font 170, script 285, stylesheet 15"`;
+exports[`/docs/components/tag 1`] = `"document 25, font 170, script 285, stylesheet 15"`;
 
 exports[`/docs/components/text-area 1`] = `"document 20, font 170, script 285, stylesheet 15"`;
 

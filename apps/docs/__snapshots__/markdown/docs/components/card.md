@@ -7,7 +7,7 @@
 ```tsx
 import { Button, Card, CardBody, CardFooter, CardHeader, CardTitle } from "@ui-kit.ai/components";
 
-<Card className="w-full max-w-128">
+<Card className="w-full max-w-lg">
   <CardHeader>
     <CardTitle>Card title</CardTitle>
   </CardHeader>
@@ -29,7 +29,7 @@ import { Button, Card, CardBody, CardFooter, CardHeader, CardTitle } from "@ui-k
 ```tsx
 import { Button, Card, CardBody, CardHeader, CardTitle } from "@ui-kit.ai/components";
 
-<Card className="w-full max-w-128">
+<Card className="w-full max-w-lg">
   <CardHeader variant="bordered">
     <CardTitle>Card title</CardTitle>
     <Button variant="tertiary">Edit</Button>
@@ -46,7 +46,7 @@ import { Button, Card, CardBody, CardHeader, CardTitle } from "@ui-kit.ai/compon
 ```tsx
 import { Button, Card, CardBody, CardFooter, CardHeader, CardTitle } from "@ui-kit.ai/components";
 
-<Card className="w-full max-w-128">
+<Card className="w-full max-w-lg">
   <CardHeader>
     <CardTitle>Card title</CardTitle>
   </CardHeader>
@@ -66,7 +66,7 @@ import { Button, Card, CardBody, CardFooter, CardHeader, CardTitle } from "@ui-k
 ```tsx
 import { Card, CardBody, CardFooter, CardHeader, CardTitle, FieldGroup, Form, FormSubmitButton, FormTextField, Input, Label, TextFieldClearButton } from "@ui-kit.ai/components";
 
-<Card className="w-full max-w-128">
+<Card className="w-full max-w-lg">
   <Form onSubmit={() => {}}>
     <CardHeader>
       <CardTitle>Card title</CardTitle>

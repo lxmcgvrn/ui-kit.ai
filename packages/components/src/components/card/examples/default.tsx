@@ -2,7 +2,7 @@ import { Button, Card, CardBody, CardFooter, CardHeader, CardTitle } from '@ui-k
 
 export default function CardDefault() {
     return (
-        <Card className='w-full max-w-128'>
+        <Card className='w-full max-w-lg'>
             <CardHeader>
                 <CardTitle>Card title</CardTitle>
             </CardHeader>

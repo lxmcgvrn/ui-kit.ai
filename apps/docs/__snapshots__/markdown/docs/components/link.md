@@ -31,7 +31,7 @@ import { ExternalLinkIcon } from "lucide-react";
 
 <Link className="flex items-center gap-1" href="#">
   Learn more
-  <ExternalLinkIcon className="h-4 w-4" />
+  <ExternalLinkIcon className="size-4" />
 </Link>
 ```
 

@@ -25,19 +25,19 @@ import { Breadcrumb, Breadcrumbs } from "@ui-kit.ai/components";
 <Breadcrumbs>
   <Breadcrumb href="#">
     <span className="flex items-center gap-1">
-      <span className="text-blue-500">🏠</span>
+      <span>🏠</span>
       <span>Home</span>
     </span>
   </Breadcrumb>
   <Breadcrumb href="#">
     <span className="flex items-center gap-1">
-      <span className="text-green-500">📦</span>
+      <span>📦</span>
       <span>Products</span>
     </span>
   </Breadcrumb>
   <Breadcrumb>
     <span className="flex items-center gap-1">
-      <span className="text-purple-500">📄</span>
+      <span>📄</span>
       <span>Current Page</span>
     </span>
   </Breadcrumb>

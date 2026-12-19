@@ -39,7 +39,7 @@ const modalOverlayStyles = tv({
 
 const modalStyles = tv({
     base: [
-        'h-dvh w-dvw md:h-auto md:max-h-[75dvh] md:w-auto',
+        'h-dvh w-dvw md:size-auto md:max-h-[75dvh]',
         'flex items-center justify-center',
         'relative',
         'forced-colors:bg-[Canvas]',
@@ -62,13 +62,13 @@ const dialogStyles = tv({
         'group/dialog',
         'flex flex-col',
         'md:shadow-2xl',
-        '!outline-0',
+        'outline-0!',
         'relative',
         'text-left',
         'bg-base-raised',
         // height
         'h-dvh max-h-dvh md:h-[unset]',
-        'w-full max-w-[100dvw]',
+        'w-full max-w-dvw',
         // border
         'rounded-none md:rounded-lg',
         'sm:max-sm:border-0',
@@ -155,8 +155,8 @@ export function DialogContent({ ref, ...props }: DialogContentProps) {
                 'shrink grow',
                 // padding
                 'p-4',
-                'group-has-data-[dialog-footer]/dialog:pb-2',
-                'group-has-data-[dialog-header]/dialog:pt-2',
+                'group-has-data-dialog-footer/dialog:pb-2',
+                'group-has-data-dialog-header/dialog:pt-2',
                 props.className
             )}
             data-dialog-content
@@ -180,7 +180,7 @@ export function DialogFooter({ children, ...props }: DialogFooterProps) {
                 'flex shrink-0 items-center justify-between gap-2',
                 // padding
                 'p-4',
-                'group-has-data-[dialog-content]/dialog:pt-2',
+                'group-has-data-dialog-content/dialog:pt-2',
                 props.className
             )}
             data-dialog-header
@@ -204,7 +204,7 @@ export function DialogHeader(props: DialogHeaderProps) {
                 'flex shrink-0 items-center justify-between gap-4',
                 // padding
                 'p-4',
-                'group-has-data-[dialog-content]/dialog:pb-2',
+                'group-has-data-dialog-content/dialog:pb-2',
                 props.className
             )}
             data-dialog-header
