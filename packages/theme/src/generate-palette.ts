@@ -3,36 +3,28 @@ import type { Hsl } from 'culori'
 import { SHADES } from './shades'
 import { Color } from './types'
 
-export function generatePalette(
-    color: Hsl,
-    {
-        shouldUseVibrantShades,
-    }: {
-        /**
-         * If true, vibrant shades will be used for
-         * non-accent colors (e.g. bg, tint, text)
-         */
-        shouldUseVibrantShades: boolean
-    }
-) {
-    const tone = shouldUseVibrantShades ? 'vibrant' : 'muted'
+type Tone = 'muted' | 'vibrant'
 
-    /** A color's light and dark shades. Accent colors are always vibrant. */
-    const shades = (name: Color, nameTone: 'muted' | 'vibrant' = tone) =>
-        [SHADES[name].light[nameTone](color), SHADES[name].dark[nameTone](color)] as const
-
+/** Each color of a palette, in light and dark mode. The accent colors are vibrant in every palette. */
+export function generatePalette(hsl: Hsl, tone: Tone) {
     return {
-        [Color.BG_BASE]: shades(Color.BG_BASE),
-        [Color.BG_BASE_RAISED]: shades(Color.BG_BASE_RAISED),
-        [Color.BG_PRIMARY]: shades(Color.BG_PRIMARY, 'vibrant'),
-        [Color.BG_PRIMARY_HOVER]: shades(Color.BG_PRIMARY_HOVER, 'vibrant'),
-        [Color.BG_TINT]: shades(Color.BG_TINT),
-        [Color.BORDER_DEFAULT]: shades(Color.BORDER_DEFAULT),
-        [Color.BORDER_FIELD]: shades(Color.BORDER_FIELD),
-        [Color.BORDER_FIELD_HOVER]: shades(Color.BORDER_FIELD_HOVER),
-        [Color.TEXT_ACCENT]: shades(Color.TEXT_ACCENT, 'vibrant'),
-        [Color.TEXT_HI_CONTRAST]: shades(Color.TEXT_HI_CONTRAST),
-        [Color.TEXT_LO_CONTRAST]: shades(Color.TEXT_LO_CONTRAST),
-        [Color.TEXT_PLACEHOLDER]: shades(Color.TEXT_PLACEHOLDER),
-    } as const
+        [Color.BG_BASE]: getLightDark(hsl, Color.BG_BASE, tone),
+        [Color.BG_BASE_RAISED]: getLightDark(hsl, Color.BG_BASE_RAISED, tone),
+        [Color.BG_PRIMARY]: getLightDark(hsl, Color.BG_PRIMARY, 'vibrant'),
+        [Color.BG_PRIMARY_HOVER]: getLightDark(hsl, Color.BG_PRIMARY_HOVER, 'vibrant'),
+        [Color.BG_TINT]: getLightDark(hsl, Color.BG_TINT, tone),
+        [Color.BORDER_DEFAULT]: getLightDark(hsl, Color.BORDER_DEFAULT, tone),
+        [Color.BORDER_FIELD]: getLightDark(hsl, Color.BORDER_FIELD, tone),
+        [Color.BORDER_FIELD_HOVER]: getLightDark(hsl, Color.BORDER_FIELD_HOVER, tone),
+        [Color.TEXT_ACCENT]: getLightDark(hsl, Color.TEXT_ACCENT, 'vibrant'),
+        [Color.TEXT_HI_CONTRAST]: getLightDark(hsl, Color.TEXT_HI_CONTRAST, tone),
+        [Color.TEXT_LO_CONTRAST]: getLightDark(hsl, Color.TEXT_LO_CONTRAST, tone),
+        [Color.TEXT_PLACEHOLDER]: getLightDark(hsl, Color.TEXT_PLACEHOLDER, tone),
+    }
+}
+
+function getLightDark(hsl: Hsl, color: Color, tone: Tone) {
+    const { dark, light } = SHADES[color]
+
+    return [light[tone](hsl), dark[tone](hsl)] as const
 }

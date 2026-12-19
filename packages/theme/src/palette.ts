@@ -31,11 +31,11 @@ export class ColorPalette {
 ${selector} {
     ${overrideTwColors ? `--color-*: initial; /* override/reset tailwind colors */` : ''}
 ${generateThemeVars({
-    default: generatePalette(this.accentHsl, { shouldUseVibrantShades: false }),
-    info: generatePalette(this.accentHsl, { shouldUseVibrantShades: true }),
-    error: generatePalette(this.errorHsl, { shouldUseVibrantShades: true }),
-    success: generatePalette(this.successHsl, { shouldUseVibrantShades: true }),
-    warning: generatePalette(this.warningHsl, { shouldUseVibrantShades: true }),
+    default: generatePalette(this.accentHsl, 'muted'),
+    info: generatePalette(this.accentHsl, 'vibrant'),
+    error: generatePalette(this.errorHsl, 'vibrant'),
+    success: generatePalette(this.successHsl, 'vibrant'),
+    warning: generatePalette(this.warningHsl, 'vibrant'),
 })}
 }
 @utility bg-* {
