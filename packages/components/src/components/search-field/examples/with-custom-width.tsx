@@ -1,5 +1,5 @@
 import { FieldGroup, Input, SearchField, SearchFieldClearButton } from '@ui-kit.ai/components'
-import { SearchIcon } from 'lucide-react'
+import { LucideSearch } from 'lucide-react'
 
 export default function SearchFieldWithCustomWidth() {
     return (
@@ -9,7 +9,7 @@ export default function SearchFieldWithCustomWidth() {
         >
             <FieldGroup>
                 <Input
-                    icon={<SearchIcon />}
+                    icon={<LucideSearch />}
                     isBorderless
                     placeholder='Search...'
                 />

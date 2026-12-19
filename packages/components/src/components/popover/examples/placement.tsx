@@ -1,13 +1,13 @@
 import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from '@ui-kit.ai/components'
 import {
-    ArrowUpIcon,
-    ArrowUpLeftIcon,
-    ArrowUpRightIcon,
-    MoveDownIcon,
-    MoveDownLeftIcon,
-    MoveDownRightIcon,
-    MoveLeftIcon,
-    MoveRightIcon,
+    LucideArrowUp,
+    LucideArrowUpLeft,
+    LucideArrowUpRight,
+    LucideMoveDown,
+    LucideMoveDownLeft,
+    LucideMoveDownRight,
+    LucideMoveLeft,
+    LucideMoveRight,
 } from 'lucide-react'
 
 export default function PopoverPlacement() {
@@ -18,7 +18,7 @@ export default function PopoverPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <ArrowUpLeftIcon className='size-4' />
+                    <LucideArrowUpLeft className='size-4' />
                 </Button>
                 <Popover placement='top left'>
                     <PopoverDialog>
@@ -40,7 +40,7 @@ export default function PopoverPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <ArrowUpIcon className='size-4' />
+                    <LucideArrowUp className='size-4' />
                 </Button>
                 <Popover placement='top'>
                     <PopoverDialog>
@@ -62,7 +62,7 @@ export default function PopoverPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <ArrowUpRightIcon className='size-4' />
+                    <LucideArrowUpRight className='size-4' />
                 </Button>
                 <Popover placement='top right'>
                     <PopoverDialog>
@@ -84,7 +84,7 @@ export default function PopoverPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <MoveLeftIcon className='size-4' />
+                    <LucideMoveLeft className='size-4' />
                 </Button>
                 <Popover placement='left'>
                     <PopoverDialog>
@@ -107,7 +107,7 @@ export default function PopoverPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <MoveRightIcon className='size-4' />
+                    <LucideMoveRight className='size-4' />
                 </Button>
                 <Popover placement='right'>
                     <PopoverDialog>
@@ -129,7 +129,7 @@ export default function PopoverPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <MoveDownLeftIcon className='size-4' />
+                    <LucideMoveDownLeft className='size-4' />
                 </Button>
                 <Popover placement='bottom left'>
                     <PopoverDialog>
@@ -151,7 +151,7 @@ export default function PopoverPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <MoveDownIcon className='size-4' />
+                    <LucideMoveDown className='size-4' />
                 </Button>
                 <Popover placement='bottom'>
                     <PopoverDialog>
@@ -173,7 +173,7 @@ export default function PopoverPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <MoveDownRightIcon className='size-4' />
+                    <LucideMoveDownRight className='size-4' />
                 </Button>
                 <Popover placement='bottom right'>
                     <PopoverDialog>

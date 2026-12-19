@@ -21,7 +21,7 @@ import {
     SelectButton,
 } from '@ui-kit.ai/components'
 import { ColorPalette, PRESETS } from '@ui-kit.ai/theme'
-import { PipetteIcon } from 'lucide-react'
+import { LucidePipette } from 'lucide-react'
 import { useContext } from 'react'
 
 import { ThemeContext } from '../../components/providers/theme-provider'
@@ -157,7 +157,7 @@ function ThemeColorPicker({
                 />
                 <DialogTrigger>
                     <FieldButton>
-                        <PipetteIcon />
+                        <LucidePipette />
                     </FieldButton>
                     <Popover>
                         <PopoverDialog className='min-w-64'>

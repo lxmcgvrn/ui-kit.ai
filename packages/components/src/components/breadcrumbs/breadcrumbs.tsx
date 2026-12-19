@@ -6,7 +6,7 @@ import type {
     LinkProps as RACLinkProps,
 } from 'react-aria-components'
 
-import { ChevronRightIcon } from 'lucide-react'
+import { LucideChevronRight } from 'lucide-react'
 import {
     composeRenderProps,
     Breadcrumb as RACBreadcrumb,
@@ -64,7 +64,7 @@ export function Breadcrumb({ className, style, ...props }: BreadcrumbProps) {
                 )}
                 style={style}
             />
-            {props.href != null && <ChevronRightIcon className='text-hi-contrast size-3' />}
+            {props.href != null && <LucideChevronRight className='text-hi-contrast size-3' />}
         </RACBreadcrumb>
     )
 }

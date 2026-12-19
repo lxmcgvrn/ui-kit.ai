@@ -11,14 +11,14 @@ import {
     TextFieldCopyButton,
 } from '@ui-kit.ai/components'
 import {
-    BlocksIcon,
-    ChevronRightIcon,
-    CodeIcon,
-    DownloadIcon,
-    MoonStarIcon,
-    PaletteIcon,
-    PersonStandingIcon,
-    ZapIcon,
+    LucideBlocks,
+    LucideChevronRight,
+    LucideCode,
+    LucideDownload,
+    LucideMoonStar,
+    LucidePalette,
+    LucidePersonStanding,
+    LucideZap,
 } from 'lucide-react'
 import { twMerge } from 'tailwind-variants'
 
@@ -53,44 +53,44 @@ export default function Home() {
                     <HomepageCard
                         description="Quickly customize your app's look & feel with our [theme editor](/theme)."
                         gradientClassName='from-0% via-30% to-200%'
-                        icon={PaletteIcon}
+                        icon={LucidePalette}
                         title='Themeable'
                     />
                     <HomepageCard
                         description='Simple component APIs that you can combine into powerful features.'
                         gradientClassName='from-0% via-20% to-166%'
-                        icon={BlocksIcon}
+                        icon={LucideBlocks}
                         title='Composable'
                     />
                     <HomepageCard
                         description='Built with [React Aria](https://react-aria.adobe.com), the foremost accessibility-first UI primitives library.'
                         gradientClassName='from-0% via-10% to-133%'
-                        icon={PersonStandingIcon}
+                        icon={LucidePersonStanding}
                         title='Accessible'
                     />
                     <HomepageCard
                         description='Thoroughly documented with [examples](/docs/components/alert).'
                         gradientClassName='from-0% via-0% to-100%'
-                        icon={CodeIcon}
+                        icon={LucideCode}
                         title='Developer experience'
                     />
                     {/* Row 2 */}
                     <HomepageCard
                         description='Automatic light/dark mode support for all custom themes.'
                         gradientClassName='from-0% via-40% to-233%'
-                        icon={MoonStarIcon}
+                        icon={LucideMoonStar}
                         title='Dark mode'
                     />
                     <HomepageCard
                         description='Start building straight away with a single [`npm install`](/docs/getting-started/installation).'
                         gradientClassName='from-0% via-30% to-200%'
-                        icon={DownloadIcon}
+                        icon={LucideDownload}
                         title='Simple installation'
                     />
                     <HomepageCard
                         description='Tree-shakeable, small footprint and minimal runtime overhead.'
                         gradientClassName='from-0% via-20% to-166%'
-                        icon={ZapIcon}
+                        icon={LucideZap}
                         title='Performant'
                     />
                 </div>
@@ -137,7 +137,7 @@ function HeroCtaPrimary({ className }: { className?: string }) {
             <LinkButton
                 className='h-10!'
                 href={hrefs.docs.getting_started.installation}
-                slotRight={<ChevronRightIcon />}
+                slotRight={<LucideChevronRight />}
             >
                 Get started
             </LinkButton>

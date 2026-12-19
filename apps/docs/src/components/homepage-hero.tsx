@@ -3,12 +3,12 @@
 import { Button, Card, Input, TagButton, TextField } from '@ui-kit.ai/components'
 import ChatDefault from '@ui-kit.ai/components/chat/examples/default'
 import {
-    ArrowUpIcon,
-    ClipboardCopyIcon,
-    PaperclipIcon,
-    PlusIcon,
-    ThumbsDownIcon,
-    ThumbsUpIcon,
+    LucideArrowUp,
+    LucideClipboardCopy,
+    LucidePaperclip,
+    LucidePlus,
+    LucideThumbsDown,
+    LucideThumbsUp,
 } from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { twMerge } from 'tailwind-variants'
@@ -68,21 +68,21 @@ function ChatReactionControls() {
                 isIcon
                 variant='tertiary'
             >
-                <ClipboardCopyIcon />
+                <LucideClipboardCopy />
             </Button>
             <Button
                 excludeFromTabOrder
                 isIcon
                 variant='tertiary'
             >
-                <ThumbsUpIcon />
+                <LucideThumbsUp />
             </Button>
             <Button
                 excludeFromTabOrder
                 isIcon
                 variant='tertiary'
             >
-                <ThumbsDownIcon />
+                <LucideThumbsDown />
             </Button>
         </Card>
     )
@@ -107,20 +107,20 @@ function ChatTextArea() {
                     className='bg-base-raised/20 w-6 px-1.5'
                     excludeFromTabOrder
                 >
-                    <PlusIcon />
+                    <LucidePlus />
                 </TagButton>
                 <TagButton
                     className='bg-base-raised/20 w-6 px-1.5'
                     excludeFromTabOrder
                 >
-                    <PaperclipIcon />
+                    <LucidePaperclip />
                 </TagButton>
                 <Button
                     className='size-6! ml-auto rounded-full'
                     excludeFromTabOrder
                     isIcon
                 >
-                    <ArrowUpIcon />
+                    <LucideArrowUp />
                 </Button>
             </div>
         </Card>

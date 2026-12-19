@@ -1,12 +1,12 @@
 import { FieldGroup, Input, Kbd, SearchField } from '@ui-kit.ai/components'
-import { SearchIcon } from 'lucide-react'
+import { LucideSearch } from 'lucide-react'
 
 export default function FieldGroupTextFieldKbd() {
     return (
         <FieldGroup>
             <SearchField aria-label='Search'>
                 <Input
-                    icon={<SearchIcon />}
+                    icon={<LucideSearch />}
                     isBorderless
                     placeholder='Search...'
                 />

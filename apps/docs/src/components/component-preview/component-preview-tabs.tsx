@@ -14,7 +14,7 @@ import {
     Tooltip,
     TooltipTrigger,
 } from '@ui-kit.ai/components'
-import { ArrowUpRightIcon } from 'lucide-react'
+import { LucideArrowUpRight } from 'lucide-react'
 import { twMerge } from 'tailwind-variants'
 
 export function ComponentPreviewTabs({
@@ -53,7 +53,7 @@ export function ComponentPreviewTabs({
                                 target='_blank'
                                 variant='tertiary'
                             >
-                                <ArrowUpRightIcon />
+                                <LucideArrowUpRight />
                             </LinkButton>
                             <Tooltip placement='top'>View source</Tooltip>
                         </TooltipTrigger>

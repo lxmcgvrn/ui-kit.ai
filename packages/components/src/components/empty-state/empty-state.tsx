@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { InfoIcon } from 'lucide-react'
+import { LucideInfo } from 'lucide-react'
 import { tv, twMerge } from 'tailwind-variants'
 
 import type { ActionNodes } from '../../types/action-nodes'
@@ -39,7 +39,7 @@ export function EmptyState({
     actions,
     body,
     className,
-    icon = <InfoIcon />,
+    icon = <LucideInfo />,
     title,
 }: EmptyStateProps) {
     return (

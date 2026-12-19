@@ -6,9 +6,9 @@
 
 ```tsx
 import { Input } from "@ui-kit.ai/components";
-import { SearchIcon } from "lucide-react";
+import { LucideSearch } from "lucide-react";
 
-<Input icon={<SearchIcon />} placeholder="This is a placeholder" />
+<Input icon={<LucideSearch />} placeholder="This is a placeholder" />
 ```
 
 ## Examples
@@ -33,9 +33,9 @@ import { Input } from "@ui-kit.ai/components";
 
 ```tsx
 import { Input } from "@ui-kit.ai/components";
-import { SearchIcon } from "lucide-react";
+import { LucideSearch } from "lucide-react";
 
-<Input icon={<SearchIcon />} placeholder="This is a placeholder" />
+<Input icon={<LucideSearch />} placeholder="This is a placeholder" />
 ```
 
 ### Invalid

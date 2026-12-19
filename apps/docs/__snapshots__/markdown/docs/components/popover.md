@@ -29,12 +29,12 @@ import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from "@ui-kit.
 
 ```tsx
 import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from "@ui-kit.ai/components";
-import { ArrowUpIcon, ArrowUpLeftIcon, ArrowUpRightIcon, MoveDownIcon, MoveDownLeftIcon, MoveDownRightIcon, MoveLeftIcon, MoveRightIcon } from "lucide-react";
+import { LucideArrowUp, LucideArrowUpLeft, LucideArrowUpRight, LucideMoveDown, LucideMoveDownLeft, LucideMoveDownRight, LucideMoveLeft, LucideMoveRight } from "lucide-react";
 
 <div className="grid grid-cols-3 gap-2">
   <DialogTrigger>
     <Button isIcon variant="secondary">
-      <ArrowUpLeftIcon className="size-4" />
+      <LucideArrowUpLeft className="size-4" />
     </Button>
     <Popover placement="top left">
       <PopoverDialog>
@@ -49,7 +49,7 @@ import { ArrowUpIcon, ArrowUpLeftIcon, ArrowUpRightIcon, MoveDownIcon, MoveDownL
   </DialogTrigger>
   <DialogTrigger>
     <Button isIcon variant="secondary">
-      <ArrowUpIcon className="size-4" />
+      <LucideArrowUp className="size-4" />
     </Button>
     <Popover placement="top">
       <PopoverDialog>
@@ -64,7 +64,7 @@ import { ArrowUpIcon, ArrowUpLeftIcon, ArrowUpRightIcon, MoveDownIcon, MoveDownL
   </DialogTrigger>
   <DialogTrigger>
     <Button isIcon variant="secondary">
-      <ArrowUpRightIcon className="size-4" />
+      <LucideArrowUpRight className="size-4" />
     </Button>
     <Popover placement="top right">
       <PopoverDialog>
@@ -79,7 +79,7 @@ import { ArrowUpIcon, ArrowUpLeftIcon, ArrowUpRightIcon, MoveDownIcon, MoveDownL
   </DialogTrigger>
   <DialogTrigger>
     <Button isIcon variant="secondary">
-      <MoveLeftIcon className="size-4" />
+      <LucideMoveLeft className="size-4" />
     </Button>
     <Popover placement="left">
       <PopoverDialog>
@@ -95,7 +95,7 @@ import { ArrowUpIcon, ArrowUpLeftIcon, ArrowUpRightIcon, MoveDownIcon, MoveDownL
   <div />
   <DialogTrigger>
     <Button isIcon variant="secondary">
-      <MoveRightIcon className="size-4" />
+      <LucideMoveRight className="size-4" />
     </Button>
     <Popover placement="right">
       <PopoverDialog>
@@ -110,7 +110,7 @@ import { ArrowUpIcon, ArrowUpLeftIcon, ArrowUpRightIcon, MoveDownIcon, MoveDownL
   </DialogTrigger>
   <DialogTrigger>
     <Button isIcon variant="secondary">
-      <MoveDownLeftIcon className="size-4" />
+      <LucideMoveDownLeft className="size-4" />
     </Button>
     <Popover placement="bottom left">
       <PopoverDialog>
@@ -125,7 +125,7 @@ import { ArrowUpIcon, ArrowUpLeftIcon, ArrowUpRightIcon, MoveDownIcon, MoveDownL
   </DialogTrigger>
   <DialogTrigger>
     <Button isIcon variant="secondary">
-      <MoveDownIcon className="size-4" />
+      <LucideMoveDown className="size-4" />
     </Button>
     <Popover placement="bottom">
       <PopoverDialog>
@@ -140,7 +140,7 @@ import { ArrowUpIcon, ArrowUpLeftIcon, ArrowUpRightIcon, MoveDownIcon, MoveDownL
   </DialogTrigger>
   <DialogTrigger>
     <Button isIcon variant="secondary">
-      <MoveDownRightIcon className="size-4" />
+      <LucideMoveDownRight className="size-4" />
     </Button>
     <Popover placement="bottom right">
       <PopoverDialog>

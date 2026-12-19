@@ -1,7 +1,7 @@
 'use client'
 
 import { Card, CardBody, ListBox, type OptionsSchema } from '@ui-kit.ai/components'
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from 'lucide-react'
+import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen } from 'lucide-react'
 
 import { DemoContainer } from './demo-container'
 
@@ -28,22 +28,22 @@ function ListBoxes() {
                 defaultSelectedKeys={['apple']}
                 items={[
                     {
-                        icon: <AppleIcon />,
+                        icon: <LucideApple />,
                         id: 'apple',
                         textValue: 'Apple',
                     },
                     {
-                        icon: <BananaIcon />,
+                        icon: <LucideBanana />,
                         id: 'banana',
                         textValue: 'Banana',
                     },
                     {
-                        icon: <CarrotIcon />,
+                        icon: <LucideCarrot />,
                         id: 'carrot',
                         textValue: 'Carrot',
                     },
                     {
-                        icon: <LeafyGreenIcon />,
+                        icon: <LucideLeafyGreen />,
                         id: 'spinach',
                         textValue: 'Spinach',
                     },
@@ -55,25 +55,25 @@ function ListBoxes() {
                 items={
                     [
                         {
-                            icon: <AppleIcon />,
+                            icon: <LucideApple />,
                             id: 'apple',
                             intent: 'error',
                             textValue: 'Apple',
                         },
                         {
-                            icon: <BananaIcon />,
+                            icon: <LucideBanana />,
                             id: 'banana',
                             intent: 'error',
                             textValue: 'Banana',
                         },
                         {
-                            icon: <CarrotIcon />,
+                            icon: <LucideCarrot />,
                             id: 'carrot',
                             intent: 'error',
                             textValue: 'Carrot',
                         },
                         {
-                            icon: <LeafyGreenIcon />,
+                            icon: <LucideLeafyGreen />,
                             id: 'spinach',
                             intent: 'error',
                             textValue: 'Spinach',

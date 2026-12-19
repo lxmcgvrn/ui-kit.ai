@@ -39,28 +39,28 @@ import { Tag } from "@ui-kit.ai/components";
 
 ```tsx
 import { Tag } from "@ui-kit.ai/components";
-import { CircleDotIcon } from "lucide-react";
+import { LucideCircleDot } from "lucide-react";
 
 <div className="grid grid-cols-4 gap-4">
-  <Tag className="capitalize" slotLeft={<CircleDotIcon />}>
+  <Tag className="capitalize" slotLeft={<LucideCircleDot />}>
     default
   </Tag>
-  <Tag className="capitalize" intent="success" slotLeft={<CircleDotIcon />}>
+  <Tag className="capitalize" intent="success" slotLeft={<LucideCircleDot />}>
     success
   </Tag>
-  <Tag className="capitalize" intent="warning" slotLeft={<CircleDotIcon />}>
+  <Tag className="capitalize" intent="warning" slotLeft={<LucideCircleDot />}>
     warning
   </Tag>
-  <Tag className="capitalize" intent="error" slotLeft={<CircleDotIcon />}>
+  <Tag className="capitalize" intent="error" slotLeft={<LucideCircleDot />}>
     error
   </Tag>
-  <Tag className="capitalize" slotLeft={<CircleDotIcon />} variant="solid">
+  <Tag className="capitalize" slotLeft={<LucideCircleDot />} variant="solid">
     default
   </Tag>
   <Tag
     className="capitalize"
     intent="success"
-    slotLeft={<CircleDotIcon />}
+    slotLeft={<LucideCircleDot />}
     variant="solid"
   >
     success
@@ -68,7 +68,7 @@ import { CircleDotIcon } from "lucide-react";
   <Tag
     className="capitalize"
     intent="warning"
-    slotLeft={<CircleDotIcon />}
+    slotLeft={<LucideCircleDot />}
     variant="solid"
   >
     warning
@@ -76,7 +76,7 @@ import { CircleDotIcon } from "lucide-react";
   <Tag
     className="capitalize"
     intent="error"
-    slotLeft={<CircleDotIcon />}
+    slotLeft={<LucideCircleDot />}
     variant="solid"
   >
     error
@@ -88,28 +88,28 @@ import { CircleDotIcon } from "lucide-react";
 
 ```tsx
 import { Tag } from "@ui-kit.ai/components";
-import { CircleDotIcon } from "lucide-react";
+import { LucideCircleDot } from "lucide-react";
 
 <div className="grid grid-cols-4 gap-4">
-  <Tag className="capitalize" slotRight={<CircleDotIcon />}>
+  <Tag className="capitalize" slotRight={<LucideCircleDot />}>
     default
   </Tag>
-  <Tag className="capitalize" intent="success" slotRight={<CircleDotIcon />}>
+  <Tag className="capitalize" intent="success" slotRight={<LucideCircleDot />}>
     success
   </Tag>
-  <Tag className="capitalize" intent="warning" slotRight={<CircleDotIcon />}>
+  <Tag className="capitalize" intent="warning" slotRight={<LucideCircleDot />}>
     warning
   </Tag>
-  <Tag className="capitalize" intent="error" slotRight={<CircleDotIcon />}>
+  <Tag className="capitalize" intent="error" slotRight={<LucideCircleDot />}>
     error
   </Tag>
-  <Tag className="capitalize" slotRight={<CircleDotIcon />} variant="solid">
+  <Tag className="capitalize" slotRight={<LucideCircleDot />} variant="solid">
     default
   </Tag>
   <Tag
     className="capitalize"
     intent="success"
-    slotRight={<CircleDotIcon />}
+    slotRight={<LucideCircleDot />}
     variant="solid"
   >
     success
@@ -117,7 +117,7 @@ import { CircleDotIcon } from "lucide-react";
   <Tag
     className="capitalize"
     intent="warning"
-    slotRight={<CircleDotIcon />}
+    slotRight={<LucideCircleDot />}
     variant="solid"
   >
     warning
@@ -125,7 +125,7 @@ import { CircleDotIcon } from "lucide-react";
   <Tag
     className="capitalize"
     intent="error"
-    slotRight={<CircleDotIcon />}
+    slotRight={<LucideCircleDot />}
     variant="solid"
   >
     error

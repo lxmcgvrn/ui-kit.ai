@@ -3,7 +3,7 @@
 import type { ComponentProps, ForwardedRef } from 'react'
 import type { ComboBoxProps as RACComboBoxProps } from 'react-aria-components'
 
-import { ChevronsUpDownIcon, XIcon } from 'lucide-react'
+import { LucideChevronsUpDown, LucideX } from 'lucide-react'
 import React, { useContext } from 'react'
 import {
     ComboBox as RACComboBox,
@@ -100,7 +100,7 @@ export interface ComboBoxButtonProps extends Omit<
 export function ComboBoxButton(props: ComboBoxButtonProps) {
     return (
         <FieldButton {...props}>
-            <ChevronsUpDownIcon aria-hidden />
+            <LucideChevronsUpDown aria-hidden />
         </FieldButton>
     )
 }
@@ -140,7 +140,7 @@ export function ComboBoxClearButton(props: ComboBoxClearButtonProps) {
             }}
             slot={null} // Don't inherit default Button behavior from ComboBox.
         >
-            <XIcon
+            <LucideX
                 aria-hidden
                 className='size-4'
             />

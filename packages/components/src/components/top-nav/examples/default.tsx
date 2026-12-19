@@ -1,5 +1,5 @@
 import { Button, Link, TopNav } from '@ui-kit.ai/components'
-import { SearchIcon } from 'lucide-react'
+import { LucideSearch } from 'lucide-react'
 
 export default function TopNavDefault() {
     return (
@@ -39,7 +39,7 @@ export default function TopNavDefault() {
                     isIcon
                     variant='tertiary'
                 >
-                    <SearchIcon />
+                    <LucideSearch />
                 </Button>
             </div>
         </TopNav>

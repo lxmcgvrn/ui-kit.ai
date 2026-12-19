@@ -110,6 +110,12 @@ const RESTRICTED_SYNTAX = [
         selector:
             "ImportDeclaration[source.value='react-aria-components'] ImportSpecifier[imported.name=/^[A-Z]/]:not([local.name=/^RAC/])",
     },
+    {
+        message:
+            'Import Lucide icons by their `Lucide` name, as in `LucideSearch`, so they read apart from our components.',
+        selector:
+            "ImportDeclaration[source.value='lucide-react'] ImportSpecifier[imported.name=/^[A-Z]/]:not([imported.name=/^Lucide/][local.name=/^Lucide/])",
+    },
 ]
 
 /** @type {import('eslint').Linter.Config} */

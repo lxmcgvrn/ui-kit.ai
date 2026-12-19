@@ -6,7 +6,7 @@
 
 ```tsx
 import { Button, Link, TopNav } from "@ui-kit.ai/components";
-import { SearchIcon } from "lucide-react";
+import { LucideSearch } from "lucide-react";
 
 <TopNav>
   <div className="flex items-center gap-6">
@@ -40,7 +40,7 @@ import { SearchIcon } from "lucide-react";
   </div>
   <div className="flex items-center gap-2">
     <Button aria-label="Search" isIcon variant="tertiary">
-      <SearchIcon />
+      <LucideSearch />
     </Button>
   </div>
 </TopNav>

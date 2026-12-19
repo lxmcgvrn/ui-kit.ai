@@ -2,7 +2,7 @@
 
 import type { ButtonRenderProps as RACButtonRenderProps } from 'react-aria-components'
 
-import { CheckIcon, CopyIcon } from 'lucide-react'
+import { LucideCheck, LucideCopy } from 'lucide-react'
 import { type ReactNode, useRef, useState } from 'react'
 
 import { Button, type ButtonProps } from '../button/button'
@@ -32,7 +32,7 @@ export function CopyButton({ children, value, ...props }: CopyButtonProps) {
     const timeout = useRef<number>(undefined)
     // With no children, it's its own copy icon, named for what it does.
     const isIcon = children === undefined
-    const defaultChildren = hasCopied ? <CheckIcon /> : <CopyIcon />
+    const defaultChildren = hasCopied ? <LucideCheck /> : <LucideCopy />
 
     const copy = async () => {
         try {
