@@ -129,6 +129,7 @@ const perfectionist = {
 const sonarjs = {
     name: 'ui-kit/sonarjs',
     rules: {
+        'sonarjs/cognitive-complexity': ['error', 10],
         // `@typescript-eslint/no-deprecated` reports these.
         'sonarjs/deprecation': 'off',
         'sonarjs/function-return-type': 'off',
