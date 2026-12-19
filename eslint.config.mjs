@@ -22,7 +22,6 @@ const ignores = {
         '**/node_modules',
         '**/out',
         '**/vite.config.mjs.timestamp-*.mjs',
-        'apps/docs/public/mockServiceWorker.js',
     ],
 }
 

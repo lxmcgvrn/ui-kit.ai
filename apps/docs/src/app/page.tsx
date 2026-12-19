@@ -185,8 +185,8 @@ function HomepageCard({
                 )}
             >
                 <Icon
-                    absoluteStrokeWidth
                     className='size-8 [&>*]:stroke-[1.5] text-accent'
+                    nonScalingStroke
                 />
             </div>
             <Heading

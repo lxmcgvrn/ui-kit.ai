@@ -27,8 +27,8 @@
         "fix:prettier": "prettier . --write"
     },
     "dependencies": {
-        "lucide-react": "0.487.0",
-        "msw": "2.8.2",
+        "lucide-react": "1.91.0",
+        "msw": "3.0.10",
         "react": "catalog:",
         "zod": "4.6.7"
     },
