@@ -22,19 +22,6 @@ export function Card(props: CardProps) {
 }
 Card.displayName = 'Card'
 
-const cardHeaderStyles = tv({
-    base: 'flex items-center justify-between gap-4 px-4',
-    defaultVariants: {
-        variant: 'default',
-    },
-    variants: {
-        variant: {
-            bordered: 'border-default min-h-12 border-b py-2',
-            default: 'my-4',
-        },
-    },
-})
-
 export interface CardHeaderProps extends HTMLProps<HTMLElement> {
     /**
      * The header's style. `bordered` is more compact, with a line below it.
@@ -56,6 +43,19 @@ export function CardHeader({ className, variant, ...props }: CardHeaderProps) {
     )
 }
 CardHeader.displayName = 'CardHeader'
+
+const cardHeaderStyles = tv({
+    base: 'flex items-center justify-between gap-4 px-4',
+    defaultVariants: {
+        variant: 'default',
+    },
+    variants: {
+        variant: {
+            bordered: 'border-default min-h-12 border-b py-2',
+            default: 'my-4',
+        },
+    },
+})
 
 export interface CardTitleProps extends Omit<HeadingProps, 'level' | 'slot'> {}
 

@@ -190,7 +190,8 @@ const SHARED_PROPS = {
 
 /** @type {import('eslint').Linter.Config} */
 const modules = {
-    files: ['tooling/eslint-rules/src/*.mjs'],
+    files: ['packages/components/src/components/*/*.tsx', 'tooling/eslint-rules/src/*.mjs'],
+    ignores: ['**/*.test.*'],
     name: 'ui-kit/modules',
     plugins: { 'ui-kit': { rules: { 'module-order': moduleOrder } } },
     rules: {

@@ -15,6 +15,23 @@ import {
 } from 'react-aria-components'
 import { twMerge } from 'tailwind-variants'
 
+export interface BreadcrumbsProps<T extends object> extends RACBreadcrumbsProps<T> {}
+
+/**
+ * {@linkcode Breadcrumbs} show where the current page sits in an application, as a trail of links leading to it.
+ *
+ * @see https://react-aria.adobe.com/Breadcrumbs
+ */
+export function Breadcrumbs<T extends object>(props: BreadcrumbsProps<T>) {
+    return (
+        <AriaBreadcrumbs
+            {...props}
+            className={twMerge('flex gap-2', props.className)}
+        />
+    )
+}
+Breadcrumbs.displayName = 'Breadcrumbs'
+
 // Its children are the link's, and its style goes to both the item and the link.
 export interface BreadcrumbProps
     extends
@@ -52,20 +69,3 @@ export function Breadcrumb({ className, style, ...props }: BreadcrumbProps) {
     )
 }
 Breadcrumb.displayName = 'Breadcrumb'
-
-export interface BreadcrumbsProps<T extends object> extends RACBreadcrumbsProps<T> {}
-
-/**
- * {@linkcode Breadcrumbs} show where the current page sits in an application, as a trail of links leading to it.
- *
- * @see https://react-aria.adobe.com/Breadcrumbs
- */
-export function Breadcrumbs<T extends object>(props: BreadcrumbsProps<T>) {
-    return (
-        <AriaBreadcrumbs
-            {...props}
-            className={twMerge('flex gap-2', props.className)}
-        />
-    )
-}
-Breadcrumbs.displayName = 'Breadcrumbs'

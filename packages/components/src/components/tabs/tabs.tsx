@@ -40,18 +40,6 @@ export function Tabs(props: TabsProps) {
 }
 Tabs.displayName = 'Tabs'
 
-const tabListStyles = tv({
-    base: 'relative flex max-w-full scrollbar-none',
-    variants: {
-        orientation: {
-            // prettier-ignore
-            horizontal:
-                "after:border-default flex-row after:grow after:border-b after:content-['']",
-            vertical: 'flex-col items-start',
-        },
-    },
-})
-
 export interface TabListProps<T extends object> extends RACTabListProps<T> {}
 
 /**
@@ -72,6 +60,38 @@ export function TabList<T extends object>(props: TabListProps<T>) {
     )
 }
 TabList.displayName = 'TabList'
+
+const tabListStyles = tv({
+    base: 'relative flex max-w-full scrollbar-none',
+    variants: {
+        orientation: {
+            // prettier-ignore
+            horizontal:
+                "after:border-default flex-row after:grow after:border-b after:content-['']",
+            vertical: 'flex-col items-start',
+        },
+    },
+})
+
+export interface TabProps extends RACTabProps {}
+
+/**
+ * {@linkcode Tab} is the title of one tab, in a {@linkcode TabList}.
+ */
+export function Tab(props: TabProps) {
+    return (
+        <RACTab
+            {...props}
+            className={composeRenderProps(props.className, (className, renderProps) =>
+                tabStyles({
+                    ...renderProps,
+                    className,
+                })
+            )}
+        />
+    )
+}
+Tab.displayName = 'Tab'
 
 const tabStyles = tv({
     base: [
@@ -100,26 +120,6 @@ const tabStyles = tv({
         'group-orientation-vertical/tabs:border-default',
     ],
 })
-
-export interface TabProps extends RACTabProps {}
-
-/**
- * {@linkcode Tab} is the title of one tab, in a {@linkcode TabList}.
- */
-export function Tab(props: TabProps) {
-    return (
-        <RACTab
-            {...props}
-            className={composeRenderProps(props.className, (className, renderProps) =>
-                tabStyles({
-                    ...renderProps,
-                    className,
-                })
-            )}
-        />
-    )
-}
-Tab.displayName = 'Tab'
 
 export interface TabPanelProps extends RACTabPanelProps {}
 

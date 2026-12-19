@@ -15,85 +15,6 @@ import { Label } from '../label/label'
 // A union, as only a checkbox with a label can place its text.
 export type CheckboxProps = LabelledCheckboxProps | UnlabelledCheckboxProps
 
-export interface LabelledCheckboxProps extends Omit<AriaCheckboxProps, 'children'> {
-    /**
-     * More detail, shown below the label.
-     */
-    description?: string
-    /**
-     * The text shown next to the checkbox.
-     */
-    label: string
-    /**
-     * Which side of the checkbox the label is on.
-     */
-    textPosition?: 'left' | 'right'
-}
-
-export interface UnlabelledCheckboxProps extends Omit<AriaCheckboxProps, 'children'> {
-    /**
-     * More detail, shown below the label.
-     */
-    description?: never
-    /**
-     * The text shown next to the checkbox.
-     */
-    label?: never
-    /**
-     * Which side of the checkbox the label is on.
-     */
-    textPosition?: never
-}
-
-const checkboxContainerStyles = tv({
-    base: [
-        'flex gap-3',
-        'items-center',
-        '-mx-1 px-1',
-        'rounded-sm transition',
-        'group',
-        'in-[[role=group]]:mb-1',
-        'in-[[role=group]]:last-of-type:mb-2',
-        'hover:cursor-pointer disabled:cursor-not-allowed',
-        'invalid:error',
-    ],
-})
-
-const boxStyles = tv({
-    base: [
-        'bg-base',
-        'border-field border',
-        'size-4',
-        'transition-colors',
-        'flex shrink-0 items-center justify-center',
-        'rounded-sm',
-        // disabled
-        'group-disabled:opacity-50',
-        // hover
-        'group-hover:bg-tint',
-        'group-hover:border-field-hover',
-        // selected
-        'group-selected:bg-primary',
-        'group-selected:group-hover:bg-primary',
-        // indeterminate
-        'group-indeterminate:bg-primary',
-        'group-indeterminate:group-hover:bg-primary',
-    ],
-})
-
-const iconStyles = tv({
-    base: [
-        'size-3',
-        'transition-colors',
-        'stroke-transparent',
-        // hover
-        'group-hover:stroke-(--theme-default-text-lo-contrast)',
-        'group-hover/row:stroke-(--theme-default-text-lo-contrast)',
-        'group-selected:stroke-(--theme-default-text-accent)',
-        'group-indeterminate:stroke-(--theme-default-text-accent)',
-    ],
-})
-
 /**
  * {@linkcode Checkbox} lets a user turn a single option on or off, on its own or as one of a {@linkcode CheckboxGroup}.
  *
@@ -147,6 +68,50 @@ export function Checkbox({ description, label, textPosition = 'right', ...props 
 }
 Checkbox.displayName = 'Checkbox'
 
+export interface LabelledCheckboxProps extends Omit<AriaCheckboxProps, 'children'> {
+    /**
+     * More detail, shown below the label.
+     */
+    description?: string
+    /**
+     * The text shown next to the checkbox.
+     */
+    label: string
+    /**
+     * Which side of the checkbox the label is on.
+     */
+    textPosition?: 'left' | 'right'
+}
+
+export interface UnlabelledCheckboxProps extends Omit<AriaCheckboxProps, 'children'> {
+    /**
+     * More detail, shown below the label.
+     */
+    description?: never
+    /**
+     * The text shown next to the checkbox.
+     */
+    label?: never
+    /**
+     * Which side of the checkbox the label is on.
+     */
+    textPosition?: never
+}
+
+const checkboxContainerStyles = tv({
+    base: [
+        'flex gap-3',
+        'items-center',
+        '-mx-1 px-1',
+        'rounded-sm transition',
+        'group',
+        'in-[[role=group]]:mb-1',
+        'in-[[role=group]]:last-of-type:mb-2',
+        'hover:cursor-pointer disabled:cursor-not-allowed',
+        'invalid:error',
+    ],
+})
+
 function CheckboxLabel({ description, label }: { description?: string; label: string }) {
     return (
         <div>
@@ -158,3 +123,38 @@ function CheckboxLabel({ description, label }: { description?: string; label: st
     )
 }
 CheckboxLabel.displayName = 'CheckboxLabel'
+
+const boxStyles = tv({
+    base: [
+        'bg-base',
+        'border-field border',
+        'size-4',
+        'transition-colors',
+        'flex shrink-0 items-center justify-center',
+        'rounded-sm',
+        // disabled
+        'group-disabled:opacity-50',
+        // hover
+        'group-hover:bg-tint',
+        'group-hover:border-field-hover',
+        // selected
+        'group-selected:bg-primary',
+        'group-selected:group-hover:bg-primary',
+        // indeterminate
+        'group-indeterminate:bg-primary',
+        'group-indeterminate:group-hover:bg-primary',
+    ],
+})
+
+const iconStyles = tv({
+    base: [
+        'size-3',
+        'transition-colors',
+        'stroke-transparent',
+        // hover
+        'group-hover:stroke-(--theme-default-text-lo-contrast)',
+        'group-hover/row:stroke-(--theme-default-text-lo-contrast)',
+        'group-selected:stroke-(--theme-default-text-accent)',
+        'group-indeterminate:stroke-(--theme-default-text-accent)',
+    ],
+})

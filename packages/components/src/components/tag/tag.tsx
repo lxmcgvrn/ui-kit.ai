@@ -7,41 +7,12 @@ import type { Intent } from '../../types/intent'
 import { renderSlot, Slot, type SlotNode } from '../../types/slotted-node'
 import { tagVariants } from './tag-variants'
 
-export interface TagCommonProps {
-    /**
-     * The [intent](https://ui-kit.ai/docs/getting-started/theme#intent-api) to express, which restyles the element in its semantic color.
-     */
-    intent?: Intent
-    /**
-     * Whether the tag has a dashed border.
-     */
-    isDashed?: boolean
-    /**
-     * A decorative element, such as an icon, before the content, with less padding on that side.
-     */
-    slotLeft?: SlotNode
-    /**
-     * A decorative element, such as an icon, after the content, with less padding on that side.
-     */
-    slotRight?: SlotNode
-
-    /**
-     * The tag's visual style.
-     */
-    variant?: TagVariant
-}
-
 export interface TagProps extends HTMLProps<HTMLDivElement>, TagCommonProps {
     /**
      * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
      */
     ref?: ForwardedRef<HTMLDivElement>
 }
-
-/**
- * A tag's visual style.
- */
-export type TagVariant = 'default' | 'solid'
 
 /**
  * {@linkcode Tag} is a short piece of information, such as a status or a category, and is often one of a group.
@@ -82,3 +53,32 @@ export function Tag({
     )
 }
 Tag.displayName = 'Tag'
+
+export interface TagCommonProps {
+    /**
+     * The [intent](https://ui-kit.ai/docs/getting-started/theme#intent-api) to express, which restyles the element in its semantic color.
+     */
+    intent?: Intent
+    /**
+     * Whether the tag has a dashed border.
+     */
+    isDashed?: boolean
+    /**
+     * A decorative element, such as an icon, before the content, with less padding on that side.
+     */
+    slotLeft?: SlotNode
+    /**
+     * A decorative element, such as an icon, after the content, with less padding on that side.
+     */
+    slotRight?: SlotNode
+
+    /**
+     * The tag's visual style.
+     */
+    variant?: TagVariant
+}
+
+/**
+ * A tag's visual style.
+ */
+export type TagVariant = 'default' | 'solid'
