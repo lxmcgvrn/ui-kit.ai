@@ -11,15 +11,15 @@ import { LucideSearchX } from "lucide-react";
 <EmptyState
   actions={[
     <Button key="secondary" variant="secondary">
-      Secondary
+      Learn more
     </Button>,
     <Button key="primary" variant="primary">
-      Primary
+      Create invoice
     </Button>,
   ]}
-  body="This is the body"
+  body="They appear here once you send one."
   icon={<LucideSearchX />}
-  title="This is the title"
+  title="No invoices yet"
 />
 ```
 

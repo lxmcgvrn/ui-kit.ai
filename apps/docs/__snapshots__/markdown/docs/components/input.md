@@ -7,7 +7,7 @@
 ```tsx
 import { Input } from "@ui-kit.ai/components";
 
-<Input placeholder="This is a placeholder" />
+<Input placeholder="Enter your name" />
 ```
 
 ## Examples
@@ -17,7 +17,7 @@ import { Input } from "@ui-kit.ai/components";
 ```tsx
 import { Input } from "@ui-kit.ai/components";
 
-<Input isBorderless placeholder="This is a placeholder" />
+<Input isBorderless placeholder="Enter your name" />
 ```
 
 ### Disabled
@@ -25,7 +25,7 @@ import { Input } from "@ui-kit.ai/components";
 ```tsx
 import { Input } from "@ui-kit.ai/components";
 
-<Input disabled placeholder="This is a placeholder" />
+<Input disabled placeholder="Enter your name" />
 ```
 
 ### With Icon
@@ -34,7 +34,7 @@ import { Input } from "@ui-kit.ai/components";
 import { Input } from "@ui-kit.ai/components";
 import { LucideSearch } from "lucide-react";
 
-<Input icon={<LucideSearch />} placeholder="This is a placeholder" />
+<Input icon={<LucideSearch />} placeholder="Search" />
 ```
 
 ### Invalid
@@ -42,7 +42,7 @@ import { LucideSearch } from "lucide-react";
 ```tsx
 import { Input } from "@ui-kit.ai/components";
 
-<Input aria-invalid placeholder="This is a placeholder" />
+<Input aria-invalid placeholder="Enter your name" />
 ```
 
 ## Props

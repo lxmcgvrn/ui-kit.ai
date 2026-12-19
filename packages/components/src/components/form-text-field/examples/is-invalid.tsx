@@ -17,7 +17,7 @@ export default function FormTextFieldIsInvalid() {
                 isInvalid
                 name='email'
             >
-                <Label>This is a label for a field</Label>
+                <Label>Email</Label>
                 <FieldGroup>
                     <Input
                         icon={<LucideAtSign />}

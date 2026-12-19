@@ -4,7 +4,7 @@ export default function CheckboxIsInvalid() {
     return (
         <Checkbox
             isInvalid
-            label='This is the label'
+            label='Remember me'
         />
     )
 }

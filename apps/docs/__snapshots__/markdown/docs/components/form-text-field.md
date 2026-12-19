@@ -10,7 +10,7 @@ import { LucideAtSign } from "lucide-react";
 
 <Form onSubmit={() => {}}>
   <FormTextField name="email">
-    <Label>This is a label for a field</Label>
+    <Label>Email</Label>
     <FieldGroup>
       <Input
         icon={<LucideAtSign />}
@@ -33,7 +33,7 @@ import { LucideAtSign } from "lucide-react";
 
 <Form onSubmit={() => {}}>
   <FormTextField isInvalid name="email">
-    <Label>This is a label for a field</Label>
+    <Label>Email</Label>
     <FieldGroup>
       <Input
         icon={<LucideAtSign />}

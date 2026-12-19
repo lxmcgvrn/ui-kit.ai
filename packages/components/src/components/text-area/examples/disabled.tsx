@@ -4,7 +4,7 @@ export default function TextAreaDisabled() {
     return (
         <TextArea
             disabled
-            placeholder='This is a placeholder'
+            placeholder='Add a comment'
         />
     )
 }

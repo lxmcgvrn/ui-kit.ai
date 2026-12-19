@@ -9,14 +9,14 @@
 import { Description, FieldGroup, Input, Label, TextField, TextFieldClearButton, TextFieldCopyButton, TextFieldVisibilityButton } from "@ui-kit.ai/components";
 
 <TextField>
-  <Label>This is a label for a field</Label>
+  <Label>API key</Label>
   <FieldGroup>
-    <Input isBorderless placeholder="This is a placeholder" />
+    <Input isBorderless placeholder="Paste your key" />
     <TextFieldClearButton />
     <TextFieldVisibilityButton />
     <TextFieldCopyButton />
   </FieldGroup>
-  <Description>This is a description for a field</Description>
+  <Description>You can find it in your account settings.</Description>
 </TextField>
 ```
 
@@ -28,14 +28,14 @@ import { Description, FieldGroup, Input, Label, TextField, TextFieldClearButton,
 import { Description, FieldGroup, Input, Label, TextField, TextFieldClearButton, TextFieldCopyButton, TextFieldVisibilityButton } from "@ui-kit.ai/components";
 
 <TextField isDisabled>
-  <Label>This is a label for a field</Label>
+  <Label>API key</Label>
   <FieldGroup>
-    <Input isBorderless placeholder="This is a placeholder" />
+    <Input isBorderless placeholder="Paste your key" />
     <TextFieldClearButton />
     <TextFieldVisibilityButton />
     <TextFieldCopyButton />
   </FieldGroup>
-  <Description>This is a description for a field</Description>
+  <Description>You can find it in your account settings.</Description>
 </TextField>
 ```
 
@@ -45,14 +45,14 @@ import { Description, FieldGroup, Input, Label, TextField, TextFieldClearButton,
 import { Description, FieldGroup, Input, Label, TextField, TextFieldClearButton, TextFieldCopyButton, TextFieldVisibilityButton } from "@ui-kit.ai/components";
 
 <TextField isInvalid>
-  <Label>This is a label for a field</Label>
+  <Label>API key</Label>
   <FieldGroup>
-    <Input isBorderless placeholder="This is a placeholder" />
+    <Input isBorderless placeholder="Paste your key" />
     <TextFieldClearButton />
     <TextFieldVisibilityButton />
     <TextFieldCopyButton />
   </FieldGroup>
-  <Description>This is a description for a field</Description>
+  <Description>You can find it in your account settings.</Description>
 </TextField>
 ```
 
@@ -62,14 +62,14 @@ import { Description, FieldGroup, Input, Label, TextField, TextFieldClearButton,
 import { Description, FieldGroup, Input, Label, TextField, TextFieldClearButton, TextFieldCopyButton, TextFieldVisibilityButton } from "@ui-kit.ai/components";
 
 <TextField isReadOnly>
-  <Label>This is a label for a field</Label>
+  <Label>API key</Label>
   <FieldGroup>
-    <Input isBorderless placeholder="This is a placeholder" />
+    <Input isBorderless placeholder="Paste your key" />
     <TextFieldClearButton />
     <TextFieldVisibilityButton />
     <TextFieldCopyButton />
   </FieldGroup>
-  <Description>This is a description for a field</Description>
+  <Description>You can find it in your account settings.</Description>
 </TextField>
 ```
 

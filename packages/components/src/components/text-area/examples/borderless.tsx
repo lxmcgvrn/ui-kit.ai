@@ -4,7 +4,7 @@ export default function TextAreaBorderless() {
     return (
         <TextArea
             isBorderless
-            placeholder='This is a placeholder'
+            placeholder='Add a comment'
         />
     )
 }

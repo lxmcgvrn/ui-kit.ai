@@ -5,7 +5,7 @@ export default function InputIcon() {
     return (
         <Input
             icon={<LucideSearch />}
-            placeholder='This is a placeholder'
+            placeholder='Search'
         />
     )
 }

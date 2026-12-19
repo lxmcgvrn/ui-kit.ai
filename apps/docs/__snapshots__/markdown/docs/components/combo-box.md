@@ -17,7 +17,7 @@ import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen, LucideSearch
     { icon: <LucideLeafyGreen />, id: "spinach", textValue: "Spinach" },
   ]}
 >
-  <Label>This is a label for a field</Label>
+  <Label>Favorite food</Label>
   <ComboBoxFieldGroup>
     <ComboBoxInput
       icon={<LucideSearch />}
@@ -27,7 +27,7 @@ import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen, LucideSearch
     <ComboBoxClearButton />
     <ComboBoxButton />
   </ComboBoxFieldGroup>
-  <Description>This is a description for a field</Description>
+  <Description>We use it to suggest recipes.</Description>
 </ComboBox>
 ```
 

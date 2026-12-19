@@ -4,7 +4,7 @@ export default function InputInvalid() {
     return (
         <Input
             aria-invalid
-            placeholder='This is a placeholder'
+            placeholder='Enter your name'
         />
     )
 }

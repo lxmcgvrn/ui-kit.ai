@@ -3,18 +3,18 @@ import { Checkbox, CheckboxGroup, Description, Label } from '@ui-kit.ai/componen
 export default function CheckboxGroupIsDisabled() {
     return (
         <CheckboxGroup isDisabled>
-            <Label>This is a label for a field</Label>
+            <Label>Email me about</Label>
             <Checkbox
-                description='Optional description'
-                label='Item A'
-                value='item-a'
+                description='Once a month'
+                label='New features'
+                value='features'
             />
             <Checkbox
-                description='Optional description'
-                label='Item B'
-                value='item-b'
+                description='As soon as something happens'
+                label='Security'
+                value='security'
             />
-            <Description>This is a description for a field</Description>
+            <Description>You can change this at any time.</Description>
         </CheckboxGroup>
     )
 }
