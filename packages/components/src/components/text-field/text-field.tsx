@@ -4,7 +4,7 @@ import type { ComponentProps, ComponentPropsWithoutRef, ForwardedRef } from 'rea
 import type { TextFieldProps as AriaTextFieldProps } from 'react-aria-components'
 
 import { ClipboardIcon, EyeIcon, EyeOffIcon, XIcon } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import {
     TextField as AriaTextField,
     ButtonContext as FieldButtonContext,
@@ -29,30 +29,33 @@ export interface TextFieldProps extends AriaTextFieldProps {
  * @see https://react-aria.adobe.com/TextField
  */
 export function TextField({ children = <Input />, ref, ...props }: TextFieldProps) {
-    const [value, setValue] = useState<AriaTextFieldProps['value']>(
-        props.value ?? props.defaultValue ?? ''
+    const { onChange } = props
+    const [ownValue, setOwnValue] = useState(props.defaultValue ?? '')
+    const value = props.value ?? ownValue
+
+    // React Aria keeps its value to itself, and the clear and copy buttons need it.
+    const setValue = useCallback(
+        (newValue: string) => {
+            setOwnValue(newValue)
+            onChange?.(newValue)
+        },
+        [onChange]
     )
 
     const [type, setType] = useState<AriaTextFieldProps['type']>(props.type)
 
     const clearValue = useCallback(() => {
         setValue('')
-    }, [])
+    }, [setValue])
 
     const toggleVisibility = useCallback(() => {
         setType((c) => (c === 'password' ? 'text' : 'password'))
     }, [])
 
     const copyValue = useCallback(() => {
-        if (value == null) return
-
         return navigator.clipboard.writeText(value)
         // .then(() => toast.success(i18n.copied_to_clipboard)) // ToDo: Add toast
     }, [value])
-
-    useEffect(() => {
-        setValue(props.value ?? props.defaultValue ?? '')
-    }, [props.value, props.defaultValue])
 
     const buttonContext: Record<
         'slots',
@@ -61,11 +64,10 @@ export function TextField({ children = <Input />, ref, ...props }: TextFieldProp
         return {
             slots: {
                 clear: {
-                    isDisabled: value == null || props.isDisabled === true || props.isReadOnly,
+                    isDisabled: props.isDisabled === true || props.isReadOnly,
                     onPress: clearValue,
                 },
                 copy: {
-                    isDisabled: value == null,
                     onPress: copyValue,
                 },
                 visibility: {
@@ -74,7 +76,7 @@ export function TextField({ children = <Input />, ref, ...props }: TextFieldProp
                 },
             },
         }
-    }, [value, props.isDisabled, props.isReadOnly, clearValue, copyValue, toggleVisibility, type])
+    }, [props.isDisabled, props.isReadOnly, clearValue, copyValue, toggleVisibility, type])
 
     return (
         <FieldButtonContext.Provider value={buttonContext}>
@@ -88,10 +90,7 @@ export function TextField({ children = <Input />, ref, ...props }: TextFieldProp
                             : props.className
                     )
                 }
-                onChange={(v) => {
-                    setValue(v)
-                    props.onChange?.(v)
-                }}
+                onChange={setValue}
                 ref={ref}
                 type={type}
                 value={value}
@@ -114,6 +113,7 @@ export function TextFieldClearButton(props: TextFieldClearButtonProps) {
     return (
         <TooltipTrigger delay={0}>
             <FieldButton
+                aria-label='Clear'
                 {...props}
                 className={(renderProps) =>
                     twMerge(
@@ -144,6 +144,7 @@ export function TextFieldCopyButton(props: TextFieldCopyButtonProps) {
     return (
         <TooltipTrigger delay={0}>
             <FieldButton
+                aria-label='Copy to clipboard'
                 {...props}
                 slot='copy'
             >
@@ -163,17 +164,20 @@ export interface TextFieldVisibilityButtonProps extends ComponentProps<typeof Fi
  */
 export function TextFieldVisibilityButton(props: TextFieldVisibilityButtonProps) {
     const context = useSlottedContext(FieldButtonContext, 'visibility')
+    const isHidden = context?.value === 'hidden'
+    const label = isHidden ? 'Show' : 'Hide'
 
     return (
         <TooltipTrigger delay={0}>
             <FieldButton
+                aria-label={label}
                 {...props}
                 slot='visibility'
             >
-                {context?.value === 'hidden' ? <EyeOffIcon /> : <EyeIcon />}
+                {isHidden ? <EyeOffIcon /> : <EyeIcon />}
             </FieldButton>
 
-            <Tooltip placement='top'>{context?.value === 'hidden' ? 'Show' : 'Hide'}</Tooltip>
+            <Tooltip placement='top'>{label}</Tooltip>
         </TooltipTrigger>
     )
 }

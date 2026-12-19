@@ -1,21 +1,17 @@
-// @ts-expect-error - no .dts
-import { FlatCompat } from '@eslint/eslintrc'
 import jsPlugin from '@eslint/js'
-// @ts-expect-error - no .dts
 import eslintConfigPrettier from 'eslint-config-prettier'
 import jsdocPlugin from 'eslint-plugin-jsdoc'
 import perfectionistPlugin from 'eslint-plugin-perfectionist'
 import react from 'eslint-plugin-react'
-import sonarjsPlugin from 'eslint-plugin-sonarjs'
+import reactHooksPlugin from 'eslint-plugin-react-hooks'
+import { configs as sonarjsConfigs } from 'eslint-plugin-sonarjs'
+import { defineConfig } from 'eslint/config'
 import globals from 'globals'
-
-const compat = new FlatCompat({
-    baseDirectory: import.meta.dirname,
-})
+import tseslint from 'typescript-eslint'
 
 const SOURCE_FILES = ['**/*.{ts,tsx,js,jsx,mjs,cjs}']
 
-/** @type {import('eslint').Linter.FlatConfig} */
+/** @type {import('eslint').Linter.Config} */
 const ignores = {
     ignores: [
         '**/.next',
@@ -30,16 +26,17 @@ const ignores = {
     ],
 }
 
-/** @type {import('eslint').Linter.FlatConfig[]} */
+/** @type {import('eslint').Linter.Config[]} */
 const presets = [
     jsPlugin.configs.recommended,
-    sonarjsPlugin.configs.recommended,
+    sonarjsConfigs.recommended,
     perfectionistPlugin.configs['recommended-natural'],
-    ...compat.extends('plugin:@typescript-eslint/recommended', 'plugin:react-hooks/recommended'),
+    ...tseslint.configs.recommended,
+    reactHooksPlugin.configs.flat.recommended,
     eslintConfigPrettier,
 ]
 
-/** @type {import('eslint').Linter.FlatConfig} */
+/** @type {import('eslint').Linter.Config} */
 const language = {
     languageOptions: {
         globals: {
@@ -55,13 +52,19 @@ const language = {
             tsconfigRootDir: import.meta.dirname,
         },
     },
+    linterOptions: {
+        reportUnusedDisableDirectives: 'error',
+    },
     name: 'ui-kit/language',
     plugins: {
         react,
     },
+    settings: {
+        react: { version: '19' },
+    },
 }
 
-/** @type {import('eslint').Linter.FlatConfig} */
+/** @type {import('eslint').Linter.Config} */
 const typescript = {
     files: SOURCE_FILES,
     name: 'ui-kit/typescript',
@@ -96,7 +99,7 @@ const typescript = {
     },
 }
 
-/** @type {import('eslint').Linter.FlatConfig} */
+/** @type {import('eslint').Linter.Config} */
 const javascript = {
     files: SOURCE_FILES,
     name: 'ui-kit/javascript',
@@ -108,7 +111,7 @@ const javascript = {
     },
 }
 
-/** @type {import('eslint').Linter.FlatConfig} */
+/** @type {import('eslint').Linter.Config} */
 const perfectionist = {
     files: SOURCE_FILES,
     name: 'ui-kit/perfectionist',
@@ -122,16 +125,23 @@ const perfectionist = {
     },
 }
 
-/** @type {import('eslint').Linter.FlatConfig} */
-const tests = {
-    files: ['**/src/test/**/*.tsx', '**/*.test.{ts,tsx}'],
-    name: 'ui-kit/tests',
+/** @type {import('eslint').Linter.Config} */
+const sonarjs = {
+    name: 'ui-kit/sonarjs',
     rules: {
-        'sonarjs/no-duplicate-string': 'off',
+        'sonarjs/cognitive-complexity': ['error', 10],
+        // `@typescript-eslint/no-deprecated` reports these.
+        'sonarjs/deprecation': 'off',
+        'sonarjs/function-return-type': 'off',
+        // The default order is the same in every locale.
+        'sonarjs/no-alphabetical-sort': 'off',
+        'sonarjs/no-os-command-from-path': 'off',
+        'sonarjs/prefer-read-only-props': 'off',
+        'sonarjs/todo-tag': 'off',
     },
 }
 
-/** @type {import('eslint').Linter.FlatConfig} */
+/** @type {import('eslint').Linter.Config} */
 const components = {
     files: ['packages/components/**'],
     name: 'ui-kit/components',
@@ -168,7 +178,7 @@ const SHARED_PROPS = {
         'A decorative element, such as an icon, after the content, with less padding on that side.',
 }
 
-/** @type {import('eslint').Linter.FlatConfig} */
+/** @type {import('eslint').Linter.Config} */
 const jsdoc = {
     files: ['packages/components/src/**'],
     ignores: ['**/examples/**', '**/*.test.*'],
@@ -205,7 +215,7 @@ const jsdoc = {
     },
 }
 
-/** @type {import('eslint').Linter.FlatConfig} */
+/** @type {import('eslint').Linter.Config} */
 const examples = {
     files: ['packages/components/src/components/*/examples/**'],
     name: 'ui-kit/examples',
@@ -225,15 +235,15 @@ const examples = {
     },
 }
 
-export default [
+export default defineConfig([
     ignores,
     ...presets,
     language,
     typescript,
     javascript,
     perfectionist,
-    tests,
+    sonarjs,
     components,
     jsdoc,
     examples,
-]
+])

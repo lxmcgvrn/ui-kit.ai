@@ -1,211 +1,227 @@
-import { act } from 'react'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { renderHook } from 'vitest-browser-react'
+import { afterEach, expect, test, vi } from 'vitest'
+import { render, renderHook } from 'vitest-browser-react'
+import { userEvent } from 'vitest/browser'
 
+import { Autocomplete } from '../components/autocomplete/autocomplete'
+import { Menu } from '../components/menu/menu'
+import { SearchField } from '../components/search-field/search-field'
 import { useKbd } from './use-kbd'
 
-describe('useKbd', () => {
-    const mockKeyDown = async (
-        key: string,
-        options: Partial<KeyboardEvent> = {}
-    ): Promise<KeyboardEvent> => {
-        return act(() => {
-            const event = new KeyboardEvent('keydown', {
-                bubbles: true,
-                cancelable: true,
-                key,
-                ...options,
-            })
-            document.dispatchEvent(event)
-            return event
-        })
-    }
+const callback = vi.fn()
 
-    beforeEach(() => {
-        vi.useFakeTimers()
-    })
+afterEach(() => {
+    callback.mockClear()
+    vi.restoreAllMocks()
+})
 
-    afterEach(() => {
-        vi.restoreAllMocks()
-    })
+test.each([
+    ['a key', 'b', 'b'],
+    ['a key, whatever its case', 'b', 'B'],
+    ['a key that needs Shift', '?', '{Shift>}?{/Shift}'],
+    ['a modifier and a key', 'Control+B', '{Control>}b{/Control}'],
+    ['several modifiers and a key', 'Control+Shift+B', '{Control>}{Shift>}b{/Shift}{/Control}'],
+    ['Command, as Meta', 'Command+B', '{Meta>}b{/Meta}'],
+    ['a sequence', 'ArrowUp ArrowUp ArrowDown', '{ArrowUp}{ArrowUp}{ArrowDown}'],
+    ['a sequence with modifiers', 'Control+B Control+I', '{Control>}bi{/Control}'],
+    ['the space bar', 'Control+Space', '{Control>}[Space]{/Control}'],
+    ['a sequence, after a false start', 'g i', 'ggi'],
+    [
+        'a sequence, after too many of its first key',
+        'ArrowUp ArrowUp ArrowDown',
+        '{ArrowUp}{ArrowUp}{ArrowUp}{ArrowDown}',
+    ],
+])('calls back for %s', async (_, shortcut, keys) => {
+    await renderHook(() => useKbd([[shortcut, callback]]))
 
-    it('should handle a simple key press', async () => {
-        const handleW = vi.fn()
-        await renderHook(() => useKbd([['w', handleW]]))
+    await userEvent.keyboard(keys)
 
-        await mockKeyDown('w')
-        expect(handleW).toHaveBeenCalledTimes(1)
+    expect(callback).toHaveBeenCalledOnce()
+})
 
-        // Different key should not trigger the handler
-        await mockKeyDown('x')
-        expect(handleW).toHaveBeenCalledTimes(1)
-    })
+test.each([
+    ['another key', 'b', 'x'],
+    ['a key with a modifier it does not name', 'b', '{Control>}b{/Control}'],
+    ['a missing modifier', 'Control+Shift+B', '{Control>}b{/Control}'],
+    ['an extra modifier', 'Control+B', '{Control>}{Shift>}b{/Shift}{/Control}'],
+    ['part of a sequence', 'g i', 'g'],
+    ['a sequence with another key in it', 'g i', 'gxi'],
+    ['a sequence with a modifier', 'g i', '{Control>}g{/Control}i'],
+])('does not call back for %s', async (_, shortcut, keys) => {
+    await renderHook(() => useKbd([[shortcut, callback]]))
 
-    it('should handle shortcut with modifier key', async () => {
-        const handler = vi.fn()
-        await renderHook(() => useKbd([['Control+C', handler]]))
+    await userEvent.keyboard(keys)
 
-        // Without modifier should not trigger
-        await mockKeyDown('c')
-        expect(handler).toHaveBeenCalledTimes(0)
+    expect(callback).not.toHaveBeenCalled()
+})
 
-        // With modifier should trigger
-        await mockKeyDown('c', { ctrlKey: true })
-        expect(handler).toHaveBeenCalledTimes(1)
-    })
+test.each([
+    { device: 'Macintosh', ignored: 'Control', modifier: 'Meta' },
+    { device: 'Windows NT', ignored: 'Meta', modifier: 'Control' },
+])('reads `Mod` as $modifier on $device', async ({ device, ignored, modifier }) => {
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(device)
+    await renderHook(() => useKbd([['Mod+B', callback]]))
 
-    it('should handle shortcuts with multiple modifier keys', async () => {
-        const handler = vi.fn()
-        await renderHook(() => useKbd([['Command+Shift+X', handler]]))
+    await userEvent.keyboard(`{${ignored}>}b{/${ignored}}`)
+    expect(callback).not.toHaveBeenCalled()
 
-        // With incomplete modifiers should not trigger
-        await mockKeyDown('x', { metaKey: true })
-        expect(handler).toHaveBeenCalledTimes(0)
+    await userEvent.keyboard(`{${modifier}>}b{/${modifier}}`)
+    expect(callback).toHaveBeenCalledOnce()
+})
 
-        // With all modifiers should trigger
-        await mockKeyDown('x', { metaKey: true, shiftKey: true })
-        expect(handler).toHaveBeenCalledTimes(1)
-    })
+test('throws for a modifier it does not know', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
 
-    it('should handle a sequence of keys', async () => {
-        const handler = vi.fn()
-        const shortcut = 'ArrowUp+ArrowUp+ArrowDown'
+    await expect(renderHook(() => useKbd([['Ctrl+B', callback]]))).rejects.toThrow('"Ctrl"')
+})
 
-        await renderHook(() => useKbd([[shortcut, handler]]))
+test('ignores the `keydown` without a key that autofill sends', async () => {
+    const onError = vi.fn((event: ErrorEvent) => event.preventDefault())
+    window.addEventListener('error', onError, { once: true })
+    await renderHook(() => useKbd([['b', callback]]))
 
-        // Partial sequence should not trigger
-        await mockKeyDown('ArrowUp')
-        await vi.runAllTimersAsync()
+    document.dispatchEvent(new Event('keydown'))
 
-        await mockKeyDown('ArrowUp')
-        await vi.runAllTimersAsync()
+    expect(onError).not.toHaveBeenCalled()
+    window.removeEventListener('error', onError)
+})
 
-        expect(handler).toHaveBeenCalledTimes(0)
+test('tells apart sequences that start with the same key', async () => {
+    const goHome = vi.fn()
+    const goToInbox = vi.fn()
+    await renderHook(() =>
+        useKbd([
+            ['g h', goHome],
+            ['g i', goToInbox],
+        ])
+    )
 
-        // Complete sequence should trigger
-        await mockKeyDown('ArrowDown')
-        await vi.runAllTimersAsync()
+    await userEvent.keyboard('gi')
 
-        expect(handler).toHaveBeenCalledTimes(1)
-    })
+    expect(goHome).not.toHaveBeenCalled()
+    expect(goToInbox).toHaveBeenCalledOnce()
+})
 
-    it('should reset sequence if wrong key is pressed', async () => {
-        const konamiHandler = vi.fn()
-        const shortcut = 'ArrowUp+ArrowUp+ArrowDown+ArrowDown'
+test('calls back once while a key is held down', async () => {
+    await renderHook(() => useKbd([['b', callback]]))
 
-        await renderHook(() => useKbd([[shortcut, konamiHandler]]))
+    await userEvent.keyboard('{b>3/}')
 
-        // Start sequence
-        await mockKeyDown('ArrowUp')
-        await mockKeyDown('ArrowUp')
+    expect(callback).toHaveBeenCalledOnce()
+})
 
-        // Press wrong key
-        await mockKeyDown('ArrowRight')
+test("prevents the browser's own shortcut", async () => {
+    await renderHook(() => useKbd([['Control+B', callback]]))
+    const event = new KeyboardEvent('keydown', { cancelable: true, ctrlKey: true, key: 'b' })
 
-        // Continue with sequence - should not trigger because sequence was broken
-        await mockKeyDown('ArrowDown')
-        await mockKeyDown('ArrowDown')
+    document.dispatchEvent(event)
 
-        expect(konamiHandler).toHaveBeenCalledTimes(0)
-    })
+    expect(event.defaultPrevented).toBe(true)
+})
 
-    it('should handle case-insensitive shortcuts', async () => {
-        const handler = vi.fn()
-        await renderHook(() => useKbd([['a', handler]]))
+test('calls the latest callback', async () => {
+    const latest = vi.fn()
+    const { rerender } = await renderHook(
+        (props?: { onPress: () => void }) => useKbd([['b', props?.onPress ?? callback]]),
+        { initialProps: { onPress: callback } }
+    )
 
-        await mockKeyDown('A')
-        expect(handler).toHaveBeenCalledTimes(1)
-    })
+    await rerender({ onPress: latest })
+    await userEvent.keyboard('b')
 
-    it('should prevent default and stop propagation', async () => {
-        const handler = vi.fn()
-        await renderHook(() => useKbd([['a', handler]]))
+    expect(callback).not.toHaveBeenCalled()
+    expect(latest).toHaveBeenCalledOnce()
+})
 
-        const event = await mockKeyDown('a')
-        expect(event.defaultPrevented).toBe(true)
-    })
+test('stops once unmounted', async () => {
+    const { unmount } = await renderHook(() => useKbd([['b', callback]]))
 
-    it('should not trigger shortcuts in text inputs by default', async () => {
-        const handler = vi.fn()
-        await renderHook(() => useKbd([['a', handler]]))
+    await unmount()
+    await userEvent.keyboard('b')
 
-        // Create a text input and dispatch keydown event
-        const input = document.createElement('input')
-        input.type = 'text'
-        document.body.appendChild(input)
+    expect(callback).not.toHaveBeenCalled()
+})
 
-        const event = new KeyboardEvent('keydown', {
-            bubbles: true,
-            cancelable: true,
-            key: 'a',
-        })
+test.each([
+    [
+        'a text input',
+        <input
+            data-testid='field'
+            key='text'
+        />,
+    ],
+    [
+        'a search input',
+        <input
+            data-testid='field'
+            key='search'
+            type='search'
+        />,
+    ],
+    [
+        'an email input',
+        <input
+            data-testid='field'
+            key='email'
+            type='email'
+        />,
+    ],
+    [
+        'a text area',
+        <textarea
+            data-testid='field'
+            key='textarea'
+        />,
+    ],
+    [
+        'editable text',
+        <div
+            contentEditable
+            data-testid='field'
+            key='editable'
+            role='textbox'
+        />,
+    ],
+])('ignores what is typed into %s, unless told not to', async (_, field) => {
+    const screen = await render(field)
+    const { rerender } = await renderHook(
+        (props?: { disableTextInputs?: boolean }) => useKbd([['b', callback]], props),
+        { initialProps: {} }
+    )
+    await userEvent.click(screen.getByTestId('field'))
 
-        input.dispatchEvent(event)
-        expect(handler).not.toHaveBeenCalled()
+    await userEvent.keyboard('b')
+    expect(callback).not.toHaveBeenCalled()
 
-        document.body.removeChild(input)
-    })
+    await rerender({ disableTextInputs: false })
+    await userEvent.keyboard('b')
+    expect(callback).toHaveBeenCalledOnce()
+})
 
-    it('should trigger shortcuts in text inputs when disableTextInputs is false', async () => {
-        const handler = vi.fn()
-        await renderHook(() => useKbd([['a', handler]], { disableTextInputs: false }))
+// It sends each key press again, from its menu.
+test('ignores what is typed into an `Autocomplete`', async () => {
+    const screen = await render(
+        <Autocomplete>
+            <SearchField aria-label='Search' />
+            <Menu
+                aria-label='Results'
+                items={[{ id: 'bread', textValue: 'Bread' }]}
+            />
+        </Autocomplete>
+    )
+    await renderHook(() => useKbd([['b', callback]]))
+    await userEvent.click(screen.getByRole('searchbox'))
 
-        // Create a text input and dispatch keydown event
-        const input = document.createElement('input')
-        input.type = 'text'
-        document.body.appendChild(input)
+    await userEvent.keyboard('b')
 
-        const event = new KeyboardEvent('keydown', {
-            bubbles: true,
-            cancelable: true,
-            key: 'a',
-        })
+    expect(callback).not.toHaveBeenCalled()
+})
 
-        input.dispatchEvent(event)
-        expect(handler).toHaveBeenCalled()
+test('calls back from a checkbox', async () => {
+    const screen = await render(<input type='checkbox' />)
+    await renderHook(() => useKbd([['b', callback]]))
+    await userEvent.click(screen.getByRole('checkbox'))
 
-        document.body.removeChild(input)
-    })
+    await userEvent.keyboard('b')
 
-    it('should handle multiple registered shortcuts', async () => {
-        const handler1 = vi.fn()
-        const handler2 = vi.fn()
-        const handler3 = vi.fn()
-
-        await renderHook(() =>
-            useKbd([
-                ['a', handler1],
-                ['Control+b', handler2],
-                ['c+d+e', handler3],
-            ])
-        )
-
-        await mockKeyDown('a')
-        expect(handler1).toHaveBeenCalledTimes(1)
-        expect(handler2).not.toHaveBeenCalled()
-        expect(handler3).not.toHaveBeenCalled()
-
-        await mockKeyDown('b', { ctrlKey: true })
-        expect(handler1).toHaveBeenCalledTimes(1)
-        expect(handler2).toHaveBeenCalledTimes(1)
-        expect(handler3).not.toHaveBeenCalled()
-    })
-
-    it('should not trigger on key repeat events', async () => {
-        const handler = vi.fn()
-        await renderHook(() => useKbd([['a', handler]]))
-
-        await mockKeyDown('a', { repeat: true })
-        expect(handler).not.toHaveBeenCalled()
-    })
-
-    it('should cleanup event listeners on unmount', async () => {
-        const handler = vi.fn()
-        const removeEventListenerSpy = vi.spyOn(document, 'removeEventListener')
-
-        const { unmount } = await renderHook(() => useKbd([['a', handler]]))
-
-        await unmount()
-        expect(removeEventListenerSpy).toHaveBeenCalledWith('keydown', expect.any(Function))
-    })
+    expect(callback).toHaveBeenCalledOnce()
 })

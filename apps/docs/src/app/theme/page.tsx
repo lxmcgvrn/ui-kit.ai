@@ -1,5 +1,4 @@
 'use client'
-/* eslint-disable sonarjs/no-duplicate-string */
 /* eslint-disable perfectionist/sort-objects */
 
 import type { OptionsSchema } from '@ui-kit.ai/components'

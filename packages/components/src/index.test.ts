@@ -82,21 +82,7 @@ function findUnexportedTypes(props: ts.Symbol) {
     const visitType = (symbol: ts.Symbol) => {
         if (seen.has(symbol)) return
         seen.add(symbol)
-        for (const declaration of symbol.declarations ?? []) {
-            if (!isOurs(declaration)) continue
-            // Its type parameters' constraints and defaults are part of it.
-            if (ts.isTypeAliasDeclaration(declaration) || ts.isInterfaceDeclaration(declaration)) {
-                declaration.typeParameters?.forEach(visit)
-            }
-            // A union, or other alias, by what it's written as.
-            if (ts.isTypeAliasDeclaration(declaration)) visit(declaration.type)
-        }
-        // An interface by its members, inherited ones too, once overridden.
-        if (symbol.flags & ts.SymbolFlags.Interface) {
-            for (const member of checker.getDeclaredTypeOfSymbol(symbol).getProperties()) {
-                member.declarations?.filter(isOurs).forEach(visit)
-            }
-        }
+        readParts(symbol).forEach(visit)
     }
     const visit = (node: ts.Node): void => {
         if (ts.isTypeReferenceNode(node)) {
@@ -136,6 +122,24 @@ function readJSDoc(symbol: ts.Symbol) {
         .filter(({ kind }) => kind !== 'link')
         .map(({ text }) => text)
         .join('')
+}
+
+/**
+ * What a type is made of: its type parameters, then an alias's own type, or an interface's members,
+ * inherited ones too.
+ */
+function readParts(type: ts.Symbol): ts.Node[] {
+    const declarations = type.declarations?.filter(isOurs) ?? []
+    const aliases = declarations.filter(ts.isTypeAliasDeclaration)
+    const interfaces = declarations.filter(ts.isInterfaceDeclaration)
+    const members =
+        interfaces.length > 0 ? checker.getDeclaredTypeOfSymbol(type).getProperties() : []
+
+    return [
+        ...[...aliases, ...interfaces].flatMap(({ typeParameters }) => typeParameters ?? []),
+        ...aliases.map((alias) => alias.type),
+        ...members.flatMap((member) => member.declarations?.filter(isOurs) ?? []),
+    ]
 }
 
 /** The component's type parameters, as type arguments, such as `<TFieldValues>`. */
