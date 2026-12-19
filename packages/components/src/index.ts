@@ -25,7 +25,6 @@ export {
     CardTitle,
     type CardTitleProps,
 } from './components/card/card'
-export { CardLink, type CardLinkProps } from './components/card/card-link'
 export {
     Chat,
     ChatMessage,

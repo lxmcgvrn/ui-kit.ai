@@ -1,5 +1,6 @@
 import CardBorderedHeader from '@ui-kit.ai/components/card/examples/bordered-header'
 import CardDefault from '@ui-kit.ai/components/card/examples/default'
+import CardLinked from '@ui-kit.ai/components/card/examples/linked'
 import CardWithForm from '@ui-kit.ai/components/card/examples/with-form'
 
 import { getComponentMetadata } from '../../../../lib/pages'
@@ -21,6 +22,15 @@ export const generateMetadata = () => getComponentMetadata('card')
 
 <ComponentPreview name='card/bordered-header'>
     <CardBorderedHeader />
+</ComponentPreview>
+
+### Linked
+
+The link is only the card's title, so that's all a screen reader reads out, but clicking anywhere in the card follows it.
+Give other links and buttons in the card `className='relative'`, so they still work.
+
+<ComponentPreview name='card/linked'>
+    <CardLinked />
 </ComponentPreview>
 
 ### Card with form
@@ -48,7 +58,3 @@ export const generateMetadata = () => getComponentMetadata('card')
 ### CardFooter
 
 <Props component='CardFooter' />
-
-### CardLink
-
-<Props component='CardLink' />
