@@ -7,7 +7,7 @@ export default function TextAreaDisabled() {
             data-example-layout
         >
             <TextArea
-                aria-disabled
+                disabled
                 placeholder='This is a placeholder'
             />
         </div>
