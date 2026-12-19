@@ -39,10 +39,10 @@ describe("types and defaults", () => {
   const props = getFixtureProps("TypesAndDefaults");
 
   test.each([
-    ["both", "Size", "'sm'"],
+    ["both", "Size", '"sm"'],
     ["described", "string", null],
-    ["destructured", "Size", "'sm'"],
-    ["fromPackage", "React.ComponentProps<'i'>", null],
+    ["destructured", "Size", '"sm"'],
+    ["fromPackage", 'React.ComponentProps<"i">', null],
     ["nullable", "string | null", null],
     ["renamed", "number", "1"],
     ["required", "string", null],
@@ -70,8 +70,8 @@ describe("types and defaults", () => {
 
 describe("ways to write a component", () => {
   test.each([
-    ["Arrow", { size: "'sm'" }],
-    ["FunctionDeclaration", { size: "'sm'" }],
+    ["Arrow", { size: '"sm"' }],
+    ["FunctionDeclaration", { size: '"sm"' }],
     ["MappedProps", { end: null, start: null }],
     ["NoProps", {}],
     ["NotDestructured", { size: null }],

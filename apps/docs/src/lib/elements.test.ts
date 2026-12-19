@@ -26,7 +26,7 @@ test(
       .sort();
 
     await expect(
-      `${JSON.stringify(Object.fromEntries(elements), null, 4)}\n`,
+      `${JSON.stringify(Object.fromEntries(elements), null, 2)}\n`,
     ).toMatchFileSnapshot("elements.json");
   },
 );

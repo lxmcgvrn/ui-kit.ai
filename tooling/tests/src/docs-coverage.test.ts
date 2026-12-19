@@ -46,10 +46,10 @@ describe.each(components)("%s", (component) => {
   });
 
   test.each(examples)("shows its %s example", (example) => {
-    expect(page).toContain(`name='${component}/${example}'`);
+    expect(page).toContain(`name="${component}/${example}"`);
   });
 
   test.each(readParts(component))("shows the props of %s", (part) => {
-    expect(page).toContain(`<Props component='${part}' />`);
+    expect(page).toContain(`<Props component="${part}" />`);
   });
 });
