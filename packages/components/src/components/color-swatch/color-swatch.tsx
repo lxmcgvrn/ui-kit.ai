@@ -5,10 +5,6 @@ import type { ColorSwatchProps as RACColorSwatchProps } from 'react-aria-compone
 import { ColorSwatch as RACColorSwatch } from 'react-aria-components'
 import { tv, twMerge } from 'tailwind-variants'
 
-const colorSwatchStyles = tv({
-    base: ['inline-block', 'size-8', 'rounded-sm', 'border-default border', 'shadow-sm'],
-})
-
 export interface ColorSwatchProps extends RACColorSwatchProps {}
 
 /**
@@ -32,3 +28,7 @@ export function ColorSwatch(props: ColorSwatchProps) {
     )
 }
 ColorSwatch.displayName = 'ColorSwatch'
+
+const colorSwatchStyles = tv({
+    base: ['inline-block', 'size-8', 'rounded-sm', 'border-default border', 'shadow-sm'],
+})

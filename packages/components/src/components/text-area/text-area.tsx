@@ -8,11 +8,6 @@ import { tv, twMerge } from 'tailwind-variants'
 
 import { fieldVariants } from '../../styles/field-variants'
 
-const textAreaStyles = tv({
-    base: ['px-3 py-1.5', 'text-sm', 'w-full', 'text-start align-middle', 'min-h-24'],
-    extend: fieldVariants,
-})
-
 export interface TextAreaProps extends RACTextAreaProps {
     /**
      * Whether to hide the field's border, such as when it sits inside another bordered element.
@@ -52,3 +47,8 @@ export const TextArea = ({ isBorderless, ref, ...props }: TextAreaProps) => {
     )
 }
 TextArea.displayName = 'TextArea'
+
+const textAreaStyles = tv({
+    base: ['px-3 py-1.5', 'text-sm', 'w-full', 'text-start align-middle', 'min-h-24'],
+    extend: fieldVariants,
+})

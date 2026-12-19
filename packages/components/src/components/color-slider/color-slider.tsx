@@ -5,18 +5,6 @@ import type { ColorSliderProps as RACColorSliderProps } from 'react-aria-compone
 import { ColorThumb, ColorSlider as RACColorSlider, SliderTrack } from 'react-aria-components'
 import { tv, twMerge } from 'tailwind-variants'
 
-const sliderStyles = tv({
-    base: ['w-full'],
-})
-
-const trackStyles = tv({
-    base: ['relative', 'w-full', 'h-6', 'rounded-sm'],
-})
-
-const thumbStyles = tv({
-    base: ['size-6', 'inset-y-1/2', 'rounded-full', 'border-3 border-[#ffffff]', 'shadow-lg'],
-})
-
 export interface ColorSliderProps extends RACColorSliderProps {}
 
 /**
@@ -57,3 +45,15 @@ export function ColorSlider(props: ColorSliderProps) {
     )
 }
 ColorSlider.displayName = 'ColorSlider'
+
+const sliderStyles = tv({
+    base: ['w-full'],
+})
+
+const trackStyles = tv({
+    base: ['relative', 'w-full', 'h-6', 'rounded-sm'],
+})
+
+const thumbStyles = tv({
+    base: ['size-6', 'inset-y-1/2', 'rounded-full', 'border-3 border-[#ffffff]', 'shadow-lg'],
+})
