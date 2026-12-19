@@ -36,7 +36,7 @@ export function Tabs(props: TabsProps) {
                     typeof props.className === 'function'
                         ? props.className(renderProps)
                         : props.className,
-                    'orientation-horizontal:flex-col flex'
+                    'orientation-horizontal:flex-col flex outline-0!'
                 )
             }
         />
@@ -111,7 +111,7 @@ Tab.displayName = 'Tab'
 const tabStyles = tv({
     base: [
         'px-5 py-2.5',
-        '-outline-offset-4!',
+        '-outline-offset-4! focus-visible:rounded-[10px]',
         'text-lo-contrast text-sm whitespace-nowrap',
         'font-medium',
         'flex items-center',
