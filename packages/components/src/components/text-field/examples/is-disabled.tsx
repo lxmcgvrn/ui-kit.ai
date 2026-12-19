@@ -12,17 +12,17 @@ import {
 export default function TextFieldIsDisabled() {
     return (
         <TextField isDisabled>
-            <Label>This is a label for a field</Label>
+            <Label>API key</Label>
             <FieldGroup>
                 <Input
                     isBorderless
-                    placeholder='This is a placeholder'
+                    placeholder='Paste your key'
                 />
                 <TextFieldClearButton />
                 <TextFieldVisibilityButton />
                 <TextFieldCopyButton />
             </FieldGroup>
-            <Description>This is a description for a field</Description>
+            <Description>You can find it in your account settings.</Description>
         </TextField>
     )
 }

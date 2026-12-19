@@ -4,7 +4,7 @@ export default function InputBorderless() {
     return (
         <Input
             isBorderless
-            placeholder='This is a placeholder'
+            placeholder='Enter your name'
         />
     )
 }

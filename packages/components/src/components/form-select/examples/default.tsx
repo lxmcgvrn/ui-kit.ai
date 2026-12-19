@@ -13,11 +13,11 @@ export default function FormSelectDefault() {
                     { icon: <LucideCarrot />, id: 'carrot', textValue: 'Carrot' },
                     { icon: <LucideLeafyGreen />, id: 'spinach', textValue: 'Spinach' },
                 ]}
-                name='select'
+                name='food'
             >
-                <Label>This is a label for a field</Label>
+                <Label>Favorite food</Label>
                 <SelectButton />
-                <Description>This is a description for a field</Description>
+                <Description>We use it to suggest recipes.</Description>
             </FormSelect>
         </Form>
     )

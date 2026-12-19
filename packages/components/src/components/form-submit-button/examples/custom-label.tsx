@@ -21,9 +21,9 @@ export default function FormSubmitButtonCustomLabel() {
         >
             <FormTextField
                 className='mb-4'
-                name='email_address'
+                name='email'
             >
-                <Label>This is a label for a field</Label>
+                <Label>Email</Label>
                 <FieldGroup>
                     <Input
                         icon={<LucideAtSign />}

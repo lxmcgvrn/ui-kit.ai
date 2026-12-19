@@ -4,7 +4,7 @@ export default function InputDisabled() {
     return (
         <Input
             disabled
-            placeholder='This is a placeholder'
+            placeholder='Enter your name'
         />
     )
 }

@@ -17,9 +17,9 @@ import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen } from "lucid
     { icon: <LucideLeafyGreen />, id: "spinach", textValue: "Spinach" },
   ]}
 >
-  <Label>This is a label for a field</Label>
+  <Label>Favorite food</Label>
   <SelectButton />
-  <Description>This is a description for a field</Description>
+  <Description>We use it to suggest recipes.</Description>
 </Select>
 ```
 

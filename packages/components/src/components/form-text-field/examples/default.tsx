@@ -14,7 +14,7 @@ export default function FormTextFieldDefault() {
     return (
         <Form onSubmit={() => {}}>
             <FormTextField name='email'>
-                <Label>This is a label for a field</Label>
+                <Label>Email</Label>
                 <FieldGroup>
                     <Input
                         icon={<LucideAtSign />}

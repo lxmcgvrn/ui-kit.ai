@@ -28,9 +28,9 @@ export default function FormComboBoxDefault() {
                     { icon: <LucideCarrot />, id: 'carrot', textValue: 'Carrot' },
                     { icon: <LucideLeafyGreen />, id: 'spinach', textValue: 'Spinach' },
                 ]}
-                name='combobox'
+                name='food'
             >
-                <Label>This is a label for a field</Label>
+                <Label>Favorite food</Label>
                 <ComboBoxFieldGroup>
                     <ComboBoxInput
                         icon={<LucideSearch />}
@@ -40,7 +40,7 @@ export default function FormComboBoxDefault() {
                     <ComboBoxClearButton />
                     <ComboBoxButton />
                 </ComboBoxFieldGroup>
-                <Description>This is a description for a field</Description>
+                <Description>We use it to suggest recipes.</Description>
             </FormComboBox>
         </Form>
     )

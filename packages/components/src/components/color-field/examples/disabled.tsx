@@ -6,7 +6,7 @@ export default function ColorFieldDisabled() {
             defaultValue='#5000ff'
             isDisabled
         >
-            <Label>This is a label for a field</Label>
+            <Label>Accent color</Label>
             <Input />
         </ColorField>
     )

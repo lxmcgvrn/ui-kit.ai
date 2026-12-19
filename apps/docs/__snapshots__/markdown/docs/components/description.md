@@ -7,7 +7,7 @@
 ```tsx
 import { Description } from "@ui-kit.ai/components";
 
-<Description>This is a description</Description>
+<Description>We never share your email address.</Description>
 ```
 
 ## Props

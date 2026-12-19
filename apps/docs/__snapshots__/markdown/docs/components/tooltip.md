@@ -10,7 +10,7 @@ import { Tooltip, TooltipInfoButton, TooltipTrigger } from "@ui-kit.ai/component
 
 <TooltipTrigger defaultOpen>
   <TooltipInfoButton />
-  <Tooltip placement="top">This is the tooltip</Tooltip>
+  <Tooltip placement="top">Only you can see this</Tooltip>
 </TooltipTrigger>
 ```
 
@@ -34,7 +34,7 @@ import { Button, Tooltip, TooltipTrigger } from "@ui-kit.ai/components";
 
 <TooltipTrigger>
   <Button>Hover me</Button>
-  <Tooltip>This is the tooltip</Tooltip>
+  <Tooltip>Only you can see this</Tooltip>
 </TooltipTrigger>
 ```
 

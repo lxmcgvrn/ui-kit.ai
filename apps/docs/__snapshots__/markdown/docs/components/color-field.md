@@ -9,7 +9,7 @@
 import { ColorField, Input, Label } from "@ui-kit.ai/components";
 
 <ColorField defaultValue="#5000ff">
-  <Label>This is a label for a field</Label>
+  <Label>Accent color</Label>
   <Input />
 </ColorField>
 ```
@@ -22,7 +22,7 @@ import { ColorField, Input, Label } from "@ui-kit.ai/components";
 import { ColorField, Input, Label } from "@ui-kit.ai/components";
 
 <ColorField defaultValue="#5000ff" isDisabled>
-  <Label>This is a label for a field</Label>
+  <Label>Accent color</Label>
   <Input />
 </ColorField>
 ```

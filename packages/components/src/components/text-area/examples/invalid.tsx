@@ -4,7 +4,7 @@ export default function TextAreaInvalid() {
     return (
         <TextArea
             aria-invalid
-            placeholder='This is a placeholder'
+            placeholder='Add a comment'
         />
     )
 }

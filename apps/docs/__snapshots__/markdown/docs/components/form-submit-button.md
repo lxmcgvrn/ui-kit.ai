@@ -14,8 +14,8 @@ import { LucideAtSign } from "lucide-react";
     await new Promise((resolve) => setTimeout(resolve, 1000));
   }}
 >
-  <FormTextField className="mb-4" name="email_address">
-    <Label>This is a label for a field</Label>
+  <FormTextField className="mb-4" name="email">
+    <Label>Email</Label>
     <FieldGroup>
       <Input
         icon={<LucideAtSign />}
@@ -43,8 +43,8 @@ import { LucideAtSign } from "lucide-react";
     await new Promise((resolve) => setTimeout(resolve, 1000));
   }}
 >
-  <FormTextField className="mb-4" name="email_address">
-    <Label>This is a label for a field</Label>
+  <FormTextField className="mb-4" name="email">
+    <Label>Email</Label>
     <FieldGroup>
       <Input
         icon={<LucideAtSign />}

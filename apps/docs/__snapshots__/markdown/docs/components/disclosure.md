@@ -9,9 +9,9 @@
 import { Disclosure, DisclosureButton, DisclosurePanel } from "@ui-kit.ai/components";
 
 <Disclosure defaultExpanded>
-  <DisclosureButton>Toggle Content</DisclosureButton>
+  <DisclosureButton>Delivery</DisclosureButton>
   <DisclosurePanel>
-    <p>This is the content inside the disclosure panel.</p>
+    <p>Orders arrive within three working days.</p>
   </DisclosurePanel>
 </Disclosure>
 ```
