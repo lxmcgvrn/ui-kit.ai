@@ -8,8 +8,9 @@ import type { Form } from '../form/form'
 import { ComboBox, type ComboBoxProps } from '../combo-box/combo-box'
 import { FieldError } from '../field-error/field-error'
 
-export interface FormComboBoxProps<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>
-    extends ComboBoxProps<T> {}
+export interface FormComboBoxProps<
+    T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>,
+> extends ComboBoxProps<T> {}
 
 /**
  * {@linkcode FormComboBox} is a {@linkcode ComboBox} that gets its value and validation errors from its

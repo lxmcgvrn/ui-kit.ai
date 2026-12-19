@@ -107,8 +107,10 @@ export function Dialog({ width = 'sm', ...props }: DialogProps) {
 }
 Dialog.displayName = 'Dialog'
 
-export interface DialogCloseButtonProps
-    extends Omit<ButtonProps, 'aria-label' | 'name' | 'type' | 'variant'> {}
+export interface DialogCloseButtonProps extends Omit<
+    ButtonProps,
+    'aria-label' | 'name' | 'type' | 'variant'
+> {}
 
 /**
  * {@linkcode DialogCloseButton} closes its {@linkcode Dialog}.

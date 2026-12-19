@@ -16,8 +16,7 @@ import { twMerge } from 'tailwind-merge'
 
 // Its children are the link's, and its style goes to both the item and the link.
 export interface BreadcrumbProps
-    extends Omit<RACBreadcrumbProps, 'children' | 'style'>,
-        Omit<LinkProps, 'className' | 'style'> {
+    extends Omit<RACBreadcrumbProps, 'children' | 'style'>, Omit<LinkProps, 'className' | 'style'> {
     /**
      * The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state.
      */

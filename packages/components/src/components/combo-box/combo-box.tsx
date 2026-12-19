@@ -16,8 +16,10 @@ import { Input } from '../input/input'
 import { OptionRenderer } from '../options/options'
 import { Popover } from '../popover/popover'
 
-export interface ComboBoxButtonProps
-    extends Omit<ComponentProps<typeof FieldButton>, 'children' | 'isDisabled' | 'onPress'> {}
+export interface ComboBoxButtonProps extends Omit<
+    ComponentProps<typeof FieldButton>,
+    'children' | 'isDisabled' | 'onPress'
+> {}
 
 /**
  * {@linkcode ComboBoxButton} opens a {@linkcode ComboBox}'s list. The {@linkcode ComboBox} sets its `onPress` and
@@ -32,11 +34,10 @@ export function ComboBoxButton(props: ComboBoxButtonProps) {
 }
 ComboBoxButton.displayName = 'ComboBoxButton'
 
-export interface ComboBoxClearButtonProps
-    extends Omit<
-        ComponentProps<typeof FieldButton>,
-        'children' | 'isDisabled' | 'onPress' | 'slot'
-    > {}
+export interface ComboBoxClearButtonProps extends Omit<
+    ComponentProps<typeof FieldButton>,
+    'children' | 'isDisabled' | 'onPress' | 'slot'
+> {}
 
 /**
  * {@linkcode ComboBoxClearButton} clears a {@linkcode ComboBox}'s selection, and shows only while something is
@@ -120,8 +121,7 @@ export const ComboBoxInput = ({ ref, ...props }: ComboBoxInputProps) => {
 ComboBoxInput.displayName = 'ComboBoxInput'
 
 export interface ComboBoxProps<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>
-    extends AriaComboBoxProps<T>,
-        Pick<ComponentProps<typeof ListBox>, 'renderEmptyState'> {
+    extends AriaComboBoxProps<T>, Pick<ComponentProps<typeof ListBox>, 'renderEmptyState'> {
     /**
      * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
      */

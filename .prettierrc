@@ -1,5 +1,6 @@
 {
     "customFunctions": ["tv", "twMerge", "composeTailwindRenderProps"],
+    "endingPosition": "relative",
     "jsxSingleQuote": true,
     "plugins": [
         "prettier-plugin-packagejson",

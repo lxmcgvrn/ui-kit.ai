@@ -133,7 +133,9 @@ function OptionsItem<TType extends OptionType>({
                             {props.children ?? props.textValue}
                         </span>
                         {props.description != null ? (
-                            <span className='text-lo-contrast group-focus/options-item:text-hi-contrast truncate text-sm font-normal'>
+                            <span
+                                className='text-lo-contrast group-focus/options-item:text-hi-contrast truncate text-sm font-normal'
+                            >
                                 {props.description}
                             </span>
                         ) : null}

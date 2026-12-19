@@ -15,8 +15,8 @@ export interface OptionsItemSchema<
     TType extends OptionType,
     TItemId extends string = string,
     TValue extends object = object,
-> extends AriaItemProps<TValue>,
-        OptionSchemaBase<TType, TItemId> {
+>
+    extends AriaItemProps<TValue>, OptionSchemaBase<TType, TItemId> {
     /**
      * The option's content. Defaults to its `textValue`.
      */
@@ -67,7 +67,9 @@ export interface OptionsSectionSchema<
     TType extends OptionType,
     TItemId extends string = string,
     TValue extends object = object,
-> extends AriaSectionProps<OptionsItemSchema<TType, TItemId, TValue>>,
+>
+    extends
+        AriaSectionProps<OptionsItemSchema<TType, TItemId, TValue>>,
         OptionSchemaBase<TType, TItemId> {
     /**
      * Only for options.

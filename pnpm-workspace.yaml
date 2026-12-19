@@ -45,7 +45,7 @@ catalog:
     '@microsoft/api-extractor': 7.61.0
     '@vitejs/plugin-react': 6.3.1
     playwright: 1.66.0
-    prettier: 3.5.3
+    prettier: 3.10.2
     react: 19.1.10
     react-dom: 19.1.10
     react-server-dom-parcel: 19.1.10
