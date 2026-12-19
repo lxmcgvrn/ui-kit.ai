@@ -120,7 +120,7 @@ const RESTRICTED_SYNTAX = [
             "ImportDeclaration[source.value='lucide-react'] ImportSpecifier[imported.name=/^[A-Z]/]:not([imported.name=/^Lucide/][local.name=/^Lucide/])",
     },
     {
-        // Prettier wraps most class lists longer than this.
+        // A longer class list rarely fits on a line.
         message:
             'Move a class list of over 70 characters to `tv`, as an array with a string for each group of related classes.',
         selector:
@@ -167,7 +167,7 @@ const tailwind = {
     files: SOURCE_FILES,
     name: 'ui-kit/tailwind',
     plugins: { 'better-tailwindcss': tailwindPlugin },
-    // Prettier's plugins sort and wrap classes.
+    // Prettier's plugin sorts classes.
     rules: {
         'better-tailwindcss/enforce-canonical-classes': 'error',
         'better-tailwindcss/enforce-shorthand-classes': 'error',

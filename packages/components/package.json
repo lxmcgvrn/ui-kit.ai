@@ -35,11 +35,9 @@
     "scripts": {
         "build": "vite build",
         "check:eslint": "eslint .",
-        "check:prettier": "prettier . --check",
         "check:tsc": "tsc",
         "check:visual": "VISUAL_REGRESSION=1 pnpm --workspace-root exec vitest run --project components:browser",
-        "fix:eslint": "eslint . --fix",
-        "fix:prettier": "prettier . --write"
+        "fix:eslint": "eslint . --fix"
     },
     "dependencies": {
         "lucide-react": "1.91.0",

@@ -1,20 +1,4 @@
 {
-    "customFunctions": ["tv", "twMerge", "mergeClassName"],
-    "endingPosition": "relative",
-    "jsxSingleQuote": true,
-    "plugins": [
-        "prettier-plugin-packagejson",
-        "prettier-plugin-tailwindcss",
-        "prettier-plugin-classnames",
-        "prettier-plugin-merge"
-    ],
-    "printWidth": 100,
-    "quoteProps": "as-needed",
-    "semi": false,
-    "singleAttributePerLine": true,
-    "singleQuote": true,
-    "tabWidth": 4,
-    "tailwindFunctions": ["tv", "twMerge", "mergeClassName"],
-    "trailingComma": "es5",
-    "useTabs": false
+  "plugins": ["prettier-plugin-packagejson", "prettier-plugin-tailwindcss"],
+  "tailwindFunctions": ["tv", "twMerge", "mergeClassName"]
 }
