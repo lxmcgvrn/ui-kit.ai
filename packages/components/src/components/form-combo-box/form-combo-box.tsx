@@ -25,11 +25,11 @@ export function FormComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<
     const { control } = useFormContext()
 
     const {
-        field: { disabled, name, onBlur, onChange, ref, value = '' },
+        field: { disabled, name, onBlur, onChange, ref, value },
         fieldState: { error, invalid },
     } = useController({
         control,
-        defaultValue: props.selectedKey ?? props.defaultSelectedKey,
+        defaultValue: props.value ?? props.defaultValue,
         disabled: props.isDisabled,
         name: props.name,
     })
@@ -41,13 +41,13 @@ export function FormComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<
             isInvalid={invalid}
             name={name}
             onBlur={onBlur}
-            onSelectionChange={(k) => {
-                onChange(k)
-                props.onSelectionChange?.(k)
+            onChange={(key) => {
+                onChange(key)
+                props.onChange?.(key)
             }}
             ref={ref}
-            selectedKey={value ?? ''}
             validationBehavior='aria' // Let React Hook Form handle validation instead of the browser.
+            value={value ?? null}
         >
             {(rp) => {
                 return (

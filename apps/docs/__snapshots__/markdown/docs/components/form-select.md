@@ -172,18 +172,19 @@ import { Description, Form, FormSelect, Label, SelectButton } from "@ui-kit.ai/c
 
 | Prop | Type | Description |
 | --- | --- | --- |
+| `allowsEmptyCollection` | `boolean` | Whether the select should be allowed to be open when the collection is empty. |
 | `aria-describedby` | `string` | Identifies the element (or elements) that describes the object. |
 | `aria-details` | `string` | Identifies the element (or elements) that provide a detailed, extended description for the object. |
 | `aria-label` | `string` | Defines a string value that labels the current element. |
 | `aria-labelledby` | `string` | Identifies the element (or elements) that labels the current element. |
 | `autoComplete` | `string` | Describes the type of autocomplete functionality the input should provide if any. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefautocomplete). |
 | `autoFocus` | `boolean` | Whether the element should receive focus on render. |
-| `children` | `React.ReactNode \| ((values: SelectRenderProps & { defaultChildren: React.ReactNode }) => React.ReactNode)` | The children of the component. A function may be provided to alter the children based on component state. |
-| `className` | `string \| ((values: SelectRenderProps & { defaultClassName: string \| undefined }) => string)` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
+| `children` | `ChildrenOrFunction<SelectRenderProps>` | The children of the component. A function may be provided to alter the children based on component state. |
+| `className` | `ClassNameOrFunction<SelectRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. Default: `"react-aria-Select"` |
 | `defaultOpen` | `boolean` | Sets the default open state of the menu. |
-| `defaultSelectedKey` | `Key` | The initial selected key in the collection (uncontrolled). |
+| `defaultValue` | `Key \| null` | The default value (uncontrolled). |
 | `disabledKeys` | `Iterable<Key>` | The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with. |
-| `excludeFromTabOrder` | `boolean` | Whether to exclude the element from the sequential tab order. If true, the element will not be focusable via the keyboard by tabbing. This should be avoided except in rare scenarios where an alternative means of accessing the element or its functionality via the keyboard is available. |
+| `form` | `string` | The `<form>` element to associate the input with. The value of this attribute must be the id of a `<form>` in the same document. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#form). |
 | `id` | `string` | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |
 | `isDisabled` | `boolean` | Whether the input is disabled. |
 | `isInvalid` | `boolean` | Whether the input value is invalid. |
@@ -192,17 +193,22 @@ import { Description, Form, FormSelect, Label, SelectButton } from "@ui-kit.ai/c
 | `items` | `Iterable<T>` | Item objects in the collection. |
 | `name` | `string` | The name of the input, used when submitting an HTML form. |
 | `onBlur` | `(e: React.FocusEvent<Element, Element>) => void` | Handler that is called when the element loses focus. |
+| `onChange` | `(value: Key \| null) => void` | Handler that is called when the value changes. |
 | `onFocus` | `(e: React.FocusEvent<Element, Element>) => void` | Handler that is called when the element receives focus. |
 | `onFocusChange` | `(isFocused: boolean) => void` | Handler that is called when the element's focus status changes. |
 | `onKeyDown` | `(e: KeyboardEvent) => void` | Handler that is called when a key is pressed. |
 | `onKeyUp` | `(e: KeyboardEvent) => void` | Handler that is called when a key is released. |
 | `onOpenChange` | `(isOpen: boolean) => void` | Method that is called when the open state of the menu changes. |
-| `onSelectionChange` | `(key: Key \| null) => void` | Handler that is called when the selection changes. |
 | `placeholder` | `string` | Temporary text that occupies the select when it is empty. Default: `'Select an item' (localized)` |
 | `ref` | `React.ForwardedRef<HTMLDivElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
-| `selectedKey` | `Key \| null` | The currently selected key in the collection (controlled). |
+| `render` | `DOMRenderFunction<"div", SelectRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
+| `selectionMode` | `"single"` | Whether single or multiple selection is enabled. Default: `"single"` |
+| `shouldCloseOnSelect` | `boolean` | Whether the Select should close when an item is selected. Defaults to true if selectionMode is single, false otherwise. |
 | `showCheckmarkOnSelected` | `boolean` | Whether to show a checkmark next to the selected options. |
 | `slot` | `string \| null` | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
-| `style` | `React.CSSProperties \| ((values: SelectRenderProps & { defaultStyle: React.CSSProperties }) => React.CSSProperties \| undefined)` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `style` | `StyleOrFunction<SelectRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 | `validate` | `(value: Key) => true \| ValidationError \| null \| undefined` | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
 | `validationBehavior` | `"native" \| "aria"` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. Default: `"native"` |
+| `value` | `Key \| null` | The current value (controlled). |
+
+Also takes the standard props of its element.

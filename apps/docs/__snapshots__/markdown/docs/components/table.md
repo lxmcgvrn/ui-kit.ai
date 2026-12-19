@@ -112,7 +112,7 @@ import { Button, Cell, Column, Label, Row, Select, SelectButton, Table, TableBod
     </div>
     <Select
       className="flex w-auto items-center gap-2"
-      defaultSelectedKey="10"
+      defaultValue="10"
       items={[
         { id: "10", textValue: "10" },
         { id: "20", textValue: "20" },
@@ -176,22 +176,29 @@ import { Card, Cell, Column, Row, Table, TableBody, TableHeader } from "@ui-kit.
 | `aria-label` | `string` | Defines a string value that labels the current element. |
 | `aria-labelledby` | `string` | Identifies the element (or elements) that labels the current element. |
 | `children` | `React.ReactNode` | The elements that make up the table. Includes the TableHeader, TableBody, Columns, and Rows. |
-| `className` | `string \| ((values: TableRenderProps & { defaultClassName: string \| undefined }) => string)` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
+| `className` | `ClassNameOrFunction<TableRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. Default: `"react-aria-Table"` |
+| `defaultExpandedKeys` | `Iterable<Key>` | The initial expanded keys in the collection (uncontrolled). |
 | `defaultSelectedKeys` | `Iterable<Key> \| "all"` | The initial selected keys in the collection (uncontrolled). |
-| `disabledBehavior` | `DisabledBehavior` | Whether `disabledKeys` applies to all interactions, or only selection. Default: `"selection"` |
+| `disabledBehavior` | `DisabledBehavior` | Whether `disabledKeys` applies to all interactions, or only selection. Default: `"all"` |
 | `disabledKeys` | `Iterable<Key>` | A list of row keys to disable. |
 | `disallowEmptySelection` | `boolean` | Whether the collection allows empty selection. |
 | `dragAndDropHooks` | `DragAndDropHooks` | The drag and drop hooks returned by `useDragAndDrop` used to enable drag and drop behavior for the Table. |
-| `escapeKeyBehavior` | `"clearSelection" \| "none"` | Whether pressing the escape key should clear selection in the table or not. Most experiences should not modify this option as it eliminates a keyboard user's ability to easily clear selection. Only use if the escape key is being handled externally or should not trigger selection clearing contextually. Default: `"clearSelection"` |
+| `escapeKeyBehavior` | `"none" \| "clearSelection"` | Whether pressing the escape key should clear selection in the table or not. Most experiences should not modify this option as it eliminates a keyboard user's ability to easily clear selection. Only use if the escape key is being handled externally or should not trigger selection clearing contextually. Default: `"clearSelection"` |
+| `expandedKeys` | `Iterable<Key>` | The currently expanded keys in the collection (controlled). |
 | `isCompact` | `boolean` | Whether to remove the padding before the first column and after the last, to line the table up with the content around it. |
+| `keyboardNavigationBehavior` | `"arrow" \| "tab"` | Whether keyboard navigation to focusable elements within the cells is via the left/right arrow keys or the tab key. Default: `"arrow"` |
+| `onExpandedChange` | `(keys: Set<Key>) => any` | Handler that is called when items are expanded or collapsed. |
 | `onRowAction` | `(key: Key) => void` | Handler that is called when a user performs an action on the row. |
-| `onScroll` | `(e: React.UIEvent<HTMLTableElement, UIEvent>) => void` | Handler that is called when a user scrolls. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/scroll_event). |
 | `onSelectionChange` | `(keys: Selection) => void` | Handler that is called when the selection changes. |
 | `onSortChange` | `(descriptor: SortDescriptor) => any` | Handler that is called when the sorted column or direction changes. |
+| `render` | `DOMRenderFunction<"div" \| "table", TableRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `selectedKeys` | `Iterable<Key> \| "all"` | The currently selected keys in the collection (controlled). |
 | `selectionBehavior` | `SelectionBehavior` | How multiple selection should behave in the collection. Default: `"toggle"` |
 | `selectionMode` | `SelectionMode` | The type of selection that is allowed in the collection. |
 | `shouldSelectOnPressUp` | `boolean` | Whether selection should occur on press up instead of press down. |
 | `slot` | `string \| null` | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `sortDescriptor` | `SortDescriptor` | The current sorted column and direction. |
-| `style` | `React.CSSProperties \| ((values: TableRenderProps & { defaultStyle: React.CSSProperties }) => React.CSSProperties \| undefined)` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `style` | `StyleOrFunction<TableRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `treeColumn` | `Key` | The id of the column that displays hierarchical data. |
+
+Also takes the standard props of its element.

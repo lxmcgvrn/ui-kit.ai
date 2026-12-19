@@ -54,8 +54,12 @@ import { Form, FormTextField, Input, Label } from "@ui-kit.ai/components";
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `children` | `React.ReactNode \| ((values: FieldErrorRenderProps & { defaultChildren: React.ReactNode }) => React.ReactNode)` | The children of the component. A function may be provided to alter the children based on component state. |
-| `className` | `string \| ((values: FieldErrorRenderProps & { defaultClassName: string \| undefined }) => string)` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
+| `children` | `ChildrenOrFunction<FieldErrorRenderProps>` | The children of the component. A function may be provided to alter the children based on component state. |
+| `className` | `ClassNameOrFunction<FieldErrorRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. Default: `"react-aria-FieldError"` |
+| `elementType` | `string` | The HTML element type to render. Defaults to `'span'`. Set to `'div'` when using block-level children (e.g. `<ul>`) to avoid invalid HTML. Default: `"span"` |
 | `id` | `string` | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |
 | `ref` | `React.ForwardedRef<HTMLElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
-| `style` | `React.CSSProperties \| ((values: FieldErrorRenderProps & { defaultStyle: React.CSSProperties }) => React.CSSProperties \| undefined)` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `render` | `DOMRenderFunction<"div", FieldErrorRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
+| `style` | `StyleOrFunction<FieldErrorRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+
+Also takes the standard props of its element.

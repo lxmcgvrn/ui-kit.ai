@@ -105,6 +105,7 @@ const iconStyles = tv({
  */
 export function Checkbox({ description, label, textPosition = 'right', ...props }: CheckboxProps) {
     return (
+        // eslint-disable-next-line @typescript-eslint/no-deprecated -- its replacement changes our API: see #476
         <AriaCheckbox
             {...props}
             className={composeRenderProps(props.className, (className, renderProps) =>

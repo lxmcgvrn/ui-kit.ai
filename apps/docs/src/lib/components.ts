@@ -47,6 +47,9 @@ const TYPE_FORMAT =
     // As `React.MouseEvent`, unlike the DOM's `MouseEvent`.
     ts.TypeFormatFlags.UseFullyQualifiedType
 
+/** React Aria's interfaces of the props that every element takes. */
+const REACT_ARIA_ELEMENT_PROPS = new Set(['GlobalDOMAttributes', 'GlobalDOMEvents'])
+
 /** The props React handles itself, which aren't an element's. */
 const REACT_PROPS = new Set(['key', 'ref'])
 
@@ -107,17 +110,20 @@ function createService(entry: string) {
     })
 }
 
-function isFromPackage(declaration: ts.Declaration) {
-    return declaration.getSourceFile().fileName.includes('/node_modules/')
-}
-
-/** Whether React declares a prop, as it does each element's, which would bury a component's own. */
-function isFromReact({ declarations }: ts.Symbol) {
+/** Whether a prop is one of its element's, which would bury a component's own. */
+function isElementProp({ declarations }: ts.Symbol) {
     return (
-        declarations?.every((declaration) =>
-            declaration.getSourceFile().fileName.includes('/node_modules/@types/react/')
+        declarations?.every(
+            ({ parent }) =>
+                parent.getSourceFile().fileName.includes('/node_modules/@types/react/') ||
+                (ts.isInterfaceDeclaration(parent) &&
+                    REACT_ARIA_ELEMENT_PROPS.has(parent.name.text))
         ) === true
     )
+}
+
+function isFromPackage(declaration: ts.Declaration) {
+    return declaration.getSourceFile().fileName.includes('/node_modules/')
 }
 
 /**
@@ -133,11 +139,11 @@ function readComponent(checker: ts.TypeChecker, component: ts.Symbol, linkable: 
     const [signature] = checker.getTypeOfSymbol(component).getCallSignatures()
     const [props] = signature?.getParameters() ?? []
     const all = props ? checker.getTypeOfSymbol(props).getProperties() : []
-    const documented = all.filter((prop) => !isFromReact(prop))
+    const documented = all.filter((prop) => !isElementProp(prop))
 
     return {
         description: description.replace(/\s+/g, ' ').trim(),
-        hasElementProps: all.some((prop) => isFromReact(prop) && !REACT_PROPS.has(prop.name)),
+        hasElementProps: all.some((prop) => isElementProp(prop) && !REACT_PROPS.has(prop.name)),
         props: readProps(checker, props, documented, links),
         see: readTags(checker, component, 'see'),
     }
