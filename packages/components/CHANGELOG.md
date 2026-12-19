@@ -1,5 +1,66 @@
 # Changelog
 
+## [0.1.0](https://github.com/lxmcgvrn/ui-kit.ai/compare/@ui-kit.ai/components@v0.0.15...@ui-kit.ai/components@v0.1.0) (2026-12-19)
+
+
+### ⚠ BREAKING CHANGES
+
+* **components:** `useKbd` sequences have a space between their keys, so `g+i` becomes `g i`, and a modifier it doesn't know throws an error.
+
+### Features
+
+* **code-block:** highlight code with Shiki, with nothing to set up ([#522](https://github.com/lxmcgvrn/ui-kit.ai/issues/522)) ([cbdbd1b](https://github.com/lxmcgvrn/ui-kit.ai/commit/cbdbd1b25a9803de6e1a615a2ece1e4893be102a))
+* **components:** export a props interface for every component ([#542](https://github.com/lxmcgvrn/ui-kit.ai/issues/542)) ([b263f27](https://github.com/lxmcgvrn/ui-kit.ai/commit/b263f27de46654a0f82cb177ca824c4625c636cf))
+
+
+### Bug Fixes
+
+* **components:** name `TextField`'s and `Tooltip`'s icon buttons for screen readers ([af101bf](https://github.com/lxmcgvrn/ui-kit.ai/commit/af101bfb486e6c89c44eeb8cde84ebf6a50524bb))
+* **components:** rewrite `useKbd`'s shortcut matching ([af101bf](https://github.com/lxmcgvrn/ui-kit.ai/commit/af101bfb486e6c89c44eeb8cde84ebf6a50524bb))
+* **components:** tell `TextField`'s parent when it's cleared ([af101bf](https://github.com/lxmcgvrn/ui-kit.ai/commit/af101bfb486e6c89c44eeb8cde84ebf6a50524bb))
+
+
+### Performance Improvements
+
+* **components:** send only the components a page uses ([#526](https://github.com/lxmcgvrn/ui-kit.ai/issues/526)) ([ad45052](https://github.com/lxmcgvrn/ui-kit.ai/commit/ad45052a632feedff7150ead972a41dcff659b3a))
+
+
+### Miscellaneous Chores
+
+* **components:** check props interfaces and comments, and describe pages from JSDoc ([#541](https://github.com/lxmcgvrn/ui-kit.ai/issues/541)) ([19d5afd](https://github.com/lxmcgvrn/ui-kit.ai/commit/19d5afd5a09683cde80b9958326705a0685bffdc))
+* **components:** keep each component with its examples and tests ([#527](https://github.com/lxmcgvrn/ui-kit.ai/issues/527)) ([19952ce](https://github.com/lxmcgvrn/ui-kit.ai/commit/19952cecad729a9f3dc67640dac952890e85e9f3))
+* **docs:** give every docs page a Markdown copy ([#525](https://github.com/lxmcgvrn/ui-kit.ai/issues/525)) ([cd35e76](https://github.com/lxmcgvrn/ui-kit.ai/commit/cd35e763e40a49343b946e0327bd5f5507fce600))
+* **docs:** read props tables from the component source with the TypeScript language service ([#502](https://github.com/lxmcgvrn/ui-kit.ai/issues/502)) ([d2888af](https://github.com/lxmcgvrn/ui-kit.ai/commit/d2888af5e324edffa184c49ad90839a5d46f2356))
+* **docs:** show each prop with its description and formatted type ([#524](https://github.com/lxmcgvrn/ui-kit.ai/issues/524)) ([a53fd74](https://github.com/lxmcgvrn/ui-kit.ai/commit/a53fd74ed9a0a03c96bfdd886050352dd987ece5))
+* move shared lint, format and TypeScript config to the root ([#496](https://github.com/lxmcgvrn/ui-kit.ai/issues/496)) ([698cc8b](https://github.com/lxmcgvrn/ui-kit.ai/commit/698cc8b75c1e8b8dd1ad714aa002c1cef9da8ff9))
+* remove Storybook, metadata and the MCP server ([#503](https://github.com/lxmcgvrn/ui-kit.ai/issues/503)) ([32201be](https://github.com/lxmcgvrn/ui-kit.ai/commit/32201bebea63dbace6e5113771085befcc9d7d5f))
+* resolve workspace packages to source and generate the theme CSS ([#499](https://github.com/lxmcgvrn/ui-kit.ai/issues/499)) ([70043c0](https://github.com/lxmcgvrn/ui-kit.ai/commit/70043c016d0e6f4e22b74980f8951f166f0df19c))
+* upgrade to Vite 8 and Vitest 5 with one root test config ([#497](https://github.com/lxmcgvrn/ui-kit.ai/issues/497)) ([892cf38](https://github.com/lxmcgvrn/ui-kit.ai/commit/892cf38d6d51c93a1daeccdb39cbdf07fd2a444a))
+
+
+### Documentation
+
+* **components:** rewrite component and prop comments ([#540](https://github.com/lxmcgvrn/ui-kit.ai/issues/540)) ([3080f98](https://github.com/lxmcgvrn/ui-kit.ai/commit/3080f982681a66710ce0bb8c103564964427c1bf))
+* **components:** start each component's comment with its name ([#543](https://github.com/lxmcgvrn/ui-kit.ai/issues/543)) ([2b17c39](https://github.com/lxmcgvrn/ui-kit.ai/commit/2b17c396e90d9216b9ae2f5d701f85b2d3f54795))
+
+
+### Tests
+
+* **components:** add the screenshots of CopyButton's "Text" example ([#552](https://github.com/lxmcgvrn/ui-kit.ai/issues/552)) ([ddda4c4](https://github.com/lxmcgvrn/ui-kit.ai/commit/ddda4c450ac361713563fab2baf6ba620816851c))
+* run every component test in the browser ([#505](https://github.com/lxmcgvrn/ui-kit.ai/issues/505)) ([ff3f8e1](https://github.com/lxmcgvrn/ui-kit.ai/commit/ff3f8e1eba4203caec1bd580d8d5497179aa8268))
+
+
+### Build System
+
+* upgrade ESLint to 10 ([af101bf](https://github.com/lxmcgvrn/ui-kit.ai/commit/af101bfb486e6c89c44eeb8cde84ebf6a50524bb))
+* upgrade Prettier and the other tooling ([#554](https://github.com/lxmcgvrn/ui-kit.ai/issues/554)) ([edb32cf](https://github.com/lxmcgvrn/ui-kit.ai/commit/edb32cf8444b966e1a7e8d706e8db8754084aa20))
+* upgrade React, React Hook Form and zod ([#555](https://github.com/lxmcgvrn/ui-kit.ai/issues/555)) ([884434e](https://github.com/lxmcgvrn/ui-kit.ai/commit/884434e28f0c3472a6435c69646d5d68778f751e))
+
+
+### Continuous Integration
+
+* run checks from entry points and publish only from main ([#509](https://github.com/lxmcgvrn/ui-kit.ai/issues/509)) ([4c367c3](https://github.com/lxmcgvrn/ui-kit.ai/commit/4c367c310ac93662a14059bf5359380ec3b774a2))
+
 ## [0.0.15](https://github.com/alex-mcgovern/ui-kit.ai/compare/@ui-kit.ai/components@v0.0.14...@ui-kit.ai/components@v0.0.15) (2025-10-09)
 
 
