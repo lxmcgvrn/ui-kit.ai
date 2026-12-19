@@ -4,6 +4,7 @@
         ".prettierrc",
         ".tsconfig.base.json",
         "eslint.config.mjs",
+        "tooling/eslint-rules/src/*.mjs",
         "vitest.config.mjs"
     ],
     "tasks": {
