@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import type { FieldValues, SubmitErrorHandler, SubmitHandler, UseFormProps } from 'react-hook-form'
 
 import { FormProvider, useForm } from 'react-hook-form'
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-variants'
 
 export interface FormProps<TFieldValues extends FieldValues = FieldValues> {
     /**

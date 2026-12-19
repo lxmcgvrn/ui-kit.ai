@@ -9,8 +9,7 @@ import {
     Collection,
     Header,
 } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
-import { tv } from 'tailwind-variants'
+import { tv, twMerge } from 'tailwind-variants'
 
 import type {
     OptionsItemSchema,

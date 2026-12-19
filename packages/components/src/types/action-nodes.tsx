@@ -1,8 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
 import { cloneElement, isValidElement } from 'react'
-import { twMerge } from 'tailwind-merge'
-import { tv } from 'tailwind-variants'
+import { tv, twMerge } from 'tailwind-variants'
 
 /**
  * Up to two actions, such as buttons.

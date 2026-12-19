@@ -14,8 +14,7 @@ import {
     TabPanel as RACTabPanel,
     Tabs as RACTabs,
 } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
-import { tv } from 'tailwind-variants'
+import { tv, twMerge } from 'tailwind-variants'
 
 export interface TabsProps extends RACTabsProps {}
 

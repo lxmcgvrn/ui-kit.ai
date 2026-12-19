@@ -15,7 +15,7 @@ import {
     TooltipTrigger,
 } from '@ui-kit.ai/components'
 import { ArrowUpRightIcon } from 'lucide-react'
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-variants'
 
 export function ComponentPreviewTabs({
     className,

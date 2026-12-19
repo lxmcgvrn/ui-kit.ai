@@ -10,7 +10,7 @@ import {
     ButtonContext as FieldButtonContext,
     useSlottedContext,
 } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-variants'
 
 import { FieldButton } from '../field-button/field-button'
 import { Input } from '../input/input'

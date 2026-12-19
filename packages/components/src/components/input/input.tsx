@@ -4,8 +4,7 @@ import type { ForwardedRef, ReactNode } from 'react'
 import type { InputProps as RACInputProps } from 'react-aria-components'
 
 import { Input as RACInput } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
-import { tv } from 'tailwind-variants'
+import { tv, twMerge } from 'tailwind-variants'
 
 import type { TextField } from '../text-field/text-field'
 

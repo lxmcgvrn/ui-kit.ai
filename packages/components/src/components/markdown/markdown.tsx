@@ -5,7 +5,7 @@ import ReactMarkdown, {
     type Options as ReactMarkdownOptions,
 } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-variants'
 
 import { Card } from '../card/card'
 import { CodeBlock } from '../code-block/code-block'

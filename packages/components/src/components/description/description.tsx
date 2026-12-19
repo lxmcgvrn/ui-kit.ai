@@ -1,7 +1,7 @@
 'use client'
 
 import { Text as RACText } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-variants'
 
 import type { LabelProps } from '../label/label'
 

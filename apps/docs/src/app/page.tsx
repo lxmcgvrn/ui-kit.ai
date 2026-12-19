@@ -20,7 +20,7 @@ import {
     PersonStandingIcon,
     ZapIcon,
 } from 'lucide-react'
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-variants'
 
 import { AllComponentsCards } from '../components/all-components-cards'
 import { HomepageHero } from '../components/homepage-hero'

@@ -4,7 +4,7 @@ import type { ForwardedRef } from 'react'
 import type { ButtonProps as RACButtonProps } from 'react-aria-components'
 
 import { Button as RACButton } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-variants'
 
 import type { TagCommonProps } from './tag'
 import type { Tag } from './tag'

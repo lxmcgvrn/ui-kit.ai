@@ -1,6 +1,6 @@
 import type { ForwardedRef, HTMLProps } from 'react'
 
-import { twMerge } from 'tailwind-merge'
+import { twMerge } from 'tailwind-variants'
 
 import type { Intent } from '../../types/intent'
 

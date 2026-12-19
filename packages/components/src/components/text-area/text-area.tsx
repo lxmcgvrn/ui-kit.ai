@@ -4,8 +4,7 @@ import type { ForwardedRef } from 'react'
 import type { TextAreaProps as RACTextAreaProps } from 'react-aria-components'
 
 import { TextArea as RACTextArea } from 'react-aria-components'
-import { twMerge } from 'tailwind-merge'
-import { tv } from 'tailwind-variants'
+import { tv, twMerge } from 'tailwind-variants'
 
 import { fieldVariants } from '../../styles/field-variants'
 
