@@ -34,8 +34,9 @@ const selectButtonStyles = tv({
     extend: fieldVariants,
 })
 
-export interface SelectProps<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>
-    extends AriaSelectProps<T> {
+export interface SelectProps<
+    T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>,
+> extends AriaSelectProps<T> {
     /**
      * Item objects in the collection.
      */

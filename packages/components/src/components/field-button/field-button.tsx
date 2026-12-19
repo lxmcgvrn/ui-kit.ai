@@ -4,8 +4,10 @@ import { twMerge } from 'tailwind-merge'
 
 import { Button, type ButtonProps } from '../button/button'
 
-export interface FieldButtonProps
-    extends Omit<ButtonProps, 'excludeFromTabOrder' | 'isIcon' | 'variant'> {}
+export interface FieldButtonProps extends Omit<
+    ButtonProps,
+    'excludeFromTabOrder' | 'isIcon' | 'variant'
+> {}
 
 /**
  * {@linkcode FieldButton} is a small button inside a field, such as one that clears, copies or reveals its value.

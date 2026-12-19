@@ -8,8 +8,9 @@ import type { OptionsSchema } from '../../types/options'
 
 import { OptionRenderer } from '../options/options'
 
-export interface ListBoxProps<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>
-    extends Omit<AriaListBoxProps<T>, 'children' | 'layout' | 'orientation'> {
+export interface ListBoxProps<
+    T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>,
+> extends Omit<AriaListBoxProps<T>, 'children' | 'layout' | 'orientation'> {
     /**
      * Whether to show a checkmark next to the selected options.
      */

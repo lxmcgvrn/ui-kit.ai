@@ -11,7 +11,8 @@ import { GithubIcon } from "lucide-react";
 <TopNav>
   <div className="flex items-center gap-6">
     <Link
-      className="text-hi-contrast hover:text-lo-contrast flex items-center gap-1 font-semibold transition-colors"
+      className="text-hi-contrast hover:text-lo-contrast flex items-center gap-1 font-semibold
+                        transition-colors"
       href="/"
     >
       ❖ ui-kit.ai

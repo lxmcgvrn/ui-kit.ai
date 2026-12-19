@@ -8,8 +8,9 @@ import type { Form } from '../form/form'
 import { FieldError } from '../field-error/field-error'
 import { Select, type SelectProps } from '../select/select'
 
-export interface FormSelectProps<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>
-    extends SelectProps<T> {}
+export interface FormSelectProps<
+    T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>,
+> extends SelectProps<T> {}
 
 /**
  * {@linkcode FormSelect} is a {@linkcode Select} that gets its value and validation errors from its own
