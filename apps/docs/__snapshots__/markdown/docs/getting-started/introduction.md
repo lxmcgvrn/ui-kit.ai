@@ -7,7 +7,7 @@
 **@ui-kit.ai** is a modern, opinionated UI framework designed to accelerate the development of AI-powered applications. It is built with a focus on:
 
 -   **AI experiences**: Primitives for rich chat-based user-experiences.
--   **Accessibility**: Built with [react-aria-components](https://react-spectrum.adobe.com/react-aria-components/), the most accessible primitive UI library.
+-   **Accessibility**: Built with [react-aria-components](https://react-aria.adobe.com), the most accessible primitive UI library.
 -   **Customizability**: A customizable [tailwindcss v4](https://tailwindcss.com/) theme, with a rich, interactive theme editor.
 
 ## How is this different from..?
