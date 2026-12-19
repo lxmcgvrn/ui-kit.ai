@@ -4,7 +4,7 @@ import type { ComponentProps, ComponentPropsWithoutRef, ForwardedRef } from 'rea
 import type { TextFieldProps as AriaTextFieldProps } from 'react-aria-components'
 
 import { ClipboardIcon, EyeIcon, EyeOffIcon, XIcon } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import {
     TextField as AriaTextField,
     ButtonContext as FieldButtonContext,
@@ -29,9 +29,14 @@ export interface TextFieldProps extends AriaTextFieldProps {
  * @see https://react-aria.adobe.com/TextField
  */
 export function TextField({ children = <Input />, ref, ...props }: TextFieldProps) {
-    const [value, setValue] = useState<AriaTextFieldProps['value']>(
-        props.value ?? props.defaultValue ?? ''
-    )
+    const givenValue = props.value ?? props.defaultValue ?? ''
+    const [value, setValue] = useState<AriaTextFieldProps['value']>(givenValue)
+    const [previousGivenValue, setPreviousGivenValue] = useState(givenValue)
+
+    if (givenValue !== previousGivenValue) {
+        setPreviousGivenValue(givenValue)
+        setValue(givenValue)
+    }
 
     const [type, setType] = useState<AriaTextFieldProps['type']>(props.type)
 
@@ -49,10 +54,6 @@ export function TextField({ children = <Input />, ref, ...props }: TextFieldProp
         return navigator.clipboard.writeText(value)
         // .then(() => toast.success(i18n.copied_to_clipboard)) // ToDo: Add toast
     }, [value])
-
-    useEffect(() => {
-        setValue(props.value ?? props.defaultValue ?? '')
-    }, [props.value, props.defaultValue])
 
     const buttonContext: Record<
         'slots',

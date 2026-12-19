@@ -2,7 +2,7 @@ import packageJson from '@ui-kit.ai/components/package.json'
 
 /** Markdown as plain text, such as for a meta description or search. */
 export function toPlainText(markdown: string) {
-    return markdown.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replaceAll('`', '')
+    return markdown.replace(/\[([^[\]]*)\]\([^()]*\)/g, '$1').replaceAll('`', '')
 }
 
 /**

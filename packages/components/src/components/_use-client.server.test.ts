@@ -83,7 +83,9 @@ async function render(examples: SourceFile[]) {
     for (const { path } of examples) {
         const { default: Example } = await import(path)
         const output = new PassThrough()
-        const onError = (error: unknown) => void output.destroy(error as Error)
+        const onError = (error: unknown) => {
+            output.destroy(error as Error)
+        }
         server.renderToPipeableStream(createElement(Example), { onError }).pipe(output)
         await text(output)
     }

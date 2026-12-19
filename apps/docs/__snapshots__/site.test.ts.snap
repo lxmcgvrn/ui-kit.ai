@@ -24,7 +24,7 @@ exports[`/docs/components/code-block 1`] = `"document 20, font 170, script 270, 
 
 exports[`/docs/components/code-inline 1`] = `"document 15, font 170, script 270, stylesheet 15"`;
 
-exports[`/docs/components/color-field 1`] = `"document 30, font 170, script 300, stylesheet 15"`;
+exports[`/docs/components/color-field 1`] = `"document 30, font 170, script 295, stylesheet 15"`;
 
 exports[`/docs/components/color-slider 1`] = `"document 25, font 170, script 285, stylesheet 15"`;
 
@@ -56,7 +56,7 @@ exports[`/docs/components/form-combo-box 1`] = `"document 35, font 170, script 2
 
 exports[`/docs/components/form-reset-on-submit 1`] = `"document 15, font 170, script 295, stylesheet 15"`;
 
-exports[`/docs/components/form-select 1`] = `"document 30, font 170, script 285, stylesheet 15"`;
+exports[`/docs/components/form-select 1`] = `"document 30, font 170, script 280, stylesheet 15"`;
 
 exports[`/docs/components/form-submit-button 1`] = `"document 30, font 170, script 280, stylesheet 15"`;
 

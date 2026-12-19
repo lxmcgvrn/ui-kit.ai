@@ -13,7 +13,7 @@ describe('getInitials', () => {
         expect(getInitials('Foo Bar')).toBe('FB')
     })
     it('undefined', () => {
-        expect(getInitials(undefined)).toBe('?')
+        expect(getInitials()).toBe('?')
     })
     it('null', () => {
         // @ts-expect-error test case

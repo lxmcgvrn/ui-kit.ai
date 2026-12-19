@@ -21,7 +21,7 @@ export interface BreadcrumbProps
     /**
      * The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state.
      */
-    style?: LinkProps['style'] & RACBreadcrumbProps['style']
+    style?: NonNullable<LinkProps['style'] & RACBreadcrumbProps['style']>
 }
 
 /**

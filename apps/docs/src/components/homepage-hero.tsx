@@ -10,7 +10,7 @@ import {
     ThumbsDownIcon,
     ThumbsUpIcon,
 } from 'lucide-react'
-import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import { twMerge } from 'tailwind-merge'
 
 export function HomepageHero({ className }: { className?: string }) {
@@ -150,43 +150,25 @@ function ParallaxTiltContainer({
     )
 }
 
-function useParallaxTilt(factors: number[], sensitivity: number = 20): [number, number][] {
-    const mousePositionRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 })
-    const rotationsRef = useRef<[number, number][]>(factors.map(() => [0, 0]))
-    const [, forceRender] = useState({})
+function useParallaxTilt(factors: number[], sensitivity: number = 20) {
+    const [rotations, setRotations] = useState(() => factors.map((): [number, number] => [0, 0]))
 
-    const handleMouseMove = useCallback(
-        (event: MouseEvent) => {
-            const windowWidth = window.innerWidth
-            const windowHeight = window.innerHeight
-
-            const x = (event.clientX / windowWidth) * 2 - 1
-            const y = (event.clientY / windowHeight) * 2 - 1
-
-            mousePositionRef.current = { x, y }
-
-            // Calculate new rotations
-            const newRotations = factors.map((factor) => {
-                const xRotation = -y * factor * sensitivity
-                const yRotation = x * factor * sensitivity
-
-                return [xRotation, yRotation] as [number, number]
-            })
-
-            rotationsRef.current = newRotations
-            forceRender({})
-        },
-        [factors, sensitivity]
-    )
-
-    // Set up and clean up event listeners
     useEffect(() => {
+        function handleMouseMove(event: MouseEvent) {
+            const x = (event.clientX / window.innerWidth) * 2 - 1
+            const y = (event.clientY / window.innerHeight) * 2 - 1
+
+            setRotations(
+                factors.map((factor) => [-y * factor * sensitivity, x * factor * sensitivity])
+            )
+        }
+
         window.addEventListener('mousemove', handleMouseMove)
 
         return () => {
             window.removeEventListener('mousemove', handleMouseMove)
         }
-    }, [handleMouseMove])
+    }, [factors, sensitivity])
 
-    return rotationsRef.current
+    return rotations
 }
