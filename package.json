@@ -39,7 +39,7 @@
         "eslint-config-prettier": "10.2.0",
         "eslint-plugin-better-tailwindcss": "4.12.0",
         "eslint-plugin-jsdoc": "65.8.0",
-        "eslint-plugin-perfectionist": "4.8.0",
+        "eslint-plugin-perfectionist": "5.14.0",
         "eslint-plugin-react": "7.37.5",
         "eslint-plugin-react-hooks": "7.1.1",
         "eslint-plugin-sonarjs": "4.2.3",

@@ -30,6 +30,7 @@ const ignores = {
 const presets = [
     jsPlugin.configs.recommended,
     sonarjsConfigs.recommended,
+    // Every rule but `sort-arrays` and `sort-constructor-parameters`, as their order can change what code does.
     perfectionistPlugin.configs['recommended-natural'],
     ...tseslint.configs.recommended,
     reactHooksPlugin.configs.flat.recommended,
@@ -108,20 +109,6 @@ const javascript = {
         'no-console': ['error', { allow: ['warn', 'error', 'info'] }],
         'no-implicit-coercion': 'error',
         'no-useless-rename': 'error',
-    },
-}
-
-/** @type {import('eslint').Linter.Config} */
-const perfectionist = {
-    files: SOURCE_FILES,
-    name: 'ui-kit/perfectionist',
-    rules: {
-        'perfectionist/sort-interfaces': ['error', { ignoreCase: false, type: 'alphabetical' }],
-        'perfectionist/sort-objects': ['error', { type: 'alphabetical' }],
-        'perfectionist/sort-variable-declarations': [
-            'error',
-            { ignoreCase: false, type: 'alphabetical' },
-        ],
     },
 }
 
@@ -262,7 +249,6 @@ export default defineConfig([
     language,
     typescript,
     javascript,
-    perfectionist,
     sonarjs,
     tailwind,
     components,
