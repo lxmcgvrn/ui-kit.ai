@@ -39,9 +39,16 @@ type SourceFile = (typeof files)[number]
 const marked = files.filter((file) => file.isMarked)
 const unmarkedExamples = files.filter((file) => file.isExample && !file.isMarked)
 
+const icons = files
+    .flatMap(({ imports }) => imports)
+    .filter(({ moduleRequest }) => moduleRequest?.value === 'lucide-react')
+    .map(({ importName }) => importName.name ?? 'default')
+
 beforeEach(() => {
     vi.resetModules()
     for (const file of files) vi.doMock(file.path, file.isMarked ? asClient(file) : asServer(file))
+    // Its icons are marked too.
+    vi.doMock('lucide-react', asClient({ exports: icons, path: 'lucide-react' }))
 })
 
 describe('works on the server without `use client`', () => {
@@ -58,7 +65,7 @@ describe('needs its `use client`', () => {
 })
 
 /** All that a server sees of a marked file is references to its exports. */
-function asClient({ exports, path }: SourceFile) {
+function asClient({ exports, path }: Pick<SourceFile, 'exports' | 'path'>) {
     const references = exports.map((name) => [name, server.createClientReference(path, name, [])])
     return () => Object.fromEntries(references)
 }
