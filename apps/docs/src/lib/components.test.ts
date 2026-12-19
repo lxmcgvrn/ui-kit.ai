@@ -85,11 +85,16 @@ describe('ways to write a component', () => {
 test.each([
     ['Arrow', false],
     ['NoProps', false],
+    ['ReactAria', true],
     ['ReactAttributes', true],
     // Only has React's own `key` and `ref`.
     ['ReactRef', false],
 ])("says whether %s takes its element's props: %s", (name, hasElementProps) => {
     expect(getFixture(name)).toMatchObject({ hasElementProps })
+})
+
+test.each(['ReactAria', 'ReactAttributes'])("leaves %s's element props out of its own", (name) => {
+    expect(getFixtureProps(name).map((prop) => prop.name)).not.toContain('onClick')
 })
 
 test('lists required props first, each group by name, ignoring case', () => {

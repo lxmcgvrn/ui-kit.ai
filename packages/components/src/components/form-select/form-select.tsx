@@ -25,11 +25,11 @@ export function FormSelect<T extends OptionsSchema<'listbox'> = OptionsSchema<'l
     const { control } = useFormContext()
 
     const {
-        field: { disabled: isDisabled, name, onBlur, onChange, ref, value = '' },
+        field: { disabled: isDisabled, name, onBlur, onChange, ref, value },
         fieldState: { error, invalid },
     } = useController({
         control,
-        defaultValue: props.selectedKey ?? props.defaultSelectedKey,
+        defaultValue: props.value ?? props.defaultValue,
         name: props.name,
     })
 
@@ -40,13 +40,13 @@ export function FormSelect<T extends OptionsSchema<'listbox'> = OptionsSchema<'l
             isInvalid={invalid}
             name={name}
             onBlur={onBlur}
-            onSelectionChange={(k) => {
-                onChange(k)
-                props.onSelectionChange?.(k)
+            onChange={(key) => {
+                onChange(key)
+                props.onChange?.(key)
             }}
             ref={ref}
-            selectedKey={value ?? ''}
             validationBehavior='aria' // Let React Hook Form handle validation instead of the browser.
+            value={value ?? null}
         >
             {(renderProps) => {
                 return (
