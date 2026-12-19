@@ -41,47 +41,7 @@ import { Tag } from "@ui-kit.ai/components";
 import { Tag } from "@ui-kit.ai/components";
 import { LucideCircleDot } from "lucide-react";
 
-<div className="grid grid-cols-4 gap-4">
-  <Tag className="capitalize" slotLeft={<LucideCircleDot />}>
-    default
-  </Tag>
-  <Tag className="capitalize" intent="success" slotLeft={<LucideCircleDot />}>
-    success
-  </Tag>
-  <Tag className="capitalize" intent="warning" slotLeft={<LucideCircleDot />}>
-    warning
-  </Tag>
-  <Tag className="capitalize" intent="error" slotLeft={<LucideCircleDot />}>
-    error
-  </Tag>
-  <Tag className="capitalize" slotLeft={<LucideCircleDot />} variant="solid">
-    default
-  </Tag>
-  <Tag
-    className="capitalize"
-    intent="success"
-    slotLeft={<LucideCircleDot />}
-    variant="solid"
-  >
-    success
-  </Tag>
-  <Tag
-    className="capitalize"
-    intent="warning"
-    slotLeft={<LucideCircleDot />}
-    variant="solid"
-  >
-    warning
-  </Tag>
-  <Tag
-    className="capitalize"
-    intent="error"
-    slotLeft={<LucideCircleDot />}
-    variant="solid"
-  >
-    error
-  </Tag>
-</div>
+<Tag slotLeft={<LucideCircleDot />}>In stock</Tag>
 ```
 
 ### Slot (right)
@@ -90,47 +50,7 @@ import { LucideCircleDot } from "lucide-react";
 import { Tag } from "@ui-kit.ai/components";
 import { LucideCircleDot } from "lucide-react";
 
-<div className="grid grid-cols-4 gap-4">
-  <Tag className="capitalize" slotRight={<LucideCircleDot />}>
-    default
-  </Tag>
-  <Tag className="capitalize" intent="success" slotRight={<LucideCircleDot />}>
-    success
-  </Tag>
-  <Tag className="capitalize" intent="warning" slotRight={<LucideCircleDot />}>
-    warning
-  </Tag>
-  <Tag className="capitalize" intent="error" slotRight={<LucideCircleDot />}>
-    error
-  </Tag>
-  <Tag className="capitalize" slotRight={<LucideCircleDot />} variant="solid">
-    default
-  </Tag>
-  <Tag
-    className="capitalize"
-    intent="success"
-    slotRight={<LucideCircleDot />}
-    variant="solid"
-  >
-    success
-  </Tag>
-  <Tag
-    className="capitalize"
-    intent="warning"
-    slotRight={<LucideCircleDot />}
-    variant="solid"
-  >
-    warning
-  </Tag>
-  <Tag
-    className="capitalize"
-    intent="error"
-    slotRight={<LucideCircleDot />}
-    variant="solid"
-  >
-    error
-  </Tag>
-</div>
+<Tag slotRight={<LucideCircleDot />}>In stock</Tag>
 ```
 
 ### TagButton
@@ -138,30 +58,7 @@ import { LucideCircleDot } from "lucide-react";
 ```tsx
 import { TagButton } from "@ui-kit.ai/components";
 
-<div className="grid grid-cols-4 gap-4">
-  <TagButton className="capitalize">default</TagButton>
-  <TagButton className="capitalize" intent="success">
-    success
-  </TagButton>
-  <TagButton className="capitalize" intent="warning">
-    warning
-  </TagButton>
-  <TagButton className="capitalize" intent="error">
-    error
-  </TagButton>
-  <TagButton className="capitalize" variant="solid">
-    default
-  </TagButton>
-  <TagButton className="capitalize" intent="success" variant="solid">
-    success
-  </TagButton>
-  <TagButton className="capitalize" intent="warning" variant="solid">
-    warning
-  </TagButton>
-  <TagButton className="capitalize" intent="error" variant="solid">
-    error
-  </TagButton>
-</div>
+<TagButton>In stock</TagButton>
 ```
 
 ### TagLink
@@ -169,30 +66,7 @@ import { TagButton } from "@ui-kit.ai/components";
 ```tsx
 import { TagLink } from "@ui-kit.ai/components";
 
-<div className="grid grid-cols-4 gap-4">
-  <TagLink className="capitalize">default</TagLink>
-  <TagLink className="capitalize" intent="success">
-    success
-  </TagLink>
-  <TagLink className="capitalize" intent="warning">
-    warning
-  </TagLink>
-  <TagLink className="capitalize" intent="error">
-    error
-  </TagLink>
-  <TagLink className="capitalize" variant="solid">
-    default
-  </TagLink>
-  <TagLink className="capitalize" intent="success" variant="solid">
-    success
-  </TagLink>
-  <TagLink className="capitalize" intent="warning" variant="solid">
-    warning
-  </TagLink>
-  <TagLink className="capitalize" intent="error" variant="solid">
-    error
-  </TagLink>
-</div>
+<TagLink href="#">In stock</TagLink>
 ```
 
 ## Props
