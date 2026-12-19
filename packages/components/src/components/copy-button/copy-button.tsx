@@ -23,13 +23,6 @@ export interface CopyButtonProps extends Omit<
     value: string
 }
 
-export interface CopyButtonRenderProps extends ButtonRenderProps {
-    /**
-     * Whether it copied its value in the last moment.
-     */
-    hasCopied: boolean
-}
-
 /**
  * {@linkcode CopyButton} copies text to the clipboard when it's pressed, then shows a check to confirm that.
  */
@@ -87,3 +80,10 @@ export function CopyButton({ children, value, ...props }: CopyButtonProps) {
     )
 }
 CopyButton.displayName = 'CopyButton'
+
+export interface CopyButtonRenderProps extends ButtonRenderProps {
+    /**
+     * Whether it copied its value in the last moment.
+     */
+    hasCopied: boolean
+}

@@ -21,41 +21,27 @@ import { tv, twMerge } from 'tailwind-variants'
 import { Button, type ButtonProps } from '../button/button'
 import { Heading, type HeadingProps } from '../heading/heading'
 
-const modalOverlayStyles = tv({
-    base: [
-        'fixed inset-0 z-50',
-        'h-dvh w-dvw',
-        'flex items-center justify-center text-center',
-        // 'bg-[#000000]/25 backdrop-blur-3xl',
-        // transition properties
-        'transition-opacity ease-out',
-        // entering
-        'entering:opacity-0',
-        // exiting
-        'exiting:opacity-0',
-        'exiting:pointer-events-none', // ensure content behind is immediately interactive
-    ],
-})
+export interface DialogProps extends RACDialogProps {
+    /**
+     * How wide the dialog is on larger screens. On small screens, it fills the width.
+     */
+    width?: 'lg' | 'md' | 'sm'
+}
 
-const modalStyles = tv({
-    base: [
-        'h-dvh w-dvw md:size-auto md:max-h-[75dvh]',
-        'flex items-center justify-center',
-        'relative',
-        'forced-colors:bg-[Canvas]',
-        // transition
-        'transition-transform duration-200',
-        // entering
-        // 'md:entering:translate-y-4',
-        'entering:ease-out',
-        'md:entering:scale-95',
-        // exiting
-        // 'md:exiting:translate-y-4',
-        'entering:ease-in',
-        'md:entering:scale-98',
-        'exiting:pointer-events-none', // ensure content behind is immediately interactive
-    ],
-})
+/**
+ * {@linkcode Dialog} shows content in an overlay above the rest of the page, such as a form or a question.
+ *
+ * @see https://react-aria.adobe.com/Modal
+ */
+export function Dialog({ width = 'sm', ...props }: DialogProps) {
+    return (
+        <RACDialog
+            {...props}
+            className={twMerge(dialogStyles({ width }), props.className)}
+        />
+    )
+}
+Dialog.displayName = 'Dialog'
 
 const dialogStyles = tv({
     base: [
@@ -83,28 +69,6 @@ const dialogStyles = tv({
         },
     },
 })
-
-export interface DialogProps extends RACDialogProps {
-    /**
-     * How wide the dialog is on larger screens. On small screens, it fills the width.
-     */
-    width?: 'lg' | 'md' | 'sm'
-}
-
-/**
- * {@linkcode Dialog} shows content in an overlay above the rest of the page, such as a form or a question.
- *
- * @see https://react-aria.adobe.com/Modal
- */
-export function Dialog({ width = 'sm', ...props }: DialogProps) {
-    return (
-        <RACDialog
-            {...props}
-            className={twMerge(dialogStyles({ width }), props.className)}
-        />
-    )
-}
-Dialog.displayName = 'Dialog'
 
 export interface DialogCloseButtonProps extends Omit<
     ButtonProps,
@@ -271,6 +235,26 @@ export function DialogModal({ isDismissable = true, ...props }: DialogModalProps
 }
 DialogModal.displayName = 'DialogModal'
 
+const modalStyles = tv({
+    base: [
+        'h-dvh w-dvw md:size-auto md:max-h-[75dvh]',
+        'flex items-center justify-center',
+        'relative',
+        'forced-colors:bg-[Canvas]',
+        // transition
+        'transition-transform duration-200',
+        // entering
+        // 'md:entering:translate-y-4',
+        'entering:ease-out',
+        'md:entering:scale-95',
+        // exiting
+        // 'md:exiting:translate-y-4',
+        'entering:ease-in',
+        'md:entering:scale-98',
+        'exiting:pointer-events-none', // ensure content behind is immediately interactive
+    ],
+})
+
 export interface DialogModalOverlayProps extends Omit<RACModalOverlayProps, 'className'> {}
 
 /**
@@ -286,3 +270,19 @@ export function DialogModalOverlay({ isDismissable = true, ...props }: DialogMod
     )
 }
 DialogModalOverlay.displayName = 'DialogModalOverlay'
+
+const modalOverlayStyles = tv({
+    base: [
+        'fixed inset-0 z-50',
+        'h-dvh w-dvw',
+        'flex items-center justify-center text-center',
+        // 'bg-[#000000]/25 backdrop-blur-3xl',
+        // transition properties
+        'transition-opacity ease-out',
+        // entering
+        'entering:opacity-0',
+        // exiting
+        'exiting:opacity-0',
+        'exiting:pointer-events-none', // ensure content behind is immediately interactive
+    ],
+})

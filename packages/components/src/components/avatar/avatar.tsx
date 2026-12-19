@@ -5,37 +5,6 @@ import { tv } from 'tailwind-variants'
 
 import { Loader } from '../loader/loader'
 
-/**
- * The initials of a name: the first letters of its first two words, or `?` without a name.
- * @example getInitials('Ada Lovelace') // 'AL'
- */
-export function getInitials(name?: string) {
-    if (name == null) {
-        return '?'
-    }
-
-    const [first, last] = name.split(' ')
-
-    if (first == null) {
-        return '?'
-    }
-    if (last == null) {
-        return first[0]
-    }
-    return `${first[0]}${last[0]}`
-}
-getInitials.displayName = 'getInitials'
-
-const avatarStyles = tv({
-    base: 'bg-tint border-default flex size-12 shrink-0 items-center justify-center uppercase',
-    variants: {
-        variant: {
-            circle: 'rounded-full',
-            square: 'rounded-md',
-        },
-    },
-})
-
 export interface AvatarProps {
     /**
      * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
@@ -127,3 +96,34 @@ export function Avatar({ className, isLoading, name, src, variant = 'circle' }: 
     )
 }
 Avatar.displayName = 'Avatar'
+
+const avatarStyles = tv({
+    base: 'bg-tint border-default flex size-12 shrink-0 items-center justify-center uppercase',
+    variants: {
+        variant: {
+            circle: 'rounded-full',
+            square: 'rounded-md',
+        },
+    },
+})
+
+/**
+ * The initials of a name: the first letters of its first two words, or `?` without a name.
+ * @example getInitials('Ada Lovelace') // 'AL'
+ */
+export function getInitials(name?: string) {
+    if (name == null) {
+        return '?'
+    }
+
+    const [first, last] = name.split(' ')
+
+    if (first == null) {
+        return '?'
+    }
+    if (last == null) {
+        return first[0]
+    }
+    return `${first[0]}${last[0]}`
+}
+getInitials.displayName = 'getInitials'

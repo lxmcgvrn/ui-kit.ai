@@ -9,16 +9,6 @@ import type { SlotNode } from '../../types/slotted-node'
 import { renderSlot } from '../../types/slotted-node'
 import { Heading } from '../heading/heading'
 
-const actionsStyle = tv({
-    base: 'mx-auto',
-    variants: {
-        actions: {
-            1: '',
-            2: 'grid grid-cols-2 gap-2',
-        },
-    },
-})
-
 export interface EmptyStateProps {
     /**
      * Up to two actions, such as buttons, shown below the text.
@@ -89,3 +79,13 @@ export function EmptyState({
     )
 }
 EmptyState.displayName = 'EmptyState'
+
+const actionsStyle = tv({
+    base: 'mx-auto',
+    variants: {
+        actions: {
+            1: '',
+            2: 'grid grid-cols-2 gap-2',
+        },
+    },
+})
