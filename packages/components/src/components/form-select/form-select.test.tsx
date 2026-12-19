@@ -108,7 +108,7 @@ it('handles `defaultValues` prop passed to `Form` correctly with `FormSelect`', 
     await expect.poll(() => onSubmit).toHaveBeenCalledWith({ select: 'abc123' }, expect.anything())
 })
 
-it('handles `selectedKey` prop passed to `FormSelect`', async () => {
+it('handles `value` prop passed to `FormSelect`', async () => {
     const onSubmit = vi.fn().mockImplementation(() => null)
 
     const screen = await render(
@@ -116,7 +116,7 @@ it('handles `selectedKey` prop passed to `FormSelect`', async () => {
             <FormSelect
                 items={[{ id: 'abc123', textValue: 'abc123' }]}
                 name='select'
-                selectedKey='abc123'
+                value='abc123'
             >
                 <Label>Select</Label>
                 <SelectButton />
@@ -134,13 +134,13 @@ it('handles `selectedKey` prop passed to `FormSelect`', async () => {
     await expect.poll(() => onSubmit).toHaveBeenCalledWith({ select: 'abc123' }, expect.anything())
 })
 
-it('handles `defaultSelectedKey` prop passed to `FormSelect`', async () => {
+it('handles `defaultValue` prop passed to `FormSelect`', async () => {
     const onSubmit = vi.fn().mockImplementation(() => null)
 
     const screen = await render(
         <Form onSubmit={onSubmit}>
             <FormSelect
-                defaultSelectedKey='abc123'
+                defaultValue='abc123'
                 items={[{ id: 'abc123', textValue: 'abc123' }]}
                 name='select'
             >

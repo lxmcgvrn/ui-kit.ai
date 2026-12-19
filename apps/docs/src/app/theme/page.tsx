@@ -221,15 +221,15 @@ function ThemePresetPicker({
         <Select
             aria-label='Theme preset'
             className='mb-1 grid grid-cols-[1fr_2fr] items-center gap-6'
-            defaultSelectedKey='professional'
+            defaultValue='professional'
             items={PRESET_ITEMS}
-            onSelectionChange={(v) => {
+            onChange={(v) => {
                 const selected = PRESET_ITEMS.find((preset) => preset.id === v)
                 if (selected != null && selected.value != null) {
                     setValue(selected.value as Palette)
                 }
             }}
-            selectedKey={
+            value={
                 value != null
                     ? PRESET_ITEMS.find((preset) => {
                           return (

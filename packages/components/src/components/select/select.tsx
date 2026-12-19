@@ -35,7 +35,7 @@ const selectButtonStyles = tv({
 
 export interface SelectProps<
     T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>,
-> extends AriaSelectProps<T> {
+> extends Omit<AriaSelectProps<T>, 'defaultSelectedKey' | 'onSelectionChange' | 'selectedKey'> {
     /**
      * Item objects in the collection.
      */
@@ -125,7 +125,7 @@ export function SelectButton({
     ...props
 }: SelectButtonProps) {
     const state = useContext(SelectStateContext)
-    const selectedItemIcon: null | SlotNode = state?.selectedItem?.props.icon
+    const selectedItemIcon: null | SlotNode = state?.selectedItems[0]?.props.icon
 
     return (
         <AriaButton
@@ -151,7 +151,9 @@ export function SelectButton({
                     'placeholder-shown:text-placeholder',
                 ])}
             >
-                {({ selectedText }) => selectedText}
+                {({ defaultChildren, isPlaceholder, selectedText }) =>
+                    isPlaceholder ? defaultChildren : selectedText
+                }
             </AriaSelectValue>
             {renderSlot(slotRight, {
                 className: 'text-placeholder [&:is(svg)]:size-3 [&:is(svg)]:shrink-0',
