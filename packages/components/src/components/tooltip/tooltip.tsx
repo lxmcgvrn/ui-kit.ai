@@ -9,7 +9,7 @@ import { IconInfoCircle } from '@tabler/icons-react'
 import { type ComponentProps, type ForwardedRef, type ReactNode } from 'react'
 import {
     composeRenderProps,
-    OverlayArrow,
+    OverlayArrow as RACOverlayArrow,
     Tooltip as RACTooltip,
     TooltipTrigger as RACTooltipTrigger,
 } from 'react-aria-components'
@@ -45,7 +45,7 @@ export function Tooltip({ children, ...props }: TooltipProps) {
             )}
             offset={10}
         >
-            <OverlayArrow>
+            <RACOverlayArrow>
                 <svg
                     className='group-placement-left:-rotate-90 group-placement-right:rotate-90
                         group-placement-bottom:rotate-180 fill-(--theme-default-text-hi-contrast)
@@ -56,7 +56,7 @@ export function Tooltip({ children, ...props }: TooltipProps) {
                 >
                     <path d='M0 0 L4 4 L8 0' />
                 </svg>
-            </OverlayArrow>
+            </RACOverlayArrow>
 
             {children}
         </RACTooltip>

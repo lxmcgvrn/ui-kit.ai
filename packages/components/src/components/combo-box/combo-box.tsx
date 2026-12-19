@@ -1,15 +1,15 @@
 'use client'
 
 import type { ComponentProps, ForwardedRef } from 'react'
-import type { ComboBoxProps as AriaComboBoxProps } from 'react-aria-components'
+import type { ComboBoxProps as RACComboBoxProps } from 'react-aria-components'
 
 import { IconSelector, IconX } from '@tabler/icons-react'
 import React, { useContext } from 'react'
 import {
-    ComboBox as AriaComboBox,
-    ButtonContext,
-    ComboBoxStateContext,
-    ListBox,
+    ButtonContext as RACButtonContext,
+    ComboBox as RACComboBox,
+    ComboBoxStateContext as RACComboBoxStateContext,
+    ListBox as RACListBox,
     useSlottedContext,
 } from 'react-aria-components'
 import { twMerge } from 'tailwind-variants'
@@ -28,8 +28,8 @@ import { Popover } from '../popover/popover'
 
 export interface ComboBoxProps<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>
     extends
-        Omit<AriaComboBoxProps<T>, 'defaultSelectedKey' | 'onSelectionChange' | 'selectedKey'>,
-        Pick<ComponentProps<typeof ListBox>, 'renderEmptyState'> {
+        Omit<RACComboBoxProps<T>, 'defaultSelectedKey' | 'onSelectionChange' | 'selectedKey'>,
+        Pick<ComponentProps<typeof RACListBox>, 'renderEmptyState'> {
     /**
      * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
      */
@@ -54,7 +54,7 @@ export function ComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'lis
     ...props
 }: ComboBoxProps<T>) {
     return (
-        <AriaComboBox<T>
+        <RACComboBox<T>
             {...props}
             className={(renderProps) =>
                 twMerge(
@@ -73,7 +73,7 @@ export function ComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'lis
                     <Popover
                         className='w-[calc(var(--trigger-width)+var(--spacing))]' // Account for the margin on the combobox button
                     >
-                        <ListBox<T>
+                        <RACListBox<T>
                             className='max-h-[inherit] overflow-auto p-1 outline-0 [clip-path:inset(0_0_0_0_round_.25rem)]'
                             items={items}
                             renderEmptyState={renderEmptyState}
@@ -85,11 +85,11 @@ export function ComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'lis
                                     type='listbox'
                                 />
                             )}
-                        </ListBox>
+                        </RACListBox>
                     </Popover>
                 </>
             )}
-        </AriaComboBox>
+        </RACComboBox>
     )
 }
 ComboBox.displayName = 'ComboBox'
@@ -130,9 +130,9 @@ export interface ComboBoxClearButtonProps extends Omit<
  * selected.
  */
 export function ComboBoxClearButton(props: ComboBoxClearButtonProps) {
-    const state = useContext(ComboBoxStateContext)
+    const state = useContext(RACComboBoxStateContext)
     // Disabled when the field is disabled or read-only.
-    const openButton = useSlottedContext(ButtonContext)
+    const openButton = useSlottedContext(RACButtonContext)
 
     const isEmpty = state?.inputValue == null || state.inputValue === ''
 
@@ -194,7 +194,7 @@ export interface ComboBoxInputProps extends ComponentProps<typeof Input> {
  * {@linkcode ComboBoxInput} is the input of a {@linkcode ComboBox}, which opens its list when clicked.
  */
 export const ComboBoxInput = ({ ref, ...props }: ComboBoxInputProps) => {
-    const state = useContext(ComboBoxStateContext)
+    const state = useContext(RACComboBoxStateContext)
 
     const selectedItem = state?.selectedItems[0]
     const { value } = selectedItem ?? {}

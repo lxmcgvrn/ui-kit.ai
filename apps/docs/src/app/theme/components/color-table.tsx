@@ -13,7 +13,7 @@ import {
     TooltipTrigger,
 } from '@ui-kit.ai/components'
 import { Color } from '@ui-kit.ai/theme'
-import { Button } from 'react-aria-components'
+import { Button as RACButton } from 'react-aria-components'
 import { twMerge } from 'tailwind-variants'
 
 const INTENTS = [null, 'info', 'success', 'warning', 'error'] as const
@@ -75,14 +75,14 @@ function CellBorder({
             data-no-markdown
         >
             <TooltipTrigger>
-                <Button
+                <RACButton
                     className={twMerge(
                         'flex items-center justify-center size-10 border border-default rounded-sm',
                         className
                     )}
                 >
                     <IconCircleOff className='stroke-current *:stroke-1' />
-                </Button>
+                </RACButton>
                 <Tooltip>
                     <p>
                         <strong className='text-(--theme-default-bg-base)'>
@@ -114,14 +114,14 @@ function CellColor({
             data-no-markdown
         >
             <TooltipTrigger>
-                <Button
+                <RACButton
                     className={twMerge(
                         'flex items-center justify-center size-10 border border-default rounded-sm',
                         className
                     )}
                 >
                     Aa
-                </Button>
+                </RACButton>
                 <Tooltip>
                     <p>
                         <strong className='text-(--theme-default-bg-base)'>

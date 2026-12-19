@@ -7,9 +7,9 @@ import type {
 
 import { IconChevronRight } from '@tabler/icons-react'
 import {
-    Breadcrumb as AriaBreadcrumb,
-    Breadcrumbs as AriaBreadcrumbs,
     composeRenderProps,
+    Breadcrumb as RACBreadcrumb,
+    Breadcrumbs as RACBreadcrumbs,
 } from 'react-aria-components'
 import { twMerge } from 'tailwind-variants'
 
@@ -28,7 +28,7 @@ export interface BreadcrumbsProps<T extends object> extends RACBreadcrumbsProps<
  */
 export function Breadcrumbs<T extends object>(props: BreadcrumbsProps<T>) {
     return (
-        <AriaBreadcrumbs
+        <RACBreadcrumbs
             {...props}
             className={twMerge('flex gap-2', props.className)}
         />
@@ -51,7 +51,7 @@ export interface BreadcrumbProps
  */
 export function Breadcrumb({ className, id, style, ...props }: BreadcrumbProps) {
     return (
-        <AriaBreadcrumb
+        <RACBreadcrumb
             className={composeRenderProps(className, (className) =>
                 twMerge('flex items-center gap-2', className)
             )}
@@ -72,7 +72,7 @@ export function Breadcrumb({ className, id, style, ...props }: BreadcrumbProps) 
                     )}
                 </>
             )}
-        </AriaBreadcrumb>
+        </RACBreadcrumb>
     )
 }
 Breadcrumb.displayName = 'Breadcrumb'

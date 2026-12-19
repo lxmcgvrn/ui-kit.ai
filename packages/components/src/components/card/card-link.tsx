@@ -2,19 +2,19 @@
 
 import type { ComponentProps } from 'react'
 
-import { Link } from 'react-aria-components'
+import { Link as RACLink } from 'react-aria-components'
 import { twMerge } from 'tailwind-variants'
 
 import type { Card } from './card'
 
-export interface CardLinkProps extends ComponentProps<typeof Link> {}
+export interface CardLinkProps extends ComponentProps<typeof RACLink> {}
 
 /**
  * {@linkcode CardLink} is a {@linkcode Card} that links to another page.
  */
 export function CardLink(props: CardLinkProps) {
     return (
-        <Link
+        <RACLink
             {...props}
             className={(renderProps) =>
                 twMerge(

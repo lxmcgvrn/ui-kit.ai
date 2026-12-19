@@ -2,10 +2,10 @@
 
 import type { ComponentProps } from 'react'
 
-import { Link as AriaLink } from 'react-aria-components'
+import { Link as RACLink } from 'react-aria-components'
 import { twMerge } from 'tailwind-variants'
 
-export interface LinkProps extends ComponentProps<typeof AriaLink> {}
+export interface LinkProps extends ComponentProps<typeof RACLink> {}
 
 /**
  * {@linkcode Link} takes a user to another page or resource, either within the application or on another site.
@@ -14,7 +14,7 @@ export interface LinkProps extends ComponentProps<typeof AriaLink> {}
  */
 export function Link(props: LinkProps) {
     return (
-        <AriaLink
+        <RACLink
             {...props}
             className={(renderProps) =>
                 twMerge(
