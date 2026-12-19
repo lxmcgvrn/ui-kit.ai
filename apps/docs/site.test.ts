@@ -28,6 +28,15 @@ test.concurrent.for(PAGES)('%s', async (url, { expect }) => {
     expect(weigh(files)).toMatchSnapshot()
 })
 
+test('every page is in the sitemap', ({ expect }) => {
+    const sitemap = readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8')
+    const urls = [...sitemap.matchAll(/<loc>(.*)<\/loc>/g)].map(([, url = '']) => url)
+
+    expect(urls.map((url) => new URL(url).pathname).sort()).toEqual(
+        PAGES.filter((page) => page !== '/404').sort()
+    )
+})
+
 /** How much of its line a paragraph's text fills, from 0 to 1, or more when it wraps. */
 async function measureFill(paragraph: HTMLElement) {
     await document.fonts.ready
