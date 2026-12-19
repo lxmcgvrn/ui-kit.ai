@@ -52,8 +52,8 @@ const checkboxContainerStyles = tv({
         '-mx-1 px-1',
         'rounded-sm transition',
         'group',
-        '[[role=group]_&]:mb-1',
-        '[[role=group]_&]:last-of-type:mb-2',
+        'in-[[role=group]]:mb-1',
+        'in-[[role=group]]:last-of-type:mb-2',
         'hover:cursor-pointer disabled:cursor-not-allowed',
         'invalid:error',
     ],
@@ -65,7 +65,7 @@ const boxStyles = tv({
         'border-field border',
         'size-4',
         'transition-colors',
-        'flex flex-shrink-0 items-center justify-center',
+        'flex shrink-0 items-center justify-center',
         'rounded-sm',
         // disabled
         'group-disabled:opacity-50',
@@ -75,13 +75,9 @@ const boxStyles = tv({
         // selected
         'group-selected:bg-primary',
         'group-selected:group-hover:bg-primary',
-        'group-selected:border-accent',
-        'group-selected:group-hover:border-accent',
         // indeterminate
         'group-indeterminate:bg-primary',
         'group-indeterminate:group-hover:bg-primary',
-        'group-indeterminate:border-accent',
-        'group-indeterminate:group-hover:border-accent',
     ],
 })
 
@@ -91,10 +87,10 @@ const iconStyles = tv({
         'transition-colors',
         'stroke-transparent',
         // hover
-        'group-hover:stroke-[var(--theme-default-text-lo-contrast)]',
-        'group-hover/row:stroke-[var(--theme-default-text-lo-contrast)]',
-        'group-selected:stroke-[var(--theme-default-text-accent)]',
-        'group-indeterminate:stroke-[var(--theme-default-text-accent)]',
+        'group-hover:stroke-(--theme-default-text-lo-contrast)',
+        'group-hover/row:stroke-(--theme-default-text-lo-contrast)',
+        'group-selected:stroke-(--theme-default-text-accent)',
+        'group-indeterminate:stroke-(--theme-default-text-accent)',
     ],
 })
 
@@ -156,7 +152,7 @@ function CheckboxLabel({ description, label }: { description?: string; label: st
         <div>
             <Label className='text-hi-contrast mb-0 flex items-center gap-1'>{label}</Label>
             {description != null ? (
-                <Description className='!mt-0'>{description}</Description>
+                <Description className='mt-0!'>{description}</Description>
             ) : null}
         </div>
     )

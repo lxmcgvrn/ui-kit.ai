@@ -44,7 +44,7 @@ export function DocsSearchDialog() {
             onOpenChange={handleOpenChange}
         >
             <Button
-                className='!h-7 px-2 rounded-full justify-between shadow-none'
+                className='h-7! px-2 rounded-full justify-between shadow-none'
                 variant='secondary'
             >
                 <SearchIcon className='text-lo-contrast' />
@@ -53,7 +53,7 @@ export function DocsSearchDialog() {
             <DialogModalOverlay>
                 <DialogModal>
                     <Dialog
-                        className='md:!h-[50vh] w-full'
+                        className='md:h-[50vh]! w-full'
                         width='md'
                     >
                         <Autocomplete>

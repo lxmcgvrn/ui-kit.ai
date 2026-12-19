@@ -12,7 +12,7 @@ export function AllComponentsCards() {
         <>
             {getComponentPages().map((page) => (
                 <CardLink
-                    className='group bg-transparent border-none rounded-none !shadow-none'
+                    className='group bg-transparent border-none rounded-none shadow-none!'
                     href={page.href}
                     key={page.slug}
                 >
