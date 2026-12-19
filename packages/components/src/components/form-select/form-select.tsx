@@ -5,6 +5,7 @@ import { useController, useFormContext } from 'react-hook-form'
 import type { OptionsSchema } from '../../types/options'
 import type { Form } from '../form/form'
 
+import { useFormFieldRef } from '../../lib/use-form-field-ref'
 import { FieldError } from '../field-error/field-error'
 import { Select, type SelectProps } from '../select/select'
 
@@ -44,7 +45,7 @@ export function FormSelect<T extends OptionsSchema<'listbox'> = OptionsSchema<'l
                 onChange(key)
                 props.onChange?.(key)
             }}
-            ref={ref}
+            ref={useFormFieldRef(ref, props.ref)}
             validationBehavior='aria' // Let React Hook Form handle validation instead of the browser.
             value={value ?? null}
         >

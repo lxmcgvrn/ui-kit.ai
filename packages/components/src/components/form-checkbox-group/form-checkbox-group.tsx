@@ -4,6 +4,7 @@ import { useController, useFormContext } from 'react-hook-form'
 
 import type { Form } from '../form/form'
 
+import { useFormFieldRef } from '../../lib/use-form-field-ref'
 import { CheckboxGroup, type CheckboxGroupProps } from '../checkbox-group/checkbox-group'
 import { FieldError } from '../field-error/field-error'
 
@@ -38,7 +39,7 @@ export function FormCheckboxGroup({ children, ...props }: FormCheckboxGroupProps
                 onChange(k)
                 props.onChange?.(k)
             }}
-            ref={ref}
+            ref={useFormFieldRef(ref, props.ref)}
             validationBehavior='aria' // Let React Hook Form handle validation instead of the browser.
             value={value}
         >
