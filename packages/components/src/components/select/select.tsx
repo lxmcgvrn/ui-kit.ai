@@ -151,7 +151,9 @@ export function SelectButton({
                     'placeholder-shown:text-placeholder',
                 ])}
             >
-                {({ selectedText }) => selectedText}
+                {({ defaultChildren, isPlaceholder, selectedText }) =>
+                    isPlaceholder ? defaultChildren : selectedText
+                }
             </AriaSelectValue>
             {renderSlot(slotRight, {
                 className: 'text-placeholder [&:is(svg)]:size-3 [&:is(svg)]:shrink-0',
