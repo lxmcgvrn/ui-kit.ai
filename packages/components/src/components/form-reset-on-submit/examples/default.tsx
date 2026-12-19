@@ -1,30 +1,26 @@
 'use client'
 
-import { zodResolver } from '@hookform/resolvers/zod'
-import { Form, FormResetOnSubmit, FormTextField } from '@ui-kit.ai/components'
-import { z } from 'zod'
-
-const schema = z.object({
-    name: z.string().min(1, 'Name is required'),
-})
+import {
+    Form,
+    FormResetOnSubmit,
+    FormSubmitButton,
+    FormTextField,
+    Input,
+    Label,
+} from '@ui-kit.ai/components'
 
 export default function FormResetOnSubmitDefault() {
     return (
-        <Form<z.infer<typeof schema>>
-            onSubmit={async (data) => {
-                await new Promise((resolve) => setTimeout(resolve, 1000))
-                alert(`Submitted: ${JSON.stringify(data, null, 2)}`)
-            }}
-            options={{ resolver: zodResolver(schema) }}
-        >
+        <Form onSubmit={() => {}}>
+            <FormResetOnSubmit />
             <FormTextField
                 className='mb-4'
                 name='name'
             >
-                <input placeholder='Enter your name' />
+                <Label>Name</Label>
+                <Input />
             </FormTextField>
-            <button type='submit'>Submit</button>
-            <FormResetOnSubmit />
+            <FormSubmitButton />
         </Form>
     )
 }
