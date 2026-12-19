@@ -11,7 +11,7 @@ import type {
     TableProps as RACTableProps,
 } from 'react-aria-components'
 
-import { ArrowUpDown as IconArrowsUpDown, ArrowUp as IconArrowUp } from 'lucide-react'
+import { LucideArrowUp, LucideArrowUpDown } from 'lucide-react'
 import {
     Button as RACButton,
     Cell as RACCell,
@@ -234,7 +234,7 @@ function ColumnSortControl({ sortDirection }: { sortDirection: RACSortDirection 
                 !sortDirection ? 'opacity-50' : null
             )}
         >
-            {sortDirection ? <IconArrowUp aria-hidden /> : <IconArrowsUpDown aria-hidden />}
+            {sortDirection ? <LucideArrowUp aria-hidden /> : <LucideArrowUpDown aria-hidden />}
         </span>
     )
 }

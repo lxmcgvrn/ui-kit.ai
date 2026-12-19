@@ -12,7 +12,7 @@ import {
     TooltipTrigger,
 } from '@ui-kit.ai/components'
 import { Color } from '@ui-kit.ai/theme'
-import { CircleSlash2 } from 'lucide-react'
+import { LucideCircleSlash2 } from 'lucide-react'
 import { Button as RACButton } from 'react-aria-components'
 import { twMerge } from 'tailwind-variants'
 
@@ -81,7 +81,7 @@ function CellBorder({
                         className
                     )}
                 >
-                    <CircleSlash2 className='stroke-current *:stroke-1' />
+                    <LucideCircleSlash2 className='stroke-current *:stroke-1' />
                 </RACButton>
                 <Tooltip>
                     <p>

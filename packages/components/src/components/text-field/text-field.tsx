@@ -3,7 +3,7 @@
 import type { ComponentProps, ComponentPropsWithoutRef, ForwardedRef } from 'react'
 import type { TextFieldProps as RACTextFieldProps } from 'react-aria-components'
 
-import { ClipboardIcon, EyeIcon, EyeOffIcon, XIcon } from 'lucide-react'
+import { LucideClipboard, LucideEye, LucideEyeOff, LucideX } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
 import {
     ButtonContext as RACButtonContext,
@@ -125,7 +125,7 @@ export function TextFieldClearButton(props: TextFieldClearButtonProps) {
                 }
                 slot='clear'
             >
-                <XIcon />
+                <LucideX />
             </FieldButton>
 
             <Tooltip placement='top'>Clear</Tooltip>
@@ -147,7 +147,7 @@ export function TextFieldCopyButton(props: TextFieldCopyButtonProps) {
                 {...props}
                 slot='copy'
             >
-                <ClipboardIcon />
+                <LucideClipboard />
             </FieldButton>
 
             <Tooltip placement='top'>Copy to clipboard</Tooltip>
@@ -173,7 +173,7 @@ export function TextFieldVisibilityButton(props: TextFieldVisibilityButtonProps)
                 {...props}
                 slot='visibility'
             >
-                {isHidden ? <EyeOffIcon /> : <EyeIcon />}
+                {isHidden ? <LucideEyeOff /> : <LucideEye />}
             </FieldButton>
 
             <Tooltip placement='top'>{label}</Tooltip>

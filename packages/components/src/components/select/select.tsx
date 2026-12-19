@@ -6,7 +6,7 @@ import type {
     SelectProps as RACSelectProps,
 } from 'react-aria-components'
 
-import { ChevronsUpDownIcon } from 'lucide-react'
+import { LucideChevronsUpDown } from 'lucide-react'
 import { useContext } from 'react'
 import {
     Button as RACButton,
@@ -112,7 +112,7 @@ export interface SelectButtonProps extends RACButtonProps {
 export function SelectButton({
     isBorderless,
     slotLeft,
-    slotRight = <ChevronsUpDownIcon aria-hidden />,
+    slotRight = <LucideChevronsUpDown aria-hidden />,
     ...props
 }: SelectButtonProps) {
     const state = useContext(RACSelectStateContext)

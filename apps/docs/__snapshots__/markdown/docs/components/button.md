@@ -39,17 +39,17 @@ import { Button } from "@ui-kit.ai/components";
 
 ```tsx
 import { Button } from "@ui-kit.ai/components";
-import { StarIcon } from "lucide-react";
+import { LucideStar } from "lucide-react";
 
 <div className="flex gap-2">
   <Button aria-label="button" isIcon variant="primary">
-    <StarIcon />
+    <LucideStar />
   </Button>
   <Button aria-label="button" isIcon variant="secondary">
-    <StarIcon />
+    <LucideStar />
   </Button>
   <Button aria-label="button" isIcon variant="tertiary">
-    <StarIcon />
+    <LucideStar />
   </Button>
 </div>
 ```
@@ -112,16 +112,16 @@ import { Button } from "@ui-kit.ai/components";
 
 ```tsx
 import { Button } from "@ui-kit.ai/components";
-import { StarIcon } from "lucide-react";
+import { LucideStar } from "lucide-react";
 
 <div className="flex gap-2">
-  <Button slotLeft={<StarIcon />} variant="primary">
+  <Button slotLeft={<LucideStar />} variant="primary">
     Primary
   </Button>
-  <Button slotLeft={<StarIcon />} variant="secondary">
+  <Button slotLeft={<LucideStar />} variant="secondary">
     Secondary
   </Button>
-  <Button slotLeft={<StarIcon />} variant="tertiary">
+  <Button slotLeft={<LucideStar />} variant="tertiary">
     Tertiary
   </Button>
 </div>
@@ -131,16 +131,16 @@ import { StarIcon } from "lucide-react";
 
 ```tsx
 import { Button } from "@ui-kit.ai/components";
-import { StarIcon } from "lucide-react";
+import { LucideStar } from "lucide-react";
 
 <div className="flex gap-2">
-  <Button slotRight={<StarIcon />} variant="primary">
+  <Button slotRight={<LucideStar />} variant="primary">
     Primary
   </Button>
-  <Button slotRight={<StarIcon />} variant="secondary">
+  <Button slotRight={<LucideStar />} variant="secondary">
     Secondary
   </Button>
-  <Button slotRight={<StarIcon />} variant="tertiary">
+  <Button slotRight={<LucideStar />} variant="tertiary">
     Tertiary
   </Button>
 </div>

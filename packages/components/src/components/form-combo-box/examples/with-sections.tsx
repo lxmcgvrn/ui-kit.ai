@@ -10,7 +10,13 @@ import {
     FormComboBox,
     Label,
 } from '@ui-kit.ai/components'
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, SearchIcon } from 'lucide-react'
+import {
+    LucideApple,
+    LucideBanana,
+    LucideCarrot,
+    LucideLeafyGreen,
+    LucideSearch,
+} from 'lucide-react'
 
 export default function FormComboBoxWithSections() {
     return (
@@ -20,16 +26,16 @@ export default function FormComboBoxWithSections() {
                     {
                         id: 'fruits',
                         items: [
-                            { icon: <BananaIcon />, id: 'banana', textValue: 'Banana' },
-                            { icon: <AppleIcon />, id: 'apple', textValue: 'Apple' },
+                            { icon: <LucideBanana />, id: 'banana', textValue: 'Banana' },
+                            { icon: <LucideApple />, id: 'apple', textValue: 'Apple' },
                         ],
                         textValue: 'Fruits',
                     },
                     {
                         id: 'vegetables',
                         items: [
-                            { icon: <CarrotIcon />, id: 'carrot', textValue: 'Carrot' },
-                            { icon: <LeafyGreenIcon />, id: 'spinach', textValue: 'Spinach' },
+                            { icon: <LucideCarrot />, id: 'carrot', textValue: 'Carrot' },
+                            { icon: <LucideLeafyGreen />, id: 'spinach', textValue: 'Spinach' },
                         ],
                         textValue: 'Vegetables',
                     },
@@ -39,7 +45,7 @@ export default function FormComboBoxWithSections() {
                 <Label>This is a label for a field</Label>
                 <ComboBoxFieldGroup>
                     <ComboBoxInput
-                        icon={<SearchIcon />}
+                        icon={<LucideSearch />}
                         isBorderless
                         placeholder='Type to search...'
                     />

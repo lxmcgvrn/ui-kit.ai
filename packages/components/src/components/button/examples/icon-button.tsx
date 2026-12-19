@@ -1,5 +1,5 @@
 import { Button } from '@ui-kit.ai/components'
-import { StarIcon } from 'lucide-react'
+import { LucideStar } from 'lucide-react'
 
 export default function ButtonIconButton() {
     return (
@@ -9,21 +9,21 @@ export default function ButtonIconButton() {
                 isIcon
                 variant='primary'
             >
-                <StarIcon />
+                <LucideStar />
             </Button>
             <Button
                 aria-label='button'
                 isIcon
                 variant='secondary'
             >
-                <StarIcon />
+                <LucideStar />
             </Button>
             <Button
                 aria-label='button'
                 isIcon
                 variant='tertiary'
             >
-                <StarIcon />
+                <LucideStar />
             </Button>
         </div>
     )

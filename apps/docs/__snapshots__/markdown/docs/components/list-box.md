@@ -7,14 +7,14 @@
 
 ```tsx
 import { ListBox } from "@ui-kit.ai/components";
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from "lucide-react";
+import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen } from "lucide-react";
 
 <ListBox
   items={[
-    { icon: <AppleIcon />, id: "apple", textValue: "Apple" },
-    { icon: <BananaIcon />, id: "banana", textValue: "Banana" },
-    { icon: <CarrotIcon />, id: "carrot", textValue: "Carrot" },
-    { icon: <LeafyGreenIcon />, id: "spinach", textValue: "Spinach" },
+    { icon: <LucideApple />, id: "apple", textValue: "Apple" },
+    { icon: <LucideBanana />, id: "banana", textValue: "Banana" },
+    { icon: <LucideCarrot />, id: "carrot", textValue: "Carrot" },
+    { icon: <LucideLeafyGreen />, id: "spinach", textValue: "Spinach" },
   ]}
 />
 ```
@@ -25,7 +25,7 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from "lucide-react"
 
 ```tsx
 import { ListBox } from "@ui-kit.ai/components";
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from "lucide-react";
+import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen } from "lucide-react";
 
 <ListBox
   disabledKeys={["carrot", "spinach"]}
@@ -33,16 +33,16 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from "lucide-react"
     {
       id: "fruits",
       items: [
-        { icon: <BananaIcon />, id: "banana", textValue: "Banana" },
-        { icon: <AppleIcon />, id: "apple", textValue: "Apple" },
+        { icon: <LucideBanana />, id: "banana", textValue: "Banana" },
+        { icon: <LucideApple />, id: "apple", textValue: "Apple" },
       ],
       textValue: "Fruits",
     },
     {
       id: "vegetables",
       items: [
-        { icon: <CarrotIcon />, id: "carrot", textValue: "Carrot" },
-        { icon: <LeafyGreenIcon />, id: "spinach", textValue: "Spinach" },
+        { icon: <LucideCarrot />, id: "carrot", textValue: "Carrot" },
+        { icon: <LucideLeafyGreen />, id: "spinach", textValue: "Spinach" },
       ],
       textValue: "Vegetables",
     },
@@ -54,23 +54,23 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from "lucide-react"
 
 ```tsx
 import { ListBox } from "@ui-kit.ai/components";
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from "lucide-react";
+import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen } from "lucide-react";
 
 <ListBox
   items={[
     {
       id: "fruits",
       items: [
-        { icon: <BananaIcon />, id: "banana", textValue: "Banana" },
-        { icon: <AppleIcon />, id: "apple", textValue: "Apple" },
+        { icon: <LucideBanana />, id: "banana", textValue: "Banana" },
+        { icon: <LucideApple />, id: "apple", textValue: "Apple" },
       ],
       textValue: "Fruits",
     },
     {
       id: "vegetables",
       items: [
-        { icon: <CarrotIcon />, id: "carrot", textValue: "Carrot" },
-        { icon: <LeafyGreenIcon />, id: "spinach", textValue: "Spinach" },
+        { icon: <LucideCarrot />, id: "carrot", textValue: "Carrot" },
+        { icon: <LucideLeafyGreen />, id: "spinach", textValue: "Spinach" },
       ],
       textValue: "Vegetables",
     },
@@ -82,23 +82,23 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from "lucide-react"
 
 ```tsx
 import { ListBox } from "@ui-kit.ai/components";
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from "lucide-react";
+import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen } from "lucide-react";
 
 <ListBox
   items={[
     {
       id: "fruits",
       items: [
-        { icon: <BananaIcon />, id: "banana", textValue: "Banana" },
-        { icon: <AppleIcon />, id: "apple", textValue: "Apple" },
+        { icon: <LucideBanana />, id: "banana", textValue: "Banana" },
+        { icon: <LucideApple />, id: "apple", textValue: "Apple" },
       ],
       textValue: "Fruits",
     },
     {
       id: "vegetables",
       items: [
-        { icon: <CarrotIcon />, id: "carrot", textValue: "Carrot" },
-        { icon: <LeafyGreenIcon />, id: "spinach", textValue: "Spinach" },
+        { icon: <LucideCarrot />, id: "carrot", textValue: "Carrot" },
+        { icon: <LucideLeafyGreen />, id: "spinach", textValue: "Spinach" },
       ],
       textValue: "Vegetables",
     },
@@ -110,23 +110,23 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from "lucide-react"
 
 ```tsx
 import { ListBox } from "@ui-kit.ai/components";
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from "lucide-react";
+import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen } from "lucide-react";
 
 <ListBox
   items={[
     {
       id: "fruits",
       items: [
-        { icon: <BananaIcon />, id: "banana", textValue: "Banana" },
-        { icon: <AppleIcon />, id: "apple", textValue: "Apple" },
+        { icon: <LucideBanana />, id: "banana", textValue: "Banana" },
+        { icon: <LucideApple />, id: "apple", textValue: "Apple" },
       ],
       textValue: "Fruits",
     },
     {
       id: "vegetables",
       items: [
-        { icon: <CarrotIcon />, id: "carrot", textValue: "Carrot" },
-        { icon: <LeafyGreenIcon />, id: "spinach", textValue: "Spinach" },
+        { icon: <LucideCarrot />, id: "carrot", textValue: "Carrot" },
+        { icon: <LucideLeafyGreen />, id: "spinach", textValue: "Spinach" },
       ],
       textValue: "Vegetables",
     },
@@ -138,23 +138,23 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from "lucide-react"
 
 ```tsx
 import { ListBox } from "@ui-kit.ai/components";
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from "lucide-react";
+import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen } from "lucide-react";
 
 <ListBox
   items={[
     {
       id: "fruits",
       items: [
-        { icon: <BananaIcon />, id: "banana", textValue: "Banana" },
-        { icon: <AppleIcon />, id: "apple", textValue: "Apple" },
+        { icon: <LucideBanana />, id: "banana", textValue: "Banana" },
+        { icon: <LucideApple />, id: "apple", textValue: "Apple" },
       ],
       textValue: "Fruits",
     },
     {
       id: "vegetables",
       items: [
-        { icon: <CarrotIcon />, id: "carrot", textValue: "Carrot" },
-        { icon: <LeafyGreenIcon />, id: "spinach", textValue: "Spinach" },
+        { icon: <LucideCarrot />, id: "carrot", textValue: "Carrot" },
+        { icon: <LucideLeafyGreen />, id: "spinach", textValue: "Spinach" },
       ],
       textValue: "Vegetables",
     },

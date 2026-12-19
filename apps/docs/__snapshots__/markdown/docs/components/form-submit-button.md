@@ -6,7 +6,7 @@
 
 ```tsx
 import { FieldGroup, Form, FormSubmitButton, FormTextField, Input, Label, TextFieldClearButton } from "@ui-kit.ai/components";
-import { AtSignIcon } from "lucide-react";
+import { LucideAtSign } from "lucide-react";
 
 <Form
   className="flex flex-col"
@@ -18,7 +18,7 @@ import { AtSignIcon } from "lucide-react";
     <Label>This is a label for a field</Label>
     <FieldGroup>
       <Input
-        icon={<AtSignIcon />}
+        icon={<LucideAtSign />}
         isBorderless
         placeholder="Enter your email address"
       />
@@ -35,7 +35,7 @@ import { AtSignIcon } from "lucide-react";
 
 ```tsx
 import { FieldGroup, Form, FormSubmitButton, FormTextField, Input, Label, TextFieldClearButton } from "@ui-kit.ai/components";
-import { AtSignIcon } from "lucide-react";
+import { LucideAtSign } from "lucide-react";
 
 <Form
   className="flex flex-col"
@@ -47,7 +47,7 @@ import { AtSignIcon } from "lucide-react";
     <Label>This is a label for a field</Label>
     <FieldGroup>
       <Input
-        icon={<AtSignIcon />}
+        icon={<LucideAtSign />}
         isBorderless
         placeholder="Enter your email address"
       />

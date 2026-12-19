@@ -47,11 +47,11 @@ import { FieldGroup, Input, Select, SelectButton, TextField } from "@ui-kit.ai/c
 
 ```tsx
 import { FieldGroup, Input, Kbd, SearchField } from "@ui-kit.ai/components";
-import { SearchIcon } from "lucide-react";
+import { LucideSearch } from "lucide-react";
 
 <FieldGroup>
   <SearchField aria-label="Search">
-    <Input icon={<SearchIcon />} isBorderless placeholder="Search..." />
+    <Input icon={<LucideSearch />} isBorderless placeholder="Search..." />
   </SearchField>
   <Kbd className="mr-1.5">/</Kbd>
 </FieldGroup>
