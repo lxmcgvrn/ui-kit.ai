@@ -96,7 +96,7 @@ import { Button, Tooltip, TooltipTrigger } from "@ui-kit.ai/components";
 | `aria-label` | `string` | Defines a string value that labels the current element. |
 | `aria-labelledby` | `string` | Identifies the element (or elements) that labels the current element. |
 | `arrowBoundaryOffset` | `number` | The minimum distance the arrow's edge should be from the edge of the overlay element. Default: `0` |
-| `className` | `ClassNameOrFunction<TooltipRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. Default: `"react-aria-Tooltip"` |
+| `className` | `ClassNameOrFunction<TooltipRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
 | `containerPadding` | `number` | The placement padding that should be applied between the element and its surrounding container. Default: `12` |
 | `crossOffset` | `number` | The additional offset applied along the cross axis between the element and its anchor element. Default: `0` |
 | `defaultOpen` | `boolean` | Whether the overlay is open by default (uncontrolled). |

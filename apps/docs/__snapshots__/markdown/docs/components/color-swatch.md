@@ -52,7 +52,7 @@ import { ColorSwatch } from "@ui-kit.ai/components";
 | `aria-details` | `string` | Identifies the element (or elements) that provide a detailed, extended description for the object. |
 | `aria-label` | `string` | Defines a string value that labels the current element. |
 | `aria-labelledby` | `string` | Identifies the element (or elements) that labels the current element. |
-| `className` | `ClassNameOrFunction<ColorSwatchRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. Default: `"react-aria-ColorSwatch"` |
+| `className` | `ClassNameOrFunction<ColorSwatchRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
 | `color` | `string \| Color` | The color value to display in the swatch. |
 | `colorName` | `string` | A localized accessible name for the color. By default, a description is generated from the color value, but this can be overridden if you have a more specific color name (e.g. Pantone colors). |
 | `id` | `string` | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |

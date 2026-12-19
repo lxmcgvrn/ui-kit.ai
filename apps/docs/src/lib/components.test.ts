@@ -97,6 +97,12 @@ test.each(['ReactAria', 'ReactAttributes'])("leaves %s's element props out of it
     expect(getFixtureProps(name).map((prop) => prop.name)).not.toContain('onClick')
 })
 
+test("leaves out React Aria's own class name, which a component replaces", () => {
+    const className = getFixtureProps('ReactAria').find(({ name }) => name === 'className')
+
+    expect(className).toMatchObject({ defaultValue: null })
+})
+
 test('lists required props first, each group by name, ignoring case', () => {
     expect(getFixtureProps('Unsorted').map(({ isRequired, name }) => [name, isRequired])).toEqual([
         ['apricot', true],

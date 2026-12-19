@@ -41,7 +41,7 @@ import { TextArea } from "@ui-kit.ai/components";
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `className` | `ClassNameOrFunction<InputRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. Default: `"react-aria-TextArea"` |
+| `className` | `ClassNameOrFunction<InputRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
 | `isBorderless` | `boolean` | Whether to hide the field's border, such as when it sits inside another bordered element. |
 | `onHoverChange` | `(isHovering: boolean) => void` | Handler that is called when the hover state changes. |
 | `onHoverEnd` | `(e: HoverEvent) => void` | Handler that is called when a hover interaction ends. |

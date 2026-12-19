@@ -109,7 +109,7 @@ export default function ColorFieldThemePicker() {
 | `autoFocus` | `boolean` | Whether the element should receive focus on render. |
 | `channel` | `ColorChannel` | The color channel that this field edits. If not provided, the color is edited as a hex value. |
 | `children` | `ChildrenOrFunction<ColorFieldRenderProps>` | The children of the component. A function may be provided to alter the children based on component state. Default: `<Input />` |
-| `className` | `ClassNameOrFunction<ColorFieldRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. Default: `"react-aria-ColorField"` |
+| `className` | `ClassNameOrFunction<ColorFieldRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
 | `colorSpace` | `ColorSpace` | The color space that the color field operates in if a `channel` prop is provided. If no `channel` is provided, the color field always displays the color as an RGB hex value. |
 | `defaultValue` | `string \| Color \| null` | The default value (uncontrolled). |
 | `excludeFromTabOrder` | `boolean` | Whether to exclude the element from the sequential tab order. If true, the element will not be focusable via the keyboard by tabbing. This should be avoided except in rare scenarios where an alternative means of accessing the element or its functionality via the keyboard is available. |

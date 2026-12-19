@@ -168,7 +168,7 @@ import { Description, Label, Select, SelectButton } from "@ui-kit.ai/components"
 | `autoComplete` | `string` | Describes the type of autocomplete functionality the input should provide if any. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefautocomplete). |
 | `autoFocus` | `boolean` | Whether the element should receive focus on render. |
 | `children` | `ChildrenOrFunction<SelectRenderProps>` | The children of the component. A function may be provided to alter the children based on component state. Default: `SelectButton` |
-| `className` | `ClassNameOrFunction<SelectRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. Default: `"react-aria-Select"` |
+| `className` | `ClassNameOrFunction<SelectRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
 | `defaultOpen` | `boolean` | Sets the default open state of the menu. |
 | `defaultValue` | `Key \| null` | The default value (uncontrolled). |
 | `disabledKeys` | `Iterable<Key>` | The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with. |

@@ -57,7 +57,7 @@ import { ColorSlider } from "@ui-kit.ai/components";
 | `aria-label` | `string` | Defines a string value that labels the current element. |
 | `aria-labelledby` | `string` | Identifies the element (or elements) that labels the current element. |
 | `children` | `ChildrenOrFunction<ColorSliderRenderProps>` | The children of the component. A function may be provided to alter the children based on component state. |
-| `className` | `ClassNameOrFunction<ColorSliderRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. Default: `"react-aria-ColorSlider"` |
+| `className` | `ClassNameOrFunction<ColorSliderRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
 | `colorSpace` | `ColorSpace` | The color space that the slider operates in. The `channel` must be in this color space. If not provided, this defaults to the color space of the `color` or `defaultColor` value. |
 | `defaultValue` | `string \| Color` | The default value (uncontrolled). |
 | `form` | `string` | The `<form>` element to associate the input with. The value of this attribute must be the id of a `<form>` in the same document. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#form). |

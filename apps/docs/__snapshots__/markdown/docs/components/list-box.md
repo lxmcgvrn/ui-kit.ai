@@ -171,7 +171,7 @@ import { ListBox } from "@ui-kit.ai/components";
 | `aria-label` | `string` | Defines a string value that labels the current element. |
 | `aria-labelledby` | `string` | Identifies the element (or elements) that labels the current element. |
 | `autoFocus` | `boolean \| FocusStrategy` | Whether to auto focus the listbox or an option. |
-| `className` | `ClassNameOrFunction<ListBoxRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. Default: `"react-aria-ListBox"` |
+| `className` | `ClassNameOrFunction<ListBoxRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
 | `defaultSelectedKeys` | `Iterable<Key> \| "all"` | The initial selected keys in the collection (uncontrolled). |
 | `dependencies` | `readonly any[]` | Values that should invalidate the item cache when using dynamic collections. |
 | `disabledKeys` | `Iterable<Key>` | The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with. |

@@ -178,6 +178,11 @@ function readDefaults(props: ts.Symbol) {
     )
 }
 
+/** A prop's `@default`, unless it's React Aria's own class name, which our components replace. */
+function readDefaultTag(checker: ts.TypeChecker, prop: ts.Symbol) {
+    return readTags(checker, prop, 'default').find((text) => !text.includes('react-aria-'))
+}
+
 /**
  * A comment as Markdown, with each component it names as code, linked to its
  * page if that's one of `links`.
@@ -212,7 +217,7 @@ function readProp(
         written ?? checker.typeToString(checker.getTypeOfSymbol(prop), undefined, TYPE_FORMAT)
 
     return {
-        defaultValue: defaults.get(prop.name) ?? readTags(checker, prop, 'default')[0] ?? null,
+        defaultValue: defaults.get(prop.name) ?? readDefaultTag(checker, prop) ?? null,
         description: readMarkdown(prop.getDocumentationComment(checker), links),
         isRequired,
         name: prop.name,

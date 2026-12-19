@@ -66,7 +66,7 @@ import { FieldGroup, Input, Kbd, SearchField } from "@ui-kit.ai/components";
 | `aria-label` | `string` | Defines a string value that labels the current element. |
 | `aria-labelledby` | `string` | Identifies the element (or elements) that labels the current element. |
 | `children` | `ChildrenOrFunction<GroupRenderProps>` | The children of the component. A function may be provided to alter the children based on component state. |
-| `className` | `ClassNameOrFunction<GroupRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. Default: `"react-aria-Group"` |
+| `className` | `ClassNameOrFunction<GroupRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
 | `isBorderless` | `boolean` | Whether to hide the field's border, such as when it sits inside another bordered element. |
 | `isDisabled` | `boolean` | Whether the group is disabled. |
 | `isInvalid` | `boolean` | Whether the group is invalid. |

@@ -79,7 +79,7 @@ import { Breadcrumb, Breadcrumbs } from "@ui-kit.ai/components";
 | `aria-label` | `string` | Defines a string value that labels the current element. |
 | `aria-labelledby` | `string` | Identifies the element (or elements) that labels the current element. |
 | `children` | `React.ReactNode \| ((item: T) => React.ReactNode)` | The contents of the collection. |
-| `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. Default: `"react-aria-Breadcrumbs"` |
+| `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
 | `dependencies` | `readonly any[]` | Values that should invalidate the item cache when using dynamic collections. |
 | `id` | `string` | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |
 | `isDisabled` | `boolean` | Whether the breadcrumbs are disabled. |

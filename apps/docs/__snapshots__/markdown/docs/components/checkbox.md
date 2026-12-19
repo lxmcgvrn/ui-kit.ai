@@ -48,7 +48,7 @@ import { Checkbox } from "@ui-kit.ai/components";
 | `aria-label` | `string` | Defines a string value that labels the current element. |
 | `aria-labelledby` | `string` | Identifies the element (or elements) that labels the current element. |
 | `autoFocus` | `boolean` | Whether the element should receive focus on render. |
-| `className` | `ClassNameOrFunction<CheckboxRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. Default: `"react-aria-Checkbox"` |
+| `className` | `ClassNameOrFunction<CheckboxRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
 | `defaultSelected` | `boolean` | Whether the element should be selected (uncontrolled). |
 | `description` | `string` | More detail, shown below the label. |
 | `excludeFromTabOrder` | `boolean` | Whether to exclude the element from the sequential tab order. If true, the element will not be focusable via the keyboard by tabbing. This should be avoided except in rare scenarios where an alternative means of accessing the element or its functionality via the keyboard is available. |

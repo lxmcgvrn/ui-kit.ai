@@ -168,7 +168,7 @@ import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from "@ui-kit.
 | `arrowBoundaryOffset` | `number` | The minimum distance the arrow's edge should be from the edge of the overlay element. Default: `0` |
 | `arrowRef` | `RefObject<Element \| null>` | A ref for the popover arrow element. |
 | `boundaryElement` | `Element` | Element that that serves as the positioning boundary. Default: `document.body` |
-| `className` | `ClassNameOrFunction<PopoverRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. Default: `"react-aria-Popover"` |
+| `className` | `ClassNameOrFunction<PopoverRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
 | `containerPadding` | `number` | The placement padding that should be applied between the element and its surrounding container. Default: `12` |
 | `crossOffset` | `number` | The additional offset applied along the cross axis between the element and its anchor element. Default: `0` |
 | `defaultOpen` | `boolean` | Whether the overlay is open by default (uncontrolled). |

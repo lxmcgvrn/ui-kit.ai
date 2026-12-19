@@ -222,7 +222,7 @@ import { ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput,
 | `aria-labelledby` | `string` | Identifies the element (or elements) that labels the current element. |
 | `autoFocus` | `boolean` | Whether the element should receive focus on render. |
 | `children` | `ChildrenOrFunction<ComboBoxRenderProps>` | The children of the component. A function may be provided to alter the children based on component state. |
-| `className` | `ClassNameOrFunction<ComboBoxRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. Default: `"react-aria-ComboBox"` |
+| `className` | `ClassNameOrFunction<ComboBoxRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
 | `defaultFilter` | `(textValue: string, inputValue: string) => boolean` | The filter function used to determine if an option should be included in the combo box list. By default, a language-sensitive "contains" filter from `useFilter` is used. |
 | `defaultInputValue` | `string` | The default value of the ComboBox input (uncontrolled). |
 | `defaultItems` | `Iterable<T>` | The list of ComboBox items (uncontrolled). |

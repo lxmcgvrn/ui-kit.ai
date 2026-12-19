@@ -21,7 +21,7 @@ import { Disclosure, DisclosureButton, DisclosurePanel } from "@ui-kit.ai/compon
 | Prop | Type | Description |
 | --- | --- | --- |
 | `children` | `ChildrenOrFunction<DisclosureRenderProps>` | The children of the component. A function may be provided to alter the children based on component state. |
-| `className` | `ClassNameOrFunction<DisclosureRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. Default: `"react-aria-Disclosure"` |
+| `className` | `ClassNameOrFunction<DisclosureRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
 | `defaultExpanded` | `boolean` | Whether the disclosure is expanded by default (uncontrolled). |
 | `id` | `Key` | An id for the disclosure when used within a DisclosureGroup, matching the id used in `expandedKeys`. |
 | `isDisabled` | `boolean` | Whether the disclosure is disabled. |
