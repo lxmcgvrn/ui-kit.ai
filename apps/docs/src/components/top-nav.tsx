@@ -34,6 +34,7 @@ export function TopNav() {
                     target='_blank'
                     variant='tertiary'
                 >
+                    {/* eslint-disable-next-line @typescript-eslint/no-deprecated */}
                     <Github />
                 </LinkButton>
                 {/* <Button

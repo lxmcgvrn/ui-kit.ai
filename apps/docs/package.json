@@ -12,9 +12,11 @@
     "type": "module",
     "scripts": {
         "build": "next build && tsx src/write-markdown.ts",
+        "check:eslint": "eslint .",
         "check:site": "vitest run --testTimeout=30000 site.test",
         "check:tsc": "next typegen && tsc",
         "dev": "next dev",
+        "fix:eslint": "eslint . --fix",
         "start": "next start"
     },
     "dependencies": {

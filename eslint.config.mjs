@@ -22,6 +22,7 @@ const ignores = {
         '**/.turbo',
         '**/__snapshots__',
         '**/dist',
+        '**/next-env.d.ts',
         '**/node_modules',
         '**/out',
         '**/vite.config.mjs.timestamp-*.mjs',
@@ -49,7 +50,8 @@ const language = {
             ecmaFeatures: {
                 jsx: true,
             },
-            projectService: true,
+            // In no `tsconfig.json`, as its MDX nodes have no types.
+            projectService: { allowDefaultProject: ['apps/docs/rehype-article.mjs'] },
             tsconfigRootDir: import.meta.dirname,
         },
     },
@@ -122,7 +124,7 @@ const perfectionist = {
 
 /** @type {import('eslint').Linter.FlatConfig} */
 const tests = {
-    files: ['**/src/test/**/*.tsx', '**/*.test.*'],
+    files: ['**/src/test/**/*.tsx', '**/*.test.{ts,tsx}'],
     name: 'ui-kit/tests',
     rules: {
         'sonarjs/no-duplicate-string': 'off',
