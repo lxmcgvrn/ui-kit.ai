@@ -1,17 +1,17 @@
 'use client'
 
+import { IconApple, IconBanana, IconCarrot, IconLeaf } from '@tabler/icons-react'
 import { Description, Form, FormSelect, Label, SelectButton } from '@ui-kit.ai/components'
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from 'lucide-react'
 
 export default function FormSelectDefault() {
     return (
         <Form onSubmit={() => {}}>
             <FormSelect
                 items={[
-                    { icon: <AppleIcon />, id: 'apple', textValue: 'Apple' },
-                    { icon: <BananaIcon />, id: 'banana', textValue: 'Banana' },
-                    { icon: <CarrotIcon />, id: 'carrot', textValue: 'Carrot' },
-                    { icon: <LeafyGreenIcon />, id: 'spinach', textValue: 'Spinach' },
+                    { icon: <IconApple />, id: 'apple', textValue: 'Apple' },
+                    { icon: <IconBanana />, id: 'banana', textValue: 'Banana' },
+                    { icon: <IconCarrot />, id: 'carrot', textValue: 'Carrot' },
+                    { icon: <IconLeaf />, id: 'spinach', textValue: 'Spinach' },
                 ]}
                 name='select'
             >

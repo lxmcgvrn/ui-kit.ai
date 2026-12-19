@@ -1,5 +1,5 @@
+import { IconSearchOff } from '@tabler/icons-react'
 import { Button, EmptyState } from '@ui-kit.ai/components'
-import { SearchXIcon } from 'lucide-react'
 
 export default function EmptyStateDefault() {
     return (
@@ -19,7 +19,7 @@ export default function EmptyStateDefault() {
                 </Button>,
             ]}
             body='This is the body'
-            icon={<SearchXIcon />}
+            icon={<IconSearchOff />}
             title='This is the title'
         />
     )

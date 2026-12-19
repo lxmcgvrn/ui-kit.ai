@@ -5,16 +5,16 @@
 -   [Source](https://github.com/lxmcgvrn/ui-kit.ai/blob/main/packages/components/src/components/form-select)
 
 ```tsx
+import { IconApple, IconBanana, IconCarrot, IconLeaf } from "@tabler/icons-react";
 import { Description, Form, FormSelect, Label, SelectButton } from "@ui-kit.ai/components";
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from "lucide-react";
 
 <Form onSubmit={() => {}}>
   <FormSelect
     items={[
-      { icon: <AppleIcon />, id: "apple", textValue: "Apple" },
-      { icon: <BananaIcon />, id: "banana", textValue: "Banana" },
-      { icon: <CarrotIcon />, id: "carrot", textValue: "Carrot" },
-      { icon: <LeafyGreenIcon />, id: "spinach", textValue: "Spinach" },
+      { icon: <IconApple />, id: "apple", textValue: "Apple" },
+      { icon: <IconBanana />, id: "banana", textValue: "Banana" },
+      { icon: <IconCarrot />, id: "carrot", textValue: "Carrot" },
+      { icon: <IconLeaf />, id: "spinach", textValue: "Spinach" },
     ]}
     name="select"
   >
@@ -30,8 +30,8 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from "lucide-react"
 ### Disabled keys
 
 ```tsx
+import { IconApple, IconBanana, IconCarrot, IconLeaf } from "@tabler/icons-react";
 import { Description, Form, FormSelect, Label, SelectButton } from "@ui-kit.ai/components";
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from "lucide-react";
 
 <Form onSubmit={() => {}}>
   <FormSelect
@@ -40,16 +40,16 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from "lucide-react"
       {
         id: "fruits",
         items: [
-          { icon: <BananaIcon />, id: "banana", textValue: "Banana" },
-          { icon: <AppleIcon />, id: "apple", textValue: "Apple" },
+          { icon: <IconBanana />, id: "banana", textValue: "Banana" },
+          { icon: <IconApple />, id: "apple", textValue: "Apple" },
         ],
         textValue: "Fruits",
       },
       {
         id: "vegetables",
         items: [
-          { icon: <CarrotIcon />, id: "carrot", textValue: "Carrot" },
-          { icon: <LeafyGreenIcon />, id: "spinach", textValue: "Spinach" },
+          { icon: <IconCarrot />, id: "carrot", textValue: "Carrot" },
+          { icon: <IconLeaf />, id: "spinach", textValue: "Spinach" },
         ],
         textValue: "Vegetables",
       },
@@ -66,24 +66,24 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from "lucide-react"
 ### Borderless
 
 ```tsx
+import { IconApple, IconBanana, IconCarrot, IconLeaf } from "@tabler/icons-react";
 import { Description, Label, Select, SelectButton } from "@ui-kit.ai/components";
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from "lucide-react";
 
 <Select
   items={[
     {
       id: "fruits",
       items: [
-        { icon: <BananaIcon />, id: "banana", textValue: "Banana" },
-        { icon: <AppleIcon />, id: "apple", textValue: "Apple" },
+        { icon: <IconBanana />, id: "banana", textValue: "Banana" },
+        { icon: <IconApple />, id: "apple", textValue: "Apple" },
       ],
       textValue: "Fruits",
     },
     {
       id: "vegetables",
       items: [
-        { icon: <CarrotIcon />, id: "carrot", textValue: "Carrot" },
-        { icon: <LeafyGreenIcon />, id: "spinach", textValue: "Spinach" },
+        { icon: <IconCarrot />, id: "carrot", textValue: "Carrot" },
+        { icon: <IconLeaf />, id: "spinach", textValue: "Spinach" },
       ],
       textValue: "Vegetables",
     },
@@ -99,8 +99,8 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from "lucide-react"
 ### Disabled
 
 ```tsx
+import { IconApple, IconBanana, IconCarrot, IconLeaf } from "@tabler/icons-react";
 import { Description, Form, FormSelect, Label, SelectButton } from "@ui-kit.ai/components";
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from "lucide-react";
 
 <Form onSubmit={() => {}}>
   <FormSelect
@@ -109,16 +109,16 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from "lucide-react"
       {
         id: "fruits",
         items: [
-          { icon: <BananaIcon />, id: "banana", textValue: "Banana" },
-          { icon: <AppleIcon />, id: "apple", textValue: "Apple" },
+          { icon: <IconBanana />, id: "banana", textValue: "Banana" },
+          { icon: <IconApple />, id: "apple", textValue: "Apple" },
         ],
         textValue: "Fruits",
       },
       {
         id: "vegetables",
         items: [
-          { icon: <CarrotIcon />, id: "carrot", textValue: "Carrot" },
-          { icon: <LeafyGreenIcon />, id: "spinach", textValue: "Spinach" },
+          { icon: <IconCarrot />, id: "carrot", textValue: "Carrot" },
+          { icon: <IconLeaf />, id: "spinach", textValue: "Spinach" },
         ],
         textValue: "Vegetables",
       },
@@ -135,8 +135,8 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from "lucide-react"
 ### Invalid
 
 ```tsx
+import { IconApple, IconBanana, IconCarrot, IconLeaf } from "@tabler/icons-react";
 import { Description, Form, FormSelect, Label, SelectButton } from "@ui-kit.ai/components";
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from "lucide-react";
 
 <Form onSubmit={() => {}}>
   <FormSelect
@@ -145,16 +145,16 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon } from "lucide-react"
       {
         id: "fruits",
         items: [
-          { icon: <BananaIcon />, id: "banana", textValue: "Banana" },
-          { icon: <AppleIcon />, id: "apple", textValue: "Apple" },
+          { icon: <IconBanana />, id: "banana", textValue: "Banana" },
+          { icon: <IconApple />, id: "apple", textValue: "Apple" },
         ],
         textValue: "Fruits",
       },
       {
         id: "vegetables",
         items: [
-          { icon: <CarrotIcon />, id: "carrot", textValue: "Carrot" },
-          { icon: <LeafyGreenIcon />, id: "spinach", textValue: "Spinach" },
+          { icon: <IconCarrot />, id: "carrot", textValue: "Carrot" },
+          { icon: <IconLeaf />, id: "spinach", textValue: "Spinach" },
         ],
         textValue: "Vegetables",
       },

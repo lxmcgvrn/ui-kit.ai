@@ -1,12 +1,12 @@
+import { IconSearch } from '@tabler/icons-react'
 import { FieldGroup, Input, SearchField, SearchFieldClearButton } from '@ui-kit.ai/components'
-import { SearchIcon } from 'lucide-react'
 
 export default function SearchFieldDefault() {
     return (
         <SearchField aria-label='Search'>
             <FieldGroup>
                 <Input
-                    icon={<SearchIcon />}
+                    icon={<IconSearch />}
                     isBorderless
                     placeholder='Search...'
                 />

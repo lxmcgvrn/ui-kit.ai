@@ -4,6 +4,7 @@
 import type { OptionsSchema } from '@ui-kit.ai/components'
 import type { ComponentProps, Dispatch, SetStateAction } from 'react'
 
+import { IconColorPicker } from '@tabler/icons-react'
 import {
     ColorField,
     ColorSlider,
@@ -21,7 +22,6 @@ import {
     SelectButton,
 } from '@ui-kit.ai/components'
 import { ColorPalette, PRESETS } from '@ui-kit.ai/theme'
-import { PipetteIcon } from 'lucide-react'
 import { useContext } from 'react'
 
 import { ThemeContext } from '../../components/providers/theme-provider'
@@ -157,7 +157,7 @@ function ThemeColorPicker({
                 />
                 <DialogTrigger>
                     <FieldButton>
-                        <PipetteIcon />
+                        <IconColorPicker />
                     </FieldButton>
                     <Popover>
                         <PopoverDialog className='min-w-64'>

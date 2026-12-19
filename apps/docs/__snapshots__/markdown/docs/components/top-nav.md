@@ -5,8 +5,8 @@
 -   [Source](https://github.com/lxmcgvrn/ui-kit.ai/blob/main/packages/components/src/components/top-nav)
 
 ```tsx
-import { Button, Link, TopNav } from "@ui-kit.ai/components";
-import { SearchIcon } from "lucide-react";
+import { IconBrandGithub } from "@tabler/icons-react";
+import { Link, LinkButton, TopNav } from "@ui-kit.ai/components";
 
 <TopNav>
   <div className="flex items-center gap-6">
@@ -39,9 +39,9 @@ import { SearchIcon } from "lucide-react";
     </div>
   </div>
   <div className="flex items-center gap-2">
-    <Button aria-label="Search" isIcon variant="tertiary">
-      <SearchIcon />
-    </Button>
+    <LinkButton aria-label="GitHub" href="#" isIcon variant="tertiary">
+      <IconBrandGithub />
+    </LinkButton>
   </div>
 </TopNav>
 ```

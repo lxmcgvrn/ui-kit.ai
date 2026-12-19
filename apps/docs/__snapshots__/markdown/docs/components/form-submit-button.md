@@ -5,8 +5,8 @@
 -   [Source](https://github.com/lxmcgvrn/ui-kit.ai/blob/main/packages/components/src/components/form-submit-button)
 
 ```tsx
+import { IconAt } from "@tabler/icons-react";
 import { FieldGroup, Form, FormSubmitButton, FormTextField, Input, Label, TextFieldClearButton } from "@ui-kit.ai/components";
-import { AtSignIcon } from "lucide-react";
 
 <Form
   className="flex flex-col"
@@ -18,7 +18,7 @@ import { AtSignIcon } from "lucide-react";
     <Label>This is a label for a field</Label>
     <FieldGroup>
       <Input
-        icon={<AtSignIcon />}
+        icon={<IconAt />}
         isBorderless
         placeholder="Enter your email address"
       />
@@ -34,8 +34,8 @@ import { AtSignIcon } from "lucide-react";
 ### With Custom Label
 
 ```tsx
+import { IconAt } from "@tabler/icons-react";
 import { FieldGroup, Form, FormSubmitButton, FormTextField, Input, Label, TextFieldClearButton } from "@ui-kit.ai/components";
-import { AtSignIcon } from "lucide-react";
 
 <Form
   className="flex flex-col"
@@ -47,7 +47,7 @@ import { AtSignIcon } from "lucide-react";
     <Label>This is a label for a field</Label>
     <FieldGroup>
       <Input
-        icon={<AtSignIcon />}
+        icon={<IconAt />}
         isBorderless
         placeholder="Enter your email address"
       />

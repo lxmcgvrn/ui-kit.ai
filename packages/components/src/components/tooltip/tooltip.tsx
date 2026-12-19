@@ -5,7 +5,7 @@ import type {
     TooltipTriggerComponentProps as RACTooltipTriggerProps,
 } from 'react-aria-components'
 
-import { Info as InfoIcon } from 'lucide-react'
+import { IconInfoCircle } from '@tabler/icons-react'
 import { type ComponentProps, type ForwardedRef, type ReactNode } from 'react'
 import {
     composeRenderProps,
@@ -123,7 +123,7 @@ export function TooltipInfoButton({ ref, ...props }: TooltipInfoButtonProps) {
             ref={ref}
             variant='tertiary'
         >
-            <InfoIcon />
+            <IconInfoCircle aria-hidden />
         </Button>
     )
 }

@@ -1,23 +1,23 @@
+import { IconStar } from '@tabler/icons-react'
 import { Button } from '@ui-kit.ai/components'
-import { StarIcon } from 'lucide-react'
 
 export default function ButtonSlotLeft() {
     return (
         <div className='flex gap-2'>
             <Button
-                slotLeft={<StarIcon />}
+                slotLeft={<IconStar />}
                 variant='primary'
             >
                 Primary
             </Button>
             <Button
-                slotLeft={<StarIcon />}
+                slotLeft={<IconStar />}
                 variant='secondary'
             >
                 Secondary
             </Button>
             <Button
-                slotLeft={<StarIcon />}
+                slotLeft={<IconStar />}
                 variant='tertiary'
             >
                 Tertiary

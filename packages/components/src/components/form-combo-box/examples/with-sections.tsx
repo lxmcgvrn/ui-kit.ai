@@ -1,5 +1,6 @@
 'use client'
 
+import { IconApple, IconBanana, IconCarrot, IconLeaf, IconSearch } from '@tabler/icons-react'
 import {
     ComboBoxButton,
     ComboBoxClearButton,
@@ -10,7 +11,6 @@ import {
     FormComboBox,
     Label,
 } from '@ui-kit.ai/components'
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, SearchIcon } from 'lucide-react'
 
 export default function FormComboBoxWithSections() {
     return (
@@ -20,16 +20,16 @@ export default function FormComboBoxWithSections() {
                     {
                         id: 'fruits',
                         items: [
-                            { icon: <BananaIcon />, id: 'banana', textValue: 'Banana' },
-                            { icon: <AppleIcon />, id: 'apple', textValue: 'Apple' },
+                            { icon: <IconBanana />, id: 'banana', textValue: 'Banana' },
+                            { icon: <IconApple />, id: 'apple', textValue: 'Apple' },
                         ],
                         textValue: 'Fruits',
                     },
                     {
                         id: 'vegetables',
                         items: [
-                            { icon: <CarrotIcon />, id: 'carrot', textValue: 'Carrot' },
-                            { icon: <LeafyGreenIcon />, id: 'spinach', textValue: 'Spinach' },
+                            { icon: <IconCarrot />, id: 'carrot', textValue: 'Carrot' },
+                            { icon: <IconLeaf />, id: 'spinach', textValue: 'Spinach' },
                         ],
                         textValue: 'Vegetables',
                     },
@@ -39,7 +39,7 @@ export default function FormComboBoxWithSections() {
                 <Label>This is a label for a field</Label>
                 <ComboBoxFieldGroup>
                     <ComboBoxInput
-                        icon={<SearchIcon />}
+                        icon={<IconSearch />}
                         isBorderless
                         placeholder='Type to search...'
                     />

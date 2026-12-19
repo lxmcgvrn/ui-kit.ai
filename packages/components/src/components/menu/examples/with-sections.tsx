@@ -1,5 +1,5 @@
+import { IconApple, IconBanana, IconCarrot, IconLeaf, IconMenu2 } from '@tabler/icons-react'
 import { Button, Menu, MenuTrigger, Popover } from '@ui-kit.ai/components'
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, MenuIcon } from 'lucide-react'
 
 export default function MenuWithSections() {
     return (
@@ -9,7 +9,7 @@ export default function MenuWithSections() {
                 isIcon
                 variant='secondary'
             >
-                <MenuIcon />
+                <IconMenu2 />
             </Button>
             <Popover>
                 <Menu
@@ -17,16 +17,16 @@ export default function MenuWithSections() {
                         {
                             id: 'fruits',
                             items: [
-                                { icon: <BananaIcon />, id: 'banana', textValue: 'Banana' },
-                                { icon: <AppleIcon />, id: 'apple', textValue: 'Apple' },
+                                { icon: <IconBanana />, id: 'banana', textValue: 'Banana' },
+                                { icon: <IconApple />, id: 'apple', textValue: 'Apple' },
                             ],
                             textValue: 'Fruits',
                         },
                         {
                             id: 'vegetables',
                             items: [
-                                { icon: <CarrotIcon />, id: 'carrot', textValue: 'Carrot' },
-                                { icon: <LeafyGreenIcon />, id: 'spinach', textValue: 'Spinach' },
+                                { icon: <IconCarrot />, id: 'carrot', textValue: 'Carrot' },
+                                { icon: <IconLeaf />, id: 'spinach', textValue: 'Spinach' },
                             ],
                             textValue: 'Vegetables',
                         },

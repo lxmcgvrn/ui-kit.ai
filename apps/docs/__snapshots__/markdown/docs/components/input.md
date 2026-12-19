@@ -5,10 +5,10 @@
 -   [Source](https://github.com/lxmcgvrn/ui-kit.ai/blob/main/packages/components/src/components/input)
 
 ```tsx
+import { IconSearch } from "@tabler/icons-react";
 import { Input } from "@ui-kit.ai/components";
-import { SearchIcon } from "lucide-react";
 
-<Input icon={<SearchIcon />} placeholder="This is a placeholder" />
+<Input icon={<IconSearch />} placeholder="This is a placeholder" />
 ```
 
 ## Examples
@@ -32,10 +32,10 @@ import { Input } from "@ui-kit.ai/components";
 ### With Icon
 
 ```tsx
+import { IconSearch } from "@tabler/icons-react";
 import { Input } from "@ui-kit.ai/components";
-import { SearchIcon } from "lucide-react";
 
-<Input icon={<SearchIcon />} placeholder="This is a placeholder" />
+<Input icon={<IconSearch />} placeholder="This is a placeholder" />
 ```
 
 ### Invalid

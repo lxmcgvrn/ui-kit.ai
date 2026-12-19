@@ -6,20 +6,20 @@
 -   [React Aria](https://react-aria.adobe.com/Menu)
 
 ```tsx
+import { IconApple, IconBanana, IconCarrot, IconLeaf, IconMenu2 } from "@tabler/icons-react";
 import { Button, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, MenuIcon } from "lucide-react";
 
 <MenuTrigger defaultOpen>
   <Button className="px-2" isIcon variant="secondary">
-    <MenuIcon />
+    <IconMenu2 />
   </Button>
   <Popover placement="right">
     <Menu
       items={[
-        { icon: <AppleIcon />, id: "apple", textValue: "Apple" },
-        { icon: <BananaIcon />, id: "banana", textValue: "Banana" },
-        { icon: <CarrotIcon />, id: "carrot", textValue: "Carrot" },
-        { icon: <LeafyGreenIcon />, id: "spinach", textValue: "Spinach" },
+        { icon: <IconApple />, id: "apple", textValue: "Apple" },
+        { icon: <IconBanana />, id: "banana", textValue: "Banana" },
+        { icon: <IconCarrot />, id: "carrot", textValue: "Carrot" },
+        { icon: <IconLeaf />, id: "spinach", textValue: "Spinach" },
       ]}
     />
   </Popover>
@@ -31,12 +31,12 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, MenuIcon } from "luc
 ### Disabled keys
 
 ```tsx
+import { IconApple, IconBanana, IconCarrot, IconLeaf, IconMenu2 } from "@tabler/icons-react";
 import { Button, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, MenuIcon } from "lucide-react";
 
 <MenuTrigger>
   <Button className="px-2" isIcon variant="secondary">
-    <MenuIcon />
+    <IconMenu2 />
   </Button>
   <Popover>
     <Menu
@@ -45,16 +45,16 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, MenuIcon } from "luc
         {
           id: "fruits",
           items: [
-            { icon: <BananaIcon />, id: "banana", textValue: "Banana" },
-            { icon: <AppleIcon />, id: "apple", textValue: "Apple" },
+            { icon: <IconBanana />, id: "banana", textValue: "Banana" },
+            { icon: <IconApple />, id: "apple", textValue: "Apple" },
           ],
           textValue: "Fruits",
         },
         {
           id: "vegetables",
           items: [
-            { icon: <CarrotIcon />, id: "carrot", textValue: "Carrot" },
-            { icon: <LeafyGreenIcon />, id: "spinach", textValue: "Spinach" },
+            { icon: <IconCarrot />, id: "carrot", textValue: "Carrot" },
+            { icon: <IconLeaf />, id: "spinach", textValue: "Spinach" },
           ],
           textValue: "Vegetables",
         },
@@ -67,12 +67,12 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, MenuIcon } from "luc
 ### Sections
 
 ```tsx
+import { IconApple, IconBanana, IconCarrot, IconLeaf, IconMenu2 } from "@tabler/icons-react";
 import { Button, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
-import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, MenuIcon } from "lucide-react";
 
 <MenuTrigger>
   <Button className="px-2" isIcon variant="secondary">
-    <MenuIcon />
+    <IconMenu2 />
   </Button>
   <Popover>
     <Menu
@@ -80,16 +80,16 @@ import { AppleIcon, BananaIcon, CarrotIcon, LeafyGreenIcon, MenuIcon } from "luc
         {
           id: "fruits",
           items: [
-            { icon: <BananaIcon />, id: "banana", textValue: "Banana" },
-            { icon: <AppleIcon />, id: "apple", textValue: "Apple" },
+            { icon: <IconBanana />, id: "banana", textValue: "Banana" },
+            { icon: <IconApple />, id: "apple", textValue: "Apple" },
           ],
           textValue: "Fruits",
         },
         {
           id: "vegetables",
           items: [
-            { icon: <CarrotIcon />, id: "carrot", textValue: "Carrot" },
-            { icon: <LeafyGreenIcon />, id: "spinach", textValue: "Spinach" },
+            { icon: <IconCarrot />, id: "carrot", textValue: "Carrot" },
+            { icon: <IconLeaf />, id: "spinach", textValue: "Spinach" },
           ],
           textValue: "Vegetables",
         },

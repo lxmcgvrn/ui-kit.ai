@@ -47,8 +47,8 @@ import { Cell, Column, Row, Table, TableBody, TableHeader } from "@ui-kit.ai/com
 ### Pagination
 
 ```tsx
+import { IconChevronLeft, IconChevronRight, IconChevronsLeft, IconChevronsRight } from "@tabler/icons-react";
 import { Button, Cell, Column, Label, Row, Select, SelectButton, Table, TableBody, TableHeader } from "@ui-kit.ai/components";
-import { ChevronLeftIcon, ChevronRightIcon, ChevronsLeftIcon, ChevronsRightIcon } from "lucide-react";
 
 <div>
   <Table aria-label="Table">
@@ -89,10 +89,10 @@ import { ChevronLeftIcon, ChevronRightIcon, ChevronsLeftIcon, ChevronsRightIcon 
     </span>
     <div className="flex items-center justify-center gap-1">
       <Button aria-label="First page" isIcon variant="tertiary">
-        <ChevronsLeftIcon />
+        <IconChevronsLeft />
       </Button>
       <Button aria-label="Previous page" isIcon variant="tertiary">
-        <ChevronLeftIcon />
+        <IconChevronLeft />
       </Button>
       <Button aria-label="Page 2" isIcon variant="tertiary">
         2
@@ -104,10 +104,10 @@ import { ChevronLeftIcon, ChevronRightIcon, ChevronsLeftIcon, ChevronsRightIcon 
         4
       </Button>
       <Button aria-label="Next page" isIcon variant="tertiary">
-        <ChevronRightIcon />
+        <IconChevronRight />
       </Button>
       <Button aria-label="Last page" isIcon variant="tertiary">
-        <ChevronsRightIcon />
+        <IconChevronsRight />
       </Button>
     </div>
     <Select

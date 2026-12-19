@@ -6,7 +6,7 @@ import type {
     BreadcrumbsProps as RACBreadcrumbsProps,
 } from 'react-aria-components'
 
-import { ChevronRightIcon } from 'lucide-react'
+import { IconChevronRight } from '@tabler/icons-react'
 import {
     Breadcrumb as AriaBreadcrumb,
     Breadcrumbs as AriaBreadcrumbs,
@@ -47,7 +47,12 @@ export function Breadcrumb(props: BreadcrumbProps) {
                         : 'text-placeholder'
                 )}
             />
-            {props.href != null && <ChevronRightIcon className='text-hi-contrast size-3' />}
+            {props.href != null && (
+                <IconChevronRight
+                    aria-hidden
+                    className='text-hi-contrast size-3'
+                />
+            )}
         </AriaBreadcrumb>
     )
 }

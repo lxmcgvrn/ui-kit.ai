@@ -1,5 +1,5 @@
-import { Button, Link, TopNav } from '@ui-kit.ai/components'
-import { SearchIcon } from 'lucide-react'
+import { IconBrandGithub } from '@tabler/icons-react'
+import { Link, LinkButton, TopNav } from '@ui-kit.ai/components'
 
 export default function TopNavDefault() {
     return (
@@ -34,13 +34,14 @@ export default function TopNavDefault() {
                 </div>
             </div>
             <div className='flex items-center gap-2'>
-                <Button
-                    aria-label='Search'
+                <LinkButton
+                    aria-label='GitHub'
+                    href='#'
                     isIcon
                     variant='tertiary'
                 >
-                    <SearchIcon />
-                </Button>
+                    <IconBrandGithub />
+                </LinkButton>
             </div>
         </TopNav>
     )

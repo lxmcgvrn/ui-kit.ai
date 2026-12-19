@@ -5,18 +5,18 @@
 -   [Source](https://github.com/lxmcgvrn/ui-kit.ai/blob/main/packages/components/src/components/field-button)
 
 ```tsx
+import { IconClipboardCopy, IconEye, IconX } from "@tabler/icons-react";
 import { FieldButton } from "@ui-kit.ai/components";
-import { ClipboardCopyIcon, EyeIcon, XIcon } from "lucide-react";
 
 <div className="flex gap-2">
   <FieldButton aria-label="Clear field">
-    <XIcon />
+    <IconX />
   </FieldButton>
   <FieldButton aria-label="Toggle visibility">
-    <EyeIcon />
+    <IconEye />
   </FieldButton>
   <FieldButton aria-label="Copy to clipboard">
-    <ClipboardCopyIcon />
+    <IconClipboardCopy />
   </FieldButton>
 </div>
 ```
@@ -26,18 +26,18 @@ import { ClipboardCopyIcon, EyeIcon, XIcon } from "lucide-react";
 ### Disabled
 
 ```tsx
+import { IconClipboardCopy, IconEye, IconX } from "@tabler/icons-react";
 import { FieldButton } from "@ui-kit.ai/components";
-import { ClipboardCopyIcon, EyeIcon, XIcon } from "lucide-react";
 
 <div className="flex gap-2">
   <FieldButton aria-label="Clear field" isDisabled>
-    <XIcon />
+    <IconX />
   </FieldButton>
   <FieldButton aria-label="Toggle visibility" isDisabled>
-    <EyeIcon />
+    <IconEye />
   </FieldButton>
   <FieldButton aria-label="Copy to clipboard" isDisabled>
-    <ClipboardCopyIcon />
+    <IconClipboardCopy />
   </FieldButton>
 </div>
 ```
@@ -45,19 +45,19 @@ import { ClipboardCopyIcon, EyeIcon, XIcon } from "lucide-react";
 ### In Invalid Field
 
 ```tsx
+import { IconClipboardCopy, IconEye, IconX } from "@tabler/icons-react";
 import { FieldButton } from "@ui-kit.ai/components";
-import { ClipboardCopyIcon, EyeIcon, XIcon } from "lucide-react";
 
 <div className="error">
   <div className="flex gap-2">
     <FieldButton aria-label="Clear field">
-      <XIcon />
+      <IconX />
     </FieldButton>
     <FieldButton aria-label="Toggle visibility">
-      <EyeIcon />
+      <IconEye />
     </FieldButton>
     <FieldButton aria-label="Copy to clipboard">
-      <ClipboardCopyIcon />
+      <IconClipboardCopy />
     </FieldButton>
   </div>
 </div>

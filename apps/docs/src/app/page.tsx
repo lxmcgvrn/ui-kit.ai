@@ -1,6 +1,16 @@
-import type { LucideProps } from 'lucide-react'
+import type { TablerIcon } from '@tabler/icons-react'
 import type { ReactNode } from 'react'
 
+import {
+    IconAccessible,
+    IconBlocks,
+    IconBolt,
+    IconChevronRight,
+    IconCode,
+    IconDownload,
+    IconMoonStars,
+    IconPalette,
+} from '@tabler/icons-react'
 import {
     FieldGroup,
     Heading,
@@ -10,16 +20,6 @@ import {
     TextField,
     TextFieldCopyButton,
 } from '@ui-kit.ai/components'
-import {
-    BlocksIcon,
-    ChevronRightIcon,
-    CodeIcon,
-    DownloadIcon,
-    MoonStarIcon,
-    PaletteIcon,
-    PersonStandingIcon,
-    ZapIcon,
-} from 'lucide-react'
 import { twMerge } from 'tailwind-variants'
 
 import { AllComponentsCards } from '../components/all-components-cards'
@@ -53,44 +53,44 @@ export default function Home() {
                     <HomepageCard
                         description="Quickly customize your app's look & feel with our [theme editor](/theme)."
                         gradientClassName='from-0% via-30% to-200%'
-                        icon={PaletteIcon}
+                        icon={IconPalette}
                         title='Themeable'
                     />
                     <HomepageCard
                         description='Simple component APIs that can be combined into powerful [recipes](/recipes).'
                         gradientClassName='from-0% via-20% to-166%'
-                        icon={BlocksIcon}
+                        icon={IconBlocks}
                         title='Composable'
                     />
                     <HomepageCard
                         description='Built with [React Aria](https://react-spectrum.adobe.com/react-aria), the foremost accessibility-first UI primitives library.'
                         gradientClassName='from-0% via-10% to-133%'
-                        icon={PersonStandingIcon}
+                        icon={IconAccessible}
                         title='Accessible'
                     />
                     <HomepageCard
                         description='Thoroughly documented with [examples](/docs/components/alert) and [recipes](/recipes).'
                         gradientClassName='from-0% via-0% to-100%'
-                        icon={CodeIcon}
+                        icon={IconCode}
                         title='Developer experience'
                     />
                     {/* Row 2 */}
                     <HomepageCard
                         description='Automatic light/dark mode support for all custom themes.'
                         gradientClassName='from-0% via-40% to-233%'
-                        icon={MoonStarIcon}
+                        icon={IconMoonStars}
                         title='Dark mode'
                     />
                     <HomepageCard
                         description='Start building straight away with a single [`npm install`](/docs/getting-started/installation).'
                         gradientClassName='from-0% via-30% to-200%'
-                        icon={DownloadIcon}
+                        icon={IconDownload}
                         title='Simple installation'
                     />
                     <HomepageCard
                         description='Tree-shakeable, small footprint and minimal runtime overhead.'
                         gradientClassName='from-0% via-20% to-166%'
-                        icon={ZapIcon}
+                        icon={IconBolt}
                         title='Performant'
                     />
                 </div>
@@ -137,7 +137,7 @@ function HeroCtaPrimary({ className }: { className?: string }) {
             <LinkButton
                 className='!h-10'
                 href={hrefs.docs.getting_started.installation}
-                slotRight={<ChevronRightIcon />}
+                slotRight={<IconChevronRight />}
             >
                 Get started
             </LinkButton>
@@ -166,9 +166,7 @@ function HomepageCard({
 }: {
     description: string
     gradientClassName: string
-    icon: React.ForwardRefExoticComponent<
-        Omit<LucideProps, 'ref'> & React.RefAttributes<SVGSVGElement>
-    >
+    icon: TablerIcon
     title: string
 }) {
     return (
@@ -185,8 +183,8 @@ function HomepageCard({
                 )}
             >
                 <Icon
-                    className='size-8 [&>*]:stroke-[1.5] text-accent'
-                    nonScalingStroke
+                    className='size-8 text-accent'
+                    stroke={1.25}
                 />
             </div>
             <Heading

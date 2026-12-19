@@ -3,7 +3,7 @@
 import type { ForwardedRef } from 'react'
 import type { SelectProps as AriaSelectProps, ButtonProps } from 'react-aria-components'
 
-import { ChevronsUpDownIcon } from 'lucide-react'
+import { IconSelector } from '@tabler/icons-react'
 import { useContext } from 'react'
 import {
     Button as AriaButton,
@@ -121,7 +121,7 @@ export interface SelectButtonProps extends ButtonProps {
 export function SelectButton({
     isBorderless,
     slotLeft,
-    slotRight = <ChevronsUpDownIcon aria-hidden />,
+    slotRight = <IconSelector aria-hidden />,
     ...props
 }: SelectButtonProps) {
     const state = useContext(SelectStateContext)

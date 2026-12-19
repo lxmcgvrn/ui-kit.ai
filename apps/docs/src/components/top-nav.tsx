@@ -2,7 +2,7 @@
 
 import type { ComponentProps } from 'react'
 
-import { SiGithub } from '@icons-pack/react-simple-icons'
+import { IconBrandGithub } from '@tabler/icons-react'
 import { Link, LinkButton, TopNav as UIKitTopNav } from '@ui-kit.ai/components'
 
 import { hrefs } from '../lib/hrefs'
@@ -35,7 +35,7 @@ export function TopNav() {
                     target='_blank'
                     variant='tertiary'
                 >
-                    <SiGithub />
+                    <IconBrandGithub />
                 </LinkButton>
                 {/* <Button
                         isIcon

@@ -7,7 +7,7 @@ import type {
     ModalOverlayProps as RACModalOverlayProps,
 } from 'react-aria-components'
 
-import { X as IconX } from 'lucide-react'
+import { IconX } from '@tabler/icons-react'
 import { useContext } from 'react'
 import {
     Dialog as RACDialog,
@@ -134,7 +134,7 @@ export function DialogCloseButton(props: DialogCloseButtonProps) {
             type='button'
             variant='tertiary'
         >
-            <IconX />
+            <IconX aria-hidden />
         </Button>
     )
 }

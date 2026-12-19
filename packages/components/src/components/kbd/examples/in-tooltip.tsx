@@ -1,5 +1,5 @@
+import { IconPlus } from '@tabler/icons-react'
 import { Button, Kbd, Tooltip, TooltipTrigger } from '@ui-kit.ai/components'
-import { PlusIcon } from 'lucide-react'
 
 export default function KbdInTooltip() {
     return (
@@ -8,7 +8,7 @@ export default function KbdInTooltip() {
                 aria-label='Create'
                 isIcon
             >
-                <PlusIcon />
+                <IconPlus />
             </Button>
             <Tooltip
                 defaultOpen

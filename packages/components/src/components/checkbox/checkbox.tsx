@@ -2,7 +2,7 @@
 
 import type { CheckboxProps as AriaCheckboxProps } from 'react-aria-components'
 
-import { Check as IconCheck, Minus as IconMinus } from 'lucide-react'
+import { IconCheck, IconMinus } from '@tabler/icons-react'
 import React from 'react'
 import { Checkbox as AriaCheckbox, composeRenderProps } from 'react-aria-components'
 import { tv } from 'tailwind-variants'
