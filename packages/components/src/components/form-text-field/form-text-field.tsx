@@ -4,6 +4,7 @@ import { useController, useFormContext } from 'react-hook-form'
 
 import type { Form } from '../form/form'
 
+import { useFormFieldRef } from '../../lib/use-form-field-ref'
 import { FieldError } from '../field-error/field-error'
 import { Input } from '../input/input'
 import { TextField, type TextFieldProps } from '../text-field/text-field'
@@ -45,7 +46,7 @@ export function FormTextField({ children = <Input />, ...props }: FormTextFieldP
                 onChange(v)
                 props.onChange?.(v)
             }}
-            ref={ref}
+            ref={useFormFieldRef(ref, props.ref)}
             validationBehavior='aria' // Let React Hook Form handle validation instead of the browser.
             value={value}
         >
