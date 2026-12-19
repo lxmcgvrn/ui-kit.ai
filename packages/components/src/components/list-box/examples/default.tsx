@@ -4,6 +4,7 @@ import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen } from 'lucid
 export default function ListBoxDefault() {
     return (
         <ListBox
+            aria-label='Food'
             items={[
                 { icon: <LucideApple />, id: 'apple', textValue: 'Apple' },
                 { icon: <LucideBanana />, id: 'banana', textValue: 'Banana' },

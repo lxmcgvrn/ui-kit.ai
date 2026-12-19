@@ -36,163 +36,96 @@ import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen, LucideSearch
 ### With disabled keys
 
 ```tsx
-import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput, Description, Label } from "@ui-kit.ai/components";
-import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen, LucideSearch } from "lucide-react";
+import { ComboBox, ComboBoxButton, ComboBoxFieldGroup, ComboBoxInput, Label } from "@ui-kit.ai/components";
 
 <ComboBox
-  disabledKeys={["carrot", "spinach"]}
+  disabledKeys={["banana"]}
   items={[
-    {
-      id: "fruits",
-      items: [
-        { icon: <LucideBanana />, id: "banana", textValue: "Banana" },
-        { icon: <LucideApple />, id: "apple", textValue: "Apple" },
-      ],
-      textValue: "Fruits",
-    },
-    {
-      id: "vegetables",
-      items: [
-        { icon: <LucideCarrot />, id: "carrot", textValue: "Carrot" },
-        { icon: <LucideLeafyGreen />, id: "spinach", textValue: "Spinach" },
-      ],
-      textValue: "Vegetables",
-    },
+    { id: "apple", textValue: "Apple" },
+    { id: "banana", textValue: "Banana" },
+    { id: "cherry", textValue: "Cherry" },
   ]}
 >
-  <Label>This is a label for a field</Label>
+  <Label>Favorite fruit</Label>
   <ComboBoxFieldGroup>
-    <ComboBoxInput
-      icon={<LucideSearch />}
-      isBorderless
-      placeholder="Type to search..."
-    />
-    <ComboBoxClearButton />
+    <ComboBoxInput isBorderless placeholder="Type to search..." />
     <ComboBoxButton />
   </ComboBoxFieldGroup>
-  <Description>This is a description for a field</Description>
 </ComboBox>
 ```
 
 ### Disabled
 
 ```tsx
-import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput, Description, Label } from "@ui-kit.ai/components";
-import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen, LucideSearch } from "lucide-react";
+import { ComboBox, ComboBoxButton, ComboBoxFieldGroup, ComboBoxInput, Label } from "@ui-kit.ai/components";
 
 <ComboBox
   isDisabled
   items={[
-    {
-      id: "fruits",
-      items: [
-        { icon: <LucideBanana />, id: "banana", textValue: "Banana" },
-        { icon: <LucideApple />, id: "apple", textValue: "Apple" },
-      ],
-      textValue: "Fruits",
-    },
-    {
-      id: "vegetables",
-      items: [
-        { icon: <LucideCarrot />, id: "carrot", textValue: "Carrot" },
-        { icon: <LucideLeafyGreen />, id: "spinach", textValue: "Spinach" },
-      ],
-      textValue: "Vegetables",
-    },
+    { id: "apple", textValue: "Apple" },
+    { id: "banana", textValue: "Banana" },
+    { id: "cherry", textValue: "Cherry" },
   ]}
 >
-  <Label>This is a label for a field</Label>
+  <Label>Favorite fruit</Label>
   <ComboBoxFieldGroup>
-    <ComboBoxInput
-      icon={<LucideSearch />}
-      isBorderless
-      placeholder="Type to search..."
-    />
-    <ComboBoxClearButton />
+    <ComboBoxInput isBorderless placeholder="Type to search..." />
     <ComboBoxButton />
   </ComboBoxFieldGroup>
-  <Description>This is a description for a field</Description>
 </ComboBox>
 ```
 
 ### Invalid
 
 ```tsx
-import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput, Description, Label } from "@ui-kit.ai/components";
-import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen, LucideSearch } from "lucide-react";
+import { ComboBox, ComboBoxButton, ComboBoxFieldGroup, ComboBoxInput, Label } from "@ui-kit.ai/components";
 
 <ComboBox
   isInvalid
   items={[
-    {
-      id: "fruits",
-      items: [
-        { icon: <LucideBanana />, id: "banana", textValue: "Banana" },
-        { icon: <LucideApple />, id: "apple", textValue: "Apple" },
-      ],
-      textValue: "Fruits",
-    },
-    {
-      id: "vegetables",
-      items: [
-        { icon: <LucideCarrot />, id: "carrot", textValue: "Carrot" },
-        { icon: <LucideLeafyGreen />, id: "spinach", textValue: "Spinach" },
-      ],
-      textValue: "Vegetables",
-    },
+    { id: "apple", textValue: "Apple" },
+    { id: "banana", textValue: "Banana" },
+    { id: "cherry", textValue: "Cherry" },
   ]}
 >
-  <Label>This is a label for a field</Label>
+  <Label>Favorite fruit</Label>
   <ComboBoxFieldGroup>
-    <ComboBoxInput
-      icon={<LucideSearch />}
-      isBorderless
-      placeholder="Type to search..."
-    />
-    <ComboBoxClearButton />
+    <ComboBoxInput isBorderless placeholder="Type to search..." />
     <ComboBoxButton />
   </ComboBoxFieldGroup>
-  <Description>This is a description for a field</Description>
 </ComboBox>
 ```
 
 ### Sections
 
 ```tsx
-import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput, Description, Label } from "@ui-kit.ai/components";
-import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen, LucideSearch } from "lucide-react";
+import { ComboBox, ComboBoxButton, ComboBoxFieldGroup, ComboBoxInput, Label } from "@ui-kit.ai/components";
 
 <ComboBox
   items={[
     {
       id: "fruits",
       items: [
-        { icon: <LucideBanana />, id: "banana", textValue: "Banana" },
-        { icon: <LucideApple />, id: "apple", textValue: "Apple" },
+        { id: "apple", textValue: "Apple" },
+        { id: "banana", textValue: "Banana" },
       ],
       textValue: "Fruits",
     },
     {
       id: "vegetables",
       items: [
-        { icon: <LucideCarrot />, id: "carrot", textValue: "Carrot" },
-        { icon: <LucideLeafyGreen />, id: "spinach", textValue: "Spinach" },
+        { id: "carrot", textValue: "Carrot" },
+        { id: "spinach", textValue: "Spinach" },
       ],
       textValue: "Vegetables",
     },
   ]}
 >
-  <Label>This is a label for a field</Label>
+  <Label>Favorite food</Label>
   <ComboBoxFieldGroup>
-    <ComboBoxInput
-      icon={<LucideSearch />}
-      isBorderless
-      placeholder="Type to search..."
-    />
-    <ComboBoxClearButton />
+    <ComboBoxInput isBorderless placeholder="Type to search..." />
     <ComboBoxButton />
   </ComboBoxFieldGroup>
-  <Description>This is a description for a field</Description>
 </ComboBox>
 ```
 

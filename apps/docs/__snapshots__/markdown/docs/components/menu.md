@@ -10,7 +10,7 @@ import { Button, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
 import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen, LucideMenu } from "lucide-react";
 
 <MenuTrigger defaultOpen>
-  <Button className="px-2" isIcon variant="secondary">
+  <Button aria-label="Food" isIcon variant="secondary">
     <LucideMenu />
   </Button>
   <Popover placement="right">
@@ -32,32 +32,19 @@ import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen, LucideMenu }
 
 ```tsx
 import { Button, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
-import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen, LucideMenu } from "lucide-react";
+import { LucideMenu } from "lucide-react";
 
 <MenuTrigger>
-  <Button className="px-2" isIcon variant="secondary">
+  <Button aria-label="Food" isIcon variant="secondary">
     <LucideMenu />
   </Button>
   <Popover>
     <Menu
-      disabledKeys={["carrot", "spinach"]}
+      disabledKeys={["banana"]}
       items={[
-        {
-          id: "fruits",
-          items: [
-            { icon: <LucideBanana />, id: "banana", textValue: "Banana" },
-            { icon: <LucideApple />, id: "apple", textValue: "Apple" },
-          ],
-          textValue: "Fruits",
-        },
-        {
-          id: "vegetables",
-          items: [
-            { icon: <LucideCarrot />, id: "carrot", textValue: "Carrot" },
-            { icon: <LucideLeafyGreen />, id: "spinach", textValue: "Spinach" },
-          ],
-          textValue: "Vegetables",
-        },
+        { id: "apple", textValue: "Apple" },
+        { id: "banana", textValue: "Banana" },
+        { id: "cherry", textValue: "Cherry" },
       ]}
     />
   </Popover>
@@ -68,10 +55,10 @@ import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen, LucideMenu }
 
 ```tsx
 import { Button, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
-import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen, LucideMenu } from "lucide-react";
+import { LucideMenu } from "lucide-react";
 
 <MenuTrigger>
-  <Button className="px-2" isIcon variant="secondary">
+  <Button aria-label="Food" isIcon variant="secondary">
     <LucideMenu />
   </Button>
   <Popover>
@@ -80,16 +67,16 @@ import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen, LucideMenu }
         {
           id: "fruits",
           items: [
-            { icon: <LucideBanana />, id: "banana", textValue: "Banana" },
-            { icon: <LucideApple />, id: "apple", textValue: "Apple" },
+            { id: "apple", textValue: "Apple" },
+            { id: "banana", textValue: "Banana" },
           ],
           textValue: "Fruits",
         },
         {
           id: "vegetables",
           items: [
-            { icon: <LucideCarrot />, id: "carrot", textValue: "Carrot" },
-            { icon: <LucideLeafyGreen />, id: "spinach", textValue: "Spinach" },
+            { id: "carrot", textValue: "Carrot" },
+            { id: "spinach", textValue: "Spinach" },
           ],
           textValue: "Vegetables",
         },

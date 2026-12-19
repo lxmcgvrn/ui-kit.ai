@@ -1,23 +1,23 @@
 import { ListBox } from '@ui-kit.ai/components'
-import { LucideApple, LucideBanana, LucideCarrot, LucideLeafyGreen } from 'lucide-react'
 
 export default function ListBoxSections() {
     return (
         <ListBox
+            aria-label='Food'
             items={[
                 {
                     id: 'fruits',
                     items: [
-                        { icon: <LucideBanana />, id: 'banana', textValue: 'Banana' },
-                        { icon: <LucideApple />, id: 'apple', textValue: 'Apple' },
+                        { id: 'apple', textValue: 'Apple' },
+                        { id: 'banana', textValue: 'Banana' },
                     ],
                     textValue: 'Fruits',
                 },
                 {
                     id: 'vegetables',
                     items: [
-                        { icon: <LucideCarrot />, id: 'carrot', textValue: 'Carrot' },
-                        { icon: <LucideLeafyGreen />, id: 'spinach', textValue: 'Spinach' },
+                        { id: 'carrot', textValue: 'Carrot' },
+                        { id: 'spinach', textValue: 'Spinach' },
                     ],
                     textValue: 'Vegetables',
                 },
