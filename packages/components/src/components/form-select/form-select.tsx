@@ -31,6 +31,7 @@ export function FormSelect<T extends OptionsSchema<'listbox'> = OptionsSchema<'l
     } = useController({
         control,
         defaultValue: props.value ?? props.defaultValue,
+        disabled: props.isDisabled,
         name: props.name,
     })
 
@@ -38,7 +39,7 @@ export function FormSelect<T extends OptionsSchema<'listbox'> = OptionsSchema<'l
         <Select
             {...props}
             isDisabled={isDisabled}
-            isInvalid={invalid}
+            isInvalid={props.isInvalid === true || invalid}
             name={name}
             onBlur={onBlur}
             onChange={(key) => {
