@@ -58,7 +58,7 @@ export default function RootLayout({
             data-scroll-behavior='smooth'
             lang='en'
         >
-            <body className={`${inter.className} antialiased relative overscroll-none`}>
+            <body className={`${inter.className} antialiased overscroll-none`}>
                 <ThemeProvider>
                     <RouterProvider>
                         <PagesProvider

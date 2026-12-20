@@ -32,7 +32,7 @@ export function Tabs(props: TabsProps) {
                     typeof props.className === 'function'
                         ? props.className(renderProps)
                         : props.className,
-                    'group/tabs orientation-horizontal:flex-col flex'
+                    'orientation-horizontal:flex-col flex'
                 )
             }
         />
@@ -41,13 +41,16 @@ export function Tabs(props: TabsProps) {
 Tabs.displayName = 'Tabs'
 
 const tabListStyles = tv({
-    base: 'relative flex max-w-full scrollbar-none',
+    base: [
+        'group/tabs',
+        'relative flex max-w-full',
+        // carries the tabs' line to the end of the list
+        'after:border-default after:grow',
+    ],
     variants: {
         orientation: {
-            // prettier-ignore
-            horizontal:
-                "after:border-default flex-row after:grow after:border-b after:content-['']",
-            vertical: 'flex-col items-start',
+            horizontal: 'scrollbar-none flex-row overflow-x-auto after:border-b',
+            vertical: 'flex-col after:border-r',
         },
     },
 })
@@ -95,7 +98,6 @@ const tabStyles = tv({
         'group-orientation-horizontal/tabs:border-b',
         'group-orientation-horizontal/tabs:border-default',
         // vertical
-        'group-orientation-vertical/tabs:w-full',
         'group-orientation-vertical/tabs:border-r',
         'group-orientation-vertical/tabs:border-default',
     ],

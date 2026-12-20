@@ -28,7 +28,7 @@ const modalOverlayStyles = tv({
         'flex items-center justify-center text-center',
         // 'bg-[#000000]/25 backdrop-blur-3xl',
         // transition properties
-        'transition-opacity ease-out',
+        'transition-opacity duration-200 ease-out',
         // entering
         'entering:opacity-0',
         // exiting
@@ -44,15 +44,14 @@ const modalStyles = tv({
         'relative',
         'forced-colors:bg-[Canvas]',
         // transition
-        'transition-transform duration-200',
+        'transition-transform duration-200 ease-out',
         // entering
         // 'md:entering:translate-y-4',
-        'entering:ease-out',
         'md:entering:scale-95',
         // exiting
         // 'md:exiting:translate-y-4',
-        'entering:ease-in',
-        'md:entering:scale-98',
+        'exiting:ease-in',
+        'md:exiting:scale-98',
         'exiting:pointer-events-none', // ensure content behind is immediately interactive
     ],
 })
@@ -71,7 +70,7 @@ const dialogStyles = tv({
         'w-full max-w-dvw',
         // border
         'rounded-none md:rounded-lg',
-        'sm:max-sm:border-0',
+        'max-md:border-0',
         'border-default border',
         '[[data-placement]>&]:p-4',
     ],
@@ -183,7 +182,7 @@ export function DialogFooter({ children, ...props }: DialogFooterProps) {
                 'group-has-data-dialog-content/dialog:pt-2',
                 props.className
             )}
-            data-dialog-header
+            data-dialog-footer
         >
             {children}
         </footer>

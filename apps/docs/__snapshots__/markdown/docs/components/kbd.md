@@ -30,7 +30,7 @@ import { Button, Kbd, Tooltip, TooltipTrigger } from "@ui-kit.ai/components";
   <Button aria-label="Create" isIcon>
     <IconPlus />
   </Button>
-  <Tooltip defaultOpen isOpen placement="right">
+  <Tooltip>
     Create
     <Kbd>C</Kbd>
   </Tooltip>

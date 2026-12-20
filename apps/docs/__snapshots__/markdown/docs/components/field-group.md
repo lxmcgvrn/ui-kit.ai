@@ -28,7 +28,7 @@ import { FieldGroup, Input, Select, SelectButton, TextField } from "@ui-kit.ai/c
 <FieldGroup>
   <Select
     aria-label="Country"
-    className="border-r"
+    className="border-field border-r"
     items={[
       { id: "ireland", textValue: "Ireland" },
       { id: "united-kingdom", textValue: "United Kingdom" },
