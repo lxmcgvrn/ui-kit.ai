@@ -152,7 +152,7 @@ export function TabPanel(props: TabPanelProps) {
             {...props}
             className={(rp) =>
                 twMerge(
-                    'flex-1 outline-0',
+                    'flex-1 rounded-sm outline-0',
                     typeof props.className === 'function' ? props.className(rp) : props.className
                 )
             }
