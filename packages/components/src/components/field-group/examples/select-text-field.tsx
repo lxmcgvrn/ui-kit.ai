@@ -5,7 +5,7 @@ export default function FieldGroupSelectTextField() {
         <FieldGroup>
             <Select
                 aria-label='Country'
-                className='border-r'
+                className='border-field border-r'
                 items={[
                     { id: 'ireland', textValue: 'Ireland' },
                     { id: 'united-kingdom', textValue: 'United Kingdom' },

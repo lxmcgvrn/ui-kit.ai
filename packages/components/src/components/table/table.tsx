@@ -328,7 +328,7 @@ export function Table({ className, isCompact, ...props }: TableProps) {
                     typeof className === 'function' ? className(rp) : className
                 )
             }
-            data-compact={isCompact}
+            data-compact={isCompact === true || undefined}
         />
     )
 }

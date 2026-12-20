@@ -94,12 +94,7 @@ const ButtonLoadingState = ({
 }) =>
     isPending === true ? (
         <div className='relative'>
-            <div
-                aria-hidden
-                className='opacity-0'
-            >
-                {children}
-            </div>
+            <div className='flex items-center gap-1.5 opacity-0'>{children}</div>
             <div className='absolute inset-0 flex items-center justify-center'>
                 <Loader className='size-4!' />
             </div>

@@ -26,7 +26,7 @@ const tooltipStyles = tv({
             'bg-(--theme-default-text-hi-contrast) text-(--theme-default-bg-base-raised)',
             'group rounded-sm drop-shadow-sm',
             // transition
-            'transition-all duration-200 will-change-transform',
+            'transition-all duration-200 ease-out will-change-transform',
             'translate-y-0',
             'translate-x-0',
             // transform origin
@@ -38,12 +38,11 @@ const tooltipStyles = tv({
             'placement-bottom:[--origin-y:--spacing(-1)]',
             'placement-left:[--origin-x:var(--spacing)]',
             // entering
-            'entering:ease-out',
             'entering:opacity-0',
             'entering:translate-y-(--origin-y)',
             'entering:translate-x-(--origin-x)',
             // exiting
-            'entering:ease-in',
+            'exiting:ease-in',
             'exiting:opacity-0',
             'exiting:translate-y-(--origin-y)',
             'exiting:translate-x-(--origin-x)',
