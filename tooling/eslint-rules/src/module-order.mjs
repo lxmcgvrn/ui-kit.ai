@@ -16,11 +16,19 @@ import path from 'node:path'
  */
 
 /**
+ * The blocks that a block uses, by where they go around it.
+ * @typedef {object} Uses
+ * @property {Block[]} above
+ * @property {Block[]} below
+ */
+
+/**
  * Lays a module out so that it reads from its root down. The export named like
  * the file comes first, and the other exports keep their order. Around each
  * export goes the code that it's the first to use: above it, what it needs to
  * be declared, such as its props, and below it, the rest. If it exports several
- * components, a divider opens the section of each export.
+ * components, a divider opens the section of each export, and the code that they
+ * share goes in a section at the end.
  * @type {TSESLint.RuleModule<'divider' | 'order'>}
  */
 export const moduleOrder = {
@@ -55,7 +63,7 @@ export const moduleOrder = {
         fixable: 'code',
         messages: {
             divider:
-                'Fix the divider above `{{name}}` with `--fix`. In a module that exports several components, one opens the section of each export, and names it.',
+                'Fix the divider above `{{name}}` with `--fix`. In a module that exports several components, one opens the section of each export, and names it, and one opens the code they share.',
             order: 'Move `{{name}}` {{place}}, so that the module reads from its root down.',
         },
         schema: [],
@@ -107,43 +115,56 @@ const isDivider = ({ type, value }) => type === 'Block' && /^ ?-{3}/.test(value)
 
 /** @type {(blocks: Block[], sourceCode: TSESLint.SourceCode, fileName: string) => Block[]} */
 function sortBlocks(blocks, sourceCode, fileName) {
-    /** @type {Set<Block>} */
-    const sorted = new Set()
-    const uses = new Map(blocks.map((block) => [block, readUses(block, blocks, sourceCode)]))
-
-    /**
-     * Adds a block below what it needs, and returns the rest of what they use.
-     * @type {(block: Block) => Block[]}
-     */
-    function add(block) {
-        if (sorted.has(block)) return []
-        const { above = [], below = [] } = uses.get(block) ?? {}
-        const rest = above.flatMap(add)
-        sorted.add(block)
-        return [...rest, ...below]
-    }
-
-    /** @type {(block: Block) => void} */
-    const addWithRest = (block) => add(block).forEach(addWithRest)
-
     const values = blocks.filter(({ isExported, isType }) => isExported && !isType)
     const root = values.find(({ name }) => name.toLowerCase() === fileName.replaceAll('-', ''))
+    const exports = root ? [root, ...values.filter((value) => value !== root)] : values
     const hasSections = values.filter(({ name }) => /^[A-Z]/.test(name)).length > 1
-    for (const value of root ? [root, ...values] : values) {
-        const { size } = sorted
-        addWithRest(value)
-        const opener = [...sorted][size]
-        if (opener && hasSections) opener.title = value.name
+
+    const uses = new Map(blocks.map((block) => [block, readUses(block, blocks, sourceCode)]))
+    const users = readUsers(exports, uses)
+    /** @type {Set<Block>} */
+    const sorted = new Set()
+
+    for (const value of exports) {
+        addSection(value.name, [value], (block) => {
+            const [user, anotherUser] = users.get(block) ?? []
+            return !hasSections || (user === value && !anotherUser)
+        })
     }
-    // Last, types that nothing here uses.
-    for (const block of blocks) addWithRest(block)
+    addSection('Shared', [...users.keys(), ...blocks], () => true)
 
     return [...sorted]
+
+    /** @type {(title: string, roots: Block[], belongs: (block: Block) => boolean) => void} */
+    function addSection(title, roots, belongs) {
+        const { size } = sorted
+        roots.forEach(addWithRest)
+        const opener = [...sorted][size]
+        if (opener && hasSections) opener.title = title
+
+        /** @type {(block: Block) => void} */
+        function addWithRest(block) {
+            add(block).forEach(addWithRest)
+        }
+
+        /**
+         * Adds a block below what it needs, and returns the rest of what they use.
+         * @type {(block: Block) => Block[]}
+         */
+        function add(block) {
+            if (sorted.has(block)) return []
+            const { above = [], below = [] } = uses.get(block) ?? {}
+            // Code that runs as the module loads can't wait for its own section.
+            const rest = above.filter((used) => !used.isType || belongs(used)).flatMap(add)
+            sorted.add(block)
+            return [...rest, ...below.filter(belongs)]
+        }
+    }
 }
 
 /**
  * The blocks that a block uses, in the order it names them.
- * @type {(user: Block, blocks: Block[], sourceCode: TSESLint.SourceCode) => { above: Block[], below: Block[] }}
+ * @type {(user: Block, blocks: Block[], sourceCode: TSESLint.SourceCode) => Uses}
  */
 function readUses(user, blocks, sourceCode) {
     const uses = blocks
@@ -183,6 +204,31 @@ function isNeededToDeclare({ identifier, isTypeReference }) {
         if (!isTypeReference || contains(node.body.range, identifier)) return false
     }
     return true
+}
+
+/**
+ * The exports that use each block, directly or through other code. A type in the
+ * signature of one export, such as its props, is only that export's.
+ * @type {(exports: Block[], uses: Map<Block, Uses>) => Map<Block, Set<Block>>}
+ */
+function readUsers(exports, uses) {
+    /** @type {Map<Block, Set<Block>>} */
+    const users = new Map()
+    for (const value of exports) follow(value, value)
+    return users
+
+    /** @type {(block: Block, value: Block) => void} */
+    function follow(block, value) {
+        const { above = [], below = [] } = uses.get(block) ?? {}
+        for (const used of [...above, ...below]) {
+            const owners = exports.filter((owner) => uses.get(owner)?.above.includes(used) === true)
+            const isElsewhere = owners.length === 1 && owners[0] !== value
+            const usedBy = users.get(used) ?? new Set()
+            if (exports.includes(used) || isElsewhere || usedBy.has(value)) continue
+            users.set(used, usedBy.add(value))
+            follow(used, value)
+        }
+    }
 }
 
 /** @type {(title: string) => string} */

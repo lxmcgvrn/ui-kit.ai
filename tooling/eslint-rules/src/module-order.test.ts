@@ -32,6 +32,7 @@ const divider = (title: string) => `/* ${'-'.repeat(77)}
 `
 const cardList = divider('CardList')
 const card = divider('Card')
+const shared = divider('Shared')
 
 tester.run('module-order', moduleOrder as never, {
     invalid: [
@@ -56,9 +57,24 @@ tester.run('module-order', moduleOrder as never, {
             '/** A list. */\nexport function CardList() { return styles }\nCardList.displayName = "CardList"\n\n/** Styles. */\nconst styles = 1'
         ),
         invalid(
-            'puts code that several exports use below the first of them',
+            'puts code that several components use in a section at the end',
             `const styles = 1\n${cardList}export function CardList() { return styles }\n${card}export function Card() { return styles }`,
-            `${cardList}export function CardList() { return styles }\nconst styles = 1\n${card}export function Card() { return styles }`
+            `${cardList}export function CardList() { return styles }\n${card}export function Card() { return styles }\n${shared}const styles = 1`
+        ),
+        invalid(
+            'puts types that several components take in the section at the end',
+            `${cardList}type Props = 1\nexport function CardList(props: Props) {}\n${card}export function Card(props: Props) {}`,
+            `${cardList}export function CardList(props: Props) {}\n${card}export function Card(props: Props) {}\n${shared}type Props = 1`
+        ),
+        invalid(
+            'puts code that only shared code uses below it',
+            `${cardList}export function CardList() { return a() }\n${card}export function Card() { return a() }\n${shared}const b = 1\nfunction a() { return b }`,
+            `${cardList}export function CardList() { return a() }\n${card}export function Card() { return a() }\n${shared}function a() { return b }\nconst b = 1`
+        ),
+        invalid(
+            'puts code that several exports use below the first of them, in a module with one component',
+            'const a = 1\nexport function CardList() { return a }\nexport function getCards() { return a }',
+            'export function CardList() { return a }\nconst a = 1\nexport function getCards() { return a }'
         ),
         invalid(
             'opens the section of each export with a divider, above its types and comments',
@@ -90,6 +106,14 @@ tester.run('module-order', moduleOrder as never, {
         valid(
             'keeps what runs as the module loads above what needs it',
             'const base = 1\nexport const CardList = tv(base)'
+        ),
+        valid(
+            'keeps shared code that runs as the module loads above what needs it',
+            `${cardList}const base = 1\nexport const CardList = tv(base)\n${card}export const Card = tv(base)`
+        ),
+        valid(
+            'keeps the props of a component with it when another component uses them',
+            `${cardList}interface CardListProps { size: Size }\nexport function CardList(props: CardListProps) {}\ntype Size = 1\n${card}interface CardProps extends CardListProps {}\nexport function Card(props: CardProps) {}`
         ),
         valid(
             'keeps other exports in their order',
