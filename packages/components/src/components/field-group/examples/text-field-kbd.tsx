@@ -3,15 +3,15 @@ import { FieldGroup, Input, Kbd, SearchField } from '@ui-kit.ai/components'
 
 export default function FieldGroupTextFieldKbd() {
     return (
-        <FieldGroup>
-            <SearchField aria-label='Search'>
+        <SearchField aria-label='Search'>
+            <FieldGroup>
                 <Input
                     icon={<IconSearch />}
                     isBorderless
                     placeholder='Search...'
                 />
-            </SearchField>
-            <Kbd className='mr-1.5'>/</Kbd>
-        </FieldGroup>
+                <Kbd className='mr-1.5'>/</Kbd>
+            </FieldGroup>
+        </SearchField>
     )
 }

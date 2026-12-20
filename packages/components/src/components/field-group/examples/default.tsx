@@ -9,16 +9,16 @@ import {
 
 export default function FieldGroupDefault() {
     return (
-        <FieldGroup>
-            <TextField aria-label='City'>
+        <TextField aria-label='City'>
+            <FieldGroup>
                 <Input
                     isBorderless
                     placeholder='Enter your city...'
                 />
-            </TextField>
-            <TextFieldClearButton />
-            <TextFieldVisibilityButton />
-            <TextFieldCopyButton />
-        </FieldGroup>
+                <TextFieldClearButton />
+                <TextFieldVisibilityButton />
+                <TextFieldCopyButton />
+            </FieldGroup>
+        </TextField>
     )
 }

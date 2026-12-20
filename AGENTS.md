@@ -77,6 +77,13 @@ A component's page is `apps/docs/src/app/docs/components/<name>/page.mdx`, in
 a folder named like the component's own. It exports `generateMetadata`, then
 shows a `<ComponentHeader>`, the default example, `## Examples` and `## Props`.
 
+When a component has a rule that no example can show, such as where it may sit,
+add `## Usage guidelines` after the default example. State the rule first, in a
+short paragraph or a list, then add `### Dos and don'ts` with a `<Guidelines>`
+list of `<Do>` and `<Dont>` items for the mistakes and details it doesn't
+cover. Put a don't after the do it's the opposite of, if there is one, and keep
+every item to a line at 1280px wide.
+
 Write under a heading only what its example can't show, such as when to pick
 one variant over another, and keep it in the page's HTML, where agents can
 read it, not behind a click.
