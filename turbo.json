@@ -86,12 +86,7 @@
         },
         "gen": {
             "dependsOn": ["^gen"],
-            "inputs": [
-                "$TURBO_DEFAULT$",
-                "!**/*.test.*",
-                "!**/__snapshots__/**",
-                "!**/__screenshots__/**"
-            ],
+            "inputs": ["$TURBO_DEFAULT$", "!**/*.test.*", "!**/__snapshots__/**"],
             "outputLogs": "new-only"
         }
     }
