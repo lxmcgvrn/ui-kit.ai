@@ -47,10 +47,22 @@ jobs:
               id: reviewed
               env:
                   GH_TOKEN: ${{ github.token }}
+                  HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
               run: |
                   id=$(gh pr view "$PR" --json body --jq .body | sed -nE \
                       '/visual-regression:start/,/visual-regression:end/ s/^Add the .*<!-- run ([0-9]+),.*/\1/p')
-                  echo "run-id=${id:?The description has no screenshots to accept}" >> "$GITHUB_OUTPUT"
+                  if [[ ! $id =~ ^[0-9]+$ ]]; then
+                      echo '::error::The description must name one run of screenshots to accept'
+                      exit 1
+                  fi
+                  # Whoever can edit the description could name another branch's run.
+                  run=$(gh api "repos/$GH_REPO/actions/runs/$id" \
+                      --jq '"\(.head_repository.full_name) \(.head_branch)"')
+                  if [ "$run" != "$GH_REPO $HEAD_BRANCH" ]; then
+                      echo "::error::Run $id is from $run, not this pull request's branch"
+                      exit 1
+                  fi
+                  echo "run-id=$id" >> "$GITHUB_OUTPUT"
 
             - name: Download the changed screenshots
               uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
