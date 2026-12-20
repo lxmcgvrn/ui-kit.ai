@@ -1,7 +1,6 @@
 'use client'
 
 import type {
-    LinkProps,
     BreadcrumbProps as RACBreadcrumbProps,
     BreadcrumbsProps as RACBreadcrumbsProps,
 } from 'react-aria-components'
@@ -11,47 +10,42 @@ import {
     Breadcrumb as AriaBreadcrumb,
     Breadcrumbs as AriaBreadcrumbs,
     composeRenderProps,
-    Link,
 } from 'react-aria-components'
 import { twMerge } from 'tailwind-variants'
 
-// Its children are the link's, and its style goes to both the item and the link.
+import { Link, type LinkProps } from '../link/link'
+
+// The item takes its own `className`, `id` and `style`, and the link takes the rest.
 export interface BreadcrumbProps
     extends
-        Omit<LinkProps, 'className' | 'render' | 'style'>,
-        Pick<RACBreadcrumbProps, 'className'> {
-    /**
-     * The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state.
-     */
-    style?: NonNullable<LinkProps['style'] & RACBreadcrumbProps['style']>
-}
+        Omit<LinkProps, 'className' | 'id' | 'render' | 'style'>,
+        Pick<RACBreadcrumbProps, 'className' | 'id' | 'style'> {}
 
 /**
  * {@linkcode Breadcrumb} is one link in a trail of {@linkcode Breadcrumbs}.
  */
-export function Breadcrumb({ className, style, ...props }: BreadcrumbProps) {
+export function Breadcrumb({ className, id, style, ...props }: BreadcrumbProps) {
     return (
         <AriaBreadcrumb
             className={composeRenderProps(className, (className) =>
-                twMerge(className, 'flex items-center gap-2')
+                twMerge('flex items-center gap-2', className)
             )}
-            id={props.id}
+            id={id}
             style={style}
         >
-            <Link
-                {...props}
-                className={twMerge(
-                    props.href != null
-                        ? 'text-lo-contrast hover:text-hi-contrast underline decoration-dotted'
-                        : 'text-placeholder'
-                )}
-                style={style}
-            />
-            {props.href != null && (
-                <IconChevronRight
-                    aria-hidden
-                    className='text-hi-contrast size-3'
-                />
+            {({ isCurrent }) => (
+                <>
+                    <Link
+                        {...props}
+                        className={isCurrent ? 'text-placeholder no-underline' : undefined}
+                    />
+                    {!isCurrent && (
+                        <IconChevronRight
+                            aria-hidden
+                            className='text-hi-contrast size-3'
+                        />
+                    )}
+                </>
             )}
         </AriaBreadcrumb>
     )
