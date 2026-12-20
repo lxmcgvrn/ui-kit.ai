@@ -19,10 +19,15 @@ export interface Page {
     title: string
 }
 
-/** A component page's title and description, for its `<head>`. */
+/** A component page's title, description and Markdown copy, for its `<head>`. */
 export function getComponentMetadata(slug: string): Metadata {
-    const { descriptionText, title } = getComponentPage(slug)
-    return { description: descriptionText, title }
+    const { descriptionText, href, title } = getComponentPage(slug)
+
+    return {
+        alternates: { types: { 'text/markdown': `${href}.md` } },
+        description: descriptionText,
+        title,
+    }
 }
 
 /** A component's page, by its slug, such as `card`. */
