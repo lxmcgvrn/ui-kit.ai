@@ -102,6 +102,16 @@ const typescript = {
     },
 }
 
+/** Syntax that no file may use. A config that restricts more has to include it. */
+const RESTRICTED_SYNTAX = [
+    {
+        message:
+            'Alias React Aria components with `RAC`, as in `Button as RACButton`, so they read apart from ours.',
+        selector:
+            "ImportDeclaration[source.value='react-aria-components'] ImportSpecifier[imported.name=/^[A-Z]/]:not([local.name=/^RAC/])",
+    },
+]
+
 /** @type {import('eslint').Linter.Config} */
 const javascript = {
     files: SOURCE_FILES,
@@ -110,6 +120,7 @@ const javascript = {
         eqeqeq: ['error', 'smart'],
         'no-console': ['error', { allow: ['warn', 'error', 'info'] }],
         'no-implicit-coercion': 'error',
+        'no-restricted-syntax': ['error', ...RESTRICTED_SYNTAX],
         'no-useless-rename': 'error',
     },
 }
@@ -159,6 +170,7 @@ const components = {
     rules: {
         'no-restricted-syntax': [
             'error',
+            ...RESTRICTED_SYNTAX,
             {
                 message:
                     'Use single quotes in Tailwind arbitrary values: the build escapes double quotes.',

@@ -1,16 +1,19 @@
 'use client'
 
 import type { ForwardedRef } from 'react'
-import type { SelectProps as AriaSelectProps, ButtonProps } from 'react-aria-components'
+import type {
+    ButtonProps as RACButtonProps,
+    SelectProps as RACSelectProps,
+} from 'react-aria-components'
 
 import { IconSelector } from '@tabler/icons-react'
 import { useContext } from 'react'
 import {
-    Button as AriaButton,
-    ListBox as AriaListBox,
-    Select as AriaSelect,
-    SelectValue as AriaSelectValue,
-    SelectStateContext,
+    Button as RACButton,
+    ListBox as RACListBox,
+    Select as RACSelect,
+    SelectStateContext as RACSelectStateContext,
+    SelectValue as RACSelectValue,
 } from 'react-aria-components'
 import { tv, twMerge } from 'tailwind-variants'
 
@@ -27,7 +30,7 @@ import { Popover } from '../popover/popover'
 
 export interface SelectProps<
     T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>,
-> extends Omit<AriaSelectProps<T>, 'defaultSelectedKey' | 'onSelectionChange' | 'selectedKey'> {
+> extends Omit<RACSelectProps<T>, 'defaultSelectedKey' | 'onSelectionChange' | 'selectedKey'> {
     /**
      * Item objects in the collection.
      */
@@ -56,7 +59,7 @@ export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listb
     ...props
 }: SelectProps<T>) {
     return (
-        <AriaSelect
+        <RACSelect
             {...props}
             className={(rp) =>
                 twMerge(
@@ -71,7 +74,7 @@ export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listb
                     <>
                         {typeof children === 'function' ? children(rp) : children}
                         <Popover className='min-w-(--trigger-width)'>
-                            <AriaListBox<T>
+                            <RACListBox<T>
                                 className='max-h-[inherit] overflow-auto p-1 outline-none [clip-path:inset(0_0_0_0_round_.25rem)]'
                                 items={items}
                             >
@@ -82,12 +85,12 @@ export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listb
                                         type='listbox'
                                     />
                                 )}
-                            </AriaListBox>
+                            </RACListBox>
                         </Popover>
                     </>
                 )
             }}
-        </AriaSelect>
+        </RACSelect>
     )
 }
 Select.displayName = 'Select'
@@ -96,7 +99,7 @@ Select.displayName = 'Select'
  * SelectButton
  * ---------------------------------------------------------------------------*/
 
-export interface SelectButtonProps extends ButtonProps {
+export interface SelectButtonProps extends RACButtonProps {
     /**
      * Whether to hide the field's border, such as when it sits inside another bordered element.
      */
@@ -120,11 +123,11 @@ export function SelectButton({
     slotRight = <IconSelector aria-hidden />,
     ...props
 }: SelectButtonProps) {
-    const state = useContext(SelectStateContext)
+    const state = useContext(RACSelectStateContext)
     const selectedItemIcon: null | SlotNode = state?.selectedItems[0]?.props.icon
 
     return (
-        <AriaButton
+        <RACButton
             {...props}
             className={(rp) =>
                 twMerge(
@@ -140,7 +143,7 @@ export function SelectButton({
                 className: 'text-placeholder [&:is(svg)]:size-3 [&:is(svg)]:shrink-0',
                 'data-slot': 'slot-left',
             })}
-            <AriaSelectValue
+            <RACSelectValue
                 className={twMerge([
                     'inline-flex flex-1 items-center gap-2',
                     'truncate',
@@ -150,12 +153,12 @@ export function SelectButton({
                 {({ defaultChildren, isPlaceholder, selectedText }) =>
                     isPlaceholder ? defaultChildren : selectedText
                 }
-            </AriaSelectValue>
+            </RACSelectValue>
             {renderSlot(slotRight, {
                 className: 'text-placeholder [&:is(svg)]:size-3 [&:is(svg)]:shrink-0',
                 'data-slot': 'slot-right',
             })}
-        </AriaButton>
+        </RACButton>
     )
 }
 SelectButton.displayName = 'SelectButton'

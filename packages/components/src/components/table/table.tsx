@@ -1,29 +1,29 @@
 'use client'
 
 import type {
-    ColumnProps as AriaColumnProps,
-    RowProps as AriaRowProps,
-    TableBodyProps as AriaTableBodyProps,
-    TableHeaderProps as AriaTableHeaderProps,
-    TableProps as AriaTableProps,
     CellProps as RACCellProps,
+    ColumnProps as RACColumnProps,
     ResizableTableContainerProps as RACResizableTableContainerProps,
-    SortDirection,
+    RowProps as RACRowProps,
+    SortDirection as RACSortDirection,
+    TableBodyProps as RACTableBodyProps,
+    TableHeaderProps as RACTableHeaderProps,
+    TableProps as RACTableProps,
 } from 'react-aria-components'
 
 import { IconArrowsUpDown, IconArrowUp } from '@tabler/icons-react'
 import {
-    Button as AriaButton,
-    Cell as AriaCell,
-    Column as AriaColumn,
-    Row as AriaRow,
-    Table as AriaTable,
-    ResizableTableContainer as AriaTableContainer,
-    TableHeader as AriaTableHeader,
-    Collection,
+    Button as RACButton,
+    Cell as RACCell,
+    Collection as RACCollection,
+    Column as RACColumn,
     // ColumnResizer,
-    Group,
+    Group as RACGroup,
+    ResizableTableContainer as RACResizableTableContainer,
+    Row as RACRow,
+    Table as RACTable,
     TableBody as RACTableBody,
+    TableHeader as RACTableHeader,
     useTableOptions,
 } from 'react-aria-components'
 import { tv, twMerge } from 'tailwind-variants'
@@ -35,7 +35,7 @@ import { Skeleton } from '../skeleton/skeleton'
  * Table
  * ---------------------------------------------------------------------------*/
 
-export interface TableProps extends AriaTableProps {
+export interface TableProps extends RACTableProps {
     /**
      * Whether to remove the padding before the first column and after the last, to line the table up with the content around it.
      */
@@ -49,7 +49,7 @@ export interface TableProps extends AriaTableProps {
  */
 export function Table({ className, isCompact, ...props }: TableProps) {
     return (
-        <AriaTable
+        <RACTable
             {...props}
             className={(rp) =>
                 twMerge(
@@ -83,7 +83,7 @@ export interface CellProps extends RACCellProps {
  */
 export function Cell({ alignment, children, className, showSkeleton, ...props }: CellProps) {
     return (
-        <AriaCell
+        <RACCell
             {...props}
             className={(rp) =>
                 twMerge(
@@ -104,7 +104,7 @@ export function Cell({ alignment, children, className, showSkeleton, ...props }:
             ) : (
                 children
             )}
-        </AriaCell>
+        </RACCell>
     )
 }
 Cell.displayName = 'Cell'
@@ -153,7 +153,7 @@ const getRandomNumber = (min: number = 0, max: number = 100): number => {
  * Column
  * ---------------------------------------------------------------------------*/
 
-export interface ColumnProps extends AriaColumnProps {
+export interface ColumnProps extends RACColumnProps {
     /**
      * How the content is aligned horizontally.
      */
@@ -165,14 +165,14 @@ export interface ColumnProps extends AriaColumnProps {
  */
 export function Column({ alignment, children, className, textValue, ...props }: ColumnProps) {
     return (
-        <AriaColumn
+        <RACColumn
             {...props}
             className={columnWrapperStyles()}
             textValue={textValue}
         >
             {(renderProps) => (
                 <div className='flex items-center'>
-                    <Group
+                    <RACGroup
                         className={() =>
                             twMerge(
                                 columnStyles({ alignment }),
@@ -193,12 +193,12 @@ export function Column({ alignment, children, className, textValue, ...props }: 
                         {renderProps.allowsSorting ? (
                             <ColumnSortControl sortDirection={renderProps.sortDirection} />
                         ) : null}
-                    </Group>
+                    </RACGroup>
 
                     {/* {props.width != null && <ColumnResizer className={resizerStyles()} />} */}
                 </div>
             )}
-        </AriaColumn>
+        </RACColumn>
     )
 }
 Column.displayName = 'Column'
@@ -234,7 +234,7 @@ const columnStyles = tv({
     },
 })
 
-function ColumnSortControl({ sortDirection }: { sortDirection: SortDirection | undefined }) {
+function ColumnSortControl({ sortDirection }: { sortDirection: RACSortDirection | undefined }) {
     return (
         <span
             className={twMerge(
@@ -263,7 +263,7 @@ export interface ResizableTableContainerProps extends RACResizableTableContainer
  */
 export function ResizableTableContainer(props: ResizableTableContainerProps) {
     return (
-        <AriaTableContainer
+        <RACResizableTableContainer
             {...props}
             className={twMerge(
                 'relative',
@@ -280,7 +280,7 @@ ResizableTableContainer.displayName = 'ResizableTableContainer'
  * Row
  * ---------------------------------------------------------------------------*/
 
-export interface RowProps<TColumn extends object> extends AriaRowProps<TColumn> {}
+export interface RowProps<TColumn extends object> extends RACRowProps<TColumn> {}
 
 /**
  * {@linkcode Row} is one row of a {@linkcode Table}.
@@ -295,7 +295,7 @@ export function Row<TColumn extends object>({
     const { allowsDragging, selectionBehavior } = useTableOptions()
 
     return (
-        <AriaRow
+        <RACRow
             id={id}
             {...props}
             className={(rp) =>
@@ -307,7 +307,7 @@ export function Row<TColumn extends object>({
                     alignment='center'
                     className='px-2'
                 >
-                    <AriaButton slot='drag'>≡</AriaButton>
+                    <RACButton slot='drag'>≡</RACButton>
                 </Cell>
             )}
 
@@ -321,8 +321,8 @@ export function Row<TColumn extends object>({
                     </CheckboxField>
                 </Cell>
             )}
-            <Collection items={columns}>{children}</Collection>
-        </AriaRow>
+            <RACCollection items={columns}>{children}</RACCollection>
+        </RACRow>
     )
 }
 Row.displayName = 'Row'
@@ -349,7 +349,7 @@ const rowStyles = tv({
  * TableBody
  * ---------------------------------------------------------------------------*/
 
-export interface TableBodyProps<T extends object> extends AriaTableBodyProps<T> {}
+export interface TableBodyProps<T extends object> extends RACTableBodyProps<T> {}
 
 /**
  * {@linkcode TableBody} is the body of a {@linkcode Table}, which holds its rows.
@@ -363,7 +363,7 @@ TableBody.displayName = 'TableBody'
  * TableHeader
  * ---------------------------------------------------------------------------*/
 
-export interface TableHeaderProps<TColumn extends object> extends AriaTableHeaderProps<TColumn> {}
+export interface TableHeaderProps<TColumn extends object> extends RACTableHeaderProps<TColumn> {}
 
 /**
  * {@linkcode TableHeader} is the header of a {@linkcode Table}, which holds its columns.
@@ -372,7 +372,7 @@ export function TableHeader<TColumn extends object>({ ...props }: TableHeaderPro
     const { allowsDragging, selectionBehavior, selectionMode } = useTableOptions()
 
     return (
-        <AriaTableHeader {...props}>
+        <RACTableHeader {...props}>
             {allowsDragging && (
                 <Column
                     alignment='center'
@@ -398,8 +398,8 @@ export function TableHeader<TColumn extends object>({ ...props }: TableHeaderPro
                 </Column>
             ) : null}
 
-            <Collection items={props.columns}>{props.children}</Collection>
-        </AriaTableHeader>
+            <RACCollection items={props.columns}>{props.children}</RACCollection>
+        </RACTableHeader>
     )
 }
 TableHeader.displayName = 'TableHeader'

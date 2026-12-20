@@ -1,4 +1,4 @@
-import type { Selection } from 'react-aria-components'
+import type { Selection as RACSelection } from 'react-aria-components'
 
 import { expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
@@ -23,7 +23,7 @@ const children = (
 )
 
 test("selects a row with its checkbox, and every row with the header's", async () => {
-    const onSelectionChange = vi.fn<(keys: Selection) => void>()
+    const onSelectionChange = vi.fn<(keys: RACSelection) => void>()
     const screen = await render(
         <Table
             aria-label='Fruit'

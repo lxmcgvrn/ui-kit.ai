@@ -1,5 +1,5 @@
 import type { ComponentProps, HTMLAttributes, RefAttributes } from 'react'
-import type { SeparatorProps } from 'react-aria-components'
+import type { SeparatorProps as RACSeparatorProps } from 'react-aria-components'
 
 type Size = 'lg' | 'sm'
 
@@ -37,7 +37,7 @@ export const ReactAttributes = (
     props: HTMLAttributes<HTMLElement> & { id?: string; own?: string }
 ) => <i {...props} />
 
-export const ReactAria = (props: SeparatorProps) => <i className={props.className} />
+export const ReactAria = (props: RACSeparatorProps) => <i className={props.className} />
 
 export const ReactRef = (props: RefAttributes<HTMLElement> & { own?: string }) => <i {...props} />
 
