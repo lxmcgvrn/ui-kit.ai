@@ -127,3 +127,20 @@ test('clears its value', async () => {
     await expect.element(screen.getByRole('combobox')).toHaveValue('')
     expect(onChange).toHaveBeenCalledExactlyOnceWith(null)
 })
+
+test.each([{ isDisabled: true }, { isReadOnly: true }])(
+    'cannot be cleared with %o',
+    async (props) => {
+        const screen = await render(
+            <ComboBox
+                {...props}
+                defaultValue='apple'
+                items={items}
+            >
+                {children}
+            </ComboBox>
+        )
+
+        await expect.element(screen.getByRole('button', { name: 'Clear' })).toBeDisabled()
+    }
+)

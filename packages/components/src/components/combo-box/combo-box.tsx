@@ -5,7 +5,13 @@ import type { ComboBoxProps as AriaComboBoxProps } from 'react-aria-components'
 
 import { IconSelector, IconX } from '@tabler/icons-react'
 import React, { useContext } from 'react'
-import { ComboBox as AriaComboBox, ComboBoxStateContext, ListBox } from 'react-aria-components'
+import {
+    ComboBox as AriaComboBox,
+    ButtonContext,
+    ComboBoxStateContext,
+    ListBox,
+    useSlottedContext,
+} from 'react-aria-components'
 import { twMerge } from 'tailwind-variants'
 
 import type { OptionsSchema } from '../../types/options'
@@ -45,6 +51,8 @@ export interface ComboBoxClearButtonProps extends Omit<
  */
 export function ComboBoxClearButton(props: ComboBoxClearButtonProps) {
     const state = useContext(ComboBoxStateContext)
+    // Disabled when the field is disabled or read-only.
+    const openButton = useSlottedContext(ButtonContext)
 
     const isEmpty = state?.inputValue == null || state.inputValue === ''
 
@@ -61,7 +69,7 @@ export function ComboBoxClearButton(props: ComboBoxClearButtonProps) {
                         : props.className
                 )
             }
-            isDisabled={isEmpty}
+            isDisabled={isEmpty || openButton?.isDisabled}
             onPress={() => {
                 state?.setInputValue('')
                 state?.setValue(null)
