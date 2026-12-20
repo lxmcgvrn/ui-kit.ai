@@ -41,6 +41,7 @@ export function DocsSearchDialog() {
             onOpenChange={handleOpenChange}
         >
             <Button
+                aria-label='Search'
                 className='h-7! px-2 rounded-full justify-between shadow-none'
                 variant='secondary'
             >
