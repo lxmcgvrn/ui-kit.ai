@@ -3,28 +3,38 @@ import path from 'node:path'
 /** @import { TSESLint, TSESTree } from '@typescript-eslint/utils' */
 
 /**
- * A top-level declaration, with its comments and its `displayName`.
+ * A top-level declaration, with its comments and its `displayName`. If it opens
+ * a section, its title is that of the divider above it.
  * @typedef {object} Block
  * @property {boolean} isExported
  * @property {boolean} isType
  * @property {string} name
  * @property {TSESTree.Node} node
- * @property {TSESTree.Range} range
+ * @property {TSESTree.Range} range From its divider, if it has one.
+ * @property {number} start Where it starts below its divider.
+ * @property {string} [title]
  */
 
 /**
  * Lays a module out so that it reads from its root down. The export named like
  * the file comes first, and the other exports keep their order. Around each
  * export goes the code that it's the first to use: above it, what it needs to
- * be declared, such as its props, and below it, the rest.
- * @type {TSESLint.RuleModule<'order'>}
+ * be declared, such as its props, and below it, the rest. If it exports several
+ * components, a divider opens the section of each export.
+ * @type {TSESLint.RuleModule<'divider' | 'order'>}
  */
 export const moduleOrder = {
     create: ({ filename, report, sourceCode }) => ({
         Program() {
             const blocks = readBlocks(sourceCode)
             const sorted = sortBlocks(blocks, sourceCode, path.parse(filename).name)
-            const index = blocks.findIndex((block, i) => block !== sorted[i])
+            const written = sorted.map(({ range, start, title }) => {
+                const text = sourceCode.text.slice(start, range[1])
+                return title == null ? text : `${formatDivider(title)}\n\n${text}`
+            })
+            const index = blocks.findIndex(
+                ({ range }, i) => sourceCode.text.slice(...range) !== written[i]
+            )
             const misplaced = sorted[index]
             if (!misplaced) return
 
@@ -34,13 +44,8 @@ export const moduleOrder = {
                     place: index === 0 ? 'to the top' : `below \`${sorted[index - 1]?.name}\``,
                 },
                 fix: (fixer) =>
-                    blocks.map(({ range }, i) =>
-                        fixer.replaceTextRange(
-                            range,
-                            sourceCode.text.slice(...(sorted[i] ?? misplaced).range)
-                        )
-                    ),
-                messageId: 'order',
+                    blocks.map(({ range }, i) => fixer.replaceTextRange(range, written[i] ?? '')),
+                messageId: misplaced === blocks[index] ? 'divider' : 'order',
                 node: misplaced.node,
             })
         },
@@ -49,6 +54,8 @@ export const moduleOrder = {
         docs: { description: 'Modules read from their root down.' },
         fixable: 'code',
         messages: {
+            divider:
+                'Fix the divider above `{{name}}` with `--fix`. In a module that exports several components, one opens the section of each export, and names it.',
             order: 'Move `{{name}}` {{place}}, so that the module reads from its root down.',
         },
         schema: [],
@@ -73,14 +80,17 @@ function readBlocks(sourceCode) {
 
         const isExported = statement.type === 'ExportNamedDeclaration'
         const node = isExported ? (statement.declaration ?? statement) : statement
-        const [first = statement] = sourceCode.getCommentsBefore(statement)
+        const comments = sourceCode.getCommentsBefore(statement)
+        const dividerIndex = comments.findLastIndex(isDivider)
+        const first = comments[dividerIndex + 1] ?? statement
         blocks.push({
             isExported,
             isType:
                 node.type === 'TSInterfaceDeclaration' || node.type === 'TSTypeAliasDeclaration',
             name: sourceCode.getDeclaredVariables(node)[0]?.name ?? text,
             node,
-            range: [first.range[0], statement.range[1]],
+            range: [(comments[dividerIndex] ?? first).range[0], statement.range[1]],
+            start: first.range[0],
         })
     }
 
@@ -91,6 +101,9 @@ function readBlocks(sourceCode) {
 const isImportOrDirective = (statement) =>
     statement.type === 'ImportDeclaration' ||
     (statement.type === 'ExpressionStatement' && statement.directive != null)
+
+/** @type {(comment: TSESTree.Comment) => boolean} */
+const isDivider = ({ type, value }) => type === 'Block' && /^ ?-{3}/.test(value)
 
 /** @type {(blocks: Block[], sourceCode: TSESLint.SourceCode, fileName: string) => Block[]} */
 function sortBlocks(blocks, sourceCode, fileName) {
@@ -115,10 +128,15 @@ function sortBlocks(blocks, sourceCode, fileName) {
 
     const values = blocks.filter(({ isExported, isType }) => isExported && !isType)
     const root = values.find(({ name }) => name.toLowerCase() === fileName.replaceAll('-', ''))
-    // Last, types that nothing here uses.
-    for (const block of root ? [root, ...values, ...blocks] : [...values, ...blocks]) {
-        addWithRest(block)
+    const hasSections = values.filter(({ name }) => /^[A-Z]/.test(name)).length > 1
+    for (const value of root ? [root, ...values] : values) {
+        const { size } = sorted
+        addWithRest(value)
+        const opener = [...sorted][size]
+        if (opener && hasSections) opener.title = value.name
     }
+    // Last, types that nothing here uses.
+    for (const block of blocks) addWithRest(block)
 
     return [...sorted]
 }
@@ -166,3 +184,6 @@ function isNeededToDeclare({ identifier, isTypeReference }) {
     }
     return true
 }
+
+/** @type {(title: string) => string} */
+const formatDivider = (title) => `/* ${'-'.repeat(77)}\n * ${title}\n * ${'-'.repeat(75)}*/`

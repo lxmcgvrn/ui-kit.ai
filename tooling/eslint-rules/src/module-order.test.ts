@@ -25,12 +25,20 @@ const invalid = (name: string, code: string, output: string) => ({
 
 const valid = (name: string, code: string) => ({ code, filename: 'card-list.tsx', name })
 
+const divider = (title: string) => `/* ${'-'.repeat(77)}
+ * ${title}
+ * ${'-'.repeat(75)}*/
+
+`
+const cardList = divider('CardList')
+const card = divider('Card')
+
 tester.run('module-order', moduleOrder as never, {
     invalid: [
         invalid(
             'puts the export named like the file first',
-            'export const Card = 1\nexport const CardList = 2',
-            'export const CardList = 2\nexport const Card = 1'
+            `${card}export const Card = 1\n${cardList}export const CardList = 2`,
+            `${cardList}export const CardList = 2\n${card}export const Card = 1`
         ),
         invalid(
             'puts the code a component uses below it, in the order it uses it',
@@ -49,8 +57,33 @@ tester.run('module-order', moduleOrder as never, {
         ),
         invalid(
             'puts code that several exports use below the first of them',
-            'const styles = 1\nexport function CardList() { return styles }\nexport function Card() { return styles }',
-            'export function CardList() { return styles }\nconst styles = 1\nexport function Card() { return styles }'
+            `const styles = 1\n${cardList}export function CardList() { return styles }\n${card}export function Card() { return styles }`,
+            `${cardList}export function CardList() { return styles }\nconst styles = 1\n${card}export function Card() { return styles }`
+        ),
+        invalid(
+            'opens the section of each export with a divider, above its types and comments',
+            'type Props = 1\nexport function CardList(props: Props) {}\n\n/** A card. */\nexport function Card() {}',
+            `${cardList}type Props = 1\nexport function CardList(props: Props) {}\n\n${card}/** A card. */\nexport function Card() {}`
+        ),
+        invalid(
+            'redraws a divider with the wrong title or width',
+            `/* --- */\nexport function CardList() {}\n${divider('A card')}export function Card() {}`,
+            `${cardList}export function CardList() {}\n${card}export function Card() {}`
+        ),
+        invalid(
+            'removes the divider from a module with one component',
+            `${cardList}interface Props {}\nexport function CardList(props: Props) {}`,
+            'interface Props {}\nexport function CardList(props: Props) {}'
+        ),
+        invalid(
+            'removes a divider from code that is not an export',
+            `${cardList}export function CardList() { return a }\n${divider('Helpers')}const a = 1\n${card}export function Card() {}`,
+            `${cardList}export function CardList() { return a }\nconst a = 1\n${card}export function Card() {}`
+        ),
+        invalid(
+            'keeps a comment above a divider where it is',
+            `export function CardList() {}\n// Below are parts.\n${divider('Parts')}export function Card() {}`,
+            `${cardList}export function CardList() {}\n// Below are parts.\n${card}export function Card() {}`
         ),
     ],
     valid: [
@@ -60,7 +93,11 @@ tester.run('module-order', moduleOrder as never, {
         ),
         valid(
             'keeps other exports in their order',
-            'export function CardList() { return B + A }\nexport const A = 1\nexport const B = 2'
+            `${cardList}export function CardList() { return B + A }\n${divider('A')}export const A = 1\n${divider('B')}export const B = 2`
+        ),
+        valid(
+            'needs no dividers for one component, whatever else the module exports',
+            'export interface CardListProps {}\nexport function CardList(props: CardListProps) {}\nexport const getCards = () => []'
         ),
         valid(
             'keeps directives and imports at the top',
