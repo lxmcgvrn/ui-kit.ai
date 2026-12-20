@@ -39,7 +39,7 @@ import { Link } from "@ui-kit.ai/components";
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `aria-current` | `boolean \| "true" \| "false" \| "page" \| "step" \| "location" \| "date" \| "time"` | Indicates whether this element represents the current item within a container or set of related elements. |
+| `aria-current` | `"date" \| "false" \| "location" \| "page" \| "step" \| "time" \| "true" \| boolean` | Indicates whether this element represents the current item within a container or set of related elements. |
 | `aria-describedby` | `string` | Identifies the element (or elements) that describes the object. |
 | `aria-details` | `string` | Identifies the element (or elements) that provide a detailed, extended description for the object. |
 | `aria-label` | `string` | Defines a string value that labels the current element. |

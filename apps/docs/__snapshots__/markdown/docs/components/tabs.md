@@ -113,7 +113,7 @@ import { Skeleton, Tab, TabList, TabPanel, Tabs } from "@ui-kit.ai/components";
 | `disabledKeys` | `Iterable<Key>` | The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with. |
 | `id` | `string` | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |
 | `isDisabled` | `boolean` | Whether the TabList is disabled. Shows that a selection exists, but is not available in that circumstance. |
-| `keyboardActivation` | `"manual" \| "automatic"` | Whether tabs are activated automatically on focus or manually. Default: `"automatic"` |
+| `keyboardActivation` | `"automatic" \| "manual"` | Whether tabs are activated automatically on focus or manually. Default: `"automatic"` |
 | `onSelectionChange` | `(key: Key) => void` | Handler that is called when the selection changes. |
 | `orientation` | `Orientation` | The orientation of the tabs. Default: `"horizontal"` |
 | `render` | `DOMRenderFunction<"div", TabsRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |

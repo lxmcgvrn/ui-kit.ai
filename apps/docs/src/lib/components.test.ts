@@ -113,6 +113,14 @@ test('lists required props first, each group by name, ignoring case', () => {
     ])
 })
 
+test("lists a union's literals in order, whichever TypeScript meets first", () => {
+    expect(getFixtureProps('SmallOrLarge').map(({ name, type }) => [name, type])).toEqual([
+        ['size', '"large" | "small"'],
+        ['level', '1 | 2 | 10'],
+        ['onResize', '((size: "large" | "small" | null) => void)'],
+    ])
+})
+
 test('throws when the component is not exported', () => {
     expect(() => getFixtureProps('Missing')).toThrow('Missing is not exported')
 })
@@ -121,7 +129,7 @@ test('reads the same props whichever component comes first', () => {
     const getAgain = createComponentReader('./fixtures/components', PAGES)
     getAgain('Small')
 
-    expect(getAgain('LargeOrSmall')).toEqual(getFixture('LargeOrSmall'))
+    expect(getAgain('SmallOrLarge')).toEqual(getFixture('SmallOrLarge'))
 })
 
 test('reads a file again after an edit', () => {

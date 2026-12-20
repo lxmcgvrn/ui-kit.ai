@@ -25,6 +25,8 @@ export interface Prop {
     type: string
 }
 
+type LiteralNode = ts.LiteralTypeNode & { literal: ts.LiteralExpression }
+
 const HERE = fileURLToPath(import.meta.url)
 
 /** The docs' component pages, a folder each, named like its component's folder. */
@@ -39,13 +41,24 @@ const OPTIONS: ts.CompilerOptions = {
     types: [],
 }
 
-// TypeScript's defaults, without cutting long types short.
+// The defaults of `typeToString`, without cutting long types short.
 const TYPE_FORMAT =
-    ts.TypeFormatFlags.AllowUniqueESSymbolType |
-    ts.TypeFormatFlags.NoTruncation |
-    ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope |
+    ts.NodeBuilderFlags.AllowUniqueESSymbolType |
+    ts.NodeBuilderFlags.IgnoreErrors |
+    ts.NodeBuilderFlags.NoTruncation |
+    ts.NodeBuilderFlags.UseAliasDefinedOutsideCurrentScope |
     // As `React.MouseEvent`, unlike the DOM's `MouseEvent`.
-    ts.TypeFormatFlags.UseFullyQualifiedType
+    ts.NodeBuilderFlags.UseFullyQualifiedType
+
+// Sorts each union's literals, as TypeScript lists them in the order it first met
+// them in any file, so an unrelated import could swap two.
+const TYPE_PRINTER = ts.createPrinter(
+    {},
+    { substituteNode: (_, node) => (ts.isUnionTypeNode(node) ? sortLiterals(node) : node) }
+)
+
+// The printer needs a file to copy text from, but the checker's types have none.
+const NO_FILE = ts.createSourceFile('', '', ts.ScriptTarget.ESNext)
 
 /** React Aria's interfaces of the props that every element takes. */
 const REACT_ARIA_ELEMENT_PROPS = new Set(['GlobalDOMAttributes', 'GlobalDOMEvents'])
@@ -124,6 +137,11 @@ function isElementProp({ declarations }: ts.Symbol) {
 
 function isFromPackage(declaration: ts.Declaration) {
     return declaration.getSourceFile().fileName.includes('/node_modules/')
+}
+
+/** Whether a type is a string or number, such as `'sm'`. */
+function isLiteral(type: ts.TypeNode): type is LiteralNode {
+    return ts.isLiteralTypeNode(type) && ts.isLiteralExpression(type.literal)
 }
 
 /**
@@ -212,9 +230,7 @@ function readProp(
     links: ReadonlySet<string>
 ): Prop {
     const isRequired = (prop.flags & ts.SymbolFlags.Optional) === 0
-    const written = readTypeAsWritten(checker, prop)
-    const type =
-        written ?? checker.typeToString(checker.getTypeOfSymbol(prop), undefined, TYPE_FORMAT)
+    const type = readTypeAsWritten(checker, prop) ?? readType(checker, prop)
 
     return {
         defaultValue: defaults.get(prop.name) ?? readDefaultTag(checker, prop) ?? null,
@@ -256,6 +272,13 @@ function readTags(checker: ts.TypeChecker, symbol: ts.Symbol, name: string) {
         .map((tag) => ts.displayPartsToString(tag.text))
 }
 
+function readType(checker: ts.TypeChecker, prop: ts.Symbol) {
+    const type = checker.typeToTypeNode(checker.getTypeOfSymbol(prop), undefined, TYPE_FORMAT)
+    if (type == null) throw new Error(`Cannot read the type of ${prop.name}`)
+
+    return TYPE_PRINTER.printNode(ts.EmitHint.Unspecified, type, NO_FILE)
+}
+
 /**
  * A type named from another package, such as `UseFormProps<Values>`, as written,
  * but by the name its package exports. Its package documents it better than its
@@ -279,4 +302,14 @@ function readTypeAsWritten(checker: ts.TypeChecker, prop: ts.Symbol) {
 /** The symbol an export or import names, such as a re-exported component. */
 function resolve(checker: ts.TypeChecker, symbol: ts.Symbol) {
     return symbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol
+}
+
+/** Puts a union's literals first, in order. The rest keep their order, such as `null` last. */
+function sortLiterals({ types }: ts.UnionTypeNode) {
+    const literals = types
+        .filter(isLiteral)
+        .sort((a, b) => a.literal.text.localeCompare(b.literal.text, 'en', { numeric: true }))
+    const others = types.filter((type) => !isLiteral(type))
+
+    return ts.factory.createUnionTypeNode([...literals, ...others])
 }
