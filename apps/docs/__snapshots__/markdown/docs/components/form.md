@@ -7,7 +7,7 @@
 ```tsx
 import { zodResolver } from "@hookform/resolvers/zod";
 import { IconAt, IconWorld } from "@tabler/icons-react";
-import { Checkbox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput, Description, FieldGroup, Form, FormCheckboxGroup, FormComboBox, FormSubmitButton, FormTextField, Input, Label, TextFieldClearButton } from "@ui-kit.ai/components";
+import { CheckboxButton, CheckboxField, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput, Description, FieldGroup, Form, FormCheckboxGroup, FormComboBox, FormSubmitButton, FormTextField, Input, Label, TextFieldClearButton } from "@ui-kit.ai/components";
 import { z } from "zod";
 
 const schema = z.object({
@@ -70,23 +70,22 @@ type FieldValues = z.infer<typeof schema>;
     name="communication_preference"
   >
     <Label>Communication preferences</Label>
-    <Checkbox
-      description="Necessary emails about your account & security."
-      isDisabled
-      isRequired
-      label="Account updates"
-      value="account_updates"
-    />
-    <Checkbox
-      description="Max 1 email per month with updates from our team."
-      label="Newsletter"
-      value="newsletter"
-    />
-    <Checkbox
-      description="Deals, discounts and suggestions we think you'll love."
-      label="Promotions and Offers"
-      value="promotions"
-    />
+    <CheckboxField isDisabled isRequired value="account_updates">
+      <CheckboxButton>Account updates</CheckboxButton>
+      <Description>Necessary emails about your account & security.</Description>
+    </CheckboxField>
+    <CheckboxField value="newsletter">
+      <CheckboxButton>Newsletter</CheckboxButton>
+      <Description>
+        Max 1 email per month with updates from our team.
+      </Description>
+    </CheckboxField>
+    <CheckboxField value="promotions">
+      <CheckboxButton>Promotions and Offers</CheckboxButton>
+      <Description>
+        Deals, discounts and suggestions we think you'll love.
+      </Description>
+    </CheckboxField>
     <Description>This is a description for a field</Description>
   </FormCheckboxGroup>
 

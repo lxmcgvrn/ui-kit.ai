@@ -33,13 +33,13 @@ export {
     type ChatOrigin,
     type ChatProps,
 } from './components/chat/chat'
-export { CheckboxGroup, type CheckboxGroupProps } from './components/checkbox-group/checkbox-group'
 export {
-    Checkbox,
-    type CheckboxProps,
-    type LabelledCheckboxProps,
-    type UnlabelledCheckboxProps,
-} from './components/checkbox/checkbox'
+    CheckboxButton,
+    type CheckboxButtonProps,
+    CheckboxField,
+    type CheckboxFieldProps,
+} from './components/checkbox-field/checkbox-field'
+export { CheckboxGroup, type CheckboxGroupProps } from './components/checkbox-group/checkbox-group'
 export { CodeBlock, type CodeBlockProps } from './components/code-block/code-block'
 export { CodeInline, type CodeInlineProps } from './components/code-inline/code-inline'
 export { ColorField, type ColorFieldProps } from './components/color-field/color-field'

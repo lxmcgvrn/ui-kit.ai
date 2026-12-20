@@ -221,14 +221,15 @@ import { ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput,
 | `aria-label` | `string` | Defines a string value that labels the current element. |
 | `aria-labelledby` | `string` | Identifies the element (or elements) that labels the current element. |
 | `autoFocus` | `boolean` | Whether the element should receive focus on render. |
-| `children` | `React.ReactNode \| ((values: ComboBoxRenderProps & { defaultChildren: React.ReactNode }) => React.ReactNode)` | The children of the component. A function may be provided to alter the children based on component state. |
-| `className` | `string \| ((values: ComboBoxRenderProps & { defaultClassName: string \| undefined }) => string)` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
-| `defaultFilter` | `(textValue: string, inputValue: string) => boolean` | The filter function used to determine if a option should be included in the combo box list. |
+| `children` | `ChildrenOrFunction<ComboBoxRenderProps>` | The children of the component. A function may be provided to alter the children based on component state. |
+| `className` | `ClassNameOrFunction<ComboBoxRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
+| `defaultFilter` | `(textValue: string, inputValue: string) => boolean` | The filter function used to determine if an option should be included in the combo box list. By default, a language-sensitive "contains" filter from `useFilter` is used. |
 | `defaultInputValue` | `string` | The default value of the ComboBox input (uncontrolled). |
 | `defaultItems` | `Iterable<T>` | The list of ComboBox items (uncontrolled). |
-| `defaultSelectedKey` | `Key` | The initial selected key in the collection (uncontrolled). |
+| `defaultValue` | `Key \| null` | The default value (uncontrolled). |
 | `disabledKeys` | `Iterable<Key>` | The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with. |
-| `formValue` | `"text" \| "key"` | Whether the text or key of the selected item is submitted as part of an HTML form. When `allowsCustomValue` is `true`, this option does not apply and the text is always submitted. Default: `"key"` |
+| `form` | `string` | The `<form>` element to associate the input with. The value of this attribute must be the id of a `<form>` in the same document. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#form). |
+| `formValue` | `"key" \| "text"` | Whether the text or key of the selected item is submitted as part of an HTML form. When `allowsCustomValue` is `true`, this option does not apply and the text is always submitted. Default: `"key"` |
 | `id` | `string` | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |
 | `inputValue` | `string` | The value of the ComboBox input (controlled). |
 | `isDisabled` | `boolean` | Whether the input is disabled. |
@@ -239,19 +240,23 @@ import { ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput,
 | `menuTrigger` | `MenuTriggerAction` | The interaction required to display the ComboBox menu. Default: `"input"` |
 | `name` | `string` | The name of the input element, used when submitting an HTML form. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefname). |
 | `onBlur` | `(e: React.FocusEvent<HTMLInputElement, Element>) => void` | Handler that is called when the element loses focus. |
+| `onChange` | `(value: Key \| null) => void` | Handler that is called when the value changes. |
 | `onFocus` | `(e: React.FocusEvent<HTMLInputElement, Element>) => void` | Handler that is called when the element receives focus. |
 | `onFocusChange` | `(isFocused: boolean) => void` | Handler that is called when the element's focus status changes. |
 | `onInputChange` | `(value: string) => void` | Handler that is called when the ComboBox input value changes. |
 | `onKeyDown` | `(e: KeyboardEvent) => void` | Handler that is called when a key is pressed. |
 | `onKeyUp` | `(e: KeyboardEvent) => void` | Handler that is called when a key is released. |
 | `onOpenChange` | `(isOpen: boolean, menuTrigger?: MenuTriggerAction \| undefined) => void` | Method that is called when the open state of the menu changes. Returns the new open state and the action that caused the opening of the menu. |
-| `onSelectionChange` | `(key: Key \| null) => void` | Handler that is called when the selection changes. |
 | `ref` | `React.ForwardedRef<HTMLDivElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
+| `render` | `DOMRenderFunction<"div", ComboBoxRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `renderEmptyState` | `(props: ListBoxRenderProps) => React.ReactNode` | Provides content to display when there are no items in the list. |
-| `selectedKey` | `Key \| null` | The currently selected key in the collection (controlled). |
+| `selectionMode` | `"single"` | Whether single or multiple selection is enabled. Default: `"single"` |
 | `shouldFocusWrap` | `boolean` | Whether keyboard navigation is circular. |
 | `showCheckmarkOnSelected` | `boolean` | Whether to show a checkmark next to the selected options. |
 | `slot` | `string \| null` | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
-| `style` | `React.CSSProperties \| ((values: ComboBoxRenderProps & { defaultStyle: React.CSSProperties }) => React.CSSProperties \| undefined)` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
-| `validate` | `(value: ComboBoxValidationValue) => true \| ValidationError \| null \| undefined` | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
-| `validationBehavior` | `"native" \| "aria"` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. Default: `"native"` |
+| `style` | `StyleOrFunction<ComboBoxRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+| `validate` | `(value: ComboBoxValidationValue<"single">) => true \| ValidationError \| null \| undefined` | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
+| `validationBehavior` | `"aria" \| "native"` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. Default: `"native"` |
+| `value` | `Key \| null` | The current value (controlled). |
+
+Also takes the standard props of its element.

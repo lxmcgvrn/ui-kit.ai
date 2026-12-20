@@ -3,13 +3,15 @@
 import { IconMail, IconWorld } from '@tabler/icons-react'
 import {
     Button,
-    Checkbox,
+    CheckboxButton,
+    CheckboxField,
     CheckboxGroup,
     ComboBox,
     ComboBoxButton,
     ComboBoxClearButton,
     ComboBoxFieldGroup,
     ComboBoxInput,
+    Description,
     FieldGroup,
     Input,
     Label,
@@ -113,21 +115,20 @@ export function DemoForm() {
                 name='communication_preference'
             >
                 <Label>Communication preferences</Label>
-                <Checkbox
-                    description='Necessary emails about your account & security.'
-                    label='Account updates'
-                    value='account-updates'
-                />
-                <Checkbox
-                    description='Max 1 email per month with updates from our team.'
-                    label='Newsletter'
-                    value='newsletter'
-                />
-                <Checkbox
-                    description="Deals, discounts and suggestions we think you'll love."
-                    label='Promotions and Offers'
-                    value='promotions'
-                />
+                <CheckboxField value='account-updates'>
+                    <CheckboxButton>Account updates</CheckboxButton>
+                    <Description>Necessary emails about your account & security.</Description>
+                </CheckboxField>
+                <CheckboxField value='newsletter'>
+                    <CheckboxButton>Newsletter</CheckboxButton>
+                    <Description>Max 1 email per month with updates from our team.</Description>
+                </CheckboxField>
+                <CheckboxField value='promotions'>
+                    <CheckboxButton>Promotions and Offers</CheckboxButton>
+                    <Description>
+                        Deals, discounts and suggestions we think you'll love.
+                    </Description>
+                </CheckboxField>
             </CheckboxGroup>
             <Button>Submit</Button>
         </DemoContainer>

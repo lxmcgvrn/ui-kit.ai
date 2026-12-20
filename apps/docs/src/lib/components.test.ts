@@ -85,11 +85,22 @@ describe('ways to write a component', () => {
 test.each([
     ['Arrow', false],
     ['NoProps', false],
+    ['ReactAria', true],
     ['ReactAttributes', true],
     // Only has React's own `key` and `ref`.
     ['ReactRef', false],
 ])("says whether %s takes its element's props: %s", (name, hasElementProps) => {
     expect(getFixture(name)).toMatchObject({ hasElementProps })
+})
+
+test.each(['ReactAria', 'ReactAttributes'])("leaves %s's element props out of its own", (name) => {
+    expect(getFixtureProps(name).map((prop) => prop.name)).not.toContain('onClick')
+})
+
+test("leaves out React Aria's own class name, which a component replaces", () => {
+    const className = getFixtureProps('ReactAria').find(({ name }) => name === 'className')
+
+    expect(className).toMatchObject({ defaultValue: null })
 })
 
 test('lists required props first, each group by name, ignoring case', () => {
@@ -102,6 +113,14 @@ test('lists required props first, each group by name, ignoring case', () => {
     ])
 })
 
+test("lists a union's literals in order, whichever TypeScript meets first", () => {
+    expect(getFixtureProps('SmallOrLarge').map(({ name, type }) => [name, type])).toEqual([
+        ['size', '"large" | "small"'],
+        ['level', '1 | 2 | 10'],
+        ['onResize', '((size: "large" | "small" | null) => void)'],
+    ])
+})
+
 test('throws when the component is not exported', () => {
     expect(() => getFixtureProps('Missing')).toThrow('Missing is not exported')
 })
@@ -110,7 +129,7 @@ test('reads the same props whichever component comes first', () => {
     const getAgain = createComponentReader('./fixtures/components', PAGES)
     getAgain('Small')
 
-    expect(getAgain('LargeOrSmall')).toEqual(getFixture('LargeOrSmall'))
+    expect(getAgain('SmallOrLarge')).toEqual(getFixture('SmallOrLarge'))
 })
 
 test('reads a file again after an edit', () => {

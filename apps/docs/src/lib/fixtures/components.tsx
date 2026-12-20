@@ -1,4 +1,5 @@
 import type { ComponentProps, HTMLAttributes, RefAttributes } from 'react'
+import type { SeparatorProps } from 'react-aria-components'
 
 type Size = 'lg' | 'sm'
 
@@ -26,8 +27,6 @@ export function FunctionDeclaration({ size = 'sm' }: { size?: Size }) {
     return <i>{size}</i>
 }
 
-export const LargeOrSmall = (props: { size: 'large' | 'small' }) => <i>{props.size}</i>
-
 export const MappedProps = (props: Record<'end' | 'start', string>) => <i>{props.end}</i>
 
 export const NoProps = () => <i />
@@ -38,9 +37,18 @@ export const ReactAttributes = (
     props: HTMLAttributes<HTMLElement> & { id?: string; own?: string }
 ) => <i {...props} />
 
+export const ReactAria = (props: SeparatorProps) => <i className={props.className} />
+
 export const ReactRef = (props: RefAttributes<HTMLElement> & { own?: string }) => <i {...props} />
 
 export const Small = (props: { size: 'small' }) => <i>{props.size}</i>
+
+// Comes after `Small`, so TypeScript meets 'small' before 'large'.
+export const SmallOrLarge = (props: {
+    level?: 1 | 2 | 10
+    onResize?: (size: 'large' | 'small' | null) => void
+    size: 'large' | 'small'
+}) => <i>{props.size}</i>
 
 // Declared by name, ignoring case, with required props among the optional ones.
 export const Unsorted = (props: {

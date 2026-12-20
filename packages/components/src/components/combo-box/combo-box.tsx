@@ -5,7 +5,13 @@ import type { ComboBoxProps as AriaComboBoxProps } from 'react-aria-components'
 
 import { IconSelector, IconX } from '@tabler/icons-react'
 import React, { useContext } from 'react'
-import { ComboBox as AriaComboBox, ComboBoxStateContext, ListBox } from 'react-aria-components'
+import {
+    ComboBox as AriaComboBox,
+    ButtonContext,
+    ComboBoxStateContext,
+    ListBox,
+    useSlottedContext,
+} from 'react-aria-components'
 import { twMerge } from 'tailwind-variants'
 
 import type { OptionsSchema } from '../../types/options'
@@ -45,6 +51,8 @@ export interface ComboBoxClearButtonProps extends Omit<
  */
 export function ComboBoxClearButton(props: ComboBoxClearButtonProps) {
     const state = useContext(ComboBoxStateContext)
+    // Disabled when the field is disabled or read-only.
+    const openButton = useSlottedContext(ButtonContext)
 
     const isEmpty = state?.inputValue == null || state.inputValue === ''
 
@@ -61,10 +69,10 @@ export function ComboBoxClearButton(props: ComboBoxClearButtonProps) {
                         : props.className
                 )
             }
-            isDisabled={isEmpty}
+            isDisabled={isEmpty || openButton?.isDisabled}
             onPress={() => {
                 state?.setInputValue('')
-                state?.setSelectedKey(null)
+                state?.setValue(null)
             }}
             slot={null} // Don't inherit default Button behavior from ComboBox.
         >
@@ -100,7 +108,7 @@ export interface ComboBoxInputProps extends ComponentProps<typeof Input> {
 export const ComboBoxInput = ({ ref, ...props }: ComboBoxInputProps) => {
     const state = useContext(ComboBoxStateContext)
 
-    const { selectedItem, toggle } = state ?? {}
+    const selectedItem = state?.selectedItems[0]
     const { value } = selectedItem ?? {}
     const { icon } = value ?? {}
 
@@ -110,7 +118,7 @@ export const ComboBoxInput = ({ ref, ...props }: ComboBoxInputProps) => {
             defaultValue={value?.name ?? props.defaultValue}
             icon={icon ?? props.icon}
             onClick={(e) => {
-                toggle?.(null, 'focus')
+                state?.toggle(null, 'focus')
                 props.onClick?.(e)
             }}
             placeholder={selectedItem?.value.name ?? props.placeholder ?? ''}
@@ -121,7 +129,9 @@ export const ComboBoxInput = ({ ref, ...props }: ComboBoxInputProps) => {
 ComboBoxInput.displayName = 'ComboBoxInput'
 
 export interface ComboBoxProps<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>
-    extends AriaComboBoxProps<T>, Pick<ComponentProps<typeof ListBox>, 'renderEmptyState'> {
+    extends
+        Omit<AriaComboBoxProps<T>, 'defaultSelectedKey' | 'onSelectionChange' | 'selectedKey'>,
+        Pick<ComponentProps<typeof ListBox>, 'renderEmptyState'> {
     /**
      * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
      */
