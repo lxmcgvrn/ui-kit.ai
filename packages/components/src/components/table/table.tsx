@@ -239,7 +239,7 @@ function ColumnSortControl({ sortDirection }: { sortDirection: RACSortDirection 
         <span
             className={twMerge(
                 'flex items-center justify-center',
-                'size-3',
+                '[&_svg]:h-lh [&_svg]:w-[1em] [&_svg]:shrink-0',
                 'transition-opacity',
                 'forced-colors:text-[ButtonText]',
                 sortDirection === 'descending' ? 'rotate-180' : null,

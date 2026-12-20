@@ -156,10 +156,7 @@ export function ComboBoxClearButton(props: ComboBoxClearButtonProps) {
             }}
             slot={null} // Don't inherit default Button behavior from ComboBox.
         >
-            <IconX
-                aria-hidden
-                className='size-4'
-            />
+            <IconX aria-hidden />
         </FieldButton>
     )
 }

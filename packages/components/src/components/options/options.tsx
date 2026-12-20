@@ -83,7 +83,7 @@ function OptionsItem<TType extends OptionType>({
                                 'flex items-center justify-center',
                                 'text-lo-contrast',
                                 'pointer-events-none',
-                                'size-4 [&_svg]:size-3 [&_svg]:shrink-0'
+                                '[&_svg]:h-lh [&_svg]:w-[1em] [&_svg]:shrink-0'
                             )}
                         >
                             {props.icon}
@@ -110,7 +110,7 @@ function OptionsItem<TType extends OptionType>({
                     {showCheckmarkOnSelected === true && isSelected ? (
                         <IconCheck
                             aria-hidden
-                            className='text-lo-contrast size-3'
+                            className='text-lo-contrast h-lh w-[1em] shrink-0'
                         />
                     ) : null}
                 </>

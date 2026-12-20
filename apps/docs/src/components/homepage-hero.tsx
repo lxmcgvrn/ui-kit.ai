@@ -116,7 +116,7 @@ function ChatTextArea() {
                     <IconPaperclip />
                 </TagButton>
                 <Button
-                    className='p-1.25 ml-auto rounded-full [&_svg]:size-3'
+                    className='px-1 py-px ml-auto rounded-full'
                     excludeFromTabOrder
                     isIcon
                 >

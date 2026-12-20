@@ -140,7 +140,8 @@ export function SelectButton({
             data-variant-borderless={isBorderless}
         >
             {renderSlot(selectedItemIcon ?? slotLeft, {
-                className: 'text-placeholder [&:is(svg)]:size-3 [&:is(svg)]:shrink-0',
+                className:
+                    'text-placeholder [&:is(svg)]:h-lh [&:is(svg)]:w-[1em] [&:is(svg)]:shrink-0',
                 'data-slot': 'slot-left',
             })}
             <RACSelectValue
@@ -155,7 +156,8 @@ export function SelectButton({
                 }
             </RACSelectValue>
             {renderSlot(slotRight, {
-                className: 'text-placeholder [&:is(svg)]:size-3 [&:is(svg)]:shrink-0',
+                className:
+                    'text-placeholder [&:is(svg)]:h-lh [&:is(svg)]:w-[1em] [&:is(svg)]:shrink-0',
                 'data-slot': 'slot-right',
             })}
         </RACButton>

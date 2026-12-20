@@ -67,7 +67,7 @@ export function Breadcrumb({ className, id, style, ...props }: BreadcrumbProps) 
                     {!isCurrent && (
                         <IconChevronRight
                             aria-hidden
-                            className='text-hi-contrast size-3'
+                            className='text-hi-contrast h-lh w-[1em]'
                         />
                     )}
                 </>

@@ -36,11 +36,11 @@ export const Input = ({ icon, isBorderless, ref, ...props }: InputProps) => {
                 <div
                     className={twMerge(
                         'w-8',
-                        'text-placeholder',
+                        'text-placeholder text-sm',
                         'absolute inset-y-0 left-0',
                         'flex items-center justify-center',
                         'pointer-events-none',
-                        '[&_svg]:size-3 [&_svg]:shrink-0'
+                        '[&_svg]:h-lh [&_svg]:w-[1em] [&_svg]:shrink-0'
                     )}
                 >
                     {icon}

@@ -90,7 +90,7 @@ const ButtonLoadingState = ({
         <div className='relative'>
             <div className='flex items-center gap-1.5 opacity-0'>{children}</div>
             <div className='absolute inset-0 flex items-center justify-center'>
-                <Loader className='size-4!' />
+                <Loader />
             </div>
         </div>
     ) : (
@@ -199,8 +199,8 @@ const buttonStyle = tv({
         'px-4 py-1.25',
         'has-data-[slot=slot-left]:pl-3',
         'has-data-[slot=slot-right]:pr-3',
-        // An icon is a line tall, so that a button with only an icon is as tall as one with text.
-        '[&_svg]:h-lh [&_svg]:w-3 [&_svg]:shrink-0',
+        // An icon is as wide as the text is tall, and a line tall, so that an icon button matches a text one.
+        '[&_svg]:h-lh [&_svg]:w-[1em] [&_svg]:shrink-0',
         'disabled:cursor-not-allowed',
         'disabled:opacity-50',
     ],
@@ -209,7 +209,7 @@ const buttonStyle = tv({
     },
     variants: {
         isIcon: {
-            true: 'px-2.25',
+            true: 'px-2',
         },
         variant: {
             primary: [

@@ -7,7 +7,7 @@ export const tagVariants = tv({
         // 'shadow-xs',
         'inline-flex shrink-0 items-center justify-center gap-1.5',
         'rounded-full border',
-        '[&_svg]:size-3 [&_svg]:shrink-0',
+        '[&_svg]:h-lh [&_svg]:w-[1em] [&_svg]:shrink-0',
         // padding
         'px-3 py-px',
         'has-data-[slot=slot-left]:pl-1.5',
