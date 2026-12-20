@@ -11,3 +11,14 @@ test.for(FILES)('%s', async (file, { expect }) => {
 
     await expect(markdown).toMatchFileSnapshot(`__snapshots__/markdown/${file}`)
 })
+
+test('every docs page links to its Markdown copy', ({ expect }) => {
+    const unlinked = globSync('docs/**/*.html', { cwd: OUT }).filter((page) => {
+        const html = readFileSync(path.join(OUT, page), 'utf8')
+        const copy = page.replace(/\.html$/, '.md')
+
+        return !html.includes(`<link rel="alternate" type="text/markdown" href="/${copy}"/>`)
+    })
+
+    expect(unlinked).toEqual([])
+})
