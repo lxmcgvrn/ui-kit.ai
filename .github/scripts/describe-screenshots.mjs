@@ -37,32 +37,24 @@ if (changed.length > 0) {
     const hash = createHash('sha256')
     for (const image of images) hash.update(image).update(readFileSync(image))
     const fingerprint = hash.digest('hex')
-    const marker = `<!-- run ${RUN_ID}, images ${fingerprint} -->`
     const rows = changed.slice(0, MAX_ROWS).map((name) => {
         const cells = ['before', 'after', 'diff']
             .map((folder) => `${folder}/${name}`)
             .map((image) => (images.includes(image) ? `![](./${image})` : ''))
         return `| \`${name.replace('.png', '')}\` | ${cells.join(' | ')} |`
     })
-    // _visual-accept.yml reads the run from the second line, then replaces it.
-    text = `Changed screenshots: ${changed.length} ([all images](${RUN_URL})).
-Add the \`${LABEL}\` label to accept them. ${marker}
-
-| Example | Before | After | Diff |
-| --- | --- | --- | --- |
-${rows.join('\n')}`
     // An image that failed to upload keeps its local path.
     const isUploaded = section.includes(fingerprint) && !section.includes('](./')
-    isShown = isUploaded && section.includes(marker)
-    // The same images from a newer run: name it, as each run's upload expires, and
-    // keep the images already attached.
-    if (isUploaded && !isShown) {
-        text = section
-            .slice(START.length, -END.length)
-            .trim()
-            .replace(/<!-- run \d+, images \w+ -->/, marker)
-            .replace(/\[all images\]\([^)]*\)/, `[all images](${RUN_URL})`)
-    }
+    // Uploaded images stay, and only the run moves on, as each run's upload expires.
+    const table = isUploaded
+        ? section.slice(section.indexOf('| Example'), -END.length).trim()
+        : ['| Example | Before | After | Diff |', '| --- | --- | --- | --- |', ...rows].join('\n')
+    // _visual-accept.yml reads the run from the second line, then replaces it.
+    text = `Changed screenshots: ${changed.length} ([all images](${RUN_URL})).
+Add the \`${LABEL}\` label to accept them. <!-- run ${RUN_ID}, images ${fingerprint} -->
+
+${table}`
+    isShown = isUploaded && section.includes(`<!-- run ${RUN_ID},`)
 } else if (RESULT === 'success') {
     text = 'The screenshots match the committed baselines.'
     isShown ||= !section || section.includes(text)
