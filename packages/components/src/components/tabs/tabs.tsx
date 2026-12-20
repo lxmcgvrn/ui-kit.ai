@@ -111,7 +111,9 @@ Tab.displayName = 'Tab'
 const tabStyles = tv({
     base: [
         'px-5 py-2.5',
-        '-outline-offset-4! focus-visible:rounded-[10px]',
+        // outlines the text, so that the tab's own corners, and its line, stay straight
+        'relative outline-0! before:absolute before:inset-x-3 before:inset-y-1.5 before:rounded-sm',
+        'before:outline-(--theme-default-bg-primary-hover) focus-visible:before:outline-2',
         'text-lo-contrast text-sm whitespace-nowrap',
         'font-medium',
         'flex items-center',
