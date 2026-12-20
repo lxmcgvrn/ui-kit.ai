@@ -1,0 +1,41 @@
+import CheckboxFieldDefault from '@ui-kit.ai/components/checkbox-field/examples/default'
+import CheckboxFieldDescription from '@ui-kit.ai/components/checkbox-field/examples/description'
+import CheckboxFieldIsIndeterminate from '@ui-kit.ai/components/checkbox-field/examples/is-indeterminate'
+import CheckboxFieldIsInvalid from '@ui-kit.ai/components/checkbox-field/examples/is-invalid'
+
+import { getComponentMetadata } from '../../../../lib/pages'
+
+export const generateMetadata = () => getComponentMetadata('checkbox-field')
+
+<ComponentHeader name='checkbox-field' />
+
+<ComponentPreview
+    className='mb-8'
+    name='checkbox-field/default'
+>
+    <CheckboxFieldDefault />
+</ComponentPreview>
+
+## Examples
+
+### Description
+
+<ComponentPreview name='checkbox-field/description'>
+    <CheckboxFieldDescription />
+</ComponentPreview>
+
+### Indeterminate
+
+<ComponentPreview name='checkbox-field/is-indeterminate'>
+    <CheckboxFieldIsIndeterminate />
+</ComponentPreview>
+
+### Invalid
+
+<ComponentPreview name='checkbox-field/is-invalid'>
+    <CheckboxFieldIsInvalid />
+</ComponentPreview>
+
+## Props
+
+<Props component='CheckboxField' />

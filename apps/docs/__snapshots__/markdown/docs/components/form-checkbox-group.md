@@ -5,21 +5,19 @@
 -   [Source](https://github.com/lxmcgvrn/ui-kit.ai/blob/main/packages/components/src/components/form-checkbox-group)
 
 ```tsx
-import { Checkbox, Description, Form, FormCheckboxGroup, Label } from "@ui-kit.ai/components";
+import { CheckboxButton, CheckboxField, Description, Form, FormCheckboxGroup, Label } from "@ui-kit.ai/components";
 
 <Form onSubmit={() => {}}>
   <FormCheckboxGroup name="preferences">
     <Label>This is a label for a field</Label>
-    <Checkbox
-      description="Optional description"
-      label="Item A"
-      value="item-a"
-    />
-    <Checkbox
-      description="Optional description"
-      label="Item B"
-      value="item-b"
-    />
+    <CheckboxField value="item-a">
+      <CheckboxButton>Item A</CheckboxButton>
+      <Description>Optional description</Description>
+    </CheckboxField>
+    <CheckboxField value="item-b">
+      <CheckboxButton>Item B</CheckboxButton>
+      <Description>Optional description</Description>
+    </CheckboxField>
     <Description>This is a description for a field</Description>
   </FormCheckboxGroup>
 </Form>
@@ -30,21 +28,19 @@ import { Checkbox, Description, Form, FormCheckboxGroup, Label } from "@ui-kit.a
 ### Disabled
 
 ```tsx
-import { Checkbox, Description, Form, FormCheckboxGroup, Label } from "@ui-kit.ai/components";
+import { CheckboxButton, CheckboxField, Description, Form, FormCheckboxGroup, Label } from "@ui-kit.ai/components";
 
 <Form onSubmit={() => {}}>
   <FormCheckboxGroup isDisabled name="preferences">
     <Label>This is a label for a field</Label>
-    <Checkbox
-      description="Optional description"
-      label="Item A"
-      value="item-a"
-    />
-    <Checkbox
-      description="Optional description"
-      label="Item B"
-      value="item-b"
-    />
+    <CheckboxField value="item-a">
+      <CheckboxButton>Item A</CheckboxButton>
+      <Description>Optional description</Description>
+    </CheckboxField>
+    <CheckboxField value="item-b">
+      <CheckboxButton>Item B</CheckboxButton>
+      <Description>Optional description</Description>
+    </CheckboxField>
     <Description>This is a description for a field</Description>
   </FormCheckboxGroup>
 </Form>
@@ -53,21 +49,19 @@ import { Checkbox, Description, Form, FormCheckboxGroup, Label } from "@ui-kit.a
 ### Invalid
 
 ```tsx
-import { Checkbox, Description, Form, FormCheckboxGroup, Label } from "@ui-kit.ai/components";
+import { CheckboxButton, CheckboxField, Description, Form, FormCheckboxGroup, Label } from "@ui-kit.ai/components";
 
 <Form onSubmit={() => {}}>
   <FormCheckboxGroup isInvalid name="preferences">
     <Label>This is a label for a field</Label>
-    <Checkbox
-      description="Optional description"
-      label="Item A"
-      value="item-a"
-    />
-    <Checkbox
-      description="Optional description"
-      label="Item B"
-      value="item-b"
-    />
+    <CheckboxField value="item-a">
+      <CheckboxButton>Item A</CheckboxButton>
+      <Description>Optional description</Description>
+    </CheckboxField>
+    <CheckboxField value="item-b">
+      <CheckboxButton>Item B</CheckboxButton>
+      <Description>Optional description</Description>
+    </CheckboxField>
     <Description>This is a description for a field</Description>
   </FormCheckboxGroup>
 </Form>

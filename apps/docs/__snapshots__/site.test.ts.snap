@@ -16,7 +16,7 @@ exports[`/docs/components/card 1`] = `{"document":21291,"font":173580,"styleshee
 
 exports[`/docs/components/chat 1`] = `{"document":16036,"font":173580,"stylesheet":13052,"script":290477}`;
 
-exports[`/docs/components/checkbox 1`] = `{"document":28106,"font":173580,"stylesheet":13052,"script":290477}`;
+exports[`/docs/components/checkbox-field 1`] = `{"document":27972,"font":173580,"stylesheet":13099,"script":290508}`;
 
 exports[`/docs/components/checkbox-group 1`] = `{"document":25585,"font":173580,"stylesheet":13052,"script":290583}`;
 

@@ -16,7 +16,7 @@
 - [Button](https://ui-kit.ai/docs/components/button.md): `Button` performs an action when a user presses it with a mouse, by touch or with the keyboard.
 - [Card](https://ui-kit.ai/docs/components/card.md): `Card` groups related content in a framed box, with an optional header, title, body and a footer.
 - [Chat](https://ui-kit.ai/docs/components/chat.md): `Chat` shows a conversation as a list of messages, with ours on the right and theirs on the left.
-- [Checkbox](https://ui-kit.ai/docs/components/checkbox.md): `Checkbox` lets a user turn a single option on or off, on its own or as one of a [`CheckboxGroup`](https://ui-kit.ai/docs/components/checkbox-group).
+- [CheckboxField](https://ui-kit.ai/docs/components/checkbox-field.md): `CheckboxField` lets a user turn an option on or off, on its own or as one of a [`CheckboxGroup`](https://ui-kit.ai/docs/components/checkbox-group).
 - [CheckboxGroup](https://ui-kit.ai/docs/components/checkbox-group.md): `CheckboxGroup` lets a user select any number of options from a list, under a single shared label.
 - [CodeBlock](https://ui-kit.ai/docs/components/code-block.md): `CodeBlock` shows code, highlighted by Shiki. It has no frame of its own, so put it inside a [`Card`](https://ui-kit.ai/docs/components/card).
 - [CodeInline](https://ui-kit.ai/docs/components/code-inline.md): `CodeInline` shows a short piece of code within a line of text, with syntax highlighting by Shiki.

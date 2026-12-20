@@ -3,7 +3,7 @@ import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 
 import { Button } from '../button/button'
-import { Checkbox } from '../checkbox/checkbox'
+import { CheckboxButton, CheckboxField } from '../checkbox-field/checkbox-field'
 import { FormResetOnSubmit } from '../form-reset-on-submit/form-reset-on-submit'
 import { Form } from '../form/form'
 import { Label } from '../label/label'
@@ -16,18 +16,15 @@ it('submits form with `FormCheckboxGroup`', async () => {
         <Form onSubmit={onSubmit}>
             <FormCheckboxGroup name='communication_preference'>
                 <Label>Communication preference</Label>
-                <Checkbox
-                    label='Account updates'
-                    value='account_updates'
-                ></Checkbox>
-                <Checkbox
-                    label='Newsletter'
-                    value='newsletter'
-                ></Checkbox>
-                <Checkbox
-                    label='Advertising'
-                    value='advertising'
-                ></Checkbox>
+                <CheckboxField value='account_updates'>
+                    <CheckboxButton>Account updates</CheckboxButton>
+                </CheckboxField>
+                <CheckboxField value='newsletter'>
+                    <CheckboxButton>Newsletter</CheckboxButton>
+                </CheckboxField>
+                <CheckboxField value='advertising'>
+                    <CheckboxButton>Advertising</CheckboxButton>
+                </CheckboxField>
             </FormCheckboxGroup>
             <Button type='submit'>Submit</Button>
         </Form>
@@ -57,18 +54,15 @@ it('`FormCheckboxGroup` clears when reset after submission', async () => {
             <FormResetOnSubmit />
             <FormCheckboxGroup name='communication_preference'>
                 <Label>Communication preference</Label>
-                <Checkbox
-                    label='Account updates'
-                    value='account_updates'
-                ></Checkbox>
-                <Checkbox
-                    label='Newsletter'
-                    value='newsletter'
-                ></Checkbox>
-                <Checkbox
-                    label='Advertising'
-                    value='advertising'
-                ></Checkbox>
+                <CheckboxField value='account_updates'>
+                    <CheckboxButton>Account updates</CheckboxButton>
+                </CheckboxField>
+                <CheckboxField value='newsletter'>
+                    <CheckboxButton>Newsletter</CheckboxButton>
+                </CheckboxField>
+                <CheckboxField value='advertising'>
+                    <CheckboxButton>Advertising</CheckboxButton>
+                </CheckboxField>
             </FormCheckboxGroup>
             <Button type='submit'>Submit</Button>
         </Form>
@@ -109,18 +103,15 @@ it('handles `defaultValues` prop passed to `Form` correctly with `FormCheckboxGr
         >
             <FormCheckboxGroup name='communication_preference'>
                 <Label>Communication preference</Label>
-                <Checkbox
-                    label='Account updates'
-                    value='account_updates'
-                ></Checkbox>
-                <Checkbox
-                    label='Newsletter'
-                    value='newsletter'
-                ></Checkbox>
-                <Checkbox
-                    label='Advertising'
-                    value='advertising'
-                ></Checkbox>
+                <CheckboxField value='account_updates'>
+                    <CheckboxButton>Account updates</CheckboxButton>
+                </CheckboxField>
+                <CheckboxField value='newsletter'>
+                    <CheckboxButton>Newsletter</CheckboxButton>
+                </CheckboxField>
+                <CheckboxField value='advertising'>
+                    <CheckboxButton>Advertising</CheckboxButton>
+                </CheckboxField>
             </FormCheckboxGroup>
             <Button type='submit'>Submit</Button>
         </Form>
@@ -159,18 +150,15 @@ it('handles `values` prop passed to `Form` correctly with `FormCheckboxGroup`', 
         >
             <FormCheckboxGroup name='communication_preference'>
                 <Label>Communication preference</Label>
-                <Checkbox
-                    label='Account updates'
-                    value='account_updates'
-                ></Checkbox>
-                <Checkbox
-                    label='Newsletter'
-                    value='newsletter'
-                ></Checkbox>
-                <Checkbox
-                    label='Advertising'
-                    value='advertising'
-                ></Checkbox>
+                <CheckboxField value='account_updates'>
+                    <CheckboxButton>Account updates</CheckboxButton>
+                </CheckboxField>
+                <CheckboxField value='newsletter'>
+                    <CheckboxButton>Newsletter</CheckboxButton>
+                </CheckboxField>
+                <CheckboxField value='advertising'>
+                    <CheckboxButton>Advertising</CheckboxButton>
+                </CheckboxField>
             </FormCheckboxGroup>
             <Button type='submit'>Submit</Button>
         </Form>
@@ -205,18 +193,15 @@ it('handles `defaultValue` prop passed to `FormCheckboxGroup`', async () => {
                 name='communication_preference'
             >
                 <Label>Communication preference</Label>
-                <Checkbox
-                    label='Account updates'
-                    value='account_updates'
-                ></Checkbox>
-                <Checkbox
-                    label='Newsletter'
-                    value='newsletter'
-                ></Checkbox>
-                <Checkbox
-                    label='Advertising'
-                    value='advertising'
-                ></Checkbox>
+                <CheckboxField value='account_updates'>
+                    <CheckboxButton>Account updates</CheckboxButton>
+                </CheckboxField>
+                <CheckboxField value='newsletter'>
+                    <CheckboxButton>Newsletter</CheckboxButton>
+                </CheckboxField>
+                <CheckboxField value='advertising'>
+                    <CheckboxButton>Advertising</CheckboxButton>
+                </CheckboxField>
             </FormCheckboxGroup>
             <Button type='submit'>Submit</Button>
         </Form>
