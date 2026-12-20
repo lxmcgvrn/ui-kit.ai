@@ -122,7 +122,7 @@ export function TooltipInfoButton({ ref, ...props }: TooltipInfoButtonProps) {
             {...props}
             className={(rp) =>
                 twMerge(
-                    'size-6',
+                    'p-1.25 [&_svg]:size-3',
                     typeof props.className === 'function' ? props.className(rp) : props.className
                 )
             }

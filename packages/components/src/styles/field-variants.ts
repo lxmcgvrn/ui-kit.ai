@@ -2,8 +2,7 @@ import { tv } from 'tailwind-variants'
 
 export const fieldVariants = tv({
     base: [
-        'h-8',
-        'text-hi-contrast text-base',
+        'text-hi-contrast text-sm',
         'rounded-sm',
         'disabled:text-placeholder',
         'placeholder:text-placeholder',
@@ -30,7 +29,8 @@ export const fieldVariants = tv({
                     'forced-colors:border-[Highlight]',
                 ],
             ],
-            true: ['bg-transparent'],
+            // The border keeps its place, so that a field is the same size with or without it.
+            true: ['border border-transparent', 'bg-transparent'],
         },
     },
 })

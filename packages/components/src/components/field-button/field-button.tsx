@@ -20,7 +20,7 @@ export function FieldButton({ ...props }: FieldButtonProps) {
             {...props}
             className={(rp) =>
                 twMerge(
-                    'size-6!',
+                    'p-1.25',
                     'align-middle',
                     'text-placeholder',
                     'group-invalid:error',

@@ -10,7 +10,7 @@ import { IconApple, IconBanana, IconCarrot, IconLeaf, IconMenu2 } from "@tabler/
 import { Button, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
 
 <MenuTrigger defaultOpen>
-  <Button className="px-2" isIcon variant="secondary">
+  <Button isIcon variant="secondary">
     <IconMenu2 />
   </Button>
   <Popover placement="right">
@@ -35,7 +35,7 @@ import { IconApple, IconBanana, IconCarrot, IconLeaf, IconMenu2 } from "@tabler/
 import { Button, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
 
 <MenuTrigger>
-  <Button className="px-2" isIcon variant="secondary">
+  <Button isIcon variant="secondary">
     <IconMenu2 />
   </Button>
   <Popover>
@@ -71,7 +71,7 @@ import { IconApple, IconBanana, IconCarrot, IconLeaf, IconMenu2 } from "@tabler/
 import { Button, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
 
 <MenuTrigger>
-  <Button className="px-2" isIcon variant="secondary">
+  <Button isIcon variant="secondary">
     <IconMenu2 />
   </Button>
   <Popover>

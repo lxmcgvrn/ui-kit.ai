@@ -193,14 +193,14 @@ const buttonStyle = tv({
         'rounded-sm',
         'border',
         'inline-flex shrink-0 items-center justify-center gap-1.5',
-        'h-8',
         'text-center text-sm font-medium',
         'cursor-pointer',
         'transition-colors',
-        'px-4 py-2',
+        'px-4 py-1.25',
         'has-data-[slot=slot-left]:pl-3',
         'has-data-[slot=slot-right]:pr-3',
-        '[&_svg]:size-3 [&_svg]:shrink-0',
+        // An icon is a line tall, so that a button with only an icon is as tall as one with text.
+        '[&_svg]:h-lh [&_svg]:w-3 [&_svg]:shrink-0',
         'disabled:cursor-not-allowed',
         'disabled:opacity-50',
     ],
@@ -209,7 +209,7 @@ const buttonStyle = tv({
     },
     variants: {
         isIcon: {
-            true: 'aspect-square w-8 px-2 [&_svg]:mx-auto',
+            true: 'px-2.25',
         },
         variant: {
             primary: [

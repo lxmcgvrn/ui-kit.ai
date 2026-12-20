@@ -42,11 +42,11 @@ export function DocsSearchDialog() {
         >
             <Button
                 aria-label='Search'
-                className='h-7! px-2 rounded-full justify-between shadow-none'
+                className='px-2 rounded-full justify-between shadow-none text-xs'
                 variant='secondary'
             >
                 <IconSearch className='text-lo-contrast' />
-                <span className='shrink-0 text-lo-contrast text-xs'>⌘K</span>
+                <span className='shrink-0 text-lo-contrast'>⌘K</span>
             </Button>
             <DialogModalOverlay>
                 <DialogModal>

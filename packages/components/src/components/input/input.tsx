@@ -35,9 +35,9 @@ export const Input = ({ icon, isBorderless, ref, ...props }: InputProps) => {
             {icon != null ? (
                 <div
                     className={twMerge(
-                        'size-8',
+                        'w-8',
                         'text-placeholder',
-                        'absolute inset-x-0 top-0',
+                        'absolute inset-y-0 left-0',
                         'flex items-center justify-center',
                         'pointer-events-none',
                         '[&_svg]:size-3 [&_svg]:shrink-0'
@@ -69,7 +69,7 @@ export const Input = ({ icon, isBorderless, ref, ...props }: InputProps) => {
 Input.displayName = 'Input'
 
 const inputStyles = tv({
-    base: ['px-3', 'text-sm', 'w-full', 'text-start align-middle'],
+    base: ['px-3 py-1.25', 'w-full', 'text-start align-middle'],
     extend: fieldVariants,
     variants: {
         hasIcon: {
