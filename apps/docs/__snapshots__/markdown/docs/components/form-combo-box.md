@@ -229,7 +229,7 @@ import { ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput,
 | `defaultValue` | `Key \| null` | The default value (uncontrolled). |
 | `disabledKeys` | `Iterable<Key>` | The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with. |
 | `form` | `string` | The `<form>` element to associate the input with. The value of this attribute must be the id of a `<form>` in the same document. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#form). |
-| `formValue` | `"text" \| "key"` | Whether the text or key of the selected item is submitted as part of an HTML form. When `allowsCustomValue` is `true`, this option does not apply and the text is always submitted. Default: `"key"` |
+| `formValue` | `"key" \| "text"` | Whether the text or key of the selected item is submitted as part of an HTML form. When `allowsCustomValue` is `true`, this option does not apply and the text is always submitted. Default: `"key"` |
 | `id` | `string` | The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id). |
 | `inputValue` | `string` | The value of the ComboBox input (controlled). |
 | `isDisabled` | `boolean` | Whether the input is disabled. |
