@@ -66,7 +66,10 @@ export default function Page() {
 
                 <section className='mb-8'>
                     <Heading level={4}>Use a preset</Heading>
-                    <ThemePresetPicker setValue={onChange} />
+                    <ThemePresetPicker
+                        setValue={onChange}
+                        value={colors}
+                    />
                 </section>
                 <section className='mb-8'>
                     <Heading level={4}>Or build your own</Heading>
@@ -191,13 +194,12 @@ function ThemePresetPicker({
     setValue,
 }: {
     setValue: (palette: ColorPaletteInput) => void
-    value?: ColorPaletteInput
+    value: ColorPaletteInput
 }) {
     return (
         <Select
             aria-label='Theme preset'
             className='mb-1 grid grid-cols-[1fr_2fr] items-center gap-6'
-            defaultValue='professional'
             items={PRESET_ITEMS}
             onChange={(v) => {
                 const selected = PRESET_ITEMS.find((preset) => preset.id === v)
@@ -205,18 +207,17 @@ function ThemePresetPicker({
                     setValue(selected.value as ColorPaletteInput)
                 }
             }}
+            placeholder='Custom'
             value={
-                value != null
-                    ? PRESET_ITEMS.find((preset) => {
-                          return (
-                              preset.value != null &&
-                              (preset.value as ColorPaletteInput).accent === value.accent &&
-                              (preset.value as ColorPaletteInput).error === value.error &&
-                              (preset.value as ColorPaletteInput).success === value.success &&
-                              (preset.value as ColorPaletteInput).warning === value.warning
-                          )
-                      })?.id
-                    : undefined
+                PRESET_ITEMS.find((preset) => {
+                    return (
+                        preset.value != null &&
+                        (preset.value as ColorPaletteInput).accent === value.accent &&
+                        (preset.value as ColorPaletteInput).error === value.error &&
+                        (preset.value as ColorPaletteInput).success === value.success &&
+                        (preset.value as ColorPaletteInput).warning === value.warning
+                    )
+                })?.id ?? null
             }
         >
             <Label>Preset</Label>
