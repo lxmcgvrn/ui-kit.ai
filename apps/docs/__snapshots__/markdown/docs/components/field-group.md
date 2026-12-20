@@ -8,15 +8,28 @@
 ```tsx
 import { FieldGroup, Input, TextField, TextFieldClearButton, TextFieldCopyButton, TextFieldVisibilityButton } from "@ui-kit.ai/components";
 
-<FieldGroup>
-  <TextField aria-label="City">
+<TextField aria-label="City">
+  <FieldGroup>
     <Input isBorderless placeholder="Enter your city..." />
-  </TextField>
-  <TextFieldClearButton />
-  <TextFieldVisibilityButton />
-  <TextFieldCopyButton />
-</FieldGroup>
+    <TextFieldClearButton />
+    <TextFieldVisibilityButton />
+    <TextFieldCopyButton />
+  </FieldGroup>
+</TextField>
 ```
+
+## Usage guidelines
+
+Use a `FieldGroup` in one of two ways:
+
+-   **Inside a field**, like a `TextField`, to join its input and buttons under a single focus ring.
+-   **Around several fields**, to join them into one row while each keeps its own focus ring.
+
+### Dos and don'ts
+
+-   **Don't:** Wrap one field in a `FieldGroup`: its ring would surround the input, not its buttons.
+-   **Do:** Set `isBorderless` on the fields in a `FieldGroup`, as the group draws the border.
+-   **Do:** Give each joined field its own `aria-label`, unless it already has a visible `Label`.
 
 ## Examples
 
@@ -49,12 +62,12 @@ import { FieldGroup, Input, Select, SelectButton, TextField } from "@ui-kit.ai/c
 import { IconSearch } from "@tabler/icons-react";
 import { FieldGroup, Input, Kbd, SearchField } from "@ui-kit.ai/components";
 
-<FieldGroup>
-  <SearchField aria-label="Search">
+<SearchField aria-label="Search">
+  <FieldGroup>
     <Input icon={<IconSearch />} isBorderless placeholder="Search..." />
-  </SearchField>
-  <Kbd className="mr-1.5">/</Kbd>
-</FieldGroup>
+    <Kbd className="mr-1.5">/</Kbd>
+  </FieldGroup>
+</SearchField>
 ```
 
 ## Props

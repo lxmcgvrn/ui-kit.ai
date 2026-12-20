@@ -14,6 +14,7 @@ import {
 import { Article } from './components/article'
 import { ComponentHeader } from './components/component-header'
 import { ComponentPreview } from './components/component-preview/component-preview'
+import { Do, Dont, Guidelines } from './components/guidelines'
 import { PropsTable } from './components/props-table/props-table'
 import { getComponent } from './lib/components'
 
@@ -33,8 +34,21 @@ const mdxComponents: MDXComponents = {
     code: ({ children }: { children: string }) => <CodeInline>{children}</CodeInline>,
     ComponentHeader,
     ComponentPreview,
-    h1: (props: ComponentProps<'h1'>) => <Heading {...props} level={1} />,
-    h2: (props: ComponentProps<'h2'>) => <Heading {...props} level={2} />,
+    Do,
+    Dont,
+    Guidelines,
+    h1: (props: ComponentProps<'h1'>) => (
+        <Heading
+            {...props}
+            level={1}
+        />
+    ),
+    h2: (props: ComponentProps<'h2'>) => (
+        <Heading
+            {...props}
+            level={2}
+        />
+    ),
     h3: (props: ComponentProps<'h3'>) => (
         <Heading
             {...props}
@@ -42,9 +56,24 @@ const mdxComponents: MDXComponents = {
             level={3}
         />
     ),
-    h4: (props: ComponentProps<'h4'>) => <Heading {...props} level={4} />,
-    h5: (props: ComponentProps<'h5'>) => <Heading {...props} level={5} />,
-    h6: (props: ComponentProps<'h6'>) => <Heading {...props} level={6} />,
+    h4: (props: ComponentProps<'h4'>) => (
+        <Heading
+            {...props}
+            level={4}
+        />
+    ),
+    h5: (props: ComponentProps<'h5'>) => (
+        <Heading
+            {...props}
+            level={5}
+        />
+    ),
+    h6: (props: ComponentProps<'h6'>) => (
+        <Heading
+            {...props}
+            level={6}
+        />
+    ),
     li: ({ children }: ComponentProps<'li'>) => <li className='my-2'>{children}</li>,
     Markdown,
     ol: ({ children }: ComponentProps<'ol'>) => (

@@ -15,6 +15,23 @@ export const generateMetadata = () => getComponentMetadata('field-group')
     <FieldGroupDefault />
 </ComponentPreview>
 
+## Usage guidelines
+
+Use a `FieldGroup` in one of two ways:
+
+- **Inside a field**, like a `TextField`, to join its input and buttons under a single focus ring.
+- **Around several fields**, to join them into one row while each keeps its own focus ring.
+
+### Dos and don'ts
+
+<Guidelines>
+    <Dont>
+        Wrap one field in a `FieldGroup`: its ring would surround the input, not its buttons.
+    </Dont>
+    <Do>Set `isBorderless` on the fields in a `FieldGroup`, as the group draws the border.</Do>
+    <Do>Give each joined field its own `aria-label`, unless it already has a visible `Label`.</Do>
+</Guidelines>
+
 ## Examples
 
 ### Select + TextField
