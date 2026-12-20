@@ -21,6 +21,10 @@ When a job uses a credential, ask for a human review of any change, and:
 In every job, grant the fewest permissions and pin actions to a commit SHA. If you
 rename one, update the required checks in branch protection.
 
+Workflows that run on `main` set `cache-mode: none`, and only the checks that save
+caches for pull requests get `write-only`. Nothing on `main` reads a cache, because
+a poisoned one could end up in a release.
+
 ## Documenting components
 
 Documentation starts in the source. Most people meet a component in their
