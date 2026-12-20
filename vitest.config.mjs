@@ -64,9 +64,18 @@ export default defineConfig({
             },
             project(root, 'browser', {
                 browser: browser(),
-                env: { VISUAL_REGRESSION: process.env.VISUAL_REGRESSION ?? '' },
+                exclude: ['src/**/*.visual.test.tsx'],
                 include: ['src/**/*.test.tsx'],
             }),
+            // Screenshots only match the baselines CI makes, so only `check:visual` runs them.
+            ...(process.env.VISUAL_REGRESSION
+                ? [
+                      project(root, 'visual', {
+                          browser: browser(),
+                          include: ['src/**/*.visual.test.tsx'],
+                      }),
+                  ]
+                : []),
         ]),
     },
 })

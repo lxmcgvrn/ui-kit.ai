@@ -37,7 +37,7 @@
         "check:eslint": "eslint .",
         "check:prettier": "prettier . --check",
         "check:tsc": "tsc",
-        "check:visual": "VISUAL_REGRESSION=1 pnpm --workspace-root exec vitest run --project components:browser",
+        "check:visual": "VISUAL_REGRESSION=1 pnpm --workspace-root exec vitest run --project components:visual",
         "fix:eslint": "eslint . --fix",
         "fix:prettier": "prettier . --write"
     },

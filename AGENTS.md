@@ -94,6 +94,18 @@ read it, not behind a click.
 snapshots each page's size and its Markdown copy. When a change is meant to
 change them, run `pnpm turbo check:site -- -u` and commit the snapshots.
 
+### Visual tests
+
+A behavior test checks what a component does. A screenshot pins how it looks in
+a state that's hard to check otherwise, such as a focus ring, a hover, or an
+open tooltip or popover and where it sits. Put these tests in
+`<name>.visual.test.tsx`, next to the component's other tests. Render an example
+or a composition with `renderCard` from `src/test/screenshot.tsx`, bring about
+the state with the keyboard or pointer as a person would, and name the
+screenshot `<component>/<example>/<state>-<element>-<scheme>`, like
+`tooltip/default/open-tooltip-dark`. Only `check:visual` runs these files, so
+keep behavior tests out of them.
+
 ## Pull requests
 
 - The PR title becomes the squash commit, which release-please reads:

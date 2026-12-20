@@ -2,7 +2,7 @@
 @import '@ui-kit.ai/components/style.css';
 
 @plugin 'tailwindcss-react-aria-components';
-@source '.';
+@source '..';
 
 body {
     font-family: 'Inter Variable', sans-serif;
