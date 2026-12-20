@@ -50,6 +50,10 @@ ${generateThemeVars({
   border-color: --value(--theme-default-border-*, [color]);
   border-color: --alpha(--value(--theme-default-border-*, [color]) / calc(--modifier(integer) * 1%));
 }
+@utility outline-* {
+  outline-color: --value(--theme-default-outline-*, [color]);
+  outline-color: --alpha(--value(--theme-default-outline-*, [color]) / calc(--modifier(integer) * 1%));
+}
 
 ${genIntentUtils()}
 `

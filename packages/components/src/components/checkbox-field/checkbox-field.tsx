@@ -105,7 +105,7 @@ const buttonStyles = tv({
         'flex gap-3',
         'items-center',
         '-mx-1 px-1',
-        'rounded-sm transition',
+        'focus-ring rounded-sm transition',
         'group',
         'text-hi-contrast text-sm font-medium',
         'hover:cursor-pointer',

@@ -16,6 +16,7 @@ export function generatePalette(hsl: Hsl, tone: Tone) {
         [Color.BORDER_DEFAULT]: getLightDark(hsl, Color.BORDER_DEFAULT, tone),
         [Color.BORDER_FIELD]: getLightDark(hsl, Color.BORDER_FIELD, tone),
         [Color.BORDER_FIELD_HOVER]: getLightDark(hsl, Color.BORDER_FIELD_HOVER, tone),
+        [Color.OUTLINE_FOCUS]: getLightDark(hsl, Color.OUTLINE_FOCUS, 'vibrant'),
         [Color.TEXT_ACCENT]: getLightDark(hsl, Color.TEXT_ACCENT, 'vibrant'),
         [Color.TEXT_HI_CONTRAST]: getLightDark(hsl, Color.TEXT_HI_CONTRAST, tone),
         [Color.TEXT_LO_CONTRAST]: getLightDark(hsl, Color.TEXT_LO_CONTRAST, tone),

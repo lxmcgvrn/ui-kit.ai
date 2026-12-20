@@ -12,6 +12,7 @@ const EXPECTED = `
 	--theme-default-border-default: var(--theme-default-border-default);
 	--theme-default-border-field: var(--theme-default-border-field);
 	--theme-default-border-field-hover: var(--theme-default-border-field-hover);
+	--theme-default-outline-focus: var(--theme-default-outline-focus);
 	--theme-default-text-accent: var(--theme-default-text-accent);
 	--theme-default-text-hi-contrast: var(--theme-default-text-hi-contrast);
 	--theme-default-text-lo-contrast: var(--theme-default-text-lo-contrast);
@@ -26,6 +27,7 @@ const EXPECTED = `
 	--theme-default-border-default: var(--theme-error-border-default);
 	--theme-default-border-field: var(--theme-error-border-field);
 	--theme-default-border-field-hover: var(--theme-error-border-field-hover);
+	--theme-default-outline-focus: var(--theme-error-outline-focus);
 	--theme-default-text-accent: var(--theme-error-text-accent);
 	--theme-default-text-hi-contrast: var(--theme-error-text-hi-contrast);
 	--theme-default-text-lo-contrast: var(--theme-error-text-lo-contrast);
@@ -40,6 +42,7 @@ const EXPECTED = `
 	--theme-default-border-default: var(--theme-info-border-default);
 	--theme-default-border-field: var(--theme-info-border-field);
 	--theme-default-border-field-hover: var(--theme-info-border-field-hover);
+	--theme-default-outline-focus: var(--theme-info-outline-focus);
 	--theme-default-text-accent: var(--theme-info-text-accent);
 	--theme-default-text-hi-contrast: var(--theme-info-text-hi-contrast);
 	--theme-default-text-lo-contrast: var(--theme-info-text-lo-contrast);
@@ -54,6 +57,7 @@ const EXPECTED = `
 	--theme-default-border-default: var(--theme-success-border-default);
 	--theme-default-border-field: var(--theme-success-border-field);
 	--theme-default-border-field-hover: var(--theme-success-border-field-hover);
+	--theme-default-outline-focus: var(--theme-success-outline-focus);
 	--theme-default-text-accent: var(--theme-success-text-accent);
 	--theme-default-text-hi-contrast: var(--theme-success-text-hi-contrast);
 	--theme-default-text-lo-contrast: var(--theme-success-text-lo-contrast);
@@ -68,6 +72,7 @@ const EXPECTED = `
 	--theme-default-border-default: var(--theme-warning-border-default);
 	--theme-default-border-field: var(--theme-warning-border-field);
 	--theme-default-border-field-hover: var(--theme-warning-border-field-hover);
+	--theme-default-outline-focus: var(--theme-warning-outline-focus);
 	--theme-default-text-accent: var(--theme-warning-text-accent);
 	--theme-default-text-hi-contrast: var(--theme-warning-text-hi-contrast);
 	--theme-default-text-lo-contrast: var(--theme-warning-text-lo-contrast);

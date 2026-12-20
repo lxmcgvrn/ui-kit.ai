@@ -27,6 +27,31 @@ text is tall, and a line tall, so that an icon button matches a text one.
 }
 
 /*
+The ring around an element that has keyboard focus. Until then it has no
+outline, not even the browser's own, and its color is set, so that a color
+transition doesn't fade it in from the text color.
+*/
+@utility focus-ring {
+    @apply outline-focus;
+    outline-style: none;
+
+    @variant focus-visible {
+        outline-style: solid;
+        outline-width: 2px;
+        outline-offset: 2px;
+    }
+}
+
+/* The same ring, drawn inside the element, such as a table cell. */
+@utility focus-ring-inset {
+    @apply focus-ring;
+
+    @variant focus-visible {
+        outline-offset: -2px;
+    }
+}
+
+/*
 ██████╗  █████╗ ███████╗███████╗
 ██╔══██╗██╔══██╗██╔════╝██╔════╝
 ██████╔╝███████║███████╗█████╗  
@@ -61,11 +86,6 @@ text is tall, and a line tall, so that an icon button matches a text one.
     -moz-osx-font-smoothing: grayscale; /* Smoother fonts on Firefox */
 }
 
-* {
-    outline-color: transparent; /* Prevents outline flicker on focus */
-    outline-width: 0;
-}
-
 body {
     font-family: 'Inter', sans-serif;
 }
@@ -87,29 +107,6 @@ strong {
 
 textarea {
     resize: vertical; /* user can resize vertically, but width is fixed */
-}
-
-:focus,
-[data-focus] {
-    outline: 0;
-}
-
-/*
-Apply a consistent focus ring to any focus-visible element,
-and to any focus-within element that has a focus-visible child.
-An input inside one has no ring of its own. Also to code blocks,
-which browsers focus when they scroll.
-*/
-[data-focus-visible]:not(:is([aria-autocomplete='list'], [role='menuitem'], [role='listitem'])),
-[data-focus-within]:has([data-focus-visible]),
-pre:focus-visible {
-    outline: 2px solid;
-    outline-color: var(--theme-default-bg-primary-hover);
-    outline-offset: 2px;
-}
-
-[data-focus-within] input[data-focus-visible] {
-    outline: 0;
 }
 
 /* Hide the user agent default clear button on search inputs */

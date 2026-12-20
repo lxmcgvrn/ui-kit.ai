@@ -59,5 +59,12 @@ const trackStyles = tv({
 })
 
 const thumbStyles = tv({
-    base: ['size-6', 'inset-y-1/2', 'rounded-full', 'border-3 border-[#ffffff]', 'shadow-lg'],
+    base: [
+        'size-6',
+        'inset-y-1/2',
+        'rounded-full',
+        'focus-ring',
+        'border-3 border-[#ffffff]',
+        'shadow-lg',
+    ],
 })

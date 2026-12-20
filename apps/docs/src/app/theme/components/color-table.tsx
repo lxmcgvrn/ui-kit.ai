@@ -45,6 +45,20 @@ export function ColorTableBorder() {
         </Table>
     )
 }
+export function ColorTableOutline() {
+    return (
+        <Table
+            aria-label='Outline colors'
+            className='my-8'
+            isCompact
+        >
+            <ColorTableHeader />
+            <TableBody>
+                {Object.values(Color).map((color) => RowRenderOutline(color as Color))}
+            </TableBody>
+        </Table>
+    )
+}
 export function ColorTableText() {
     return (
         <Table
@@ -77,7 +91,7 @@ function CellBorder({
             <TooltipTrigger>
                 <RACButton
                     className={twMerge(
-                        'border-default flex size-10 items-center justify-center rounded-sm border',
+                        'border-default focus-ring flex size-10 items-center justify-center rounded-sm border',
                         className
                     )}
                 >
@@ -113,7 +127,7 @@ function CellColor({
             <TooltipTrigger>
                 <RACButton
                     className={twMerge(
-                        'border-default flex size-10 items-center justify-center rounded-sm border',
+                        'border-default focus-ring flex size-10 items-center justify-center rounded-sm border',
                         className
                     )}
                 >
@@ -216,6 +230,7 @@ function RowBg(color: Color) {
         case Color.BORDER_DEFAULT:
         case Color.BORDER_FIELD:
         case Color.BORDER_FIELD_HOVER:
+        case Color.OUTLINE_FOCUS:
         case Color.TEXT_ACCENT:
         case Color.TEXT_HI_CONTRAST:
         case Color.TEXT_LO_CONTRAST:
@@ -274,6 +289,7 @@ function RowRenderBorder(color: Color) {
         case Color.BG_PRIMARY:
         case Color.BG_PRIMARY_HOVER:
         case Color.BG_TINT:
+        case Color.OUTLINE_FOCUS:
         case Color.TEXT_ACCENT:
         case Color.TEXT_HI_CONTRAST:
         case Color.TEXT_LO_CONTRAST:
@@ -306,6 +322,33 @@ function RowRenderBorder(color: Color) {
     }
 }
 
+function RowRenderOutline(color: Color) {
+    switch (color) {
+        case Color.BG_BASE:
+        case Color.BG_BASE_RAISED:
+        case Color.BG_PRIMARY:
+        case Color.BG_PRIMARY_HOVER:
+        case Color.BG_TINT:
+        case Color.BORDER_DEFAULT:
+        case Color.BORDER_FIELD:
+        case Color.BORDER_FIELD_HOVER:
+        case Color.TEXT_ACCENT:
+        case Color.TEXT_HI_CONTRAST:
+        case Color.TEXT_LO_CONTRAST:
+        case Color.TEXT_PLACEHOLDER:
+            return null
+        case Color.OUTLINE_FOCUS:
+            return (
+                <RowBorder
+                    className='outline-focus text-(--theme-default-outline-focus) outline-2 -outline-offset-2'
+                    color={color}
+                />
+            )
+        default:
+            color satisfies never
+    }
+}
+
 function RowRenderText(color: Color) {
     switch (color) {
         case Color.BG_BASE:
@@ -316,6 +359,7 @@ function RowRenderText(color: Color) {
         case Color.BORDER_DEFAULT:
         case Color.BORDER_FIELD:
         case Color.BORDER_FIELD_HOVER:
+        case Color.OUTLINE_FOCUS:
             return null
         case Color.TEXT_ACCENT:
             return (

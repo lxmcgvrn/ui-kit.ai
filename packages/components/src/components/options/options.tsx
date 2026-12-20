@@ -68,6 +68,8 @@ function OptionsItem<TType extends OptionType>({
             className={(renderProps) =>
                 twMerge(
                     optionStyle(),
+                    // A menu shows the focused item by its background alone.
+                    type === 'listbox' ? 'focus-ring' : 'outline-0',
                     intent,
                     typeof props.className === 'function'
                         ? props.className(renderProps)
@@ -126,7 +128,6 @@ const optionStyle = tv({
         'flex items-center gap-1.5',
         'cursor-default',
         'text-hi-contrast text-sm',
-        'outline-0',
         'rounded-sm select-none',
         'px-2 py-0.5',
         'forced-color-adjust-none',

@@ -53,3 +53,16 @@ The available border colors are also quite limited:
 | `border-default` | `--theme-default-border-default` |
 | `border-field` | `--theme-default-border-field` |
 | `border-field-hover` | `--theme-default-border-field-hover` |
+
+## Focus ring
+
+Anything that can take keyboard focus shows a ring around it, in the `outline-focus` color.
+
+-   **Intent**: The ring takes the color of its intent, so a field with an error has a red one.
+-   **Contrast**: The theme darkens or lightens the color until it has a contrast of at least 3:1 with the page and raised surfaces, as WCAG asks of a focus indicator.
+
+To give your own elements the same ring, add the `focus-ring` class, or `focus-ring-inset` to draw it inside them, as table cells do. It shows only during keyboard focus.
+
+| Utility class | CSS variable |
+| --- | --- |
+| `outline-focus` | `--theme-default-outline-focus` |

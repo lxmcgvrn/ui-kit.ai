@@ -18,7 +18,7 @@ export function CardLink(props: CardLinkProps) {
             {...props}
             className={(renderProps) =>
                 twMerge(
-                    'border-default bg-base-raised relative overflow-hidden rounded-lg border shadow-xs',
+                    'border-default bg-base-raised focus-ring relative overflow-hidden rounded-lg border shadow-xs',
                     'transition-all',
                     'hover:border-field hover:shadow-md',
                     typeof props.className === 'function'
