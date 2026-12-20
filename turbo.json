@@ -3,7 +3,7 @@
     "globalDependencies": [".prettierrc", ".tsconfig.base.json", "vitest.config.mjs"],
     "tasks": {
         "//#check:eslint-root": {
-            "inputs": ["*.mjs", ".github/**", "tooling/eslint-rules/src/*.mjs"],
+            "inputs": ["*.mjs", ".github/**"],
             "outputLogs": "new-only"
         },
         "//#check:vitest": {
@@ -44,11 +44,7 @@
         },
         "check:eslint": {
             "dependsOn": ["^check:eslint"],
-            "inputs": [
-                "$TURBO_DEFAULT$",
-                "$TURBO_ROOT$/eslint.config.mjs",
-                "$TURBO_ROOT$/tooling/eslint-rules/src/*.mjs"
-            ],
+            "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/eslint.config.mjs"],
             "outputLogs": "new-only"
         },
         "check:prettier": {

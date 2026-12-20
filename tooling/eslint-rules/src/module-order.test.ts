@@ -1,5 +1,5 @@
 import { RuleTester } from 'eslint'
-import tseslint from 'typescript-eslint'
+import { parser } from 'typescript-eslint'
 import { describe, test } from 'vitest'
 
 import { moduleOrder } from './module-order.mjs'
@@ -9,7 +9,7 @@ RuleTester.it = test
 
 const tester = new RuleTester({
     languageOptions: {
-        parser: tseslint.parser,
+        parser,
         parserOptions: { ecmaFeatures: { jsx: true } },
     },
 })

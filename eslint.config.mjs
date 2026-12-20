@@ -1,16 +1,16 @@
 import jsPlugin from '@eslint/js'
+import { moduleOrder } from '@ui-kit.ai/eslint-rules'
 import eslintConfigPrettier from 'eslint-config-prettier'
 import tailwindPlugin from 'eslint-plugin-better-tailwindcss'
+import { flatConfigs as importConfigs } from 'eslint-plugin-import-x'
 import jsdocPlugin from 'eslint-plugin-jsdoc'
-import perfectionistPlugin from 'eslint-plugin-perfectionist'
+import { configs as perfectionistConfigs } from 'eslint-plugin-perfectionist'
 import react from 'eslint-plugin-react'
 import reactHooksPlugin from 'eslint-plugin-react-hooks'
 import { configs as sonarjsConfigs } from 'eslint-plugin-sonarjs'
 import { defineConfig } from 'eslint/config'
 import globals from 'globals'
-import tseslint from 'typescript-eslint'
-
-import { moduleOrder } from './tooling/eslint-rules/src/module-order.mjs'
+import { configs as tseslintConfigs } from 'typescript-eslint'
 
 const SOURCE_FILES = ['**/*.{ts,tsx,js,jsx,mjs,cjs}']
 
@@ -33,8 +33,10 @@ const presets = [
     jsPlugin.configs.recommended,
     sonarjsConfigs.recommended,
     // Every rule but `sort-arrays` and `sort-constructor-parameters`, as their order can change what code does.
-    perfectionistPlugin.configs['recommended-natural'],
-    ...tseslint.configs.recommended,
+    perfectionistConfigs['recommended-natural'],
+    ...tseslintConfigs.recommended,
+    importConfigs.recommended,
+    importConfigs.typescript,
     reactHooksPlugin.configs.flat.recommended,
     eslintConfigPrettier,
 ]
@@ -111,6 +113,27 @@ const RESTRICTED_SYNTAX = [
             "ImportDeclaration[source.value='react-aria-components'] ImportSpecifier[imported.name=/^[A-Z]/]:not([local.name=/^RAC/])",
     },
 ]
+
+/** @type {import('eslint').Linter.Config} */
+const imports = {
+    files: SOURCE_FILES,
+    name: 'ui-kit/imports',
+    // The rules that are off check what TypeScript does.
+    rules: {
+        'import-x/default': 'off',
+        'import-x/first': 'error',
+        'import-x/namespace': 'off',
+        'import-x/newline-after-import': 'error',
+        'import-x/no-cycle': 'error',
+        'import-x/no-duplicates': ['error', { considerQueryString: true }],
+        'import-x/no-extraneous-dependencies': 'error',
+        'import-x/no-mutable-exports': 'error',
+        'import-x/no-relative-packages': 'error',
+        'import-x/no-self-import': 'error',
+        'import-x/no-unresolved': 'off',
+        'import-x/no-useless-path-segments': ['error', { noUselessIndex: true }],
+    },
+}
 
 /** @type {import('eslint').Linter.Config} */
 const javascript = {
@@ -276,6 +299,7 @@ export default defineConfig([
     language,
     typescript,
     javascript,
+    imports,
     sonarjs,
     tailwind,
     components,

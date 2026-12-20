@@ -1,6 +1,5 @@
 import { genVarName } from '../css-vars'
-import { Color } from '../types'
-import { Intent } from '../types'
+import { Color, Intent } from '../types'
 
 export function genIntentUtils(): string {
     return Object.values(Intent)
