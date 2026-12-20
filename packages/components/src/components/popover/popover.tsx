@@ -23,7 +23,7 @@ const popoverStyles = tv({
         'text-hi-contrast shadow-2xl forced-colors:bg-[Canvas]',
         'border-default border',
         // transition
-        'transition-all duration-200 ease-out will-change-transform',
+        'transition-[opacity,translate] duration-200 ease-out will-change-transform',
         'translate-y-0',
         'translate-x-0',
         // transform origin

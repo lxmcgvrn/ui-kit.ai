@@ -26,7 +26,7 @@ const tooltipStyles = tv({
             'bg-(--theme-default-text-hi-contrast) text-(--theme-default-bg-base-raised)',
             'group rounded-sm drop-shadow-sm',
             // transition
-            'transition-all duration-200 ease-out will-change-transform',
+            'transition-[opacity,translate] duration-200 ease-out will-change-transform',
             'translate-y-0',
             'translate-x-0',
             // transform origin

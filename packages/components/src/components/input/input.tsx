@@ -16,7 +16,7 @@ const inputStyles = tv({
     variants: {
         hasIcon: {
             false: '',
-            true: 'pl-(--height-ui-element)',
+            true: 'pl-8',
         },
     },
 })
@@ -46,7 +46,7 @@ export const Input = ({ icon, isBorderless, ref, ...props }: InputProps) => {
             {icon != null ? (
                 <div
                     className={twMerge(
-                        'size-(--height-ui-element)',
+                        'size-8',
                         'text-placeholder',
                         'absolute inset-x-0 top-0',
                         'flex items-center justify-center',

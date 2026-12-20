@@ -10,11 +10,7 @@ export default function KbdInTooltip() {
             >
                 <IconPlus />
             </Button>
-            <Tooltip
-                defaultOpen
-                isOpen
-                placement='right'
-            >
+            <Tooltip>
                 Create
                 <Kbd>C</Kbd>
             </Tooltip>

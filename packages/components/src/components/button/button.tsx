@@ -19,7 +19,7 @@ const buttonStyle = tv({
         'rounded-sm',
         'border',
         'inline-flex shrink-0 items-center justify-center gap-1.5',
-        'h-ui-element',
+        'h-8',
         'text-center text-sm font-medium',
         'cursor-pointer',
         'transition-colors',
@@ -35,7 +35,7 @@ const buttonStyle = tv({
     },
     variants: {
         isIcon: {
-            true: 'aspect-square w-(--height-ui-element) px-2 [&_svg]:mx-auto',
+            true: 'aspect-square w-8 px-2 [&_svg]:mx-auto',
         },
         variant: {
             primary: [
