@@ -8,7 +8,7 @@ export default function LinkWithIcon() {
             href='#'
         >
             Learn more
-            <IconExternalLink className='h-4 w-4' />
+            <IconExternalLink className='size-4' />
         </Link>
     )
 }

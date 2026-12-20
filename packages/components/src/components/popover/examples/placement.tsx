@@ -18,7 +18,7 @@ export default function PopoverPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <IconArrowUpLeft className='h-4 w-4' />
+                    <IconArrowUpLeft className='size-4' />
                 </Button>
                 <Popover placement='top left'>
                     <PopoverDialog>
@@ -40,7 +40,7 @@ export default function PopoverPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <IconArrowUp className='h-4 w-4' />
+                    <IconArrowUp className='size-4' />
                 </Button>
                 <Popover placement='top'>
                     <PopoverDialog>
@@ -62,7 +62,7 @@ export default function PopoverPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <IconArrowUpRight className='h-4 w-4' />
+                    <IconArrowUpRight className='size-4' />
                 </Button>
                 <Popover placement='top right'>
                     <PopoverDialog>
@@ -84,7 +84,7 @@ export default function PopoverPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <IconArrowLeft className='h-4 w-4' />
+                    <IconArrowLeft className='size-4' />
                 </Button>
                 <Popover placement='left'>
                     <PopoverDialog>
@@ -107,7 +107,7 @@ export default function PopoverPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <IconArrowRight className='h-4 w-4' />
+                    <IconArrowRight className='size-4' />
                 </Button>
                 <Popover placement='right'>
                     <PopoverDialog>
@@ -129,7 +129,7 @@ export default function PopoverPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <IconArrowDownLeft className='h-4 w-4' />
+                    <IconArrowDownLeft className='size-4' />
                 </Button>
                 <Popover placement='bottom left'>
                     <PopoverDialog>
@@ -151,7 +151,7 @@ export default function PopoverPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <IconArrowDown className='h-4 w-4' />
+                    <IconArrowDown className='size-4' />
                 </Button>
                 <Popover placement='bottom'>
                     <PopoverDialog>
@@ -173,7 +173,7 @@ export default function PopoverPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <IconArrowDownRight className='h-4 w-4' />
+                    <IconArrowDownRight className='size-4' />
                 </Button>
                 <Popover placement='bottom right'>
                     <PopoverDialog>

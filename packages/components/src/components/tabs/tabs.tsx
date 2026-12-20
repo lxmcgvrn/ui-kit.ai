@@ -32,7 +32,7 @@ export function Tabs(props: TabsProps) {
                     typeof props.className === 'function'
                         ? props.className(renderProps)
                         : props.className,
-                    'group/tabs orientation-horizontal:flex-col orientation vertical:flex-row flex'
+                    'group/tabs orientation-horizontal:flex-col flex'
                 )
             }
         />
@@ -41,7 +41,7 @@ export function Tabs(props: TabsProps) {
 Tabs.displayName = 'Tabs'
 
 const tabListStyles = tv({
-    base: 'no-scrollbar relative flex max-w-full',
+    base: 'relative flex max-w-full scrollbar-none',
     variants: {
         orientation: {
             // prettier-ignore
@@ -76,7 +76,7 @@ TabList.displayName = 'TabList'
 const tabStyles = tv({
     base: [
         'px-5 py-2.5',
-        '!-outline-offset-4',
+        '-outline-offset-4!',
         'text-lo-contrast text-sm whitespace-nowrap',
         'font-medium',
         'flex items-center',
@@ -87,7 +87,7 @@ const tabStyles = tv({
         'hover:text-hi-contrast',
         // selected
         'selected:text-hi-contrast',
-        'selected:border-[var(--theme-default-bg-primary)]',
+        'selected:border-(--theme-default-bg-primary)',
         // selected
         'disabled:text-placeholder',
         'disabled:selected:text-lo-contrast forced-color-adjust-none',

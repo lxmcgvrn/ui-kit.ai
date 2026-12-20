@@ -21,7 +21,7 @@ const alertStyles = tv({
 })
 
 const titleStyles = tv({
-    base: 'font-title mb-0 block text-sm font-medium',
+    base: 'mb-0 block text-sm font-medium',
 })
 
 export interface AlertProps {

@@ -25,8 +25,8 @@ const selectButtonStyles = tv({
     base: [
         'flex items-center gap-1.5',
         'py-2 pr-2.5 pl-3',
-        '[&:has([data-slot=slot-left])]:pl-2',
-        '[&:has([data-slot=slot-right])]:pr-2',
+        'has-data-[slot=slot-left]:pl-2',
+        'has-data-[slot=slot-right]:pr-2',
         'text-sm',
         'w-full cursor-pointer text-start',
     ],
@@ -68,7 +68,7 @@ export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listb
             {...props}
             className={(rp) =>
                 twMerge(
-                    'group invalid:error relative w-full !outline-0',
+                    'group invalid:error relative w-full outline-0!',
                     typeof props.className === 'function' ? props.className(rp) : props.className
                 )
             }

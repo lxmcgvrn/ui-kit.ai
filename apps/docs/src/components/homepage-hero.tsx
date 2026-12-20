@@ -19,11 +19,11 @@ export function HomepageHero({ className }: { className?: string }) {
     return (
         <div
             className={twMerge(
-                'relative w-[360px] h-[180px] user-select-none', // dots overlay
-                'after:absolute after:-inset-[75%] after:-z-10',
+                'relative w-[360px] h-[180px]', // dots overlay
+                'after:absolute after:inset-[-75%] after:-z-10',
                 'after:bg-[radial-gradient(var(--theme-info-border-field-hover)_1px,transparent_1px)]',
-                'after:[background-size:16px_16px]',
-                'after:[mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_30%,transparent_150%)]',
+                'after:bg-size-[16px_16px]',
+                'after:mask-[radial-gradient(ellipse_50%_50%_at_50%_50%,#000_30%,transparent_150%)]',
                 className
             )}
         >
@@ -35,14 +35,14 @@ export function HomepageHero({ className }: { className?: string }) {
                 <ChatMessages />
             </ParallaxTiltContainer>
             <ParallaxTiltContainer
-                className='origin-bottom-right absolute bottom-[90%] -left-[10%]'
+                className='origin-bottom-right absolute bottom-[90%] left-[-10%]'
                 rotateX={parallaxChat?.[0]}
                 rotateY={parallaxChat?.[1]}
             >
                 <ChatReactionControls />
             </ParallaxTiltContainer>
             <ParallaxTiltContainer
-                className='origin-top-left absolute w-full top-[90%] -right-[50%]'
+                className='origin-top-left absolute w-full top-[90%] right-[-50%]'
                 rotateX={parallaxTextArea?.[0]}
                 rotateY={parallaxTextArea?.[1]}
             >
@@ -97,7 +97,7 @@ function ChatTextArea() {
                 isReadOnly
             >
                 <Input
-                    className='!p-0 mb-2'
+                    className='p-0! mb-2'
                     isBorderless
                     placeholder='Ask anything...'
                 />
@@ -116,7 +116,7 @@ function ChatTextArea() {
                     <IconPaperclip />
                 </TagButton>
                 <Button
-                    className='!size-6 ml-auto rounded-full'
+                    className='size-6! ml-auto rounded-full'
                     excludeFromTabOrder
                     isIcon
                 >

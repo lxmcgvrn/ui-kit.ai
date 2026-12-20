@@ -28,7 +28,7 @@ test.each(cases)('$name', async ({ Example, name, scheme }) => {
             className={`bg-base-raised relative isolate flex h-[270px] w-[480px] items-center-safe
                 justify-center px-12 py-6 after:absolute after:inset-3 after:-z-10
                 after:bg-[radial-gradient(var(--theme-default-bg-tint)_1px,transparent_1px)]
-                after:[background-size:16px_16px]`}
+                after:bg-size-[16px_16px]`}
             data-testid='card'
         >
             <Example />

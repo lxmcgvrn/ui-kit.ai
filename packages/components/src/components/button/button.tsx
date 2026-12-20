@@ -16,7 +16,7 @@ import { Loader } from '../loader/loader'
 
 const buttonStyle = tv({
     base: [
-        'rounded',
+        'rounded-sm',
         'border',
         'inline-flex shrink-0 items-center justify-center gap-1.5',
         'h-ui-element',
@@ -24,8 +24,8 @@ const buttonStyle = tv({
         'cursor-pointer',
         'transition-colors',
         'px-4 py-2',
-        '[&:has([data-slot=slot-left])]:pl-3',
-        '[&:has([data-slot=slot-right])]:pr-3',
+        'has-data-[slot=slot-left]:pl-3',
+        'has-data-[slot=slot-right]:pr-3',
         '[&_svg]:size-3 [&_svg]:shrink-0',
         'disabled:cursor-not-allowed',
         'disabled:opacity-50',
@@ -35,7 +35,7 @@ const buttonStyle = tv({
     },
     variants: {
         isIcon: {
-            true: 'w-[theme(height.ui-element)] aspect-square px-2 [&_svg]:mx-auto',
+            true: 'aspect-square w-(--height-ui-element) px-2 [&_svg]:mx-auto',
         },
         variant: {
             primary: [
@@ -101,7 +101,7 @@ const ButtonLoadingState = ({
                 {children}
             </div>
             <div className='absolute inset-0 flex items-center justify-center'>
-                <Loader className='!size-4' />
+                <Loader className='size-4!' />
             </div>
         </div>
     ) : (
