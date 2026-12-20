@@ -10,17 +10,6 @@ import type { TextField } from '../text-field/text-field'
 
 import { fieldVariants } from '../../styles/field-variants'
 
-const inputStyles = tv({
-    base: ['px-3', 'text-sm', 'w-full', 'text-start align-middle'],
-    extend: fieldVariants,
-    variants: {
-        hasIcon: {
-            false: '',
-            true: 'pl-8',
-        },
-    },
-})
-
 export interface InputProps extends RACInputProps {
     /**
      * An icon shown at the start of the input.
@@ -78,3 +67,14 @@ export const Input = ({ icon, isBorderless, ref, ...props }: InputProps) => {
     )
 }
 Input.displayName = 'Input'
+
+const inputStyles = tv({
+    base: ['px-3', 'text-sm', 'w-full', 'text-start align-middle'],
+    extend: fieldVariants,
+    variants: {
+        hasIcon: {
+            false: '',
+            true: 'pl-8',
+        },
+    },
+})

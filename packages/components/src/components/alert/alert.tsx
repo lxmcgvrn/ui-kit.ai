@@ -7,23 +7,6 @@ import type { Intent } from '../../types/intent'
 import { renderActionNodes } from '../../types/action-nodes'
 import { renderSlot } from '../../types/slotted-node'
 
-const alertStyles = tv({
-    base: [
-        'w-full',
-        'rounded-lg',
-        'shadow-xs',
-        'border-default border',
-        'bg-tint',
-        'text-lo-contrast',
-        'p-2 pl-3',
-        'flex items-center gap-3',
-    ],
-})
-
-const titleStyles = tv({
-    base: 'mb-0 block text-sm font-medium',
-})
-
 export interface AlertProps {
     /**
      * Up to two actions, such as buttons, shown at the end of the alert.
@@ -91,3 +74,20 @@ export function Alert({
     )
 }
 Alert.displayName = 'Alert'
+
+const alertStyles = tv({
+    base: [
+        'w-full',
+        'rounded-lg',
+        'shadow-xs',
+        'border-default border',
+        'bg-tint',
+        'text-lo-contrast',
+        'p-2 pl-3',
+        'flex items-center gap-3',
+    ],
+})
+
+const titleStyles = tv({
+    base: 'mb-0 block text-sm font-medium',
+})

@@ -15,6 +15,31 @@ import { twMerge } from 'tailwind-variants'
 
 import { Link, type LinkProps } from '../link/link'
 
+/* -----------------------------------------------------------------------------
+ * Breadcrumbs
+ * ---------------------------------------------------------------------------*/
+
+export interface BreadcrumbsProps<T extends object> extends RACBreadcrumbsProps<T> {}
+
+/**
+ * {@linkcode Breadcrumbs} show where the current page sits in an application, as a trail of links leading to it.
+ *
+ * @see https://react-aria.adobe.com/Breadcrumbs
+ */
+export function Breadcrumbs<T extends object>(props: BreadcrumbsProps<T>) {
+    return (
+        <AriaBreadcrumbs
+            {...props}
+            className={twMerge('flex gap-2', props.className)}
+        />
+    )
+}
+Breadcrumbs.displayName = 'Breadcrumbs'
+
+/* -----------------------------------------------------------------------------
+ * Breadcrumb
+ * ---------------------------------------------------------------------------*/
+
 // The item takes its own `className`, `id` and `style`, and the link takes the rest.
 export interface BreadcrumbProps
     extends
@@ -51,20 +76,3 @@ export function Breadcrumb({ className, id, style, ...props }: BreadcrumbProps) 
     )
 }
 Breadcrumb.displayName = 'Breadcrumb'
-
-export interface BreadcrumbsProps<T extends object> extends RACBreadcrumbsProps<T> {}
-
-/**
- * {@linkcode Breadcrumbs} show where the current page sits in an application, as a trail of links leading to it.
- *
- * @see https://react-aria.adobe.com/Breadcrumbs
- */
-export function Breadcrumbs<T extends object>(props: BreadcrumbsProps<T>) {
-    return (
-        <AriaBreadcrumbs
-            {...props}
-            className={twMerge('flex gap-2', props.className)}
-        />
-    )
-}
-Breadcrumbs.displayName = 'Breadcrumbs'

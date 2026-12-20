@@ -16,6 +16,10 @@ import {
 } from 'react-aria-components'
 import { tv, twMerge } from 'tailwind-variants'
 
+/* -----------------------------------------------------------------------------
+ * Tabs
+ * ---------------------------------------------------------------------------*/
+
 export interface TabsProps extends RACTabsProps {}
 
 /**
@@ -40,20 +44,9 @@ export function Tabs(props: TabsProps) {
 }
 Tabs.displayName = 'Tabs'
 
-const tabListStyles = tv({
-    base: [
-        'group/tabs',
-        'relative flex max-w-full',
-        // carries the tabs' line to the end of the list
-        'after:border-default after:grow',
-    ],
-    variants: {
-        orientation: {
-            horizontal: 'scrollbar-none flex-row overflow-x-auto after:border-b',
-            vertical: 'flex-col after:border-r',
-        },
-    },
-})
+/* -----------------------------------------------------------------------------
+ * TabList
+ * ---------------------------------------------------------------------------*/
 
 export interface TabListProps<T extends object> extends RACTabListProps<T> {}
 
@@ -75,6 +68,45 @@ export function TabList<T extends object>(props: TabListProps<T>) {
     )
 }
 TabList.displayName = 'TabList'
+
+const tabListStyles = tv({
+    base: [
+        'group/tabs',
+        'relative flex max-w-full',
+        // carries the tabs' line to the end of the list
+        'after:border-default after:grow',
+    ],
+    variants: {
+        orientation: {
+            horizontal: 'scrollbar-none flex-row overflow-x-auto after:border-b',
+            vertical: 'flex-col after:border-r',
+        },
+    },
+})
+
+/* -----------------------------------------------------------------------------
+ * Tab
+ * ---------------------------------------------------------------------------*/
+
+export interface TabProps extends RACTabProps {}
+
+/**
+ * {@linkcode Tab} is the title of one tab, in a {@linkcode TabList}.
+ */
+export function Tab(props: TabProps) {
+    return (
+        <RACTab
+            {...props}
+            className={composeRenderProps(props.className, (className, renderProps) =>
+                tabStyles({
+                    ...renderProps,
+                    className,
+                })
+            )}
+        />
+    )
+}
+Tab.displayName = 'Tab'
 
 const tabStyles = tv({
     base: [
@@ -103,25 +135,9 @@ const tabStyles = tv({
     ],
 })
 
-export interface TabProps extends RACTabProps {}
-
-/**
- * {@linkcode Tab} is the title of one tab, in a {@linkcode TabList}.
- */
-export function Tab(props: TabProps) {
-    return (
-        <RACTab
-            {...props}
-            className={composeRenderProps(props.className, (className, renderProps) =>
-                tabStyles({
-                    ...renderProps,
-                    className,
-                })
-            )}
-        />
-    )
-}
-Tab.displayName = 'Tab'
+/* -----------------------------------------------------------------------------
+ * TabPanel
+ * ---------------------------------------------------------------------------*/
 
 export interface TabPanelProps extends RACTabPanelProps {}
 

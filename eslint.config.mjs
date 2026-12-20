@@ -10,6 +10,8 @@ import { defineConfig } from 'eslint/config'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
+import { moduleOrder } from './tooling/eslint-rules/src/module-order.mjs'
+
 const SOURCE_FILES = ['**/*.{ts,tsx,js,jsx,mjs,cjs}']
 
 /** @type {import('eslint').Linter.Config} */
@@ -188,6 +190,18 @@ const SHARED_PROPS = {
 }
 
 /** @type {import('eslint').Linter.Config} */
+const modules = {
+    files: ['packages/components/src/components/*/*.tsx', 'tooling/eslint-rules/src/*.mjs'],
+    ignores: ['**/*.test.*'],
+    name: 'ui-kit/modules',
+    plugins: { 'ui-kit': { rules: { 'module-order': moduleOrder } } },
+    rules: {
+        'perfectionist/sort-modules': 'off',
+        'ui-kit/module-order': 'error',
+    },
+}
+
+/** @type {import('eslint').Linter.Config} */
 const jsdoc = {
     files: ['packages/components/src/**'],
     ignores: ['**/examples/**', '**/*.test.*'],
@@ -253,6 +267,7 @@ export default defineConfig([
     sonarjs,
     tailwind,
     components,
+    modules,
     jsdoc,
     examples,
 ])

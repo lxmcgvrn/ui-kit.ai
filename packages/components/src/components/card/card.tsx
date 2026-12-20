@@ -4,6 +4,10 @@ import { tv, twMerge } from 'tailwind-variants'
 
 import { Heading, type HeadingProps } from '../heading/heading'
 
+/* -----------------------------------------------------------------------------
+ * Card
+ * ---------------------------------------------------------------------------*/
+
 export interface CardProps extends HTMLProps<HTMLElement> {}
 
 /**
@@ -22,18 +26,9 @@ export function Card(props: CardProps) {
 }
 Card.displayName = 'Card'
 
-const cardHeaderStyles = tv({
-    base: 'flex items-center justify-between gap-4 px-4',
-    defaultVariants: {
-        variant: 'default',
-    },
-    variants: {
-        variant: {
-            bordered: 'border-default min-h-12 border-b py-2',
-            default: 'my-4',
-        },
-    },
-})
+/* -----------------------------------------------------------------------------
+ * CardHeader
+ * ---------------------------------------------------------------------------*/
 
 export interface CardHeaderProps extends HTMLProps<HTMLElement> {
     /**
@@ -57,6 +52,23 @@ export function CardHeader({ className, variant, ...props }: CardHeaderProps) {
 }
 CardHeader.displayName = 'CardHeader'
 
+const cardHeaderStyles = tv({
+    base: 'flex items-center justify-between gap-4 px-4',
+    defaultVariants: {
+        variant: 'default',
+    },
+    variants: {
+        variant: {
+            bordered: 'border-default min-h-12 border-b py-2',
+            default: 'my-4',
+        },
+    },
+})
+
+/* -----------------------------------------------------------------------------
+ * CardTitle
+ * ---------------------------------------------------------------------------*/
+
 export interface CardTitleProps extends Omit<HeadingProps, 'level' | 'slot'> {}
 
 /**
@@ -76,6 +88,10 @@ export function CardTitle({ children, ...props }: CardTitleProps) {
 }
 CardTitle.displayName = 'CardTitle'
 
+/* -----------------------------------------------------------------------------
+ * CardBody
+ * ---------------------------------------------------------------------------*/
+
 export interface CardBodyProps extends HTMLProps<HTMLDivElement> {}
 
 /**
@@ -90,6 +106,10 @@ export function CardBody(props: CardBodyProps) {
     )
 }
 CardBody.displayName = 'CardBody'
+
+/* -----------------------------------------------------------------------------
+ * CardFooter
+ * ---------------------------------------------------------------------------*/
 
 export interface CardFooterProps extends HTMLProps<HTMLElement> {}
 

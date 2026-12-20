@@ -13,6 +13,10 @@ import type { Popover } from '../popover/popover'
 
 import { OptionRenderer } from '../options/options'
 
+/* -----------------------------------------------------------------------------
+ * Menu
+ * ---------------------------------------------------------------------------*/
+
 export interface MenuProps<T extends OptionsSchema<'menu'>> extends Omit<
     AriaMenuProps<T>,
     'children' | 'className'
@@ -51,6 +55,10 @@ export function Menu<T extends OptionsSchema<'menu'>>({
 }
 Menu.displayName = 'Menu'
 
+/* -----------------------------------------------------------------------------
+ * MenuDecorativeSection
+ * ---------------------------------------------------------------------------*/
+
 export interface MenuDecorativeSectionProps {
     /**
      * The section's content.
@@ -71,6 +79,10 @@ export function MenuDecorativeSection(props: MenuDecorativeSectionProps) {
     )
 }
 MenuDecorativeSection.displayName = 'MenuDecorativeSection'
+
+/* -----------------------------------------------------------------------------
+ * MenuTrigger
+ * ---------------------------------------------------------------------------*/
 
 export interface MenuTriggerProps extends AriaMenuTriggerProps {
     /**

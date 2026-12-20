@@ -16,6 +16,34 @@ import { tv } from 'tailwind-variants'
 
 import type { CheckboxGroup } from '../checkbox-group/checkbox-group'
 
+/* -----------------------------------------------------------------------------
+ * CheckboxField
+ * ---------------------------------------------------------------------------*/
+
+export interface CheckboxFieldProps extends RACCheckboxFieldProps {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLDivElement>
+}
+
+/**
+ * {@linkcode CheckboxField} lets a user turn an option on or off, on its own or as one of a {@linkcode CheckboxGroup}.
+ *
+ * @see https://react-aria.adobe.com/Checkbox
+ */
+export function CheckboxField(props: CheckboxFieldProps) {
+    return (
+        <RACCheckboxField
+            {...props}
+            className={composeRenderProps(props.className, (className) =>
+                fieldStyles({ className })
+            )}
+        />
+    )
+}
+CheckboxField.displayName = 'CheckboxField'
+
 const fieldStyles = tv({
     base: [
         'group flex flex-col',
@@ -26,6 +54,51 @@ const fieldStyles = tv({
         '*:[[slot=description]]:mt-0!',
     ],
 })
+
+/* -----------------------------------------------------------------------------
+ * CheckboxButton
+ * ---------------------------------------------------------------------------*/
+
+export interface CheckboxButtonProps extends RACCheckboxButtonProps {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLLabelElement>
+}
+
+/**
+ * {@linkcode CheckboxButton} is the box of a {@linkcode CheckboxField}, with its children as the label.
+ */
+export function CheckboxButton(props: CheckboxButtonProps) {
+    return (
+        <RACCheckboxButton
+            {...props}
+            className={composeRenderProps(props.className, (className) =>
+                buttonStyles({ className })
+            )}
+        >
+            {composeRenderProps(props.children, (children, { isIndeterminate }) => (
+                <>
+                    <div className={boxStyles()}>
+                        {isIndeterminate ? (
+                            <IconMinus
+                                aria-hidden
+                                className={iconStyles()}
+                            />
+                        ) : (
+                            <IconCheck
+                                aria-hidden
+                                className={iconStyles()}
+                            />
+                        )}
+                    </div>
+                    {children}
+                </>
+            ))}
+        </RACCheckboxButton>
+    )
+}
+CheckboxButton.displayName = 'CheckboxButton'
 
 const buttonStyles = tv({
     base: [
@@ -73,68 +146,3 @@ const iconStyles = tv({
         'group-indeterminate:stroke-(--theme-default-text-accent)',
     ],
 })
-
-export interface CheckboxFieldProps extends RACCheckboxFieldProps {
-    /**
-     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
-     */
-    ref?: ForwardedRef<HTMLDivElement>
-}
-
-/**
- * {@linkcode CheckboxField} lets a user turn an option on or off, on its own or as one of a {@linkcode CheckboxGroup}.
- *
- * @see https://react-aria.adobe.com/Checkbox
- */
-export function CheckboxField(props: CheckboxFieldProps) {
-    return (
-        <RACCheckboxField
-            {...props}
-            className={composeRenderProps(props.className, (className) =>
-                fieldStyles({ className })
-            )}
-        />
-    )
-}
-CheckboxField.displayName = 'CheckboxField'
-
-export interface CheckboxButtonProps extends RACCheckboxButtonProps {
-    /**
-     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
-     */
-    ref?: ForwardedRef<HTMLLabelElement>
-}
-
-/**
- * {@linkcode CheckboxButton} is the box of a {@linkcode CheckboxField}, with its children as the label.
- */
-export function CheckboxButton(props: CheckboxButtonProps) {
-    return (
-        <RACCheckboxButton
-            {...props}
-            className={composeRenderProps(props.className, (className) =>
-                buttonStyles({ className })
-            )}
-        >
-            {composeRenderProps(props.children, (children, { isIndeterminate }) => (
-                <>
-                    <div className={boxStyles()}>
-                        {isIndeterminate ? (
-                            <IconMinus
-                                aria-hidden
-                                className={iconStyles()}
-                            />
-                        ) : (
-                            <IconCheck
-                                aria-hidden
-                                className={iconStyles()}
-                            />
-                        )}
-                    </div>
-                    {children}
-                </>
-            ))}
-        </RACCheckboxButton>
-    )
-}
-CheckboxButton.displayName = 'CheckboxButton'

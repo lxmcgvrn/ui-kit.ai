@@ -1,14 +1,9 @@
 {
     "$schema": "https://turbo.build/schema.json",
-    "globalDependencies": [
-        ".prettierrc",
-        ".tsconfig.base.json",
-        "eslint.config.mjs",
-        "vitest.config.mjs"
-    ],
+    "globalDependencies": [".prettierrc", ".tsconfig.base.json", "vitest.config.mjs"],
     "tasks": {
         "//#check:eslint-root": {
-            "inputs": ["*.mjs", ".github/**"],
+            "inputs": ["*.mjs", ".github/**", "tooling/eslint-rules/src/*.mjs"],
             "outputLogs": "new-only"
         },
         "//#check:vitest": {
@@ -49,6 +44,11 @@
         },
         "check:eslint": {
             "dependsOn": ["^check:eslint"],
+            "inputs": [
+                "$TURBO_DEFAULT$",
+                "$TURBO_ROOT$/eslint.config.mjs",
+                "$TURBO_ROOT$/tooling/eslint-rules/src/*.mjs"
+            ],
             "outputLogs": "new-only"
         },
         "check:prettier": {
@@ -76,21 +76,18 @@
             "outputLogs": "new-only"
         },
         "fix:eslint": {
+            "cache": false,
             "dependsOn": ["^fix:eslint"],
             "outputLogs": "new-only"
         },
         "fix:prettier": {
+            "cache": false,
             "dependsOn": ["^fix:prettier"],
             "outputLogs": "new-only"
         },
         "gen": {
             "dependsOn": ["^gen"],
-            "inputs": [
-                "$TURBO_DEFAULT$",
-                "!**/*.test.*",
-                "!**/__snapshots__/**",
-                "!**/__screenshots__/**"
-            ],
+            "inputs": ["$TURBO_DEFAULT$", "!**/*.test.*", "!**/__snapshots__/**"],
             "outputLogs": "new-only"
         }
     }
