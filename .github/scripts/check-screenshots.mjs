@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
 const FOLDER = /^(after|before|diff)(\/[a-z0-9-]+){0,2}$/
-const IMAGE = /^(after|before|diff)\/[a-z0-9-]+\/[a-z0-9-]+\/(focus-[a-z0-9-]+-)?(dark|light)\.png$/
+const IMAGE = /^(after|before|diff)\/[a-z0-9-]+\/[a-z0-9-]+\/([a-z0-9-]+-)?(dark|light)\.png$/
 const PNG_SIGNATURE = Buffer.from('89504e470d0a1a0a', 'hex')
 const MAX_BYTES = 10_000_000
 
