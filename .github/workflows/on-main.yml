@@ -10,22 +10,29 @@ on:
 
 permissions: {}
 
+# Checks save caches for pull requests, but never read one, so that a poisoned cache
+# can't reach a release.
+cache-mode: none
+
 jobs:
     static-checks:
         name: Static checks
         uses: ./.github/workflows/_static-checks.yml
+        cache-mode: write-only
         permissions:
             contents: read
 
     test:
         name: Test
         uses: ./.github/workflows/_test.yml
+        cache-mode: write-only
         permissions:
             contents: read
 
     build:
         name: Build
         uses: ./.github/workflows/_build.yml
+        cache-mode: write-only
         permissions:
             contents: read
         with:
@@ -34,6 +41,7 @@ jobs:
     visual-regression:
         name: Visual regression
         uses: ./.github/workflows/_visual-regression.yml
+        cache-mode: write-only
         permissions:
             contents: read
 
