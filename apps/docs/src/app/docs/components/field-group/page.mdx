@@ -1,5 +1,8 @@
+import FieldGroupComboBoxMenu from '@ui-kit.ai/components/field-group/examples/combo-box-menu'
 import FieldGroupDefault from '@ui-kit.ai/components/field-group/examples/default'
-import FieldGroupSelectTextField from '@ui-kit.ai/components/field-group/examples/select-text-field'
+import FieldGroupSearchFieldLoader from '@ui-kit.ai/components/field-group/examples/search-field-loader'
+import FieldGroupSelectSearchField from '@ui-kit.ai/components/field-group/examples/select-search-field'
+import FieldGroupSelectTextFieldButton from '@ui-kit.ai/components/field-group/examples/select-text-field-button'
 import FieldGroupTextFieldKbd from '@ui-kit.ai/components/field-group/examples/text-field-kbd'
 
 import { getComponentMetadata } from '../../../../lib/pages'
@@ -11,6 +14,7 @@ export const generateMetadata = () => getComponentMetadata('field-group')
 <ComponentPreview
     className='mb-8'
     name='field-group/default'
+    width='sm'
 >
     <FieldGroupDefault />
 </ComponentPreview>
@@ -22,28 +26,48 @@ Use a `FieldGroup` in one of two ways:
 - **Inside a field**, like a `TextField`, to join its input and buttons under a single focus ring.
 - **Around several fields**, to join them into one row while each keeps its own focus ring.
 
+Either way, a `FieldGroup` is a single row, one line tall.
+
 ### Dos and don'ts
 
 <Guidelines>
     <Dont>
         Wrap one field in a `FieldGroup`: its ring would surround the input, not its buttons.
     </Dont>
-    <Do>Set `isBorderless` on the fields in a `FieldGroup`, as the group draws the border.</Do>
     <Do>Give each joined field its own `aria-label`, unless it already has a visible `Label`.</Do>
+    <Dont>Put a `TextArea` in a `FieldGroup`, or stack its items in a column.</Dont>
 </Guidelines>
 
 ## Examples
 
-### Select + TextField
+### Select + SearchField
 
-<ComponentPreview name='field-group/select-text-field'>
-    <FieldGroupSelectTextField />
+<ComponentPreview name='field-group/select-search-field' width='sm'>
+    <FieldGroupSelectSearchField />
+</ComponentPreview>
+
+### ComboBox + Menu
+
+<ComponentPreview name='field-group/combo-box-menu' width='sm'>
+    <FieldGroupComboBoxMenu />
 </ComponentPreview>
 
 ### SearchField + Kbd
 
-<ComponentPreview name='field-group/text-field-kbd'>
+<ComponentPreview name='field-group/text-field-kbd' width='sm'>
     <FieldGroupTextFieldKbd />
+</ComponentPreview>
+
+### Select + TextField + Button
+
+<ComponentPreview name='field-group/select-text-field-button' width='sm'>
+    <FieldGroupSelectTextFieldButton />
+</ComponentPreview>
+
+### SearchField + Loader
+
+<ComponentPreview name='field-group/search-field-loader' width='sm'>
+    <FieldGroupSearchFieldLoader />
 </ComponentPreview>
 
 ## Props

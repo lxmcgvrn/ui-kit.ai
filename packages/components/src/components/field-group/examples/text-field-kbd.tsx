@@ -7,7 +7,6 @@ export default function FieldGroupTextFieldKbd() {
             <FieldGroup>
                 <Input
                     icon={<IconSearch />}
-                    isBorderless
                     placeholder='Search...'
                 />
                 <Kbd className='mr-1.5'>/</Kbd>
