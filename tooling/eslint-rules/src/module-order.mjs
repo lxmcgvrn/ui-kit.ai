@@ -3,23 +3,25 @@ import path from 'node:path'
 /** @import { TSESLint, TSESTree } from '@typescript-eslint/utils' */
 
 /**
- * A top-level declaration, with its comments and its `displayName`. If it opens
- * a section, its title is that of the divider above it.
+ * A top-level declaration, with its comments and the statements below it that
+ * declare nothing else, such as its `displayName`. If it opens a section, its
+ * title is that of the divider above it.
  * @typedef {object} Block
+ * @property {TSESTree.Identifier} id
  * @property {boolean} isExported
  * @property {boolean} isType
- * @property {string} name
- * @property {TSESTree.Node} node
  * @property {TSESTree.Range} range From its divider, if it has one.
+ * @property {TSESLint.Scope.Reference[]} references Where it's used.
  * @property {number} start Where it starts below its divider.
  * @property {string} [title]
+ * @property {Use[]} uses What it uses, in order.
  */
 
 /**
- * The blocks that a block uses, by where they go around it.
- * @typedef {object} Uses
- * @property {Block[]} above
- * @property {Block[]} below
+ * A block that another one uses.
+ * @typedef {object} Use
+ * @property {Block} block
+ * @property {boolean} isAbove Whether it has to be above the one that uses it.
  */
 
 /**
@@ -29,16 +31,25 @@ import path from 'node:path'
  * be declared, such as its props, and below it, the rest. If it exports several
  * components, a divider opens the section of each export, and the code that they
  * share goes in a section at the end.
- * @type {TSESLint.RuleModule<'divider' | 'order'>}
+ * @type {TSESLint.RuleModule<'divider' | 'leftover' | 'noDivider' | 'order'>}
  */
 export const moduleOrder = {
     create: ({ filename, report, sourceCode }) => ({
         Program() {
             const blocks = readBlocks(sourceCode)
-            const sorted = sortBlocks(blocks, sourceCode, path.parse(filename).name)
+            for (const comment of sourceCode.getAllComments().filter(isDivider)) {
+                if (blocks.some(({ range }) => contains(range, comment))) continue
+                report({
+                    fix: (fixer) => fixer.remove(comment),
+                    loc: comment.loc,
+                    messageId: 'leftover',
+                })
+            }
+
+            const sorted = sortBlocks(blocks, path.parse(filename).name)
             const written = sorted.map(({ range, start, title }) => {
                 const text = sourceCode.text.slice(start, range[1])
-                return title == null ? text : `${formatDivider(title)}\n\n${text}`
+                return title === undefined ? text : `${formatDivider(title)}\n\n${text}`
             })
             const index = blocks.findIndex(
                 ({ range }, i) => sourceCode.text.slice(...range) !== written[i]
@@ -46,15 +57,19 @@ export const moduleOrder = {
             const misplaced = sorted[index]
             if (!misplaced) return
 
+            const { id, title } = misplaced
+            const previous = sorted[index - 1]
+            const dividerMessage = title === undefined ? 'noDivider' : 'divider'
             report({
                 data: {
-                    name: misplaced.name,
-                    place: index === 0 ? 'to the top' : `below \`${sorted[index - 1]?.name}\``,
+                    name: id.name,
+                    place: previous ? `below \`${previous.id.name}\`` : 'to the top',
+                    title,
                 },
                 fix: (fixer) =>
                     blocks.map(({ range }, i) => fixer.replaceTextRange(range, written[i] ?? '')),
-                messageId: misplaced === blocks[index] ? 'divider' : 'order',
-                node: misplaced.node,
+                loc: id.loc,
+                messageId: misplaced === blocks[index] ? dividerMessage : 'order',
             })
         },
     }),
@@ -63,8 +78,11 @@ export const moduleOrder = {
         fixable: 'code',
         messages: {
             divider:
-                'Fix the divider above `{{name}}` with `--fix`. In a module that exports several components, one opens the section of each export, and names it, and one opens the code they share.',
-            order: 'Move `{{name}}` {{place}}, so that the module reads from its root down.',
+                'Put a `{{title}}` divider above `{{name}}`, or run `eslint --fix`. A module that exports several components has one above each export, and a `Shared` one above the code they share.',
+            leftover: 'Remove this divider, or run `eslint --fix`. Its section has no code.',
+            noDivider:
+                'Remove the divider above `{{name}}`, or run `eslint --fix`. Only a module that exports several components has dividers: one above each export, and one above the code they share.',
+            order: 'Move `{{name}}` {{place}}, or run `eslint --fix`. The export named like the file comes first, and each export goes below its props and above the code it uses.',
         },
         schema: [],
         type: 'layout',
@@ -75,71 +93,119 @@ export const moduleOrder = {
 function readBlocks(sourceCode) {
     /** @type {Block[]} */
     const blocks = []
+    let end = 0
 
     for (const statement of sourceCode.ast.body) {
-        if (isImportOrDirective(statement)) continue
+        const comments = sourceCode
+            .getCommentsBefore(statement)
+            .filter(({ range }) => range[0] >= end)
+        end = findEnd(statement, sourceCode)
+        if (statement.type === 'ImportDeclaration') continue
 
+        const isExported = 'declaration' in statement
+        const node = (isExported ? statement.declaration : null) ?? statement
+        const variables = sourceCode.getDeclaredVariables(node)
+        const id = variables[0]?.identifiers[0]
         const previous = blocks.at(-1)
-        const text = sourceCode.getText(statement)
-        if (previous && text.startsWith(`${previous.name}.displayName =`)) {
-            previous.range = [previous.range[0], statement.range[1]]
-            continue
+        if (id && id !== previous?.id) {
+            const dividerIndex = comments.findLastIndex(isDivider)
+            const start = (comments[dividerIndex + 1] ?? statement).range[0]
+            blocks.push({
+                id,
+                isExported,
+                isType: variables.every(
+                    ({ defs }) => !defs.some((def) => def.isVariableDefinition)
+                ),
+                range: [comments[dividerIndex]?.range[0] ?? start, end],
+                references: variables.flatMap(({ references }) => references),
+                start,
+                uses: [],
+            })
+        } else if (previous) {
+            previous.range[1] = end
         }
-
-        const isExported = statement.type === 'ExportNamedDeclaration'
-        const node = isExported ? (statement.declaration ?? statement) : statement
-        const comments = sourceCode.getCommentsBefore(statement)
-        const dividerIndex = comments.findLastIndex(isDivider)
-        const first = comments[dividerIndex + 1] ?? statement
-        blocks.push({
-            isExported,
-            isType:
-                node.type === 'TSInterfaceDeclaration' || node.type === 'TSTypeAliasDeclaration',
-            name: sourceCode.getDeclaredVariables(node)[0]?.name ?? text,
-            node,
-            range: [(comments[dividerIndex] ?? first).range[0], statement.range[1]],
-            start: first.range[0],
-        })
     }
 
+    for (const block of blocks) block.uses = readUses(block, blocks)
     return blocks
 }
 
-/** @type {(statement: TSESTree.ProgramStatement) => boolean} */
-const isImportOrDirective = (statement) =>
-    statement.type === 'ImportDeclaration' ||
-    (statement.type === 'ExpressionStatement' && statement.directive != null)
+/**
+ * Where a statement ends, with the comments on its last line.
+ * @type {(statement: TSESTree.Node, sourceCode: TSESLint.SourceCode) => number}
+ */
+function findEnd(statement, sourceCode) {
+    const comment = sourceCode
+        .getCommentsAfter(statement)
+        .findLast(({ loc }) => loc.start.line === statement.loc.end.line)
+    return (comment ?? statement).range[1]
+}
 
 /** @type {(comment: TSESTree.Comment) => boolean} */
-const isDivider = ({ type, value }) => type === 'Block' && /^ ?-{3}/.test(value)
+const isDivider = ({ type, value }) => type === 'Block' && /^ ?-{3,} *(\n|$)/.test(value)
 
-/** @type {(blocks: Block[], sourceCode: TSESLint.SourceCode, fileName: string) => Block[]} */
-function sortBlocks(blocks, sourceCode, fileName) {
-    const values = blocks.filter(({ isExported, isType }) => isExported && !isType)
-    const root = values.find(({ name }) => name.toLowerCase() === fileName.replaceAll('-', ''))
-    const exports = root ? [root, ...values.filter((value) => value !== root)] : values
-    const hasSections = values.filter(({ name }) => /^[A-Z]/.test(name)).length > 1
+/** @type {(user: Block, blocks: Block[]) => Use[]} */
+const readUses = (user, blocks) =>
+    blocks
+        .filter((block) => block !== user)
+        .flatMap((block) => block.references.map((reference) => ({ block, reference })))
+        .filter(({ reference }) => contains(user.range, reference.identifier))
+        .sort((a, b) => a.reference.identifier.range[0] - b.reference.identifier.range[0])
+        .map(({ block, reference }) => ({
+            block,
+            isAbove: !user.isType && isNeededToDeclare(reference),
+        }))
 
-    const uses = new Map(blocks.map((block) => [block, readUses(block, blocks, sourceCode)]))
-    const users = readUsers(exports, uses)
-    /** @type {Set<Block>} */
-    const sorted = new Set()
+/** @type {(range: TSESTree.Range, node: TSESTree.Node | TSESTree.Comment) => boolean} */
+const contains = ([start, end], { range }) => start <= range[0] && range[1] <= end
 
-    for (const value of exports) {
-        addSection(value.name, [value], (block) => {
-            const [user, anotherUser] = users.get(block) ?? []
-            return !hasSections || (user === value && !anotherUser)
-        })
+/**
+ * Whether a reference is a type in a signature, or runs as the module loads. A
+ * function that's part of a call, such as a callback, may run then too.
+ * @type {(reference: TSESLint.Scope.Reference) => boolean}
+ */
+function isNeededToDeclare({ identifier, isTypeReference }) {
+    for (let node = identifier.parent; node.parent; node = node.parent) {
+        if (!('params' in node && 'body' in node && node.body)) continue
+        const isNeeded = isTypeReference ? !contains(node.body.range, identifier) : isInCall(node)
+        if (!isNeeded) return false
     }
-    addSection('Shared', [...users.keys(), ...blocks], () => true)
+    return true
+}
 
-    return [...sorted]
+/**
+ * Whether a node is what a call calls, or one of its arguments.
+ * @type {(node: TSESTree.Node) => boolean}
+ */
+const isInCall = ({ parent }) => parent != null && 'callee' in parent
 
-    /** @type {(title: string, roots: Block[], belongs: (block: Block) => boolean) => void} */
-    function addSection(title, roots, belongs) {
-        const { size } = sorted
+/** @type {(blocks: Block[], fileName: string) => Block[]} */
+function sortBlocks(blocks, fileName) {
+    const values = blocks.filter(({ isExported, isType }) => isExported && !isType)
+    const root = values.filter(({ id }) => id.name.toLowerCase() === fileName.replaceAll('-', ''))
+    // An export goes below the others that it needs as the module loads.
+    const needed = [...root, ...values].flatMap((value) => [
+        ...values.filter((other) => needs(value, other)),
+        value,
+    ])
+    const exports = [...new Set(needed)]
+    const hasSections = values.filter(({ id }) => /^[A-Z]/.test(id.name)).length > 1
+    const users = readUsers(exports)
+    /** @type {Set<Block>} */
+    const seen = new Set()
+    /** @type {Block[]} */
+    const sorted = []
+
+    for (const value of exports) addSection(value.id.name, [value], value)
+    addSection('Shared', [...users.keys(), ...blocks])
+
+    return sorted
+
+    /** @type {(title: string, roots: Block[], owner?: Block) => void} */
+    function addSection(title, roots, owner) {
+        const { length } = sorted
         roots.forEach(addWithRest)
-        const opener = [...sorted][size]
+        const opener = sorted[length]
         if (opener && hasSections) opener.title = title
 
         /** @type {(block: Block) => void} */
@@ -152,81 +218,47 @@ function sortBlocks(blocks, sourceCode, fileName) {
          * @type {(block: Block) => Block[]}
          */
         function add(block) {
-            if (sorted.has(block)) return []
-            const { above = [], below = [] } = uses.get(block) ?? {}
+            if (seen.has(block)) return []
+            seen.add(block)
+            const above = block.uses.filter(({ isAbove }) => isAbove).map((use) => use.block)
+            const below = block.uses.filter(({ isAbove }) => !isAbove).map((use) => use.block)
             // Code that runs as the module loads can't wait for its own section.
             const rest = above.filter((used) => !used.isType || belongs(used)).flatMap(add)
-            sorted.add(block)
+            sorted.push(block)
             return [...rest, ...below.filter(belongs)]
+        }
+
+        /** @type {(block: Block) => boolean} */
+        function belongs(block) {
+            const [user, anotherUser] = users.get(block) ?? []
+            return owner === (hasSections && anotherUser ? undefined : user)
         }
     }
 }
 
-/**
- * The blocks that a block uses, in the order it names them.
- * @type {(user: Block, blocks: Block[], sourceCode: TSESLint.SourceCode) => Uses}
- */
-function readUses(user, blocks, sourceCode) {
-    const uses = blocks
-        .filter((block) => block !== user)
-        .flatMap((block) =>
-            sourceCode
-                .getDeclaredVariables(block.node)
-                .flatMap(({ references }) => references)
-                .filter(({ identifier }) => contains(user.range, identifier))
-                .map((reference) => ({
-                    block,
-                    isAbove: !user.isType && isNeededToDeclare(reference),
-                    position: reference.identifier.range[0],
-                }))
-        )
-        .sort((a, b) => a.position - b.position)
-
-    return {
-        above: uses.filter(({ isAbove }) => isAbove).map(({ block }) => block),
-        // Other exports have a place of their own.
-        below: uses
-            .filter(({ block, isAbove }) => !isAbove && (block.isType || !block.isExported))
-            .map(({ block }) => block),
-    }
-}
-
-/** @type {(range: TSESTree.Range, node: TSESTree.Node) => boolean} */
-const contains = ([start, end], { range }) => start <= range[0] && range[1] <= end
+/** @type {(user: Block, used: Block) => boolean} */
+const needs = ({ uses }, used) => uses.some(({ block, isAbove }) => isAbove && block === used)
 
 /**
- * Whether a reference is a type in a signature, or runs as the module loads.
- * @type {(reference: TSESLint.Scope.Reference) => boolean}
+ * The exports that use each block, directly or through other code. What only one
+ * export needs to be declared, such as its props, is only that export's.
+ * @type {(exports: Block[]) => Map<Block, Set<Block>>}
  */
-function isNeededToDeclare({ identifier, isTypeReference }) {
-    for (let node = identifier.parent; node.parent; node = node.parent) {
-        if (!('params' in node && 'body' in node && node.body)) continue
-        if (!isTypeReference || contains(node.body.range, identifier)) return false
-    }
-    return true
-}
-
-/**
- * The exports that use each block, directly or through other code. A type in the
- * signature of one export, such as its props, is only that export's.
- * @type {(exports: Block[], uses: Map<Block, Uses>) => Map<Block, Set<Block>>}
- */
-function readUsers(exports, uses) {
+function readUsers(exports) {
     /** @type {Map<Block, Set<Block>>} */
     const users = new Map()
     for (const value of exports) follow(value, value)
     return users
 
-    /** @type {(block: Block, value: Block) => void} */
-    function follow(block, value) {
-        const { above = [], below = [] } = uses.get(block) ?? {}
-        for (const used of [...above, ...below]) {
-            const owners = exports.filter((owner) => uses.get(owner)?.above.includes(used) === true)
+    /** @type {(user: Block, value: Block) => void} */
+    function follow({ uses }, value) {
+        for (const { block } of uses) {
+            const owners = exports.filter((owner) => needs(owner, block))
             const isElsewhere = owners.length === 1 && owners[0] !== value
-            const usedBy = users.get(used) ?? new Set()
-            if (exports.includes(used) || isElsewhere || usedBy.has(value)) continue
-            users.set(used, usedBy.add(value))
-            follow(used, value)
+            const usedBy = users.get(block) ?? new Set()
+            if (exports.includes(block) || isElsewhere || usedBy.has(value)) continue
+            users.set(block, usedBy.add(value))
+            follow(block, value)
         }
     }
 }

@@ -18,7 +18,7 @@
         "fix:prettier": "prettier . --write"
     },
     "devDependencies": {
-        "@typescript-eslint/utils": "8.76.0",
+        "@typescript-eslint/utils": "8.75.0",
         "eslint": "10.17.0",
         "typescript": "catalog:",
         "typescript-eslint": "8.75.0",
