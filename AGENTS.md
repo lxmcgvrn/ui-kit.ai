@@ -103,8 +103,9 @@ open tooltip or popover and where it sits. Put these tests in
 or a composition with `renderCard` from `src/test/screenshot.tsx`, bring about
 the state with the keyboard or pointer as a person would, and name the
 screenshot `<component>/<example>/<state>-<element>-<scheme>`, like
-`tooltip/default/open-tooltip-dark`. Only `check:visual` runs these files, so
-keep behavior tests out of them.
+`tooltip/default/open-tooltip-dark`. For a composition, use a short name of its
+own in place of `<example>`, and delete its screenshots with the test. Only
+`check:visual` runs these files, so keep behavior tests out of them.
 
 ## Pull requests
 
