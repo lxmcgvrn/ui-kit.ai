@@ -7,7 +7,9 @@ import { readdirSync, readFileSync } from 'node:fs'
 
 const { HEAD_SHA, PR = '', RESULT, RUN_ID, RUN_URL } = process.env
 const LABEL = 'visual-regression:accept'
-const SECTION = /<!-- visual-regression:start -->[^]*?<!-- visual-regression:end -->/
+const START = '<!-- visual-regression:start -->'
+const END = '<!-- visual-regression:end -->'
+const SECTION = new RegExp(`${START}[^]*?${END}`)
 // `gh` attaches at most 50 files per command, and a row has up to three.
 const MAX_ROWS = 16
 
@@ -35,6 +37,7 @@ if (changed.length > 0) {
     const hash = createHash('sha256')
     for (const image of images) hash.update(image).update(readFileSync(image))
     const fingerprint = hash.digest('hex')
+    const marker = `<!-- run ${RUN_ID}, images ${fingerprint} -->`
     const rows = changed.slice(0, MAX_ROWS).map((name) => {
         const cells = ['before', 'after', 'diff']
             .map((folder) => `${folder}/${name}`)
@@ -43,13 +46,23 @@ if (changed.length > 0) {
     })
     // _visual-accept.yml reads the run from the second line, then replaces it.
     text = `Changed screenshots: ${changed.length} ([all images](${RUN_URL})).
-Add the \`${LABEL}\` label to accept them. <!-- run ${RUN_ID}, images ${fingerprint} -->
+Add the \`${LABEL}\` label to accept them. ${marker}
 
 | Example | Before | After | Diff |
 | --- | --- | --- | --- |
 ${rows.join('\n')}`
     // An image that failed to upload keeps its local path.
-    isShown = section.includes(fingerprint) && !section.includes('](./')
+    const isUploaded = section.includes(fingerprint) && !section.includes('](./')
+    isShown = isUploaded && section.includes(marker)
+    // The same images from a newer run: name it, as each run's upload expires, and
+    // keep the images already attached.
+    if (isUploaded && !isShown) {
+        text = section
+            .slice(START.length, -END.length)
+            .trim()
+            .replace(/<!-- run \d+, images \w+ -->/, marker)
+            .replace(/\[all images\]\([^)]*\)/, `[all images](${RUN_URL})`)
+    }
 } else if (RESULT === 'success') {
     text = 'The screenshots match the committed baselines.'
     isShown ||= !section || section.includes(text)
@@ -65,7 +78,7 @@ if (!isShown) {
 if (labels.some(({ name }) => name === LABEL)) edits.push('--remove-label', LABEL)
 
 if (edits.length > 0) {
-    const result = `<!-- visual-regression:start -->\n${text}\n<!-- visual-regression:end -->`
+    const result = `${START}\n${text}\n${END}`
     const newBody = section
         ? body.replace(section, () => result)
         : `${body.trimEnd()}\n\n## Screenshots\n\n${result}`

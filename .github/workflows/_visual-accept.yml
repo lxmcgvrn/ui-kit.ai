@@ -72,11 +72,14 @@ jobs:
                   fi
                   baselines=packages/components/__screenshots__
                   cp -R "$RUNNER_TEMP/screenshots/after/." "$baselines"
-                  # Delete those of renamed and removed examples.
-                  for folder in "$baselines"/*/*; do
-                      example=${folder#"$baselines/"}
+                  # Delete those of renamed and removed examples. Visual tests' own
+                  # screenshots, of states and compositions, are theirs to remove.
+                  shopt -s nullglob
+                  for image in "$baselines"/*/*/{dark,light}.png; do
+                      example=${image#"$baselines/"}
+                      example=${example%/*}
                       source=packages/components/src/components/${example%/*}/examples/${example#*/}.tsx
-                      if [ ! -f "$source" ]; then rm -r "$folder"; fi
+                      if [ ! -f "$source" ]; then rm "$image"; fi
                   done
                   git config user.name 'github-actions[bot]'
                   git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
