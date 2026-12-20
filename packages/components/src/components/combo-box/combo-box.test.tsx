@@ -1,0 +1,129 @@
+import { expect, test, vi } from 'vitest'
+import { render } from 'vitest-browser-react'
+import { userEvent } from 'vitest/browser'
+
+import { Button } from '../button/button'
+import { Label } from '../label/label'
+import {
+    ComboBox,
+    ComboBoxButton,
+    ComboBoxClearButton,
+    ComboBoxFieldGroup,
+    ComboBoxInput,
+} from './combo-box'
+
+const items = [
+    { icon: <svg data-testid='apple-icon' />, id: 'apple', textValue: 'Apple' },
+    { id: 'pear', textValue: 'Pear' },
+]
+
+const children = (
+    <>
+        <Label>Fruit</Label>
+        <ComboBoxFieldGroup>
+            <ComboBoxInput />
+            <ComboBoxClearButton />
+            <ComboBoxButton />
+        </ComboBoxFieldGroup>
+    </>
+)
+
+test('opens its list when its input is clicked', async () => {
+    const screen = await render(<ComboBox items={items}>{children}</ComboBox>)
+
+    await userEvent.click(screen.getByRole('combobox'))
+
+    await expect.element(screen.getByRole('option', { name: 'Pear' })).toBeVisible()
+})
+
+test('lists the options that match what is typed, and selects one', async () => {
+    const onChange = vi.fn()
+    const screen = await render(
+        <ComboBox
+            items={items}
+            onChange={onChange}
+        >
+            {children}
+        </ComboBox>
+    )
+
+    await userEvent.type(screen.getByRole('combobox'), 'pe')
+    await expect.element(screen.getByRole('option', { name: 'Apple' })).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('option', { name: 'Pear' }))
+
+    await expect.element(screen.getByRole('combobox')).toHaveValue('Pear')
+    expect(onChange).toHaveBeenCalledExactlyOnceWith('pear')
+})
+
+test('shows a new `value`', async () => {
+    const screen = await render(
+        <ComboBox
+            items={items}
+            value='apple'
+        >
+            {children}
+        </ComboBox>
+    )
+
+    await screen.rerender(
+        <ComboBox
+            items={items}
+            value='pear'
+        >
+            {children}
+        </ComboBox>
+    )
+
+    await expect.element(screen.getByRole('combobox')).toHaveValue('Pear')
+})
+
+test('goes back to its `defaultValue` when its form is reset', async () => {
+    const screen = await render(
+        <form>
+            <ComboBox
+                defaultValue='apple'
+                items={items}
+            >
+                {children}
+            </ComboBox>
+            <Button type='reset'>Reset</Button>
+        </form>
+    )
+
+    await userEvent.click(screen.getByRole('button', { name: 'Clear' }))
+    await expect.element(screen.getByRole('combobox')).toHaveValue('')
+    await userEvent.click(screen.getByRole('button', { name: 'Reset' }))
+
+    await expect.element(screen.getByRole('combobox')).toHaveValue('Apple')
+})
+
+test("shows the selected option's icon", async () => {
+    const screen = await render(
+        <ComboBox
+            defaultValue='apple'
+            items={items}
+        >
+            {children}
+        </ComboBox>
+    )
+
+    await expect.element(screen.getByTestId('apple-icon')).toBeInTheDocument()
+})
+
+test('clears its value', async () => {
+    const onChange = vi.fn()
+    const screen = await render(
+        <ComboBox
+            defaultValue='apple'
+            items={items}
+            onChange={onChange}
+        >
+            {children}
+        </ComboBox>
+    )
+
+    await userEvent.click(screen.getByRole('button', { name: 'Clear' }))
+
+    await expect.element(screen.getByRole('combobox')).toHaveValue('')
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(null)
+})
