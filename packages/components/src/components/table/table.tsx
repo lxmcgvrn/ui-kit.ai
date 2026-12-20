@@ -31,103 +31,41 @@ import { tv, twMerge } from 'tailwind-variants'
 import { CheckboxButton, CheckboxField } from '../checkbox-field/checkbox-field'
 import { Skeleton } from '../skeleton/skeleton'
 
-const getRandomNumber = (min: number = 0, max: number = 100): number => {
-    return Math.floor(min + Math.random() * (max - min + 1))
+/* -----------------------------------------------------------------------------
+ * Table
+ * ---------------------------------------------------------------------------*/
+
+export interface TableProps extends AriaTableProps {
+    /**
+     * Whether to remove the padding before the first column and after the last, to line the table up with the content around it.
+     */
+    isCompact?: boolean
 }
 
-const columnWrapperStyles = tv({
-    base: [
-        'group/column',
-        'border-default border-b',
-        '[&:focus-within]:z-20 [&:hover]:z-20',
-        'text-lo-contrast hover:text-hi-contrast',
-        'align-bottom',
-        'cursor-default hover:cursor-pointer',
-    ],
-})
+/**
+ * {@linkcode Table} shows data in rows and columns, which a user can select and navigate with arrow keys.
+ *
+ * @see https://react-aria.adobe.com/Table
+ */
+export function Table({ className, isCompact, ...props }: TableProps) {
+    return (
+        <AriaTable
+            {...props}
+            className={(rp) =>
+                twMerge(
+                    'group/table w-full border-separate border-spacing-0 focus:outline-0',
+                    typeof className === 'function' ? className(rp) : className
+                )
+            }
+            data-compact={isCompact === true || undefined}
+        />
+    )
+}
+Table.displayName = 'Table'
 
-const columnStyles = tv({
-    base: [
-        'text-sm',
-        'text-start',
-        'px-4 py-2',
-        'group-data-compact/table:group-first/column:pl-0',
-        'group-data-compact/table:group-last/column:pr-0',
-        'font-semibold',
-        'flex flex-1 items-center gap-1',
-        '-outline-offset-2',
-    ],
-    variants: {
-        alignment: {
-            center: 'justify-center',
-            end: 'justify-end',
-            start: 'justify-start',
-        },
-    },
-})
-
-const cellStyles = tv({
-    base: [
-        'text-sm',
-        'px-4 py-2',
-        'transition-colors',
-        '-outline-offset-2',
-        'group-data-compact/table:first:pl-0 group-data-compact/table:last:pr-0',
-        // border styles
-        'border-default border-b group-last/row:border-b-0',
-    ],
-    defaultVariants: {
-        alignment: 'start',
-    },
-    variants: {
-        alignment: {
-            center: 'text-center',
-            end: 'text-end',
-            start: 'text-start',
-        },
-    },
-})
-
-const rowStyles = tv({
-    base: [
-        'group/row',
-        'w-full',
-        'relative -outline-offset-2',
-        'text-hi-contrast disabled:text-placeholder',
-        'transition-colors',
-        // hover styles
-        'hover:bg-tint hover:select-none',
-        'hover:cursor-pointer hover:disabled:cursor-not-allowed',
-        // pressed styles
-        'pressed:bg-tint',
-        // selected styles
-        'selected:select-none',
-        'selected:bg-tint',
-    ],
-})
-
-const cellSkeletonStyles = tv({
-    base: 'max-w-[50%]',
-    defaultVariants: {
-        alignment: 'start',
-    },
-    variants: {
-        alignment: {
-            center: 'mx-auto',
-            end: 'ml-auto',
-            start: '',
-        },
-    },
-})
-
-// const resizerStyles = tv({
-//     base: [
-//         `bg-mid-contrast resizing:w-[2px] resizing:bg-primary-hover resizing:pl-[7px]
-//     forced-colors:resizing:bg-[Highlight] box-content h-5 w-px translate-x-[8px] cursor-col-resize
-//     rounded bg-clip-content px-[8px] py-1 -outline-offset-2 forced-colors:bg-[ButtonBorder]`,
-//     ],
-//     extend: focusRing,
-// })
+/* -----------------------------------------------------------------------------
+ * Cell
+ * ---------------------------------------------------------------------------*/
 
 export interface CellProps extends RACCellProps {
     /**
@@ -170,6 +108,50 @@ export function Cell({ alignment, children, className, showSkeleton, ...props }:
     )
 }
 Cell.displayName = 'Cell'
+
+const cellStyles = tv({
+    base: [
+        'text-sm',
+        'px-4 py-2',
+        'transition-colors',
+        '-outline-offset-2',
+        'group-data-compact/table:first:pl-0 group-data-compact/table:last:pr-0',
+        // border styles
+        'border-default border-b group-last/row:border-b-0',
+    ],
+    defaultVariants: {
+        alignment: 'start',
+    },
+    variants: {
+        alignment: {
+            center: 'text-center',
+            end: 'text-end',
+            start: 'text-start',
+        },
+    },
+})
+
+const cellSkeletonStyles = tv({
+    base: 'max-w-[50%]',
+    defaultVariants: {
+        alignment: 'start',
+    },
+    variants: {
+        alignment: {
+            center: 'mx-auto',
+            end: 'ml-auto',
+            start: '',
+        },
+    },
+})
+
+const getRandomNumber = (min: number = 0, max: number = 100): number => {
+    return Math.floor(min + Math.random() * (max - min + 1))
+}
+
+/* -----------------------------------------------------------------------------
+ * Column
+ * ---------------------------------------------------------------------------*/
 
 export interface ColumnProps extends AriaColumnProps {
     /**
@@ -221,6 +203,37 @@ export function Column({ alignment, children, className, textValue, ...props }: 
 }
 Column.displayName = 'Column'
 
+const columnWrapperStyles = tv({
+    base: [
+        'group/column',
+        'border-default border-b',
+        '[&:focus-within]:z-20 [&:hover]:z-20',
+        'text-lo-contrast hover:text-hi-contrast',
+        'align-bottom',
+        'cursor-default hover:cursor-pointer',
+    ],
+})
+
+const columnStyles = tv({
+    base: [
+        'text-sm',
+        'text-start',
+        'px-4 py-2',
+        'group-data-compact/table:group-first/column:pl-0',
+        'group-data-compact/table:group-last/column:pr-0',
+        'font-semibold',
+        'flex flex-1 items-center gap-1',
+        '-outline-offset-2',
+    ],
+    variants: {
+        alignment: {
+            center: 'justify-center',
+            end: 'justify-end',
+            start: 'justify-start',
+        },
+    },
+})
+
 function ColumnSortControl({ sortDirection }: { sortDirection: SortDirection | undefined }) {
     return (
         <span
@@ -238,6 +251,10 @@ function ColumnSortControl({ sortDirection }: { sortDirection: SortDirection | u
     )
 }
 ColumnSortControl.displayName = 'ColumnSortControl'
+
+/* -----------------------------------------------------------------------------
+ * ResizableTableContainer
+ * ---------------------------------------------------------------------------*/
 
 export interface ResizableTableContainerProps extends RACResizableTableContainerProps {}
 
@@ -258,6 +275,10 @@ export function ResizableTableContainer(props: ResizableTableContainerProps) {
     )
 }
 ResizableTableContainer.displayName = 'ResizableTableContainer'
+
+/* -----------------------------------------------------------------------------
+ * Row
+ * ---------------------------------------------------------------------------*/
 
 export interface RowProps<TColumn extends object> extends AriaRowProps<TColumn> {}
 
@@ -306,33 +327,27 @@ export function Row<TColumn extends object>({
 }
 Row.displayName = 'Row'
 
-export interface TableProps extends AriaTableProps {
-    /**
-     * Whether to remove the padding before the first column and after the last, to line the table up with the content around it.
-     */
-    isCompact?: boolean
-}
+const rowStyles = tv({
+    base: [
+        'group/row',
+        'w-full',
+        'relative -outline-offset-2',
+        'text-hi-contrast disabled:text-placeholder',
+        'transition-colors',
+        // hover styles
+        'hover:bg-tint hover:select-none',
+        'hover:cursor-pointer hover:disabled:cursor-not-allowed',
+        // pressed styles
+        'pressed:bg-tint',
+        // selected styles
+        'selected:select-none',
+        'selected:bg-tint',
+    ],
+})
 
-/**
- * {@linkcode Table} shows data in rows and columns, which a user can select and navigate with arrow keys.
- *
- * @see https://react-aria.adobe.com/Table
- */
-export function Table({ className, isCompact, ...props }: TableProps) {
-    return (
-        <AriaTable
-            {...props}
-            className={(rp) =>
-                twMerge(
-                    'group/table w-full border-separate border-spacing-0 focus:outline-0',
-                    typeof className === 'function' ? className(rp) : className
-                )
-            }
-            data-compact={isCompact === true || undefined}
-        />
-    )
-}
-Table.displayName = 'Table'
+/* -----------------------------------------------------------------------------
+ * TableBody
+ * ---------------------------------------------------------------------------*/
 
 export interface TableBodyProps<T extends object> extends AriaTableBodyProps<T> {}
 
@@ -343,6 +358,10 @@ export function TableBody<T extends object>(props: TableBodyProps<T>) {
     return <RACTableBody<T> {...props} />
 }
 TableBody.displayName = 'TableBody'
+
+/* -----------------------------------------------------------------------------
+ * TableHeader
+ * ---------------------------------------------------------------------------*/
 
 export interface TableHeaderProps<TColumn extends object> extends AriaTableHeaderProps<TColumn> {}
 

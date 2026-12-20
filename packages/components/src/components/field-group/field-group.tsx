@@ -8,11 +8,6 @@ import { tv } from 'tailwind-variants'
 
 import { fieldVariants } from '../../styles/field-variants'
 
-const fieldGroupStyles = tv({
-    base: ['group relative', 'flex items-center', 'overflow-hidden'],
-    extend: fieldVariants,
-})
-
 export interface FieldGroupProps extends RACGroupProps {
     /**
      * Whether to hide the field's border, such as when it sits inside another bordered element.
@@ -46,3 +41,8 @@ export function FieldGroup({ isBorderless, ref, ...props }: FieldGroupProps) {
     )
 }
 FieldGroup.displayName = 'FieldGroup'
+
+const fieldGroupStyles = tv({
+    base: ['group relative', 'flex items-center', 'overflow-hidden'],
+    extend: fieldVariants,
+})

@@ -11,6 +11,10 @@ import { FieldButton } from '../field-button/field-button'
 import { Input } from '../input/input'
 import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
 
+/* -----------------------------------------------------------------------------
+ * SearchField
+ * ---------------------------------------------------------------------------*/
+
 export interface SearchFieldProps extends RACSearchFieldProps {
     /**
      * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
@@ -42,6 +46,10 @@ export function SearchField({ children = <Input />, ref, ...props }: SearchField
     )
 }
 SearchField.displayName = 'SearchField'
+
+/* -----------------------------------------------------------------------------
+ * SearchFieldClearButton
+ * ---------------------------------------------------------------------------*/
 
 export interface SearchFieldClearButtonProps extends ComponentProps<typeof FieldButton> {}
 

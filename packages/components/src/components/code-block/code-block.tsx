@@ -6,9 +6,6 @@ import { Highlighted } from '#highlighted'
 
 import type { Card } from '../card/card'
 
-// The empty text stops screen readers from reading the numbers out.
-const LINE_NUMBERS = "data-lines:before:content-[attr(data-lines)_/_'']"
-
 export interface CodeBlockProps extends Omit<ComponentProps<'pre'>, 'children'> {
     /**
      * The code to show.
@@ -56,6 +53,9 @@ export function CodeBlock({
     )
 }
 CodeBlock.displayName = 'CodeBlock'
+
+// The empty text stops screen readers from reading the numbers out.
+const LINE_NUMBERS = "data-lines:before:content-[attr(data-lines)_/_'']"
 
 function numberLines(code: string) {
     return code

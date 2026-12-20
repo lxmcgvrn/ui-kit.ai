@@ -22,111 +22,9 @@ import { Input } from '../input/input'
 import { OptionRenderer } from '../options/options'
 import { Popover } from '../popover/popover'
 
-export interface ComboBoxButtonProps extends Omit<
-    ComponentProps<typeof FieldButton>,
-    'children' | 'isDisabled' | 'onPress'
-> {}
-
-/**
- * {@linkcode ComboBoxButton} opens a {@linkcode ComboBox}'s list. The {@linkcode ComboBox} sets its `onPress` and
- * `isDisabled`.
- */
-export function ComboBoxButton(props: ComboBoxButtonProps) {
-    return (
-        <FieldButton {...props}>
-            <IconSelector aria-hidden />
-        </FieldButton>
-    )
-}
-ComboBoxButton.displayName = 'ComboBoxButton'
-
-export interface ComboBoxClearButtonProps extends Omit<
-    ComponentProps<typeof FieldButton>,
-    'children' | 'isDisabled' | 'onPress' | 'slot'
-> {}
-
-/**
- * {@linkcode ComboBoxClearButton} clears a {@linkcode ComboBox}'s selection, and shows only while something is
- * selected.
- */
-export function ComboBoxClearButton(props: ComboBoxClearButtonProps) {
-    const state = useContext(ComboBoxStateContext)
-    // Disabled when the field is disabled or read-only.
-    const openButton = useSlottedContext(ButtonContext)
-
-    const isEmpty = state?.inputValue == null || state.inputValue === ''
-
-    return (
-        <FieldButton
-            {...props}
-            aria-label='Clear'
-            className={(renderProps) =>
-                twMerge(
-                    'transition-opacity',
-                    isEmpty ? 'invisible hidden opacity-0' : 'opacity-100',
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className
-                )
-            }
-            isDisabled={isEmpty || openButton?.isDisabled}
-            onPress={() => {
-                state?.setInputValue('')
-                state?.setValue(null)
-            }}
-            slot={null} // Don't inherit default Button behavior from ComboBox.
-        >
-            <IconX
-                aria-hidden
-                className='size-4'
-            />
-        </FieldButton>
-    )
-}
-ComboBoxClearButton.displayName = 'ComboBoxClearButton'
-
-export interface ComboBoxFieldGroupProps extends ComponentProps<typeof FieldGroup> {}
-
-/**
- * {@linkcode ComboBoxFieldGroup} holds a {@linkcode ComboBoxInput} and its buttons, and the list matches its width.
- */
-export function ComboBoxFieldGroup(props: ComboBoxFieldGroupProps) {
-    return <FieldGroup {...props} />
-}
-ComboBoxFieldGroup.displayName = 'ComboBoxFieldGroup'
-
-export interface ComboBoxInputProps extends ComponentProps<typeof Input> {
-    /**
-     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
-     */
-    ref?: ForwardedRef<HTMLInputElement>
-}
-
-/**
- * {@linkcode ComboBoxInput} is the input of a {@linkcode ComboBox}, which opens its list when clicked.
- */
-export const ComboBoxInput = ({ ref, ...props }: ComboBoxInputProps) => {
-    const state = useContext(ComboBoxStateContext)
-
-    const selectedItem = state?.selectedItems[0]
-    const { value } = selectedItem ?? {}
-    const { icon } = value ?? {}
-
-    return (
-        <Input
-            {...props}
-            defaultValue={value?.name ?? props.defaultValue}
-            icon={icon ?? props.icon}
-            onClick={(e) => {
-                state?.toggle(null, 'focus')
-                props.onClick?.(e)
-            }}
-            placeholder={selectedItem?.value.name ?? props.placeholder ?? ''}
-            ref={ref}
-        />
-    )
-}
-ComboBoxInput.displayName = 'ComboBoxInput'
+/* -----------------------------------------------------------------------------
+ * ComboBox
+ * ---------------------------------------------------------------------------*/
 
 export interface ComboBoxProps<T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>>
     extends
@@ -195,3 +93,125 @@ export function ComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'lis
     )
 }
 ComboBox.displayName = 'ComboBox'
+
+/* -----------------------------------------------------------------------------
+ * ComboBoxButton
+ * ---------------------------------------------------------------------------*/
+
+export interface ComboBoxButtonProps extends Omit<
+    ComponentProps<typeof FieldButton>,
+    'children' | 'isDisabled' | 'onPress'
+> {}
+
+/**
+ * {@linkcode ComboBoxButton} opens a {@linkcode ComboBox}'s list. The {@linkcode ComboBox} sets its `onPress` and
+ * `isDisabled`.
+ */
+export function ComboBoxButton(props: ComboBoxButtonProps) {
+    return (
+        <FieldButton {...props}>
+            <IconSelector aria-hidden />
+        </FieldButton>
+    )
+}
+ComboBoxButton.displayName = 'ComboBoxButton'
+
+/* -----------------------------------------------------------------------------
+ * ComboBoxClearButton
+ * ---------------------------------------------------------------------------*/
+
+export interface ComboBoxClearButtonProps extends Omit<
+    ComponentProps<typeof FieldButton>,
+    'children' | 'isDisabled' | 'onPress' | 'slot'
+> {}
+
+/**
+ * {@linkcode ComboBoxClearButton} clears a {@linkcode ComboBox}'s selection, and shows only while something is
+ * selected.
+ */
+export function ComboBoxClearButton(props: ComboBoxClearButtonProps) {
+    const state = useContext(ComboBoxStateContext)
+    // Disabled when the field is disabled or read-only.
+    const openButton = useSlottedContext(ButtonContext)
+
+    const isEmpty = state?.inputValue == null || state.inputValue === ''
+
+    return (
+        <FieldButton
+            {...props}
+            aria-label='Clear'
+            className={(renderProps) =>
+                twMerge(
+                    'transition-opacity',
+                    isEmpty ? 'invisible hidden opacity-0' : 'opacity-100',
+                    typeof props.className === 'function'
+                        ? props.className(renderProps)
+                        : props.className
+                )
+            }
+            isDisabled={isEmpty || openButton?.isDisabled}
+            onPress={() => {
+                state?.setInputValue('')
+                state?.setValue(null)
+            }}
+            slot={null} // Don't inherit default Button behavior from ComboBox.
+        >
+            <IconX
+                aria-hidden
+                className='size-4'
+            />
+        </FieldButton>
+    )
+}
+ComboBoxClearButton.displayName = 'ComboBoxClearButton'
+
+/* -----------------------------------------------------------------------------
+ * ComboBoxFieldGroup
+ * ---------------------------------------------------------------------------*/
+
+export interface ComboBoxFieldGroupProps extends ComponentProps<typeof FieldGroup> {}
+
+/**
+ * {@linkcode ComboBoxFieldGroup} holds a {@linkcode ComboBoxInput} and its buttons, and the list matches its width.
+ */
+export function ComboBoxFieldGroup(props: ComboBoxFieldGroupProps) {
+    return <FieldGroup {...props} />
+}
+ComboBoxFieldGroup.displayName = 'ComboBoxFieldGroup'
+
+/* -----------------------------------------------------------------------------
+ * ComboBoxInput
+ * ---------------------------------------------------------------------------*/
+
+export interface ComboBoxInputProps extends ComponentProps<typeof Input> {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLInputElement>
+}
+
+/**
+ * {@linkcode ComboBoxInput} is the input of a {@linkcode ComboBox}, which opens its list when clicked.
+ */
+export const ComboBoxInput = ({ ref, ...props }: ComboBoxInputProps) => {
+    const state = useContext(ComboBoxStateContext)
+
+    const selectedItem = state?.selectedItems[0]
+    const { value } = selectedItem ?? {}
+    const { icon } = value ?? {}
+
+    return (
+        <Input
+            {...props}
+            defaultValue={value?.name ?? props.defaultValue}
+            icon={icon ?? props.icon}
+            onClick={(e) => {
+                state?.toggle(null, 'focus')
+                props.onClick?.(e)
+            }}
+            placeholder={selectedItem?.value.name ?? props.placeholder ?? ''}
+            ref={ref}
+        />
+    )
+}
+ComboBoxInput.displayName = 'ComboBoxInput'

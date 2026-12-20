@@ -14,6 +14,10 @@ import { twMerge } from 'tailwind-variants'
 
 import { Button, type ButtonProps } from '../button/button'
 
+/* -----------------------------------------------------------------------------
+ * Disclosure
+ * ---------------------------------------------------------------------------*/
+
 export interface DisclosureProps extends RACDisclosureProps {}
 
 /**
@@ -38,6 +42,10 @@ export function Disclosure({ children, className, ...props }: DisclosureProps) {
 }
 Disclosure.displayName = 'Disclosure'
 
+/* -----------------------------------------------------------------------------
+ * DisclosurePanel
+ * ---------------------------------------------------------------------------*/
+
 export interface DisclosurePanelProps extends RACDisclosurePanelProps {}
 
 /**
@@ -59,6 +67,10 @@ export function DisclosurePanel({ children, className, ...props }: DisclosurePan
     )
 }
 DisclosurePanel.displayName = 'DisclosurePanel'
+
+/* -----------------------------------------------------------------------------
+ * DisclosureButton
+ * ---------------------------------------------------------------------------*/
 
 export interface DisclosureButtonProps extends ButtonProps {}
 

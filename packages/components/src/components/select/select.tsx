@@ -21,17 +21,9 @@ import { renderSlot, type SlotNode } from '../../types/slotted-node'
 import { OptionRenderer } from '../options/options'
 import { Popover } from '../popover/popover'
 
-const selectButtonStyles = tv({
-    base: [
-        'flex items-center gap-1.5',
-        'py-2 pr-2.5 pl-3',
-        'has-data-[slot=slot-left]:pl-2',
-        'has-data-[slot=slot-right]:pr-2',
-        'text-sm',
-        'w-full cursor-pointer text-start',
-    ],
-    extend: fieldVariants,
-})
+/* -----------------------------------------------------------------------------
+ * Select
+ * ---------------------------------------------------------------------------*/
 
 export interface SelectProps<
     T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>,
@@ -100,6 +92,10 @@ export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listb
 }
 Select.displayName = 'Select'
 
+/* -----------------------------------------------------------------------------
+ * SelectButton
+ * ---------------------------------------------------------------------------*/
+
 export interface SelectButtonProps extends ButtonProps {
     /**
      * Whether to hide the field's border, such as when it sits inside another bordered element.
@@ -163,3 +159,15 @@ export function SelectButton({
     )
 }
 SelectButton.displayName = 'SelectButton'
+
+const selectButtonStyles = tv({
+    base: [
+        'flex items-center gap-1.5',
+        'py-2 pr-2.5 pl-3',
+        'has-data-[slot=slot-left]:pl-2',
+        'has-data-[slot=slot-right]:pr-2',
+        'text-sm',
+        'w-full cursor-pointer text-start',
+    ],
+    extend: fieldVariants,
+})

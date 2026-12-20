@@ -16,6 +16,10 @@ import { FieldButton } from '../field-button/field-button'
 import { Input } from '../input/input'
 import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
 
+/* -----------------------------------------------------------------------------
+ * TextField
+ * ---------------------------------------------------------------------------*/
+
 export interface TextFieldProps extends AriaTextFieldProps {
     /**
      * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
@@ -104,6 +108,10 @@ export function TextField({ children = <Input />, ref, ...props }: TextFieldProp
 }
 TextField.displayName = 'TextField'
 
+/* -----------------------------------------------------------------------------
+ * TextFieldClearButton
+ * ---------------------------------------------------------------------------*/
+
 export interface TextFieldClearButtonProps extends ComponentProps<typeof FieldButton> {}
 
 /**
@@ -134,6 +142,10 @@ export function TextFieldClearButton(props: TextFieldClearButtonProps) {
 }
 TextFieldClearButton.displayName = 'TextFieldClearButton'
 
+/* -----------------------------------------------------------------------------
+ * TextFieldCopyButton
+ * ---------------------------------------------------------------------------*/
+
 export interface TextFieldCopyButtonProps extends ComponentProps<typeof FieldButton> {}
 
 /**
@@ -155,6 +167,10 @@ export function TextFieldCopyButton(props: TextFieldCopyButtonProps) {
     )
 }
 TextFieldCopyButton.displayName = 'TextFieldCopyButton'
+
+/* -----------------------------------------------------------------------------
+ * TextFieldVisibilityButton
+ * ---------------------------------------------------------------------------*/
 
 export interface TextFieldVisibilityButtonProps extends ComponentProps<typeof FieldButton> {}
 

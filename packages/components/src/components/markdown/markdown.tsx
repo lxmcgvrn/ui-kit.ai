@@ -14,6 +14,39 @@ import { CopyButton } from '../copy-button/copy-button'
 import { Heading } from '../heading/heading'
 import { Link } from '../link/link'
 
+export interface MarkdownProps {
+    /**
+     * The Markdown to render.
+     */
+    children: string
+    /**
+     * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
+     */
+    className?: string
+    /**
+     * Options for [`react-markdown`](https://github.com/remarkjs/react-markdown#options).
+     */
+    options?: ReactMarkdownOptions
+}
+
+/**
+ * {@linkcode Markdown} renders Markdown, with GitHub's extensions, such as tables, in the library's styles.
+ */
+export function Markdown({ children, className, options }: MarkdownProps) {
+    return (
+        <div className={className}>
+            <ReactMarkdown
+                components={COMPONENTS}
+                remarkPlugins={[remarkGfm]}
+                {...options}
+            >
+                {children}
+            </ReactMarkdown>
+        </div>
+    )
+}
+Markdown.displayName = 'Markdown'
+
 /**
  * A code block: a `pre` around one `code`, whose class names the language.
  */
@@ -130,36 +163,3 @@ const COMPONENTS = {
         />
     ),
 } satisfies ReactMarkdownComponents
-
-export interface MarkdownProps {
-    /**
-     * The Markdown to render.
-     */
-    children: string
-    /**
-     * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
-     */
-    className?: string
-    /**
-     * Options for [`react-markdown`](https://github.com/remarkjs/react-markdown#options).
-     */
-    options?: ReactMarkdownOptions
-}
-
-/**
- * {@linkcode Markdown} renders Markdown, with GitHub's extensions, such as tables, in the library's styles.
- */
-export function Markdown({ children, className, options }: MarkdownProps) {
-    return (
-        <div className={className}>
-            <ReactMarkdown
-                components={COMPONENTS}
-                remarkPlugins={[remarkGfm]}
-                {...options}
-            >
-                {children}
-            </ReactMarkdown>
-        </div>
-    )
-}
-Markdown.displayName = 'Markdown'

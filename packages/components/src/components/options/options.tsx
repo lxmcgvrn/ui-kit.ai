@@ -20,33 +20,6 @@ import type {
 import type { ListBox } from '../list-box/list-box'
 import type { Menu } from '../menu/menu'
 
-type OptionsSectionProps<TType extends OptionType> = OptionsSectionSchema<TType> & {
-    type: TType
-}
-
-const optionStyle = tv({
-    base: [
-        'group/options-item',
-        'flex items-center gap-1.5',
-        'cursor-default',
-        'text-hi-contrast text-sm',
-        'outline-0',
-        'rounded-sm select-none',
-        'px-2 py-0.5',
-        'forced-color-adjust-none',
-        // disabled
-        'disabled:text-placeholder',
-        // hover
-        'hover:bg-tint',
-        // focus
-        'focus:bg-tint',
-        // pressed
-        'pressed:bg-tint',
-        // selected
-        'selected:bg-tint',
-    ],
-})
-
 /**
  * Renders an option, or a section of options, in a {@linkcode ListBox} or {@linkcode Menu}.
  */
@@ -74,12 +47,6 @@ function isItem<TType extends OptionType>(
     props: OptionsSchema<TType>
 ): props is OptionsItemSchema<TType> {
     return !('items' in props)
-}
-
-function isSection<TType extends OptionType>(
-    item: OptionsSchema<TType> & { type: TType }
-): item is OptionsSectionProps<TType> {
-    return 'items' in item === true
 }
 
 function OptionsItem<TType extends OptionType>({
@@ -154,6 +121,39 @@ function OptionsItem<TType extends OptionType>({
     )
 }
 OptionsItem.displayName = 'OptionsItem'
+
+const optionStyle = tv({
+    base: [
+        'group/options-item',
+        'flex items-center gap-1.5',
+        'cursor-default',
+        'text-hi-contrast text-sm',
+        'outline-0',
+        'rounded-sm select-none',
+        'px-2 py-0.5',
+        'forced-color-adjust-none',
+        // disabled
+        'disabled:text-placeholder',
+        // hover
+        'hover:bg-tint',
+        // focus
+        'focus:bg-tint',
+        // pressed
+        'pressed:bg-tint',
+        // selected
+        'selected:bg-tint',
+    ],
+})
+
+type OptionsSectionProps<TType extends OptionType> = OptionsSectionSchema<TType> & {
+    type: TType
+}
+
+function isSection<TType extends OptionType>(
+    item: OptionsSchema<TType> & { type: TType }
+): item is OptionsSectionProps<TType> {
+    return 'items' in item === true
+}
 
 function OptionsSection<TType extends OptionType>({ type, ...props }: OptionsSectionProps<TType>) {
     const Component = type === 'listbox' ? AriaListBoxSection : AriaMenuSection

@@ -4,20 +4,9 @@ import { tv, twMerge } from 'tailwind-variants'
 
 import { Markdown } from '../markdown/markdown'
 
-/**
- * Who sent a chat message: `us`, or `them`.
- */
-export type ChatOrigin = 'them' | 'us'
-
-const messageBubbleStyles = tv({
-    base: ['text-hi-contrast relative px-3 py-2 md:max-w-4/5'],
-    variants: {
-        origin: {
-            them: ['left-0'],
-            us: ['bg-tint right-0 justify-self-end-safe rounded-xl rounded-tr-none'],
-        },
-    },
-})
+/* -----------------------------------------------------------------------------
+ * Chat
+ * ---------------------------------------------------------------------------*/
 
 export interface ChatProps {
     /**
@@ -39,6 +28,10 @@ export function Chat({ children, className }: ChatProps) {
     )
 }
 Chat.displayName = 'Chat'
+
+/* -----------------------------------------------------------------------------
+ * ChatMessage
+ * ---------------------------------------------------------------------------*/
 
 export interface ChatMessageProps {
     /**
@@ -81,3 +74,18 @@ export function ChatMessage({ className, content, id, origin }: ChatMessageProps
     )
 }
 ChatMessage.displayName = 'ChatMessage'
+
+/**
+ * Who sent a chat message: `us`, or `them`.
+ */
+export type ChatOrigin = 'them' | 'us'
+
+const messageBubbleStyles = tv({
+    base: ['text-hi-contrast relative px-3 py-2 md:max-w-4/5'],
+    variants: {
+        origin: {
+            them: ['left-0'],
+            us: ['bg-tint right-0 justify-self-end-safe rounded-xl rounded-tr-none'],
+        },
+    },
+})
