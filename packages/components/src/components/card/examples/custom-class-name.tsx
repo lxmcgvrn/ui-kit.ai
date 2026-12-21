@@ -3,7 +3,7 @@ import { Button, Card, CardBody, CardFooter, CardHeader, CardTitle } from '@ui-k
 export default function CardCustomClassName() {
     return (
         <div
-            className='w-full max-w-lg'
+            className='w-full max-w-sm'
             data-example-layout
         >
             <Card>

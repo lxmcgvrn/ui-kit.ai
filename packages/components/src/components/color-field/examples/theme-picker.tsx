@@ -26,7 +26,7 @@ export default function ColorFieldThemePicker() {
 
     return (
         <div
-            className='w-64'
+            className='w-full max-w-sm'
             data-example-layout
         >
             <ColorField

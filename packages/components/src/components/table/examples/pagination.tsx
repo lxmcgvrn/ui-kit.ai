@@ -1,9 +1,4 @@
-import {
-    IconChevronLeft,
-    IconChevronRight,
-    IconChevronsLeft,
-    IconChevronsRight,
-} from '@tabler/icons-react'
+import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react'
 import {
     Button,
     Cell,
@@ -19,13 +14,15 @@ import {
 
 export default function TablePagination() {
     return (
-        <div data-example-layout>
+        <div
+            className='w-full max-w-sm'
+            data-example-layout
+        >
             <Table aria-label='Table'>
                 <TableHeader>
                     <Column isRowHeader>Code</Column>
                     <Column>Name</Column>
                     <Column alignment='end'>High</Column>
-                    <Column alignment='end'>Open</Column>
                     <Column alignment='end'>Close</Column>
                 </TableHeader>
                 <TableBody>
@@ -33,21 +30,18 @@ export default function TablePagination() {
                         <Cell>TSLA</Cell>
                         <Cell>Tesla Inc.</Cell>
                         <Cell alignment='end'>720.00</Cell>
-                        <Cell alignment='end'>710.00</Cell>
                         <Cell alignment='end'>735.00</Cell>
                     </Row>
                     <Row>
                         <Cell>AMZN</Cell>
                         <Cell>Amazon.com Inc.</Cell>
                         <Cell alignment='end'>3450.00</Cell>
-                        <Cell alignment='end'>3420.00</Cell>
                         <Cell alignment='end'>3475.00</Cell>
                     </Row>
                     <Row>
                         <Cell>GOOGL</Cell>
                         <Cell>Alphabet Inc.</Cell>
                         <Cell alignment='end'>2800.50</Cell>
-                        <Cell alignment='end'>2780.00</Cell>
                         <Cell alignment='end'>2825.00</Cell>
                     </Row>
                 </TableBody>
@@ -57,13 +51,6 @@ export default function TablePagination() {
                     1-10 of 100
                 </span>
                 <div className='flex items-center justify-center gap-1'>
-                    <Button
-                        aria-label='First page'
-                        isIcon
-                        variant='tertiary'
-                    >
-                        <IconChevronsLeft />
-                    </Button>
                     <Button
                         aria-label='Previous page'
                         isIcon
@@ -99,13 +86,6 @@ export default function TablePagination() {
                         variant='tertiary'
                     >
                         <IconChevronRight />
-                    </Button>
-                    <Button
-                        aria-label='Last page'
-                        isIcon
-                        variant='tertiary'
-                    >
-                        <IconChevronsRight />
                     </Button>
                 </div>
                 <Select

@@ -14,40 +14,45 @@ import {
 
 export default function FormComboBoxWithSections() {
     return (
-        <Form onSubmit={() => {}}>
-            <FormComboBox
-                items={[
-                    {
-                        id: 'fruits',
-                        items: [
-                            { icon: <IconBanana />, id: 'banana', textValue: 'Banana' },
-                            { icon: <IconApple />, id: 'apple', textValue: 'Apple' },
-                        ],
-                        textValue: 'Fruits',
-                    },
-                    {
-                        id: 'vegetables',
-                        items: [
-                            { icon: <IconCarrot />, id: 'carrot', textValue: 'Carrot' },
-                            { icon: <IconLeaf />, id: 'spinach', textValue: 'Spinach' },
-                        ],
-                        textValue: 'Vegetables',
-                    },
-                ]}
-                name='combobox'
-            >
-                <Label>This is a label for a field</Label>
-                <ComboBoxFieldGroup>
-                    <ComboBoxInput
-                        icon={<IconSearch />}
-                        isBorderless
-                        placeholder='Type to search...'
-                    />
-                    <ComboBoxClearButton />
-                    <ComboBoxButton />
-                </ComboBoxFieldGroup>
-                <Description>This is a description for a field</Description>
-            </FormComboBox>
-        </Form>
+        <div
+            className='w-full max-w-sm'
+            data-example-layout
+        >
+            <Form onSubmit={() => {}}>
+                <FormComboBox
+                    items={[
+                        {
+                            id: 'fruits',
+                            items: [
+                                { icon: <IconBanana />, id: 'banana', textValue: 'Banana' },
+                                { icon: <IconApple />, id: 'apple', textValue: 'Apple' },
+                            ],
+                            textValue: 'Fruits',
+                        },
+                        {
+                            id: 'vegetables',
+                            items: [
+                                { icon: <IconCarrot />, id: 'carrot', textValue: 'Carrot' },
+                                { icon: <IconLeaf />, id: 'spinach', textValue: 'Spinach' },
+                            ],
+                            textValue: 'Vegetables',
+                        },
+                    ]}
+                    name='combobox'
+                >
+                    <Label>This is a label for a field</Label>
+                    <ComboBoxFieldGroup>
+                        <ComboBoxInput
+                            icon={<IconSearch />}
+                            isBorderless
+                            placeholder='Type to search...'
+                        />
+                        <ComboBoxClearButton />
+                        <ComboBoxButton />
+                    </ComboBoxFieldGroup>
+                    <Description>This is a description for a field</Description>
+                </FormComboBox>
+            </Form>
+        </div>
     )
 }

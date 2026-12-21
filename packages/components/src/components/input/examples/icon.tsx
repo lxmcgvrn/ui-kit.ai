@@ -3,9 +3,14 @@ import { Input } from '@ui-kit.ai/components'
 
 export default function InputIcon() {
     return (
-        <Input
-            icon={<IconSearch />}
-            placeholder='This is a placeholder'
-        />
+        <div
+            className='w-full max-w-sm'
+            data-example-layout
+        >
+            <Input
+                icon={<IconSearch />}
+                placeholder='This is a placeholder'
+            />
+        </div>
     )
 }

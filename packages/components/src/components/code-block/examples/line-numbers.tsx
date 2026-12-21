@@ -3,7 +3,7 @@ import { CodeBlock } from '@ui-kit.ai/components'
 export default function CodeBlockLineNumbers() {
     return (
         <div
-            className='w-full'
+            className='w-full max-w-sm'
             data-example-layout
         >
             <CodeBlock
