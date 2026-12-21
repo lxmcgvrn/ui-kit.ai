@@ -9,3 +9,10 @@ test.each(COLOR_SCHEMES)('focus ring around the field, in %s', async (scheme) =>
     await userEvent.tab()
     await card.toMatchScreenshot(`combo-box/default/focus-field-${scheme}`)
 })
+
+test.each(COLOR_SCHEMES)('keyboard focus on an option, in %s', async (scheme) => {
+    const card = await renderCard(<ComboBoxDefault />, scheme)
+    await userEvent.tab()
+    await userEvent.keyboard('{ArrowDown}{ArrowDown}')
+    await card.toMatchScreenshot(`combo-box/default/focus-option-${scheme}`)
+})
