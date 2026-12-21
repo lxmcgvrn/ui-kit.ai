@@ -30,4 +30,6 @@ import { Loader } from "@ui-kit.ai/components";
 
 ## Props
 
+### Loader
+
 Takes the standard props of its [`<svg>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/svg) element.

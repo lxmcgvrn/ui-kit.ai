@@ -88,7 +88,7 @@ exports[`/docs/components/select 1`] = `{"document":43370,"font":173580,"stylesh
 
 exports[`/docs/components/skeleton 1`] = `{"document":13431,"font":173580,"stylesheet":12683,"script":274956}`;
 
-exports[`/docs/components/table 1`] = `{"document":63621,"font":173580,"stylesheet":13098,"script":280497}`;
+exports[`/docs/components/table 1`] = `{"document":60507,"font":173580,"stylesheet":13067,"script":280448}`;
 
 exports[`/docs/components/tabs 1`] = `{"document":41344,"font":173580,"stylesheet":13098,"script":276030}`;
 
