@@ -62,8 +62,8 @@ export function ComponentPreviewTabs({
                     {/* Both stay mounted: demos keep their state, and the HTML has the code. */}
                     <TabPanel
                         className={twMerge(
-                            // A grid the example fills, so that it lays itself out, as in its screenshots.
-                            'grid p-8',
+                            // Centers the example, as its screenshots do, unless it lays itself out.
+                            'grid place-items-center-safe p-8',
                             'bg-[radial-gradient(var(--theme-default-bg-tint)_1px,transparent_1px)] bg-size-[16px_16px]',
                             'data-inert:hidden'
                         )}

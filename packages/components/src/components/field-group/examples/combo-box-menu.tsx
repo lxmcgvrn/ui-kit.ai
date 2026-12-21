@@ -14,7 +14,7 @@ import {
 export default function FieldGroupComboBoxMenu() {
     return (
         <div
-            className='m-auto w-full max-w-sm'
+            className='w-full max-w-sm'
             data-example-layout
         >
             <FieldGroup>

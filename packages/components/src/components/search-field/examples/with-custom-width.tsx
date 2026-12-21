@@ -3,23 +3,18 @@ import { FieldGroup, Input, SearchField, SearchFieldClearButton } from '@ui-kit.
 
 export default function SearchFieldWithCustomWidth() {
     return (
-        <div
-            className='m-auto'
-            data-example-layout
+        <SearchField
+            aria-label='Search'
+            className='w-[300px]'
         >
-            <SearchField
-                aria-label='Search'
-                className='w-[300px]'
-            >
-                <FieldGroup>
-                    <Input
-                        icon={<IconSearch />}
-                        isBorderless
-                        placeholder='Search...'
-                    />
-                    <SearchFieldClearButton />
-                </FieldGroup>
-            </SearchField>
-        </div>
+            <FieldGroup>
+                <Input
+                    icon={<IconSearch />}
+                    isBorderless
+                    placeholder='Search...'
+                />
+                <SearchFieldClearButton />
+            </FieldGroup>
+        </SearchField>
     )
 }

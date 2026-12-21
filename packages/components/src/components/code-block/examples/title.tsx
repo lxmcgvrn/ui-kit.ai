@@ -10,7 +10,7 @@ greet();`
 export default function CodeBlockTitle() {
     return (
         <div
-            className='m-auto w-full'
+            className='w-full'
             data-example-layout
         >
             <Card>

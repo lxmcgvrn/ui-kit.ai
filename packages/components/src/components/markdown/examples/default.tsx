@@ -3,7 +3,7 @@ import { Markdown } from '@ui-kit.ai/components'
 export default function MarkdownDefault() {
     return (
         <div
-            className='m-auto w-full'
+            className='w-full'
             data-example-layout
         >
             <Markdown>

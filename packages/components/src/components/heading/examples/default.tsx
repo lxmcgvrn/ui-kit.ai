@@ -2,10 +2,7 @@ import { Heading } from '@ui-kit.ai/components'
 
 export default function HeadingDefault() {
     return (
-        <div
-            className='m-auto'
-            data-example-layout
-        >
+        <div data-example-layout>
             <Heading
                 className='mb-0 truncate'
                 level={1}

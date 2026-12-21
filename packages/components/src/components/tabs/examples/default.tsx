@@ -3,7 +3,7 @@ import { Skeleton, Tab, TabList, TabPanel, Tabs } from '@ui-kit.ai/components'
 export default function TabsDefault() {
     return (
         <div
-            className='m-auto w-full'
+            className='w-full'
             data-example-layout
         >
             <Tabs>

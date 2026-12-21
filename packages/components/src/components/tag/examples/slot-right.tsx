@@ -4,7 +4,7 @@ import { Tag } from '@ui-kit.ai/components'
 export default function TagSlotRight() {
     return (
         <div
-            className='m-auto grid grid-cols-4 gap-4'
+            className='grid grid-cols-4 gap-4'
             data-example-layout
         >
             <Tag

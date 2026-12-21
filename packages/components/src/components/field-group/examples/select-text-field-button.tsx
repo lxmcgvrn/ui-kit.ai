@@ -3,7 +3,7 @@ import { Button, FieldGroup, Input, Select, SelectButton, TextField } from '@ui-
 export default function FieldGroupSelectTextFieldButton() {
     return (
         <div
-            className='m-auto w-full max-w-sm'
+            className='w-full max-w-sm'
             data-example-layout
         >
             <FieldGroup>

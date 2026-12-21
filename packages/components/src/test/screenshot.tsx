@@ -15,15 +15,14 @@ export const COLOR_SCHEMES = ['light', 'dark'] as const
 /**
  * Renders its children on a card like the docs' own, in a color scheme. Its
  * `toMatchScreenshot` compares the card with `__screenshots__/<name>.png`.
- * Like the docs, the card is a grid its children fill, so that an example lays
- * itself out.
+ * Like the docs, the card centers its children, unless they lay themselves out.
  */
 export async function renderCard(children: ReactNode, scheme: (typeof COLOR_SCHEMES)[number]) {
     document.documentElement.style.colorScheme = scheme
     const card = (
         <div
-            className={`bg-base-raised relative isolate grid h-[270px] w-[480px] px-12 py-6 after:absolute
-                after:inset-3 after:-z-10
+            className={`bg-base-raised relative isolate grid h-[270px] w-[480px] place-items-center-safe px-12
+                py-6 after:absolute after:inset-3 after:-z-10
                 after:bg-[radial-gradient(var(--theme-default-bg-tint)_1px,transparent_1px)]
                 after:bg-size-[16px_16px]`}
             data-testid='card'

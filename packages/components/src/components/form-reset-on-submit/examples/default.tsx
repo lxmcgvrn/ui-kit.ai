@@ -10,26 +10,21 @@ const schema = z.object({
 
 export default function FormResetOnSubmitDefault() {
     return (
-        <div
-            className='m-auto'
-            data-example-layout
+        <Form<z.infer<typeof schema>>
+            onSubmit={async (data) => {
+                await new Promise((resolve) => setTimeout(resolve, 1000))
+                alert(`Submitted: ${JSON.stringify(data, null, 2)}`)
+            }}
+            options={{ resolver: zodResolver(schema) }}
         >
-            <Form<z.infer<typeof schema>>
-                onSubmit={async (data) => {
-                    await new Promise((resolve) => setTimeout(resolve, 1000))
-                    alert(`Submitted: ${JSON.stringify(data, null, 2)}`)
-                }}
-                options={{ resolver: zodResolver(schema) }}
+            <FormTextField
+                className='mb-4'
+                name='name'
             >
-                <FormTextField
-                    className='mb-4'
-                    name='name'
-                >
-                    <input placeholder='Enter your name' />
-                </FormTextField>
-                <button type='submit'>Submit</button>
-                <FormResetOnSubmit />
-            </Form>
-        </div>
+                <input placeholder='Enter your name' />
+            </FormTextField>
+            <button type='submit'>Submit</button>
+            <FormResetOnSubmit />
+        </Form>
     )
 }

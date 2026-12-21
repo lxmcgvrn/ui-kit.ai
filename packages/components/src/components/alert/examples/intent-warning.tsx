@@ -3,15 +3,10 @@ import { Alert } from '@ui-kit.ai/components'
 
 export default function AlertIntentWarning() {
     return (
-        <div
-            className='m-auto'
-            data-example-layout
-        >
-            <Alert
-                icon={<IconInfoCircle />}
-                intent='warning'
-                text='You do not have any active subscriptions.'
-            />
-        </div>
+        <Alert
+            icon={<IconInfoCircle />}
+            intent='warning'
+            text='You do not have any active subscriptions.'
+        />
     )
 }

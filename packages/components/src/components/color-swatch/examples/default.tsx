@@ -3,7 +3,7 @@ import { ColorSwatch } from '@ui-kit.ai/components'
 export default function ColorSwatchDefault() {
     return (
         <div
-            className='m-auto flex items-center gap-2'
+            className='flex items-center gap-2'
             data-example-layout
         >
             <ColorSwatch color='#3E63DD' />

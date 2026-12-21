@@ -13,7 +13,7 @@ import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from '@ui-kit.
 export default function PopoverPlacement() {
     return (
         <div
-            className='m-auto grid grid-cols-3 gap-2'
+            className='grid grid-cols-3 gap-2'
             data-example-layout
         >
             <DialogTrigger>

@@ -15,16 +15,8 @@ test('finds the examples', () => {
     expect(examples.length).toBeGreaterThan(100)
 })
 
-test.each(examples)('%s lays itself out with the element it returns', (file) => {
+test.each(examples)('%s lays itself out only with the element it returns', (file) => {
     expect(() => withoutLayout(readFileSync(path.join(COMPONENTS, file), 'utf8'))).not.toThrow()
-})
-
-test('throws for an example without a layout element', () => {
-    const source = `export default function Example() {
-    return <Button>Save</Button>
-}
-`
-    expect(() => withoutLayout(source)).toThrow('An example returns one element')
 })
 
 test('throws for a layout element that is not the one the example returns', () => {
@@ -38,7 +30,7 @@ test('throws for a layout element that is not the one the example returns', () =
     )
 }
 `
-    expect(() => withoutLayout(source)).toThrow('An example returns one element')
+    expect(() => withoutLayout(source)).toThrow('Only the element an example returns')
 })
 
 test('throws for a layout element with props other than a className', () => {

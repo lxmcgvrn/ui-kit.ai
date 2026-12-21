@@ -4,7 +4,7 @@ import { FieldGroup, Input, SearchField, Select, SelectButton } from '@ui-kit.ai
 export default function FieldGroupSelectSearchField() {
     return (
         <div
-            className='m-auto w-full max-w-sm'
+            className='w-full max-w-sm'
             data-example-layout
         >
             <FieldGroup>

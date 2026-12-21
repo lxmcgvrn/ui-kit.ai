@@ -4,7 +4,7 @@ import { FieldButton } from '@ui-kit.ai/components'
 export default function FieldButtonDefault() {
     return (
         <div
-            className='m-auto flex gap-2'
+            className='flex gap-2'
             data-example-layout
         >
             <FieldButton aria-label='Clear field'>

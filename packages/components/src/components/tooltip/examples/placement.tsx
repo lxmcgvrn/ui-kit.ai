@@ -13,7 +13,7 @@ import { Button, Tooltip, TooltipTrigger } from '@ui-kit.ai/components'
 export default function TooltipPlacement() {
     return (
         <div
-            className='m-auto grid grid-cols-3 gap-2'
+            className='grid grid-cols-3 gap-2'
             data-example-layout
         >
             <TooltipTrigger>

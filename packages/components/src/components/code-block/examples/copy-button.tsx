@@ -9,7 +9,7 @@ greet();`
 export default function CodeBlockCopyButton() {
     return (
         <div
-            className='m-auto w-full'
+            className='w-full'
             data-example-layout
         >
             <div className='relative'>

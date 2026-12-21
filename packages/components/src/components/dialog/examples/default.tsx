@@ -12,38 +12,33 @@ import {
 
 export default function DialogDefault() {
     return (
-        <div
-            className='m-auto'
-            data-example-layout
-        >
-            <Dialog>
-                <DialogHeader>
-                    <DialogTitle>Delete account</DialogTitle>
-                    <DialogCloseButton />
-                </DialogHeader>
-                <DialogContent>
-                    <p>
-                        <b>This action cannot be undone.</b> All of your account data will be
-                        permanently deleted.
-                    </p>
-                </DialogContent>
-                <DialogFooter>
-                    <Button
-                        className='ml-auto'
-                        slot='close'
-                        variant='secondary'
-                    >
-                        Cancel
-                    </Button>
-                    <Button
-                        className='error'
-                        onPress={() => alert('Confirmed')}
-                        type='submit'
-                    >
-                        Confirm
-                    </Button>
-                </DialogFooter>
-            </Dialog>
-        </div>
+        <Dialog>
+            <DialogHeader>
+                <DialogTitle>Delete account</DialogTitle>
+                <DialogCloseButton />
+            </DialogHeader>
+            <DialogContent>
+                <p>
+                    <b>This action cannot be undone.</b> All of your account data will be
+                    permanently deleted.
+                </p>
+            </DialogContent>
+            <DialogFooter>
+                <Button
+                    className='ml-auto'
+                    slot='close'
+                    variant='secondary'
+                >
+                    Cancel
+                </Button>
+                <Button
+                    className='error'
+                    onPress={() => alert('Confirmed')}
+                    type='submit'
+                >
+                    Confirm
+                </Button>
+            </DialogFooter>
+        </Dialog>
     )
 }
