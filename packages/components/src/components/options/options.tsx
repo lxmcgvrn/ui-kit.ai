@@ -68,8 +68,6 @@ function OptionsItem<TType extends OptionType>({
             className={(renderProps) =>
                 twMerge(
                     optionStyle(),
-                    // A menu shows the focused item by its background alone.
-                    type === 'listbox' ? 'focus-ring' : 'outline-0',
                     intent,
                     typeof props.className === 'function'
                         ? props.className(renderProps)
@@ -83,7 +81,7 @@ function OptionsItem<TType extends OptionType>({
                         <div
                             className={twMerge(
                                 'flex',
-                                'text-lo-contrast',
+                                'text-lo-contrast group-focus-visible/options-item:text-inherit',
                                 'pointer-events-none',
                                 'svg-lh'
                             )}
@@ -103,7 +101,8 @@ function OptionsItem<TType extends OptionType>({
                         </span>
                         {props.description != null ? (
                             <span
-                                className='text-lo-contrast group-focus/options-item:text-hi-contrast truncate text-sm font-normal'
+                                className='text-lo-contrast group-focus/options-item:text-hi-contrast truncate text-sm font-normal
+                                    group-focus-visible/options-item:text-inherit'
                             >
                                 {props.description}
                             </span>
@@ -112,7 +111,7 @@ function OptionsItem<TType extends OptionType>({
                     {showCheckmarkOnSelected === true && isSelected ? (
                         <IconCheck
                             aria-hidden
-                            className='text-lo-contrast svg-lh'
+                            className='text-lo-contrast svg-lh group-focus-visible/options-item:text-inherit'
                         />
                     ) : null}
                 </>
@@ -128,19 +127,19 @@ const optionStyle = tv({
         'flex items-center gap-1.5',
         'cursor-default',
         'text-hi-contrast text-sm',
-        'rounded-sm select-none',
+        'rounded-sm outline-0 select-none',
         'px-2 py-0.5',
         'forced-color-adjust-none',
         // disabled
         'disabled:text-placeholder',
-        // hover
-        'hover:bg-tint',
+        // hover, unless a keyboard is moving focus through the list
+        'not-in-[:is([role=listbox],[role=menu]):has([data-focus-visible])]:hover:bg-tint',
         // focus
         'focus:bg-tint',
-        // pressed
-        'pressed:bg-tint',
         // selected
-        'selected:bg-tint',
+        'not-focus-visible:selected:bg-tint',
+        // keyboard focus: the primary color, in place of a ring
+        'focus-visible:bg-primary focus-visible:text-accent',
     ],
 })
 
