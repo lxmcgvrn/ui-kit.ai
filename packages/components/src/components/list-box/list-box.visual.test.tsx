@@ -7,15 +7,17 @@ import { ListBox } from './list-box'
 
 // Only options a user can select show hover.
 const selectable = (
-    <ListBox
-        aria-label='Fruit'
-        items={[
-            { id: 'apple', textValue: 'Apple' },
-            { id: 'banana', textValue: 'Banana' },
-            { id: 'carrot', textValue: 'Carrot' },
-        ]}
-        selectionMode='single'
-    />
+    <div className='w-3xs'>
+        <ListBox
+            aria-label='Fruit'
+            items={[
+                { id: 'apple', textValue: 'Apple' },
+                { id: 'banana', textValue: 'Banana' },
+                { id: 'carrot', textValue: 'Carrot' },
+            ]}
+            selectionMode='single'
+        />
+    </div>
 )
 
 test.each(COLOR_SCHEMES)('keyboard focus on an option, in %s', async (scheme) => {
