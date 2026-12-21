@@ -3,18 +3,23 @@ import { FieldGroup, Input, SearchField, SearchFieldClearButton } from '@ui-kit.
 
 export default function SearchFieldWithDefaultValue() {
     return (
-        <SearchField
-            aria-label='Search'
-            defaultValue='Initial search term'
+        <div
+            className='w-full max-w-sm'
+            data-example-layout
         >
-            <FieldGroup>
-                <Input
-                    icon={<IconSearch />}
-                    isBorderless
-                    placeholder='Search...'
-                />
-                <SearchFieldClearButton />
-            </FieldGroup>
-        </SearchField>
+            <SearchField
+                aria-label='Search'
+                defaultValue='Initial search term'
+            >
+                <FieldGroup>
+                    <Input
+                        icon={<IconSearch />}
+                        isBorderless
+                        placeholder='Search...'
+                    />
+                    <SearchFieldClearButton />
+                </FieldGroup>
+            </SearchField>
+        </div>
     )
 }

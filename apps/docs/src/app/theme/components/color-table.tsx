@@ -23,7 +23,7 @@ export function ColorTableBg() {
     return (
         <Table
             aria-label='Background colors'
-            className='my-8'
+            className='mb-8'
             isCompact
         >
             <ColorTableHeader />
@@ -35,7 +35,7 @@ export function ColorTableBorder() {
     return (
         <Table
             aria-label='Border colors'
-            className='my-8'
+            className='mb-8'
             isCompact
         >
             <ColorTableHeader />
@@ -49,7 +49,7 @@ export function ColorTableText() {
     return (
         <Table
             aria-label='Text colors'
-            className='my-8'
+            className='mb-8'
             isCompact
         >
             <ColorTableHeader />
@@ -71,13 +71,13 @@ function CellBorder({
 }) {
     return (
         <Cell
-            className={twMerge(intent, 'border-0 p-1 size-12')}
+            className={twMerge(intent, 'size-12 border-0 p-1')}
             data-no-markdown
         >
             <TooltipTrigger>
                 <RACButton
                     className={twMerge(
-                        'flex items-center justify-center size-10 border border-default rounded-sm',
+                        'border-default flex size-10 items-center justify-center rounded-sm border',
                         className
                     )}
                 >
@@ -85,13 +85,10 @@ function CellBorder({
                 </RACButton>
                 <Tooltip>
                     <p>
-                        <strong className='text-(--theme-default-bg-base)'>
-                            Utility class
-                        </strong>
-                        : {colorName} <br />
-                        <strong className='text-(--theme-default-bg-base)'>
-                            Intent
-                        </strong>: <span className='capitalize'>{intent ?? 'default'}</span> <br />
+                        <strong className='text-(--theme-default-bg-base)'>Utility class</strong>:{' '}
+                        {colorName} <br />
+                        <strong className='text-(--theme-default-bg-base)'>Intent</strong>:{' '}
+                        <span className='capitalize'>{intent ?? 'default'}</span> <br />
                     </p>
                 </Tooltip>
             </TooltipTrigger>
@@ -110,13 +107,13 @@ function CellColor({
 }) {
     return (
         <Cell
-            className={twMerge(intent, 'border-0 p-1 size-12')}
+            className={twMerge(intent, 'size-12 border-0 p-1')}
             data-no-markdown
         >
             <TooltipTrigger>
                 <RACButton
                     className={twMerge(
-                        'flex items-center justify-center size-10 border border-default rounded-sm',
+                        'border-default flex size-10 items-center justify-center rounded-sm border',
                         className
                     )}
                 >
@@ -124,13 +121,10 @@ function CellColor({
                 </RACButton>
                 <Tooltip>
                     <p>
-                        <strong className='text-(--theme-default-bg-base)'>
-                            Utility class
-                        </strong>
-                        : {colorName} <br />
-                        <strong className='text-(--theme-default-bg-base)'>
-                            Intent
-                        </strong>: <span className='capitalize'>{intent ?? 'default'}</span> <br />
+                        <strong className='text-(--theme-default-bg-base)'>Utility class</strong>:{' '}
+                        {colorName} <br />
+                        <strong className='text-(--theme-default-bg-base)'>Intent</strong>:{' '}
+                        <span className='capitalize'>{intent ?? 'default'}</span> <br />
                     </p>
                 </Tooltip>
             </TooltipTrigger>
@@ -145,35 +139,35 @@ function ColorTableHeader() {
             <Column>CSS variable</Column>
             <Column
                 alignment='center'
-                className='[writing-mode:vertical-lr] align-bottom'
+                className='align-bottom [writing-mode:vertical-lr]'
                 data-no-markdown
             >
                 Default
             </Column>
             <Column
                 alignment='center'
-                className='[writing-mode:vertical-lr] align-bottom'
+                className='align-bottom [writing-mode:vertical-lr]'
                 data-no-markdown
             >
                 Info
             </Column>
             <Column
                 alignment='center'
-                className='[writing-mode:vertical-lr] align-bottom'
+                className='align-bottom [writing-mode:vertical-lr]'
                 data-no-markdown
             >
                 Success
             </Column>
             <Column
                 alignment='center'
-                className='[writing-mode:vertical-lr] align-bottom'
+                className='align-bottom [writing-mode:vertical-lr]'
                 data-no-markdown
             >
                 Warning
             </Column>
             <Column
                 alignment='center'
-                className='[writing-mode:vertical-lr] align-bottom'
+                className='align-bottom [writing-mode:vertical-lr]'
                 data-no-markdown
             >
                 Error
@@ -234,10 +228,10 @@ function RowBg(color: Color) {
 function RowBorder({ className, color }: { className: string; color: Color }) {
     return (
         <Row>
-            <Cell className='font-medium border-0'>
+            <Cell className='border-0 font-medium'>
                 <CodeInline>{color}</CodeInline>
             </Cell>
-            <Cell className='font-medium border-0 pl-0'>
+            <Cell className='border-0 pl-0 font-medium'>
                 <CodeInline>{`--theme-default-${color}`}</CodeInline>
             </Cell>
             {INTENTS.map((intent) => (
@@ -255,10 +249,10 @@ function RowBorder({ className, color }: { className: string; color: Color }) {
 function RowColor({ className, color }: { className: string; color: Color }) {
     return (
         <Row>
-            <Cell className='font-medium border-0'>
+            <Cell className='border-0 font-medium'>
                 <CodeInline>{color}</CodeInline>
             </Cell>
-            <Cell className='font-medium border-0 pl-0'>
+            <Cell className='border-0 pl-0 font-medium'>
                 <CodeInline>{`--theme-default-${color}`}</CodeInline>
             </Cell>
             {INTENTS.map((intent) => (
@@ -333,21 +327,21 @@ function RowRenderText(color: Color) {
         case Color.TEXT_HI_CONTRAST:
             return (
                 <RowColor
-                    className='bg-transparent text-hi-contrast'
+                    className='text-hi-contrast bg-transparent'
                     color={color}
                 />
             )
         case Color.TEXT_LO_CONTRAST:
             return (
                 <RowColor
-                    className='bg-transparent text-lo-contrast'
+                    className='text-lo-contrast bg-transparent'
                     color={color}
                 />
             )
         case Color.TEXT_PLACEHOLDER:
             return (
                 <RowColor
-                    className='bg-transparent text-placeholder'
+                    className='text-placeholder bg-transparent'
                     color={color}
                 />
             )

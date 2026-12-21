@@ -2,11 +2,16 @@ import { Disclosure, DisclosureButton, DisclosurePanel } from '@ui-kit.ai/compon
 
 export default function DisclosureDefault() {
     return (
-        <Disclosure defaultExpanded>
-            <DisclosureButton>Toggle Content</DisclosureButton>
-            <DisclosurePanel>
-                <p>This is the content inside the disclosure panel.</p>
-            </DisclosurePanel>
-        </Disclosure>
+        <div
+            className='w-full max-w-sm'
+            data-example-layout
+        >
+            <Disclosure defaultExpanded>
+                <DisclosureButton>Toggle Content</DisclosureButton>
+                <DisclosurePanel>
+                    <p>This is the content inside the disclosure panel.</p>
+                </DisclosurePanel>
+            </Disclosure>
+        </div>
     )
 }

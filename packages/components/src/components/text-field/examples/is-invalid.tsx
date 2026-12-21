@@ -11,18 +11,23 @@ import {
 
 export default function TextFieldIsInvalid() {
     return (
-        <TextField isInvalid>
-            <Label>This is a label for a field</Label>
-            <FieldGroup>
-                <Input
-                    isBorderless
-                    placeholder='This is a placeholder'
-                />
-                <TextFieldClearButton />
-                <TextFieldVisibilityButton />
-                <TextFieldCopyButton />
-            </FieldGroup>
-            <Description>This is a description for a field</Description>
-        </TextField>
+        <div
+            className='w-full max-w-sm'
+            data-example-layout
+        >
+            <TextField isInvalid>
+                <Label>This is a label for a field</Label>
+                <FieldGroup>
+                    <Input
+                        isBorderless
+                        placeholder='This is a placeholder'
+                    />
+                    <TextFieldClearButton />
+                    <TextFieldVisibilityButton />
+                    <TextFieldCopyButton />
+                </FieldGroup>
+                <Description>This is a description for a field</Description>
+            </TextField>
+        </div>
     )
 }

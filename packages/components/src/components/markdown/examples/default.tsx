@@ -2,8 +2,12 @@ import { Markdown } from '@ui-kit.ai/components'
 
 export default function MarkdownDefault() {
     return (
-        <Markdown>
-            {`
+        <div
+            className='w-full max-w-sm'
+            data-example-layout
+        >
+            <Markdown>
+                {`
 # Markdown Component Example
 
 This component renders **markdown** content with support for *various* features including \`inline code\`.
@@ -52,6 +56,7 @@ function greet(user: User) {
 
 [Visit our website](https://example.com)
 `}
-        </Markdown>
+            </Markdown>
+        </div>
     )
 }

@@ -25,7 +25,10 @@ export default function ColorFieldThemePicker() {
     }
 
     return (
-        <div className='w-64'>
+        <div
+            className='w-full max-w-sm'
+            data-example-layout
+        >
             <ColorField
                 className='mb-2'
                 onChange={onChange}

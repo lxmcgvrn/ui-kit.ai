@@ -3,7 +3,10 @@ import { Button } from '@ui-kit.ai/components'
 
 export default function ButtonSlotRight() {
     return (
-        <div className='flex gap-2'>
+        <div
+            className='flex gap-2'
+            data-example-layout
+        >
             <Button
                 slotRight={<IconStar />}
                 variant='primary'

@@ -15,6 +15,7 @@ export const COLOR_SCHEMES = ['light', 'dark'] as const
 /**
  * Renders its children on a card like the docs' own, in a color scheme. Its
  * `toMatchScreenshot` compares the card with `__screenshots__/<name>.png`.
+ * Like the docs, the card centers its children, unless they lay themselves out.
  */
 export async function renderCard(children: ReactNode, scheme: (typeof COLOR_SCHEMES)[number]) {
     document.documentElement.style.colorScheme = scheme

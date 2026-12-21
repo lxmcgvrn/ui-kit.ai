@@ -3,18 +3,23 @@ import { FieldGroup, Input, SearchField, SearchFieldClearButton } from '@ui-kit.
 
 export default function SearchFieldDisabled() {
     return (
-        <SearchField
-            aria-label='Search'
-            isDisabled
+        <div
+            className='w-full max-w-sm'
+            data-example-layout
         >
-            <FieldGroup>
-                <Input
-                    icon={<IconSearch />}
-                    isBorderless
-                    placeholder='Search...'
-                />
-                <SearchFieldClearButton />
-            </FieldGroup>
-        </SearchField>
+            <SearchField
+                aria-label='Search'
+                isDisabled
+            >
+                <FieldGroup>
+                    <Input
+                        icon={<IconSearch />}
+                        isBorderless
+                        placeholder='Search...'
+                    />
+                    <SearchFieldClearButton />
+                </FieldGroup>
+            </SearchField>
+        </div>
     )
 }

@@ -6,13 +6,15 @@
 -   [React Aria](https://react-aria.adobe.com/Group)
 
 ```tsx
-import { FieldGroup, Input, TextField, TextFieldClearButton, TextFieldCopyButton, TextFieldVisibilityButton } from "@ui-kit.ai/components";
+import { FieldGroup, Input, TextField, TextFieldClearButton, TextFieldCopyButton } from "@ui-kit.ai/components";
 
-<TextField aria-label="City">
+<TextField
+  aria-label="Repository URL"
+  defaultValue="https://git.example.com/paperkite.git"
+>
   <FieldGroup>
-    <Input isBorderless placeholder="Enter your city..." />
+    <Input />
     <TextFieldClearButton />
-    <TextFieldVisibilityButton />
     <TextFieldCopyButton />
   </FieldGroup>
 </TextField>
@@ -25,34 +27,83 @@ Use a `FieldGroup` in one of two ways:
 -   **Inside a field**, like a `TextField`, to join its input and buttons under a single focus ring.
 -   **Around several fields**, to join them into one row while each keeps its own focus ring.
 
+Either way, a `FieldGroup` is a single row, one line tall.
+
 ### Dos and don'ts
 
 -   **Don't:** Wrap one field in a `FieldGroup`: its ring would surround the input, not its buttons.
--   **Do:** Set `isBorderless` on the fields in a `FieldGroup`, as the group draws the border.
 -   **Do:** Give each joined field its own `aria-label`, unless it already has a visible `Label`.
+-   **Don't:** Put a `TextArea` in a `FieldGroup`, or stack its items in a column.
 
 ## Examples
 
-### Select + TextField
+### Select + SearchField
 
 ```tsx
-import { FieldGroup, Input, Select, SelectButton, TextField } from "@ui-kit.ai/components";
+import { IconBrandNpm, IconBrandPython, IconBrandRust, IconSearch } from "@tabler/icons-react";
+import { FieldGroup, Input, SearchField, Select, SelectButton } from "@ui-kit.ai/components";
 
 <FieldGroup>
   <Select
-    aria-label="Country"
-    className="border-field border-r"
+    aria-label="Ecosystem"
+    className="w-auto shrink-0"
+    defaultValue="npm"
     items={[
-      { id: "ireland", textValue: "Ireland" },
-      { id: "united-kingdom", textValue: "United Kingdom" },
+      { icon: <IconBrandNpm />, id: "npm", textValue: "npm" },
+      { icon: <IconBrandPython />, id: "pypi", textValue: "PyPI" },
+      { icon: <IconBrandRust />, id: "crates", textValue: "crates.io" },
     ]}
-    name="country"
   >
-    <SelectButton isBorderless />
+    <SelectButton />
   </Select>
-  <TextField aria-label="City">
-    <Input isBorderless placeholder="Enter your city..." />
-  </TextField>
+  <SearchField aria-label="Package">
+    <Input icon={<IconSearch />} placeholder="Search packages..." />
+  </SearchField>
+</FieldGroup>
+```
+
+### ComboBox + Menu
+
+```tsx
+import { IconCloudDownload, IconDots, IconFileImport, IconFolderPlus } from "@tabler/icons-react";
+import { Button, ComboBox, ComboBoxButton, ComboBoxFieldGroup, ComboBoxInput, FieldGroup, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
+
+<FieldGroup>
+  <ComboBox
+    aria-label="Project"
+    items={[
+      { id: "paperkite", textValue: "paperkite" },
+      { id: "quiltdb", textValue: "quiltdb" },
+      { id: "tidewater-cli", textValue: "tidewater-cli" },
+    ]}
+  >
+    <ComboBoxFieldGroup>
+      <ComboBoxInput placeholder="Search projects..." />
+      <ComboBoxButton />
+    </ComboBoxFieldGroup>
+  </ComboBox>
+  <MenuTrigger>
+    <Button aria-label="More" isIcon variant="tertiary">
+      <IconDots />
+    </Button>
+    <Popover placement="bottom end">
+      <Menu
+        items={[
+          { icon: <IconFolderPlus />, id: "new", textValue: "New project" },
+          {
+            icon: <IconFileImport />,
+            id: "import",
+            textValue: "Import project",
+          },
+          {
+            icon: <IconCloudDownload />,
+            id: "clone",
+            textValue: "Clone repository",
+          },
+        ]}
+      />
+    </Popover>
+  </MenuTrigger>
 </FieldGroup>
 ```
 
@@ -64,8 +115,46 @@ import { FieldGroup, Input, Kbd, SearchField } from "@ui-kit.ai/components";
 
 <SearchField aria-label="Search">
   <FieldGroup>
-    <Input icon={<IconSearch />} isBorderless placeholder="Search..." />
+    <Input icon={<IconSearch />} placeholder="Search..." />
     <Kbd className="mr-1.5">/</Kbd>
+  </FieldGroup>
+</SearchField>
+```
+
+### Select + TextField + Button
+
+```tsx
+import { Button, FieldGroup, Input, Select, SelectButton, TextField } from "@ui-kit.ai/components";
+
+<FieldGroup>
+  <Select
+    aria-label="Base branch"
+    className="w-auto shrink-0"
+    defaultValue="main"
+    items={[
+      { id: "main", textValue: "main" },
+      { id: "next", textValue: "next" },
+    ]}
+  >
+    <SelectButton />
+  </Select>
+  <TextField aria-label="Branch name">
+    <Input placeholder="New branch name..." />
+  </TextField>
+  <Button variant="tertiary">Create</Button>
+</FieldGroup>
+```
+
+### SearchField + Loader
+
+```tsx
+import { IconSearch } from "@tabler/icons-react";
+import { FieldGroup, Input, Loader, SearchField } from "@ui-kit.ai/components";
+
+<SearchField aria-label="Search repositories" defaultValue="paperkite">
+  <FieldGroup>
+    <Input icon={<IconSearch />} />
+    <Loader className="mr-2" />
   </FieldGroup>
 </SearchField>
 ```

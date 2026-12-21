@@ -2,15 +2,20 @@ import { Button, Card, CardBody, CardHeader, CardTitle } from '@ui-kit.ai/compon
 
 export default function CardBorderedHeader() {
     return (
-        <Card className='w-full max-w-lg'>
-            <CardHeader variant='bordered'>
-                <CardTitle>Card title</CardTitle>
-                <Button variant='tertiary'>Edit</Button>
-            </CardHeader>
-            <CardBody>
-                This is the card body content. Lorem ipsum dolor sit amet, consectetur adipiscing
-                elit, sed do eiusmod tempor incididunt ut labore.
-            </CardBody>
-        </Card>
+        <div
+            className='w-full max-w-sm'
+            data-example-layout
+        >
+            <Card>
+                <CardHeader variant='bordered'>
+                    <CardTitle>Card title</CardTitle>
+                    <Button variant='tertiary'>Edit</Button>
+                </CardHeader>
+                <CardBody>
+                    This is the card body content. Lorem ipsum dolor sit amet, consectetur
+                    adipiscing elit, sed do eiusmod tempor incididunt ut labore.
+                </CardBody>
+            </Card>
+        </div>
     )
 }

@@ -3,7 +3,10 @@ import { Tag } from '@ui-kit.ai/components'
 
 export default function TagSlotLeft() {
     return (
-        <div className='grid grid-cols-4 gap-4'>
+        <div
+            className='grid grid-cols-4 gap-4'
+            data-example-layout
+        >
             <Tag
                 className='capitalize'
                 slotLeft={<IconCircleDot />}

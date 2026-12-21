@@ -18,7 +18,9 @@ import { Do, Dont, Guidelines } from './components/guidelines'
 import { PropsTable } from './components/props-table/props-table'
 import { getComponent } from './lib/components'
 
-// Looks the same as the library's `Markdown`, which can't render MDX.
+// Looks the same as the library's `Markdown`, which can't render MDX. A heading sets the space above it, which is
+// more than below it, so that it sits with what it heads. Text leaves less space below it than a figure, such as a
+// preview or a code block. Where two margins meet, the larger one wins.
 const mdxComponents: MDXComponents = {
     a: ({ children, href }: ComponentProps<'a'>) => (
         <Link
@@ -46,43 +48,47 @@ const mdxComponents: MDXComponents = {
     h2: (props: ComponentProps<'h2'>) => (
         <Heading
             {...props}
+            className='mt-16'
             level={2}
         />
     ),
     h3: (props: ComponentProps<'h3'>) => (
         <Heading
             {...props}
-            className='mb-6'
+            className='mt-12'
             level={3}
         />
     ),
     h4: (props: ComponentProps<'h4'>) => (
         <Heading
             {...props}
+            className='mt-8'
             level={4}
         />
     ),
     h5: (props: ComponentProps<'h5'>) => (
         <Heading
             {...props}
+            className='mt-8'
             level={5}
         />
     ),
     h6: (props: ComponentProps<'h6'>) => (
         <Heading
             {...props}
+            className='mt-8'
             level={6}
         />
     ),
     li: ({ children }: ComponentProps<'li'>) => <li className='my-2'>{children}</li>,
     Markdown,
     ol: ({ children }: ComponentProps<'ol'>) => (
-        <ol className='my-4 list-outside list-decimal pl-4'>{children}</ol>
+        <ol className='mb-4 list-outside list-decimal pl-4'>{children}</ol>
     ),
     pre: CodeFence,
     Props,
     ul: ({ children }: ComponentProps<'ul'>) => (
-        <ul className='my-4 list-outside list-disc pl-4'>{children}</ul>
+        <ul className='mb-4 list-outside list-disc pl-4'>{children}</ul>
     ),
 }
 
@@ -100,7 +106,7 @@ function CodeFence({
     const { children: code, className } = children.props
 
     return (
-        <Card className='my-8 flex items-start'>
+        <Card className='mb-8 flex items-start'>
             <CodeBlock
                 className='min-w-0 flex-1 p-4'
                 language={className?.replace('language-', '')}

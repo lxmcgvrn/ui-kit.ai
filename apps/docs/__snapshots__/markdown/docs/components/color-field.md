@@ -44,55 +44,53 @@ export default function ColorFieldThemePicker() {
   };
 
   return (
-    <div className="w-64">
-      <ColorField className="mb-2" onChange={onChange} value={value}>
-        <div className="flex items-center justify-between">
-          <Label>Accent Color</Label>
-        </div>
-        <FieldGroup>
-          <Input
-            icon={<ColorSwatch className="size-5" color={value} />}
-            isBorderless
-          />
-          <DialogTrigger>
-            <FieldButton>
-              <IconColorPicker />
-            </FieldButton>
-            <Popover>
-              <PopoverDialog className="min-w-64">
-                <ColorSlider
-                  channel="hue"
-                  className="mb-4"
-                  colorSpace="hsl"
-                  onChange={onChange}
-                  value={value}
-                >
-                  <Label>Hue</Label>
-                </ColorSlider>
-                <ColorSlider
-                  channel="saturation"
-                  className="mb-4"
-                  colorSpace="hsl"
-                  onChange={onChange}
-                  value={value}
-                >
-                  <Label>Saturation</Label>
-                </ColorSlider>
-                <ColorSlider
-                  channel="lightness"
-                  className="mb-4"
-                  colorSpace="hsl"
-                  onChange={onChange}
-                  value={value}
-                >
-                  <Label>Lightness</Label>
-                </ColorSlider>
-              </PopoverDialog>
-            </Popover>
-          </DialogTrigger>
-        </FieldGroup>
-      </ColorField>
-    </div>
+    <ColorField className="mb-2" onChange={onChange} value={value}>
+      <div className="flex items-center justify-between">
+        <Label>Accent Color</Label>
+      </div>
+      <FieldGroup>
+        <Input
+          icon={<ColorSwatch className="size-5" color={value} />}
+          isBorderless
+        />
+        <DialogTrigger>
+          <FieldButton>
+            <IconColorPicker />
+          </FieldButton>
+          <Popover>
+            <PopoverDialog className="min-w-64">
+              <ColorSlider
+                channel="hue"
+                className="mb-4"
+                colorSpace="hsl"
+                onChange={onChange}
+                value={value}
+              >
+                <Label>Hue</Label>
+              </ColorSlider>
+              <ColorSlider
+                channel="saturation"
+                className="mb-4"
+                colorSpace="hsl"
+                onChange={onChange}
+                value={value}
+              >
+                <Label>Saturation</Label>
+              </ColorSlider>
+              <ColorSlider
+                channel="lightness"
+                className="mb-4"
+                colorSpace="hsl"
+                onChange={onChange}
+                value={value}
+              >
+                <Label>Lightness</Label>
+              </ColorSlider>
+            </PopoverDialog>
+          </Popover>
+        </DialogTrigger>
+      </FieldGroup>
+    </ColorField>
   );
 }
 ```

@@ -18,23 +18,21 @@ import {
 import { twMerge } from 'tailwind-variants'
 
 export function ComponentPreviewTabs({
-    className,
     code,
     component,
     href,
     source,
 }: {
-    className?: string
     /** The example as shown: its imports and JSX. */
     code: ReactNode
     component: ReactNode
     /** The example's file on GitHub. */
     href: string
-    /** The example's whole file, which is what Copy copies. */
+    /** The example's file, without the element it lays itself out with, which is what Copy copies. */
     source: string
 }) {
     return (
-        <Card className={className}>
+        <Card className='mb-8'>
             <Tabs>
                 <div
                     className='flex'
@@ -61,12 +59,10 @@ export function ComponentPreviewTabs({
                     </div>
                 </div>
                 <CardBody>
-                    {/* Both stay mounted: demos keep their state, and the HTML has the code. */}
+                    {/* Both stay mounted: demos keep their state, and the HTML has the code for crawlers/agents. */}
                     <TabPanel
                         className={twMerge(
-                            // Code fills the width. Anything else is centered at its own size.
-                            'p-8',
-                            'flex items-center justify-center has-[pre]:block',
+                            'flex items-center-safe justify-center p-8',
                             'bg-[radial-gradient(var(--theme-default-bg-tint)_1px,transparent_1px)] bg-size-[16px_16px]',
                             'data-inert:hidden'
                         )}

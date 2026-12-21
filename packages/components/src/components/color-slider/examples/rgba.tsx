@@ -2,7 +2,10 @@ import { ColorSlider } from '@ui-kit.ai/components'
 
 export default function ColorSliderRGBA() {
     return (
-        <div className='flex w-full flex-col gap-4'>
+        <div
+            className='flex w-full max-w-sm flex-col gap-4'
+            data-example-layout
+        >
             <ColorSlider
                 channel='red'
                 defaultValue='#5B5BD6'

@@ -65,6 +65,14 @@ the examples are the documentation. They live in
   in its heading (`### Disabled`).
 - Make it as small as it can be: a few plain items, and no state, handlers, fake
   data or classes unless they're what it shows.
+- The docs and screenshots center an example. To lay it out any other way, such
+  as a row of buttons, a grid, or the width a component would take from its
+  parent, return an element marked `data-example-layout`, with only a
+  `className`. The docs and screenshots render it, and the code people read and
+  copy leaves it out.
+- Give an example that fills its parent, such as a field, a card or a table,
+  `w-full max-w-sm`: the width of a screenshot, so that every example of its
+  kind lines up. Make it fit, removing a column if it has to.
 - Compose, don't configure. Components are styled React Aria primitives, and
   richer behavior is built from children, so show the composition. Reaching for
   a prop that doesn't exist usually means a composition.
