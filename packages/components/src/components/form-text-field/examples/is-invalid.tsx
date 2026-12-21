@@ -25,7 +25,6 @@ export default function FormTextFieldIsInvalid() {
                     <FieldGroup>
                         <Input
                             icon={<IconAt />}
-                            isBorderless
                             placeholder='Enter your email address'
                         />
                         <TextFieldClearButton />

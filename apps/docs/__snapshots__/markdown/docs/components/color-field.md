@@ -49,10 +49,7 @@ export default function ColorFieldThemePicker() {
         <Label>Accent Color</Label>
       </div>
       <FieldGroup>
-        <Input
-          icon={<ColorSwatch className="size-5" color={value} />}
-          isBorderless
-        />
+        <Input icon={<ColorSwatch className="size-5" color={value} />} />
         <DialogTrigger>
           <FieldButton>
             <IconColorPicker />

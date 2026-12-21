@@ -208,6 +208,8 @@ const buttonStyle = tv({
     },
     variants: {
         isIcon: {
+            // A text button in a FieldGroup lines its text up with the fields beside it.
+            false: 'in-data-field-group:px-3',
             true: 'px-2',
         },
         variant: {

@@ -11,7 +11,7 @@ import { FieldGroup, Input, SearchField, SearchFieldClearButton } from "@ui-kit.
 
 <SearchField aria-label="Search">
   <FieldGroup>
-    <Input icon={<IconSearch />} isBorderless placeholder="Search..." />
+    <Input icon={<IconSearch />} placeholder="Search..." />
     <SearchFieldClearButton />
   </FieldGroup>
 </SearchField>
@@ -27,7 +27,7 @@ import { FieldGroup, Input, SearchField, SearchFieldClearButton } from "@ui-kit.
 
 <SearchField aria-label="Search" isDisabled>
   <FieldGroup>
-    <Input icon={<IconSearch />} isBorderless placeholder="Search..." />
+    <Input icon={<IconSearch />} placeholder="Search..." />
     <SearchFieldClearButton />
   </FieldGroup>
 </SearchField>
@@ -45,7 +45,7 @@ import { FieldGroup, Input, SearchField, SearchFieldClearButton } from "@ui-kit.
   isReadOnly
 >
   <FieldGroup>
-    <Input icon={<IconSearch />} isBorderless placeholder="Search..." />
+    <Input icon={<IconSearch />} placeholder="Search..." />
     <SearchFieldClearButton />
   </FieldGroup>
 </SearchField>
@@ -59,7 +59,7 @@ import { FieldGroup, Input, SearchField, SearchFieldClearButton } from "@ui-kit.
 
 <SearchField aria-label="Search" className="w-[300px]">
   <FieldGroup>
-    <Input icon={<IconSearch />} isBorderless placeholder="Search..." />
+    <Input icon={<IconSearch />} placeholder="Search..." />
     <SearchFieldClearButton />
   </FieldGroup>
 </SearchField>
@@ -73,7 +73,7 @@ import { FieldGroup, Input, SearchField, SearchFieldClearButton } from "@ui-kit.
 
 <SearchField aria-label="Search" defaultValue="Initial search term">
   <FieldGroup>
-    <Input icon={<IconSearch />} isBorderless placeholder="Search..." />
+    <Input icon={<IconSearch />} placeholder="Search..." />
     <SearchFieldClearButton />
   </FieldGroup>
 </SearchField>

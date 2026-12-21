@@ -17,11 +17,7 @@ import { FieldGroup, Form, FormSubmitButton, FormTextField, Input, Label, TextFi
   <FormTextField className="mb-4" name="email_address">
     <Label>This is a label for a field</Label>
     <FieldGroup>
-      <Input
-        icon={<IconAt />}
-        isBorderless
-        placeholder="Enter your email address"
-      />
+      <Input icon={<IconAt />} placeholder="Enter your email address" />
       <TextFieldClearButton />
     </FieldGroup>
   </FormTextField>
@@ -46,11 +42,7 @@ import { FieldGroup, Form, FormSubmitButton, FormTextField, Input, Label, TextFi
   <FormTextField className="mb-4" name="email_address">
     <Label>This is a label for a field</Label>
     <FieldGroup>
-      <Input
-        icon={<IconAt />}
-        isBorderless
-        placeholder="Enter your email address"
-      />
+      <Input icon={<IconAt />} placeholder="Enter your email address" />
       <TextFieldClearButton />
     </FieldGroup>
   </FormTextField>

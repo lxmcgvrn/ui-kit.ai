@@ -14,7 +14,6 @@ export default function SearchFieldWithDefaultValue() {
                 <FieldGroup>
                     <Input
                         icon={<IconSearch />}
-                        isBorderless
                         placeholder='Search...'
                     />
                     <SearchFieldClearButton />

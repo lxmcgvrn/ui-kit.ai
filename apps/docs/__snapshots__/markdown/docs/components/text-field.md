@@ -11,7 +11,7 @@ import { Description, FieldGroup, Input, Label, TextField, TextFieldClearButton,
 <TextField>
   <Label>This is a label for a field</Label>
   <FieldGroup>
-    <Input isBorderless placeholder="This is a placeholder" />
+    <Input placeholder="This is a placeholder" />
     <TextFieldClearButton />
     <TextFieldVisibilityButton />
     <TextFieldCopyButton />
@@ -30,7 +30,7 @@ import { Description, FieldGroup, Input, Label, TextField, TextFieldClearButton,
 <TextField isDisabled>
   <Label>This is a label for a field</Label>
   <FieldGroup>
-    <Input isBorderless placeholder="This is a placeholder" />
+    <Input placeholder="This is a placeholder" />
     <TextFieldClearButton />
     <TextFieldVisibilityButton />
     <TextFieldCopyButton />
@@ -47,7 +47,7 @@ import { Description, FieldGroup, Input, Label, TextField, TextFieldClearButton,
 <TextField isInvalid>
   <Label>This is a label for a field</Label>
   <FieldGroup>
-    <Input isBorderless placeholder="This is a placeholder" />
+    <Input placeholder="This is a placeholder" />
     <TextFieldClearButton />
     <TextFieldVisibilityButton />
     <TextFieldCopyButton />
@@ -64,7 +64,7 @@ import { Description, FieldGroup, Input, Label, TextField, TextFieldClearButton,
 <TextField isReadOnly>
   <Label>This is a label for a field</Label>
   <FieldGroup>
-    <Input isBorderless placeholder="This is a placeholder" />
+    <Input placeholder="This is a placeholder" />
     <TextFieldClearButton />
     <TextFieldVisibilityButton />
     <TextFieldCopyButton />

@@ -33,10 +33,7 @@ export function DemoForm() {
                 >
                     <Label>First name</Label>
                     <FieldGroup data-focus-within={true}>
-                        <Input
-                            isBorderless
-                            placeholder='e.g. John'
-                        />
+                        <Input placeholder='e.g. John' />
                         <TextFieldClearButton />
                     </FieldGroup>
                 </TextField>
@@ -47,10 +44,7 @@ export function DemoForm() {
                 >
                     <Label>Last name</Label>
                     <FieldGroup data-focus-within={true}>
-                        <Input
-                            isBorderless
-                            placeholder='e.g. Doe'
-                        />
+                        <Input placeholder='e.g. Doe' />
                         <TextFieldClearButton />
                     </FieldGroup>
                 </TextField>
@@ -66,7 +60,6 @@ export function DemoForm() {
                 <FieldGroup>
                     <Input
                         icon={<IconMail />}
-                        isBorderless
                         placeholder='e.g. john@doe.com'
                     />
                     <TextFieldClearButton />
@@ -101,7 +94,6 @@ export function DemoForm() {
                 <ComboBoxFieldGroup>
                     <ComboBoxInput
                         icon={<IconWorld />}
-                        isBorderless
                         placeholder='Type to search...'
                     />
                     <ComboBoxClearButton />

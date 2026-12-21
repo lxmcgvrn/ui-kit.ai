@@ -44,7 +44,6 @@ export default function FormComboBoxWithSections() {
                     <ComboBoxFieldGroup>
                         <ComboBoxInput
                             icon={<IconSearch />}
-                            isBorderless
                             placeholder='Type to search...'
                         />
                         <ComboBoxClearButton />

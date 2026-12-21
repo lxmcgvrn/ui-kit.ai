@@ -40,7 +40,6 @@ export const TextArea = ({ isBorderless, ref, ...props }: TextAreaProps) => {
                             : props.className
                     )
                 }
-                data-variant-borderless={isBorderless}
                 ref={ref}
             />
         </div>

@@ -2,8 +2,12 @@
 
 import type { GroupProps as RACGroupProps } from 'react-aria-components'
 
-import { type ForwardedRef } from 'react'
-import { composeRenderProps, Group as RACGroup } from 'react-aria-components'
+import { type ForwardedRef, useContext } from 'react'
+import {
+    composeRenderProps,
+    FieldErrorContext as RACFieldErrorContext,
+    Group as RACGroup,
+} from 'react-aria-components'
 import { tv } from 'tailwind-variants'
 
 import { fieldVariants } from '../../styles/field-variants'
@@ -20,11 +24,14 @@ export interface FieldGroupProps extends RACGroupProps {
 }
 
 /**
- * {@linkcode FieldGroup} styles several controls as a single field, such as an input together with its buttons.
+ * {@linkcode FieldGroup} styles a row of controls as a single field, such as an input together with its buttons.
  *
  * @see https://react-aria.adobe.com/Group
  */
 export function FieldGroup({ isBorderless, ref, ...props }: FieldGroupProps) {
+    // A field gives what it holds a place for its errors, so a group that has one is that field's box.
+    const isField = useContext(RACFieldErrorContext) != null
+
     return (
         <RACGroup
             {...props}
@@ -33,22 +40,30 @@ export function FieldGroup({ isBorderless, ref, ...props }: FieldGroupProps) {
                     ...renderProps,
                     className,
                     isBorderless,
+                    isField,
                 })
             )}
-            data-variant-borderless={isBorderless}
+            data-field-group
             ref={ref}
         />
     )
 }
 FieldGroup.displayName = 'FieldGroup'
 
+// The fields inside leave their border, background and corners to the group: see `fieldVariants`.
 const fieldGroupStyles = tv({
-    base: [
-        'group relative',
-        'flex items-center',
-        'overflow-hidden',
-        // The group's border takes the place of its fields' own.
-        '**:data-[variant-borderless=true]:border-0',
-    ],
+    base: ['group relative', 'flex items-center', 'overflow-hidden'],
     extend: fieldVariants,
+    variants: {
+        isField: {
+            // A row of fields: a line between each, in the group's border color, and each draws
+            // its own ring, inside the group's edge.
+            false: [
+                '*:border-0 *:border-inherit *:not-last:border-e',
+                'focus-visible:outline-0 **:data-focus-visible:-outline-offset-2',
+            ],
+            // A field's box: its ring stands for whatever inside has focus.
+            true: '**:focus-visible:outline-0',
+        },
+    },
 })

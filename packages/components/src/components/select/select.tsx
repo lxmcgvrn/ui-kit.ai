@@ -137,7 +137,6 @@ export function SelectButton({
                     typeof props.className === 'function' ? props.className(rp) : props.className
                 )
             }
-            data-variant-borderless={isBorderless}
         >
             {renderSlot(selectedItemIcon ?? slotLeft, {
                 className: 'text-placeholder svg-lh',

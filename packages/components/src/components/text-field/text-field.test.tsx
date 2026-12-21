@@ -17,7 +17,7 @@ const children = (
     <>
         <Label>City</Label>
         <FieldGroup>
-            <Input isBorderless />
+            <Input />
             <TextFieldClearButton />
             <TextFieldCopyButton />
             <TextFieldVisibilityButton />

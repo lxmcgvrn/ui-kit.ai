@@ -45,7 +45,6 @@ export default function FormComboBoxDisabledKeys() {
                     <ComboBoxFieldGroup>
                         <ComboBoxInput
                             icon={<IconSearch />}
-                            isBorderless
                             placeholder='Type to search...'
                         />
                         <ComboBoxClearButton />

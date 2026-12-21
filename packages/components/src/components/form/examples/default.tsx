@@ -56,7 +56,6 @@ export default function FormDefault() {
                     <FieldGroup>
                         <Input
                             icon={<IconAt />}
-                            isBorderless
                             placeholder='Enter your email address'
                         />
                         <TextFieldClearButton />
@@ -77,7 +76,6 @@ export default function FormDefault() {
                     <ComboBoxFieldGroup>
                         <ComboBoxInput
                             icon={<IconWorld />}
-                            isBorderless
                             placeholder='Type to search...'
                         />
                         <ComboBoxClearButton />

@@ -75,14 +75,14 @@ import { Card, CardBody, CardFooter, CardHeader, CardTitle, FieldGroup, Form, Fo
       <FormTextField className="mb-4" name="username" type="username">
         <Label>Username</Label>
         <FieldGroup>
-          <Input isBorderless />
+          <Input />
           <TextFieldClearButton />
         </FieldGroup>
       </FormTextField>
       <FormTextField className="mb-4" name="email" type="email">
         <Label>Email address</Label>
         <FieldGroup>
-          <Input isBorderless />
+          <Input />
           <TextFieldClearButton />
         </FieldGroup>
       </FormTextField>

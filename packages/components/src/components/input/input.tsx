@@ -60,7 +60,6 @@ export const Input = ({ icon, isBorderless, ref, ...props }: InputProps) => {
                             : props.className
                     )
                 }
-                data-variant-borderless={isBorderless}
                 ref={ref}
             />
         </div>
@@ -69,13 +68,7 @@ export const Input = ({ icon, isBorderless, ref, ...props }: InputProps) => {
 Input.displayName = 'Input'
 
 const inputStyles = tv({
-    base: [
-        'px-3 py-1.25',
-        'w-full',
-        'text-start',
-        // A field group around it draws the ring.
-        'in-data-focus-within:focus-visible:outline-0',
-    ],
+    base: ['px-3 py-1.25', 'w-full', 'text-start'],
     extend: fieldVariants,
     variants: {
         hasIcon: {

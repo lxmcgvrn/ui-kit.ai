@@ -1,6 +1,6 @@
 # FieldGroup
 
-`FieldGroup` styles several controls as a single field, such as an input together with its buttons.
+`FieldGroup` styles a row of controls as a single field, such as an input together with its buttons.
 
 -   [Source](https://github.com/lxmcgvrn/ui-kit.ai/blob/main/packages/components/src/components/field-group)
 -   [React Aria](https://react-aria.adobe.com/Group)

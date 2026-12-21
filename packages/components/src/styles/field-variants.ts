@@ -8,6 +8,8 @@ export const fieldVariants = tv({
         'placeholder:text-placeholder',
         // invalid
         'invalid:error group-invalid:error',
+        // A FieldGroup around it draws the border and background, and its edge rounds the corners.
+        'in-data-field-group:rounded-none in-data-field-group:border-0 in-data-field-group:bg-transparent',
     ],
     defaultVariants: {
         isBorderless: false,

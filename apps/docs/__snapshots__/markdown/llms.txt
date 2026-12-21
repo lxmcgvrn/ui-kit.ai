@@ -31,7 +31,7 @@
 - [EmptyState](https://ui-kit.ai/docs/components/empty-state.md): `EmptyState` stands in for missing data, such as a search with no results, and says what to do.
 - [FieldButton](https://ui-kit.ai/docs/components/field-button.md): `FieldButton` is a small button inside a field, such as one that clears, copies or reveals its value.
 - [FieldError](https://ui-kit.ai/docs/components/field-error.md): `FieldError` shows why a field's value is invalid, and screen readers read it out with the field.
-- [FieldGroup](https://ui-kit.ai/docs/components/field-group.md): `FieldGroup` styles several controls as a single field, such as an input together with its buttons.
+- [FieldGroup](https://ui-kit.ai/docs/components/field-group.md): `FieldGroup` styles a row of controls as a single field, such as an input together with its buttons.
 - [Form](https://ui-kit.ai/docs/components/form.md): `Form` holds a set of fields, which `react-hook-form` validates before it calls its `onSubmit` prop.
 - [FormCheckboxGroup](https://ui-kit.ai/docs/components/form-checkbox-group.md): `FormCheckboxGroup` is a [`CheckboxGroup`](https://ui-kit.ai/docs/components/checkbox-group) that gets its value and errors from its [`Form`](https://ui-kit.ai/docs/components/form), by `name`.
 - [FormComboBox](https://ui-kit.ai/docs/components/form-combo-box.md): `FormComboBox` is a [`ComboBox`](https://ui-kit.ai/docs/components/combo-box) that gets its value and validation errors from its [`Form`](https://ui-kit.ai/docs/components/form), by `name`.

@@ -45,7 +45,6 @@ export default function FormComboBoxIsInvalid() {
                     <ComboBoxFieldGroup>
                         <ComboBoxInput
                             icon={<IconSearch />}
-                            isBorderless
                             placeholder='Type to search...'
                         />
                         <ComboBoxClearButton />
