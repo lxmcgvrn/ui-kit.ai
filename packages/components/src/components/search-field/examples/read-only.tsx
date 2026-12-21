@@ -3,19 +3,24 @@ import { FieldGroup, Input, SearchField, SearchFieldClearButton } from '@ui-kit.
 
 export default function SearchFieldReadOnly() {
     return (
-        <SearchField
-            aria-label='Search'
-            defaultValue='Read only search field'
-            isReadOnly
+        <div
+            className='w-full max-w-sm'
+            data-example-layout
         >
-            <FieldGroup>
-                <Input
-                    icon={<IconSearch />}
-                    isBorderless
-                    placeholder='Search...'
-                />
-                <SearchFieldClearButton />
-            </FieldGroup>
-        </SearchField>
+            <SearchField
+                aria-label='Search'
+                defaultValue='Read only search field'
+                isReadOnly
+            >
+                <FieldGroup>
+                    <Input
+                        icon={<IconSearch />}
+                        isBorderless
+                        placeholder='Search...'
+                    />
+                    <SearchFieldClearButton />
+                </FieldGroup>
+            </SearchField>
+        </div>
     )
 }

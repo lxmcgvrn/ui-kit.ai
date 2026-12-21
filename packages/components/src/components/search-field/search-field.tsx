@@ -33,10 +33,10 @@ export function SearchField({ children = <Input />, ref, ...props }: SearchField
             {...props}
             className={(renderProps) =>
                 twMerge(
+                    'group relative w-full grow',
                     typeof props.className === 'function'
                         ? props.className(renderProps)
-                        : props.className,
-                    'group relative w-full grow'
+                        : props.className
                 )
             }
             ref={ref}
