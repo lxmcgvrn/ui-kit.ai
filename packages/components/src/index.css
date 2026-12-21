@@ -17,7 +17,7 @@
 Sizes an icon, or the icons inside an element, to the text: as wide as the
 text is tall, and a line tall, so that an icon button matches a text one.
 */
-@utility fit-icon-to-text {
+@utility svg-lh {
     &:is(svg),
     & svg {
         width: 1em;

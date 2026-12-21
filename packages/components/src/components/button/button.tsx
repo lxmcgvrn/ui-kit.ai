@@ -199,7 +199,7 @@ const buttonStyle = tv({
         'px-4 py-1.25',
         'has-data-[slot=slot-left]:pl-3',
         'has-data-[slot=slot-right]:pr-3',
-        'fit-icon-to-text',
+        'svg-lh',
         'disabled:cursor-not-allowed',
         'disabled:opacity-50',
     ],

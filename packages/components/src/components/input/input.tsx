@@ -40,7 +40,7 @@ export const Input = ({ icon, isBorderless, ref, ...props }: InputProps) => {
                         'absolute inset-y-0 left-0',
                         'flex items-center justify-center',
                         'pointer-events-none',
-                        'fit-icon-to-text'
+                        'svg-lh'
                     )}
                 >
                     {icon}
