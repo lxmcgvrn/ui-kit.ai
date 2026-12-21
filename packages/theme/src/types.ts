@@ -7,6 +7,7 @@ export enum Color {
     BORDER_DEFAULT = 'border-default',
     BORDER_FIELD = 'border-field',
     BORDER_FIELD_HOVER = 'border-field-hover',
+    OUTLINE_FOCUS = 'outline-focus',
     TEXT_ACCENT = 'text-accent',
     TEXT_HI_CONTRAST = 'text-hi-contrast',
     TEXT_LO_CONTRAST = 'text-lo-contrast',

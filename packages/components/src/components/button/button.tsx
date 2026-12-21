@@ -190,7 +190,7 @@ interface ButtonCommonProps {
 
 const buttonStyle = tv({
     base: [
-        'rounded-sm',
+        'focus-ring rounded-sm',
         'border',
         'inline-flex shrink-0 items-center justify-center gap-1.5',
         'text-center text-sm font-medium',

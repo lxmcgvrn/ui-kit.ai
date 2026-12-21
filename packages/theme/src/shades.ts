@@ -63,6 +63,33 @@ const BG_BASE: ShadeLightDark = {
     },
 }
 
+const BG_BASE_RAISED: ShadeLightDark = {
+    dark: {
+        muted: (hsl) => ({
+            ...hsl,
+            l: 0.1,
+            s: 0.06,
+        }),
+        vibrant: (hsl) => ({
+            ...hsl,
+            l: 0.11,
+            s: 0.31,
+        }),
+    },
+    light: {
+        muted: (hsl) => ({
+            ...hsl,
+            l: 0.98,
+            s: 0.2,
+        }),
+        vibrant: (hsl) => ({
+            ...hsl,
+            l: 0.98,
+            s: 1,
+        }),
+    },
+}
+
 const BG_PRIMARY: ShadeLightDark = {
     dark: {
         muted: (hsl) => {
@@ -149,6 +176,54 @@ const TEXT_ACCENT: ShadeLightDark = {
     },
 }
 
+const BG_PRIMARY_HOVER: ShadeLightDark = {
+    dark: {
+        muted: (hsl) => {
+            const primary = BG_PRIMARY.dark.muted(hsl)
+            return { ...primary, l: primary.l + 0.05 }
+        },
+        vibrant: (hsl) => {
+            const primary = BG_PRIMARY.dark.vibrant(hsl)
+            return { ...primary, l: primary.l + 0.05 }
+        },
+    },
+    light: {
+        muted: (hsl) => {
+            const primary = BG_PRIMARY.light.muted(hsl)
+            return { ...primary, l: primary.l + 0.05 }
+        },
+        vibrant: (hsl) => {
+            const primary = BG_PRIMARY.light.vibrant(hsl)
+            return { ...primary, l: primary.l + 0.05 }
+        },
+    },
+}
+
+/**
+ * A button's hover color, darkened in light mode and lightened in dark mode until it has a
+ * contrast of 3:1 with the page's backgrounds, as WCAG asks of a focus indicator.
+ */
+function outlineFocus(mode: 'dark' | 'light'): ShadeFn {
+    const step = mode === 'dark' ? 0.01 : -0.01
+
+    return (hsl) => {
+        const backgrounds = [BG_BASE, BG_BASE_RAISED].map((shade) => shade[mode].muted(hsl))
+        const isFaint = (color: Hsl) =>
+            backgrounds.some((background) => wcagContrast(color, background) < 3)
+
+        let color = BG_PRIMARY_HOVER[mode].vibrant(hsl)
+        while (isFaint(color) && color.l > 0 && color.l < 1) {
+            color = { ...color, l: Math.min(1, Math.max(0, color.l + step)) }
+        }
+        return color
+    }
+}
+
+const OUTLINE_FOCUS: ShadeLightDark = {
+    dark: { muted: outlineFocus('dark'), vibrant: outlineFocus('dark') },
+    light: { muted: outlineFocus('light'), vibrant: outlineFocus('light') },
+}
+
 // const textAccentFn: ShadeFn = (hsl) => {
 //     const contrastRatio = wcagContrast(hsl, TEXT_HI_CONTRAST.light.vibrant(hsl))
 
@@ -161,55 +236,9 @@ const TEXT_ACCENT: ShadeLightDark = {
 
 export const SHADES: Shades = {
     [Color.BG_BASE]: BG_BASE,
-    [Color.BG_BASE_RAISED]: {
-        dark: {
-            muted: (hsl) => ({
-                ...hsl,
-                l: 0.1,
-                s: 0.06,
-            }),
-            vibrant: (hsl) => ({
-                ...hsl,
-                l: 0.11,
-                s: 0.31,
-            }),
-        },
-        light: {
-            muted: (hsl) => ({
-                ...hsl,
-                l: 0.98,
-                s: 0.2,
-            }),
-            vibrant: (hsl) => ({
-                ...hsl,
-                l: 0.98,
-                s: 1,
-            }),
-        },
-    },
+    [Color.BG_BASE_RAISED]: BG_BASE_RAISED,
     [Color.BG_PRIMARY]: BG_PRIMARY,
-    [Color.BG_PRIMARY_HOVER]: {
-        dark: {
-            muted: (hsl) => {
-                const primary = BG_PRIMARY.dark.muted(hsl)
-                return { ...primary, l: primary.l + 0.05 }
-            },
-            vibrant: (hsl) => {
-                const primary = BG_PRIMARY.dark.vibrant(hsl)
-                return { ...primary, l: primary.l + 0.05 }
-            },
-        },
-        light: {
-            muted: (hsl) => {
-                const primary = BG_PRIMARY.light.muted(hsl)
-                return { ...primary, l: primary.l + 0.05 }
-            },
-            vibrant: (hsl) => {
-                const primary = BG_PRIMARY.light.vibrant(hsl)
-                return { ...primary, l: primary.l + 0.05 }
-            },
-        },
-    },
+    [Color.BG_PRIMARY_HOVER]: BG_PRIMARY_HOVER,
     [Color.BG_TINT]: {
         dark: {
             muted: (hsl) => ({
@@ -326,6 +355,7 @@ export const SHADES: Shades = {
             }),
         },
     },
+    [Color.OUTLINE_FOCUS]: OUTLINE_FOCUS,
     [Color.TEXT_ACCENT]: TEXT_ACCENT,
     [Color.TEXT_HI_CONTRAST]: TEXT_HI_CONTRAST,
     [Color.TEXT_LO_CONTRAST]: {

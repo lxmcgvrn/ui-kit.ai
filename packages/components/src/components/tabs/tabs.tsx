@@ -111,7 +111,9 @@ Tab.displayName = 'Tab'
 const tabStyles = tv({
     base: [
         'px-5 py-2.5',
-        '-outline-offset-4!',
+        // outlines the text, so that the tab's own corners, and its line, stay straight
+        'relative outline-0 before:absolute before:inset-x-3 before:inset-y-1.5 before:rounded-sm',
+        'before:outline-focus focus-visible:before:outline-2',
         'text-lo-contrast text-sm whitespace-nowrap',
         'font-medium',
         'flex items-center',
@@ -123,7 +125,7 @@ const tabStyles = tv({
         // selected
         'selected:text-hi-contrast',
         'selected:border-(--theme-default-bg-primary)',
-        // selected
+        // disabled
         'disabled:text-placeholder',
         'disabled:selected:text-lo-contrast forced-color-adjust-none',
         // horizontal
@@ -150,7 +152,7 @@ export function TabPanel(props: TabPanelProps) {
             {...props}
             className={(rp) =>
                 twMerge(
-                    'flex-1 outline-0',
+                    'focus-ring flex-1 rounded-sm',
                     typeof props.className === 'function' ? props.className(rp) : props.className
                 )
             }

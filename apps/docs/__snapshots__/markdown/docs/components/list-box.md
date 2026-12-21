@@ -50,90 +50,6 @@ import { ListBox } from "@ui-kit.ai/components";
 />
 ```
 
-### Invalid
-
-```tsx
-import { IconApple, IconBanana, IconCarrot, IconLeaf } from "@tabler/icons-react";
-import { ListBox } from "@ui-kit.ai/components";
-
-<ListBox
-  items={[
-    {
-      id: "fruits",
-      items: [
-        { icon: <IconBanana />, id: "banana", textValue: "Banana" },
-        { icon: <IconApple />, id: "apple", textValue: "Apple" },
-      ],
-      textValue: "Fruits",
-    },
-    {
-      id: "vegetables",
-      items: [
-        { icon: <IconCarrot />, id: "carrot", textValue: "Carrot" },
-        { icon: <IconLeaf />, id: "spinach", textValue: "Spinach" },
-      ],
-      textValue: "Vegetables",
-    },
-  ]}
-/>
-```
-
-### Borderless
-
-```tsx
-import { IconApple, IconBanana, IconCarrot, IconLeaf } from "@tabler/icons-react";
-import { ListBox } from "@ui-kit.ai/components";
-
-<ListBox
-  items={[
-    {
-      id: "fruits",
-      items: [
-        { icon: <IconBanana />, id: "banana", textValue: "Banana" },
-        { icon: <IconApple />, id: "apple", textValue: "Apple" },
-      ],
-      textValue: "Fruits",
-    },
-    {
-      id: "vegetables",
-      items: [
-        { icon: <IconCarrot />, id: "carrot", textValue: "Carrot" },
-        { icon: <IconLeaf />, id: "spinach", textValue: "Spinach" },
-      ],
-      textValue: "Vegetables",
-    },
-  ]}
-/>
-```
-
-### Disabled
-
-```tsx
-import { IconApple, IconBanana, IconCarrot, IconLeaf } from "@tabler/icons-react";
-import { ListBox } from "@ui-kit.ai/components";
-
-<ListBox
-  items={[
-    {
-      id: "fruits",
-      items: [
-        { icon: <IconBanana />, id: "banana", textValue: "Banana" },
-        { icon: <IconApple />, id: "apple", textValue: "Apple" },
-      ],
-      textValue: "Fruits",
-    },
-    {
-      id: "vegetables",
-      items: [
-        { icon: <IconCarrot />, id: "carrot", textValue: "Carrot" },
-        { icon: <IconLeaf />, id: "spinach", textValue: "Spinach" },
-      ],
-      textValue: "Vegetables",
-    },
-  ]}
-/>
-```
-
 ### Sections
 
 ```tsx
@@ -158,6 +74,75 @@ import { ListBox } from "@ui-kit.ai/components";
       ],
       textValue: "Vegetables",
     },
+  ]}
+/>
+```
+
+### Selection
+
+```tsx
+import { IconApple, IconBanana, IconCarrot, IconLeaf } from "@tabler/icons-react";
+import { ListBox } from "@ui-kit.ai/components";
+
+<ListBox
+  defaultSelectedKeys={["apple", "carrot"]}
+  items={[
+    { icon: <IconApple />, id: "apple", textValue: "Apple" },
+    { icon: <IconBanana />, id: "banana", textValue: "Banana" },
+    { icon: <IconCarrot />, id: "carrot", textValue: "Carrot" },
+    { icon: <IconLeaf />, id: "spinach", textValue: "Spinach" },
+  ]}
+  selectionMode="multiple"
+/>
+```
+
+### With descriptions
+
+```tsx
+import { IconApple, IconBanana, IconCarrot, IconLeaf } from "@tabler/icons-react";
+import { ListBox } from "@ui-kit.ai/components";
+
+<ListBox
+  items={[
+    {
+      description: "Crisp and sweet",
+      icon: <IconApple />,
+      id: "apple",
+      textValue: "Apple",
+    },
+    {
+      description: "Soft and creamy",
+      icon: <IconBanana />,
+      id: "banana",
+      textValue: "Banana",
+    },
+    {
+      description: "Crunchy and earthy",
+      icon: <IconCarrot />,
+      id: "carrot",
+      textValue: "Carrot",
+    },
+    {
+      description: "Leafy and mild",
+      icon: <IconLeaf />,
+      id: "spinach",
+      textValue: "Spinach",
+    },
+  ]}
+/>
+```
+
+### Intent: Error
+
+```tsx
+import { IconCopy, IconPencil, IconTrash } from "@tabler/icons-react";
+import { ListBox } from "@ui-kit.ai/components";
+
+<ListBox
+  items={[
+    { icon: <IconPencil />, id: "rename", textValue: "Rename" },
+    { icon: <IconCopy />, id: "duplicate", textValue: "Duplicate" },
+    { icon: <IconTrash />, id: "delete", intent: "error", textValue: "Delete" },
   ]}
 />
 ```

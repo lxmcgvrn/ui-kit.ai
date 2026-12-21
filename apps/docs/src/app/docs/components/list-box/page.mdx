@@ -1,9 +1,9 @@
 import ListBoxDefault from '@ui-kit.ai/components/list-box/examples/default'
 import ListBoxDisabledKeys from '@ui-kit.ai/components/list-box/examples/disabled-keys'
-import ListBoxInvalid from '@ui-kit.ai/components/list-box/examples/invalid'
-import ListBoxIsBorderless from '@ui-kit.ai/components/list-box/examples/is-borderless'
-import ListBoxIsDisabled from '@ui-kit.ai/components/list-box/examples/is-disabled'
+import ListBoxIntentError from '@ui-kit.ai/components/list-box/examples/intent-error'
 import ListBoxSections from '@ui-kit.ai/components/list-box/examples/sections'
+import ListBoxSelection from '@ui-kit.ai/components/list-box/examples/selection'
+import ListBoxWithDescriptions from '@ui-kit.ai/components/list-box/examples/with-descriptions'
 
 import { getComponentMetadata } from '../../../../lib/pages'
 
@@ -23,28 +23,28 @@ export const generateMetadata = () => getComponentMetadata('list-box')
     <ListBoxDisabledKeys />
 </ComponentPreview>
 
-### Invalid
-
-<ComponentPreview name='list-box/invalid'>
-    <ListBoxInvalid />
-</ComponentPreview>
-
-### Borderless
-
-<ComponentPreview name='list-box/is-borderless'>
-    <ListBoxIsBorderless />
-</ComponentPreview>
-
-### Disabled
-
-<ComponentPreview name='list-box/is-disabled'>
-    <ListBoxIsDisabled />
-</ComponentPreview>
-
 ### Sections
 
 <ComponentPreview name='list-box/sections'>
     <ListBoxSections />
+</ComponentPreview>
+
+### Selection
+
+<ComponentPreview name='list-box/selection'>
+    <ListBoxSelection />
+</ComponentPreview>
+
+### With descriptions
+
+<ComponentPreview name='list-box/with-descriptions'>
+    <ListBoxWithDescriptions />
+</ComponentPreview>
+
+### Intent: Error
+
+<ComponentPreview name='list-box/intent-error'>
+    <ListBoxIntentError />
 </ComponentPreview>
 
 ## Props

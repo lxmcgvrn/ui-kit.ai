@@ -3,7 +3,7 @@ import { tv } from 'tailwind-variants'
 export const fieldVariants = tv({
     base: [
         'text-hi-contrast text-sm',
-        'rounded-sm',
+        'focus-ring rounded-sm',
         'disabled:text-placeholder',
         'placeholder:text-placeholder',
         // invalid
