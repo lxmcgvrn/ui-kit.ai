@@ -135,7 +135,6 @@ function HeroCtaPrimary({ className }: { className?: string }) {
     return (
         <div className={twMerge('flex gap-2 w-min', className)}>
             <LinkButton
-                className='h-10!'
                 href={hrefs.docs.getting_started.installation}
                 slotRight={<IconChevronRight />}
             >
@@ -146,12 +145,12 @@ function HeroCtaPrimary({ className }: { className?: string }) {
                 isReadOnly
                 value='npm i @ui-kit.ai/components'
             >
-                <FieldGroup className='h-10!'>
+                <FieldGroup>
                     <Input
                         className='font-mono'
                         isBorderless
                     />
-                    <TextFieldCopyButton className='size-7.5!' />
+                    <TextFieldCopyButton />
                 </FieldGroup>
             </TextField>
         </div>

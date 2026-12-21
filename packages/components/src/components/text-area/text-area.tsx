@@ -49,6 +49,6 @@ export const TextArea = ({ isBorderless, ref, ...props }: TextAreaProps) => {
 TextArea.displayName = 'TextArea'
 
 const textAreaStyles = tv({
-    base: ['px-3 py-1.5', 'text-sm', 'w-full', 'text-start align-middle', 'min-h-24'],
+    base: ['px-3 py-1.25', 'w-full', 'text-start', 'min-h-24'],
     extend: fieldVariants,
 })

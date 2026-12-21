@@ -20,12 +20,10 @@ export function FieldButton({ ...props }: FieldButtonProps) {
             {...props}
             className={(rp) =>
                 twMerge(
-                    'size-6!',
-                    'align-middle',
+                    'px-1 py-px',
                     'text-placeholder',
                     'group-invalid:error',
                     'not-last-of-type:mr-px last-of-type:mr-1',
-                    '[&_svg]:size-3 [&_svg]:shrink-0',
                     typeof props.className === 'function' ? props.className(rp) : props.className
                 )
             }

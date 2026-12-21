@@ -80,10 +80,10 @@ function OptionsItem<TType extends OptionType>({
                     {props.icon != null ? (
                         <div
                             className={twMerge(
-                                'flex items-center justify-center',
+                                'flex',
                                 'text-lo-contrast',
                                 'pointer-events-none',
-                                'size-4 [&_svg]:size-3 [&_svg]:shrink-0'
+                                'svg-lh'
                             )}
                         >
                             {props.icon}
@@ -110,7 +110,7 @@ function OptionsItem<TType extends OptionType>({
                     {showCheckmarkOnSelected === true && isSelected ? (
                         <IconCheck
                             aria-hidden
-                            className='text-lo-contrast size-3'
+                            className='text-lo-contrast svg-lh'
                         />
                     ) : null}
                 </>

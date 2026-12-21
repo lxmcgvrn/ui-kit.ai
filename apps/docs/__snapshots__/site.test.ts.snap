@@ -46,7 +46,7 @@ exports[`/docs/components/field-button 1`] = `{"document":29742,"font":173580,"s
 
 exports[`/docs/components/field-error 1`] = `{"document":18216,"font":173580,"stylesheet":12683,"script":291554}`;
 
-exports[`/docs/components/field-group 1`] = `{"document":32156,"font":173580,"stylesheet":12767,"script":291736}`;
+exports[`/docs/components/field-group 1`] = `{"document":32137,"font":173580,"stylesheet":12750,"script":291771}`;
 
 exports[`/docs/components/form 1`] = `{"document":23868,"font":173580,"stylesheet":12683,"script":335102}`;
 

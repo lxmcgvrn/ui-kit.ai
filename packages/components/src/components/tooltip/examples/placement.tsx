@@ -21,7 +21,7 @@ export default function TooltipPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <IconArrowUpLeft className='size-4' />
+                    <IconArrowUpLeft />
                 </Button>
                 <Tooltip placement='top left'>top left</Tooltip>
             </TooltipTrigger>
@@ -30,7 +30,7 @@ export default function TooltipPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <IconArrowUp className='size-4' />
+                    <IconArrowUp />
                 </Button>
                 <Tooltip placement='top'>top</Tooltip>
             </TooltipTrigger>
@@ -39,7 +39,7 @@ export default function TooltipPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <IconArrowUpRight className='size-4' />
+                    <IconArrowUpRight />
                 </Button>
                 <Tooltip placement='top right'>top right</Tooltip>
             </TooltipTrigger>
@@ -48,7 +48,7 @@ export default function TooltipPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <IconArrowLeft className='size-4' />
+                    <IconArrowLeft />
                 </Button>
                 <Tooltip placement='left'>left</Tooltip>
             </TooltipTrigger>
@@ -58,7 +58,7 @@ export default function TooltipPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <IconArrowRight className='size-4' />
+                    <IconArrowRight />
                 </Button>
                 <Tooltip placement='right'>right</Tooltip>
             </TooltipTrigger>
@@ -67,7 +67,7 @@ export default function TooltipPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <IconArrowDownLeft className='size-4' />
+                    <IconArrowDownLeft />
                 </Button>
                 <Tooltip placement='bottom left'>bottom left</Tooltip>
             </TooltipTrigger>
@@ -76,7 +76,7 @@ export default function TooltipPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <IconArrowDown className='size-4' />
+                    <IconArrowDown />
                 </Button>
                 <Tooltip placement='bottom'>bottom</Tooltip>
             </TooltipTrigger>
@@ -85,7 +85,7 @@ export default function TooltipPlacement() {
                     isIcon
                     variant='secondary'
                 >
-                    <IconArrowDownRight className='size-4' />
+                    <IconArrowDownRight />
                 </Button>
                 <Tooltip placement='bottom right'>bottom right</Tooltip>
             </TooltipTrigger>

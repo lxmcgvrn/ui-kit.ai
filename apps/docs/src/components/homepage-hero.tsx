@@ -97,7 +97,7 @@ function ChatTextArea() {
                 isReadOnly
             >
                 <Input
-                    className='p-0! mb-2'
+                    className='mb-2 px-0'
                     isBorderless
                     placeholder='Ask anything...'
                 />
@@ -116,7 +116,7 @@ function ChatTextArea() {
                     <IconPaperclip />
                 </TagButton>
                 <Button
-                    className='size-6! ml-auto rounded-full'
+                    className='px-1 py-px ml-auto rounded-full'
                     excludeFromTabOrder
                     isIcon
                 >

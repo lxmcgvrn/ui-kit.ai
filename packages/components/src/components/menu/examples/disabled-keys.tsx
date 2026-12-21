@@ -5,7 +5,6 @@ export default function MenuDisabledKeys() {
     return (
         <MenuTrigger>
             <Button
-                className='px-2'
                 isIcon
                 variant='secondary'
             >

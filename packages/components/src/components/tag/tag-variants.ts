@@ -2,14 +2,13 @@ import { tv } from 'tailwind-variants'
 
 export const tagVariants = tv({
     base: [
-        'h-6 min-w-6',
         'text-center text-sm font-medium',
         // 'shadow-xs',
         'inline-flex shrink-0 items-center justify-center gap-1.5',
         'rounded-full border',
-        '[&_svg]:size-3 [&_svg]:shrink-0',
+        'svg-lh',
         // padding
-        'px-3 py-1.5',
+        'px-3 py-px',
         'has-data-[slot=slot-left]:pl-1.5',
         'has-data-[slot=slot-right]:pr-1.5',
     ],

@@ -43,6 +43,12 @@ export function FieldGroup({ isBorderless, ref, ...props }: FieldGroupProps) {
 FieldGroup.displayName = 'FieldGroup'
 
 const fieldGroupStyles = tv({
-    base: ['group relative', 'flex items-center', 'overflow-hidden'],
+    base: [
+        'group relative',
+        'flex items-center',
+        'overflow-hidden',
+        // The group's border takes the place of its fields' own.
+        '**:data-[variant-borderless=true]:border-0',
+    ],
     extend: fieldVariants,
 })

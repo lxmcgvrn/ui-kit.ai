@@ -5,7 +5,6 @@ export default function MenuWithSections() {
     return (
         <MenuTrigger>
             <Button
-                className='px-2'
                 isIcon
                 variant='secondary'
             >
