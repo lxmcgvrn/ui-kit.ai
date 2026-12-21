@@ -48,7 +48,7 @@ export function Alert({
         >
             {renderSlot(icon, {
                 'aria-hidden': true,
-                className: 'size-4 shrink-0',
+                className: 'svg-lh',
                 role: 'img',
             })}
             <div>
@@ -85,9 +85,10 @@ const alertStyles = tv({
         'text-lo-contrast',
         'p-2 pl-3',
         'flex items-center gap-3',
+        'text-sm',
     ],
 })
 
 const titleStyles = tv({
-    base: 'mb-0 block text-sm font-medium',
+    base: 'block font-medium',
 })

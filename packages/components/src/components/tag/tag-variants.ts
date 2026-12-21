@@ -2,7 +2,6 @@ import { tv } from 'tailwind-variants'
 
 export const tagVariants = tv({
     base: [
-        'min-w-6',
         'text-center text-sm font-medium',
         // 'shadow-xs',
         'inline-flex shrink-0 items-center justify-center gap-1.5',

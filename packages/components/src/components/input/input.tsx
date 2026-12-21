@@ -69,7 +69,7 @@ export const Input = ({ icon, isBorderless, ref, ...props }: InputProps) => {
 Input.displayName = 'Input'
 
 const inputStyles = tv({
-    base: ['px-3 py-1.25', 'w-full', 'text-start align-middle'],
+    base: ['px-3 py-1.25', 'w-full', 'text-start'],
     extend: fieldVariants,
     variants: {
         hasIcon: {

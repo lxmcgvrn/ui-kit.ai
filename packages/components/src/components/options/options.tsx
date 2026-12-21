@@ -80,7 +80,7 @@ function OptionsItem<TType extends OptionType>({
                     {props.icon != null ? (
                         <div
                             className={twMerge(
-                                'flex items-center justify-center',
+                                'flex',
                                 'text-lo-contrast',
                                 'pointer-events-none',
                                 'svg-lh'

@@ -238,7 +238,7 @@ function ColumnSortControl({ sortDirection }: { sortDirection: RACSortDirection 
     return (
         <span
             className={twMerge(
-                'flex items-center justify-center',
+                'flex',
                 'svg-lh',
                 'transition-opacity',
                 'forced-colors:text-[ButtonText]',

@@ -21,7 +21,6 @@ export function FieldButton({ ...props }: FieldButtonProps) {
             className={(rp) =>
                 twMerge(
                     'px-1 py-px',
-                    'align-middle',
                     'text-placeholder',
                     'group-invalid:error',
                     'not-last-of-type:mr-px last-of-type:mr-1',
