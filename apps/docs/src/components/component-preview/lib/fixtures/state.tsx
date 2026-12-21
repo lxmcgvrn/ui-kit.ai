@@ -7,11 +7,16 @@ export default function State() {
     const [count, setCount] = useState(0)
 
     return (
-        <Button
-            onPress={() => setCount(count + 1)}
-            variant='primary'
+        <div
+            className='m-auto'
+            data-example-layout
         >
-            {count}
-        </Button>
+            <Button
+                onPress={() => setCount(count + 1)}
+                variant='primary'
+            >
+                {count}
+            </Button>
+        </div>
     )
 }

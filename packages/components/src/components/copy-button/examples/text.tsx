@@ -1,5 +1,12 @@
 import { CopyButton } from '@ui-kit.ai/components'
 
 export default function CopyButtonText() {
-    return <CopyButton value='npm i @ui-kit.ai/components'>Copy command</CopyButton>
+    return (
+        <div
+            className='m-auto'
+            data-example-layout
+        >
+            <CopyButton value='npm i @ui-kit.ai/components'>Copy command</CopyButton>
+        </div>
+    )
 }

@@ -1,5 +1,12 @@
 import { Avatar } from '@ui-kit.ai/components'
 
 export default function AvatarSingleName() {
-    return <Avatar name='Alex' />
+    return (
+        <div
+            className='m-auto'
+            data-example-layout
+        >
+            <Avatar name='Alex' />
+        </div>
+    )
 }

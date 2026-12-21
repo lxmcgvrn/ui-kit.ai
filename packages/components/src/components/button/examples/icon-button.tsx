@@ -4,7 +4,7 @@ import { Button } from '@ui-kit.ai/components'
 export default function ButtonIconButton() {
     return (
         <div
-            className='flex gap-2'
+            className='m-auto flex gap-2'
             data-example-layout
         >
             <Button

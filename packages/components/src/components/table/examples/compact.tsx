@@ -3,7 +3,7 @@ import { Cell, Column, Heading, Row, Table, TableBody, TableHeader } from '@ui-k
 export default function TableCompact() {
     return (
         <div
-            className='w-full'
+            className='m-auto w-full'
             data-example-layout
         >
             <Heading level={3}>Stocks</Heading>

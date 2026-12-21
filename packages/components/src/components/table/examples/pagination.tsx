@@ -19,7 +19,10 @@ import {
 
 export default function TablePagination() {
     return (
-        <div data-example-layout>
+        <div
+            className='m-auto'
+            data-example-layout
+        >
             <Table aria-label='Table'>
                 <TableHeader>
                     <Column isRowHeader>Code</Column>

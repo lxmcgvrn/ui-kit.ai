@@ -13,27 +13,32 @@ import {
 
 export default function FormSubmitButtonDefault() {
     return (
-        <Form
-            className='flex flex-col'
-            onSubmit={async () => {
-                await new Promise((resolve) => setTimeout(resolve, 1000))
-            }}
+        <div
+            className='m-auto'
+            data-example-layout
         >
-            <FormTextField
-                className='mb-4'
-                name='email_address'
+            <Form
+                className='flex flex-col'
+                onSubmit={async () => {
+                    await new Promise((resolve) => setTimeout(resolve, 1000))
+                }}
             >
-                <Label>This is a label for a field</Label>
-                <FieldGroup>
-                    <Input
-                        icon={<IconAt />}
-                        isBorderless
-                        placeholder='Enter your email address'
-                    />
-                    <TextFieldClearButton />
-                </FieldGroup>
-            </FormTextField>
-            <FormSubmitButton className='ml-auto'>Submit</FormSubmitButton>
-        </Form>
+                <FormTextField
+                    className='mb-4'
+                    name='email_address'
+                >
+                    <Label>This is a label for a field</Label>
+                    <FieldGroup>
+                        <Input
+                            icon={<IconAt />}
+                            isBorderless
+                            placeholder='Enter your email address'
+                        />
+                        <TextFieldClearButton />
+                    </FieldGroup>
+                </FormTextField>
+                <FormSubmitButton className='ml-auto'>Submit</FormSubmitButton>
+            </Form>
+        </div>
     )
 }

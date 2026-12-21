@@ -5,16 +5,7 @@ exports[`constant.tsx 1`] = `
 
 const COMMAND = "npm i @ui-kit.ai/components";
 
-<div className="flex">
-  <CopyButton value={COMMAND} />
-</div>"
-`;
-
-exports[`fragment.tsx 1`] = `
-"import { Button } from "@ui-kit.ai/components";
-
-<Button variant="primary">Save</Button>
-<Button variant="secondary">Cancel</Button>"
+<CopyButton value={COMMAND} />"
 `;
 
 exports[`imports-only.tsx 1`] = `

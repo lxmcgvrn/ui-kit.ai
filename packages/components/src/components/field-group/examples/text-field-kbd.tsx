@@ -4,7 +4,7 @@ import { FieldGroup, Input, Kbd, SearchField } from '@ui-kit.ai/components'
 export default function FieldGroupTextFieldKbd() {
     return (
         <div
-            className='w-full max-w-sm'
+            className='m-auto w-full max-w-sm'
             data-example-layout
         >
             <SearchField aria-label='Search'>

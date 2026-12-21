@@ -3,7 +3,7 @@ import { Card, CardBody, CardHeader, Skeleton } from '@ui-kit.ai/components'
 export default function SkeletonDefault() {
     return (
         <div
-            className='w-80'
+            className='m-auto w-80'
             data-example-layout
         >
             <Card>

@@ -5,20 +5,25 @@ import { Description, Form, FormSelect, Label, SelectButton } from '@ui-kit.ai/c
 
 export default function FormSelectDefault() {
     return (
-        <Form onSubmit={() => {}}>
-            <FormSelect
-                items={[
-                    { icon: <IconApple />, id: 'apple', textValue: 'Apple' },
-                    { icon: <IconBanana />, id: 'banana', textValue: 'Banana' },
-                    { icon: <IconCarrot />, id: 'carrot', textValue: 'Carrot' },
-                    { icon: <IconLeaf />, id: 'spinach', textValue: 'Spinach' },
-                ]}
-                name='select'
-            >
-                <Label>This is a label for a field</Label>
-                <SelectButton />
-                <Description>This is a description for a field</Description>
-            </FormSelect>
-        </Form>
+        <div
+            className='m-auto'
+            data-example-layout
+        >
+            <Form onSubmit={() => {}}>
+                <FormSelect
+                    items={[
+                        { icon: <IconApple />, id: 'apple', textValue: 'Apple' },
+                        { icon: <IconBanana />, id: 'banana', textValue: 'Banana' },
+                        { icon: <IconCarrot />, id: 'carrot', textValue: 'Carrot' },
+                        { icon: <IconLeaf />, id: 'spinach', textValue: 'Spinach' },
+                    ]}
+                    name='select'
+                >
+                    <Label>This is a label for a field</Label>
+                    <SelectButton />
+                    <Description>This is a description for a field</Description>
+                </FormSelect>
+            </Form>
+        </div>
     )
 }

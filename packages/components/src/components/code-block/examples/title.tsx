@@ -9,22 +9,27 @@ greet();`
 
 export default function CodeBlockTitle() {
     return (
-        <Card>
-            <CardHeader variant='bordered'>
-                <CardTitle className='flex items-center gap-2 text-sm'>
-                    <IconFileCode className='text-lo-contrast size-4' />
-                    greet.ts
-                </CardTitle>
-                <CopyButton value={CODE} />
-            </CardHeader>
-            <CardBody>
-                <CodeBlock
-                    language='typescript'
-                    showLineNumbers
-                >
-                    {CODE}
-                </CodeBlock>
-            </CardBody>
-        </Card>
+        <div
+            className='m-auto w-full'
+            data-example-layout
+        >
+            <Card>
+                <CardHeader variant='bordered'>
+                    <CardTitle className='flex items-center gap-2 text-sm'>
+                        <IconFileCode className='text-lo-contrast size-4' />
+                        greet.ts
+                    </CardTitle>
+                    <CopyButton value={CODE} />
+                </CardHeader>
+                <CardBody>
+                    <CodeBlock
+                        language='typescript'
+                        showLineNumbers
+                    >
+                        {CODE}
+                    </CodeBlock>
+                </CardBody>
+            </Card>
+        </div>
     )
 }

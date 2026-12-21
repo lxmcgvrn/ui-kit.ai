@@ -3,7 +3,7 @@ import { Button, Card, CardBody, CardHeader, CardTitle } from '@ui-kit.ai/compon
 export default function CardBorderedHeader() {
     return (
         <div
-            className='w-full max-w-lg'
+            className='m-auto w-full max-w-lg'
             data-example-layout
         >
             <Card>

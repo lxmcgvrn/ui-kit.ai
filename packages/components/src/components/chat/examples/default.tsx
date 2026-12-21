@@ -3,7 +3,7 @@ import { Chat, ChatMessage } from '@ui-kit.ai/components'
 export default function ChatDefault() {
     return (
         <div
-            className='mx-auto max-w-3xl p-4'
+            className='m-auto mx-auto max-w-3xl p-4'
             data-example-layout
         >
             <Chat>

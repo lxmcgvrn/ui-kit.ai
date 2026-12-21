@@ -62,9 +62,8 @@ export function ComponentPreviewTabs({
                     {/* Both stay mounted: demos keep their state, and the HTML has the code. */}
                     <TabPanel
                         className={twMerge(
-                            // Code fills the width. Anything else is centered at its own size.
-                            'p-8',
-                            'flex items-center justify-center has-[pre]:block',
+                            // A grid the example fills, so that it lays itself out, as in its screenshots.
+                            'grid p-8',
                             'bg-[radial-gradient(var(--theme-default-bg-tint)_1px,transparent_1px)] bg-size-[16px_16px]',
                             'data-inert:hidden'
                         )}

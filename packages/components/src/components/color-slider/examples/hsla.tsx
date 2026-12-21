@@ -3,7 +3,7 @@ import { ColorSlider } from '@ui-kit.ai/components'
 export default function ColorSliderHSLA() {
     return (
         <div
-            className='flex w-full flex-col gap-4'
+            className='m-auto flex w-full flex-col gap-4'
             data-example-layout
         >
             <ColorSlider

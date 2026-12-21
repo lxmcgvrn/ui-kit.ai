@@ -9,7 +9,7 @@ import {
 export default function FieldGroupDefault() {
     return (
         <div
-            className='w-full max-w-sm'
+            className='m-auto w-full max-w-sm'
             data-example-layout
         >
             <TextField

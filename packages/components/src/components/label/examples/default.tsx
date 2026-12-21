@@ -1,5 +1,12 @@
 import { Label } from '@ui-kit.ai/components'
 
 export default function LabelDefault() {
-    return <Label>This is a label</Label>
+    return (
+        <div
+            className='m-auto'
+            data-example-layout
+        >
+            <Label>This is a label</Label>
+        </div>
+    )
 }

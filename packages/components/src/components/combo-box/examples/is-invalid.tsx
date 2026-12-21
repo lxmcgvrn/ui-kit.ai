@@ -11,38 +11,43 @@ import {
 
 export default function ComboBoxIsInvalid() {
     return (
-        <ComboBox
-            isInvalid
-            items={[
-                {
-                    id: 'fruits',
-                    items: [
-                        { icon: <IconBanana />, id: 'banana', textValue: 'Banana' },
-                        { icon: <IconApple />, id: 'apple', textValue: 'Apple' },
-                    ],
-                    textValue: 'Fruits',
-                },
-                {
-                    id: 'vegetables',
-                    items: [
-                        { icon: <IconCarrot />, id: 'carrot', textValue: 'Carrot' },
-                        { icon: <IconLeaf />, id: 'spinach', textValue: 'Spinach' },
-                    ],
-                    textValue: 'Vegetables',
-                },
-            ]}
+        <div
+            className='m-auto'
+            data-example-layout
         >
-            <Label>This is a label for a field</Label>
-            <ComboBoxFieldGroup>
-                <ComboBoxInput
-                    icon={<IconSearch />}
-                    isBorderless
-                    placeholder='Type to search...'
-                />
-                <ComboBoxClearButton />
-                <ComboBoxButton />
-            </ComboBoxFieldGroup>
-            <Description>This is a description for a field</Description>
-        </ComboBox>
+            <ComboBox
+                isInvalid
+                items={[
+                    {
+                        id: 'fruits',
+                        items: [
+                            { icon: <IconBanana />, id: 'banana', textValue: 'Banana' },
+                            { icon: <IconApple />, id: 'apple', textValue: 'Apple' },
+                        ],
+                        textValue: 'Fruits',
+                    },
+                    {
+                        id: 'vegetables',
+                        items: [
+                            { icon: <IconCarrot />, id: 'carrot', textValue: 'Carrot' },
+                            { icon: <IconLeaf />, id: 'spinach', textValue: 'Spinach' },
+                        ],
+                        textValue: 'Vegetables',
+                    },
+                ]}
+            >
+                <Label>This is a label for a field</Label>
+                <ComboBoxFieldGroup>
+                    <ComboBoxInput
+                        icon={<IconSearch />}
+                        isBorderless
+                        placeholder='Type to search...'
+                    />
+                    <ComboBoxClearButton />
+                    <ComboBoxButton />
+                </ComboBoxFieldGroup>
+                <Description>This is a description for a field</Description>
+            </ComboBox>
+        </div>
     )
 }

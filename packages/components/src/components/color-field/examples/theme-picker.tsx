@@ -26,7 +26,7 @@ export default function ColorFieldThemePicker() {
 
     return (
         <div
-            className='w-64'
+            className='m-auto w-64'
             data-example-layout
         >
             <ColorField

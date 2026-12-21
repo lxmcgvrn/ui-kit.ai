@@ -1,5 +1,12 @@
 import { CodeInline } from '@ui-kit.ai/components'
 
 export default function CodeInlineRust() {
-    return <CodeInline language='rust'>let greeting = "Hello";</CodeInline>
+    return (
+        <div
+            className='m-auto'
+            data-example-layout
+        >
+            <CodeInline language='rust'>let greeting = "Hello";</CodeInline>
+        </div>
+    )
 }

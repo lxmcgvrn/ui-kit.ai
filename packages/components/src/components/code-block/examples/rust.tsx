@@ -2,10 +2,15 @@ import { CodeBlock } from '@ui-kit.ai/components'
 
 export default function CodeBlockRust() {
     return (
-        <CodeBlock language='rust'>
-            {`fn main() {
+        <div
+            className='m-auto w-full'
+            data-example-layout
+        >
+            <CodeBlock language='rust'>
+                {`fn main() {
     println!("Hello, world!");
 }`}
-        </CodeBlock>
+            </CodeBlock>
+        </div>
     )
 }

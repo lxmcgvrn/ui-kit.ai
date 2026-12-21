@@ -2,9 +2,14 @@ import { Tooltip, TooltipInfoButton, TooltipTrigger } from '@ui-kit.ai/component
 
 export default function TooltipDefault() {
     return (
-        <TooltipTrigger defaultOpen>
-            <TooltipInfoButton />
-            <Tooltip placement='top'>This is the tooltip</Tooltip>
-        </TooltipTrigger>
+        <div
+            className='m-auto'
+            data-example-layout
+        >
+            <TooltipTrigger defaultOpen>
+                <TooltipInfoButton />
+                <Tooltip placement='top'>This is the tooltip</Tooltip>
+            </TooltipTrigger>
+        </div>
     )
 }

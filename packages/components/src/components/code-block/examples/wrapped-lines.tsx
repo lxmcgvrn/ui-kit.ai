@@ -2,11 +2,16 @@ import { CodeBlock } from '@ui-kit.ai/components'
 
 export default function CodeBlockWrappedLines() {
     return (
-        <CodeBlock
-            className='whitespace-pre-wrap'
-            language='shell'
+        <div
+            className='m-auto w-full'
+            data-example-layout
         >
-            {`curl https://api.example.com/greetings --header "Content-Type: application/json" --data '{"message": "Hello, world!"}'`}
-        </CodeBlock>
+            <CodeBlock
+                className='whitespace-pre-wrap'
+                language='shell'
+            >
+                {`curl https://api.example.com/greetings --header "Content-Type: application/json" --data '{"message": "Hello, world!"}'`}
+            </CodeBlock>
+        </div>
     )
 }

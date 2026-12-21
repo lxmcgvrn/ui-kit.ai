@@ -12,21 +12,26 @@ import {
 
 export default function FormTextFieldIsInvalid() {
     return (
-        <Form onSubmit={() => {}}>
-            <FormTextField
-                isInvalid
-                name='email'
-            >
-                <Label>This is a label for a field</Label>
-                <FieldGroup>
-                    <Input
-                        icon={<IconAt />}
-                        isBorderless
-                        placeholder='Enter your email address'
-                    />
-                    <TextFieldClearButton />
-                </FieldGroup>
-            </FormTextField>
-        </Form>
+        <div
+            className='m-auto'
+            data-example-layout
+        >
+            <Form onSubmit={() => {}}>
+                <FormTextField
+                    isInvalid
+                    name='email'
+                >
+                    <Label>This is a label for a field</Label>
+                    <FieldGroup>
+                        <Input
+                            icon={<IconAt />}
+                            isBorderless
+                            placeholder='Enter your email address'
+                        />
+                        <TextFieldClearButton />
+                    </FieldGroup>
+                </FormTextField>
+            </Form>
+        </div>
     )
 }

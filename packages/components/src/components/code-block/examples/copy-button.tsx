@@ -8,12 +8,17 @@ greet();`
 
 export default function CodeBlockCopyButton() {
     return (
-        <div className='relative'>
-            <CodeBlock language='typescript'>{CODE}</CodeBlock>
-            <CopyButton
-                className='absolute top-0 right-0'
-                value={CODE}
-            />
+        <div
+            className='m-auto w-full'
+            data-example-layout
+        >
+            <div className='relative'>
+                <CodeBlock language='typescript'>{CODE}</CodeBlock>
+                <CopyButton
+                    className='absolute top-0 right-0'
+                    value={CODE}
+                />
+            </div>
         </div>
     )
 }

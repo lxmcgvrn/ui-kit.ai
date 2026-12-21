@@ -4,7 +4,7 @@ import { FieldGroup, Input, Loader, SearchField } from '@ui-kit.ai/components'
 export default function FieldGroupSearchFieldLoader() {
     return (
         <div
-            className='w-full max-w-sm'
+            className='m-auto w-full max-w-sm'
             data-example-layout
         >
             <SearchField

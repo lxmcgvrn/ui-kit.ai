@@ -17,12 +17,17 @@ export default function ButtonPending() {
     }
 
     return (
-        <Button
-            isPending={isPending}
-            onPress={favorite}
-            slotLeft={<IconStar />}
+        <div
+            className='m-auto'
+            data-example-layout
         >
-            Favorite
-        </Button>
+            <Button
+                isPending={isPending}
+                onPress={favorite}
+                slotLeft={<IconStar />}
+            >
+                Favorite
+            </Button>
+        </div>
     )
 }

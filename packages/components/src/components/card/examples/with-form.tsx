@@ -18,7 +18,7 @@ import {
 export default function CardWithForm() {
     return (
         <div
-            className='w-full max-w-lg'
+            className='m-auto w-full max-w-lg'
             data-example-layout
         >
             <Card>

@@ -11,18 +11,23 @@ import {
 
 export default function TextFieldIsReadOnly() {
     return (
-        <TextField isReadOnly>
-            <Label>This is a label for a field</Label>
-            <FieldGroup>
-                <Input
-                    isBorderless
-                    placeholder='This is a placeholder'
-                />
-                <TextFieldClearButton />
-                <TextFieldVisibilityButton />
-                <TextFieldCopyButton />
-            </FieldGroup>
-            <Description>This is a description for a field</Description>
-        </TextField>
+        <div
+            className='m-auto'
+            data-example-layout
+        >
+            <TextField isReadOnly>
+                <Label>This is a label for a field</Label>
+                <FieldGroup>
+                    <Input
+                        isBorderless
+                        placeholder='This is a placeholder'
+                    />
+                    <TextFieldClearButton />
+                    <TextFieldVisibilityButton />
+                    <TextFieldCopyButton />
+                </FieldGroup>
+                <Description>This is a description for a field</Description>
+            </TextField>
+        </div>
     )
 }

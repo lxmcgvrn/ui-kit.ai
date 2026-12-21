@@ -3,7 +3,7 @@ import { Tag } from '@ui-kit.ai/components'
 export default function TagDefault() {
     return (
         <div
-            className='grid grid-cols-4 gap-4'
+            className='m-auto grid grid-cols-4 gap-4'
             data-example-layout
         >
             <Tag className='capitalize'>default</Tag>

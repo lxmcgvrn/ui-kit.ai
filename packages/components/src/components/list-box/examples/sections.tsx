@@ -3,25 +3,30 @@ import { ListBox } from '@ui-kit.ai/components'
 
 export default function ListBoxSections() {
     return (
-        <ListBox
-            items={[
-                {
-                    id: 'fruits',
-                    items: [
-                        { icon: <IconBanana />, id: 'banana', textValue: 'Banana' },
-                        { icon: <IconApple />, id: 'apple', textValue: 'Apple' },
-                    ],
-                    textValue: 'Fruits',
-                },
-                {
-                    id: 'vegetables',
-                    items: [
-                        { icon: <IconCarrot />, id: 'carrot', textValue: 'Carrot' },
-                        { icon: <IconLeaf />, id: 'spinach', textValue: 'Spinach' },
-                    ],
-                    textValue: 'Vegetables',
-                },
-            ]}
-        />
+        <div
+            className='m-auto'
+            data-example-layout
+        >
+            <ListBox
+                items={[
+                    {
+                        id: 'fruits',
+                        items: [
+                            { icon: <IconBanana />, id: 'banana', textValue: 'Banana' },
+                            { icon: <IconApple />, id: 'apple', textValue: 'Apple' },
+                        ],
+                        textValue: 'Fruits',
+                    },
+                    {
+                        id: 'vegetables',
+                        items: [
+                            { icon: <IconCarrot />, id: 'carrot', textValue: 'Carrot' },
+                            { icon: <IconLeaf />, id: 'spinach', textValue: 'Spinach' },
+                        ],
+                        textValue: 'Vegetables',
+                    },
+                ]}
+            />
+        </div>
     )
 }

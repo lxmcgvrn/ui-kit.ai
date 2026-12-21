@@ -2,11 +2,16 @@ import { Link } from '@ui-kit.ai/components'
 
 export default function LinkCustomStyling() {
     return (
-        <Link
-            className='error text-lo-contrast underline'
-            href='#'
+        <div
+            className='m-auto'
+            data-example-layout
         >
-            Learn more
-        </Link>
+            <Link
+                className='error text-lo-contrast underline'
+                href='#'
+            >
+                Learn more
+            </Link>
+        </div>
     )
 }
