@@ -1,60 +1,50 @@
-'use client'
-
 import {
+    Button,
     Card,
     CardBody,
     CardFooter,
     CardHeader,
     CardTitle,
-    FieldGroup,
     Form,
-    FormSubmitButton,
-    FormTextField,
     Input,
     Label,
-    TextFieldClearButton,
+    TextField,
 } from '@ui-kit.ai/components'
 
 export default function CardWithForm() {
     return (
-        <div
-            className='w-full max-w-sm'
-            data-example-layout
-        >
-            <Card>
-                <Form onSubmit={() => {}}>
-                    <CardHeader>
-                        <CardTitle>Card title</CardTitle>
-                    </CardHeader>
-                    <CardBody>
-                        <FormTextField
-                            className='mb-4'
-                            name='username'
-                            type='username'
-                        >
-                            <Label>Username</Label>
-                            <FieldGroup>
-                                <Input />
-                                <TextFieldClearButton />
-                            </FieldGroup>
-                        </FormTextField>
-                        <FormTextField
-                            className='mb-4'
-                            name='email'
-                            type='email'
-                        >
-                            <Label>Email address</Label>
-                            <FieldGroup>
-                                <Input />
-                                <TextFieldClearButton />
-                            </FieldGroup>
-                        </FormTextField>
-                    </CardBody>
-                    <CardFooter className='flex justify-end gap-2'>
-                        <FormSubmitButton>Submit</FormSubmitButton>
-                    </CardFooter>
+        <Card className='w-full max-w-sm'>
+            <CardHeader>
+                <CardTitle>Invite a maintainer</CardTitle>
+            </CardHeader>
+            <CardBody>
+                <Form id='invite'>
+                    <TextField
+                        isRequired
+                        name='username'
+                    >
+                        <Label>Username</Label>
+                        <Input />
+                    </TextField>
+                    <TextField
+                        isRequired
+                        name='email'
+                        type='email'
+                    >
+                        <Label>Email address</Label>
+                        <Input />
+                    </TextField>
                 </Form>
-            </Card>
-        </div>
+            </CardBody>
+            <CardFooter className='flex justify-end'>
+                <Button
+                    form='invite'
+                    type='submit'
+                    variant='primary'
+                >
+                    Send invite
+                </Button>
+            </CardFooter>
+        </Card>
     )
 }

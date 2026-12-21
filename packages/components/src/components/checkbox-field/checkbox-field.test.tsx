@@ -8,6 +8,7 @@ import { CheckboxGroup } from '../checkbox-group/checkbox-group'
 import { Description } from '../description/description'
 import { FieldError } from '../field-error/field-error'
 import { CheckboxButton, CheckboxField } from './checkbox-field'
+import CheckboxFieldWithReactHookForm from './examples/with-react-hook-form'
 
 test('turns on and off when its label is clicked', async () => {
     const onChange = vi.fn()
@@ -194,4 +195,27 @@ test('adds its `value` to its group, and keeps its own description', async () =>
 
     await expect.element(offers).toBeChecked()
     expect(onChange).toHaveBeenCalledExactlyOnceWith(['newsletter', 'offers'])
+})
+
+test('with React Hook Form, focuses its checkbox and shows its error when a submit fails', async () => {
+    const screen = await render(<CheckboxFieldWithReactHookForm />)
+
+    await screen.getByRole('button', { name: 'Join' }).click()
+
+    await expect.element(screen.getByText('Agree to the code of conduct to join')).toBeVisible()
+    await expect
+        .element(screen.getByRole('checkbox', { name: 'I agree to the code of conduct' }))
+        .toHaveFocus()
+})
+
+test("with React Hook Form, clears its error once it's checked", async () => {
+    const screen = await render(<CheckboxFieldWithReactHookForm />)
+    await screen.getByRole('button', { name: 'Join' }).click()
+    await expect.element(screen.getByText('Agree to the code of conduct to join')).toBeVisible()
+
+    await screen.getByText('I agree to the code of conduct').click()
+
+    await expect
+        .element(screen.getByText('Agree to the code of conduct to join'))
+        .not.toBeInTheDocument()
 })

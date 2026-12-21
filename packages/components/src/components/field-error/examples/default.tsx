@@ -1,32 +1,14 @@
-'use client'
-
-import { Form, FormTextField, Input, Label } from '@ui-kit.ai/components'
+import { FieldError, Input, Label, TextField } from '@ui-kit.ai/components'
 
 export default function FieldErrorDefault() {
     return (
-        <div
+        <TextField
             className='w-full max-w-sm'
-            data-example-layout
+            isInvalid
         >
-            <Form
-                onSubmit={() => {}}
-                options={{
-                    errors: {
-                        name: {
-                            message: 'Full name is required',
-                            type: 'invalid_type',
-                        },
-                    },
-                }}
-            >
-                <FormTextField name='name'>
-                    <Label className='opacity-50'>Full Name</Label>
-                    <Input
-                        className='opacity-50'
-                        placeholder='e.g. John Doe'
-                    />
-                </FormTextField>
-            </Form>
-        </div>
+            <Label>Full name</Label>
+            <Input />
+            <FieldError>Enter your full name</FieldError>
+        </TextField>
     )
 }

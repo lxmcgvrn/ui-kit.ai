@@ -1,61 +1,29 @@
 'use client'
 
-import type { ReactNode } from 'react'
-import type { FieldValues, SubmitErrorHandler, SubmitHandler, UseFormProps } from 'react-hook-form'
+import type { ForwardedRef } from 'react'
+import type { FormProps as RACFormProps } from 'react-aria-components'
 
-import { FormProvider, useForm } from 'react-hook-form'
+import { Form as RACForm } from 'react-aria-components'
 import { twMerge } from 'tailwind-variants'
 
-export interface FormProps<TFieldValues extends FieldValues = FieldValues> {
+export interface FormProps extends RACFormProps {
     /**
-     * The fields and submit button, which can use the form's `react-hook-form` context.
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
      */
-    children: ReactNode
-
-    /**
-     * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
-     */
-    className?: string
-
-    /**
-     * Called by `react-hook-form`'s [`handleSubmit`](https://react-hook-form.com/docs/useform/handlesubmit)
-     * when validation fails.
-     */
-    onError?: SubmitErrorHandler<TFieldValues>
-
-    /**
-     * Called by `react-hook-form`'s [`handleSubmit`](https://react-hook-form.com/docs/useform/handlesubmit)
-     * with the form's values, once they're valid.
-     */
-    onSubmit: SubmitHandler<TFieldValues>
-
-    /**
-     * Options for `react-hook-form`'s [`useForm`](https://react-hook-form.com/docs/useform).
-     */
-    options?: UseFormProps<TFieldValues>
+    ref?: ForwardedRef<HTMLFormElement>
 }
 
 /**
- * {@linkcode Form} holds a set of fields, which `react-hook-form` validates before it calls its `onSubmit` prop.
+ * {@linkcode Form} stacks a set of fields, checks them when it's submitted, and focuses the first that's invalid.
+ *
+ * @see https://react-aria.adobe.com/Form
  */
-export function Form<TFieldValues extends FieldValues = FieldValues>({
-    children,
-    className,
-    onError,
-    onSubmit,
-    options,
-}: FormProps<TFieldValues>) {
-    const formMethods = useForm<TFieldValues>(options)
-
+export function Form(props: FormProps) {
     return (
-        <FormProvider {...formMethods}>
-            <form
-                className={twMerge(className, 'w-full')}
-                onSubmit={(e) => void formMethods.handleSubmit(onSubmit, onError)(e)}
-            >
-                {children}
-            </form>
-        </FormProvider>
+        <RACForm
+            {...props}
+            className={twMerge('flex w-full flex-col items-start gap-4', props.className)}
+        />
     )
 }
 Form.displayName = 'Form'

@@ -64,33 +64,29 @@ import { Button, Card, CardBody, CardFooter, CardHeader, CardTitle } from "@ui-k
 ### Card with form
 
 ```tsx
-import { Card, CardBody, CardFooter, CardHeader, CardTitle, FieldGroup, Form, FormSubmitButton, FormTextField, Input, Label, TextFieldClearButton } from "@ui-kit.ai/components";
+import { Button, Card, CardBody, CardFooter, CardHeader, CardTitle, Form, Input, Label, TextField } from "@ui-kit.ai/components";
 
-<Card>
-  <Form onSubmit={() => {}}>
-    <CardHeader>
-      <CardTitle>Card title</CardTitle>
-    </CardHeader>
-    <CardBody>
-      <FormTextField className="mb-4" name="username" type="username">
+<Card className="w-full max-w-sm">
+  <CardHeader>
+    <CardTitle>Invite a maintainer</CardTitle>
+  </CardHeader>
+  <CardBody>
+    <Form id="invite">
+      <TextField isRequired name="username">
         <Label>Username</Label>
-        <FieldGroup>
-          <Input />
-          <TextFieldClearButton />
-        </FieldGroup>
-      </FormTextField>
-      <FormTextField className="mb-4" name="email" type="email">
+        <Input />
+      </TextField>
+      <TextField isRequired name="email" type="email">
         <Label>Email address</Label>
-        <FieldGroup>
-          <Input />
-          <TextFieldClearButton />
-        </FieldGroup>
-      </FormTextField>
-    </CardBody>
-    <CardFooter className="flex justify-end gap-2">
-      <FormSubmitButton>Submit</FormSubmitButton>
-    </CardFooter>
-  </Form>
+        <Input />
+      </TextField>
+    </Form>
+  </CardBody>
+  <CardFooter className="flex justify-end">
+    <Button form="invite" type="submit" variant="primary">
+      Send invite
+    </Button>
+  </CardFooter>
 </Card>
 ```
 

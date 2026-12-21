@@ -1,4 +1,6 @@
 import FormDefault from '@ui-kit.ai/components/form/examples/default'
+import FormServerErrors from '@ui-kit.ai/components/form/examples/server-errors'
+import FormWithReactHookForm from '@ui-kit.ai/components/form/examples/with-react-hook-form'
 
 import { getComponentMetadata } from '../../../../lib/pages'
 
@@ -8,6 +10,34 @@ export const generateMetadata = () => getComponentMetadata('form')
 
 <ComponentPreview name='form/default'>
     <FormDefault />
+</ComponentPreview>
+
+## Usage guidelines
+
+A `Form` checks its fields with React Aria's own validation, such as `isRequired` and `validate`, and needs nothing
+else. Reach for a form library such as React Hook Form only for state that the fields can't hold, such as one field
+that depends on another. Each field's page shows how to connect it.
+
+### Dos and don'ts
+
+<Guidelines>
+    <Do>Give each field a `name`, so its value is submitted and server errors can find it.</Do>
+    <Do>With React Hook Form, give the `ref` to the control, such as the `Input`, not to the field.</Do>
+    <Dont>Mix React Aria's validation with React Hook Form's in one field.</Dont>
+</Guidelines>
+
+## Examples
+
+### Server errors
+
+<ComponentPreview name='form/server-errors'>
+    <FormServerErrors />
+</ComponentPreview>
+
+### With React Hook Form
+
+<ComponentPreview name='form/with-react-hook-form'>
+    <FormWithReactHookForm />
 </ComponentPreview>
 
 ## Props

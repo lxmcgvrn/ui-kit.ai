@@ -105,6 +105,10 @@ export interface SelectButtonProps extends RACButtonProps {
      */
     isBorderless?: boolean
     /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLButtonElement>
+    /**
      * A decorative element, such as an icon, before the content, with less padding on that side.
      */
     slotLeft?: SlotNode

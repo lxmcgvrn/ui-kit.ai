@@ -4,6 +4,7 @@ import { userEvent } from 'vitest/browser'
 
 import { Button } from '../button/button'
 import { Label } from '../label/label'
+import SelectWithReactHookForm from './examples/with-react-hook-form'
 import { Select, SelectButton } from './select'
 
 const items = [
@@ -94,4 +95,24 @@ test("shows the selected option's icon", async () => {
     )
 
     await expect.element(screen.getByRole('button').getByTestId('apple-icon')).toBeInTheDocument()
+})
+
+test('with React Hook Form, focuses its button and shows its error when a submit fails', async () => {
+    const screen = await render(<SelectWithReactHookForm />)
+
+    await screen.getByRole('button', { name: 'Publish' }).click()
+
+    await expect.element(screen.getByText('Choose a license')).toBeVisible()
+    await expect.element(screen.getByRole('button', { name: /License/ })).toHaveFocus()
+})
+
+test('with React Hook Form, clears its error once an option is chosen', async () => {
+    const screen = await render(<SelectWithReactHookForm />)
+    await screen.getByRole('button', { name: 'Publish' }).click()
+    await expect.element(screen.getByText('Choose a license')).toBeVisible()
+
+    await screen.getByRole('button', { name: /License/ }).click()
+    await screen.getByRole('option', { name: 'MIT' }).click()
+
+    await expect.element(screen.getByText('Choose a license')).not.toBeInTheDocument()
 })

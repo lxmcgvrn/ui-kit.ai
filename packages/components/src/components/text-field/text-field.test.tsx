@@ -6,6 +6,7 @@ import { Button } from '../button/button'
 import { FieldGroup } from '../field-group/field-group'
 import { Input } from '../input/input'
 import { Label } from '../label/label'
+import TextFieldWithReactHookForm from './examples/with-react-hook-form'
 import {
     TextField,
     TextFieldClearButton,
@@ -132,4 +133,23 @@ test('shows and hides a password', async () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Hide' }))
     await expect.element(screen.getByLabelText('City')).toHaveAttribute('type', 'password')
+})
+
+test('with React Hook Form, focuses its input and shows its error when a submit fails', async () => {
+    const screen = await render(<TextFieldWithReactHookForm />)
+
+    await screen.getByRole('button', { name: 'Publish' }).click()
+
+    await expect.element(screen.getByText('Enter a package name')).toBeVisible()
+    await expect.element(screen.getByRole('textbox', { name: 'Package name' })).toHaveFocus()
+})
+
+test("with React Hook Form, clears its error once it's filled in", async () => {
+    const screen = await render(<TextFieldWithReactHookForm />)
+    await screen.getByRole('button', { name: 'Publish' }).click()
+    await expect.element(screen.getByText('Enter a package name')).toBeVisible()
+
+    await screen.getByRole('textbox', { name: 'Package name' }).fill('paperkite')
+
+    await expect.element(screen.getByText('Enter a package name')).not.toBeInTheDocument()
 })

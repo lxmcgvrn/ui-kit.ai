@@ -1,0 +1,46 @@
+'use client'
+
+import { Button, FieldError, Form, Label, Select, SelectButton } from '@ui-kit.ai/components'
+import { Controller, useForm } from 'react-hook-form'
+
+export default function SelectWithReactHookForm() {
+    const { control, handleSubmit } = useForm({ defaultValues: { license: null } })
+
+    return (
+        <Form
+            className='w-full max-w-sm'
+            onSubmit={handleSubmit(() => {})}
+        >
+            <Controller
+                control={control}
+                name='license'
+                render={({ field: { name, onBlur, onChange, ref, value }, fieldState }) => (
+                    <Select
+                        isInvalid={fieldState.invalid}
+                        items={[
+                            { id: 'mit', textValue: 'MIT' },
+                            { id: 'apache-2.0', textValue: 'Apache 2.0' },
+                            { id: 'isc', textValue: 'ISC' },
+                        ]}
+                        name={name}
+                        onBlur={onBlur}
+                        onChange={onChange}
+                        validationBehavior='aria'
+                        value={value}
+                    >
+                        <Label>License</Label>
+                        <SelectButton ref={ref} />
+                        <FieldError>{fieldState.error?.message}</FieldError>
+                    </Select>
+                )}
+                rules={{ required: 'Choose a license' }}
+            />
+            <Button
+                type='submit'
+                variant='primary'
+            >
+                Publish
+            </Button>
+        </Form>
+    )
+}

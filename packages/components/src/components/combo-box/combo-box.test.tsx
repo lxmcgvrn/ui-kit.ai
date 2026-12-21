@@ -11,6 +11,7 @@ import {
     ComboBoxFieldGroup,
     ComboBoxInput,
 } from './combo-box'
+import ComboBoxWithReactHookForm from './examples/with-react-hook-form'
 
 const items = [
     { icon: <svg data-testid='apple-icon' />, id: 'apple', textValue: 'Apple' },
@@ -144,3 +145,23 @@ test.each([{ isDisabled: true }, { isReadOnly: true }])(
         await expect.element(screen.getByRole('button', { name: 'Clear' })).toBeDisabled()
     }
 )
+
+test('with React Hook Form, focuses its input and shows its error when a submit fails', async () => {
+    const screen = await render(<ComboBoxWithReactHookForm />)
+
+    await screen.getByRole('button', { name: 'Publish' }).click()
+
+    await expect.element(screen.getByText('Choose a license')).toBeVisible()
+    await expect.element(screen.getByRole('combobox', { name: 'License' })).toHaveFocus()
+})
+
+test('with React Hook Form, clears its error once an option is chosen', async () => {
+    const screen = await render(<ComboBoxWithReactHookForm />)
+    await screen.getByRole('button', { name: 'Publish' }).click()
+    await expect.element(screen.getByText('Choose a license')).toBeVisible()
+
+    await screen.getByRole('combobox', { name: 'License' }).fill('MI')
+    await screen.getByRole('option', { name: 'MIT' }).click()
+
+    await expect.element(screen.getByText('Choose a license')).not.toBeInTheDocument()
+})

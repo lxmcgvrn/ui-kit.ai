@@ -156,6 +156,54 @@ import { Description, Label, Select, SelectButton } from "@ui-kit.ai/components"
 </Select>
 ```
 
+### With React Hook Form
+
+```tsx
+import { Button, FieldError, Form, Label, Select, SelectButton } from "@ui-kit.ai/components";
+import { Controller, useForm } from "react-hook-form";
+
+export default function SelectWithReactHookForm() {
+  const { control, handleSubmit } = useForm({
+    defaultValues: { license: null },
+  });
+
+  return (
+    <Form className="w-full max-w-sm" onSubmit={handleSubmit(() => {})}>
+      <Controller
+        control={control}
+        name="license"
+        render={({
+          field: { name, onBlur, onChange, ref, value },
+          fieldState,
+        }) => (
+          <Select
+            isInvalid={fieldState.invalid}
+            items={[
+              { id: "mit", textValue: "MIT" },
+              { id: "apache-2.0", textValue: "Apache 2.0" },
+              { id: "isc", textValue: "ISC" },
+            ]}
+            name={name}
+            onBlur={onBlur}
+            onChange={onChange}
+            validationBehavior="aria"
+            value={value}
+          >
+            <Label>License</Label>
+            <SelectButton ref={ref} />
+            <FieldError>{fieldState.error?.message}</FieldError>
+          </Select>
+        )}
+        rules={{ required: "Choose a license" }}
+      />
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+```
+
 ## Props
 
 ### Select
@@ -247,6 +295,7 @@ Also takes the standard props of its element.
 | `onPressStart` | `(e: PressEvent) => void` | Handler that is called when a press interaction starts. |
 | `onPressUp` | `(e: PressEvent) => void` | Handler that is called when a press is released over the target, regardless of whether it started on the target or not. |
 | `preventFocusOnPress` | `boolean` | Whether to prevent focus from moving to the button when pressing it. Caution, this can make the button inaccessible and should only be used when alternative keyboard interaction is provided, such as ComboBox's MenuTrigger or a NumberField's increment/decrement control. |
+| `ref` | `React.ForwardedRef<HTMLButtonElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 | `render` | `DOMRenderFunction<"button", ButtonRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `slot` | `string \| null` | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `slotLeft` | `React.JSX.Element` | A decorative element, such as an icon, before the content, with less padding on that side. |
