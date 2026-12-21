@@ -8,6 +8,7 @@ import {
     ListBoxSection as RACListBoxSection,
     MenuItem as RACMenuItem,
     MenuSection as RACMenuSection,
+    Text as RACText,
 } from 'react-aria-components'
 import { tv, twMerge } from 'tailwind-variants'
 
@@ -100,12 +101,13 @@ function OptionsItem<TType extends OptionType>({
                             {props.children ?? props.textValue}
                         </span>
                         {props.description != null ? (
-                            <span
+                            <RACText
                                 className='text-lo-contrast group-focus/options-item:text-hi-contrast truncate text-sm font-normal
                                     group-focus-visible/options-item:text-inherit'
+                                slot='description'
                             >
                                 {props.description}
-                            </span>
+                            </RACText>
                         ) : null}
                     </div>
                     {showCheckmarkOnSelected === true && isSelected ? (
