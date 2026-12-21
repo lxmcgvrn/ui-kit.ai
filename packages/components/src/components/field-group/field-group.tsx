@@ -2,12 +2,8 @@
 
 import type { GroupProps as RACGroupProps } from 'react-aria-components'
 
-import { type ForwardedRef, useContext } from 'react'
-import {
-    composeRenderProps,
-    FieldErrorContext as RACFieldErrorContext,
-    Group as RACGroup,
-} from 'react-aria-components'
+import { type ForwardedRef } from 'react'
+import { composeRenderProps, Group as RACGroup } from 'react-aria-components'
 import { tv } from 'tailwind-variants'
 
 import { fieldVariants } from '../../styles/field-variants'
@@ -29,9 +25,6 @@ export interface FieldGroupProps extends RACGroupProps {
  * @see https://react-aria.adobe.com/Group
  */
 export function FieldGroup({ isBorderless, ref, ...props }: FieldGroupProps) {
-    // A field gives what it holds a place for its errors, so a group that has one is that field's box.
-    const isField = useContext(RACFieldErrorContext) != null
-
     return (
         <RACGroup
             {...props}
@@ -40,10 +33,9 @@ export function FieldGroup({ isBorderless, ref, ...props }: FieldGroupProps) {
                     ...renderProps,
                     className,
                     isBorderless,
-                    isField,
                 })
             )}
-            data-field-group={isField ? 'field' : 'row'}
+            data-field-group
             ref={ref}
         />
     )
@@ -52,14 +44,14 @@ FieldGroup.displayName = 'FieldGroup'
 
 // The fields inside leave their border, background and corners to the group: see `fieldVariants`.
 const fieldGroupStyles = tv({
-    base: ['group relative', 'flex items-center', 'overflow-hidden'],
+    base: [
+        'group relative',
+        'flex items-center',
+        'overflow-hidden',
+        // A row of fields, rather than a field's box: a line between each, in the group's border
+        // color. Each draws its own ring.
+        'not-field-box:*:border-0 not-field-box:*:border-inherit not-field-box:*:not-last:border-e',
+        'not-field-box:focus-visible:outline-0',
+    ],
     extend: fieldVariants,
-    variants: {
-        isField: {
-            // A row of fields: a line between each, in the group's border color. Each draws its own ring.
-            false: '*:border-0 *:border-inherit *:not-last:border-e focus-visible:outline-0',
-            // A field's box: its ring stands for whatever inside has focus.
-            true: '',
-        },
-    },
 })

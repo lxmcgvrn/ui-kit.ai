@@ -10,9 +10,8 @@ export const fieldVariants = tv({
         'invalid:error group-invalid:error',
         // A FieldGroup around it draws the border and background, and its edge rounds the corners.
         'in-data-field-group:rounded-none in-data-field-group:border-0 in-data-field-group:bg-transparent',
-        // Its ring sits inside a row's edge, and gives way to the ring of a field's box.
-        'in-data-[field-group=row]:focus-visible:-outline-offset-2',
-        'in-data-[field-group=field]:focus-visible:outline-0',
+        // Its ring sits inside the group's edge, and gives way to the ring of a field's box.
+        'in-field-box:focus-visible:outline-0 in-data-field-group:focus-visible:-outline-offset-2',
     ],
     defaultVariants: {
         isBorderless: false,
