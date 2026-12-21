@@ -9,11 +9,10 @@ export const generateMetadata = () => getComponentMetadata('code-inline')
 
 <ComponentHeader name='code-inline' />
 
-<ComponentPreview
-    className='mb-8'
-    name='code-inline/default'
->
-    <CodeInlineDefault />
+<ComponentPreview name='code-inline/default'>
+    <ComponentPreviewCanvas>
+        <CodeInlineDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -21,19 +20,25 @@ export const generateMetadata = () => getComponentMetadata('code-inline')
 ### Python
 
 <ComponentPreview name='code-inline/python'>
-    <CodeInlinePython />
+    <ComponentPreviewCanvas>
+        <CodeInlinePython />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Rust
 
 <ComponentPreview name='code-inline/rust'>
-    <CodeInlineRust />
+    <ComponentPreviewCanvas>
+        <CodeInlineRust />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### TypeScript
 
 <ComponentPreview name='code-inline/type-script'>
-    <CodeInlineTypeScript />
+    <ComponentPreviewCanvas>
+        <CodeInlineTypeScript />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

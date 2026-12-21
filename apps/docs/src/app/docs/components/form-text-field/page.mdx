@@ -7,11 +7,10 @@ export const generateMetadata = () => getComponentMetadata('form-text-field')
 
 <ComponentHeader name='form-text-field' />
 
-<ComponentPreview
-    className='mb-8'
-    name='form-text-field/default'
->
-    <FormTextFieldDefault />
+<ComponentPreview name='form-text-field/default'>
+    <ComponentPreviewCanvas>
+        <FormTextFieldDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -19,7 +18,9 @@ export const generateMetadata = () => getComponentMetadata('form-text-field')
 ### Invalid
 
 <ComponentPreview name='form-text-field/is-invalid'>
-    <FormTextFieldIsInvalid />
+    <ComponentPreviewCanvas>
+        <FormTextFieldIsInvalid />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

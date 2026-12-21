@@ -31,7 +31,7 @@ export function Dont({ children }: { children: ReactNode }) {
 
 /** A page's dos and don'ts, under its "Usage guidelines". */
 export function Guidelines({ children }: { children: ReactNode }) {
-    return <ul className='my-4 flex flex-col gap-2'>{children}</ul>
+    return <ul className='mb-4 flex flex-col gap-2'>{children}</ul>
 }
 
 /** The icon carries the color, and the label the meaning, so the Markdown copy keeps only the label. */

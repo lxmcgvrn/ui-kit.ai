@@ -151,7 +151,7 @@ import { Button, FieldGroup, Input, Select, SelectButton, TextField } from "@ui-
 import { IconSearch } from "@tabler/icons-react";
 import { FieldGroup, Input, Loader, SearchField } from "@ui-kit.ai/components";
 
-<SearchField aria-label="Search issues" defaultValue="flaky test">
+<SearchField aria-label="Search repositories" defaultValue="paperkite">
   <FieldGroup>
     <Input icon={<IconSearch />} />
     <Loader className="mr-2" />

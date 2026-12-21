@@ -6,11 +6,10 @@ export const generateMetadata = () => getComponentMetadata('chat')
 
 <ComponentHeader name='chat' />
 
-<ComponentPreview
-    className='mb-8'
-    name='chat/default'
->
-    <ChatDefault />
+<ComponentPreview name='chat/default'>
+    <ComponentPreviewCanvas>
+        <ChatDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

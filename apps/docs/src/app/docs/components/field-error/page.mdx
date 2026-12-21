@@ -7,11 +7,10 @@ export const generateMetadata = () => getComponentMetadata('field-error')
 
 <ComponentHeader name='field-error' />
 
-<ComponentPreview
-    className='mb-8'
-    name='field-error/default'
->
-    <FieldErrorDefault />
+<ComponentPreview name='field-error/default'>
+    <ComponentPreviewCanvas>
+        <FieldErrorDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -19,7 +18,9 @@ export const generateMetadata = () => getComponentMetadata('field-error')
 ### Long Message
 
 <ComponentPreview name='field-error/long-message'>
-    <FieldErrorLongMessage />
+    <ComponentPreviewCanvas>
+        <FieldErrorLongMessage />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

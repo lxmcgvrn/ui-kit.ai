@@ -8,11 +8,10 @@ export const generateMetadata = () => getComponentMetadata('form-checkbox-group'
 
 <ComponentHeader name='form-checkbox-group' />
 
-<ComponentPreview
-    className='mb-8'
-    name='form-checkbox-group/default'
->
-    <FormCheckboxGroupDefault />
+<ComponentPreview name='form-checkbox-group/default'>
+    <ComponentPreviewCanvas>
+        <FormCheckboxGroupDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -20,13 +19,17 @@ export const generateMetadata = () => getComponentMetadata('form-checkbox-group'
 ### Disabled
 
 <ComponentPreview name='form-checkbox-group/disabled'>
-    <FormCheckboxGroupDisabled />
+    <ComponentPreviewCanvas>
+        <FormCheckboxGroupDisabled />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Invalid
 
 <ComponentPreview name='form-checkbox-group/invalid'>
-    <FormCheckboxGroupInvalid />
+    <ComponentPreviewCanvas>
+        <FormCheckboxGroupInvalid />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

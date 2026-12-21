@@ -10,11 +10,10 @@ export const generateMetadata = () => getComponentMetadata('select')
 
 <ComponentHeader name='select' />
 
-<ComponentPreview
-    className='mb-8'
-    name='select/default'
->
-    <SelectDefault />
+<ComponentPreview name='select/default'>
+    <ComponentPreviewCanvas>
+        <SelectDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -22,25 +21,33 @@ export const generateMetadata = () => getComponentMetadata('select')
 ### Disabled keys
 
 <ComponentPreview name='select/disabled-keys'>
-    <SelectDisabledKeys />
+    <ComponentPreviewCanvas>
+        <SelectDisabledKeys />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Borderless
 
 <ComponentPreview name='select/is-borderless'>
-    <SelectIsBorderless />
+    <ComponentPreviewCanvas>
+        <SelectIsBorderless />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Disabled
 
 <ComponentPreview name='select/is-disabled'>
-    <SelectIsDisabled />
+    <ComponentPreviewCanvas>
+        <SelectIsDisabled />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Invalid
 
 <ComponentPreview name='select/is-invalid'>
-    <SelectIsInvalid />
+    <ComponentPreviewCanvas>
+        <SelectIsInvalid />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

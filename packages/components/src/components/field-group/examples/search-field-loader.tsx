@@ -4,8 +4,8 @@ import { FieldGroup, Input, Loader, SearchField } from '@ui-kit.ai/components'
 export default function FieldGroupSearchFieldLoader() {
     return (
         <SearchField
-            aria-label='Search issues'
-            defaultValue='flaky test'
+            aria-label='Search repositories'
+            defaultValue='paperkite'
         >
             <FieldGroup>
                 <Input icon={<IconSearch />} />

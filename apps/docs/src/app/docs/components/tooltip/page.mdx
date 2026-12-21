@@ -8,11 +8,10 @@ export const generateMetadata = () => getComponentMetadata('tooltip')
 
 <ComponentHeader name='tooltip' />
 
-<ComponentPreview
-    className='mb-8'
-    name='tooltip/default'
->
-    <TooltipDefault />
+<ComponentPreview name='tooltip/default'>
+    <ComponentPreviewCanvas>
+        <TooltipDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -20,13 +19,17 @@ export const generateMetadata = () => getComponentMetadata('tooltip')
 ### Placement
 
 <ComponentPreview name='tooltip/placement'>
-    <TooltipPlacement />
+    <ComponentPreviewCanvas>
+        <TooltipPlacement />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Trigger
 
 <ComponentPreview name='tooltip/trigger'>
-    <TooltipTrigger />
+    <ComponentPreviewCanvas>
+        <TooltipTrigger />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

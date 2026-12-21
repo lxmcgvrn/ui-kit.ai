@@ -9,11 +9,10 @@ export const generateMetadata = () => getComponentMetadata('text-area')
 
 <ComponentHeader name='text-area' />
 
-<ComponentPreview
-    className='mb-8'
-    name='text-area/default'
->
-    <TextAreaDefault />
+<ComponentPreview name='text-area/default'>
+    <ComponentPreviewCanvas>
+        <TextAreaDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -21,19 +20,25 @@ export const generateMetadata = () => getComponentMetadata('text-area')
 ### Borderless
 
 <ComponentPreview name='text-area/borderless'>
-    <TextAreaBorderless />
+    <ComponentPreviewCanvas>
+        <TextAreaBorderless />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Disabled
 
 <ComponentPreview name='text-area/disabled'>
-    <TextAreaDisabled />
+    <ComponentPreviewCanvas>
+        <TextAreaDisabled />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Invalid
 
 <ComponentPreview name='text-area/invalid'>
-    <TextAreaInvalid />
+    <ComponentPreviewCanvas>
+        <TextAreaInvalid />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

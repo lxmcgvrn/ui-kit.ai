@@ -8,11 +8,10 @@ export const generateMetadata = () => getComponentMetadata('menu')
 
 <ComponentHeader name='menu' />
 
-<ComponentPreview
-    className='mb-8'
-    name='menu/default'
->
-    <MenuDefault />
+<ComponentPreview name='menu/default'>
+    <ComponentPreviewCanvas>
+        <MenuDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -20,13 +19,17 @@ export const generateMetadata = () => getComponentMetadata('menu')
 ### Disabled keys
 
 <ComponentPreview name='menu/disabled-keys'>
-    <MenuDisabledKeys />
+    <ComponentPreviewCanvas>
+        <MenuDisabledKeys />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Sections
 
 <ComponentPreview name='menu/with-sections'>
-    <MenuWithSections />
+    <ComponentPreviewCanvas>
+        <MenuWithSections />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

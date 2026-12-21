@@ -9,11 +9,10 @@ export const generateMetadata = () => getComponentMetadata('kbd')
 
 <ComponentHeader name='kbd' />
 
-<ComponentPreview
-    className='mb-8'
-    name='kbd/default'
->
-    <KbdDefault />
+<ComponentPreview name='kbd/default'>
+    <ComponentPreviewCanvas>
+        <KbdDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -21,19 +20,25 @@ export const generateMetadata = () => getComponentMetadata('kbd')
 ### In a button
 
 <ComponentPreview name='kbd/in-button'>
-    <KbdInButton />
+    <ComponentPreviewCanvas>
+        <KbdInButton />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### In a tooltip
 
 <ComponentPreview name='kbd/in-tooltip'>
-    <KbdInTooltip />
+    <ComponentPreviewCanvas>
+        <KbdInTooltip />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Key Combination
 
 <ComponentPreview name='kbd/key-combination'>
-    <KbdKeyCombination />
+    <ComponentPreviewCanvas>
+        <KbdKeyCombination />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

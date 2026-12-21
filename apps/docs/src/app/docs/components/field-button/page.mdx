@@ -8,11 +8,10 @@ export const generateMetadata = () => getComponentMetadata('field-button')
 
 <ComponentHeader name='field-button' />
 
-<ComponentPreview
-    className='mb-8'
-    name='field-button/default'
->
-    <FieldButtonDefault />
+<ComponentPreview name='field-button/default'>
+    <ComponentPreviewCanvas>
+        <FieldButtonDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -20,13 +19,17 @@ export const generateMetadata = () => getComponentMetadata('field-button')
 ### Disabled
 
 <ComponentPreview name='field-button/disabled'>
-    <FieldButtonDisabled />
+    <ComponentPreviewCanvas>
+        <FieldButtonDisabled />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### In Invalid Field
 
 <ComponentPreview name='field-button/invalid-field-context'>
-    <FieldButtonInvalidFieldContext />
+    <ComponentPreviewCanvas>
+        <FieldButtonInvalidFieldContext />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

@@ -8,11 +8,10 @@ export const generateMetadata = () => getComponentMetadata('color-field')
 
 <ComponentHeader name='color-field' />
 
-<ComponentPreview
-    className='mb-8'
-    name='color-field/default'
->
-    <ColorFieldDefault />
+<ComponentPreview name='color-field/default'>
+    <ComponentPreviewCanvas>
+        <ColorFieldDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -20,13 +19,17 @@ export const generateMetadata = () => getComponentMetadata('color-field')
 ### Disabled
 
 <ComponentPreview name='color-field/disabled'>
-    <ColorFieldDisabled />
+    <ComponentPreviewCanvas>
+        <ColorFieldDisabled />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Composed with ColorSwatch, Popover, DialogTrigger, and ColorSlider
 
 <ComponentPreview name='color-field/theme-picker'>
-    <ColorFieldThemePicker />
+    <ComponentPreviewCanvas>
+        <ColorFieldThemePicker />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

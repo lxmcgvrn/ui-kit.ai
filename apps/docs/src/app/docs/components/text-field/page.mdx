@@ -9,11 +9,10 @@ export const generateMetadata = () => getComponentMetadata('text-field')
 
 <ComponentHeader name='text-field' />
 
-<ComponentPreview
-    className='mb-8'
-    name='text-field/default'
->
-    <TextFieldDefault />
+<ComponentPreview name='text-field/default'>
+    <ComponentPreviewCanvas>
+        <TextFieldDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -21,19 +20,25 @@ export const generateMetadata = () => getComponentMetadata('text-field')
 ### Disabled
 
 <ComponentPreview name='text-field/is-disabled'>
-    <TextFieldIsDisabled />
+    <ComponentPreviewCanvas>
+        <TextFieldIsDisabled />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Invalid
 
 <ComponentPreview name='text-field/is-invalid'>
-    <TextFieldIsInvalid />
+    <ComponentPreviewCanvas>
+        <TextFieldIsInvalid />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Read only
 
 <ComponentPreview name='text-field/is-read-only'>
-    <TextFieldIsReadOnly />
+    <ComponentPreviewCanvas>
+        <TextFieldIsReadOnly />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

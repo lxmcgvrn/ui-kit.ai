@@ -8,11 +8,10 @@ export const generateMetadata = () => getComponentMetadata('tabs')
 
 <ComponentHeader name='tabs' />
 
-<ComponentPreview
-    className='mb-8'
-    name='tabs/default'
->
-    <TabsDefault />
+<ComponentPreview name='tabs/default'>
+    <ComponentPreviewCanvas>
+        <TabsDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -20,13 +19,17 @@ export const generateMetadata = () => getComponentMetadata('tabs')
 ### Many tabs
 
 <ComponentPreview name='tabs/many-tabs'>
-    <TabsManyTabs />
+    <ComponentPreviewCanvas>
+        <TabsManyTabs />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Vertical orientation
 
 <ComponentPreview name='tabs/vertical'>
-    <TabsVertical />
+    <ComponentPreviewCanvas>
+        <TabsVertical />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

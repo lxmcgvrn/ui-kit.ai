@@ -7,11 +7,10 @@ export const generateMetadata = () => getComponentMetadata('form-submit-button')
 
 <ComponentHeader name='form-submit-button' />
 
-<ComponentPreview
-    className='mb-8'
-    name='form-submit-button/default'
->
-    <FormSubmitButtonDefault />
+<ComponentPreview name='form-submit-button/default'>
+    <ComponentPreviewCanvas>
+        <FormSubmitButtonDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -19,7 +18,9 @@ export const generateMetadata = () => getComponentMetadata('form-submit-button')
 ### With Custom Label
 
 <ComponentPreview name='form-submit-button/custom-label'>
-    <FormSubmitButtonCustomLabel />
+    <ComponentPreviewCanvas>
+        <FormSubmitButtonCustomLabel />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

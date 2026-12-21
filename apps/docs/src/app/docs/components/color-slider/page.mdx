@@ -9,11 +9,10 @@ export const generateMetadata = () => getComponentMetadata('color-slider')
 
 <ComponentHeader name='color-slider' />
 
-<ComponentPreview
-    className='mb-8'
-    name='color-slider/default'
->
-    <ColorSliderDefault />
+<ComponentPreview name='color-slider/default'>
+    <ComponentPreviewCanvas>
+        <ColorSliderDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -21,19 +20,25 @@ export const generateMetadata = () => getComponentMetadata('color-slider')
 ### Disabled
 
 <ComponentPreview name='color-slider/disabled-slider'>
-    <ColorSliderDisabledSlider />
+    <ComponentPreviewCanvas>
+        <ColorSliderDisabledSlider />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### HSLA
 
 <ComponentPreview name='color-slider/hsla'>
-    <ColorSliderHSLA />
+    <ComponentPreviewCanvas>
+        <ColorSliderHSLA />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### RGBA
 
 <ComponentPreview name='color-slider/rgba'>
-    <ColorSliderRGBA />
+    <ComponentPreviewCanvas>
+        <ColorSliderRGBA />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

@@ -8,11 +8,10 @@ export const generateMetadata = () => getComponentMetadata('color-swatch')
 
 <ComponentHeader name='color-swatch' />
 
-<ComponentPreview
-    className='mb-8'
-    name='color-swatch/default'
->
-    <ColorSwatchDefault />
+<ComponentPreview name='color-swatch/default'>
+    <ComponentPreviewCanvas>
+        <ColorSwatchDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -20,13 +19,17 @@ export const generateMetadata = () => getComponentMetadata('color-swatch')
 ### Custom Size
 
 <ComponentPreview name='color-swatch/custom-size'>
-    <ColorSwatchCustomSize />
+    <ComponentPreviewCanvas>
+        <ColorSwatchCustomSize />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### With Custom Border
 
 <ComponentPreview name='color-swatch/with-border'>
-    <ColorSwatchWithBorder />
+    <ComponentPreviewCanvas>
+        <ColorSwatchWithBorder />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

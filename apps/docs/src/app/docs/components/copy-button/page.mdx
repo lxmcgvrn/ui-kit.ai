@@ -7,11 +7,10 @@ export const generateMetadata = () => getComponentMetadata('copy-button')
 
 <ComponentHeader name='copy-button' />
 
-<ComponentPreview
-    className='mb-8'
-    name='copy-button/default'
->
-    <CopyButtonDefault />
+<ComponentPreview name='copy-button/default'>
+    <ComponentPreviewCanvas>
+        <CopyButtonDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -19,7 +18,9 @@ export const generateMetadata = () => getComponentMetadata('copy-button')
 ### Text
 
 <ComponentPreview name='copy-button/text'>
-    <CopyButtonText />
+    <ComponentPreviewCanvas>
+        <CopyButtonText />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

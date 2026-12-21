@@ -9,11 +9,10 @@ export const generateMetadata = () => getComponentMetadata('card')
 
 <ComponentHeader name='card' />
 
-<ComponentPreview
-    className='mb-8'
-    name='card/default'
->
-    <CardDefault />
+<ComponentPreview name='card/default'>
+    <ComponentPreviewCanvas>
+        <CardDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -21,19 +20,25 @@ export const generateMetadata = () => getComponentMetadata('card')
 ### Bordered header
 
 <ComponentPreview name='card/bordered-header'>
-    <CardBorderedHeader />
+    <ComponentPreviewCanvas>
+        <CardBorderedHeader />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Custom ClassName
 
 <ComponentPreview name='card/custom-class-name'>
-    <CardCustomClassName />
+    <ComponentPreviewCanvas>
+        <CardCustomClassName />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Card with form
 
 <ComponentPreview name='card/with-form'>
-    <CardWithForm />
+    <ComponentPreviewCanvas>
+        <CardWithForm />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

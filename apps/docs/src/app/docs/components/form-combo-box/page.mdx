@@ -10,11 +10,10 @@ export const generateMetadata = () => getComponentMetadata('form-combo-box')
 
 <ComponentHeader name='form-combo-box' />
 
-<ComponentPreview
-    className='mb-8'
-    name='form-combo-box/default'
->
-    <FormComboBoxDefault />
+<ComponentPreview name='form-combo-box/default'>
+    <ComponentPreviewCanvas>
+        <FormComboBoxDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -22,25 +21,33 @@ export const generateMetadata = () => getComponentMetadata('form-combo-box')
 ### With disabled keys
 
 <ComponentPreview name='form-combo-box/disabled-keys'>
-    <FormComboBoxDisabledKeys />
+    <ComponentPreviewCanvas>
+        <FormComboBoxDisabledKeys />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Disabled
 
 <ComponentPreview name='form-combo-box/is-disabled'>
-    <FormComboBoxIsDisabled />
+    <ComponentPreviewCanvas>
+        <FormComboBoxIsDisabled />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Invalid
 
 <ComponentPreview name='form-combo-box/is-invalid'>
-    <FormComboBoxIsInvalid />
+    <ComponentPreviewCanvas>
+        <FormComboBoxIsInvalid />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Sections
 
 <ComponentPreview name='form-combo-box/with-sections'>
-    <FormComboBoxWithSections />
+    <ComponentPreviewCanvas>
+        <FormComboBoxWithSections />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

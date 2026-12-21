@@ -11,12 +11,10 @@ export const generateMetadata = () => getComponentMetadata('field-group')
 
 <ComponentHeader name='field-group' />
 
-<ComponentPreview
-    className='mb-8'
-    name='field-group/default'
-    width='sm'
->
-    <FieldGroupDefault />
+<ComponentPreview name='field-group/default'>
+    <ComponentPreviewCanvas className='*:w-full *:max-w-sm'>
+        <FieldGroupDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Usage guidelines
@@ -42,32 +40,42 @@ Either way, a `FieldGroup` is a single row, one line tall.
 
 ### Select + SearchField
 
-<ComponentPreview name='field-group/select-search-field' width='sm'>
-    <FieldGroupSelectSearchField />
+<ComponentPreview name='field-group/select-search-field'>
+    <ComponentPreviewCanvas className='*:w-full *:max-w-sm'>
+        <FieldGroupSelectSearchField />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### ComboBox + Menu
 
-<ComponentPreview name='field-group/combo-box-menu' width='sm'>
-    <FieldGroupComboBoxMenu />
+<ComponentPreview name='field-group/combo-box-menu'>
+    <ComponentPreviewCanvas className='*:w-full *:max-w-sm'>
+        <FieldGroupComboBoxMenu />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### SearchField + Kbd
 
-<ComponentPreview name='field-group/text-field-kbd' width='sm'>
-    <FieldGroupTextFieldKbd />
+<ComponentPreview name='field-group/text-field-kbd'>
+    <ComponentPreviewCanvas className='*:w-full *:max-w-sm'>
+        <FieldGroupTextFieldKbd />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Select + TextField + Button
 
-<ComponentPreview name='field-group/select-text-field-button' width='sm'>
-    <FieldGroupSelectTextFieldButton />
+<ComponentPreview name='field-group/select-text-field-button'>
+    <ComponentPreviewCanvas className='*:w-full *:max-w-sm'>
+        <FieldGroupSelectTextFieldButton />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### SearchField + Loader
 
-<ComponentPreview name='field-group/search-field-loader' width='sm'>
-    <FieldGroupSearchFieldLoader />
+<ComponentPreview name='field-group/search-field-loader'>
+    <ComponentPreviewCanvas className='*:w-full *:max-w-sm'>
+        <FieldGroupSearchFieldLoader />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

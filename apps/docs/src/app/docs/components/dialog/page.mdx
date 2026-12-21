@@ -11,11 +11,10 @@ export const generateMetadata = () => getComponentMetadata('dialog')
 
 <ComponentHeader name='dialog' />
 
-<ComponentPreview
-    className='mb-8'
-    name='dialog/default'
->
-    <DialogDefault />
+<ComponentPreview name='dialog/default'>
+    <ComponentPreviewCanvas>
+        <DialogDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -23,31 +22,41 @@ export const generateMetadata = () => getComponentMetadata('dialog')
 ### Modal
 
 <ComponentPreview name='dialog/modal'>
-    <DialogModal />
+    <ComponentPreviewCanvas>
+        <DialogModal />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Width: \`lg\`
 
 <ComponentPreview name='dialog/width-lg'>
-    <DialogWidthLg />
+    <ComponentPreviewCanvas>
+        <DialogWidthLg />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Width: \`md\`
 
 <ComponentPreview name='dialog/width-md'>
-    <DialogWidthMd />
+    <ComponentPreviewCanvas>
+        <DialogWidthMd />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Width: \`sm\`
 
 <ComponentPreview name='dialog/width-sm'>
-    <DialogWidthSm />
+    <ComponentPreviewCanvas>
+        <DialogWidthSm />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### With long content
 
 <ComponentPreview name='dialog/with-long-content'>
-    <DialogWithLongContent />
+    <ComponentPreviewCanvas>
+        <DialogWithLongContent />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

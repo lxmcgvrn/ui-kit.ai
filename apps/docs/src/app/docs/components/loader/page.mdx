@@ -8,11 +8,10 @@ export const generateMetadata = () => getComponentMetadata('loader')
 
 <ComponentHeader name='loader' />
 
-<ComponentPreview
-    className='mb-8'
-    name='loader/default'
->
-    <LoaderDefault />
+<ComponentPreview name='loader/default'>
+    <ComponentPreviewCanvas>
+        <LoaderDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -20,13 +19,17 @@ export const generateMetadata = () => getComponentMetadata('loader')
 ### Custom Color
 
 <ComponentPreview name='loader/custom-color'>
-    <LoaderCustomColor />
+    <ComponentPreviewCanvas>
+        <LoaderCustomColor />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Custom Size
 
 <ComponentPreview name='loader/custom-size'>
-    <LoaderCustomSize />
+    <ComponentPreviewCanvas>
+        <LoaderCustomSize />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

@@ -6,11 +6,10 @@ export const generateMetadata = () => getComponentMetadata('markdown')
 
 <ComponentHeader name='markdown' />
 
-<ComponentPreview
-    className='mb-8'
-    name='markdown/default'
->
-    <MarkdownDefault />
+<ComponentPreview name='markdown/default'>
+    <ComponentPreviewCanvas>
+        <MarkdownDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

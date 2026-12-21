@@ -10,11 +10,10 @@ export const generateMetadata = () => getComponentMetadata('alert')
 
 <ComponentHeader name='alert' />
 
-<ComponentPreview
-    className='mb-8'
-    name='alert/default'
->
-    <AlertDefault />
+<ComponentPreview name='alert/default'>
+    <ComponentPreviewCanvas>
+        <AlertDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -22,25 +21,33 @@ export const generateMetadata = () => getComponentMetadata('alert')
 ### Intent: Error
 
 <ComponentPreview name='alert/intent-error'>
-    <AlertIntentError />
+    <ComponentPreviewCanvas>
+        <AlertIntentError />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Intent: Success
 
 <ComponentPreview name='alert/intent-success'>
-    <AlertIntentSuccess />
+    <ComponentPreviewCanvas>
+        <AlertIntentSuccess />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Intent: Warning
 
 <ComponentPreview name='alert/intent-warning'>
-    <AlertIntentWarning />
+    <ComponentPreviewCanvas>
+        <AlertIntentWarning />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Default
 
 <ComponentPreview name='alert/with-actions'>
-    <AlertWithActions />
+    <ComponentPreviewCanvas>
+        <AlertWithActions />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

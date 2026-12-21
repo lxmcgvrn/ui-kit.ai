@@ -12,11 +12,10 @@ export const generateMetadata = () => getComponentMetadata('avatar')
 
 <ComponentHeader name='avatar' />
 
-<ComponentPreview
-    className='mb-8'
-    name='avatar/default'
->
-    <AvatarDefault />
+<ComponentPreview name='avatar/default'>
+    <ComponentPreviewCanvas>
+        <AvatarDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -24,37 +23,49 @@ export const generateMetadata = () => getComponentMetadata('avatar')
 ### Loading State
 
 <ComponentPreview name='avatar/loading'>
-    <AvatarLoading />
+    <ComponentPreviewCanvas>
+        <AvatarLoading />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### No Name
 
 <ComponentPreview name='avatar/no-name'>
-    <AvatarNoName />
+    <ComponentPreviewCanvas>
+        <AvatarNoName />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Single Name
 
 <ComponentPreview name='avatar/single-name'>
-    <AvatarSingleName />
+    <ComponentPreviewCanvas>
+        <AvatarSingleName />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Square Variant
 
 <ComponentPreview name='avatar/square'>
-    <AvatarSquare />
+    <ComponentPreviewCanvas>
+        <AvatarSquare />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Square with Image
 
 <ComponentPreview name='avatar/square-with-image'>
-    <AvatarSquareWithImage />
+    <ComponentPreviewCanvas>
+        <AvatarSquareWithImage />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### With Image
 
 <ComponentPreview name='avatar/with-image'>
-    <AvatarWithImage />
+    <ComponentPreviewCanvas>
+        <AvatarWithImage />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

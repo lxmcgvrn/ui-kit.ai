@@ -10,11 +10,10 @@ export const generateMetadata = () => getComponentMetadata('form-select')
 
 <ComponentHeader name='form-select' />
 
-<ComponentPreview
-    className='mb-8'
-    name='form-select/default'
->
-    <FormSelectDefault />
+<ComponentPreview name='form-select/default'>
+    <ComponentPreviewCanvas>
+        <FormSelectDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -22,25 +21,33 @@ export const generateMetadata = () => getComponentMetadata('form-select')
 ### Disabled keys
 
 <ComponentPreview name='form-select/disabled-keys'>
-    <FormSelectDisabledKeys />
+    <ComponentPreviewCanvas>
+        <FormSelectDisabledKeys />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Borderless
 
 <ComponentPreview name='form-select/is-borderless'>
-    <FormSelectIsBorderless />
+    <ComponentPreviewCanvas>
+        <FormSelectIsBorderless />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Disabled
 
 <ComponentPreview name='form-select/is-disabled'>
-    <FormSelectIsDisabled />
+    <ComponentPreviewCanvas>
+        <FormSelectIsDisabled />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Invalid
 
 <ComponentPreview name='form-select/is-invalid'>
-    <FormSelectIsInvalid />
+    <ComponentPreviewCanvas>
+        <FormSelectIsInvalid />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

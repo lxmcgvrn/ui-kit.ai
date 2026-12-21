@@ -7,11 +7,10 @@ export const generateMetadata = () => getComponentMetadata('popover')
 
 <ComponentHeader name='popover' />
 
-<ComponentPreview
-    className='mb-8'
-    name='popover/default'
->
-    <PopoverDefault />
+<ComponentPreview name='popover/default'>
+    <ComponentPreviewCanvas>
+        <PopoverDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -19,7 +18,9 @@ export const generateMetadata = () => getComponentMetadata('popover')
 ### Placement
 
 <ComponentPreview name='popover/placement'>
-    <PopoverPlacement />
+    <ComponentPreviewCanvas>
+        <PopoverPlacement />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

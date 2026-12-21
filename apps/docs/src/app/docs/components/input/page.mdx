@@ -10,11 +10,10 @@ export const generateMetadata = () => getComponentMetadata('input')
 
 <ComponentHeader name='input' />
 
-<ComponentPreview
-    className='mb-8'
-    name='input/default'
->
-    <InputDefault />
+<ComponentPreview name='input/default'>
+    <ComponentPreviewCanvas>
+        <InputDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -22,25 +21,33 @@ export const generateMetadata = () => getComponentMetadata('input')
 ### Borderless
 
 <ComponentPreview name='input/borderless'>
-    <InputBorderless />
+    <ComponentPreviewCanvas>
+        <InputBorderless />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Disabled
 
 <ComponentPreview name='input/disabled'>
-    <InputDisabled />
+    <ComponentPreviewCanvas>
+        <InputDisabled />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### With Icon
 
 <ComponentPreview name='input/icon'>
-    <InputIcon />
+    <ComponentPreviewCanvas>
+        <InputIcon />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Invalid
 
 <ComponentPreview name='input/invalid'>
-    <InputInvalid />
+    <ComponentPreviewCanvas>
+        <InputInvalid />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

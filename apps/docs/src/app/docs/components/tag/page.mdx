@@ -10,11 +10,10 @@ export const generateMetadata = () => getComponentMetadata('tag')
 
 <ComponentHeader name='tag' />
 
-<ComponentPreview
-    className='mb-8'
-    name='tag/default'
->
-    <TagDefault />
+<ComponentPreview name='tag/default'>
+    <ComponentPreviewCanvas>
+        <TagDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -22,25 +21,33 @@ export const generateMetadata = () => getComponentMetadata('tag')
 ### Slot (left)
 
 <ComponentPreview name='tag/slot-left'>
-    <TagSlotLeft />
+    <ComponentPreviewCanvas>
+        <TagSlotLeft />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Slot (right)
 
 <ComponentPreview name='tag/slot-right'>
-    <TagSlotRight />
+    <ComponentPreviewCanvas>
+        <TagSlotRight />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### TagButton
 
 <ComponentPreview name='tag/tag-button'>
-    <TagTagButton />
+    <ComponentPreviewCanvas>
+        <TagTagButton />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### TagLink
 
 <ComponentPreview name='tag/tag-link'>
-    <TagTagLink />
+    <ComponentPreviewCanvas>
+        <TagTagLink />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props

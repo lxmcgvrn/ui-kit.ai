@@ -11,11 +11,10 @@ export const generateMetadata = () => getComponentMetadata('list-box')
 
 <ComponentHeader name='list-box' />
 
-<ComponentPreview
-    className='mb-8'
-    name='list-box/default'
->
-    <ListBoxDefault />
+<ComponentPreview name='list-box/default'>
+    <ComponentPreviewCanvas>
+        <ListBoxDefault />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Examples
@@ -23,31 +22,41 @@ export const generateMetadata = () => getComponentMetadata('list-box')
 ### With disabled keys
 
 <ComponentPreview name='list-box/disabled-keys'>
-    <ListBoxDisabledKeys />
+    <ComponentPreviewCanvas>
+        <ListBoxDisabledKeys />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Invalid
 
 <ComponentPreview name='list-box/invalid'>
-    <ListBoxInvalid />
+    <ComponentPreviewCanvas>
+        <ListBoxInvalid />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Borderless
 
 <ComponentPreview name='list-box/is-borderless'>
-    <ListBoxIsBorderless />
+    <ComponentPreviewCanvas>
+        <ListBoxIsBorderless />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Disabled
 
 <ComponentPreview name='list-box/is-disabled'>
-    <ListBoxIsDisabled />
+    <ComponentPreviewCanvas>
+        <ListBoxIsDisabled />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ### Sections
 
 <ComponentPreview name='list-box/sections'>
-    <ListBoxSections />
+    <ComponentPreviewCanvas>
+        <ListBoxSections />
+    </ComponentPreviewCanvas>
 </ComponentPreview>
 
 ## Props
