@@ -114,7 +114,7 @@ const cellStyles = tv({
         'text-sm',
         'px-4 py-2',
         'transition-colors',
-        'focus-ring-inset focus-visible:rounded-lg',
+        'focus-ring-inset',
         'group-data-compact/table:first:pl-0 group-data-compact/table:last:pr-0',
         // border styles
         'border-default border-b group-last/row:border-b-0',
@@ -223,7 +223,7 @@ const columnStyles = tv({
         'group-data-compact/table:group-last/column:pr-0',
         'font-semibold',
         'flex flex-1 items-center gap-1',
-        'focus-ring-inset focus-visible:rounded-lg',
+        'focus-ring-inset',
     ],
     variants: {
         alignment: {
@@ -331,7 +331,7 @@ const rowStyles = tv({
     base: [
         'group/row',
         'w-full',
-        'focus-ring-inset relative focus-visible:rounded-lg',
+        'focus-ring-inset relative',
         'text-hi-contrast disabled:text-placeholder',
         'transition-colors',
         // hover styles
