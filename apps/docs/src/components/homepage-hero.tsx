@@ -54,7 +54,7 @@ export function HomepageHero({ className }: { className?: string }) {
 
 function ChatMessages() {
     return (
-        <Card className='bg-base-raised/50 backdrop-blur-3xl w-[360px] h-[180px] shadow-xl'>
+        <Card className='bg-base-raised/50 backdrop-blur-3xl w-[360px] h-[180px] p-4 shadow-xl'>
             <ChatDefault />
         </Card>
     )
