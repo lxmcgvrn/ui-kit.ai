@@ -62,6 +62,8 @@ function greet(user: User) {
 
 ## Props
 
+### Markdown
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `children` (required) | `string` | The Markdown to render. |

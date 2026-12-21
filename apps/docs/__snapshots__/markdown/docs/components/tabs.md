@@ -122,6 +122,8 @@ import { Skeleton, Tab, TabList, TabPanel, Tabs } from "@ui-kit.ai/components";
 
 ## Props
 
+### Tabs
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `aria-describedby` | `string` | Identifies the element (or elements) that describes the object. |

@@ -77,6 +77,8 @@ import { Alert, Button } from "@ui-kit.ai/components";
 
 ## Props
 
+### Alert
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `text` (required) | `string` | The message. |

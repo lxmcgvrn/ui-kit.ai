@@ -187,6 +187,8 @@ import { TagLink } from "@ui-kit.ai/components";
 
 ## Props
 
+### Tag
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `intent` | `Intent` | The [intent](https://ui-kit.ai/docs/getting-started/theme#intent-api) to express, which restyles the element in its semantic color. |

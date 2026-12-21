@@ -47,4 +47,6 @@ import { Kbd } from "@ui-kit.ai/components";
 
 ## Props
 
+### Kbd
+
 Takes the standard props of its element.

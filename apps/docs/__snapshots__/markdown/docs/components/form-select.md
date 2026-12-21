@@ -170,6 +170,8 @@ import { Description, Form, FormSelect, Label, SelectButton } from "@ui-kit.ai/c
 
 ## Props
 
+### FormSelect
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `allowsEmptyCollection` | `boolean` | Whether the select should be allowed to be open when the collection is empty. |

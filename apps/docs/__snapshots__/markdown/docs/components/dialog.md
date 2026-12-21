@@ -214,6 +214,8 @@ import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogH
 
 ## Props
 
+### Dialog
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `aria-describedby` | `string` | Identifies the element (or elements) that describes the object. |

@@ -48,6 +48,8 @@ import { Input } from "@ui-kit.ai/components";
 
 ## Props
 
+### Input
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `className` | `ClassNameOrFunction<InputRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |

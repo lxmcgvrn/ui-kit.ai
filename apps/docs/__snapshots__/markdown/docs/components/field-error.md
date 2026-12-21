@@ -52,6 +52,8 @@ import { Form, FormTextField, Input, Label } from "@ui-kit.ai/components";
 
 ## Props
 
+### FieldError
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `children` | `ChildrenOrFunction<FieldErrorRenderProps>` | The children of the component. A function may be provided to alter the children based on component state. |

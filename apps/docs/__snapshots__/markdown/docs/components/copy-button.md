@@ -22,6 +22,8 @@ import { CopyButton } from "@ui-kit.ai/components";
 
 ## Props
 
+### CopyButton
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `value` (required) | `string` | The text to copy. |

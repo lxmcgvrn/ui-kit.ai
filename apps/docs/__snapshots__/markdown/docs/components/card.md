@@ -96,6 +96,8 @@ import { Card, CardBody, CardFooter, CardHeader, CardTitle, FieldGroup, Form, Fo
 
 ## Props
 
+### Card
+
 Takes the standard props of its element.
 
 ### CardHeader

@@ -45,6 +45,8 @@ import { ColorSlider } from "@ui-kit.ai/components";
 
 ## Props
 
+### ColorSlider
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `channel` (required) | `ColorChannel` | The color channel that the slider manipulates. |

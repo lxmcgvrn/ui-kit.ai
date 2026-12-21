@@ -128,6 +128,8 @@ import { Button, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
 
 ## Props
 
+### Menu
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `aria-describedby` | `string` | Identifies the element (or elements) that describes the object. |

@@ -72,6 +72,8 @@ import { Breadcrumb, Breadcrumbs } from "@ui-kit.ai/components";
 
 ## Props
 
+### Breadcrumbs
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `aria-describedby` | `string` | Identifies the element (or elements) that describes the object. |

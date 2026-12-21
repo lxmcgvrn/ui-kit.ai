@@ -129,6 +129,8 @@ import { CodeBlock } from "@ui-kit.ai/components";
 
 ## Props
 
+### CodeBlock
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `children` (required) | `string` | The code to show. |

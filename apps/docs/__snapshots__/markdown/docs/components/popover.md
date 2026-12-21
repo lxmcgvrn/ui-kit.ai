@@ -33,7 +33,7 @@ import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from "@ui-kit.
 
 <DialogTrigger>
   <Button isIcon variant="secondary">
-      <IconArrowUpLeft />
+    <IconArrowUpLeft />
   </Button>
   <Popover placement="top left">
     <PopoverDialog>
@@ -48,7 +48,7 @@ import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from "@ui-kit.
 </DialogTrigger>
 <DialogTrigger>
   <Button isIcon variant="secondary">
-      <IconArrowUp />
+    <IconArrowUp />
   </Button>
   <Popover placement="top">
     <PopoverDialog>
@@ -63,7 +63,7 @@ import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from "@ui-kit.
 </DialogTrigger>
 <DialogTrigger>
   <Button isIcon variant="secondary">
-      <IconArrowUpRight />
+    <IconArrowUpRight />
   </Button>
   <Popover placement="top right">
     <PopoverDialog>
@@ -78,7 +78,7 @@ import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from "@ui-kit.
 </DialogTrigger>
 <DialogTrigger>
   <Button isIcon variant="secondary">
-      <IconArrowLeft />
+    <IconArrowLeft />
   </Button>
   <Popover placement="left">
     <PopoverDialog>
@@ -94,7 +94,7 @@ import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from "@ui-kit.
 <div />
 <DialogTrigger>
   <Button isIcon variant="secondary">
-      <IconArrowRight />
+    <IconArrowRight />
   </Button>
   <Popover placement="right">
     <PopoverDialog>
@@ -109,7 +109,7 @@ import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from "@ui-kit.
 </DialogTrigger>
 <DialogTrigger>
   <Button isIcon variant="secondary">
-      <IconArrowDownLeft />
+    <IconArrowDownLeft />
   </Button>
   <Popover placement="bottom left">
     <PopoverDialog>
@@ -124,7 +124,7 @@ import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from "@ui-kit.
 </DialogTrigger>
 <DialogTrigger>
   <Button isIcon variant="secondary">
-      <IconArrowDown />
+    <IconArrowDown />
   </Button>
   <Popover placement="bottom">
     <PopoverDialog>
@@ -139,7 +139,7 @@ import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from "@ui-kit.
 </DialogTrigger>
 <DialogTrigger>
   <Button isIcon variant="secondary">
-      <IconArrowDownRight />
+    <IconArrowDownRight />
   </Button>
   <Popover placement="bottom right">
     <PopoverDialog>
@@ -155,6 +155,8 @@ import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from "@ui-kit.
 ```
 
 ## Props
+
+### Popover
 
 | Prop | Type | Description |
 | --- | --- | --- |

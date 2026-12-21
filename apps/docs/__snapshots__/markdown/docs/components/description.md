@@ -12,6 +12,8 @@ import { Description } from "@ui-kit.ai/components";
 
 ## Props
 
+### Description
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `elementType` | `string` | The HTML element to render. |

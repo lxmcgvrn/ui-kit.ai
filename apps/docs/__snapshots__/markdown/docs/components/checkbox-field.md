@@ -48,6 +48,8 @@ import { CheckboxButton, CheckboxField } from "@ui-kit.ai/components";
 
 ## Props
 
+### CheckboxField
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `aria-controls` | `string` | Identifies the element (or elements) whose contents or presence are controlled by the current element. |

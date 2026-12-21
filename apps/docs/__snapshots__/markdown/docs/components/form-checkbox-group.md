@@ -69,6 +69,8 @@ import { CheckboxButton, CheckboxField, Description, Form, FormCheckboxGroup, La
 
 ## Props
 
+### FormCheckboxGroup
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `aria-describedby` | `string` | Identifies the element (or elements) that describes the object. |

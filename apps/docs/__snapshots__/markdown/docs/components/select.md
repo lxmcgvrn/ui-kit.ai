@@ -158,6 +158,8 @@ import { Description, Label, Select, SelectButton } from "@ui-kit.ai/components"
 
 ## Props
 
+### Select
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `allowsEmptyCollection` | `boolean` | Whether the select should be allowed to be open when the collection is empty. |

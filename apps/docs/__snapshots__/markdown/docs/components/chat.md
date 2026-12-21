@@ -15,6 +15,8 @@ import { Chat, ChatMessage } from "@ui-kit.ai/components";
 
 ## Props
 
+### Chat
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `children` (required) | `React.ReactNode` | The messages, as `ChatMessage` elements. |

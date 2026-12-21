@@ -176,6 +176,8 @@ import { Card, Cell, Column, Row, Table, TableBody, TableHeader } from "@ui-kit.
 
 ## Props
 
+### Table
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `aria-describedby` | `string` | Identifies the element (or elements) that describes the object. |

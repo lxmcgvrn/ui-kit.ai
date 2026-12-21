@@ -86,6 +86,8 @@ import { Button, Tooltip, TooltipTrigger } from "@ui-kit.ai/components";
 
 ## Props
 
+### Tooltip
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `children` (required) | `React.ReactNode` | The tooltip's content. |

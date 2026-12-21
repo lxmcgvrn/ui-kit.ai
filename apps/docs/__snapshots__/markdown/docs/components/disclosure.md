@@ -18,6 +18,8 @@ import { Disclosure, DisclosureButton, DisclosurePanel } from "@ui-kit.ai/compon
 
 ## Props
 
+### Disclosure
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `children` | `ChildrenOrFunction<DisclosureRenderProps>` | The children of the component. A function may be provided to alter the children based on component state. |

@@ -40,6 +40,8 @@ import { ColorSwatch } from "@ui-kit.ai/components";
 
 ## Props
 
+### ColorSwatch
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `aria-describedby` | `string` | Identifies the element (or elements) that describes the object. |

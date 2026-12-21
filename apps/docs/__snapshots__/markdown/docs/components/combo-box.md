@@ -215,6 +215,8 @@ import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, Comb
 
 ## Props
 
+### ComboBox
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `allowsCustomValue` | `boolean` | Whether the ComboBox allows a non-item matching input value to be set. |
