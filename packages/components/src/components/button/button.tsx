@@ -199,8 +199,7 @@ const buttonStyle = tv({
         'px-4 py-1.25',
         'has-data-[slot=slot-left]:pl-3',
         'has-data-[slot=slot-right]:pr-3',
-        // An icon is as wide as the text is tall, and a line tall, so that an icon button matches a text one.
-        '[&_svg]:h-lh [&_svg]:w-[1em] [&_svg]:shrink-0',
+        'fit-icon-to-text',
         'disabled:cursor-not-allowed',
         'disabled:opacity-50',
     ],
