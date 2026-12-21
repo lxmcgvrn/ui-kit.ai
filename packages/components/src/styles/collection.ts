@@ -56,7 +56,7 @@ export const collectionItemStyles = tv({
     "selected:bg-tint-lo-contrast current:bg-tint-lo-contrast current:font-medium",
     // keyboard focus: the primary color, in place of a ring
     "focus-visible:bg-primary focus-visible:on-primary",
-    "disabled:opacity-50",
+    "disabled:cursor-not-allowed disabled:opacity-50",
   ],
 });
 

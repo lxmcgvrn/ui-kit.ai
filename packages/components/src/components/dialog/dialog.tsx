@@ -60,7 +60,7 @@ const dialogStyles = tv({
     "outline-0",
     "relative",
     "text-left",
-    "bg-base-raised",
+    "bg-base-raised text-lo-contrast",
     // height
     "h-dvh max-h-dvh md:h-[unset] md:max-h-[inherit]",
     "w-full max-w-dvw",

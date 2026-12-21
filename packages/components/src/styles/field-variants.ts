@@ -4,7 +4,7 @@ export const fieldVariants = tv({
   base: [
     "text-hi-contrast text-sm",
     "focus-ring rounded-sm",
-    "disabled:text-placeholder",
+    "disabled:text-placeholder disabled:cursor-not-allowed",
     "placeholder:text-placeholder",
     // invalid
     "invalid:error group-invalid:error",

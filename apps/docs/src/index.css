@@ -8,3 +8,21 @@
 @theme {
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
+
+@layer base {
+  :root {
+    @apply bg-base text-lo-contrast;
+  }
+
+  p:not(:last-child) {
+    @apply mb-4;
+  }
+
+  strong {
+    @apply text-hi-contrast font-medium;
+  }
+
+  ::selection {
+    @apply bg-primary text-accent;
+  }
+}
