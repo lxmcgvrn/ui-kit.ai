@@ -43,7 +43,7 @@ export function FieldGroup({ isBorderless, ref, ...props }: FieldGroupProps) {
                     isField,
                 })
             )}
-            data-field-group
+            data-field-group={isField ? 'field' : 'row'}
             ref={ref}
         />
     )
@@ -56,14 +56,10 @@ const fieldGroupStyles = tv({
     extend: fieldVariants,
     variants: {
         isField: {
-            // A row of fields: a line between each, in the group's border color, and each draws
-            // its own ring, inside the group's edge.
-            false: [
-                '*:border-0 *:border-inherit *:not-last:border-e',
-                'focus-visible:outline-0 **:data-focus-visible:-outline-offset-2',
-            ],
+            // A row of fields: a line between each, in the group's border color. Each draws its own ring.
+            false: '*:border-0 *:border-inherit *:not-last:border-e focus-visible:outline-0',
             // A field's box: its ring stands for whatever inside has focus.
-            true: '**:focus-visible:outline-0',
+            true: '',
         },
     },
 })

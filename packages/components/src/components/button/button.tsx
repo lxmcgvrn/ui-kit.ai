@@ -191,6 +191,9 @@ interface ButtonCommonProps {
 const buttonStyle = tv({
     base: [
         'focus-ring rounded-sm',
+        // In a FieldGroup, its ring sits inside a row's edge, and gives way to the ring of a field's box.
+        'in-data-[field-group=row]:focus-visible:-outline-offset-2',
+        'in-data-[field-group=field]:focus-visible:outline-0',
         'border',
         'inline-flex shrink-0 items-center justify-center gap-1.5',
         'text-center text-sm font-medium',
