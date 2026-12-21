@@ -11,25 +11,30 @@ import {
 
 export default function ComboBoxDefault() {
     return (
-        <ComboBox
-            items={[
-                { icon: <IconApple />, id: 'apple', textValue: 'Apple' },
-                { icon: <IconBanana />, id: 'banana', textValue: 'Banana' },
-                { icon: <IconCarrot />, id: 'carrot', textValue: 'Carrot' },
-                { icon: <IconLeaf />, id: 'spinach', textValue: 'Spinach' },
-            ]}
+        <div
+            className='w-full max-w-sm'
+            data-example-layout
         >
-            <Label>This is a label for a field</Label>
-            <ComboBoxFieldGroup>
-                <ComboBoxInput
-                    icon={<IconSearch />}
-                    isBorderless
-                    placeholder='Type to search...'
-                />
-                <ComboBoxClearButton />
-                <ComboBoxButton />
-            </ComboBoxFieldGroup>
-            <Description>This is a description for a field</Description>
-        </ComboBox>
+            <ComboBox
+                items={[
+                    { icon: <IconApple />, id: 'apple', textValue: 'Apple' },
+                    { icon: <IconBanana />, id: 'banana', textValue: 'Banana' },
+                    { icon: <IconCarrot />, id: 'carrot', textValue: 'Carrot' },
+                    { icon: <IconLeaf />, id: 'spinach', textValue: 'Spinach' },
+                ]}
+            >
+                <Label>This is a label for a field</Label>
+                <ComboBoxFieldGroup>
+                    <ComboBoxInput
+                        icon={<IconSearch />}
+                        isBorderless
+                        placeholder='Type to search...'
+                    />
+                    <ComboBoxClearButton />
+                    <ComboBoxButton />
+                </ComboBoxFieldGroup>
+                <Description>This is a description for a field</Description>
+            </ComboBox>
+        </div>
     )
 }
