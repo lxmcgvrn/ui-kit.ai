@@ -12,6 +12,8 @@ import { Label } from "@ui-kit.ai/components";
 
 ## Props
 
+### Label
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `elementType` | `string` | The HTML element to render. |

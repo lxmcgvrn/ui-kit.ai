@@ -37,6 +37,8 @@ import { Link } from "@ui-kit.ai/components";
 
 ## Props
 
+### Link
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `aria-current` | `"date" \| "false" \| "location" \| "page" \| "step" \| "time" \| "true" \| boolean` | Indicates whether this element represents the current item within a container or set of related elements. |

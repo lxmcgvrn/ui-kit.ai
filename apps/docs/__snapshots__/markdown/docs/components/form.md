@@ -87,6 +87,8 @@ type FieldValues = z.infer<typeof schema>;
 
 ## Props
 
+### Form
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `children` (required) | `React.ReactNode` | The fields and submit button, which can use the form's `react-hook-form` context. |

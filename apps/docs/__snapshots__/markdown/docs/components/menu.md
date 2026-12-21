@@ -128,6 +128,8 @@ import { Button, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
 
 ## Props
 
+### Menu
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `aria-describedby` | `string` | Identifies the element (or elements) that describes the object. |
@@ -156,3 +158,19 @@ import { Button, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
 | `style` | `StyleOrFunction<MenuRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 
 Also takes the standard props of its element.
+
+### MenuDecorativeSection
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `children` (required) | `React.ReactNode` | The section's content. |
+
+### MenuTrigger
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `children` (required) | `React.ReactNode` | The element that opens the menu, and the menu. |
+| `defaultOpen` | `boolean` | Whether the overlay is open by default (uncontrolled). |
+| `isOpen` | `boolean` | Whether the overlay is open by default (controlled). |
+| `onOpenChange` | `(isOpen: boolean) => void` | Handler that is called when the overlay's open state changes. |
+| `trigger` | `MenuTriggerType` | How the menu is triggered. Default: `"press"` |

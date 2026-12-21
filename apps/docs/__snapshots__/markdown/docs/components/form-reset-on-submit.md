@@ -30,4 +30,6 @@ const schema = z.object({
 
 ## Props
 
+### FormResetOnSubmit
+
 Takes no props.

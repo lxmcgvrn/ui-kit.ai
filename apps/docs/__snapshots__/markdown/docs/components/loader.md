@@ -30,4 +30,6 @@ import { Loader } from "@ui-kit.ai/components";
 
 ## Props
 
+### Loader
+
 Takes the standard props of its element.

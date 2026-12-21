@@ -62,6 +62,8 @@ import { Avatar } from "@ui-kit.ai/components";
 
 ## Props
 
+### Avatar
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |

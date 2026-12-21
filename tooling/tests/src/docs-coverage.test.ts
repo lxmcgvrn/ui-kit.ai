@@ -16,6 +16,15 @@ const folders = (dir: string) =>
         .map((dirent) => dirent.name)
         .sort()
 
+/** The components that the library exports from a folder, such as `Card` and `CardHeader`. */
+function readParts(component: string) {
+    const index = fs.readFileSync(path.join(COMPONENTS, '../index.ts'), 'utf8')
+    return Array.from(index.matchAll(/export \{([^}]*)\} from '\.\/components\/([^/]+)/g))
+        .filter(([, , folder]) => folder === component)
+        .flatMap(([, names = '']) => names.split(',').map((name) => name.trim()))
+        .filter((name) => /^[A-Z]/.test(name))
+}
+
 const components = folders(COMPONENTS).filter((component) => !HELPERS.has(component))
 
 test('every component has a docs page, and every docs page a component', () => {
@@ -26,14 +35,17 @@ describe.each(components)('%s', (component) => {
     const examples = fs
         .globSync('*.tsx', { cwd: path.join(COMPONENTS, component, 'examples') })
         .map((file) => file.replace('.tsx', ''))
+    const page = fs.readFileSync(path.join(PAGES, component, 'page.mdx'), 'utf8')
 
     test('has a default example', () => {
         expect(examples).toContain('default')
     })
 
     test.each(examples)('shows its %s example', (example) => {
-        const page = fs.readFileSync(path.join(PAGES, component, 'page.mdx'), 'utf8')
-
         expect(page).toContain(`name='${component}/${example}'`)
+    })
+
+    test.each(readParts(component))('shows the props of %s', (part) => {
+        expect(page).toContain(`<Props component='${part}' />`)
     })
 })

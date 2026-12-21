@@ -25,6 +25,8 @@ import { Button, EmptyState } from "@ui-kit.ai/components";
 
 ## Props
 
+### EmptyState
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `title` (required) | `string` | The heading, shown as an `h2`. |

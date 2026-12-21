@@ -149,6 +149,8 @@ import { ListBox } from "@ui-kit.ai/components";
 
 ## Props
 
+### ListBox
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `aria-describedby` | `string` | Identifies the element (or elements) that describes the object. |

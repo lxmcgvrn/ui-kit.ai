@@ -38,6 +38,8 @@ import { CodeInline } from "@ui-kit.ai/components";
 
 ## Props
 
+### CodeInline
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `children` (required) | `string` | The code to show. |

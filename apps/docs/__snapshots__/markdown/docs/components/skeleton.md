@@ -22,4 +22,6 @@ import { Card, CardBody, CardHeader, Skeleton } from "@ui-kit.ai/components";
 
 ## Props
 
+### Skeleton
+
 Takes the standard props of its element.

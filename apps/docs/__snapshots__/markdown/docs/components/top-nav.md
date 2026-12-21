@@ -48,6 +48,8 @@ import { Link, LinkButton, TopNav } from "@ui-kit.ai/components";
 
 ## Props
 
+### TopNav
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `sticky` | `boolean` | Whether the nav stays at the top of the page as it scrolls. Default: `true` |

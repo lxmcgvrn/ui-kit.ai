@@ -83,7 +83,8 @@ the examples are the documentation. They live in
 
 A component's page is `apps/docs/src/app/docs/components/<name>/page.mdx`, in
 a folder named like the component's own. It exports `generateMetadata`, then
-shows a `<ComponentHeader>`, the default example, `## Examples` and `## Props`.
+shows a `<ComponentHeader>`, the default example, `## Examples` and `## Props`,
+with a `###` heading over the table of each component it documents.
 
 When a component has a rule that no example can show, such as where it may sit,
 add `## Usage guidelines` after the default example. State the rule first, in a
