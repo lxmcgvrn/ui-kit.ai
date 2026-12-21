@@ -12,11 +12,7 @@ import { FieldGroup, Form, FormTextField, Input, Label, TextFieldClearButton } f
   <FormTextField name="email">
     <Label>This is a label for a field</Label>
     <FieldGroup>
-      <Input
-        icon={<IconAt />}
-        isBorderless
-        placeholder="Enter your email address"
-      />
+      <Input icon={<IconAt />} placeholder="Enter your email address" />
       <TextFieldClearButton />
     </FieldGroup>
   </FormTextField>
@@ -35,11 +31,7 @@ import { FieldGroup, Form, FormTextField, Input, Label, TextFieldClearButton } f
   <FormTextField isInvalid name="email">
     <Label>This is a label for a field</Label>
     <FieldGroup>
-      <Input
-        icon={<IconAt />}
-        isBorderless
-        placeholder="Enter your email address"
-      />
+      <Input icon={<IconAt />} placeholder="Enter your email address" />
       <TextFieldClearButton />
     </FieldGroup>
   </FormTextField>

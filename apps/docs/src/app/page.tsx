@@ -146,10 +146,7 @@ function HeroCtaPrimary({ className }: { className?: string }) {
                 value='npm i @ui-kit.ai/components'
             >
                 <FieldGroup>
-                    <Input
-                        className='font-mono'
-                        isBorderless
-                    />
+                    <Input className='font-mono' />
                     <TextFieldCopyButton />
                 </FieldGroup>
             </TextField>

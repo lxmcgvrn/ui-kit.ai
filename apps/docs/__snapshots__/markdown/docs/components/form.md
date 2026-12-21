@@ -33,11 +33,7 @@ type FieldValues = z.infer<typeof schema>;
   <FormTextField className="mb-4" isRequired name="email" type="email">
     <Label>Email address</Label>
     <FieldGroup>
-      <Input
-        icon={<IconAt />}
-        isBorderless
-        placeholder="Enter your email address"
-      />
+      <Input icon={<IconAt />} placeholder="Enter your email address" />
       <TextFieldClearButton />
     </FieldGroup>
   </FormTextField>
@@ -54,11 +50,7 @@ type FieldValues = z.infer<typeof schema>;
   >
     <Label>Country of residence</Label>
     <ComboBoxFieldGroup>
-      <ComboBoxInput
-        icon={<IconWorld />}
-        isBorderless
-        placeholder="Type to search..."
-      />
+      <ComboBoxInput icon={<IconWorld />} placeholder="Type to search..." />
       <ComboBoxClearButton />
       <ComboBoxButton />
     </ComboBoxFieldGroup>

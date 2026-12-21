@@ -1,5 +1,12 @@
 import { IconBrandNpm, IconBrandPython, IconBrandRust, IconSearch } from '@tabler/icons-react'
-import { FieldGroup, Input, SearchField, Select, SelectButton } from '@ui-kit.ai/components'
+import {
+    FieldGroup,
+    FieldGroupSegment,
+    Input,
+    SearchField,
+    Select,
+    SelectButton,
+} from '@ui-kit.ai/components'
 
 export default function FieldGroupSelectSearchField() {
     return (
@@ -8,24 +15,27 @@ export default function FieldGroupSelectSearchField() {
             data-example-layout
         >
             <FieldGroup>
-                <Select
-                    aria-label='Ecosystem'
-                    className='w-auto shrink-0'
-                    defaultValue='npm'
-                    items={[
-                        { icon: <IconBrandNpm />, id: 'npm', textValue: 'npm' },
-                        { icon: <IconBrandPython />, id: 'pypi', textValue: 'PyPI' },
-                        { icon: <IconBrandRust />, id: 'crates', textValue: 'crates.io' },
-                    ]}
-                >
-                    <SelectButton />
-                </Select>
-                <SearchField aria-label='Package'>
-                    <Input
-                        icon={<IconSearch />}
-                        placeholder='Search packages...'
-                    />
-                </SearchField>
+                <FieldGroupSegment>
+                    <Select
+                        aria-label='Ecosystem'
+                        defaultValue='npm'
+                        items={[
+                            { icon: <IconBrandNpm />, id: 'npm', textValue: 'npm' },
+                            { icon: <IconBrandPython />, id: 'pypi', textValue: 'PyPI' },
+                            { icon: <IconBrandRust />, id: 'crates', textValue: 'crates.io' },
+                        ]}
+                    >
+                        <SelectButton />
+                    </Select>
+                </FieldGroupSegment>
+                <FieldGroupSegment className='flex-1'>
+                    <SearchField aria-label='Package'>
+                        <Input
+                            icon={<IconSearch />}
+                            placeholder='Search packages...'
+                        />
+                    </SearchField>
+                </FieldGroupSegment>
             </FieldGroup>
         </div>
     )

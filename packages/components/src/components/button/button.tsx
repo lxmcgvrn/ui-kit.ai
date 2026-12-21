@@ -191,7 +191,8 @@ interface ButtonCommonProps {
 const buttonStyle = tv({
     base: [
         'focus-ring rounded-sm',
-        'border',
+        'in-data-field-group:focus-visible:outline-0',
+        'border in-data-field-group-segment:border-0',
         'inline-flex shrink-0 items-center justify-center gap-1.5',
         'text-center text-sm font-medium',
         'cursor-pointer',
@@ -208,6 +209,7 @@ const buttonStyle = tv({
     },
     variants: {
         isIcon: {
+            false: 'in-data-field-group-segment:px-3',
             true: 'px-2',
         },
         variant: {

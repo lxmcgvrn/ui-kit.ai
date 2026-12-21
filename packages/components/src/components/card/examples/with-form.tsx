@@ -34,7 +34,7 @@ export default function CardWithForm() {
                         >
                             <Label>Username</Label>
                             <FieldGroup>
-                                <Input isBorderless />
+                                <Input />
                                 <TextFieldClearButton />
                             </FieldGroup>
                         </FormTextField>
@@ -45,7 +45,7 @@ export default function CardWithForm() {
                         >
                             <Label>Email address</Label>
                             <FieldGroup>
-                                <Input isBorderless />
+                                <Input />
                                 <TextFieldClearButton />
                             </FieldGroup>
                         </FormTextField>

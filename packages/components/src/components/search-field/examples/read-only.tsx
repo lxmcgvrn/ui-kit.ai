@@ -15,7 +15,6 @@ export default function SearchFieldReadOnly() {
                 <FieldGroup>
                     <Input
                         icon={<IconSearch />}
-                        isBorderless
                         placeholder='Search...'
                     />
                     <SearchFieldClearButton />

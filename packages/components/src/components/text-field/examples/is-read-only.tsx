@@ -18,10 +18,7 @@ export default function TextFieldIsReadOnly() {
             <TextField isReadOnly>
                 <Label>This is a label for a field</Label>
                 <FieldGroup>
-                    <Input
-                        isBorderless
-                        placeholder='This is a placeholder'
-                    />
+                    <Input placeholder='This is a placeholder' />
                     <TextFieldClearButton />
                     <TextFieldVisibilityButton />
                     <TextFieldCopyButton />

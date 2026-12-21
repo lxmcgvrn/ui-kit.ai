@@ -22,7 +22,6 @@ export default function FormTextFieldDefault() {
                     <FieldGroup>
                         <Input
                             icon={<IconAt />}
-                            isBorderless
                             placeholder='Enter your email address'
                         />
                         <TextFieldClearButton />

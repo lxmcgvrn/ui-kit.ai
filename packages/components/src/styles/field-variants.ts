@@ -8,6 +8,8 @@ export const fieldVariants = tv({
         'placeholder:text-placeholder',
         // invalid
         'invalid:error group-invalid:error',
+        'in-data-field-group:rounded-none in-data-field-group:border-0 in-data-field-group:bg-transparent',
+        'in-data-field-group:focus-visible:outline-0',
     ],
     defaultVariants: {
         isBorderless: false,

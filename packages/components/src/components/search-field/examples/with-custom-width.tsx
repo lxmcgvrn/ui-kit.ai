@@ -10,7 +10,6 @@ export default function SearchFieldWithCustomWidth() {
             <FieldGroup>
                 <Input
                     icon={<IconSearch />}
-                    isBorderless
                     placeholder='Search...'
                 />
                 <SearchFieldClearButton />

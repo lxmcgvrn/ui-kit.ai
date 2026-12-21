@@ -132,7 +132,6 @@ function ThemeColorPicker({
                             color={value ?? undefined}
                         />
                     }
-                    isBorderless
                 />
                 <DialogTrigger>
                     <FieldButton>

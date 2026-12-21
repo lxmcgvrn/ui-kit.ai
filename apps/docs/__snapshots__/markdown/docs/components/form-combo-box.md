@@ -20,11 +20,7 @@ import { ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput,
   >
     <Label>This is a label for a field</Label>
     <ComboBoxFieldGroup>
-      <ComboBoxInput
-        icon={<IconSearch />}
-        isBorderless
-        placeholder="Type to search..."
-      />
+      <ComboBoxInput icon={<IconSearch />} placeholder="Type to search..." />
       <ComboBoxClearButton />
       <ComboBoxButton />
     </ComboBoxFieldGroup>
@@ -66,11 +62,7 @@ import { ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput,
   >
     <Label>This is a label for a field</Label>
     <ComboBoxFieldGroup>
-      <ComboBoxInput
-        icon={<IconSearch />}
-        isBorderless
-        placeholder="Type to search..."
-      />
+      <ComboBoxInput icon={<IconSearch />} placeholder="Type to search..." />
       <ComboBoxClearButton />
       <ComboBoxButton />
     </ComboBoxFieldGroup>
@@ -110,11 +102,7 @@ import { ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput,
   >
     <Label>This is a label for a field</Label>
     <ComboBoxFieldGroup>
-      <ComboBoxInput
-        icon={<IconSearch />}
-        isBorderless
-        placeholder="Type to search..."
-      />
+      <ComboBoxInput icon={<IconSearch />} placeholder="Type to search..." />
       <ComboBoxClearButton />
       <ComboBoxButton />
     </ComboBoxFieldGroup>
@@ -154,11 +142,7 @@ import { ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput,
   >
     <Label>This is a label for a field</Label>
     <ComboBoxFieldGroup>
-      <ComboBoxInput
-        icon={<IconSearch />}
-        isBorderless
-        placeholder="Type to search..."
-      />
+      <ComboBoxInput icon={<IconSearch />} placeholder="Type to search..." />
       <ComboBoxClearButton />
       <ComboBoxButton />
     </ComboBoxFieldGroup>
@@ -197,11 +181,7 @@ import { ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput,
   >
     <Label>This is a label for a field</Label>
     <ComboBoxFieldGroup>
-      <ComboBoxInput
-        icon={<IconSearch />}
-        isBorderless
-        placeholder="Type to search..."
-      />
+      <ComboBoxInput icon={<IconSearch />} placeholder="Type to search..." />
       <ComboBoxClearButton />
       <ComboBoxButton />
     </ComboBoxFieldGroup>

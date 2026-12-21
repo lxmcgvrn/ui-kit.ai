@@ -31,7 +31,6 @@ export default function FormSubmitButtonDefault() {
                     <FieldGroup>
                         <Input
                             icon={<IconAt />}
-                            isBorderless
                             placeholder='Enter your email address'
                         />
                         <TextFieldClearButton />

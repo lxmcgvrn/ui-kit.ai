@@ -45,7 +45,6 @@ export default function ColorFieldThemePicker() {
                                 color={value}
                             />
                         }
-                        isBorderless
                     />
                     <DialogTrigger>
                         <FieldButton>
