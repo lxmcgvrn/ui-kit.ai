@@ -125,7 +125,7 @@ const tabStyles = tv({
         // selected
         'selected:text-hi-contrast',
         'selected:border-(--theme-default-bg-primary)',
-        // selected
+        // disabled
         'disabled:text-placeholder',
         'disabled:selected:text-lo-contrast forced-color-adjust-none',
         // horizontal
