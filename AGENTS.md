@@ -65,6 +65,10 @@ the examples are the documentation. They live in
   in its heading (`### Disabled`).
 - Make it as small as it can be: a few plain items, and no state, handlers, fake
   data or classes unless they're what it shows.
+- Lay it out, if it needs to be, with the element it returns: a row of buttons,
+  a grid, or the width a component would take from its parent. Mark that
+  element with `data-example-layout` and give it only a `className`. The docs
+  and screenshots render it, and the code people read and copy leaves it out.
 - Compose, don't configure. Components are styled React Aria primitives, and
   richer behavior is built from children, so show the composition. Reaching for
   a prop that doesn't exist usually means a composition.

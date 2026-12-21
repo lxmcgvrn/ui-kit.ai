@@ -8,11 +8,9 @@
 ```tsx
 import { Button } from "@ui-kit.ai/components";
 
-<div className="flex gap-2">
-  <Button variant="primary">Primary</Button>
-  <Button variant="secondary">Secondary</Button>
-  <Button variant="tertiary">Tertiary</Button>
-</div>
+<Button variant="primary">Primary</Button>
+<Button variant="secondary">Secondary</Button>
+<Button variant="tertiary">Tertiary</Button>
 ```
 
 ## Examples
@@ -22,17 +20,15 @@ import { Button } from "@ui-kit.ai/components";
 ```tsx
 import { Button } from "@ui-kit.ai/components";
 
-<div className="flex gap-2">
-  <Button isDisabled variant="primary">
-    Primary
-  </Button>
-  <Button isDisabled variant="secondary">
-    Secondary
-  </Button>
-  <Button isDisabled variant="tertiary">
-    Tertiary
-  </Button>
-</div>
+<Button isDisabled variant="primary">
+  Primary
+</Button>
+<Button isDisabled variant="secondary">
+  Secondary
+</Button>
+<Button isDisabled variant="tertiary">
+  Tertiary
+</Button>
 ```
 
 ### Icon button
@@ -41,17 +37,15 @@ import { Button } from "@ui-kit.ai/components";
 import { IconStar } from "@tabler/icons-react";
 import { Button } from "@ui-kit.ai/components";
 
-<div className="flex gap-2">
-  <Button aria-label="button" isIcon variant="primary">
-    <IconStar />
-  </Button>
-  <Button aria-label="button" isIcon variant="secondary">
-    <IconStar />
-  </Button>
-  <Button aria-label="button" isIcon variant="tertiary">
-    <IconStar />
-  </Button>
-</div>
+<Button aria-label="button" isIcon variant="primary">
+  <IconStar />
+</Button>
+<Button aria-label="button" isIcon variant="secondary">
+  <IconStar />
+</Button>
+<Button aria-label="button" isIcon variant="tertiary">
+  <IconStar />
+</Button>
 ```
 
 ### Intent: Error
@@ -59,17 +53,15 @@ import { Button } from "@ui-kit.ai/components";
 ```tsx
 import { Button } from "@ui-kit.ai/components";
 
-<div className="flex gap-2">
-  <Button intent="error" variant="primary">
-    Primary
-  </Button>
-  <Button intent="error" variant="secondary">
-    Secondary
-  </Button>
-  <Button intent="error" variant="tertiary">
-    Tertiary
-  </Button>
-</div>
+<Button intent="error" variant="primary">
+  Primary
+</Button>
+<Button intent="error" variant="secondary">
+  Secondary
+</Button>
+<Button intent="error" variant="tertiary">
+  Tertiary
+</Button>
 ```
 
 ### Intent: Success
@@ -77,17 +69,15 @@ import { Button } from "@ui-kit.ai/components";
 ```tsx
 import { Button } from "@ui-kit.ai/components";
 
-<div className="flex gap-2">
-  <Button intent="success" variant="primary">
-    Primary
-  </Button>
-  <Button intent="success" variant="secondary">
-    Secondary
-  </Button>
-  <Button intent="success" variant="tertiary">
-    Tertiary
-  </Button>
-</div>
+<Button intent="success" variant="primary">
+  Primary
+</Button>
+<Button intent="success" variant="secondary">
+  Secondary
+</Button>
+<Button intent="success" variant="tertiary">
+  Tertiary
+</Button>
 ```
 
 ### Intent: Warning
@@ -95,17 +85,15 @@ import { Button } from "@ui-kit.ai/components";
 ```tsx
 import { Button } from "@ui-kit.ai/components";
 
-<div className="flex gap-2">
-  <Button intent="warning" variant="primary">
-    Primary
-  </Button>
-  <Button intent="warning" variant="secondary">
-    Secondary
-  </Button>
-  <Button intent="warning" variant="tertiary">
-    Tertiary
-  </Button>
-</div>
+<Button intent="warning" variant="primary">
+  Primary
+</Button>
+<Button intent="warning" variant="secondary">
+  Secondary
+</Button>
+<Button intent="warning" variant="tertiary">
+  Tertiary
+</Button>
 ```
 
 ### Pending
@@ -141,17 +129,15 @@ export default function ButtonPending() {
 import { IconStar } from "@tabler/icons-react";
 import { Button } from "@ui-kit.ai/components";
 
-<div className="flex gap-2">
-  <Button slotLeft={<IconStar />} variant="primary">
-    Primary
-  </Button>
-  <Button slotLeft={<IconStar />} variant="secondary">
-    Secondary
-  </Button>
-  <Button slotLeft={<IconStar />} variant="tertiary">
-    Tertiary
-  </Button>
-</div>
+<Button slotLeft={<IconStar />} variant="primary">
+  Primary
+</Button>
+<Button slotLeft={<IconStar />} variant="secondary">
+  Secondary
+</Button>
+<Button slotLeft={<IconStar />} variant="tertiary">
+  Tertiary
+</Button>
 ```
 
 ### Slot (right)
@@ -160,17 +146,15 @@ import { Button } from "@ui-kit.ai/components";
 import { IconStar } from "@tabler/icons-react";
 import { Button } from "@ui-kit.ai/components";
 
-<div className="flex gap-2">
-  <Button slotRight={<IconStar />} variant="primary">
-    Primary
-  </Button>
-  <Button slotRight={<IconStar />} variant="secondary">
-    Secondary
-  </Button>
-  <Button slotRight={<IconStar />} variant="tertiary">
-    Tertiary
-  </Button>
-</div>
+<Button slotRight={<IconStar />} variant="primary">
+  Primary
+</Button>
+<Button slotRight={<IconStar />} variant="secondary">
+  Secondary
+</Button>
+<Button slotRight={<IconStar />} variant="tertiary">
+  Tertiary
+</Button>
 ```
 
 ## Props

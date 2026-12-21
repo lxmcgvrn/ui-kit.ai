@@ -12,7 +12,10 @@ import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from '@ui-kit.
 
 export default function PopoverPlacement() {
     return (
-        <div className='grid grid-cols-3 gap-2'>
+        <div
+            className='grid grid-cols-3 gap-2'
+            data-example-layout
+        >
             <DialogTrigger>
                 <Button
                     isIcon

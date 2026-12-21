@@ -2,7 +2,10 @@ import { Button } from '@ui-kit.ai/components'
 
 export default function ButtonDisabled() {
     return (
-        <div className='flex gap-2'>
+        <div
+            className='flex gap-2'
+            data-example-layout
+        >
             <Button
                 isDisabled
                 variant='primary'

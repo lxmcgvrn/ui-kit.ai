@@ -7,30 +7,28 @@
 ```tsx
 import { Tag } from "@ui-kit.ai/components";
 
-<div className="grid grid-cols-4 gap-4">
-  <Tag className="capitalize">default</Tag>
-  <Tag className="capitalize" intent="success">
-    success
-  </Tag>
-  <Tag className="capitalize" intent="warning">
-    warning
-  </Tag>
-  <Tag className="capitalize" intent="error">
-    error
-  </Tag>
-  <Tag className="capitalize" variant="solid">
-    default
-  </Tag>
-  <Tag className="capitalize" intent="success" variant="solid">
-    success
-  </Tag>
-  <Tag className="capitalize" intent="warning" variant="solid">
-    warning
-  </Tag>
-  <Tag className="capitalize" intent="error" variant="solid">
-    error
-  </Tag>
-</div>
+<Tag className="capitalize">default</Tag>
+<Tag className="capitalize" intent="success">
+  success
+</Tag>
+<Tag className="capitalize" intent="warning">
+  warning
+</Tag>
+<Tag className="capitalize" intent="error">
+  error
+</Tag>
+<Tag className="capitalize" variant="solid">
+  default
+</Tag>
+<Tag className="capitalize" intent="success" variant="solid">
+  success
+</Tag>
+<Tag className="capitalize" intent="warning" variant="solid">
+  warning
+</Tag>
+<Tag className="capitalize" intent="error" variant="solid">
+  error
+</Tag>
 ```
 
 ## Examples
@@ -41,47 +39,45 @@ import { Tag } from "@ui-kit.ai/components";
 import { IconCircleDot } from "@tabler/icons-react";
 import { Tag } from "@ui-kit.ai/components";
 
-<div className="grid grid-cols-4 gap-4">
-  <Tag className="capitalize" slotLeft={<IconCircleDot />}>
-    default
-  </Tag>
-  <Tag className="capitalize" intent="success" slotLeft={<IconCircleDot />}>
-    success
-  </Tag>
-  <Tag className="capitalize" intent="warning" slotLeft={<IconCircleDot />}>
-    warning
-  </Tag>
-  <Tag className="capitalize" intent="error" slotLeft={<IconCircleDot />}>
-    error
-  </Tag>
-  <Tag className="capitalize" slotLeft={<IconCircleDot />} variant="solid">
-    default
-  </Tag>
-  <Tag
-    className="capitalize"
-    intent="success"
-    slotLeft={<IconCircleDot />}
-    variant="solid"
-  >
-    success
-  </Tag>
-  <Tag
-    className="capitalize"
-    intent="warning"
-    slotLeft={<IconCircleDot />}
-    variant="solid"
-  >
-    warning
-  </Tag>
-  <Tag
-    className="capitalize"
-    intent="error"
-    slotLeft={<IconCircleDot />}
-    variant="solid"
-  >
-    error
-  </Tag>
-</div>
+<Tag className="capitalize" slotLeft={<IconCircleDot />}>
+  default
+</Tag>
+<Tag className="capitalize" intent="success" slotLeft={<IconCircleDot />}>
+  success
+</Tag>
+<Tag className="capitalize" intent="warning" slotLeft={<IconCircleDot />}>
+  warning
+</Tag>
+<Tag className="capitalize" intent="error" slotLeft={<IconCircleDot />}>
+  error
+</Tag>
+<Tag className="capitalize" slotLeft={<IconCircleDot />} variant="solid">
+  default
+</Tag>
+<Tag
+  className="capitalize"
+  intent="success"
+  slotLeft={<IconCircleDot />}
+  variant="solid"
+>
+  success
+</Tag>
+<Tag
+  className="capitalize"
+  intent="warning"
+  slotLeft={<IconCircleDot />}
+  variant="solid"
+>
+  warning
+</Tag>
+<Tag
+  className="capitalize"
+  intent="error"
+  slotLeft={<IconCircleDot />}
+  variant="solid"
+>
+  error
+</Tag>
 ```
 
 ### Slot (right)
@@ -90,47 +86,45 @@ import { Tag } from "@ui-kit.ai/components";
 import { IconCircleDot } from "@tabler/icons-react";
 import { Tag } from "@ui-kit.ai/components";
 
-<div className="grid grid-cols-4 gap-4">
-  <Tag className="capitalize" slotRight={<IconCircleDot />}>
-    default
-  </Tag>
-  <Tag className="capitalize" intent="success" slotRight={<IconCircleDot />}>
-    success
-  </Tag>
-  <Tag className="capitalize" intent="warning" slotRight={<IconCircleDot />}>
-    warning
-  </Tag>
-  <Tag className="capitalize" intent="error" slotRight={<IconCircleDot />}>
-    error
-  </Tag>
-  <Tag className="capitalize" slotRight={<IconCircleDot />} variant="solid">
-    default
-  </Tag>
-  <Tag
-    className="capitalize"
-    intent="success"
-    slotRight={<IconCircleDot />}
-    variant="solid"
-  >
-    success
-  </Tag>
-  <Tag
-    className="capitalize"
-    intent="warning"
-    slotRight={<IconCircleDot />}
-    variant="solid"
-  >
-    warning
-  </Tag>
-  <Tag
-    className="capitalize"
-    intent="error"
-    slotRight={<IconCircleDot />}
-    variant="solid"
-  >
-    error
-  </Tag>
-</div>
+<Tag className="capitalize" slotRight={<IconCircleDot />}>
+  default
+</Tag>
+<Tag className="capitalize" intent="success" slotRight={<IconCircleDot />}>
+  success
+</Tag>
+<Tag className="capitalize" intent="warning" slotRight={<IconCircleDot />}>
+  warning
+</Tag>
+<Tag className="capitalize" intent="error" slotRight={<IconCircleDot />}>
+  error
+</Tag>
+<Tag className="capitalize" slotRight={<IconCircleDot />} variant="solid">
+  default
+</Tag>
+<Tag
+  className="capitalize"
+  intent="success"
+  slotRight={<IconCircleDot />}
+  variant="solid"
+>
+  success
+</Tag>
+<Tag
+  className="capitalize"
+  intent="warning"
+  slotRight={<IconCircleDot />}
+  variant="solid"
+>
+  warning
+</Tag>
+<Tag
+  className="capitalize"
+  intent="error"
+  slotRight={<IconCircleDot />}
+  variant="solid"
+>
+  error
+</Tag>
 ```
 
 ### TagButton
@@ -138,30 +132,28 @@ import { Tag } from "@ui-kit.ai/components";
 ```tsx
 import { TagButton } from "@ui-kit.ai/components";
 
-<div className="grid grid-cols-4 gap-4">
-  <TagButton className="capitalize">default</TagButton>
-  <TagButton className="capitalize" intent="success">
-    success
-  </TagButton>
-  <TagButton className="capitalize" intent="warning">
-    warning
-  </TagButton>
-  <TagButton className="capitalize" intent="error">
-    error
-  </TagButton>
-  <TagButton className="capitalize" variant="solid">
-    default
-  </TagButton>
-  <TagButton className="capitalize" intent="success" variant="solid">
-    success
-  </TagButton>
-  <TagButton className="capitalize" intent="warning" variant="solid">
-    warning
-  </TagButton>
-  <TagButton className="capitalize" intent="error" variant="solid">
-    error
-  </TagButton>
-</div>
+<TagButton className="capitalize">default</TagButton>
+<TagButton className="capitalize" intent="success">
+  success
+</TagButton>
+<TagButton className="capitalize" intent="warning">
+  warning
+</TagButton>
+<TagButton className="capitalize" intent="error">
+  error
+</TagButton>
+<TagButton className="capitalize" variant="solid">
+  default
+</TagButton>
+<TagButton className="capitalize" intent="success" variant="solid">
+  success
+</TagButton>
+<TagButton className="capitalize" intent="warning" variant="solid">
+  warning
+</TagButton>
+<TagButton className="capitalize" intent="error" variant="solid">
+  error
+</TagButton>
 ```
 
 ### TagLink
@@ -169,30 +161,28 @@ import { TagButton } from "@ui-kit.ai/components";
 ```tsx
 import { TagLink } from "@ui-kit.ai/components";
 
-<div className="grid grid-cols-4 gap-4">
-  <TagLink className="capitalize">default</TagLink>
-  <TagLink className="capitalize" intent="success">
-    success
-  </TagLink>
-  <TagLink className="capitalize" intent="warning">
-    warning
-  </TagLink>
-  <TagLink className="capitalize" intent="error">
-    error
-  </TagLink>
-  <TagLink className="capitalize" variant="solid">
-    default
-  </TagLink>
-  <TagLink className="capitalize" intent="success" variant="solid">
-    success
-  </TagLink>
-  <TagLink className="capitalize" intent="warning" variant="solid">
-    warning
-  </TagLink>
-  <TagLink className="capitalize" intent="error" variant="solid">
-    error
-  </TagLink>
-</div>
+<TagLink className="capitalize">default</TagLink>
+<TagLink className="capitalize" intent="success">
+  success
+</TagLink>
+<TagLink className="capitalize" intent="warning">
+  warning
+</TagLink>
+<TagLink className="capitalize" intent="error">
+  error
+</TagLink>
+<TagLink className="capitalize" variant="solid">
+  default
+</TagLink>
+<TagLink className="capitalize" intent="success" variant="solid">
+  success
+</TagLink>
+<TagLink className="capitalize" intent="warning" variant="solid">
+  warning
+</TagLink>
+<TagLink className="capitalize" intent="error" variant="solid">
+  error
+</TagLink>
 ```
 
 ## Props

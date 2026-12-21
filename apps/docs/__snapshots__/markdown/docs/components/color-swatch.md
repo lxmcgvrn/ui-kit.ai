@@ -8,12 +8,10 @@
 ```tsx
 import { ColorSwatch } from "@ui-kit.ai/components";
 
-<div className="flex items-center gap-2">
-  <ColorSwatch color="#3E63DD" />
-  <ColorSwatch color="#E54666" />
-  <ColorSwatch color="#29A383" />
-  <ColorSwatch color="#FFC53D" />
-</div>
+<ColorSwatch color="#3E63DD" />
+<ColorSwatch color="#E54666" />
+<ColorSwatch color="#29A383" />
+<ColorSwatch color="#FFC53D" />
 ```
 
 ## Examples
@@ -23,12 +21,10 @@ import { ColorSwatch } from "@ui-kit.ai/components";
 ```tsx
 import { ColorSwatch } from "@ui-kit.ai/components";
 
-<div className="flex items-center gap-2">
-  <ColorSwatch className="size-16" color="#3E63DD" />
-  <ColorSwatch className="size-16" color="#E54666" />
-  <ColorSwatch className="size-16" color="#29A383" />
-  <ColorSwatch className="size-16" color="#FFC53D" />
-</div>
+<ColorSwatch className="size-16" color="#3E63DD" />
+<ColorSwatch className="size-16" color="#E54666" />
+<ColorSwatch className="size-16" color="#29A383" />
+<ColorSwatch className="size-16" color="#FFC53D" />
 ```
 
 ### With Custom Border
@@ -36,12 +32,10 @@ import { ColorSwatch } from "@ui-kit.ai/components";
 ```tsx
 import { ColorSwatch } from "@ui-kit.ai/components";
 
-<div className="flex items-center gap-2">
-  <ColorSwatch className="border-2 border-current" color="#3E63DD" />
-  <ColorSwatch className="border-2 border-current" color="#E54666" />
-  <ColorSwatch className="border-2 border-current" color="#29A383" />
-  <ColorSwatch className="border-2 border-current" color="#FFC53D" />
-</div>
+<ColorSwatch className="border-2 border-current" color="#3E63DD" />
+<ColorSwatch className="border-2 border-current" color="#E54666" />
+<ColorSwatch className="border-2 border-current" color="#29A383" />
+<ColorSwatch className="border-2 border-current" color="#FFC53D" />
 ```
 
 ## Props

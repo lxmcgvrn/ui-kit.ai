@@ -8,17 +8,15 @@
 import { IconClipboardCopy, IconEye, IconX } from "@tabler/icons-react";
 import { FieldButton } from "@ui-kit.ai/components";
 
-<div className="flex gap-2">
-  <FieldButton aria-label="Clear field">
-    <IconX />
-  </FieldButton>
-  <FieldButton aria-label="Toggle visibility">
-    <IconEye />
-  </FieldButton>
-  <FieldButton aria-label="Copy to clipboard">
-    <IconClipboardCopy />
-  </FieldButton>
-</div>
+<FieldButton aria-label="Clear field">
+  <IconX />
+</FieldButton>
+<FieldButton aria-label="Toggle visibility">
+  <IconEye />
+</FieldButton>
+<FieldButton aria-label="Copy to clipboard">
+  <IconClipboardCopy />
+</FieldButton>
 ```
 
 ## Examples
@@ -29,17 +27,15 @@ import { FieldButton } from "@ui-kit.ai/components";
 import { IconClipboardCopy, IconEye, IconX } from "@tabler/icons-react";
 import { FieldButton } from "@ui-kit.ai/components";
 
-<div className="flex gap-2">
-  <FieldButton aria-label="Clear field" isDisabled>
-    <IconX />
-  </FieldButton>
-  <FieldButton aria-label="Toggle visibility" isDisabled>
-    <IconEye />
-  </FieldButton>
-  <FieldButton aria-label="Copy to clipboard" isDisabled>
-    <IconClipboardCopy />
-  </FieldButton>
-</div>
+<FieldButton aria-label="Clear field" isDisabled>
+  <IconX />
+</FieldButton>
+<FieldButton aria-label="Toggle visibility" isDisabled>
+  <IconEye />
+</FieldButton>
+<FieldButton aria-label="Copy to clipboard" isDisabled>
+  <IconClipboardCopy />
+</FieldButton>
 ```
 
 ### In Invalid Field

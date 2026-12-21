@@ -8,15 +8,20 @@ import {
 
 export default function FieldGroupDefault() {
     return (
-        <TextField
-            aria-label='Repository URL'
-            defaultValue='https://git.example.com/paperkite.git'
+        <div
+            className='w-full max-w-sm'
+            data-example-layout
         >
-            <FieldGroup>
-                <Input />
-                <TextFieldClearButton />
-                <TextFieldCopyButton />
-            </FieldGroup>
-        </TextField>
+            <TextField
+                aria-label='Repository URL'
+                defaultValue='https://git.example.com/paperkite.git'
+            >
+                <FieldGroup>
+                    <Input />
+                    <TextFieldClearButton />
+                    <TextFieldCopyButton />
+                </FieldGroup>
+            </TextField>
+        </div>
     )
 }

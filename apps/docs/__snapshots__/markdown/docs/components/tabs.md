@@ -8,7 +8,7 @@
 ```tsx
 import { Skeleton, Tab, TabList, TabPanel, Tabs } from "@ui-kit.ai/components";
 
-<Tabs className="w-full">
+<Tabs>
   <TabList aria-label="Tabs" className="mb-2">
     <Tab id="tab-1">Tab 1</Tab>
     <Tab id="tab-2">Tab 2</Tab>

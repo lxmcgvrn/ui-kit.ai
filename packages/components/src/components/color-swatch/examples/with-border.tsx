@@ -2,7 +2,10 @@ import { ColorSwatch } from '@ui-kit.ai/components'
 
 export default function ColorSwatchWithBorder() {
     return (
-        <div className='flex items-center gap-2'>
+        <div
+            className='flex items-center gap-2'
+            data-example-layout
+        >
             <ColorSwatch
                 className='border-2 border-current'
                 color='#3E63DD'

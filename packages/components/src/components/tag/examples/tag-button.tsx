@@ -2,7 +2,10 @@ import { TagButton } from '@ui-kit.ai/components'
 
 export default function TagTagButton() {
     return (
-        <div className='grid grid-cols-4 gap-4'>
+        <div
+            className='grid grid-cols-4 gap-4'
+            data-example-layout
+        >
             <TagButton className='capitalize'>default</TagButton>
             <TagButton
                 className='capitalize'

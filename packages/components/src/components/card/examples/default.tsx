@@ -2,18 +2,23 @@ import { Button, Card, CardBody, CardFooter, CardHeader, CardTitle } from '@ui-k
 
 export default function CardDefault() {
     return (
-        <Card className='w-full max-w-lg'>
-            <CardHeader>
-                <CardTitle>Card title</CardTitle>
-            </CardHeader>
-            <CardBody>
-                This is the card body content. Lorem ipsum dolor sit amet, consectetur adipiscing
-                elit, sed do eiusmod tempor incididunt ut labore.
-            </CardBody>
-            <CardFooter className='flex justify-end gap-2'>
-                <Button variant='secondary'>Secondary</Button>
-                <Button variant='primary'>Primary</Button>
-            </CardFooter>
-        </Card>
+        <div
+            className='w-full max-w-lg'
+            data-example-layout
+        >
+            <Card>
+                <CardHeader>
+                    <CardTitle>Card title</CardTitle>
+                </CardHeader>
+                <CardBody>
+                    This is the card body content. Lorem ipsum dolor sit amet, consectetur
+                    adipiscing elit, sed do eiusmod tempor incididunt ut labore.
+                </CardBody>
+                <CardFooter className='flex justify-end gap-2'>
+                    <Button variant='secondary'>Secondary</Button>
+                    <Button variant='primary'>Primary</Button>
+                </CardFooter>
+            </Card>
+        </div>
     )
 }

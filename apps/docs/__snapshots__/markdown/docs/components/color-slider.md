@@ -26,12 +26,10 @@ import { ColorSlider } from "@ui-kit.ai/components";
 ```tsx
 import { ColorSlider } from "@ui-kit.ai/components";
 
-<div className="flex w-full flex-col gap-4">
-  <ColorSlider channel="hue" defaultValue="hsl(240, 60%, 60%)" />
-  <ColorSlider channel="saturation" defaultValue="hsl(240, 60%, 60%)" />
-  <ColorSlider channel="lightness" defaultValue="hsl(240, 60%, 60%)" />
-  <ColorSlider channel="alpha" defaultValue="hsl(240, 60%, 60%)" />
-</div>
+<ColorSlider channel="hue" defaultValue="hsl(240, 60%, 60%)" />
+<ColorSlider channel="saturation" defaultValue="hsl(240, 60%, 60%)" />
+<ColorSlider channel="lightness" defaultValue="hsl(240, 60%, 60%)" />
+<ColorSlider channel="alpha" defaultValue="hsl(240, 60%, 60%)" />
 ```
 
 ### RGBA
@@ -39,12 +37,10 @@ import { ColorSlider } from "@ui-kit.ai/components";
 ```tsx
 import { ColorSlider } from "@ui-kit.ai/components";
 
-<div className="flex w-full flex-col gap-4">
-  <ColorSlider channel="red" defaultValue="#5B5BD6" />
-  <ColorSlider channel="green" defaultValue="#5B5BD6" />
-  <ColorSlider channel="blue" defaultValue="#5B5BD6" />
-  <ColorSlider channel="alpha" defaultValue="#5B5BD6" />
-</div>
+<ColorSlider channel="red" defaultValue="#5B5BD6" />
+<ColorSlider channel="green" defaultValue="#5B5BD6" />
+<ColorSlider channel="blue" defaultValue="#5B5BD6" />
+<ColorSlider channel="alpha" defaultValue="#5B5BD6" />
 ```
 
 ## Props

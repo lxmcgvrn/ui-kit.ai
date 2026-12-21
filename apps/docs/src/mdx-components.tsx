@@ -14,7 +14,6 @@ import {
 import { Article } from './components/article'
 import { ComponentHeader } from './components/component-header'
 import { ComponentPreview } from './components/component-preview/component-preview'
-import { ComponentPreviewCanvas } from './components/component-preview/component-preview-tabs'
 import { Do, Dont, Guidelines } from './components/guidelines'
 import { PropsTable } from './components/props-table/props-table'
 import { getComponent } from './lib/components'
@@ -37,7 +36,6 @@ const mdxComponents: MDXComponents = {
     code: ({ children }: { children: string }) => <CodeInline>{children}</CodeInline>,
     ComponentHeader,
     ComponentPreview,
-    ComponentPreviewCanvas,
     Do,
     Dont,
     Guidelines,
