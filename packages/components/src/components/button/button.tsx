@@ -191,9 +191,8 @@ interface ButtonCommonProps {
 const buttonStyle = tv({
     base: [
         'focus-ring rounded-sm',
-        // In a FieldGroup, its ring sits inside the group's edge, and gives way to the ring of a field's box.
-        'in-field-box:focus-visible:outline-0 in-data-field-group:focus-visible:-outline-offset-2',
-        'border',
+        'in-data-field-group:focus-visible:outline-0',
+        'border in-data-field-group-segment:border-0',
         'inline-flex shrink-0 items-center justify-center gap-1.5',
         'text-center text-sm font-medium',
         'cursor-pointer',
@@ -210,8 +209,7 @@ const buttonStyle = tv({
     },
     variants: {
         isIcon: {
-            // A text button in a FieldGroup lines its text up with the fields beside it.
-            false: 'in-data-field-group:px-3',
+            false: 'in-data-field-group-segment:px-3',
             true: 'px-2',
         },
         variant: {

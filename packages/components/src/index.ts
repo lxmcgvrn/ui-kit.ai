@@ -94,7 +94,12 @@ export {
 export { EmptyState, type EmptyStateProps } from './components/empty-state/empty-state'
 export { FieldButton, type FieldButtonProps } from './components/field-button/field-button'
 export { FieldError, type FieldErrorProps } from './components/field-error/field-error'
-export { FieldGroup, type FieldGroupProps } from './components/field-group/field-group'
+export {
+    FieldGroup,
+    type FieldGroupProps,
+    FieldGroupSegment,
+    type FieldGroupSegmentProps,
+} from './components/field-group/field-group'
 export {
     FormCheckboxGroup,
     type FormCheckboxGroupProps,

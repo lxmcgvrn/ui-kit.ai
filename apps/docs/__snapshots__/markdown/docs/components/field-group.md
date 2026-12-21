@@ -25,7 +25,7 @@ import { FieldGroup, Input, TextField, TextFieldClearButton, TextFieldCopyButton
 Use a `FieldGroup` in one of two ways:
 
 -   **Inside a field**, like a `TextField`, to join its input and buttons under a single focus ring.
--   **Around several fields**, to join them into one row while each keeps its own focus ring.
+-   **Around several fields**, each in a `FieldGroupSegment`, to join them into one row while each keeps its own focus ring.
 
 Either way, a `FieldGroup` is a single row, one line tall.
 
@@ -33,6 +33,8 @@ Either way, a `FieldGroup` is a single row, one line tall.
 
 -   **Don't:** Wrap one field in a `FieldGroup`: its ring would surround the input, not its buttons.
 -   **Do:** Give each joined field its own `aria-label`, unless it already has a visible `Label`.
+-   **Do:** Put every item of a row in its own `FieldGroupSegment`, buttons included.
+-   **Don't:** Leave an item of a row outside a segment: it would have no focus ring.
 -   **Don't:** Put a `TextArea` in a `FieldGroup`, or stack its items in a column.
 
 ## Examples
@@ -41,24 +43,27 @@ Either way, a `FieldGroup` is a single row, one line tall.
 
 ```tsx
 import { IconBrandNpm, IconBrandPython, IconBrandRust, IconSearch } from "@tabler/icons-react";
-import { FieldGroup, Input, SearchField, Select, SelectButton } from "@ui-kit.ai/components";
+import { FieldGroup, FieldGroupSegment, Input, SearchField, Select, SelectButton } from "@ui-kit.ai/components";
 
 <FieldGroup>
-  <Select
-    aria-label="Ecosystem"
-    className="w-auto shrink-0"
-    defaultValue="npm"
-    items={[
-      { icon: <IconBrandNpm />, id: "npm", textValue: "npm" },
-      { icon: <IconBrandPython />, id: "pypi", textValue: "PyPI" },
-      { icon: <IconBrandRust />, id: "crates", textValue: "crates.io" },
-    ]}
-  >
-    <SelectButton />
-  </Select>
-  <SearchField aria-label="Package">
-    <Input icon={<IconSearch />} placeholder="Search packages..." />
-  </SearchField>
+  <FieldGroupSegment>
+    <Select
+      aria-label="Ecosystem"
+      defaultValue="npm"
+      items={[
+        { icon: <IconBrandNpm />, id: "npm", textValue: "npm" },
+        { icon: <IconBrandPython />, id: "pypi", textValue: "PyPI" },
+        { icon: <IconBrandRust />, id: "crates", textValue: "crates.io" },
+      ]}
+    >
+      <SelectButton />
+    </Select>
+  </FieldGroupSegment>
+  <FieldGroupSegment className="flex-1">
+    <SearchField aria-label="Package">
+      <Input icon={<IconSearch />} placeholder="Search packages..." />
+    </SearchField>
+  </FieldGroupSegment>
 </FieldGroup>
 ```
 
@@ -66,44 +71,52 @@ import { FieldGroup, Input, SearchField, Select, SelectButton } from "@ui-kit.ai
 
 ```tsx
 import { IconCloudDownload, IconDots, IconFileImport, IconFolderPlus } from "@tabler/icons-react";
-import { Button, ComboBox, ComboBoxButton, ComboBoxFieldGroup, ComboBoxInput, FieldGroup, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
+import { Button, ComboBox, ComboBoxButton, ComboBoxFieldGroup, ComboBoxInput, FieldGroup, FieldGroupSegment, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
 
 <FieldGroup>
-  <ComboBox
-    aria-label="Project"
-    items={[
-      { id: "paperkite", textValue: "paperkite" },
-      { id: "quiltdb", textValue: "quiltdb" },
-      { id: "tidewater-cli", textValue: "tidewater-cli" },
-    ]}
-  >
-    <ComboBoxFieldGroup>
-      <ComboBoxInput placeholder="Search projects..." />
-      <ComboBoxButton />
-    </ComboBoxFieldGroup>
-  </ComboBox>
-  <MenuTrigger>
-    <Button aria-label="More" isIcon variant="tertiary">
-      <IconDots />
-    </Button>
-    <Popover placement="bottom end">
-      <Menu
-        items={[
-          { icon: <IconFolderPlus />, id: "new", textValue: "New project" },
-          {
-            icon: <IconFileImport />,
-            id: "import",
-            textValue: "Import project",
-          },
-          {
-            icon: <IconCloudDownload />,
-            id: "clone",
-            textValue: "Clone repository",
-          },
-        ]}
-      />
-    </Popover>
-  </MenuTrigger>
+  <FieldGroupSegment className="flex-1">
+    <ComboBox
+      aria-label="Project"
+      items={[
+        { id: "paperkite", textValue: "paperkite" },
+        { id: "quiltdb", textValue: "quiltdb" },
+        { id: "tidewater-cli", textValue: "tidewater-cli" },
+      ]}
+    >
+      <ComboBoxFieldGroup>
+        <ComboBoxInput placeholder="Search projects..." />
+        <ComboBoxButton />
+      </ComboBoxFieldGroup>
+    </ComboBox>
+  </FieldGroupSegment>
+  <FieldGroupSegment>
+    <MenuTrigger>
+      <Button aria-label="More" isIcon variant="tertiary">
+        <IconDots />
+      </Button>
+      <Popover placement="bottom end">
+        <Menu
+          items={[
+            {
+              icon: <IconFolderPlus />,
+              id: "new",
+              textValue: "New project",
+            },
+            {
+              icon: <IconFileImport />,
+              id: "import",
+              textValue: "Import project",
+            },
+            {
+              icon: <IconCloudDownload />,
+              id: "clone",
+              textValue: "Clone repository",
+            },
+          ]}
+        />
+      </Popover>
+    </MenuTrigger>
+  </FieldGroupSegment>
 </FieldGroup>
 ```
 
@@ -124,24 +137,29 @@ import { FieldGroup, Input, Kbd, SearchField } from "@ui-kit.ai/components";
 ### Select + TextField + Button
 
 ```tsx
-import { Button, FieldGroup, Input, Select, SelectButton, TextField } from "@ui-kit.ai/components";
+import { Button, FieldGroup, FieldGroupSegment, Input, Select, SelectButton, TextField } from "@ui-kit.ai/components";
 
 <FieldGroup>
-  <Select
-    aria-label="Base branch"
-    className="w-auto shrink-0"
-    defaultValue="main"
-    items={[
-      { id: "main", textValue: "main" },
-      { id: "next", textValue: "next" },
-    ]}
-  >
-    <SelectButton />
-  </Select>
-  <TextField aria-label="Branch name">
-    <Input placeholder="New branch name..." />
-  </TextField>
-  <Button variant="tertiary">Create</Button>
+  <FieldGroupSegment>
+    <Select
+      aria-label="Base branch"
+      defaultValue="main"
+      items={[
+        { id: "main", textValue: "main" },
+        { id: "next", textValue: "next" },
+      ]}
+    >
+      <SelectButton />
+    </Select>
+  </FieldGroupSegment>
+  <FieldGroupSegment className="flex-1">
+    <TextField aria-label="Branch name">
+      <Input placeholder="New branch name..." />
+    </TextField>
+  </FieldGroupSegment>
+  <FieldGroupSegment>
+    <Button variant="tertiary">Create</Button>
+  </FieldGroupSegment>
 </FieldGroup>
 ```
 

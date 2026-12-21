@@ -8,6 +8,10 @@ import { tv } from 'tailwind-variants'
 
 import { fieldVariants } from '../../styles/field-variants'
 
+/* -----------------------------------------------------------------------------
+ * FieldGroup
+ * ---------------------------------------------------------------------------*/
+
 export interface FieldGroupProps extends RACGroupProps {
     /**
      * Whether to hide the field's border, such as when it sits inside another bordered element.
@@ -42,16 +46,50 @@ export function FieldGroup({ isBorderless, ref, ...props }: FieldGroupProps) {
 }
 FieldGroup.displayName = 'FieldGroup'
 
-// The fields inside leave their border, background and corners to the group: see `fieldVariants`.
 const fieldGroupStyles = tv({
     base: [
         'group relative',
         'flex items-center',
         'overflow-hidden',
-        // A row of fields, rather than a field's box: a line between each, in the group's border
-        // color. Each draws its own ring.
-        'not-field-box:*:border-0 not-field-box:*:border-inherit not-field-box:*:not-last:border-e',
-        'not-field-box:focus-visible:outline-0',
+        'has-data-field-group-segment:focus-visible:outline-0',
     ],
     extend: fieldVariants,
+})
+
+/* -----------------------------------------------------------------------------
+ * FieldGroupSegment
+ * ---------------------------------------------------------------------------*/
+
+export interface FieldGroupSegmentProps extends Omit<RACGroupProps, 'role'> {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLDivElement>
+}
+
+/**
+ * {@linkcode FieldGroupSegment} holds one field of a {@linkcode FieldGroup} that joins several, with a line after it
+ * and a focus ring of its own.
+ */
+export function FieldGroupSegment({ ref, ...props }: FieldGroupSegmentProps) {
+    return (
+        <RACGroup
+            {...props}
+            className={composeRenderProps(props.className, (className) =>
+                fieldGroupSegmentStyles({ className })
+            )}
+            data-field-group-segment
+            ref={ref}
+            role='presentation'
+        />
+    )
+}
+FieldGroupSegment.displayName = 'FieldGroupSegment'
+
+const fieldGroupSegmentStyles = tv({
+    base: [
+        'flex items-center self-stretch',
+        'border-inherit not-last:border-e',
+        'focus-ring-inset',
+    ],
 })

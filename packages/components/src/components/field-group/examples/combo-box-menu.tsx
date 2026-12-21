@@ -6,6 +6,7 @@ import {
     ComboBoxFieldGroup,
     ComboBoxInput,
     FieldGroup,
+    FieldGroupSegment,
     Menu,
     MenuTrigger,
     Popover,
@@ -18,45 +19,53 @@ export default function FieldGroupComboBoxMenu() {
             data-example-layout
         >
             <FieldGroup>
-                <ComboBox
-                    aria-label='Project'
-                    items={[
-                        { id: 'paperkite', textValue: 'paperkite' },
-                        { id: 'quiltdb', textValue: 'quiltdb' },
-                        { id: 'tidewater-cli', textValue: 'tidewater-cli' },
-                    ]}
-                >
-                    <ComboBoxFieldGroup>
-                        <ComboBoxInput placeholder='Search projects...' />
-                        <ComboBoxButton />
-                    </ComboBoxFieldGroup>
-                </ComboBox>
-                <MenuTrigger>
-                    <Button
-                        aria-label='More'
-                        isIcon
-                        variant='tertiary'
+                <FieldGroupSegment className='flex-1'>
+                    <ComboBox
+                        aria-label='Project'
+                        items={[
+                            { id: 'paperkite', textValue: 'paperkite' },
+                            { id: 'quiltdb', textValue: 'quiltdb' },
+                            { id: 'tidewater-cli', textValue: 'tidewater-cli' },
+                        ]}
                     >
-                        <IconDots />
-                    </Button>
-                    <Popover placement='bottom end'>
-                        <Menu
-                            items={[
-                                { icon: <IconFolderPlus />, id: 'new', textValue: 'New project' },
-                                {
-                                    icon: <IconFileImport />,
-                                    id: 'import',
-                                    textValue: 'Import project',
-                                },
-                                {
-                                    icon: <IconCloudDownload />,
-                                    id: 'clone',
-                                    textValue: 'Clone repository',
-                                },
-                            ]}
-                        />
-                    </Popover>
-                </MenuTrigger>
+                        <ComboBoxFieldGroup>
+                            <ComboBoxInput placeholder='Search projects...' />
+                            <ComboBoxButton />
+                        </ComboBoxFieldGroup>
+                    </ComboBox>
+                </FieldGroupSegment>
+                <FieldGroupSegment>
+                    <MenuTrigger>
+                        <Button
+                            aria-label='More'
+                            isIcon
+                            variant='tertiary'
+                        >
+                            <IconDots />
+                        </Button>
+                        <Popover placement='bottom end'>
+                            <Menu
+                                items={[
+                                    {
+                                        icon: <IconFolderPlus />,
+                                        id: 'new',
+                                        textValue: 'New project',
+                                    },
+                                    {
+                                        icon: <IconFileImport />,
+                                        id: 'import',
+                                        textValue: 'Import project',
+                                    },
+                                    {
+                                        icon: <IconCloudDownload />,
+                                        id: 'clone',
+                                        textValue: 'Clone repository',
+                                    },
+                                ]}
+                            />
+                        </Popover>
+                    </MenuTrigger>
+                </FieldGroupSegment>
             </FieldGroup>
         </div>
     )

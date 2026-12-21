@@ -20,7 +20,7 @@ export const generateMetadata = () => getComponentMetadata('field-group')
 Use a `FieldGroup` in one of two ways:
 
 - **Inside a field**, like a `TextField`, to join its input and buttons under a single focus ring.
-- **Around several fields**, to join them into one row while each keeps its own focus ring.
+- **Around several fields**, each in a `FieldGroupSegment`, to join them into one row while each keeps its own focus ring.
 
 Either way, a `FieldGroup` is a single row, one line tall.
 
@@ -31,6 +31,8 @@ Either way, a `FieldGroup` is a single row, one line tall.
         Wrap one field in a `FieldGroup`: its ring would surround the input, not its buttons.
     </Dont>
     <Do>Give each joined field its own `aria-label`, unless it already has a visible `Label`.</Do>
+    <Do>Put every item of a row in its own `FieldGroupSegment`, buttons included.</Do>
+    <Dont>Leave an item of a row outside a segment: it would have no focus ring.</Dont>
     <Dont>Put a `TextArea` in a `FieldGroup`, or stack its items in a column.</Dont>
 </Guidelines>
 

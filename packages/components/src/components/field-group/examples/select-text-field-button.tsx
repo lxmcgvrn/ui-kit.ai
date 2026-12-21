@@ -1,4 +1,12 @@
-import { Button, FieldGroup, Input, Select, SelectButton, TextField } from '@ui-kit.ai/components'
+import {
+    Button,
+    FieldGroup,
+    FieldGroupSegment,
+    Input,
+    Select,
+    SelectButton,
+    TextField,
+} from '@ui-kit.ai/components'
 
 export default function FieldGroupSelectTextFieldButton() {
     return (
@@ -7,21 +15,26 @@ export default function FieldGroupSelectTextFieldButton() {
             data-example-layout
         >
             <FieldGroup>
-                <Select
-                    aria-label='Base branch'
-                    className='w-auto shrink-0'
-                    defaultValue='main'
-                    items={[
-                        { id: 'main', textValue: 'main' },
-                        { id: 'next', textValue: 'next' },
-                    ]}
-                >
-                    <SelectButton />
-                </Select>
-                <TextField aria-label='Branch name'>
-                    <Input placeholder='New branch name...' />
-                </TextField>
-                <Button variant='tertiary'>Create</Button>
+                <FieldGroupSegment>
+                    <Select
+                        aria-label='Base branch'
+                        defaultValue='main'
+                        items={[
+                            { id: 'main', textValue: 'main' },
+                            { id: 'next', textValue: 'next' },
+                        ]}
+                    >
+                        <SelectButton />
+                    </Select>
+                </FieldGroupSegment>
+                <FieldGroupSegment className='flex-1'>
+                    <TextField aria-label='Branch name'>
+                        <Input placeholder='New branch name...' />
+                    </TextField>
+                </FieldGroupSegment>
+                <FieldGroupSegment>
+                    <Button variant='tertiary'>Create</Button>
+                </FieldGroupSegment>
             </FieldGroup>
         </div>
     )

@@ -52,13 +52,6 @@ transition doesn't fade it in from the text color.
 }
 
 /*
-A FieldGroup that holds an input itself, such as a SearchField's input and its
-buttons, is that field's box. Any other one joins several fields into a row.
-Input and TextArea each wrap their element in a div.
-*/
-@custom-variant field-box (&:where([data-field-group]):has(> * > :is(input, textarea)));
-
-/*
 ██████╗  █████╗ ███████╗███████╗
 ██╔══██╗██╔══██╗██╔════╝██╔════╝
 ██████╔╝███████║███████╗█████╗  
