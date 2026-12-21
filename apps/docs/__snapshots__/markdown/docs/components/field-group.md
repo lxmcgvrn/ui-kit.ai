@@ -24,16 +24,16 @@ import { FieldGroup, Input, TextField, TextFieldClearButton, TextFieldCopyButton
 
 Use a `FieldGroup` in one of two ways:
 
--   **Inside a field**, like a `TextField`, to join its input and buttons under a single focus ring.
--   **Around several fields**, each in a `FieldGroupSegment`, to join them into one row while each keeps its own focus ring.
+-   **Inside a field**, like a `TextField`, to join its input and buttons under one focus ring.
+-   **Around several fields**, each in a `FieldGroupSegment` with a focus ring of its own.
 
 Either way, a `FieldGroup` is a single row, one line tall.
 
 ### Dos and don'ts
 
--   **Don't:** Wrap one field in a `FieldGroup`: its ring would surround the input, not its buttons.
 -   **Do:** Give each joined field its own `aria-label`, unless it already has a visible `Label`.
 -   **Do:** Put every item of a row in its own `FieldGroupSegment`, buttons included.
+-   **Don't:** Wrap one field in a `FieldGroup`: its ring would surround the input, not its buttons.
 -   **Don't:** Leave an item of a row outside a segment: it would have no focus ring.
 -   **Don't:** Put a `TextArea` in a `FieldGroup`, or stack its items in a column.
 
