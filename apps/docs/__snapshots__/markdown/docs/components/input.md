@@ -5,10 +5,9 @@
 -   [Source](https://github.com/lxmcgvrn/ui-kit.ai/blob/main/packages/components/src/components/input)
 
 ```tsx
-import { IconSearch } from "@tabler/icons-react";
 import { Input } from "@ui-kit.ai/components";
 
-<Input icon={<IconSearch />} placeholder="This is a placeholder" />
+<Input placeholder="This is a placeholder" />
 ```
 
 ## Examples
@@ -26,7 +25,7 @@ import { Input } from "@ui-kit.ai/components";
 ```tsx
 import { Input } from "@ui-kit.ai/components";
 
-<Input aria-disabled placeholder="This is a placeholder" />
+<Input disabled placeholder="This is a placeholder" />
 ```
 
 ### With Icon

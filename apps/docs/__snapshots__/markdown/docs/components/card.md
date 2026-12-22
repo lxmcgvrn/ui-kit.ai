@@ -41,26 +41,6 @@ import { Button, Card, CardBody, CardHeader, CardTitle } from "@ui-kit.ai/compon
 </Card>
 ```
 
-### Custom ClassName
-
-```tsx
-import { Button, Card, CardBody, CardFooter, CardHeader, CardTitle } from "@ui-kit.ai/components";
-
-<Card>
-  <CardHeader>
-    <CardTitle>Card title</CardTitle>
-  </CardHeader>
-  <CardBody>
-    This is the card body content. Lorem ipsum dolor sit amet, consectetur
-    adipiscing elit, sed do eiusmod tempor incididunt ut labore.
-  </CardBody>
-  <CardFooter className="flex justify-end gap-2">
-    <Button variant="secondary">Secondary</Button>
-    <Button variant="primary">Primary</Button>
-  </CardFooter>
-</Card>
-```
-
 ### Card with form
 
 ```tsx
