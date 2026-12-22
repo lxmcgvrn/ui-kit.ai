@@ -105,42 +105,37 @@ change them, run `pnpm turbo check:site -- -u` and commit the snapshots.
 
 ### Component tests
 
-Each component's behavior is tested in `<name>.test.tsx`, next to it, in a real
-browser. Test all of what it does, never one thing alone, and write each test as
-the other components do:
+Each component is tested in `<name>.test.tsx`, next to it, in a real browser.
+Start from the tests of one like it: `link.test.tsx` for a single element, or
+`search-field.test.tsx` for one with parts. Test everything here that applies,
+in this order and under these titles:
 
 1. What it does: its role and name, what its props change, and what stops it,
-   such as `isDisabled`.
+   such as `isDisabled`. Each title finishes "It…", as in "clears its value with
+   Escape".
 2. "gives its render props to `className` and `children`"
 3. "allows overriding its styles with `className`"
 4. "gives its ref to its root element"
 5. For a field, "focuses its control when its label is clicked", then its form
-   library examples.
+   library examples, as in `text-field.test.tsx`.
 
-Leave out what doesn't apply. For a component with parts, test them together, as
-in "allows overriding each part's styles with `className`".
+Test a component's parts together, as in "gives refs to each of its parts".
 
-- Don't test how it looks: a visual test does that. Name one of its own classes
-  only to test overriding it. Check that it's there, render again with a
-  `className` that conflicts, and check that yours has replaced it.
-- Don't retest React Aria. Check that the component passes a prop on, not every
-  way that React Aria handles it.
-- Find elements by role and name. Use a `data-testid` when there's no role, and
-  `querySelector` only for what neither can reach, such as highlighted code.
-- Act through the locator, as in `button.click()`, and use `userEvent` only for
-  the keyboard. Set a value with `fill()`, and add to one with
-  `userEvent.type()`.
-- Check with `await expect.element()`, which waits. Never wait for a fixed time:
-  if the component has a timer, use Vitest's fake timers.
-- Check a `ref` against the element itself, not its tag name.
-- Point at an element, never at coordinates. To press outside a dialog, press
-  some text on the page behind it.
-- Check a state that's on, such as `isSelected`. A check that one is off passes
-  even when the component gives no state at all. Before checking that something
-  closed, check that it opened.
-- Render the least that shows the behavior. Share what several tests render, and
-  leave mocks alone afterwards, as Vitest restores them.
-- Break the component to see each new test fail.
+- **See each test fail.** Break each thing it tests, and run it. A test that
+  still passes is checking something that was true all along: that a state is
+  off, that a dialog is closed when it never opened, or that a field is invalid
+  without its error.
+- **Use it as a person would.** Find an element by its role and name, or by a
+  `data-testid` if it has no role. Then check what they'd notice, such as its
+  text, its focus or its accessible description.
+- **Wait for the page, not the clock.** Check it with `await expect.element()`,
+  which retries. If the component has a timer, use Vitest's fake timers.
+- **Test only what's ours.** React Aria tests its own behavior, so check once
+  that a prop reaches it, not every way it's handled. Screenshots check how it
+  looks, so name a class only to test `className`.
+- **Keep each test whole.** Render the least that shows the behavior, and share
+  only what several tests render. Tests run in a random order, so undo what you
+  change with `onTestFinished`. Mocks, focus and the pointer are reset for you.
 
 ### Visual tests
 
