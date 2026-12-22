@@ -38,6 +38,8 @@ The libraries reach that focus in different ways:
 -   Conform focuses an input by its `name`, and a custom control through `useControl`.
 -   TanStack Form and Formik don't move focus, so their examples focus the control themselves.
 
+Each library documents more than these examples show: React Hook Form's [`Controller`](https://react-hook-form.com/docs/usecontroller/controller), TanStack Form's [UI libraries](https://tanstack.com/form/latest/docs/framework/react/guides/ui-libraries) guide, Conform's [UI libraries](https://conform.guide/integration/ui-libraries) guide, Formisch's [controlled fields](https://formisch.dev/react/guides/controlled-fields/) and Formik's [`useFormik`](https://formik.org/docs/api/useFormik).
+
 ### Dos and don'ts
 
 -   **Do:** Give each field a `name`, so its value is submitted and server errors can find it.
@@ -103,6 +105,7 @@ export default function FormWithReactHookForm({
             value={value}
           >
             <Label>Email address</Label>
+            {/* React Hook Form focuses the element in its ref, so give it the control, not the field. */}
             <Input ref={ref} />
             <FieldError>{fieldState.error?.message}</FieldError>
           </TextField>
@@ -156,6 +159,7 @@ export default function FormWithTanStackForm({
   const form = useForm({
     defaultValues: { email: "", username: "" },
     onSubmit: ({ value }) => onSubmit?.(value),
+    // TanStack Form doesn't move focus, so focus the first invalid control when a submit fails.
     onSubmitInvalid: ({ formApi }) => {
       if (formApi.getFieldMeta("email")?.isValid === false)
         emailInput.current?.focus();
@@ -320,6 +324,7 @@ export default function FormWithFormisch({
             value={field.input}
           >
             <Label>Email address</Label>
+            {/* Formisch focuses the element in its ref, so give it the control, not the field. */}
             <Input ref={field.props.ref} />
             <FieldError>{field.errors?.[0]}</FieldError>
           </TextField>
@@ -376,6 +381,7 @@ export default function FormWithFormik({
       className="w-full max-w-sm"
       onSubmit={(event) => {
         formik.handleSubmit(event);
+        // Formik doesn't move focus, so check the values again and focus the first invalid control.
         const errors = validate(formik.values);
         if (errors.email !== undefined) emailInput.current?.focus();
         else if (errors.username !== undefined) usernameInput.current?.focus();

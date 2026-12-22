@@ -108,6 +108,7 @@ export default function TextFieldWithReactHookForm({
             value={value}
           >
             <Label>Package name</Label>
+            {/* React Hook Form focuses the element in its ref, so give it the control, not the field. */}
             <Input ref={ref} />
             <FieldError>{fieldState.error?.message}</FieldError>
           </TextField>
@@ -138,6 +139,7 @@ export default function TextFieldWithTanStackForm({
   const form = useForm({
     defaultValues: { name: "" },
     onSubmit: ({ value }) => onSubmit?.(value),
+    // TanStack Form doesn't move focus, so focus the control when a submit fails.
     onSubmitInvalid: () => control.current?.focus(),
     validationLogic: revalidateLogic(),
   });
@@ -260,6 +262,7 @@ export default function TextFieldWithFormisch({
             value={field.input}
           >
             <Label>Package name</Label>
+            {/* Formisch focuses the element in its ref, so give it the control, not the field. */}
             <Input ref={field.props.ref} />
             <FieldError>{field.errors?.[0]}</FieldError>
           </TextField>
@@ -298,6 +301,7 @@ export default function TextFieldWithFormik({
       className="w-full max-w-sm"
       onSubmit={(event) => {
         formik.handleSubmit(event);
+        // Formik doesn't move focus, so check the values again and focus the control.
         if (validate(formik.values).name !== undefined)
           control.current?.focus();
       }}

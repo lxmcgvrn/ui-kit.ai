@@ -24,6 +24,7 @@ export default function FormWithFormik({
             className='w-full max-w-sm'
             onSubmit={(event) => {
                 formik.handleSubmit(event)
+                // Formik doesn't move focus, so check the values again and focus the first invalid control.
                 const errors = validate(formik.values)
                 if (errors.email !== undefined) emailInput.current?.focus()
                 else if (errors.username !== undefined) usernameInput.current?.focus()

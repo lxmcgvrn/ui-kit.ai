@@ -14,6 +14,7 @@ export default function FormWithTanStackForm({
     const form = useForm({
         defaultValues: { email: '', username: '' },
         onSubmit: ({ value }) => onSubmit?.(value),
+        // TanStack Form doesn't move focus, so focus the first invalid control when a submit fails.
         onSubmitInvalid: ({ formApi }) => {
             if (formApi.getFieldMeta('email')?.isValid === false) emailInput.current?.focus()
             else usernameInput.current?.focus()

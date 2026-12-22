@@ -30,6 +30,7 @@ export default function FormWithReactHookForm({
                         value={value}
                     >
                         <Label>Email address</Label>
+                        {/* React Hook Form focuses the element in its ref, so give it the control, not the field. */}
                         <Input ref={ref} />
                         <FieldError>{fieldState.error?.message}</FieldError>
                     </TextField>

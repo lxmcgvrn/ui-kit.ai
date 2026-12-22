@@ -72,6 +72,7 @@ export default function TextAreaWithReactHookForm({
             value={value}
           >
             <Label>Release notes</Label>
+            {/* React Hook Form focuses the element in its ref, so give it the control, not the field. */}
             <TextArea ref={ref} />
             <FieldError>{fieldState.error?.message}</FieldError>
           </TextField>
@@ -102,6 +103,7 @@ export default function TextAreaWithTanStackForm({
   const form = useForm({
     defaultValues: { notes: "" },
     onSubmit: ({ value }) => onSubmit?.(value),
+    // TanStack Form doesn't move focus, so focus the control when a submit fails.
     onSubmitInvalid: () => control.current?.focus(),
     validationLogic: revalidateLogic(),
   });
@@ -224,6 +226,7 @@ export default function TextAreaWithFormisch({
             value={field.input}
           >
             <Label>Release notes</Label>
+            {/* Formisch focuses the element in its ref, so give it the control, not the field. */}
             <TextArea ref={field.props.ref} />
             <FieldError>{field.errors?.[0]}</FieldError>
           </TextField>
@@ -262,6 +265,7 @@ export default function TextAreaWithFormik({
       className="w-full max-w-sm"
       onSubmit={(event) => {
         formik.handleSubmit(event);
+        // Formik doesn't move focus, so check the values again and focus the control.
         if (validate(formik.values).notes !== undefined)
           control.current?.focus();
       }}

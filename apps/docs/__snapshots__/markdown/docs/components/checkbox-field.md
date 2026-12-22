@@ -113,6 +113,7 @@ export default function CheckboxFieldWithTanStackForm({
   const form = useForm({
     defaultValues: { agreed: false },
     onSubmit: ({ value }) => onSubmit?.(value),
+    // TanStack Form doesn't move focus, so focus the control when a submit fails.
     onSubmitInvalid: () => control.current?.focus(),
     validationLogic: revalidateLogic(),
   });
@@ -165,6 +166,7 @@ import { Button, CheckboxButton, CheckboxField, FieldError, Form } from "@ui-kit
 import { useRef } from "react";
 import * as v from "valibot";
 
+// An unchecked box sends nothing, so count it as false.
 const schema = coerceFormValue(
   v.object({
     agreed: v.pipe(
@@ -295,6 +297,7 @@ export default function CheckboxFieldWithFormik({
       className="w-full max-w-sm"
       onSubmit={(event) => {
         formik.handleSubmit(event);
+        // Formik doesn't move focus, so check the values again and focus the control.
         if (validate(formik.values).agreed !== undefined)
           control.current?.focus();
       }}

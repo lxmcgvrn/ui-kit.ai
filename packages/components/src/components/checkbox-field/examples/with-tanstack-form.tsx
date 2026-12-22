@@ -13,6 +13,7 @@ export default function CheckboxFieldWithTanStackForm({
     const form = useForm({
         defaultValues: { agreed: false },
         onSubmit: ({ value }) => onSubmit?.(value),
+        // TanStack Form doesn't move focus, so focus the control when a submit fails.
         onSubmitInvalid: () => control.current?.focus(),
         validationLogic: revalidateLogic(),
     })

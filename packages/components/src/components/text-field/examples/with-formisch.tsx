@@ -33,6 +33,7 @@ export default function TextFieldWithFormisch({
                         value={field.input}
                     >
                         <Label>Package name</Label>
+                        {/* Formisch focuses the element in its ref, so give it the control, not the field. */}
                         <Input ref={field.props.ref} />
                         <FieldError>{field.errors?.[0]}</FieldError>
                     </TextField>

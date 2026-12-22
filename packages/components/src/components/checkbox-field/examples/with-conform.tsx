@@ -6,6 +6,7 @@ import { Button, CheckboxButton, CheckboxField, FieldError, Form } from '@ui-kit
 import { useRef } from 'react'
 import * as v from 'valibot'
 
+// An unchecked box sends nothing, so count it as false.
 const schema = coerceFormValue(
     v.object({
         agreed: v.pipe(

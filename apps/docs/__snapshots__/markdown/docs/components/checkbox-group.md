@@ -136,6 +136,7 @@ export default function CheckboxGroupWithTanStackForm({
   const form = useForm({
     defaultValues: { events: [] as string[] },
     onSubmit: ({ value }) => onSubmit?.(value),
+    // TanStack Form doesn't move focus, so focus the control when a submit fails.
     onSubmitInvalid: () => control.current?.focus(),
     validationLogic: revalidateLogic(),
   });
@@ -330,6 +331,7 @@ export default function CheckboxGroupWithFormik({
       className="w-full max-w-sm"
       onSubmit={(event) => {
         formik.handleSubmit(event);
+        // Formik doesn't move focus, so check the values again and focus the control.
         if (validate(formik.values).events !== undefined)
           control.current?.focus();
       }}

@@ -37,6 +37,7 @@ export default function FormWithFormisch({
                         value={field.input}
                     >
                         <Label>Email address</Label>
+                        {/* Formisch focuses the element in its ref, so give it the control, not the field. */}
                         <Input ref={field.props.ref} />
                         <FieldError>{field.errors?.[0]}</FieldError>
                     </TextField>

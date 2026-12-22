@@ -33,6 +33,7 @@ export default function TextAreaWithFormisch({
                         value={field.input}
                     >
                         <Label>Release notes</Label>
+                        {/* Formisch focuses the element in its ref, so give it the control, not the field. */}
                         <TextArea ref={field.props.ref} />
                         <FieldError>{field.errors?.[0]}</FieldError>
                     </TextField>

@@ -21,6 +21,7 @@ export default function CheckboxGroupWithTanStackForm({
     const form = useForm({
         defaultValues: { events: [] as string[] },
         onSubmit: ({ value }) => onSubmit?.(value),
+        // TanStack Form doesn't move focus, so focus the control when a submit fails.
         onSubmitInvalid: () => control.current?.focus(),
         validationLogic: revalidateLogic(),
     })

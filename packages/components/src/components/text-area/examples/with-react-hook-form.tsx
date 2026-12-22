@@ -29,6 +29,7 @@ export default function TextAreaWithReactHookForm({
                         value={value}
                     >
                         <Label>Release notes</Label>
+                        {/* React Hook Form focuses the element in its ref, so give it the control, not the field. */}
                         <TextArea ref={ref} />
                         <FieldError>{fieldState.error?.message}</FieldError>
                     </TextField>

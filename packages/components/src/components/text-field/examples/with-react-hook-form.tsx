@@ -29,6 +29,7 @@ export default function TextFieldWithReactHookForm({
                         value={value}
                     >
                         <Label>Package name</Label>
+                        {/* React Hook Form focuses the element in its ref, so give it the control, not the field. */}
                         <Input ref={ref} />
                         <FieldError>{fieldState.error?.message}</FieldError>
                     </TextField>

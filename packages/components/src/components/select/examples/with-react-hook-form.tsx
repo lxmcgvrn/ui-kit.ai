@@ -34,6 +34,7 @@ export default function SelectWithReactHookForm({
                         value={value}
                     >
                         <Label>License</Label>
+                        {/* React Hook Form focuses the element in its ref, so give it the control, not the field. */}
                         <SelectButton ref={ref} />
                         <FieldError>{fieldState.error?.message}</FieldError>
                     </Select>

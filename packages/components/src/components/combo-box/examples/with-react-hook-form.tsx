@@ -34,6 +34,7 @@ export default function ComboBoxWithReactHookForm({
                         value={value}
                     >
                         <Label>License</Label>
+                        {/* React Hook Form focuses the element in its ref, so give it the control, not the field. */}
                         <ComboBoxInput ref={ref} />
                         <FieldError>{fieldState.error?.message}</FieldError>
                     </ComboBox>

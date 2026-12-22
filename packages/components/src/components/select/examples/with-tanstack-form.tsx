@@ -13,6 +13,7 @@ export default function SelectWithTanStackForm({
     const form = useForm({
         defaultValues: { license: null as null | string },
         onSubmit: ({ value }) => onSubmit?.(value),
+        // TanStack Form doesn't move focus, so focus the control when a submit fails.
         onSubmitInvalid: () => control.current?.focus(),
         validationLogic: revalidateLogic(),
     })

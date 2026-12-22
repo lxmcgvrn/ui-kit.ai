@@ -13,6 +13,7 @@ export default function TextAreaWithTanStackForm({
     const form = useForm({
         defaultValues: { notes: '' },
         onSubmit: ({ value }) => onSubmit?.(value),
+        // TanStack Form doesn't move focus, so focus the control when a submit fails.
         onSubmitInvalid: () => control.current?.focus(),
         validationLogic: revalidateLogic(),
     })

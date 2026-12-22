@@ -22,6 +22,7 @@ export default function CheckboxFieldWithFormik({
             className='w-full max-w-sm'
             onSubmit={(event) => {
                 formik.handleSubmit(event)
+                // Formik doesn't move focus, so check the values again and focus the control.
                 if (validate(formik.values).agreed !== undefined) control.current?.focus()
             }}
             validationBehavior='aria'

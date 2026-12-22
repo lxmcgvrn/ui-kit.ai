@@ -6,6 +6,7 @@ import { Field, handleSubmit, useForm } from '@formisch/react'
 import { Button, FieldError, Form, Label, Select, SelectButton } from '@ui-kit.ai/components'
 import * as v from 'valibot'
 
+// An empty field holds '', which v.string() accepts, so check that it isn't empty.
 const schema = v.object({ license: v.pipe(v.string(), v.nonEmpty('Choose a license')) })
 
 export default function SelectWithFormisch({
@@ -40,6 +41,8 @@ export default function SelectWithFormisch({
                         value={field.input}
                     >
                         <Label>License</Label>
+                        {/* Formisch focuses the element in its ref, so give it the control, not the field. */}
+                        {/* Its type expects an input, but Formisch only uses it here to focus it, so a button works. */}
                         <SelectButton ref={field.props.ref as Ref<HTMLButtonElement>} />
                         <FieldError>{field.errors?.[0]}</FieldError>
                     </Select>

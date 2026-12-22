@@ -255,6 +255,7 @@ export default function ComboBoxWithReactHookForm({
             value={value}
           >
             <Label>License</Label>
+            {/* React Hook Form focuses the element in its ref, so give it the control, not the field. */}
             <ComboBoxInput ref={ref} />
             <FieldError>{fieldState.error?.message}</FieldError>
           </ComboBox>
@@ -285,6 +286,7 @@ export default function ComboBoxWithTanStackForm({
   const form = useForm({
     defaultValues: { license: null as null | string },
     onSubmit: ({ value }) => onSubmit?.(value),
+    // TanStack Form doesn't move focus, so focus the control when a submit fails.
     onSubmitInvalid: () => control.current?.focus(),
     validationLogic: revalidateLogic(),
   });
@@ -397,6 +399,7 @@ import { Field, handleSubmit, useForm } from "@formisch/react";
 import { Button, ComboBox, ComboBoxInput, FieldError, Form, Label } from "@ui-kit.ai/components";
 import * as v from "valibot";
 
+// An empty field holds '', which v.string() accepts, so check that it isn't empty.
 const schema = v.object({
   license: v.pipe(v.string(), v.nonEmpty("Choose a license")),
 });
@@ -430,6 +433,7 @@ export default function ComboBoxWithFormisch({
             value={field.input}
           >
             <Label>License</Label>
+            {/* Formisch focuses the element in its ref, so give it the control, not the field. */}
             <ComboBoxInput ref={field.props.ref} />
             <FieldError>{field.errors?.[0]}</FieldError>
           </ComboBox>
@@ -468,6 +472,7 @@ export default function ComboBoxWithFormik({
       className="w-full max-w-sm"
       onSubmit={(event) => {
         formik.handleSubmit(event);
+        // Formik doesn't move focus, so check the values again and focus the control.
         if (validate(formik.values).license !== undefined)
           control.current?.focus();
       }}
