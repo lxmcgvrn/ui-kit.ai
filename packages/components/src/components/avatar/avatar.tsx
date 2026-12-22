@@ -2,7 +2,7 @@
 
 import type { ForwardedRef } from 'react'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { tv } from 'tailwind-variants'
 
 import { Loader } from '../loader/loader'
@@ -39,28 +39,20 @@ export interface AvatarProps {
  * {@linkcode Avatar} shows a person's picture, or the initials of their name when there's no picture to show.
  */
 export function Avatar({ className, isLoading, name, ref, src, variant = 'circle' }: AvatarProps) {
-    const initials: string | undefined = getInitials(name)
-
-    const [img_src, setImgSrc] = useState(src)
-
-    useEffect(() => {
-        if (src != null) {
-            const img = new Image()
-            img.src = src
-            img.onload = () => {
-                setImgSrc(src)
-            }
-        }
-    }, [src])
+    const [failedSrc, setFailedSrc] = useState<string>()
 
     const picture =
-        src == null || img_src == null ? (
-            initials
+        src == null || src === failedSrc ? (
+            getInitials(name)
         ) : (
             <img
                 alt={name ?? 'avatar'}
-                className='size-full'
-                src={img_src}
+                className='size-full object-cover'
+                onError={() => {
+                    setFailedSrc(src)
+                }}
+                ref={replayEvents}
+                src={src}
             />
         )
 
@@ -75,6 +67,24 @@ export function Avatar({ className, isLoading, name, ref, src, variant = 'circle
 }
 Avatar.displayName = 'Avatar'
 
+/**
+ * The first letters of a name's first two words, or `?` without a name.
+ */
+function getInitials(name = '?') {
+    return name
+        .split(' ', 2)
+        .map((word) => word.charAt(0))
+        .join('')
+}
+
+/**
+ * Sets a picture's `src` again if it finished before React hydrated it, as React misses its `error` event.
+ */
+function replayEvents(img: HTMLImageElement | null) {
+    const src = img?.getAttribute('src')
+    if (img?.complete === true && src != null) img.src = src
+}
+
 const avatarStyles = tv({
     base: [
         'bg-tint border-default size-12 shrink-0 overflow-hidden uppercase',
@@ -87,24 +97,3 @@ const avatarStyles = tv({
         },
     },
 })
-
-/**
- * The initials of a name: the first letters of its first two words, or `?` without a name.
- * @example getInitials('Ada Lovelace') // 'AL'
- */
-export function getInitials(name?: string) {
-    if (name == null) {
-        return '?'
-    }
-
-    const [first, last] = name.split(' ')
-
-    if (first == null) {
-        return '?'
-    }
-    if (last == null) {
-        return first[0]
-    }
-    return `${first[0]}${last[0]}`
-}
-getInitials.displayName = 'getInitials'

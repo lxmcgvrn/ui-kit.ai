@@ -1,17 +1,24 @@
 import { createRef } from 'react'
-import { expect, test } from 'vitest'
+import { hydrateRoot } from 'react-dom/client'
+import { renderToString } from 'react-dom/server'
+import { expect, onTestFinished, test } from 'vitest'
 import { render } from 'vitest-browser-react'
+import { page } from 'vitest/browser'
 
-import { Avatar, getInitials } from './avatar'
+import { Avatar } from './avatar'
 
 const PICTURE = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+const BROKEN_PICTURE = 'data:,'
 
-test('shows the initials of its `name`, or `?` without one', async () => {
-    const screen = await render(<Avatar name='Ada Lovelace' />)
-    await expect.element(screen.getByText('AL')).toBeVisible()
+test.each([
+    { initials: 'A', name: 'Ada' },
+    { initials: 'AL', name: 'Ada Lovelace' },
+    { initials: 'AK', name: 'Ada King Lovelace' },
+    { initials: '?', name: undefined },
+])('shows $initials when its `name` is $name', async ({ initials, name }) => {
+    const screen = await render(<Avatar name={name} />)
 
-    await screen.rerender(<Avatar />)
-    await expect.element(screen.getByText('?')).toBeVisible()
+    await expect.element(screen.getByText(initials, { exact: true })).toBeVisible()
 })
 
 test('shows its picture in place of its initials, named after the person', async () => {
@@ -28,6 +35,45 @@ test('shows its picture in place of its initials, named after the person', async
     await expect.element(screen.getByText('AL')).not.toBeInTheDocument()
 })
 
+test("shows its initials when its picture can't be loaded, until it has a new one", async () => {
+    const screen = await render(
+        <Avatar
+            name='Ada Lovelace'
+            src={BROKEN_PICTURE}
+        />
+    )
+    await expect.element(screen.getByText('AL')).toBeVisible()
+    await expect.element(screen.getByRole('img')).not.toBeInTheDocument()
+
+    await screen.rerender(
+        <Avatar
+            name='Ada Lovelace'
+            src={PICTURE}
+        />
+    )
+    await expect.element(screen.getByRole('img')).toHaveAttribute('src', PICTURE)
+})
+
+test('shows its initials when its picture fails before it hydrates', async () => {
+    const avatar = (
+        <Avatar
+            name='Ada Lovelace'
+            src={BROKEN_PICTURE}
+        />
+    )
+    const container = document.body.appendChild(document.createElement('div'))
+    container.innerHTML = renderToString(avatar)
+    await expect.element(page.getByRole('img')).toHaveProperty('complete', true)
+
+    const root = hydrateRoot(container, avatar)
+    onTestFinished(() => {
+        root.unmount()
+        container.remove()
+    })
+
+    await expect.element(page.getByText('AL')).toBeVisible()
+})
+
 test('goes back to its initials when its `src` is removed', async () => {
     const screen = await render(
         <Avatar
@@ -40,19 +86,6 @@ test('goes back to its initials when its `src` is removed', async () => {
 
     await expect.element(screen.getByText('AL')).toBeVisible()
     await expect.element(screen.getByRole('img')).not.toBeInTheDocument()
-})
-
-test('shows a new picture once it loads', async () => {
-    const screen = await render(<Avatar name='Ada Lovelace' />)
-
-    await screen.rerender(
-        <Avatar
-            name='Ada Lovelace'
-            src={PICTURE}
-        />
-    )
-
-    await expect.element(screen.getByRole('img')).toHaveAttribute('src', PICTURE)
 })
 
 test('shows a loader in place of its picture and initials', async () => {
@@ -80,7 +113,7 @@ test('puts its `className` over its own', async () => {
     await expect.element(screen.getByText('AL')).toHaveClass('size-6')
 })
 
-test.each([{ name: 'Ada Lovelace' }, { src: 'data:,' }, { isLoading: true }])(
+test.each([{ name: 'Ada Lovelace' }, { src: PICTURE }, { isLoading: true }])(
     'gives its ref to its root element, with %o',
     async (props) => {
         const ref = createRef<HTMLDivElement>()
@@ -95,12 +128,3 @@ test.each([{ name: 'Ada Lovelace' }, { src: 'data:,' }, { isLoading: true }])(
         expect(ref.current?.tagName).toBe('DIV')
     }
 )
-
-test.each([
-    { initials: 'A', name: 'Ada' },
-    { initials: 'AL', name: 'Ada Lovelace' },
-    { initials: 'AK', name: 'Ada King Lovelace' },
-    { initials: '?', name: undefined },
-])('`getInitials` gives $initials for $name', ({ initials, name }) => {
-    expect(getInitials(name)).toBe(initials)
-})
