@@ -31,7 +31,7 @@ export default function ComboBoxWithConform({
             className='w-full max-w-sm'
             validationBehavior='aria'
         >
-            {/* React Aria sets this field's value without an input event, so give Conform a base control to read. */}
+            {/* React Aria sets this value without an input event, so Conform reads a named base control in its place. */}
             <BaseControl
                 defaultValue=''
                 name={fields.license.name}

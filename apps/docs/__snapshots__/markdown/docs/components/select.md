@@ -158,6 +158,8 @@ import { Description, Label, Select, SelectButton } from "@ui-kit.ai/components"
 
 ### With React Hook Form
 
+See [React Hook Form's docs](https://react-hook-form.com/get-started#IntegratingwithUIlibraries) for more.
+
 ```tsx
 import { Button, FieldError, Form, Label, Select, SelectButton } from "@ui-kit.ai/components";
 import { Controller, useForm } from "react-hook-form";
@@ -214,6 +216,8 @@ export default function SelectWithReactHookForm({
 ```
 
 ### With TanStack Form
+
+See [TanStack Form's docs](https://tanstack.com/form/latest/docs/framework/react/guides/ui-libraries) for more.
 
 ```tsx
 import { revalidateLogic, useForm } from "@tanstack/react-form";
@@ -280,6 +284,8 @@ export default function SelectWithTanStackForm({
 
 ### With Conform
 
+See [Conform's docs](https://conform.guide/integration/ui-libraries) for more.
+
 ```tsx
 import { BaseControl, useControl, useForm } from "@conform-to/react/future";
 import { coerceFormValue } from "@conform-to/valibot/future";
@@ -310,7 +316,7 @@ export default function SelectWithConform({
 
   return (
     <Form {...form.props} className="w-full max-w-sm" validationBehavior="aria">
-      {/* React Aria sets this field's value without an input event, so give Conform a base control to read. */}
+      {/* React Aria sets this value without an input event, so Conform reads a named base control in its place. */}
       <BaseControl defaultValue="" name={fields.license.name} ref={register} />
       <Select
         isInvalid={!fields.license.valid}
@@ -337,6 +343,8 @@ export default function SelectWithConform({
 ```
 
 ### With Formisch
+
+See [Formisch's docs](https://formisch.dev/react/guides/react-aria/) for more.
 
 ```tsx
 import type { Ref } from "react";
@@ -396,6 +404,8 @@ export default function SelectWithFormisch({
 ```
 
 ### With Formik
+
+See [Formik's docs](https://formik.org/docs/api/useFormik) for more.
 
 ```tsx
 import { Button, FieldError, Form, Label, Select, SelectButton } from "@ui-kit.ai/components";

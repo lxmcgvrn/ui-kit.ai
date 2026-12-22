@@ -30,15 +30,9 @@ import { Button, FieldError, Form, Input, Label, TextField } from "@ui-kit.ai/co
 
 ## Usage guidelines
 
-A `Form` checks its fields with React Aria's own validation, such as `isRequired` and `validate`, and needs nothing else. Use a form library for state that the fields can't hold, such as one field that depends on another. The library then owns each field's value and error, and the field shows them with `isInvalid` and a `FieldError`. Each field's page shows how to connect it to each library, and every example behaves the same: no errors until the first submit, focus on the first invalid field when a submit fails, and each error cleared as soon as its field is fixed.
+A `Form` checks its fields with React Aria's validation, such as `isRequired` and `validate`. Use a form library for state the fields can't hold, such as one field that depends on another. It owns each field's value and error, and the field shows them with `isInvalid` and a `FieldError`.
 
-The libraries reach that focus in different ways:
-
--   React Hook Form and Formisch focus the element that has their `ref`.
--   Conform focuses an input by its `name`, and a custom control through `useControl`.
--   TanStack Form and Formik don't move focus, so their examples focus a ref to the control. TanStack Form's own focus guide looks for `aria-invalid`, which a `Select`'s button doesn't have.
-
-Each library documents more than these examples show: React Hook Form's [`Controller`](https://react-hook-form.com/docs/usecontroller/controller), TanStack Form's [dynamic validation](https://tanstack.com/form/latest/docs/framework/react/guides/dynamic-validation) guide, Conform's [UI libraries](https://conform.guide/integration/ui-libraries) guide, Formisch's [React Aria](https://formisch.dev/react/guides/react-aria/) guide and Formik's [`useFormik`](https://formik.org/docs/api/useFormik).
+For reference, the examples below and on each field's page use a few form libraries, provided as is. See each library's docs to learn more. If you need another one documented, [open an issue](https://github.com/lxmcgvrn/ui-kit.ai/issues/new/choose).
 
 ### Dos and don'ts
 
@@ -47,7 +41,6 @@ Each library documents more than these examples show: React Hook Form's [`Contro
 -   **Do:** Mark a required field `isRequired`, so assistive technology announces it.
 -   **Don't:** Check one field with both React Aria's validation and a form library's.
 -   **Don't:** Give a form library's `ref` to the field: it's a `div`, which can't take focus.
--   **Don't:** Name both a field and its Conform `BaseControl`: its value is sent twice.
 
 ## Examples
 
@@ -69,6 +62,8 @@ import { FieldError, Form, Input, Label, TextField } from "@ui-kit.ai/components
 ```
 
 ### With React Hook Form
+
+See [React Hook Form's docs](https://react-hook-form.com/get-started#IntegratingwithUIlibraries) for more.
 
 ```tsx
 import { Button, FieldError, Form, Input, Label, TextField } from "@ui-kit.ai/components";
@@ -144,6 +139,8 @@ export default function FormWithReactHookForm({
 ```
 
 ### With TanStack Form
+
+See [TanStack Form's docs](https://tanstack.com/form/latest/docs/framework/react/guides/ui-libraries) for more.
 
 ```tsx
 import { revalidateLogic, useForm } from "@tanstack/react-form";
@@ -233,6 +230,8 @@ export default function FormWithTanStackForm({
 
 ### With Conform
 
+See [Conform's docs](https://conform.guide/integration/ui-libraries) for more.
+
 ```tsx
 import { useForm } from "@conform-to/react/future";
 import { coerceFormValue } from "@conform-to/valibot/future";
@@ -289,6 +288,8 @@ export default function FormWithConform({
 ```
 
 ### With Formisch
+
+See [Formisch's docs](https://formisch.dev/react/guides/react-aria/) for more.
 
 ```tsx
 import { Field, handleSubmit, useForm } from "@formisch/react";
@@ -358,6 +359,8 @@ export default function FormWithFormisch({
 ```
 
 ### With Formik
+
+See [Formik's docs](https://formik.org/docs/api/useFormik) for more.
 
 ```tsx
 import { Button, FieldError, Form, Input, Label, TextField } from "@ui-kit.ai/components";

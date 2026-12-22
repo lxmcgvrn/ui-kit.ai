@@ -72,7 +72,7 @@ exports[`/docs/components/popover 1`] = `{"document":38081,"font":173580,"styles
 
 exports[`/docs/components/search-field 1`] = `{"document":44469,"font":173580,"stylesheet":13098,"script":276387}`;
 
-exports[`/docs/components/select 1`] = `{"document":69819,"font":173580,"stylesheet":13031,"script":343379}`;
+exports[`/docs/components/select 1`] = `{"document":73283,"font":173580,"stylesheet":13031,"script":343375}`;
 
 exports[`/docs/components/skeleton 1`] = `{"document":13431,"font":173580,"stylesheet":12683,"script":274956}`;
 
