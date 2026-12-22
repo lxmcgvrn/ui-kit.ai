@@ -79,8 +79,19 @@ test('gives its render props to `className` and `children`', async () => {
     await expect.element(screen.getByTestId('slider')).toHaveClass('on')
 })
 
-test('puts its `className` over its own', async () => {
+test('allows overriding its styles with `className`', async () => {
     const screen = await render(
+        <ColorSlider
+            aria-label='Hue'
+            channel='hue'
+            data-testid='slider'
+            defaultValue='hsl(100, 100%, 50%)'
+        />
+    )
+    const slider = screen.getByTestId('slider')
+    await expect.element(slider).toHaveClass('w-full')
+
+    await screen.rerender(
         <ColorSlider
             aria-label='Hue'
             channel='hue'
@@ -90,7 +101,8 @@ test('puts its `className` over its own', async () => {
         />
     )
 
-    await expect.element(screen.getByTestId('slider')).toHaveClass('w-32')
+    await expect.element(slider).toHaveClass('w-32')
+    await expect.element(slider).not.toHaveClass('w-full')
 })
 
 test('gives its ref to its root element', async () => {

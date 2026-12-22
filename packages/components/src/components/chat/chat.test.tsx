@@ -51,19 +51,23 @@ test('names each message by its content', async () => {
     await expect.element(screen.getByRole('article', { name: 'Is it out?' })).toBeInTheDocument()
 })
 
-test("puts a chat's `className` over its own, and adds a message's", async () => {
-    const screen = await render(
-        <Chat className='gap-8'>
-            <ChatMessage
-                className='mt-2'
-                content='Hello'
-                id='1'
-                origin='us'
-            />
-        </Chat>
+test("allows overriding a chat's styles with `className`, and adds a message's", async () => {
+    const message = (
+        <ChatMessage
+            className='mt-2'
+            content='Hello'
+            id='1'
+            origin='us'
+        />
     )
+    const screen = await render(<Chat>{message}</Chat>)
+    const chat = screen.container.firstElementChild
+    expect(chat).toHaveClass('gap-4')
 
-    expect(screen.container.firstElementChild).toHaveClass('gap-8')
+    await screen.rerender(<Chat className='gap-8'>{message}</Chat>)
+
+    expect(chat).toHaveClass('gap-8')
+    expect(chat).not.toHaveClass('gap-4')
     await expect.element(screen.getByRole('article')).toHaveClass('mt-2')
 })
 

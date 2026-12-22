@@ -51,10 +51,15 @@ test('gives its render props to `className`', async () => {
     await expect.element(screen.getByRole('button')).toHaveClass('on')
 })
 
-test('puts its `className` over its own', async () => {
-    const screen = await render(<FieldButton className='px-2'>Clear</FieldButton>)
+test('allows overriding its styles with `className`', async () => {
+    const screen = await render(<FieldButton>Clear</FieldButton>)
+    const button = screen.getByRole('button')
+    await expect.element(button).toHaveClass('px-1')
 
-    await expect.element(screen.getByRole('button')).toHaveClass('px-2')
+    await screen.rerender(<FieldButton className='px-2'>Clear</FieldButton>)
+
+    await expect.element(button).toHaveClass('px-2')
+    await expect.element(button).not.toHaveClass('px-1')
 })
 
 test('gives its ref to its root element', async () => {

@@ -16,8 +16,12 @@ test('is an `h3` without a `level`', async () => {
     await expect.element(screen.getByRole('heading', { level: 3 })).toBeVisible()
 })
 
-test('puts its `className` over its own, and passes on its other props', async () => {
-    const screen = await render(
+test('allows overriding its styles with `className`, and passes on its other props', async () => {
+    const screen = await render(<Heading id='releases'>Releases</Heading>)
+    const heading = screen.getByRole('heading')
+    await expect.element(heading).toHaveClass('mb-4')
+
+    await screen.rerender(
         <Heading
             className='mb-0'
             id='releases'
@@ -25,9 +29,9 @@ test('puts its `className` over its own, and passes on its other props', async (
             Releases
         </Heading>
     )
-    const heading = screen.getByRole('heading')
 
     await expect.element(heading).toHaveClass('mb-0')
+    await expect.element(heading).not.toHaveClass('mb-4')
     await expect.element(heading).toHaveAttribute('id', 'releases')
 })
 

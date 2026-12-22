@@ -98,21 +98,29 @@ test('gives its render props to `className`', async () => {
     await expect.element(screen.getByRole('listitem')).toHaveClass('on')
 })
 
-test("puts each part's `className` over its own, and gives an item its `style`", async () => {
-    const screen = await render(
-        <Breadcrumbs className='gap-4'>
+test("allows overriding each part's styles with `className`, and gives an item its `style`", async () => {
+    const parts = (className: Record<string, string> = {}) => (
+        <Breadcrumbs className={className.list}>
             <Breadcrumb
-                className='gap-4'
+                className={className.item}
                 style={{ order: 1 }}
             >
                 Docs
             </Breadcrumb>
         </Breadcrumbs>
     )
+    const screen = await render(parts())
+    const list = screen.getByRole('list')
     const item = screen.getByRole('listitem')
+    await expect.element(list).toHaveClass('gap-2')
+    await expect.element(item).toHaveClass('gap-2')
 
-    await expect.element(screen.getByRole('list')).toHaveClass('gap-4')
+    await screen.rerender(parts({ item: 'gap-4', list: 'gap-4' }))
+
+    await expect.element(list).toHaveClass('gap-4')
+    await expect.element(list).not.toHaveClass('gap-2')
     await expect.element(item).toHaveClass('gap-4')
+    await expect.element(item).not.toHaveClass('gap-2')
     await expect.element(item).toHaveStyle({ order: '1' })
     await expect.element(screen.getByRole('link')).not.toHaveStyle({ order: '1' })
 })

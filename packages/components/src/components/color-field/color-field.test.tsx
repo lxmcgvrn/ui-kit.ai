@@ -102,8 +102,17 @@ test('gives its render props to `className` and `children`', async () => {
     await expect.element(screen.getByTestId('field')).toHaveClass('on')
 })
 
-test('puts its `className` over its own', async () => {
+test('allows overriding its styles with `className`', async () => {
     const screen = await render(
+        <ColorField
+            aria-label='Color'
+            data-testid='field'
+        />
+    )
+    const field = screen.getByTestId('field')
+    await expect.element(field).toHaveClass('w-full')
+
+    await screen.rerender(
         <ColorField
             aria-label='Color'
             className='w-32'
@@ -111,7 +120,8 @@ test('puts its `className` over its own', async () => {
         />
     )
 
-    await expect.element(screen.getByTestId('field')).toHaveClass('w-32')
+    await expect.element(field).toHaveClass('w-32')
+    await expect.element(field).not.toHaveClass('w-full')
 })
 
 test('gives its ref to its root element', async () => {

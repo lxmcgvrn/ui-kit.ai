@@ -68,15 +68,20 @@ test('hides its icon from screen readers', async () => {
     await expect.element(screen.getByTestId('icon')).toHaveAttribute('aria-hidden', 'true')
 })
 
-test('puts its `className` over its own', async () => {
-    const screen = await render(
+test('allows overriding its styles with `className`', async () => {
+    const screen = await render(<EmptyState title='No results' />)
+    const emptyState = screen.container.firstElementChild
+    expect(emptyState).toHaveClass('p-6')
+
+    await screen.rerender(
         <EmptyState
             className='p-2'
             title='No results'
         />
     )
 
-    expect(screen.container.firstElementChild).toHaveClass('p-2')
+    expect(emptyState).toHaveClass('p-2')
+    expect(emptyState).not.toHaveClass('p-6')
 })
 
 test('gives its ref to its root element', async () => {

@@ -52,8 +52,12 @@ test('gives its render props to `className` and `children`', async () => {
     await expect.element(link).toHaveClass('on')
 })
 
-test('puts its `className` over its own', async () => {
-    const screen = await render(
+test('allows overriding its styles with `className`', async () => {
+    const screen = await render(<Link href='/docs'>Docs</Link>)
+    const link = screen.getByRole('link')
+    await expect.element(link).toHaveClass('rounded-sm')
+
+    await screen.rerender(
         <Link
             className='rounded-lg'
             href='/docs'
@@ -62,7 +66,8 @@ test('puts its `className` over its own', async () => {
         </Link>
     )
 
-    await expect.element(screen.getByRole('link')).toHaveClass('rounded-lg')
+    await expect.element(link).toHaveClass('rounded-lg')
+    await expect.element(link).not.toHaveClass('rounded-sm')
 })
 
 test('gives its ref to its root element', async () => {

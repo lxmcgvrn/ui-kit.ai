@@ -87,16 +87,25 @@ test("gives each part's render props to `className`", async () => {
     await expect.element(screen.getByRole('tooltip')).toHaveClass('on-bottom')
 })
 
-test("puts each part's `className` over its own", async () => {
-    const screen = await render(
+test("allows overriding each part's styles with `className`", async () => {
+    const parts = (className: Record<string, string> = {}) => (
         <TooltipTrigger isOpen>
-            <TooltipInfoButton className='px-2' />
-            <Tooltip className='px-4'>Only you can see this</Tooltip>
+            <TooltipInfoButton className={className.button} />
+            <Tooltip className={className.tooltip}>Only you can see this</Tooltip>
         </TooltipTrigger>
     )
+    const screen = await render(parts())
+    const button = screen.getByRole('button')
+    const tooltip = screen.getByRole('tooltip')
+    await expect.element(button).toHaveClass('px-1')
+    await expect.element(tooltip).toHaveClass('px-2')
 
-    await expect.element(screen.getByRole('button')).toHaveClass('px-2')
-    await expect.element(screen.getByRole('tooltip')).toHaveClass('px-4')
+    await screen.rerender(parts({ button: 'px-2', tooltip: 'px-4' }))
+
+    await expect.element(button).toHaveClass('px-2')
+    await expect.element(button).not.toHaveClass('px-1')
+    await expect.element(tooltip).toHaveClass('px-4')
+    await expect.element(tooltip).not.toHaveClass('px-2')
 })
 
 test('gives refs to each of its parts', async () => {

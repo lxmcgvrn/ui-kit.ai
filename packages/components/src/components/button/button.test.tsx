@@ -69,8 +69,12 @@ describe.each([
         await expect.element(element).toHaveClass('on')
     })
 
-    test('puts its `className` over its own, and adds its `intent`', async () => {
-        const screen = await render(
+    test('allows overriding its styles with `className`, and adds its `intent`', async () => {
+        const screen = await render(<Component intent='error'>Delete</Component>)
+        const element = screen.getByRole(role)
+        await expect.element(element).toHaveClass('px-4')
+
+        await screen.rerender(
             <Component
                 className='px-8'
                 intent='error'
@@ -78,9 +82,10 @@ describe.each([
                 Delete
             </Component>
         )
-        const element = screen.getByRole(role)
 
-        await expect.element(element).toHaveClass('px-8', 'error')
+        await expect.element(element).toHaveClass('px-8')
+        await expect.element(element).not.toHaveClass('px-4')
+        await expect.element(element).toHaveClass('error')
     })
 })
 

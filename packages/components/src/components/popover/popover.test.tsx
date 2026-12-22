@@ -71,26 +71,35 @@ test('gives its render props to `className`', async () => {
     await expect.element(screen.getByTestId('popover')).toHaveClass('on-bottom')
 })
 
-test("puts each part's `className` over its own", async () => {
-    const screen = await render(
-        <DialogTrigger defaultOpen>
+test("allows overriding each part's styles with `className`", async () => {
+    const parts = (className: Record<string, string> = {}) => (
+        <DialogTrigger isOpen>
             <Button>Details</Button>
             <Popover
-                className='rounded-none'
+                className={className.popover}
                 data-testid='popover'
             >
                 <PopoverDialog
                     aria-label='Release'
-                    className='p-2'
+                    className={className.dialog}
                 >
                     Fixes the build.
                 </PopoverDialog>
             </Popover>
         </DialogTrigger>
     )
+    const screen = await render(parts())
+    const popover = screen.getByTestId('popover')
+    const dialog = screen.getByRole('dialog')
+    await expect.element(popover).toHaveClass('rounded-sm')
+    await expect.element(dialog).toHaveClass('p-4')
 
-    await expect.element(screen.getByTestId('popover')).toHaveClass('rounded-none')
-    await expect.element(screen.getByRole('dialog')).toHaveClass('p-2')
+    await screen.rerender(parts({ dialog: 'p-2', popover: 'rounded-none' }))
+
+    await expect.element(popover).toHaveClass('rounded-none')
+    await expect.element(popover).not.toHaveClass('rounded-sm')
+    await expect.element(dialog).toHaveClass('p-2')
+    await expect.element(dialog).not.toHaveClass('p-4')
 })
 
 test('gives refs to each of its parts', async () => {

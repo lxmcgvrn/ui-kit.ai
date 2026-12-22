@@ -175,20 +175,29 @@ test("gives each part's render props to `className` and `children`", async () =>
     await expect.element(screen.getByRole('button', { name: /Out of season/ })).toHaveClass('on')
 })
 
-test("puts each part's `className` over its own", async () => {
-    const screen = await render(
+test("allows overriding each part's styles with `className`", async () => {
+    const parts = (className: Record<string, string> = {}) => (
         <Select
             aria-label='Fruit'
-            className='w-64'
+            className={className.select}
             data-testid='select'
             items={items}
         >
-            <SelectButton className='w-fit' />
+            <SelectButton className={className.button} />
         </Select>
     )
+    const screen = await render(parts())
+    const select = screen.getByTestId('select')
+    const button = screen.getByRole('button')
+    await expect.element(select).toHaveClass('w-full')
+    await expect.element(button).toHaveClass('w-full')
 
-    await expect.element(screen.getByTestId('select')).toHaveClass('w-64')
-    await expect.element(screen.getByRole('button')).toHaveClass('w-fit')
+    await screen.rerender(parts({ button: 'w-fit', select: 'w-64' }))
+
+    await expect.element(select).toHaveClass('w-64')
+    await expect.element(select).not.toHaveClass('w-full')
+    await expect.element(button).toHaveClass('w-fit')
+    await expect.element(button).not.toHaveClass('w-full')
 })
 
 test('gives refs to each of its parts', async () => {

@@ -105,36 +105,53 @@ test("gives each part's render props to `className`", async () => {
     await expect.element(screen.getByRole('tabpanel')).toHaveClass('on')
 })
 
-test("puts each part's `className` over its own", async () => {
-    const screen = await render(
+test("allows overriding each part's styles with `className`", async () => {
+    const parts = (className: Record<string, string> = {}) => (
         <Tabs
-            className='grid'
+            className={className.tabs}
             data-testid='tabs'
         >
             <TabList
                 aria-label='Package'
-                className='max-w-sm'
+                className={className.list}
             >
                 <Tab
-                    className='px-8'
+                    className={className.tab}
                     id='readme'
                 >
                     Readme
                 </Tab>
             </TabList>
             <TabPanel
-                className='rounded-lg'
+                className={className.panel}
                 id='readme'
             >
                 Paperkite
             </TabPanel>
         </Tabs>
     )
+    const screen = await render(parts())
+    const tabs = screen.getByTestId('tabs')
+    const list = screen.getByRole('tablist')
+    const tab = screen.getByRole('tab')
+    const panel = screen.getByRole('tabpanel')
+    await expect.element(tabs).toHaveClass('flex')
+    await expect.element(list).toHaveClass('max-w-full')
+    await expect.element(tab).toHaveClass('px-5')
+    await expect.element(panel).toHaveClass('rounded-sm')
 
-    await expect.element(screen.getByTestId('tabs')).toHaveClass('grid')
-    await expect.element(screen.getByRole('tablist')).toHaveClass('max-w-sm')
-    await expect.element(screen.getByRole('tab')).toHaveClass('px-8')
-    await expect.element(screen.getByRole('tabpanel')).toHaveClass('rounded-lg')
+    await screen.rerender(
+        parts({ list: 'max-w-sm', panel: 'rounded-lg', tab: 'px-8', tabs: 'grid' })
+    )
+
+    await expect.element(tabs).toHaveClass('grid')
+    await expect.element(tabs).not.toHaveClass('flex')
+    await expect.element(list).toHaveClass('max-w-sm')
+    await expect.element(list).not.toHaveClass('max-w-full')
+    await expect.element(tab).toHaveClass('px-8')
+    await expect.element(tab).not.toHaveClass('px-5')
+    await expect.element(panel).toHaveClass('rounded-lg')
+    await expect.element(panel).not.toHaveClass('rounded-sm')
 })
 
 test('gives refs to each of its parts', async () => {

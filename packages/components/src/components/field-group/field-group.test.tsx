@@ -51,21 +51,30 @@ test.each([
     await expect.element(part).toHaveClass('on')
 })
 
-test("puts each part's `className` over its own", async () => {
-    const screen = await render(
+test("allows overriding each part's styles with `className`", async () => {
+    const parts = (className: Record<string, string> = {}) => (
         <FieldGroup
-            className='items-end'
+            className={className.group}
             data-testid='group'
         >
             <FieldGroupSegment
-                className='items-end'
+                className={className.segment}
                 data-testid='segment'
             />
         </FieldGroup>
     )
+    const screen = await render(parts())
+    const group = screen.getByTestId('group')
+    const segment = screen.getByTestId('segment')
+    await expect.element(group).toHaveClass('items-center')
+    await expect.element(segment).toHaveClass('items-center')
 
-    await expect.element(screen.getByTestId('group')).toHaveClass('items-end')
-    await expect.element(screen.getByTestId('segment')).toHaveClass('items-end')
+    await screen.rerender(parts({ group: 'items-end', segment: 'items-end' }))
+
+    await expect.element(group).toHaveClass('items-end')
+    await expect.element(group).not.toHaveClass('items-center')
+    await expect.element(segment).toHaveClass('items-end')
+    await expect.element(segment).not.toHaveClass('items-center')
 })
 
 test('gives refs to each of its parts', async () => {

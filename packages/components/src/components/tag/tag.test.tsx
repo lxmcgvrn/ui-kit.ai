@@ -87,9 +87,20 @@ test.each(pressableTags)(
 )
 
 test.each(tags)(
-    "puts a $name's `className` over its own, and adds its `intent`",
+    "allows overriding a $name's styles with `className`, and adds its `intent`",
     async ({ Part }) => {
         const screen = await render(
+            <Part
+                data-testid='tag'
+                intent='error'
+            >
+                Failed
+            </Part>
+        )
+        const tag = screen.getByTestId('tag')
+        await expect.element(tag).toHaveClass('rounded-full')
+
+        await screen.rerender(
             <Part
                 className='rounded-none'
                 data-testid='tag'
@@ -99,7 +110,9 @@ test.each(tags)(
             </Part>
         )
 
-        await expect.element(screen.getByTestId('tag')).toHaveClass('rounded-none', 'error')
+        await expect.element(tag).toHaveClass('rounded-none')
+        await expect.element(tag).not.toHaveClass('rounded-full')
+        await expect.element(tag).toHaveClass('error')
     }
 )
 

@@ -184,18 +184,27 @@ test('gives its render props to `className` and `children`', async () => {
     await expect.element(screen.getByTestId('field')).toHaveClass('on')
 })
 
-test("puts each part's `className` over its own", async () => {
-    const screen = await render(
+test("allows overriding each part's styles with `className`", async () => {
+    const parts = (className: Record<string, string> = {}) => (
         <CheckboxField
-            className='flex-row'
+            className={className.field}
             data-testid='field'
         >
-            <CheckboxButton className='gap-1'>Newsletter</CheckboxButton>
+            <CheckboxButton className={className.button}>Newsletter</CheckboxButton>
         </CheckboxField>
     )
+    const screen = await render(parts())
+    const field = screen.getByTestId('field')
+    const button = screen.getByText('Newsletter')
+    await expect.element(field).toHaveClass('flex-col')
+    await expect.element(button).toHaveClass('gap-3')
 
-    await expect.element(screen.getByTestId('field')).toHaveClass('flex-row')
-    await expect.element(screen.getByText('Newsletter')).toHaveClass('gap-1')
+    await screen.rerender(parts({ button: 'gap-1', field: 'flex-row' }))
+
+    await expect.element(field).toHaveClass('flex-row')
+    await expect.element(field).not.toHaveClass('flex-col')
+    await expect.element(button).toHaveClass('gap-1')
+    await expect.element(button).not.toHaveClass('gap-3')
 })
 
 test('gives refs to each of its parts', async () => {

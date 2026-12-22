@@ -25,10 +25,15 @@ test.each([undefined, 'not-a-language'])(
     }
 )
 
-test('puts its `className` over its own', async () => {
-    const screen = await render(<CodeInline className='px-2'>npm i</CodeInline>)
+test('allows overriding its styles with `className`', async () => {
+    const screen = await render(<CodeInline>npm i</CodeInline>)
+    const code = screen.getByText('npm i')
+    await expect.element(code).toHaveClass('px-1')
 
-    await expect.element(screen.getByText('npm i')).toHaveClass('px-2')
+    await screen.rerender(<CodeInline className='px-2'>npm i</CodeInline>)
+
+    await expect.element(code).toHaveClass('px-2')
+    await expect.element(code).not.toHaveClass('px-1')
 })
 
 test('gives its ref to its root element', async () => {

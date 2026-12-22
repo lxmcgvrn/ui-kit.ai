@@ -20,10 +20,15 @@ test('describes its field, without joining its name', async () => {
     await expect.element(input).toHaveAccessibleDescription('As on npm')
 })
 
-test('puts its `className` over its own', async () => {
-    const screen = await render(<Description className='text-xs'>As on npm</Description>)
+test('allows overriding its styles with `className`', async () => {
+    const screen = await render(<Description>As on npm</Description>)
+    const description = screen.getByText('As on npm')
+    await expect.element(description).toHaveClass('text-sm')
 
-    await expect.element(screen.getByText('As on npm')).toHaveClass('text-xs')
+    await screen.rerender(<Description className='text-xs'>As on npm</Description>)
+
+    await expect.element(description).toHaveClass('text-xs')
+    await expect.element(description).not.toHaveClass('text-sm')
 })
 
 test('gives its ref to its root element', async () => {

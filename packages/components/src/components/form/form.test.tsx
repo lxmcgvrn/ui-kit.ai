@@ -29,15 +29,20 @@ test('shows its server errors on the fields they name', async () => {
         .toHaveAccessibleDescription('paperkite is already taken')
 })
 
-test('puts its `className` over its own', async () => {
-    const screen = await render(
+test('allows overriding its styles with `className`', async () => {
+    const screen = await render(<Form aria-label='Publish' />)
+    const form = screen.getByRole('form')
+    await expect.element(form).toHaveClass('gap-4')
+
+    await screen.rerender(
         <Form
             aria-label='Publish'
             className='gap-8'
         />
     )
 
-    await expect.element(screen.getByRole('form')).toHaveClass('gap-8')
+    await expect.element(form).toHaveClass('gap-8')
+    await expect.element(form).not.toHaveClass('gap-4')
 })
 
 test('gives its ref to its root element', async () => {

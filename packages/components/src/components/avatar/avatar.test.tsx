@@ -102,15 +102,20 @@ test('shows a loader in place of its picture and initials', async () => {
     await expect.element(screen.getByText('AL')).not.toBeInTheDocument()
 })
 
-test('puts its `className` over its own', async () => {
-    const screen = await render(
+test('allows overriding its styles with `className`', async () => {
+    const screen = await render(<Avatar name='Ada Lovelace' />)
+    const avatar = screen.getByText('AL')
+    await expect.element(avatar).toHaveClass('size-12')
+
+    await screen.rerender(
         <Avatar
             className='size-6'
             name='Ada Lovelace'
         />
     )
 
-    await expect.element(screen.getByText('AL')).toHaveClass('size-6')
+    await expect.element(avatar).toHaveClass('size-6')
+    await expect.element(avatar).not.toHaveClass('size-12')
 })
 
 test.each([{ name: 'Ada Lovelace' }, { src: PICTURE }, { isLoading: true }])(

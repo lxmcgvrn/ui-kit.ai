@@ -180,27 +180,45 @@ test("gives each part's render props to `className` and `children`", async () =>
     await expect.element(screen.getByRole('button', { name: 'Clear' })).toHaveClass('on')
 })
 
-test("puts each part's `className` over its own", async () => {
-    const screen = await render(
+test("allows overriding each part's styles with `className`", async () => {
+    const parts = (className: Record<string, string> = {}) => (
         <TextField
             aria-label='City'
-            className='w-64'
+            className={className.field}
             data-testid='field'
         >
-            <TextFieldClearButton className='transition-none' />
-            <TextFieldCopyButton className='px-2' />
-            <TextFieldVisibilityButton className='px-2' />
+            <TextFieldClearButton className={className.clearButton} />
+            <TextFieldCopyButton className={className.copyButton} />
+            <TextFieldVisibilityButton className={className.visibilityButton} />
         </TextField>
     )
+    const screen = await render(parts())
+    const field = screen.getByTestId('field')
+    const clearButton = screen.getByRole('button', { name: 'Clear' })
+    const copyButton = screen.getByRole('button', { name: 'Copy to clipboard' })
+    const visibilityButton = screen.getByRole('button', { name: 'Hide' })
+    await expect.element(field).toHaveClass('w-full')
+    await expect.element(clearButton).toHaveClass('transition-opacity')
+    await expect.element(copyButton).toHaveClass('px-1')
+    await expect.element(visibilityButton).toHaveClass('px-1')
 
-    await expect.element(screen.getByTestId('field')).toHaveClass('w-64')
-    await expect
-        .element(screen.getByRole('button', { name: 'Clear' }))
-        .toHaveClass('transition-none')
-    await expect
-        .element(screen.getByRole('button', { name: 'Copy to clipboard' }))
-        .toHaveClass('px-2')
-    await expect.element(screen.getByRole('button', { name: 'Hide' })).toHaveClass('px-2')
+    await screen.rerender(
+        parts({
+            clearButton: 'transition-none',
+            copyButton: 'px-2',
+            field: 'w-64',
+            visibilityButton: 'px-2',
+        })
+    )
+
+    await expect.element(field).toHaveClass('w-64')
+    await expect.element(field).not.toHaveClass('w-full')
+    await expect.element(clearButton).toHaveClass('transition-none')
+    await expect.element(clearButton).not.toHaveClass('transition-opacity')
+    await expect.element(copyButton).toHaveClass('px-2')
+    await expect.element(copyButton).not.toHaveClass('px-1')
+    await expect.element(visibilityButton).toHaveClass('px-2')
+    await expect.element(visibilityButton).not.toHaveClass('px-1')
 })
 
 test('gives refs to each of its parts', async () => {

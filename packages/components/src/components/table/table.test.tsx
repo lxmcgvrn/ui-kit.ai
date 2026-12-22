@@ -204,19 +204,19 @@ test("gives each part's render props to `className`", async () => {
     await expect.element(screen.getByRole('rowheader')).toHaveClass('on')
 })
 
-test("puts each part's `className` over its own", async () => {
-    const screen = await render(
+test("allows overriding each part's styles with `className`", async () => {
+    const parts = (className: Record<string, string> = {}) => (
         <ResizableTableContainer
-            className='w-64'
+            className={className.container}
             data-testid='container'
         >
             <Table
                 aria-label='Fruit'
-                className='w-fit'
+                className={className.table}
             >
                 <TableHeader>
                     <Column
-                        className='px-2'
+                        className={className.column}
                         isRowHeader
                     >
                         Name
@@ -224,22 +224,42 @@ test("puts each part's `className` over its own", async () => {
                 </TableHeader>
                 <TableBody>
                     <Row
-                        className='w-fit'
+                        className={className.row}
                         data-testid='row'
                     >
-                        <Cell className='px-2'>Apple</Cell>
+                        <Cell className={className.cell}>Apple</Cell>
                     </Row>
                 </TableBody>
             </Table>
         </ResizableTableContainer>
     )
-
-    await expect.element(screen.getByTestId('container')).toHaveClass('w-64')
-    await expect.element(screen.getByRole('grid')).toHaveClass('w-fit')
+    const screen = await render(parts())
+    const container = screen.getByTestId('container')
+    const table = screen.getByRole('grid')
+    const column = screen.getByRole('columnheader')
+    const row = screen.getByTestId('row')
+    const cell = screen.getByRole('rowheader')
+    await expect.element(container).toHaveClass('w-full')
+    await expect.element(table).toHaveClass('w-full')
     // The element inside the column that takes its `className` has no role.
-    expect(screen.getByRole('columnheader').element().querySelector('.px-2')).toBeInTheDocument()
-    await expect.element(screen.getByTestId('row')).toHaveClass('w-fit')
-    await expect.element(screen.getByRole('rowheader')).toHaveClass('px-2')
+    expect(column.element().querySelector('.px-4')).toBeInTheDocument()
+    await expect.element(row).toHaveClass('w-full')
+    await expect.element(cell).toHaveClass('px-4')
+
+    await screen.rerender(
+        parts({ cell: 'px-2', column: 'px-2', container: 'w-64', row: 'w-fit', table: 'w-fit' })
+    )
+
+    await expect.element(container).toHaveClass('w-64')
+    await expect.element(container).not.toHaveClass('w-full')
+    await expect.element(table).toHaveClass('w-fit')
+    await expect.element(table).not.toHaveClass('w-full')
+    expect(column.element().querySelector('.px-2')).toBeInTheDocument()
+    expect(column.element().querySelector('.px-4')).not.toBeInTheDocument()
+    await expect.element(row).toHaveClass('w-fit')
+    await expect.element(row).not.toHaveClass('w-full')
+    await expect.element(cell).toHaveClass('px-2')
+    await expect.element(cell).not.toHaveClass('px-4')
 })
 
 test('gives refs to each of its parts', async () => {

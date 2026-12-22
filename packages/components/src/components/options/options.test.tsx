@@ -123,13 +123,25 @@ test("gives an option's render props to `className`", async () => {
     await expect.element(screen.getByRole('option')).toHaveClass('on')
 })
 
-test("puts an option's `className` over its own, and adds its `intent`", async () => {
+test("allows overriding an option's styles with `className`, and adds its `intent`", async () => {
+    const pear = { id: 'pear', intent: 'error', textValue: 'Pear' } as const
     const screen = await render(
         <ListBox
             aria-label='Fruit'
-            items={[{ className: 'gap-4', id: 'pear', intent: 'error', textValue: 'Pear' }]}
+            items={[pear]}
+        />
+    )
+    const option = screen.getByRole('option')
+    await expect.element(option).toHaveClass('gap-1.5')
+
+    await screen.rerender(
+        <ListBox
+            aria-label='Fruit'
+            items={[{ ...pear, className: 'gap-4' }]}
         />
     )
 
-    await expect.element(screen.getByRole('option')).toHaveClass('gap-4', 'error')
+    await expect.element(option).toHaveClass('gap-4')
+    await expect.element(option).not.toHaveClass('gap-1.5')
+    await expect.element(option).toHaveClass('error')
 })

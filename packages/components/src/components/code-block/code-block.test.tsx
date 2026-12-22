@@ -33,8 +33,12 @@ test('line numbers are not part of the text', async () => {
     expect(screen.container.querySelector('pre')).toHaveAttribute('data-lines', '1\n2\n3')
 })
 
-test('puts its `className` over its own, and passes on its other props', async () => {
-    const screen = await render(
+test('allows overriding its styles with `className`, and passes on its other props', async () => {
+    const screen = await render(<CodeBlock data-testid='code'>{SOURCE}</CodeBlock>)
+    const code = screen.getByTestId('code')
+    await expect.element(code).toHaveClass('text-sm')
+
+    await screen.rerender(
         <CodeBlock
             className='text-lg'
             data-testid='code'
@@ -43,7 +47,8 @@ test('puts its `className` over its own, and passes on its other props', async (
         </CodeBlock>
     )
 
-    await expect.element(screen.getByTestId('code')).toHaveClass('text-lg')
+    await expect.element(code).toHaveClass('text-lg')
+    await expect.element(code).not.toHaveClass('text-sm')
 })
 
 test('gives its ref to its root element', async () => {

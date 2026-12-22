@@ -4,15 +4,20 @@ import { render } from 'vitest-browser-react'
 
 import { Skeleton } from './skeleton'
 
-test('puts its `className` over its own, and passes on its other props', async () => {
-    const screen = await render(
+test('allows overriding its styles with `className`, and passes on its other props', async () => {
+    const screen = await render(<Skeleton data-testid='skeleton' />)
+    const skeleton = screen.getByTestId('skeleton')
+    await expect.element(skeleton).toHaveClass('h-4')
+
+    await screen.rerender(
         <Skeleton
             className='h-8'
             data-testid='skeleton'
         />
     )
 
-    await expect.element(screen.getByTestId('skeleton')).toHaveClass('h-8')
+    await expect.element(skeleton).toHaveClass('h-8')
+    await expect.element(skeleton).not.toHaveClass('h-4')
 })
 
 test('gives its ref to its root element', async () => {

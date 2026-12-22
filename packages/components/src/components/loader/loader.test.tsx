@@ -15,15 +15,20 @@ test('takes a name for screen readers', async () => {
     await expect.element(screen.getByRole('img', { name: 'Loading' })).toBeInTheDocument()
 })
 
-test('puts its `className` over its own', async () => {
-    const screen = await render(
+test('allows overriding its styles with `className`', async () => {
+    const screen = await render(<Loader data-testid='loader' />)
+    const loader = screen.getByTestId('loader')
+    await expect.element(loader).toHaveClass('animate-spin')
+
+    await screen.rerender(
         <Loader
             className='animate-none'
             data-testid='loader'
         />
     )
 
-    await expect.element(screen.getByTestId('loader')).toHaveClass('animate-none')
+    await expect.element(loader).toHaveClass('animate-none')
+    await expect.element(loader).not.toHaveClass('animate-spin')
 })
 
 test('gives its ref to its root element', async () => {

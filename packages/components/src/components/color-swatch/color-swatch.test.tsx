@@ -28,15 +28,20 @@ test('gives its render props to `className`', async () => {
     await expect.element(screen.getByRole('img')).toHaveClass('#FF0000')
 })
 
-test('puts its `className` over its own', async () => {
-    const screen = await render(
+test('allows overriding its styles with `className`', async () => {
+    const screen = await render(<ColorSwatch color='#f00' />)
+    const swatch = screen.getByRole('img')
+    await expect.element(swatch).toHaveClass('size-8')
+
+    await screen.rerender(
         <ColorSwatch
             className='size-4'
             color='#f00'
         />
     )
 
-    await expect.element(screen.getByRole('img')).toHaveClass('size-4')
+    await expect.element(swatch).toHaveClass('size-4')
+    await expect.element(swatch).not.toHaveClass('size-8')
 })
 
 test('gives its ref to its root element', async () => {

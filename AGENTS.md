@@ -112,17 +112,17 @@ the other components do:
 1. What it does: its role and name, what its props change, and what stops it,
    such as `isDisabled`.
 2. "gives its render props to `className` and `children`"
-3. "puts its `className` over its own"
+3. "allows overriding its styles with `className`"
 4. "gives its ref to its root element"
 5. For a field, "focuses its control when its label is clicked", then its form
    library examples.
 
 Leave out what doesn't apply. For a component with parts, test them together, as
-in "puts each part's `className` over its own".
+in "allows overriding each part's styles with `className`".
 
-- Don't test how it looks, or name the classes it sets itself: a visual test
-  does that. To test its `className`, pass a class that conflicts with one of its
-  own, and check that yours is there. The merge drops whichever comes first.
+- Don't test how it looks: a visual test does that. Name one of its own classes
+  only to test overriding it. Check that it's there, render again with a
+  `className` that conflicts, and check that yours has replaced it.
 - Don't retest React Aria. Check that the component passes a prop on, not every
   way that React Aria handles it.
 - Find elements by role and name. Use a `data-testid` when there's no role, and

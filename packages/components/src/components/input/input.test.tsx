@@ -66,15 +66,20 @@ test('gives its render props to `className`', async () => {
     await expect.element(screen.getByRole('textbox')).toHaveClass('on')
 })
 
-test('puts its `className` over its own', async () => {
-    const screen = await render(
+test('allows overriding its styles with `className`', async () => {
+    const screen = await render(<Input aria-label='City' />)
+    const input = screen.getByRole('textbox')
+    await expect.element(input).toHaveClass('px-3')
+
+    await screen.rerender(
         <Input
             aria-label='City'
             className='px-2'
         />
     )
 
-    await expect.element(screen.getByRole('textbox')).toHaveClass('px-2')
+    await expect.element(input).toHaveClass('px-2')
+    await expect.element(input).not.toHaveClass('px-3')
 })
 
 test('gives its ref to its root element', async () => {

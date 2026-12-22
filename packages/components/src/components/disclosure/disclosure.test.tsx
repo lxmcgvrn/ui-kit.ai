@@ -72,26 +72,38 @@ test("gives each part's render props to `className`", async () => {
     await expect.element(screen.getByTestId('panel')).toHaveClass('on')
 })
 
-test("puts each part's `className` over its own", async () => {
-    const screen = await render(
+test("allows overriding each part's styles with `className`", async () => {
+    const parts = (className: Record<string, string> = {}) => (
         <Disclosure
-            className='gap-4'
+            className={className.disclosure}
             data-testid='disclosure'
             defaultExpanded
         >
-            <DisclosureButton className='w-fit'>Details</DisclosureButton>
+            <DisclosureButton className={className.button}>Details</DisclosureButton>
             <DisclosurePanel
-                className='text-lg'
+                className={className.panel}
                 data-testid='panel'
             >
                 Fixes the build.
             </DisclosurePanel>
         </Disclosure>
     )
+    const screen = await render(parts())
+    const disclosure = screen.getByTestId('disclosure')
+    const button = screen.getByRole('button')
+    const panel = screen.getByTestId('panel')
+    await expect.element(disclosure).toHaveClass('gap-2')
+    await expect.element(button).toHaveClass('w-full')
+    await expect.element(panel).toHaveClass('text-sm')
 
-    await expect.element(screen.getByTestId('disclosure')).toHaveClass('gap-4')
-    await expect.element(screen.getByRole('button')).toHaveClass('w-fit')
-    await expect.element(screen.getByTestId('panel')).toHaveClass('text-lg')
+    await screen.rerender(parts({ button: 'w-fit', disclosure: 'gap-4', panel: 'text-lg' }))
+
+    await expect.element(disclosure).toHaveClass('gap-4')
+    await expect.element(disclosure).not.toHaveClass('gap-2')
+    await expect.element(button).toHaveClass('w-fit')
+    await expect.element(button).not.toHaveClass('w-full')
+    await expect.element(panel).toHaveClass('text-lg')
+    await expect.element(panel).not.toHaveClass('text-sm')
 })
 
 test('gives refs to each of its parts', async () => {

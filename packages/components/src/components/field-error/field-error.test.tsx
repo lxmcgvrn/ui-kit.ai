@@ -57,8 +57,19 @@ test('gives its render props to `className` and `children`', async () => {
     await expect.element(screen.getByText('Too short and Taken')).toHaveClass('on')
 })
 
-test('puts its `className` over its own', async () => {
+test('allows overriding its styles with `className`', async () => {
     const screen = await render(
+        <TextField
+            aria-label='Name'
+            isInvalid
+        >
+            <FieldError>Enter a name</FieldError>
+        </TextField>
+    )
+    const error = screen.getByText('Enter a name')
+    await expect.element(error).toHaveClass('mt-1')
+
+    await screen.rerender(
         <TextField
             aria-label='Name'
             isInvalid
@@ -67,7 +78,8 @@ test('puts its `className` over its own', async () => {
         </TextField>
     )
 
-    await expect.element(screen.getByText('Enter a name')).toHaveClass('mt-2')
+    await expect.element(error).toHaveClass('mt-2')
+    await expect.element(error).not.toHaveClass('mt-1')
 })
 
 test('gives its ref to its root element', async () => {

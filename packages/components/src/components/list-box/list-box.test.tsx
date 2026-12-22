@@ -83,8 +83,17 @@ test('gives its render props to `className`', async () => {
     await expect.element(screen.getByRole('listbox')).toHaveClass('on')
 })
 
-test('puts its `className` over its own', async () => {
+test('allows overriding its styles with `className`', async () => {
     const screen = await render(
+        <ListBox
+            aria-label='License'
+            items={items}
+        />
+    )
+    const listBox = screen.getByRole('listbox')
+    await expect.element(listBox).toHaveClass('outline-0')
+
+    await screen.rerender(
         <ListBox
             aria-label='License'
             className='outline-1'
@@ -92,7 +101,8 @@ test('puts its `className` over its own', async () => {
         />
     )
 
-    await expect.element(screen.getByRole('listbox')).toHaveClass('outline-1')
+    await expect.element(listBox).toHaveClass('outline-1')
+    await expect.element(listBox).not.toHaveClass('outline-0')
 })
 
 test('gives its ref to its root element', async () => {

@@ -4,8 +4,12 @@ import { render } from 'vitest-browser-react'
 
 import { Kbd } from './kbd'
 
-test('puts its `className` over its own, and passes on its other props', async () => {
-    const screen = await render(
+test('allows overriding its styles with `className`, and passes on its other props', async () => {
+    const screen = await render(<Kbd title='Search'>⌘ K</Kbd>)
+    const kbd = screen.getByTitle('Search')
+    await expect.element(kbd).toHaveClass('px-1')
+
+    await screen.rerender(
         <Kbd
             className='px-2'
             title='Search'
@@ -13,10 +17,10 @@ test('puts its `className` over its own, and passes on its other props', async (
             ⌘ K
         </Kbd>
     )
-    const kbd = screen.getByTitle('Search')
 
-    await expect.element(kbd).toHaveTextContent('⌘ K')
     await expect.element(kbd).toHaveClass('px-2')
+    await expect.element(kbd).not.toHaveClass('px-1')
+    await expect.element(kbd).toHaveTextContent('⌘ K')
 })
 
 test('gives its ref to its root element', async () => {

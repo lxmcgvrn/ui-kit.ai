@@ -219,31 +219,57 @@ test("gives each part's render props to `className` and `children`", async () =>
     await expect.element(screen.getByRole('button', { name: /Open/ })).toHaveClass('on')
 })
 
-test("puts each part's `className` over its own", async () => {
-    const screen = await render(
+test("allows overriding each part's styles with `className`", async () => {
+    const parts = (className: Record<string, string> = {}) => (
         <ComboBox
             aria-label='Fruit'
-            className='w-64'
+            className={className.comboBox}
             data-testid='combo-box'
             defaultValue='apple'
             items={items}
         >
-            <ComboBoxFieldGroup className='items-end'>
-                <ComboBoxInput className='px-2' />
-                <ComboBoxClearButton className='opacity-50' />
+            <ComboBoxFieldGroup className={className.group}>
+                <ComboBoxInput className={className.input} />
+                <ComboBoxClearButton className={className.clearButton} />
                 <ComboBoxButton
                     aria-label='Open'
-                    className='px-2'
+                    className={className.button}
                 />
             </ComboBoxFieldGroup>
         </ComboBox>
     )
+    const screen = await render(parts())
+    const comboBox = screen.getByTestId('combo-box')
+    const group = screen.getByRole('group')
+    const input = screen.getByRole('combobox')
+    const clearButton = screen.getByRole('button', { name: 'Clear' })
+    const button = screen.getByRole('button', { name: 'Open' })
+    await expect.element(comboBox).toHaveClass('w-full')
+    await expect.element(group).toHaveClass('items-center')
+    await expect.element(input).toHaveClass('px-3')
+    await expect.element(clearButton).toHaveClass('transition-opacity')
+    await expect.element(button).toHaveClass('px-1')
 
-    await expect.element(screen.getByTestId('combo-box')).toHaveClass('w-64')
-    await expect.element(screen.getByRole('group')).toHaveClass('items-end')
-    await expect.element(screen.getByRole('combobox')).toHaveClass('px-2')
-    await expect.element(screen.getByRole('button', { name: 'Clear' })).toHaveClass('opacity-50')
-    await expect.element(screen.getByRole('button', { name: 'Open' })).toHaveClass('px-2')
+    await screen.rerender(
+        parts({
+            button: 'px-2',
+            clearButton: 'transition-none',
+            comboBox: 'w-64',
+            group: 'items-end',
+            input: 'px-2',
+        })
+    )
+
+    await expect.element(comboBox).toHaveClass('w-64')
+    await expect.element(comboBox).not.toHaveClass('w-full')
+    await expect.element(group).toHaveClass('items-end')
+    await expect.element(group).not.toHaveClass('items-center')
+    await expect.element(input).toHaveClass('px-2')
+    await expect.element(input).not.toHaveClass('px-3')
+    await expect.element(clearButton).toHaveClass('transition-none')
+    await expect.element(clearButton).not.toHaveClass('transition-opacity')
+    await expect.element(button).toHaveClass('px-2')
+    await expect.element(button).not.toHaveClass('px-1')
 })
 
 test('gives refs to each of its parts', async () => {

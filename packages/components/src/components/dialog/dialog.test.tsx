@@ -120,32 +120,29 @@ test("gives its modal's and its close button's render props to `className`", asy
     await expect.element(screen.getByRole('button', { name: 'Close' })).toHaveClass('on')
 })
 
-test("puts each part's `className` over its own", async () => {
-    const screen = await render(
+test("allows overriding each part's styles with `className`", async () => {
+    const parts = (className: Record<string, string> = {}) => (
         <DialogModal
-            className='items-end'
+            className={className.modal}
             data-testid='modal'
             isOpen
         >
-            <Dialog
-                className='outline-1'
-                data-testid='dialog'
-            >
+            <Dialog className={className.dialog}>
                 <DialogHeader
-                    className='p-6'
+                    className={className.header}
                     data-testid='header'
                 >
-                    <DialogTitle className='text-xl'>Publish</DialogTitle>
-                    <DialogCloseButton className='px-8' />
+                    <DialogTitle className={className.title}>Publish</DialogTitle>
+                    <DialogCloseButton className={className.closeButton} />
                 </DialogHeader>
                 <DialogContent
-                    className='p-6'
+                    className={className.content}
                     data-testid='content'
                 >
                     Publish 1.0.0?
                 </DialogContent>
                 <DialogFooter
-                    className='p-6'
+                    className={className.footer}
                     data-testid='footer'
                 >
                     You can undo this.
@@ -153,13 +150,48 @@ test("puts each part's `className` over its own", async () => {
             </Dialog>
         </DialogModal>
     )
+    const screen = await render(parts())
+    const modal = screen.getByTestId('modal')
+    const dialog = screen.getByRole('dialog')
+    const header = screen.getByTestId('header')
+    const title = screen.getByRole('heading')
+    const closeButton = screen.getByRole('button', { name: 'Close' })
+    const content = screen.getByTestId('content')
+    const footer = screen.getByTestId('footer')
+    await expect.element(modal).toHaveClass('items-center')
+    await expect.element(dialog).toHaveClass('outline-0')
+    await expect.element(header).toHaveClass('p-4')
+    await expect.element(title).toHaveClass('text-base')
+    await expect.element(closeButton).toHaveClass('px-2')
+    await expect.element(content).toHaveClass('p-4')
+    await expect.element(footer).toHaveClass('p-4')
 
-    await expect.element(screen.getByTestId('modal')).toHaveClass('items-end')
-    await expect.element(screen.getByTestId('dialog')).toHaveClass('outline-1')
-    await expect.element(screen.getByRole('heading')).toHaveClass('text-xl')
-    await expect.element(screen.getByRole('button', { name: 'Close' })).toHaveClass('px-8')
-    for (const part of ['header', 'content', 'footer'])
-        await expect.element(screen.getByTestId(part)).toHaveClass('p-6')
+    await screen.rerender(
+        parts({
+            closeButton: 'px-8',
+            content: 'p-6',
+            dialog: 'outline-1',
+            footer: 'p-6',
+            header: 'p-6',
+            modal: 'items-end',
+            title: 'text-xl',
+        })
+    )
+
+    await expect.element(modal).toHaveClass('items-end')
+    await expect.element(modal).not.toHaveClass('items-center')
+    await expect.element(dialog).toHaveClass('outline-1')
+    await expect.element(dialog).not.toHaveClass('outline-0')
+    await expect.element(header).toHaveClass('p-6')
+    await expect.element(header).not.toHaveClass('p-4')
+    await expect.element(title).toHaveClass('text-xl')
+    await expect.element(title).not.toHaveClass('text-base')
+    await expect.element(closeButton).toHaveClass('px-8')
+    await expect.element(closeButton).not.toHaveClass('px-2')
+    await expect.element(content).toHaveClass('p-6')
+    await expect.element(content).not.toHaveClass('p-4')
+    await expect.element(footer).toHaveClass('p-6')
+    await expect.element(footer).not.toHaveClass('p-4')
 })
 
 test('gives refs to each of its parts', async () => {

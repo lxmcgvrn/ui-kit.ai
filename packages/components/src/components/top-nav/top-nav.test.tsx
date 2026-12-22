@@ -15,10 +15,15 @@ test('is a navigation landmark, and passes on its other props', async () => {
     await expect.element(nav.getByRole('link', { name: 'Docs' })).toBeVisible()
 })
 
-test('puts its `className` over its own', async () => {
-    const screen = await render(<TopNav className='static h-16' />)
+test('allows overriding its styles with `className`', async () => {
+    const screen = await render(<TopNav />)
+    const nav = screen.getByRole('navigation')
+    await expect.element(nav).toHaveClass('px-6')
 
-    await expect.element(screen.getByRole('navigation')).toHaveClass('static', 'h-16')
+    await screen.rerender(<TopNav className='px-2' />)
+
+    await expect.element(nav).toHaveClass('px-2')
+    await expect.element(nav).not.toHaveClass('px-6')
 })
 
 test('gives its ref to its root element', async () => {

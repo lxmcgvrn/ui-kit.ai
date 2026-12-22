@@ -56,16 +56,20 @@ test("gives a `CardLink`'s render props to `className` and `children`", async ()
 })
 
 test.each([
-    { className: 'rounded-none', name: 'Card', Part: Card },
-    { className: 'px-8', name: 'CardHeader', Part: CardHeader },
-    { className: 'text-xl', name: 'CardTitle', Part: CardTitle },
-    { className: 'px-8', name: 'CardBody', Part: CardBody },
-    { className: 'px-8', name: 'CardFooter', Part: CardFooter },
-    { className: 'rounded-none', name: 'CardLink', Part: CardLink },
+    { className: 'rounded-none', name: 'Card', own: 'rounded-lg', Part: Card },
+    { className: 'px-8', name: 'CardHeader', own: 'px-4', Part: CardHeader },
+    { className: 'text-xl', name: 'CardTitle', own: 'text-base', Part: CardTitle },
+    { className: 'px-8', name: 'CardBody', own: 'px-4', Part: CardBody },
+    { className: 'px-8', name: 'CardFooter', own: 'px-4', Part: CardFooter },
+    { className: 'rounded-none', name: 'CardLink', own: 'rounded-lg', Part: CardLink },
 ])(
-    "puts a $name's `className` over its own, and passes on its other props",
-    async ({ className, Part }) => {
-        const screen = await render(
+    "allows overriding a $name's styles with `className`, and passes on its other props",
+    async ({ className, own, Part }) => {
+        const screen = await render(<Part data-testid='part'>Release</Part>)
+        const part = screen.getByTestId('part')
+        await expect.element(part).toHaveClass(own)
+
+        await screen.rerender(
             <Part
                 className={className}
                 data-testid='part'
@@ -74,7 +78,8 @@ test.each([
             </Part>
         )
 
-        await expect.element(screen.getByTestId('part')).toHaveClass(className)
+        await expect.element(part).toHaveClass(className)
+        await expect.element(part).not.toHaveClass(own)
     }
 )
 

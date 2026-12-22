@@ -65,8 +65,18 @@ test('hides its icon from screen readers', async () => {
     await expect.element(screen.getByTestId('icon')).toHaveAttribute('aria-hidden', 'true')
 })
 
-test('puts its `className` over its own, and adds its `intent`', async () => {
+test('allows overriding its styles with `className`, and adds its `intent`', async () => {
     const screen = await render(
+        <Alert
+            data-testid='alert'
+            intent='success'
+            text='Saved'
+        />
+    )
+    const alert = screen.getByTestId('alert')
+    await expect.element(alert).toHaveClass('w-full')
+
+    await screen.rerender(
         <Alert
             className='w-64'
             data-testid='alert'
@@ -75,7 +85,9 @@ test('puts its `className` over its own, and adds its `intent`', async () => {
         />
     )
 
-    await expect.element(screen.getByTestId('alert')).toHaveClass('w-64', 'success')
+    await expect.element(alert).toHaveClass('w-64')
+    await expect.element(alert).not.toHaveClass('w-full')
+    await expect.element(alert).toHaveClass('success')
 })
 
 test('gives its ref to its root element', async () => {

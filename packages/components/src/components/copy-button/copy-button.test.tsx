@@ -82,15 +82,20 @@ test('shows only "Copied" after a copy, then closes it', async () => {
     await expect.element(tooltip, { timeout: 3000 }).not.toBeInTheDocument()
 })
 
-test('puts its `className` over its own', async () => {
-    const screen = await render(
+test('allows overriding its styles with `className`', async () => {
+    const screen = await render(<CopyButton value='npm i' />)
+    const button = screen.getByRole('button')
+    await expect.element(button).toHaveClass('px-2')
+
+    await screen.rerender(
         <CopyButton
             className='px-8'
             value='npm i'
         />
     )
 
-    await expect.element(screen.getByRole('button')).toHaveClass('px-8')
+    await expect.element(button).toHaveClass('px-8')
+    await expect.element(button).not.toHaveClass('px-2')
 })
 
 test('gives its ref to its root element', async () => {

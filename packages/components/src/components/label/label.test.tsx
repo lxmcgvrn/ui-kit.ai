@@ -23,10 +23,15 @@ test('renders its `elementType`', async () => {
     expect(screen.getByText('Name').element().tagName).toBe('SPAN')
 })
 
-test('puts its `className` over its own', async () => {
-    const screen = await render(<Label className='text-xs'>Name</Label>)
+test('allows overriding its styles with `className`', async () => {
+    const screen = await render(<Label>Name</Label>)
+    const label = screen.getByText('Name')
+    await expect.element(label).toHaveClass('text-sm')
 
-    await expect.element(screen.getByText('Name')).toHaveClass('text-xs')
+    await screen.rerender(<Label className='text-xs'>Name</Label>)
+
+    await expect.element(label).toHaveClass('text-xs')
+    await expect.element(label).not.toHaveClass('text-sm')
 })
 
 test('gives its ref to its root element', async () => {
