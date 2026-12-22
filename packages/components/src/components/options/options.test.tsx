@@ -82,8 +82,8 @@ test.each([true, false])(
         const checkmark = (name: string) =>
             screen.getByRole('option', { name }).getByRole('img', { includeHidden: true })
 
-        expect(checkmark('Pear').elements()).toHaveLength(showCheckmarkOnSelected ? 1 : 0)
-        expect(checkmark('Apple').elements()).toHaveLength(0)
+        await expect.element(checkmark('Pear')).toHaveLength(showCheckmarkOnSelected ? 1 : 0)
+        await expect.element(checkmark('Apple')).toHaveLength(0)
     }
 )
 

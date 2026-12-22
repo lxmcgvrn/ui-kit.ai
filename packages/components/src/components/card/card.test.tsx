@@ -91,13 +91,27 @@ test('gives refs to each of its parts', async () => {
     const footer = createRef<HTMLElement>()
     const link = createRef<HTMLAnchorElement>()
 
-    await render(
-        <Card ref={card}>
-            <CardHeader ref={header}>
+    const screen = await render(
+        <Card
+            data-testid='card'
+            ref={card}
+        >
+            <CardHeader
+                data-testid='header'
+                ref={header}
+            >
                 <CardTitle ref={title}>Release</CardTitle>
             </CardHeader>
-            <CardBody ref={body}>Fixes the build.</CardBody>
-            <CardFooter ref={footer}>
+            <CardBody
+                data-testid='body'
+                ref={body}
+            >
+                Fixes the build.
+            </CardBody>
+            <CardFooter
+                data-testid='footer'
+                ref={footer}
+            >
                 <CardLink
                     href='/release'
                     ref={link}
@@ -108,10 +122,10 @@ test('gives refs to each of its parts', async () => {
         </Card>
     )
 
-    expect(card.current?.tagName).toBe('SECTION')
-    expect(header.current?.tagName).toBe('HEADER')
-    expect(title.current?.tagName).toBe('H3')
-    expect(body.current?.tagName).toBe('DIV')
-    expect(footer.current?.tagName).toBe('FOOTER')
-    expect(link.current?.tagName).toBe('A')
+    expect(card.current).toBe(screen.getByTestId('card').element())
+    expect(header.current).toBe(screen.getByTestId('header').element())
+    expect(title.current).toBe(screen.getByRole('heading').element())
+    expect(body.current).toBe(screen.getByTestId('body').element())
+    expect(footer.current).toBe(screen.getByTestId('footer').element())
+    expect(link.current).toBe(screen.getByRole('link').element())
 })

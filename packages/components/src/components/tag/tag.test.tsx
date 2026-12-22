@@ -123,9 +123,14 @@ test('gives refs to each kind of tag', async () => {
     const button = createRef<HTMLButtonElement>()
     const link = createRef<HTMLAnchorElement>()
 
-    await render(
+    const screen = await render(
         <>
-            <Tag ref={tag}>Beta</Tag>
+            <Tag
+                data-testid='tag'
+                ref={tag}
+            >
+                Beta
+            </Tag>
             <TagButton ref={button}>Beta</TagButton>
             <TagLink
                 href='/beta'
@@ -136,7 +141,7 @@ test('gives refs to each kind of tag', async () => {
         </>
     )
 
-    expect(tag.current?.tagName).toBe('DIV')
-    expect(button.current?.tagName).toBe('BUTTON')
-    expect(link.current?.tagName).toBe('A')
+    expect(tag.current).toBe(screen.getByTestId('tag').element())
+    expect(button.current).toBe(screen.getByRole('button').element())
+    expect(link.current).toBe(screen.getByRole('link').element())
 })

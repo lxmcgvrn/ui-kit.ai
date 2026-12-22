@@ -160,8 +160,11 @@ test('gives refs to each of its parts', async () => {
     const tab = createRef<HTMLDivElement>()
     const panel = createRef<HTMLDivElement>()
 
-    await render(
-        <Tabs ref={tabs}>
+    const screen = await render(
+        <Tabs
+            data-testid='tabs'
+            ref={tabs}
+        >
             <TabList
                 aria-label='Package'
                 ref={list}
@@ -182,8 +185,8 @@ test('gives refs to each of its parts', async () => {
         </Tabs>
     )
 
-    expect(tabs.current?.tagName).toBe('DIV')
-    expect(list.current?.tagName).toBe('DIV')
-    expect(tab.current?.tagName).toBe('DIV')
-    expect(panel.current?.tagName).toBe('DIV')
+    expect(tabs.current).toBe(screen.getByTestId('tabs').element())
+    expect(list.current).toBe(screen.getByRole('tablist').element())
+    expect(tab.current).toBe(screen.getByRole('tab').element())
+    expect(panel.current).toBe(screen.getByRole('tabpanel').element())
 })

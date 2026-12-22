@@ -1,5 +1,5 @@
 import { createRef } from 'react'
-import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 
@@ -78,14 +78,14 @@ test('allows overriding its styles with `className`', async () => {
 test('gives its ref to its root element', async () => {
     const ref = createRef<HTMLTextAreaElement>()
 
-    await render(
+    const screen = await render(
         <TextArea
             aria-label='Notes'
             ref={ref}
         />
     )
 
-    expect(ref.current?.tagName).toBe('TEXTAREA')
+    expect(ref.current).toBe(screen.getByRole('textbox').element())
 })
 
 test('focuses its control when its label is clicked', async () => {
@@ -96,7 +96,7 @@ test('focuses its control when its label is clicked', async () => {
         </TextField>
     )
 
-    await screen.getByText('Name', { exact: true }).click()
+    await screen.getByText('Name').click()
 
     await expect.element(screen.getByRole('textbox', { name: 'Name' })).toHaveFocus()
 })
@@ -108,19 +108,8 @@ describe.each([
     { Example: TextAreaWithFormisch, library: 'Formisch' },
     { Example: TextAreaWithFormik, library: 'Formik' },
 ])('with $library', ({ Example }) => {
-    beforeEach(() => {
-        vi.spyOn(console, 'error')
-        vi.spyOn(console, 'warn')
-    })
-
-    afterEach(() => {
-        expect(console.error).not.toHaveBeenCalled()
-        expect(console.warn).not.toHaveBeenCalled()
-    })
-
     test("marks it required, and shows no error before it's submitted", async () => {
-        const onSubmit = vi.fn()
-        const screen = await render(<Example onSubmit={onSubmit} />)
+        const screen = await render(<Example />)
         const control = screen.getByRole('textbox', { name: 'Release notes' })
 
         await control.fill('Fixes the build.')
@@ -147,8 +136,7 @@ describe.each([
     })
 
     test('focuses it again when another submit fails', async () => {
-        const onSubmit = vi.fn()
-        const screen = await render(<Example onSubmit={onSubmit} />)
+        const screen = await render(<Example />)
         const control = screen.getByRole('textbox', { name: 'Release notes' })
         await screen.getByRole('button', { name: 'Release' }).click()
         await expect.element(control).toHaveFocus()
@@ -159,8 +147,7 @@ describe.each([
     })
 
     test("clears its error as soon as it's fixed, and shows it again once it's broken", async () => {
-        const onSubmit = vi.fn()
-        const screen = await render(<Example onSubmit={onSubmit} />)
+        const screen = await render(<Example />)
         const control = screen.getByRole('textbox', { name: 'Release notes' })
         await screen.getByRole('button', { name: 'Release' }).click()
         await expect.element(screen.getByText('Write the release notes')).toBeVisible()

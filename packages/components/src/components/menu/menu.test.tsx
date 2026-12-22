@@ -96,7 +96,7 @@ test('gives refs to each of its parts', async () => {
     const section = createRef<HTMLDivElement>()
     const menu = createRef<HTMLDivElement>()
 
-    await render(
+    const screen = await render(
         <MenuTrigger defaultOpen>
             <Button>Actions</Button>
             <Popover>
@@ -109,6 +109,6 @@ test('gives refs to each of its parts', async () => {
         </MenuTrigger>
     )
 
-    expect(section.current?.tagName).toBe('DIV')
-    expect(menu.current?.tagName).toBe('DIV')
+    expect(section.current).toBe(screen.getByText('Paperkite').element())
+    expect(menu.current).toBe(screen.getByRole('menu').element())
 })

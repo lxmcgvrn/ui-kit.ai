@@ -130,7 +130,7 @@ test('gives refs to each of its parts', async () => {
     const docs = createRef<HTMLLIElement>()
     const current = createRef<HTMLLIElement>()
 
-    await render(
+    const screen = await render(
         <Breadcrumbs ref={breadcrumbs}>
             <Breadcrumb
                 href='/docs'
@@ -142,7 +142,7 @@ test('gives refs to each of its parts', async () => {
         </Breadcrumbs>
     )
 
-    expect(breadcrumbs.current?.tagName).toBe('OL')
-    expect(docs.current?.tagName).toBe('LI')
-    expect(current.current?.tagName).toBe('LI')
+    expect(breadcrumbs.current).toBe(screen.getByRole('list').element())
+    expect(docs.current).toBe(screen.getByRole('listitem').nth(0).element())
+    expect(current.current).toBe(screen.getByRole('listitem').nth(1).element())
 })

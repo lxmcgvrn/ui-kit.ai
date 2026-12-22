@@ -18,7 +18,7 @@ test.each([
 ])('shows $initials when its `name` is $name', async ({ initials, name }) => {
     const screen = await render(<Avatar name={name} />)
 
-    await expect.element(screen.getByText(initials, { exact: true })).toBeVisible()
+    await expect.element(screen.getByText(initials)).toBeVisible()
 })
 
 test('shows its picture in place of its initials, named after the person', async () => {
@@ -62,14 +62,12 @@ test('shows its initials when its picture fails before it hydrates', async () =>
         />
     )
     const container = document.body.appendChild(document.createElement('div'))
+    onTestFinished(() => container.remove())
     container.innerHTML = renderToString(avatar)
     await expect.element(page.getByRole('img')).toHaveProperty('complete', true)
 
     const root = hydrateRoot(container, avatar)
-    onTestFinished(() => {
-        root.unmount()
-        container.remove()
-    })
+    onTestFinished(() => root.unmount())
 
     await expect.element(page.getByText('AL')).toBeVisible()
 })
@@ -123,13 +121,13 @@ test.each([{ name: 'Ada Lovelace' }, { src: PICTURE }, { isLoading: true }])(
     async (props) => {
         const ref = createRef<HTMLDivElement>()
 
-        await render(
+        const screen = await render(
             <Avatar
                 {...props}
                 ref={ref}
             />
         )
 
-        expect(ref.current?.tagName).toBe('DIV')
+        expect(ref.current).toBe(screen.container.firstElementChild)
     }
 )

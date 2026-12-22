@@ -37,7 +37,7 @@ test('allows overriding its styles with `className`', async () => {
 test('gives its ref to its root element', async () => {
     const ref = createRef<HTMLLabelElement>()
 
-    await render(<Label ref={ref}>Name</Label>)
+    const screen = await render(<Label ref={ref}>Name</Label>)
 
-    expect(ref.current?.tagName).toBe('LABEL')
+    expect(ref.current).toBe(screen.getByText('Name').element())
 })

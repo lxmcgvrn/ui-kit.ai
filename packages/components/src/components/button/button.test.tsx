@@ -120,9 +120,7 @@ describe('Button', () => {
     test('tells children that are a function when it is pending', async () => {
         const children = ({ isPending }: { isPending: boolean }) => (isPending ? 'Saving' : 'Save')
         const screen = await render(<Button>{children}</Button>)
-        await expect
-            .element(screen.getByRole('button', { exact: true, name: 'Save' }))
-            .toBeVisible()
+        await expect.element(screen.getByRole('button', { name: 'Save' })).toBeVisible()
 
         await screen.rerender(<Button isPending>{children}</Button>)
 
@@ -149,9 +147,9 @@ describe('Button', () => {
 
     test('gives its ref to its root element', async () => {
         const ref = createRef<HTMLButtonElement>()
-        await render(<Button ref={ref}>Save</Button>)
+        const screen = await render(<Button ref={ref}>Save</Button>)
 
-        expect(ref.current?.tagName).toBe('BUTTON')
+        expect(ref.current).toBe(screen.getByRole('button').element())
     })
 })
 
@@ -166,7 +164,7 @@ describe('LinkButton', () => {
 
     test('gives its ref to its root element', async () => {
         const ref = createRef<HTMLAnchorElement>()
-        await render(
+        const screen = await render(
             <LinkButton
                 href='/docs'
                 ref={ref}
@@ -175,6 +173,6 @@ describe('LinkButton', () => {
             </LinkButton>
         )
 
-        expect(ref.current?.tagName).toBe('A')
+        expect(ref.current).toBe(screen.getByRole('link').element())
     })
 })

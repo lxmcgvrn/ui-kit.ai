@@ -38,7 +38,7 @@ test('allows overriding its styles with `className`, and passes on its other pro
 test('gives its ref to its root element', async () => {
     const ref = createRef<HTMLHeadingElement>()
 
-    await render(
+    const screen = await render(
         <Heading
             level={2}
             ref={ref}
@@ -47,5 +47,5 @@ test('gives its ref to its root element', async () => {
         </Heading>
     )
 
-    expect(ref.current?.tagName).toBe('H2')
+    expect(ref.current).toBe(screen.getByRole('heading').element())
 })

@@ -7,13 +7,10 @@ import { CodeBlock } from './code-block'
 const SOURCE = 'const a = 1\n\n// The end\n'
 
 test('highlights code once its language loads, and keeps the text as written', async () => {
-    const example = <CodeBlock language='ts'>{SOURCE}</CodeBlock>
-    const screen = await render(example)
-
+    const screen = await render(<CodeBlock language='ts'>{SOURCE}</CodeBlock>)
     expect(screen.container.textContent).toBe(SOURCE.trimEnd())
-    await vi.dynamicImportSettled()
-    await screen.rerender(example)
-    expect(screen.container.querySelectorAll('span').length).toBeGreaterThan(1)
+
+    await expect.poll(() => screen.container.querySelectorAll('span').length).toBeGreaterThan(1)
     expect(screen.container.textContent).toBe(SOURCE.trimEnd())
 })
 
@@ -26,7 +23,7 @@ test.each([undefined, 'not-a-language'])(
         await vi.dynamicImportSettled()
         await screen.rerender(example)
 
-        expect(screen.container.querySelector('code')?.innerHTML).toBe(SOURCE.trimEnd())
+        expect(screen.getByRole('code').element().innerHTML).toBe(SOURCE.trimEnd())
     }
 )
 
@@ -58,7 +55,14 @@ test('allows overriding its styles with `className`, and passes on its other pro
 test('gives its ref to its root element', async () => {
     const ref = createRef<HTMLPreElement>()
 
-    await render(<CodeBlock ref={ref}>{SOURCE}</CodeBlock>)
+    const screen = await render(
+        <CodeBlock
+            data-testid='code'
+            ref={ref}
+        >
+            {SOURCE}
+        </CodeBlock>
+    )
 
-    expect(ref.current?.tagName).toBe('PRE')
+    expect(ref.current).toBe(screen.getByTestId('code').element())
 })

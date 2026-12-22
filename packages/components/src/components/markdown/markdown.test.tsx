@@ -49,10 +49,12 @@ test.each([1, 2, 3, 4, 5, 6])('renders a level %i heading', async (level) => {
 })
 
 test('shows code within text, and images with their alternative text', async () => {
-    const screen = await render(<Markdown>{'Run `npm i`\n\n![Logo](data:,)'}</Markdown>)
+    const screen = await render(<Markdown>{'Run `npm i`\n\n![Logo](/logo.svg)'}</Markdown>)
 
-    expect(screen.getByText('npm i').element().tagName).toBe('CODE')
-    await expect.element(screen.getByRole('img', { name: 'Logo' })).toBeInTheDocument()
+    await expect.element(screen.getByRole('code')).toHaveTextContent('npm i')
+    await expect
+        .element(screen.getByRole('img', { name: 'Logo' }))
+        .toHaveAttribute('src', '/logo.svg')
 })
 
 test('copies the code of a code block', async () => {
@@ -73,7 +75,7 @@ test('adds its `className`', async () => {
 test('gives its ref to its root element', async () => {
     const ref = createRef<HTMLDivElement>()
 
-    await render(<Markdown ref={ref}>{FENCE}</Markdown>)
+    const screen = await render(<Markdown ref={ref}>{FENCE}</Markdown>)
 
-    expect(ref.current?.tagName).toBe('DIV')
+    expect(ref.current).toBe(screen.container.firstElementChild)
 })

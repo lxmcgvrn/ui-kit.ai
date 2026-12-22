@@ -85,7 +85,7 @@ test('allows overriding its styles with `className`', async () => {
 test('gives its ref to its root element', async () => {
     const ref = createRef<HTMLSpanElement>()
 
-    await render(
+    const screen = await render(
         <TextField
             aria-label='Name'
             isInvalid
@@ -94,5 +94,5 @@ test('gives its ref to its root element', async () => {
         </TextField>
     )
 
-    expect(ref.current?.tagName).toBe('SPAN')
+    expect(ref.current).toBe(screen.getByText('Enter a name').element())
 })

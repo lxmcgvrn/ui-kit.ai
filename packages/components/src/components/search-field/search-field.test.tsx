@@ -36,7 +36,8 @@ test('reports what is typed, and submits it with Enter', async () => {
     const onSubmit = vi.fn()
     const screen = await render(field({ onChange, onSubmit }))
 
-    await userEvent.type(screen.getByRole('searchbox'), 'kite{Enter}')
+    await screen.getByRole('searchbox').fill('kite')
+    await userEvent.keyboard('{Enter}')
 
     expect(onChange).toHaveBeenLastCalledWith('kite')
     expect(onSubmit).toHaveBeenCalledExactlyOnceWith('kite')
@@ -67,9 +68,7 @@ test.each([{ isDisabled: true }, { isReadOnly: true }])(
     async (props) => {
         const screen = await render(field({ ...props, defaultValue: 'kite' }))
 
-        await screen.getByRole('button').click({ force: true })
-
-        await expect.element(screen.getByRole('searchbox')).toHaveValue('kite')
+        await expect.element(screen.getByRole('button', { name: 'Clear search' })).toBeDisabled()
     }
 )
 
@@ -125,9 +124,10 @@ test('gives refs to each of its parts', async () => {
     const field = createRef<HTMLDivElement>()
     const clearButton = createRef<HTMLButtonElement>()
 
-    await render(
+    const screen = await render(
         <SearchField
             aria-label='Search'
+            data-testid='field'
             ref={field}
         >
             <FieldGroup>
@@ -137,14 +137,14 @@ test('gives refs to each of its parts', async () => {
         </SearchField>
     )
 
-    expect(field.current?.tagName).toBe('DIV')
-    expect(clearButton.current?.tagName).toBe('BUTTON')
+    expect(field.current).toBe(screen.getByTestId('field').element())
+    expect(clearButton.current).toBe(screen.getByRole('button').element())
 })
 
 test('focuses its control when its label is clicked', async () => {
     const screen = await render(field())
 
-    await screen.getByText('Search', { exact: true }).click()
+    await screen.getByText('Search').click()
 
     await expect.element(screen.getByRole('searchbox', { name: 'Search' })).toHaveFocus()
 })

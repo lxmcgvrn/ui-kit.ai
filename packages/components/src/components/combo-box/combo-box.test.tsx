@@ -1,5 +1,5 @@
 import { createRef } from 'react'
-import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 
@@ -55,7 +55,7 @@ test('lists the options that match what is typed, and selects one', async () => 
         </ComboBox>
     )
 
-    await userEvent.type(screen.getByRole('combobox'), 'pe')
+    await screen.getByRole('combobox').fill('pe')
     await expect.element(screen.getByRole('option', { name: 'Apple' })).not.toBeInTheDocument()
     await screen.getByRole('option', { name: 'Pear' }).click()
 
@@ -279,9 +279,10 @@ test('gives refs to each of its parts', async () => {
     const clearButton = createRef<HTMLButtonElement>()
     const button = createRef<HTMLButtonElement>()
 
-    await render(
+    const screen = await render(
         <ComboBox
             aria-label='Fruit'
+            data-testid='combo-box'
             defaultValue='apple'
             items={items}
             ref={comboBox}
@@ -289,22 +290,25 @@ test('gives refs to each of its parts', async () => {
             <ComboBoxFieldGroup ref={group}>
                 <ComboBoxInput ref={input} />
                 <ComboBoxClearButton ref={clearButton} />
-                <ComboBoxButton ref={button} />
+                <ComboBoxButton
+                    aria-label='Open'
+                    ref={button}
+                />
             </ComboBoxFieldGroup>
         </ComboBox>
     )
 
-    expect(comboBox.current?.tagName).toBe('DIV')
-    expect(group.current?.tagName).toBe('DIV')
-    expect(input.current?.tagName).toBe('INPUT')
-    expect(clearButton.current?.tagName).toBe('BUTTON')
-    expect(button.current?.tagName).toBe('BUTTON')
+    expect(comboBox.current).toBe(screen.getByTestId('combo-box').element())
+    expect(group.current).toBe(screen.getByRole('group').element())
+    expect(input.current).toBe(screen.getByRole('combobox').element())
+    expect(clearButton.current).toBe(screen.getByRole('button', { name: 'Clear' }).element())
+    expect(button.current).toBe(screen.getByRole('button', { name: 'Open' }).element())
 })
 
 test('focuses its control when its label is clicked', async () => {
     const screen = await render(<ComboBox items={items}>{children}</ComboBox>)
 
-    await screen.getByText('Fruit', { exact: true }).click()
+    await screen.getByText('Fruit').click()
 
     await expect.element(screen.getByRole('combobox', { name: 'Fruit' })).toHaveFocus()
 })
@@ -316,19 +320,8 @@ describe.each([
     { Example: ComboBoxWithFormisch, library: 'Formisch' },
     { Example: ComboBoxWithFormik, library: 'Formik' },
 ])('with $library', ({ Example }) => {
-    beforeEach(() => {
-        vi.spyOn(console, 'error')
-        vi.spyOn(console, 'warn')
-    })
-
-    afterEach(() => {
-        expect(console.error).not.toHaveBeenCalled()
-        expect(console.warn).not.toHaveBeenCalled()
-    })
-
     test("marks it required, and shows no error before it's submitted", async () => {
-        const onSubmit = vi.fn()
-        const screen = await render(<Example onSubmit={onSubmit} />)
+        const screen = await render(<Example />)
         const control = screen.getByRole('combobox', { name: 'License' })
 
         await control.fill('MI')
@@ -356,8 +349,7 @@ describe.each([
     })
 
     test('focuses it again when another submit fails', async () => {
-        const onSubmit = vi.fn()
-        const screen = await render(<Example onSubmit={onSubmit} />)
+        const screen = await render(<Example />)
         const control = screen.getByRole('combobox', { name: 'License' })
         await screen.getByRole('button', { name: 'Publish' }).click()
         await expect.element(control).toHaveFocus()
@@ -368,8 +360,7 @@ describe.each([
     })
 
     test("clears its error as soon as it's fixed, and shows it again once it's broken", async () => {
-        const onSubmit = vi.fn()
-        const screen = await render(<Example onSubmit={onSubmit} />)
+        const screen = await render(<Example />)
         const control = screen.getByRole('combobox', { name: 'License' })
         await screen.getByRole('button', { name: 'Publish' }).click()
         await expect.element(screen.getByText('Choose a license')).toBeVisible()

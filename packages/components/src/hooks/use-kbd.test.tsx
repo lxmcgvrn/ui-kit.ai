@@ -1,4 +1,4 @@
-import { afterEach, expect, test, vi } from 'vitest'
+import { expect, onTestFinished, test, vi } from 'vitest'
 import { render, renderHook } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 
@@ -6,12 +6,6 @@ import { Autocomplete } from '../components/autocomplete/autocomplete'
 import { Menu } from '../components/menu/menu'
 import { SearchField } from '../components/search-field/search-field'
 import { useKbd } from './use-kbd'
-
-const callback = vi.fn()
-
-afterEach(() => {
-    callback.mockClear()
-})
 
 test.each([
     ['a key', 'b', 'b'],
@@ -30,6 +24,7 @@ test.each([
         '{ArrowUp}{ArrowUp}{ArrowUp}{ArrowDown}',
     ],
 ])('calls back for %s', async (_, shortcut, keys) => {
+    const callback = vi.fn()
     await renderHook(() => useKbd([[shortcut, callback]]))
 
     await userEvent.keyboard(keys)
@@ -46,6 +41,7 @@ test.each([
     ['a sequence with another key in it', 'g i', 'gxi'],
     ['a sequence with a modifier', 'g i', '{Control>}g{/Control}i'],
 ])('does not call back for %s', async (_, shortcut, keys) => {
+    const callback = vi.fn()
     await renderHook(() => useKbd([[shortcut, callback]]))
 
     await userEvent.keyboard(keys)
@@ -57,6 +53,7 @@ test.each([
     { device: 'Macintosh', ignored: 'Control', modifier: 'Meta' },
     { device: 'Windows NT', ignored: 'Meta', modifier: 'Control' },
 ])('reads `Mod` as $modifier on $device', async ({ device, ignored, modifier }) => {
+    const callback = vi.fn()
     vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(device)
     await renderHook(() => useKbd([['Mod+B', callback]]))
 
@@ -68,20 +65,24 @@ test.each([
 })
 
 test('throws for a modifier it does not know', async () => {
-    vi.spyOn(console, 'error').mockImplementation(() => {})
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
 
-    await expect(renderHook(() => useKbd([['Ctrl+B', callback]]))).rejects.toThrow('"Ctrl"')
+    await expect(renderHook(() => useKbd([['Ctrl+B', vi.fn()]]))).rejects.toThrow('"Ctrl"')
+
+    // React logs the error too.
+    consoleError.mockClear()
 })
 
 test('ignores the `keydown` without a key that autofill sends', async () => {
+    const callback = vi.fn()
     const onError = vi.fn((event: ErrorEvent) => event.preventDefault())
-    window.addEventListener('error', onError, { once: true })
+    window.addEventListener('error', onError)
+    onTestFinished(() => window.removeEventListener('error', onError))
     await renderHook(() => useKbd([['b', callback]]))
 
     document.dispatchEvent(new Event('keydown'))
 
     expect(onError).not.toHaveBeenCalled()
-    window.removeEventListener('error', onError)
 })
 
 test('tells apart sequences that start with the same key', async () => {
@@ -101,6 +102,7 @@ test('tells apart sequences that start with the same key', async () => {
 })
 
 test('calls back once while a key is held down', async () => {
+    const callback = vi.fn()
     await renderHook(() => useKbd([['b', callback]]))
 
     await userEvent.keyboard('{b>3/}')
@@ -109,6 +111,7 @@ test('calls back once while a key is held down', async () => {
 })
 
 test("prevents the browser's own shortcut", async () => {
+    const callback = vi.fn()
     await renderHook(() => useKbd([['Control+B', callback]]))
     const event = new KeyboardEvent('keydown', { cancelable: true, ctrlKey: true, key: 'b' })
 
@@ -118,6 +121,7 @@ test("prevents the browser's own shortcut", async () => {
 })
 
 test('calls the latest callback', async () => {
+    const callback = vi.fn()
     const latest = vi.fn()
     const { rerender } = await renderHook(
         (props?: { onPress: () => void }) => useKbd([['b', props?.onPress ?? callback]]),
@@ -132,6 +136,7 @@ test('calls the latest callback', async () => {
 })
 
 test('stops once unmounted', async () => {
+    const callback = vi.fn()
     const { unmount } = await renderHook(() => useKbd([['b', callback]]))
 
     await unmount()
@@ -141,17 +146,10 @@ test('stops once unmounted', async () => {
 })
 
 test.each([
-    [
-        'a text input',
-        <input
-            data-testid='field'
-            key='text'
-        />,
-    ],
+    ['a text input', <input key='text' />],
     [
         'a search input',
         <input
-            data-testid='field'
             key='search'
             type='search'
         />,
@@ -159,34 +157,27 @@ test.each([
     [
         'an email input',
         <input
-            data-testid='field'
             key='email'
             type='email'
         />,
     ],
-    [
-        'a text area',
-        <textarea
-            data-testid='field'
-            key='textarea'
-        />,
-    ],
+    ['a text area', <textarea key='textarea' />],
     [
         'editable text',
         <div
             contentEditable
-            data-testid='field'
             key='editable'
             role='textbox'
         />,
     ],
 ])('ignores what is typed into %s, unless told not to', async (_, field) => {
-    const screen = await render(field)
+    const callback = vi.fn()
+    await render(field)
     const { rerender } = await renderHook(
         (props?: { disableTextInputs?: boolean }) => useKbd([['b', callback]], props),
         { initialProps: {} }
     )
-    await userEvent.click(screen.getByTestId('field'))
+    await userEvent.tab()
 
     await userEvent.keyboard('b')
     expect(callback).not.toHaveBeenCalled()
@@ -198,6 +189,7 @@ test.each([
 
 // It sends each key press again, from its menu.
 test('ignores what is typed into an `Autocomplete`', async () => {
+    const callback = vi.fn()
     const screen = await render(
         <Autocomplete>
             <SearchField aria-label='Search' />
@@ -208,7 +200,7 @@ test('ignores what is typed into an `Autocomplete`', async () => {
         </Autocomplete>
     )
     await renderHook(() => useKbd([['b', callback]]))
-    await userEvent.click(screen.getByRole('searchbox'))
+    await screen.getByRole('searchbox').click()
 
     await userEvent.keyboard('b')
 
@@ -216,9 +208,10 @@ test('ignores what is typed into an `Autocomplete`', async () => {
 })
 
 test('calls back from a checkbox', async () => {
+    const callback = vi.fn()
     const screen = await render(<input type='checkbox' />)
     await renderHook(() => useKbd([['b', callback]]))
-    await userEvent.click(screen.getByRole('checkbox'))
+    await screen.getByRole('checkbox').click()
 
     await userEvent.keyboard('b')
 

@@ -75,7 +75,7 @@ test('gives refs to each of its parts', async () => {
     const chat = createRef<HTMLElement>()
     const message = createRef<HTMLElement>()
 
-    await render(
+    const screen = await render(
         <Chat ref={chat}>
             <ChatMessage
                 content='Hello'
@@ -86,6 +86,6 @@ test('gives refs to each of its parts', async () => {
         </Chat>
     )
 
-    expect(chat.current?.tagName).toBe('SECTION')
-    expect(message.current?.tagName).toBe('SECTION')
+    expect(chat.current).toBe(screen.container.firstElementChild)
+    expect(message.current).toBe(screen.getByRole('article').element())
 })

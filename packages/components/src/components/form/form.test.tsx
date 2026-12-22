@@ -1,5 +1,5 @@
 import { createRef } from 'react'
-import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 
@@ -14,11 +14,14 @@ import { Form } from './form'
 
 test('focuses an invalid field and shows its error when a submit fails', async () => {
     const screen = await render(<FormDefault />)
+    const name = screen.getByRole('textbox', { name: 'Package name' })
 
     await screen.getByRole('button', { name: 'Publish' }).click()
 
-    await expect.element(screen.getByRole('textbox', { name: 'Package name' })).toHaveFocus()
-    await expect.element(screen.getByRole('textbox', { name: 'Package name' })).toBeInvalid()
+    await expect.element(name).toHaveFocus()
+    await expect
+        .element(name)
+        .toHaveAccessibleDescription('Use lowercase letters, numbers and hyphens')
 })
 
 test('shows its server errors on the fields they name', async () => {
@@ -48,9 +51,14 @@ test('allows overriding its styles with `className`', async () => {
 test('gives its ref to its root element', async () => {
     const ref = createRef<HTMLFormElement>()
 
-    await render(<Form ref={ref} />)
+    const screen = await render(
+        <Form
+            aria-label='Publish'
+            ref={ref}
+        />
+    )
 
-    expect(ref.current?.tagName).toBe('FORM')
+    expect(ref.current).toBe(screen.getByRole('form').element())
 })
 
 describe.each([
@@ -60,16 +68,6 @@ describe.each([
     { Example: FormWithFormisch, library: 'Formisch' },
     { Example: FormWithFormik, library: 'Formik' },
 ])('with $library', ({ Example }) => {
-    beforeEach(() => {
-        vi.spyOn(console, 'error')
-        vi.spyOn(console, 'warn')
-    })
-
-    afterEach(() => {
-        expect(console.error).not.toHaveBeenCalled()
-        expect(console.warn).not.toHaveBeenCalled()
-    })
-
     test("marks its fields required, and shows no errors before it's submitted", async () => {
         const screen = await render(<Example />)
         const email = screen.getByRole('textbox', { name: 'Email address' })

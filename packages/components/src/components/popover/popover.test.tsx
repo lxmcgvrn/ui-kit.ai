@@ -106,10 +106,13 @@ test('gives refs to each of its parts', async () => {
     const popover = createRef<HTMLElement>()
     const dialog = createRef<HTMLElement>()
 
-    await render(
+    const screen = await render(
         <DialogTrigger defaultOpen>
             <Button>Details</Button>
-            <Popover ref={popover}>
+            <Popover
+                data-testid='popover'
+                ref={popover}
+            >
                 <PopoverDialog
                     aria-label='Details'
                     ref={dialog}
@@ -120,6 +123,6 @@ test('gives refs to each of its parts', async () => {
         </DialogTrigger>
     )
 
-    expect(popover.current?.tagName).toBe('DIV')
-    expect(dialog.current?.tagName).toBe('SECTION')
+    expect(popover.current).toBe(screen.getByTestId('popover').element())
+    expect(dialog.current).toBe(screen.getByRole('dialog').element())
 })

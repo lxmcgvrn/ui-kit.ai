@@ -65,7 +65,7 @@ test('allows overriding its styles with `className`', async () => {
 test('gives its ref to its root element', async () => {
     const ref = createRef<HTMLButtonElement>()
 
-    await render(<FieldButton ref={ref}>Clear</FieldButton>)
+    const screen = await render(<FieldButton ref={ref}>Clear</FieldButton>)
 
-    expect(ref.current?.tagName).toBe('BUTTON')
+    expect(ref.current).toBe(screen.getByRole('button').element())
 })

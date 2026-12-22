@@ -15,7 +15,7 @@ test('describes its field, without joining its name', async () => {
             <Description>As on npm</Description>
         </TextField>
     )
-    const input = screen.getByRole('textbox', { exact: true, name: 'Name' })
+    const input = screen.getByRole('textbox', { name: 'Name' })
 
     await expect.element(input).toHaveAccessibleDescription('As on npm')
 })
@@ -34,7 +34,7 @@ test('allows overriding its styles with `className`', async () => {
 test('gives its ref to its root element', async () => {
     const ref = createRef<HTMLSpanElement>()
 
-    await render(<Description ref={ref}>Once a month</Description>)
+    const screen = await render(<Description ref={ref}>Once a month</Description>)
 
-    expect(ref.current?.tagName).toBe('SPAN')
+    expect(ref.current).toBe(screen.getByText('Once a month').element())
 })

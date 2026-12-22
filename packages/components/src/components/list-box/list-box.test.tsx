@@ -108,7 +108,7 @@ test('allows overriding its styles with `className`', async () => {
 test('gives its ref to its root element', async () => {
     const ref = createRef<HTMLDivElement>()
 
-    await render(
+    const screen = await render(
         <ListBox
             aria-label='License'
             items={items}
@@ -116,5 +116,5 @@ test('gives its ref to its root element', async () => {
         />
     )
 
-    expect(ref.current?.tagName).toBe('DIV')
+    expect(ref.current).toBe(screen.getByRole('listbox').element())
 })

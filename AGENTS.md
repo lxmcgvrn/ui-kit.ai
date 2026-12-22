@@ -127,12 +127,17 @@ in "allows overriding each part's styles with `className`".
   way that React Aria handles it.
 - Find elements by role and name. Use a `data-testid` when there's no role, and
   `querySelector` only for what neither can reach, such as highlighted code.
-- Act through the locator, as in `button.click()`, and use `userEvent` for the
-  keyboard. Check with `await expect.element()`, which waits.
+- Act through the locator, as in `button.click()`, and use `userEvent` only for
+  the keyboard. Set a value with `fill()`, and add to one with
+  `userEvent.type()`.
+- Check with `await expect.element()`, which waits. Never wait for a fixed time:
+  if the component has a timer, use Vitest's fake timers.
+- Check a `ref` against the element itself, not its tag name.
 - Point at an element, never at coordinates. To press outside a dialog, press
   some text on the page behind it.
 - Check a state that's on, such as `isSelected`. A check that one is off passes
-  even when the component gives no state at all.
+  even when the component gives no state at all. Before checking that something
+  closed, check that it opened.
 - Render the least that shows the behavior. Share what several tests render, and
   leave mocks alone afterwards, as Vitest restores them.
 - Break the component to see each new test fail.

@@ -1,5 +1,5 @@
 import { createRef } from 'react'
-import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 
@@ -204,9 +204,10 @@ test('gives refs to each of its parts', async () => {
     const select = createRef<HTMLDivElement>()
     const button = createRef<HTMLButtonElement>()
 
-    await render(
+    const screen = await render(
         <Select
             aria-label='Fruit'
+            data-testid='select'
             items={items}
             ref={select}
         >
@@ -214,14 +215,14 @@ test('gives refs to each of its parts', async () => {
         </Select>
     )
 
-    expect(select.current?.tagName).toBe('DIV')
-    expect(button.current?.tagName).toBe('BUTTON')
+    expect(select.current).toBe(screen.getByTestId('select').element())
+    expect(button.current).toBe(screen.getByRole('button').element())
 })
 
 test('focuses its control when its label is clicked', async () => {
     const screen = await render(<Select items={items}>{children}</Select>)
 
-    await screen.getByText('Fruit', { exact: true }).click()
+    await screen.getByText('Fruit').click()
 
     await expect.element(screen.getByRole('button', { name: /Fruit/ })).toHaveFocus()
 })
@@ -233,19 +234,8 @@ describe.each([
     { Example: SelectWithFormisch, library: 'Formisch' },
     { Example: SelectWithFormik, library: 'Formik' },
 ])('with $library', ({ Example }) => {
-    beforeEach(() => {
-        vi.spyOn(console, 'error')
-        vi.spyOn(console, 'warn')
-    })
-
-    afterEach(() => {
-        expect(console.error).not.toHaveBeenCalled()
-        expect(console.warn).not.toHaveBeenCalled()
-    })
-
     test("shows no error before it's submitted", async () => {
-        const onSubmit = vi.fn()
-        const screen = await render(<Example onSubmit={onSubmit} />)
+        const screen = await render(<Example />)
         const control = screen.getByRole('button', { name: /License/ })
 
         await control.click()
@@ -269,8 +259,7 @@ describe.each([
     })
 
     test('focuses it again when another submit fails', async () => {
-        const onSubmit = vi.fn()
-        const screen = await render(<Example onSubmit={onSubmit} />)
+        const screen = await render(<Example />)
         const control = screen.getByRole('button', { name: /License/ })
         await screen.getByRole('button', { name: 'Publish' }).click()
         await expect.element(control).toHaveFocus()
@@ -281,8 +270,7 @@ describe.each([
     })
 
     test("clears its error as soon as it's fixed", async () => {
-        const onSubmit = vi.fn()
-        const screen = await render(<Example onSubmit={onSubmit} />)
+        const screen = await render(<Example />)
         const control = screen.getByRole('button', { name: /License/ })
         await screen.getByRole('button', { name: 'Publish' }).click()
         await expect.element(screen.getByText('Choose a license')).toBeVisible()

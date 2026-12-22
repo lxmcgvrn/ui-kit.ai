@@ -108,16 +108,17 @@ test('allows overriding its styles with `className`', async () => {
 test('gives its ref to its root element', async () => {
     const ref = createRef<HTMLDivElement>()
 
-    await render(
+    const screen = await render(
         <ColorSlider
             aria-label='Hue'
             channel='hue'
+            data-testid='slider'
             defaultValue='hsl(0, 100%, 50%)'
             ref={ref}
         />
     )
 
-    expect(ref.current?.tagName).toBe('DIV')
+    expect(ref.current).toBe(screen.getByTestId('slider').element())
 })
 
 test('focuses its control when its label is clicked', async () => {
@@ -130,7 +131,7 @@ test('focuses its control when its label is clicked', async () => {
         </ColorSlider>
     )
 
-    await screen.getByText('Name', { exact: true }).click()
+    await screen.getByText('Name').click()
 
     await expect.element(screen.getByRole('slider', { name: 'Name' })).toHaveFocus()
 })

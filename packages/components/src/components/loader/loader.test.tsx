@@ -34,7 +34,12 @@ test('allows overriding its styles with `className`', async () => {
 test('gives its ref to its root element', async () => {
     const ref = createRef<SVGSVGElement>()
 
-    await render(<Loader ref={ref} />)
+    const screen = await render(
+        <Loader
+            data-testid='loader'
+            ref={ref}
+        />
+    )
 
-    expect(ref.current?.tagName).toBe('svg')
+    expect(ref.current).toBe(screen.getByTestId('loader').element())
 })

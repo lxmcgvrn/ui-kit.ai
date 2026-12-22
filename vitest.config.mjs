@@ -76,6 +76,7 @@ export default defineConfig({
                           ...project(root, 'visual', {
                               browser: browser(),
                               include: ['src/**/*.visual.test.tsx'],
+                              setupFiles: ['src/test/setup.ts'],
                           }),
                           // Examples load their pictures from the docs.
                           publicDir: path.resolve('apps/docs/public'),

@@ -57,7 +57,6 @@ test("gives each part's render props to `className`", async () => {
             </DisclosureButton>
             <DisclosurePanel
                 className={({ isFocusVisibleWithin }) => (isFocusVisibleWithin ? 'on' : 'off')}
-                data-testid='panel'
             >
                 <Link href='/changelog'>Changelog</Link>
             </DisclosurePanel>
@@ -69,7 +68,7 @@ test("gives each part's render props to `className`", async () => {
 
     await userEvent.tab()
 
-    await expect.element(screen.getByTestId('panel')).toHaveClass('on')
+    await expect.element(screen.getByRole('group')).toHaveClass('on')
 })
 
 test("allows overriding each part's styles with `className`", async () => {
@@ -80,18 +79,13 @@ test("allows overriding each part's styles with `className`", async () => {
             defaultExpanded
         >
             <DisclosureButton className={className.button}>Details</DisclosureButton>
-            <DisclosurePanel
-                className={className.panel}
-                data-testid='panel'
-            >
-                Fixes the build.
-            </DisclosurePanel>
+            <DisclosurePanel className={className.panel}>Fixes the build.</DisclosurePanel>
         </Disclosure>
     )
     const screen = await render(parts())
     const disclosure = screen.getByTestId('disclosure')
     const button = screen.getByRole('button')
-    const panel = screen.getByTestId('panel')
+    const panel = screen.getByRole('group')
     await expect.element(disclosure).toHaveClass('gap-2')
     await expect.element(button).toHaveClass('w-full')
     await expect.element(panel).toHaveClass('text-sm')
@@ -111,14 +105,18 @@ test('gives refs to each of its parts', async () => {
     const button = createRef<HTMLButtonElement>()
     const panel = createRef<HTMLDivElement>()
 
-    await render(
-        <Disclosure ref={disclosure}>
+    const screen = await render(
+        <Disclosure
+            data-testid='disclosure'
+            defaultExpanded
+            ref={disclosure}
+        >
             <DisclosureButton ref={button}>Details</DisclosureButton>
             <DisclosurePanel ref={panel}>Fixes the build.</DisclosurePanel>
         </Disclosure>
     )
 
-    expect(disclosure.current?.tagName).toBe('DIV')
-    expect(button.current?.tagName).toBe('BUTTON')
-    expect(panel.current?.tagName).toBe('DIV')
+    expect(disclosure.current).toBe(screen.getByTestId('disclosure').element())
+    expect(button.current).toBe(screen.getByRole('button').element())
+    expect(panel.current).toBe(screen.getByRole('group').element())
 })

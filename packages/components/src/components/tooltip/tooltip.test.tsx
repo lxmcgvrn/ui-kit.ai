@@ -37,7 +37,7 @@ test('shows while its trigger has keyboard focus, until Escape', async () => {
     await expect.element(screen.getByRole('tooltip')).not.toBeInTheDocument()
 })
 
-test('stays closed when its trigger is disabled', async () => {
+test("stays closed when it's disabled", async () => {
     const screen = await render(tooltip({ isDisabled: true }))
 
     await userEvent.tab()
@@ -134,13 +134,13 @@ test('gives refs to each of its parts', async () => {
     const button = createRef<HTMLButtonElement>()
     const tooltip = createRef<HTMLDivElement>()
 
-    await render(
+    const screen = await render(
         <TooltipTrigger isOpen>
             <TooltipInfoButton ref={button} />
             <Tooltip ref={tooltip}>Only you can see this</Tooltip>
         </TooltipTrigger>
     )
 
-    expect(button.current?.tagName).toBe('BUTTON')
-    expect(tooltip.current?.tagName).toBe('DIV')
+    expect(button.current).toBe(screen.getByRole('button').element())
+    expect(tooltip.current).toBe(screen.getByRole('tooltip').element())
 })

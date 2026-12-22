@@ -1,5 +1,5 @@
 import { createRef } from 'react'
-import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 
@@ -105,14 +105,14 @@ test('adds its `className`', async () => {
 test('gives its ref to its root element', async () => {
     const ref = createRef<HTMLDivElement>()
 
-    await render(
+    const screen = await render(
         <CheckboxGroup
             aria-label='Events'
             ref={ref}
         />
     )
 
-    expect(ref.current?.tagName).toBe('DIV')
+    expect(ref.current).toBe(screen.getByRole('group').element())
 })
 
 describe.each([
@@ -122,19 +122,8 @@ describe.each([
     { Example: CheckboxGroupWithFormisch, library: 'Formisch' },
     { Example: CheckboxGroupWithFormik, library: 'Formik' },
 ])('with $library', ({ Example }) => {
-    beforeEach(() => {
-        vi.spyOn(console, 'error')
-        vi.spyOn(console, 'warn')
-    })
-
-    afterEach(() => {
-        expect(console.error).not.toHaveBeenCalled()
-        expect(console.warn).not.toHaveBeenCalled()
-    })
-
     test("marks it required, and shows no error before it's submitted", async () => {
-        const onSubmit = vi.fn()
-        const screen = await render(<Example onSubmit={onSubmit} />)
+        const screen = await render(<Example />)
         const control = screen.getByRole('checkbox', { name: 'Releases' })
 
         await screen.getByText('Releases').click()
@@ -161,8 +150,7 @@ describe.each([
     })
 
     test('focuses it again when another submit fails', async () => {
-        const onSubmit = vi.fn()
-        const screen = await render(<Example onSubmit={onSubmit} />)
+        const screen = await render(<Example />)
         const control = screen.getByRole('checkbox', { name: 'Releases' })
         await screen.getByRole('button', { name: 'Save' }).click()
         await expect.element(control).toHaveFocus()
@@ -173,8 +161,7 @@ describe.each([
     })
 
     test("clears its error as soon as it's fixed, and shows it again once it's broken", async () => {
-        const onSubmit = vi.fn()
-        const screen = await render(<Example onSubmit={onSubmit} />)
+        const screen = await render(<Example />)
         const control = screen.getByRole('checkbox', { name: 'Releases' })
         await screen.getByRole('button', { name: 'Save' }).click()
         await expect.element(screen.getByText('Choose at least one')).toBeVisible()

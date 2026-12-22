@@ -85,6 +85,7 @@ test('closes with Escape', async () => {
 test('closes when pressed outside', async () => {
     const screen = await render(modal())
     await screen.getByRole('button', { name: 'Open' }).click()
+    await expect.element(screen.getByRole('dialog')).toBeVisible()
 
     await screen.getByText('The page behind').click({ force: true })
 
@@ -204,30 +205,47 @@ test('gives refs to each of its parts', async () => {
     const content = createRef<HTMLDivElement>()
     const footer = createRef<HTMLElement>()
 
-    await render(
+    const screen = await render(
         <DialogModalOverlay
+            data-testid='overlay'
             isOpen
             ref={overlay}
         >
-            <DialogModal ref={modal}>
+            <DialogModal
+                data-testid='modal'
+                ref={modal}
+            >
                 <Dialog ref={dialog}>
-                    <DialogHeader ref={header}>
+                    <DialogHeader
+                        data-testid='header'
+                        ref={header}
+                    >
                         <DialogTitle ref={title}>Publish</DialogTitle>
                         <DialogCloseButton ref={closeButton} />
                     </DialogHeader>
-                    <DialogContent ref={content}>Publish 1.0.0?</DialogContent>
-                    <DialogFooter ref={footer}>You can undo this.</DialogFooter>
+                    <DialogContent
+                        data-testid='content'
+                        ref={content}
+                    >
+                        Publish 1.0.0?
+                    </DialogContent>
+                    <DialogFooter
+                        data-testid='footer'
+                        ref={footer}
+                    >
+                        You can undo this.
+                    </DialogFooter>
                 </Dialog>
             </DialogModal>
         </DialogModalOverlay>
     )
 
-    expect(overlay.current?.tagName).toBe('DIV')
-    expect(modal.current?.tagName).toBe('DIV')
-    expect(dialog.current?.tagName).toBe('SECTION')
-    expect(header.current?.tagName).toBe('HEADER')
-    expect(title.current?.tagName).toBe('H3')
-    expect(closeButton.current?.tagName).toBe('BUTTON')
-    expect(content.current?.tagName).toBe('DIV')
-    expect(footer.current?.tagName).toBe('FOOTER')
+    expect(overlay.current).toBe(screen.getByTestId('overlay').element())
+    expect(modal.current).toBe(screen.getByTestId('modal').element())
+    expect(dialog.current).toBe(screen.getByRole('dialog').element())
+    expect(header.current).toBe(screen.getByTestId('header').element())
+    expect(title.current).toBe(screen.getByRole('heading').element())
+    expect(closeButton.current).toBe(screen.getByRole('button', { name: 'Close' }).element())
+    expect(content.current).toBe(screen.getByTestId('content').element())
+    expect(footer.current).toBe(screen.getByTestId('footer').element())
 })

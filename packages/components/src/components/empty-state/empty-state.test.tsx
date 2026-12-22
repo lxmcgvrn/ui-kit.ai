@@ -60,12 +60,14 @@ test('takes actions without a `key`', async () => {
 test('hides its icon from screen readers', async () => {
     const screen = await render(
         <EmptyState
-            icon={<svg data-testid='icon' />}
+            icon={<svg />}
             title='No results'
         />
     )
 
-    await expect.element(screen.getByTestId('icon')).toHaveAttribute('aria-hidden', 'true')
+    await expect
+        .element(screen.getByRole('img', { includeHidden: true }))
+        .toHaveAttribute('aria-hidden', 'true')
 })
 
 test('allows overriding its styles with `className`', async () => {
@@ -87,12 +89,12 @@ test('allows overriding its styles with `className`', async () => {
 test('gives its ref to its root element', async () => {
     const ref = createRef<HTMLDivElement>()
 
-    await render(
+    const screen = await render(
         <EmptyState
             ref={ref}
             title='No results'
         />
     )
 
-    expect(ref.current?.tagName).toBe('DIV')
+    expect(ref.current).toBe(screen.container.firstElementChild)
 })

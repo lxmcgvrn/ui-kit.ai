@@ -26,7 +26,14 @@ test('allows overriding its styles with `className`, and passes on its other pro
 test('gives its ref to its root element', async () => {
     const ref = createRef<HTMLDivElement>()
 
-    await render(<Kbd ref={ref}>K</Kbd>)
+    const screen = await render(
+        <Kbd
+            ref={ref}
+            title='Search'
+        >
+            K
+        </Kbd>
+    )
 
-    expect(ref.current?.tagName).toBe('DIV')
+    expect(ref.current).toBe(screen.getByTitle('Search').element())
 })

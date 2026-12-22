@@ -1,5 +1,5 @@
 import { createRef } from 'react'
-import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 
@@ -77,7 +77,7 @@ test("is described by its description, which isn't part of its name", async () =
         </CheckboxField>
     )
 
-    const checkbox = screen.getByRole('checkbox', { exact: true, name: 'Newsletter' })
+    const checkbox = screen.getByRole('checkbox', { name: 'Newsletter' })
 
     await expect.element(checkbox).toHaveAccessibleDescription('Once a month')
 })
@@ -99,21 +99,21 @@ test('shows its error until it is turned on', async () => {
     const checkbox = screen.getByRole('checkbox')
     await expect.element(error).not.toBeInTheDocument()
 
-    await screen.getByRole('button').click()
+    await screen.getByRole('button', { name: 'Submit' }).click()
     await expect.element(error).toBeVisible()
     await expect.element(checkbox).toHaveAccessibleDescription('Accept the terms to continue')
     expect(onSubmit).not.toHaveBeenCalled()
 
-    await screen.getByText('Accept the terms', { exact: true }).click()
+    await screen.getByText('Accept the terms').click()
     await expect.element(error).not.toBeInTheDocument()
 
-    await screen.getByRole('button').click()
+    await screen.getByRole('button', { name: 'Submit' }).click()
     expect(onSubmit).toHaveBeenCalledOnce()
 })
 
 test('adds its `value` to its form only when on, and goes back to `defaultSelected` on reset', async () => {
     const screen = await render(
-        <form data-testid='form'>
+        <form aria-label='Emails'>
             <CheckboxField
                 defaultSelected
                 name='emails'
@@ -124,7 +124,7 @@ test('adds its `value` to its form only when on, and goes back to `defaultSelect
             <Button type='reset'>Reset</Button>
         </form>
     )
-    const form = screen.getByTestId('form')
+    const form = screen.getByRole('form')
     await expect.element(form).toHaveFormValues({ emails: true })
     const readEmails = () => new FormData(form.element() as HTMLFormElement).getAll('emails')
     expect(readEmails()).toEqual(['newsletter'])
@@ -132,7 +132,7 @@ test('adds its `value` to its form only when on, and goes back to `defaultSelect
     await screen.getByText('Newsletter').click()
     await expect.poll(readEmails).toEqual([])
 
-    await screen.getByRole('button').click()
+    await screen.getByRole('button', { name: 'Reset' }).click()
     await expect.poll(readEmails).toEqual(['newsletter'])
 })
 
@@ -212,8 +212,9 @@ test('gives refs to each of its parts', async () => {
     const button = createRef<HTMLLabelElement>()
     const input = createRef<HTMLInputElement>()
 
-    await render(
+    const screen = await render(
         <CheckboxField
+            data-testid='field'
             inputRef={input}
             ref={field}
         >
@@ -221,9 +222,9 @@ test('gives refs to each of its parts', async () => {
         </CheckboxField>
     )
 
-    expect(field.current?.tagName).toBe('DIV')
-    expect(button.current?.tagName).toBe('LABEL')
-    expect(input.current?.type).toBe('checkbox')
+    expect(field.current).toBe(screen.getByTestId('field').element())
+    expect(button.current).toBe(screen.getByText('Newsletter').element())
+    expect(input.current).toBe(screen.getByRole('checkbox').element())
 })
 
 test('focuses its control when its label is clicked', async () => {
@@ -233,7 +234,7 @@ test('focuses its control when its label is clicked', async () => {
         </CheckboxField>
     )
 
-    await screen.getByText('Name', { exact: true }).click()
+    await screen.getByText('Name').click()
 
     await expect.element(screen.getByRole('checkbox', { name: 'Name' })).toHaveFocus()
 })
@@ -245,19 +246,8 @@ describe.each([
     { Example: CheckboxFieldWithFormisch, library: 'Formisch' },
     { Example: CheckboxFieldWithFormik, library: 'Formik' },
 ])('with $library', ({ Example }) => {
-    beforeEach(() => {
-        vi.spyOn(console, 'error')
-        vi.spyOn(console, 'warn')
-    })
-
-    afterEach(() => {
-        expect(console.error).not.toHaveBeenCalled()
-        expect(console.warn).not.toHaveBeenCalled()
-    })
-
     test("marks it required, and shows no error before it's submitted", async () => {
-        const onSubmit = vi.fn()
-        const screen = await render(<Example onSubmit={onSubmit} />)
+        const screen = await render(<Example />)
         const control = screen.getByRole('checkbox', { name: 'I agree to the code of conduct' })
 
         await screen.getByText('I agree to the code of conduct').click()
@@ -288,8 +278,7 @@ describe.each([
     })
 
     test('focuses it again when another submit fails', async () => {
-        const onSubmit = vi.fn()
-        const screen = await render(<Example onSubmit={onSubmit} />)
+        const screen = await render(<Example />)
         const control = screen.getByRole('checkbox', { name: 'I agree to the code of conduct' })
         await screen.getByRole('button', { name: 'Join' }).click()
         await expect.element(control).toHaveFocus()
@@ -300,8 +289,7 @@ describe.each([
     })
 
     test("clears its error as soon as it's fixed, and shows it again once it's broken", async () => {
-        const onSubmit = vi.fn()
-        const screen = await render(<Example onSubmit={onSubmit} />)
+        const screen = await render(<Example />)
         const control = screen.getByRole('checkbox', { name: 'I agree to the code of conduct' })
         await screen.getByRole('button', { name: 'Join' }).click()
         await expect.element(screen.getByText('Agree to the code of conduct to join')).toBeVisible()

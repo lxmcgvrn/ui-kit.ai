@@ -80,7 +80,7 @@ test('is described by its description and its error', async () => {
             <FieldError>Pick a color</FieldError>
         </ColorField>
     )
-    const input = screen.getByRole('textbox', { exact: true, name: 'Color' })
+    const input = screen.getByRole('textbox', { name: 'Color' })
 
     await expect.element(input).toBeInvalid()
     await expect.element(input).toHaveAccessibleDescription('As a hex value Pick a color')
@@ -127,14 +127,15 @@ test('allows overriding its styles with `className`', async () => {
 test('gives its ref to its root element', async () => {
     const ref = createRef<HTMLDivElement>()
 
-    await render(
+    const screen = await render(
         <ColorField
             aria-label='Color'
+            data-testid='field'
             ref={ref}
         />
     )
 
-    expect(ref.current?.tagName).toBe('DIV')
+    expect(ref.current).toBe(screen.getByTestId('field').element())
 })
 
 test('focuses its control when its label is clicked', async () => {
@@ -145,7 +146,7 @@ test('focuses its control when its label is clicked', async () => {
         </ColorField>
     )
 
-    await screen.getByText('Name', { exact: true }).click()
+    await screen.getByText('Name').click()
 
     await expect.element(screen.getByRole('textbox', { name: 'Name' })).toHaveFocus()
 })

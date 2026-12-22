@@ -19,7 +19,7 @@ test('is one group, whose segments are not groups of their own', async () => {
     )
     const group = screen.getByRole('group')
 
-    expect(group.elements()).toHaveLength(1)
+    await expect.element(group).toHaveLength(1)
     await expect.element(group).toHaveAccessibleName('Weight')
     await expect.element(group.getByRole('textbox', { name: 'Unit' })).toBeVisible()
 })
@@ -53,10 +53,7 @@ test.each([
 
 test("allows overriding each part's styles with `className`", async () => {
     const parts = (className: Record<string, string> = {}) => (
-        <FieldGroup
-            className={className.group}
-            data-testid='group'
-        >
+        <FieldGroup className={className.group}>
             <FieldGroupSegment
                 className={className.segment}
                 data-testid='segment'
@@ -64,7 +61,7 @@ test("allows overriding each part's styles with `className`", async () => {
         </FieldGroup>
     )
     const screen = await render(parts())
-    const group = screen.getByTestId('group')
+    const group = screen.getByRole('group')
     const segment = screen.getByTestId('segment')
     await expect.element(group).toHaveClass('items-center')
     await expect.element(segment).toHaveClass('items-center')
@@ -81,12 +78,12 @@ test('gives refs to each of its parts', async () => {
     const group = createRef<HTMLDivElement>()
     const segment = createRef<HTMLDivElement>()
 
-    await render(
+    const screen = await render(
         <FieldGroup ref={group}>
             <FieldGroupSegment ref={segment}>kg</FieldGroupSegment>
         </FieldGroup>
     )
 
-    expect(group.current?.tagName).toBe('DIV')
-    expect(segment.current?.tagName).toBe('DIV')
+    expect(group.current).toBe(screen.getByRole('group').element())
+    expect(segment.current).toBe(screen.getByText('kg').element())
 })

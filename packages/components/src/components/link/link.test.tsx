@@ -73,7 +73,7 @@ test('allows overriding its styles with `className`', async () => {
 test('gives its ref to its root element', async () => {
     const ref = createRef<HTMLAnchorElement>()
 
-    await render(
+    const screen = await render(
         <Link
             href='/docs'
             ref={ref}
@@ -82,5 +82,5 @@ test('gives its ref to its root element', async () => {
         </Link>
     )
 
-    expect(ref.current?.tagName).toBe('A')
+    expect(ref.current).toBe(screen.getByRole('link').element())
 })

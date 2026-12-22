@@ -1,6 +1,5 @@
 import { expect, test } from 'vitest'
 import { render } from 'vitest-browser-react'
-import { userEvent } from 'vitest/browser'
 
 import { ListBox } from '../list-box/list-box'
 import { SearchField } from '../search-field/search-field'
@@ -21,9 +20,9 @@ const autocomplete = (props?: Partial<AutocompleteProps>) => (
 
 test('lists the options that contain what is typed, whatever its case and accents', async () => {
     const screen = await render(autocomplete())
-    expect(screen.getByRole('option').elements()).toHaveLength(2)
+    await expect.element(screen.getByRole('option')).toHaveLength(2)
 
-    await userEvent.type(screen.getByRole('searchbox'), 'CAI')
+    await screen.getByRole('searchbox').fill('CAI')
 
     await expect.element(screen.getByRole('option', { name: 'Açaí' })).toBeVisible()
     await expect.element(screen.getByRole('option', { name: 'Pear' })).not.toBeInTheDocument()
@@ -34,7 +33,7 @@ test('lists the options its own `filter` keeps', async () => {
         autocomplete({ filter: (textValue, inputValue) => textValue.startsWith(inputValue) })
     )
 
-    await userEvent.type(screen.getByRole('searchbox'), 'ea')
+    await screen.getByRole('searchbox').fill('ea')
     await expect.element(screen.getByRole('option')).not.toBeInTheDocument()
 
     await screen.getByRole('searchbox').fill('Pe')

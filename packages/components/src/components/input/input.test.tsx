@@ -31,11 +31,11 @@ test('shows its icon, which is not part of its name', async () => {
     const screen = await render(
         <Input
             aria-label='Search'
-            icon={<svg data-testid='icon' />}
+            icon={<svg />}
         />
     )
 
-    await expect.element(screen.getByTestId('icon')).toBeInTheDocument()
+    await expect.element(screen.getByRole('img', { includeHidden: true })).toBeInTheDocument()
     await expect.element(screen.getByRole('textbox')).toHaveAccessibleName('Search')
 })
 
@@ -85,12 +85,12 @@ test('allows overriding its styles with `className`', async () => {
 test('gives its ref to its root element', async () => {
     const ref = createRef<HTMLInputElement>()
 
-    await render(
+    const screen = await render(
         <Input
             aria-label='Name'
             ref={ref}
         />
     )
 
-    expect(ref.current?.tagName).toBe('INPUT')
+    expect(ref.current).toBe(screen.getByRole('textbox').element())
 })

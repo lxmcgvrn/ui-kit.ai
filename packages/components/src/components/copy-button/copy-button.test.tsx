@@ -1,5 +1,5 @@
 import { createRef } from 'react'
-import { expect, test, vi } from 'vitest'
+import { expect, onTestFinished, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 
@@ -67,6 +67,10 @@ test('does not say it copied when the browser refuses', async () => {
 })
 
 test('shows only "Copied" after a copy, then closes it', async () => {
+    vi.useFakeTimers({ toFake: ['clearTimeout', 'setTimeout'] })
+    onTestFinished(() => {
+        vi.useRealTimers()
+    })
     vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
     const screen = await render(<CopyButton value='npm i' />)
     const button = screen.getByRole('button', { name: 'Copy' })
@@ -82,7 +86,8 @@ test('shows only "Copied" after a copy, then closes it', async () => {
     await button.hover()
     await expect.element(tooltip).toHaveTextContent('Copied')
 
-    await expect.element(tooltip, { timeout: 3000 }).not.toBeInTheDocument()
+    vi.advanceTimersByTime(1500)
+    await expect.element(tooltip).not.toBeInTheDocument()
 })
 
 test('allows overriding its styles with `className`', async () => {
@@ -104,12 +109,12 @@ test('allows overriding its styles with `className`', async () => {
 test('gives its ref to its root element', async () => {
     const ref = createRef<HTMLButtonElement>()
 
-    await render(
+    const screen = await render(
         <CopyButton
             ref={ref}
             value='npm i'
         />
     )
 
-    expect(ref.current?.tagName).toBe('BUTTON')
+    expect(ref.current).toBe(screen.getByRole('button').element())
 })

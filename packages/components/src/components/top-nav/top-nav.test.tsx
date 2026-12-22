@@ -29,7 +29,7 @@ test('allows overriding its styles with `className`', async () => {
 test('gives its ref to its root element', async () => {
     const ref = createRef<HTMLElement>()
 
-    await render(<TopNav ref={ref} />)
+    const screen = await render(<TopNav ref={ref} />)
 
-    expect(ref.current?.tagName).toBe('NAV')
+    expect(ref.current).toBe(screen.getByRole('navigation').element())
 })

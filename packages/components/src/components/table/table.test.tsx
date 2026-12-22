@@ -37,11 +37,12 @@ test("selects a row with its checkbox, and every row with the header's", async (
     const pear = screen.getByRole('checkbox', { name: 'Select Pear' })
     const apple = screen.getByRole('checkbox', { name: 'Select Apple' })
 
+    // Each checkbox is under its own icon, so pressing one has to be forced.
     await pear.click({ force: true })
     await expect.element(pear).toBeChecked()
     await expect.element(apple).not.toBeChecked()
     await expect.element(all).toBePartiallyChecked()
-    expect([...(onSelectionChange.mock.lastCall?.[0] ?? [])]).toEqual(['pear'])
+    expect(new Set(onSelectionChange.mock.lastCall?.[0])).toEqual(new Set(['pear']))
 
     await all.click({ force: true })
     await expect.element(apple).toBeChecked()
@@ -59,13 +60,13 @@ test('has a checkbox for each row, but none in the header, when only one can be 
         </Table>
     )
 
-    expect(screen.getByRole('checkbox').elements()).toHaveLength(2)
+    await expect.element(screen.getByRole('checkbox')).toHaveLength(2)
 })
 
 test("has no checkboxes when rows can't be selected", async () => {
     const screen = await render(<Table aria-label='Fruit'>{children}</Table>)
 
-    expect(screen.getByRole('checkbox').elements()).toHaveLength(0)
+    await expect.element(screen.getByRole('checkbox')).toHaveLength(0)
 })
 
 test('sorts by a column when its header is pressed', async () => {
@@ -161,7 +162,7 @@ test('has a cell for each of its `columns`', async () => {
         </Table>
     )
 
-    expect(screen.getByRole('columnheader').elements()).toHaveLength(2)
+    await expect.element(screen.getByRole('columnheader')).toHaveLength(2)
     await expect.element(screen.getByRole('rowheader')).toHaveTextContent('Apple')
     await expect.element(screen.getByRole('gridcell')).toHaveTextContent('Red')
 })
@@ -186,7 +187,6 @@ test("gives each part's render props to `className`", async () => {
             <TableBody>
                 <Row
                     className={({ isSelected }) => (isSelected ? 'on' : 'off')}
-                    data-testid='row'
                     id='apple'
                 >
                     <Cell className={({ isSelected }) => (isSelected ? 'on' : 'off')}>Apple</Cell>
@@ -200,7 +200,7 @@ test("gives each part's render props to `className`", async () => {
     expect(
         screen.getByRole('columnheader', { name: 'Name' }).element().querySelector('.on')
     ).toBeInTheDocument()
-    await expect.element(screen.getByTestId('row')).toHaveClass('on')
+    await expect.element(screen.getByRole('row', { name: 'Apple' })).toHaveClass('on')
     await expect.element(screen.getByRole('rowheader')).toHaveClass('on')
 })
 
@@ -223,10 +223,7 @@ test("allows overriding each part's styles with `className`", async () => {
                     </Column>
                 </TableHeader>
                 <TableBody>
-                    <Row
-                        className={className.row}
-                        data-testid='row'
-                    >
+                    <Row className={className.row}>
                         <Cell className={className.cell}>Apple</Cell>
                     </Row>
                 </TableBody>
@@ -237,7 +234,7 @@ test("allows overriding each part's styles with `className`", async () => {
     const container = screen.getByTestId('container')
     const table = screen.getByRole('grid')
     const column = screen.getByRole('columnheader')
-    const row = screen.getByTestId('row')
+    const row = screen.getByRole('row', { name: 'Apple' })
     const cell = screen.getByRole('rowheader')
     await expect.element(container).toHaveClass('w-full')
     await expect.element(table).toHaveClass('w-full')
@@ -271,8 +268,11 @@ test('gives refs to each of its parts', async () => {
     const row = createRef<HTMLTableRowElement>()
     const cell = createRef<HTMLTableCellElement>()
 
-    await render(
-        <ResizableTableContainer ref={container}>
+    const screen = await render(
+        <ResizableTableContainer
+            data-testid='container'
+            ref={container}
+        >
             <Table
                 aria-label='Fruit'
                 ref={table}
@@ -291,11 +291,11 @@ test('gives refs to each of its parts', async () => {
         </ResizableTableContainer>
     )
 
-    expect(container.current?.tagName).toBe('DIV')
-    expect(table.current?.tagName).toBe('TABLE')
-    expect(header.current?.tagName).toBe('THEAD')
-    expect(column.current?.tagName).toBe('TH')
-    expect(body.current?.tagName).toBe('TBODY')
-    expect(row.current?.tagName).toBe('TR')
-    expect(cell.current?.tagName).toBe('TD')
+    expect(container.current).toBe(screen.getByTestId('container').element())
+    expect(table.current).toBe(screen.getByRole('grid').element())
+    expect(header.current).toBe(screen.getByRole('rowgroup').nth(0).element())
+    expect(column.current).toBe(screen.getByRole('columnheader', { name: 'Color' }).element())
+    expect(body.current).toBe(screen.getByRole('rowgroup').nth(1).element())
+    expect(row.current).toBe(screen.getByRole('row', { name: 'Apple' }).element())
+    expect(cell.current).toBe(screen.getByRole('gridcell').element())
 })
