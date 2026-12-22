@@ -8,27 +8,27 @@ import { TagButton } from './tag-button'
 import { TagLink } from './tag-link'
 
 const tags = [
-    { name: 'Tag', Part: Tag },
-    { name: 'TagButton', Part: TagButton },
-    { name: 'TagLink', Part: TagLink },
+    { Component: Tag, name: 'Tag' },
+    { Component: TagButton, name: 'TagButton' },
+    { Component: TagLink, name: 'TagLink' },
 ]
 
 const pressableTags = [
-    { name: 'TagButton', Part: TagButton, role: 'button' },
-    { name: 'TagLink', Part: TagLink, role: 'link' },
+    { Component: TagButton, name: 'TagButton', role: 'button' },
+    { Component: TagLink, name: 'TagLink', role: 'link' },
 ] as const
 
 test.each(tags)(
     "shows a $name's slots on either side of its content, with their own props",
-    async ({ Part }) => {
+    async ({ Component }) => {
         const screen = await render(
-            <Part
+            <Component
                 data-testid='tag'
                 slotLeft={<span title='Status'>1</span>}
                 slotRight={<span>3</span>}
             >
                 2
-            </Part>
+            </Component>
         )
 
         await expect.element(screen.getByTestId('tag')).toHaveTextContent('123')
@@ -46,21 +46,21 @@ test('links to its `href`, as a `TagLink`', async () => {
 
 test.each(pressableTags)(
     "calls a $name's `onPress` when pressed, unless disabled",
-    async ({ Part, role }) => {
+    async ({ Component, role }) => {
         const onPress = vi.fn()
-        const screen = await render(<Part onPress={onPress}>Beta</Part>)
+        const screen = await render(<Component onPress={onPress}>Beta</Component>)
         const tag = screen.getByRole(role, { name: 'Beta' })
 
         await tag.click()
         expect(onPress).toHaveBeenCalledOnce()
 
         await screen.rerender(
-            <Part
+            <Component
                 isDisabled
                 onPress={onPress}
             >
                 Beta
-            </Part>
+            </Component>
         )
         await tag.click({ force: true })
         expect(onPress).toHaveBeenCalledOnce()
@@ -69,11 +69,13 @@ test.each(pressableTags)(
 
 test.each(pressableTags)(
     "gives a $name's render props to `className` and `children`",
-    async ({ Part, role }) => {
+    async ({ Component, role }) => {
         const screen = await render(
-            <Part className={({ isFocused }: { isFocused: boolean }) => (isFocused ? 'on' : 'off')}>
+            <Component
+                className={({ isFocused }: { isFocused: boolean }) => (isFocused ? 'on' : 'off')}
+            >
                 {({ isFocused }: { isFocused: boolean }) => (isFocused ? 'Focused' : 'Not focused')}
-            </Part>
+            </Component>
         )
         const tag = screen.getByRole(role)
         await expect.element(tag).toHaveTextContent('Not focused')
@@ -88,26 +90,26 @@ test.each(pressableTags)(
 
 test.each(tags)(
     "allows overriding a $name's styles with `className`, and adds its `intent`",
-    async ({ Part }) => {
+    async ({ Component }) => {
         const screen = await render(
-            <Part
+            <Component
                 data-testid='tag'
                 intent='error'
             >
                 Failed
-            </Part>
+            </Component>
         )
         const tag = screen.getByTestId('tag')
         await expect.element(tag).toHaveClass('rounded-full')
 
         await screen.rerender(
-            <Part
+            <Component
                 className='rounded-none'
                 data-testid='tag'
                 intent='error'
             >
                 Failed
-            </Part>
+            </Component>
         )
 
         await expect.element(tag).toHaveClass('rounded-none')

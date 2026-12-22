@@ -25,11 +25,11 @@ test('is one group, whose segments are not groups of their own', async () => {
 })
 
 test.each([
-    { name: 'FieldGroup', Part: FieldGroup },
-    { name: 'FieldGroupSegment', Part: FieldGroupSegment },
-])("gives a $name's render props to `className` and `children`", async ({ Part }) => {
+    { Component: FieldGroup, name: 'FieldGroup' },
+    { Component: FieldGroupSegment, name: 'FieldGroupSegment' },
+])("gives a $name's render props to `className` and `children`", async ({ Component }) => {
     const screen = await render(
-        <Part
+        <Component
             className={({ isFocusWithin }) => (isFocusWithin ? 'on' : 'off')}
             data-testid='part'
         >
@@ -39,7 +39,7 @@ test.each([
                     {isFocusWithin ? 'Focused' : 'Not focused'}
                 </>
             )}
-        </Part>
+        </Component>
     )
     const part = screen.getByTestId('part')
     await expect.element(part).toHaveTextContent('Not focused')
