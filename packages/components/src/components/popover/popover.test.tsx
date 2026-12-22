@@ -10,15 +10,18 @@ import { DialogTrigger } from '../dialog/dialog'
 import { Popover, PopoverDialog } from './popover'
 
 const popover = (props?: Partial<PopoverProps>) => (
-    <DialogTrigger>
-        <Button>Details</Button>
-        <Popover
-            data-testid='popover'
-            {...props}
-        >
-            <PopoverDialog aria-label='Release'>Fixes the build.</PopoverDialog>
-        </Popover>
-    </DialogTrigger>
+    <>
+        <p>The page behind</p>
+        <DialogTrigger>
+            <Button>Details</Button>
+            <Popover
+                data-testid='popover'
+                {...props}
+            >
+                <PopoverDialog aria-label='Release'>Fixes the build.</PopoverDialog>
+            </Popover>
+        </DialogTrigger>
+    </>
 )
 
 test('opens from its trigger, and closes with Escape, giving focus back', async () => {
@@ -40,7 +43,7 @@ test('closes when pressed outside', async () => {
     await screen.getByRole('button', { name: 'Details' }).click()
     await expect.element(screen.getByRole('dialog')).toBeVisible()
 
-    await userEvent.click(document.documentElement, { position: { x: 5, y: 500 } })
+    await screen.getByText('The page behind').click({ force: true })
 
     await expect.element(screen.getByRole('dialog')).not.toBeInTheDocument()
 })

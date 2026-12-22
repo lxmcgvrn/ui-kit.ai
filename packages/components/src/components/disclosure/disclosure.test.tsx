@@ -1,7 +1,9 @@
 import { createRef } from 'react'
 import { expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
+import { userEvent } from 'vitest/browser'
 
+import { Link } from '../link/link'
 import { Disclosure, DisclosureButton, DisclosurePanel } from './disclosure'
 
 const children = (
@@ -48,21 +50,25 @@ test("gives each part's state to a `className` that is a function", async () => 
             className={({ isExpanded }) => (isExpanded ? 'on' : 'off')}
             data-testid='disclosure'
             defaultExpanded
+            isDisabled
         >
-            <DisclosureButton className={({ isDisabled }) => (isDisabled ? 'off' : 'on')}>
+            <DisclosureButton className={({ isDisabled }) => (isDisabled ? 'on' : 'off')}>
                 Details
             </DisclosureButton>
             <DisclosurePanel
-                className={({ isFocusVisibleWithin }) => (isFocusVisibleWithin ? 'off' : 'on')}
+                className={({ isFocusVisibleWithin }) => (isFocusVisibleWithin ? 'on' : 'off')}
                 data-testid='panel'
             >
-                Fixes the build.
+                <Link href='/changelog'>Changelog</Link>
             </DisclosurePanel>
         </Disclosure>
     )
 
     await expect.element(screen.getByTestId('disclosure')).toHaveClass('on')
     await expect.element(screen.getByRole('button')).toHaveClass('on')
+
+    await userEvent.tab()
+
     await expect.element(screen.getByTestId('panel')).toHaveClass('on')
 })
 

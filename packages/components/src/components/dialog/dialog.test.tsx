@@ -18,23 +18,26 @@ import {
 } from './dialog'
 
 const modal = (props?: Partial<DialogModalOverlayProps>, onPress?: () => void) => (
-    <DialogTrigger>
-        <Button>Open</Button>
-        <DialogModalOverlay {...props}>
-            <DialogModal>
-                <Dialog>
-                    <DialogHeader>
-                        <DialogTitle>Publish</DialogTitle>
-                        <DialogCloseButton onPress={onPress} />
-                    </DialogHeader>
-                    <DialogContent>Publish 1.0.0?</DialogContent>
-                    <DialogFooter>
-                        <Button slot='close'>Cancel</Button>
-                    </DialogFooter>
-                </Dialog>
-            </DialogModal>
-        </DialogModalOverlay>
-    </DialogTrigger>
+    <>
+        <p>The page behind</p>
+        <DialogTrigger>
+            <Button>Open</Button>
+            <DialogModalOverlay {...props}>
+                <DialogModal>
+                    <Dialog>
+                        <DialogHeader>
+                            <DialogTitle>Publish</DialogTitle>
+                            <DialogCloseButton onPress={onPress} />
+                        </DialogHeader>
+                        <DialogContent>Publish 1.0.0?</DialogContent>
+                        <DialogFooter>
+                            <Button slot='close'>Cancel</Button>
+                        </DialogFooter>
+                    </Dialog>
+                </DialogModal>
+            </DialogModalOverlay>
+        </DialogTrigger>
+    </>
 )
 
 test('opens from its trigger, named by its title', async () => {
@@ -83,7 +86,7 @@ test('closes when pressed outside', async () => {
     const screen = await render(modal())
     await screen.getByRole('button', { name: 'Open' }).click()
 
-    await userEvent.click(document.documentElement, { position: { x: 5, y: 500 } })
+    await screen.getByText('The page behind').click({ force: true })
 
     await expect.element(screen.getByRole('dialog')).not.toBeInTheDocument()
 })
@@ -92,7 +95,7 @@ test('stays open when pressed outside, if `isDismissable` is false', async () =>
     const screen = await render(modal({ isDismissable: false }))
     await screen.getByRole('button', { name: 'Open' }).click()
 
-    await userEvent.click(document.documentElement, { position: { x: 5, y: 500 } })
+    await screen.getByText('The page behind').click({ force: true })
 
     await expect.element(screen.getByRole('dialog')).toBeVisible()
 })
@@ -100,7 +103,7 @@ test('stays open when pressed outside, if `isDismissable` is false', async () =>
 test("gives its modal's and its close button's state to class names that are functions", async () => {
     const screen = await render(
         <DialogModal
-            className={({ isEntering }) => (isEntering ? 'off' : 'on')}
+            className={({ state }) => (state.isOpen ? 'on' : 'off')}
             data-testid='modal'
             isOpen
         >

@@ -98,7 +98,11 @@ test("gives each part's state to a `className` that is a function", async () => 
     await expect.element(screen.getByTestId('tabs')).toHaveClass('tabs-horizontal')
     await expect.element(screen.getByRole('tablist')).toHaveClass('list-horizontal')
     await expect.element(screen.getByRole('tab')).toHaveClass('on')
-    await expect.element(screen.getByRole('tabpanel')).toHaveClass('off')
+
+    await userEvent.tab()
+    await userEvent.tab()
+
+    await expect.element(screen.getByRole('tabpanel')).toHaveClass('on')
 })
 
 test("puts each part's `className` over its own", async () => {

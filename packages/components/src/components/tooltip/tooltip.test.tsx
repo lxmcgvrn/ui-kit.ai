@@ -42,11 +42,16 @@ test('stays closed when its trigger is disabled', async () => {
 })
 
 test('shows while its trigger is hovered', async () => {
-    const screen = await render(tooltip())
-    await expect.element(screen.getByRole('tooltip')).not.toBeInTheDocument()
+    const screen = await render(
+        <>
+            <p>License</p>
+            {tooltip()}
+        </>
+    )
 
     // React Aria ignores a hover until the mouse has moved.
-    await userEvent.hover(document.documentElement, { position: { x: 5, y: 500 } })
+    await screen.getByText('License').hover()
+    await expect.element(screen.getByRole('tooltip')).not.toBeInTheDocument()
     await screen.getByRole('button').hover()
     await expect.element(screen.getByRole('tooltip')).toHaveTextContent('Only you can see this')
 
@@ -65,7 +70,10 @@ test('names its info button, unless given an `aria-label`', async () => {
 test("gives each part's state to a `className` that is a function", async () => {
     const screen = await render(
         <TooltipTrigger defaultOpen>
-            <TooltipInfoButton className={({ isDisabled }) => (isDisabled ? 'on' : 'off')} />
+            <TooltipInfoButton
+                className={({ isDisabled }) => (isDisabled ? 'on' : 'off')}
+                isDisabled
+            />
             <Tooltip
                 className={({ placement }) => `on-${placement}`}
                 placement='bottom'
@@ -75,7 +83,7 @@ test("gives each part's state to a `className` that is a function", async () => 
         </TooltipTrigger>
     )
 
-    await expect.element(screen.getByRole('button')).toHaveClass('off')
+    await expect.element(screen.getByRole('button')).toHaveClass('on')
     await expect.element(screen.getByRole('tooltip')).toHaveClass('on-bottom')
 })
 

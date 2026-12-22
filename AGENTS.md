@@ -129,6 +129,10 @@ in "puts each part's `className` over its own".
   `querySelector` only for what neither can reach, such as highlighted code.
 - Act through the locator, as in `button.click()`, and use `userEvent` for the
   keyboard. Check with `await expect.element()`, which waits.
+- Point at an element, never at coordinates. To press outside a dialog, press
+  some text on the page behind it.
+- Check a state that's on, such as `isSelected`. A check that one is off passes
+  even when the component gives no state at all.
 - Render the least that shows the behavior. Share what several tests render, and
   leave mocks alone afterwards, as Vitest restores them.
 - Break the component to see each new test fail.

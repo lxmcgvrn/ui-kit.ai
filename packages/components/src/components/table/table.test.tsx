@@ -170,10 +170,13 @@ test("gives each part's state to a `className` that is a function", async () => 
     const screen = await render(
         <Table
             aria-label='Fruit'
-            className={({ isFocused }) => (isFocused ? 'on' : 'off')}
+            className={({ state }) => (state.selectionManager.isEmpty ? 'off' : 'on')}
+            selectedKeys={['apple']}
+            selectionMode='single'
         >
             <TableHeader>
                 <Column
+                    allowsSorting
                     className={({ allowsSorting }) => (allowsSorting ? 'on' : 'off')}
                     isRowHeader
                 >
@@ -184,18 +187,21 @@ test("gives each part's state to a `className` that is a function", async () => 
                 <Row
                     className={({ isSelected }) => (isSelected ? 'on' : 'off')}
                     data-testid='row'
+                    id='apple'
                 >
-                    <Cell className={({ isFocused }) => (isFocused ? 'on' : 'off')}>Apple</Cell>
+                    <Cell className={({ isSelected }) => (isSelected ? 'on' : 'off')}>Apple</Cell>
                 </Row>
             </TableBody>
         </Table>
     )
 
-    await expect.element(screen.getByRole('grid')).toHaveClass('off')
+    await expect.element(screen.getByRole('grid')).toHaveClass('on')
     // The element inside the column that takes its `className` has no role.
-    expect(screen.getByRole('columnheader').element().querySelector('.off')).toBeInTheDocument()
-    await expect.element(screen.getByTestId('row')).toHaveClass('off')
-    await expect.element(screen.getByRole('rowheader')).toHaveClass('off')
+    expect(
+        screen.getByRole('columnheader', { name: 'Name' }).element().querySelector('.on')
+    ).toBeInTheDocument()
+    await expect.element(screen.getByTestId('row')).toHaveClass('on')
+    await expect.element(screen.getByRole('rowheader')).toHaveClass('on')
 })
 
 test("puts each part's `className` over its own", async () => {
