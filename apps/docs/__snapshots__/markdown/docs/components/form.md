@@ -30,7 +30,7 @@ import { Button, FieldError, Form, Input, Label, TextField } from "@ui-kit.ai/co
 
 ## Usage guidelines
 
-A `Form` checks its fields with React Aria's validation, such as `isRequired` and `validate`. Use a form library for state the fields can't hold, such as one field that depends on another. It owns each field's value and error, and the field shows them with `isInvalid` and a `FieldError`.
+A `Form` checks its fields with React Aria's validation, such as `isRequired` and `validate`, and each field shows its error in a `FieldError`. With a form library, the library checks the fields instead, and each field shows the library's error with `isInvalid` and a `FieldError`.
 
 For reference, the examples below and on each field's page use a few form libraries, provided as is. See each library's docs to learn more. If you need another one documented, [open an issue](https://github.com/lxmcgvrn/ui-kit.ai/issues/new/choose).
 
@@ -41,6 +41,7 @@ For reference, the examples below and on each field's page use a few form librar
 -   **Do:** Mark a required field `isRequired`, so assistive technology announces it.
 -   **Don't:** Check one field with both React Aria's validation and a form library's.
 -   **Don't:** Give a form library's `ref` to the field: it's a `div`, which can't take focus.
+-   **Don't:** Add a form library to a form that React Aria's validation covers. Reach for one when its fields depend on each other, or if you want every form in your app to work the same way.
 
 ## Examples
 
