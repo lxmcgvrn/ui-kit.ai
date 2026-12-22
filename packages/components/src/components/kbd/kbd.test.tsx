@@ -17,7 +17,6 @@ test('puts its `className` over its own, and passes on its other props', async (
 
     await expect.element(kbd).toHaveTextContent('⌘ K')
     await expect.element(kbd).toHaveClass('px-2')
-    await expect.element(kbd).not.toHaveClass('px-1')
 })
 
 test('gives its ref to its root element', async () => {

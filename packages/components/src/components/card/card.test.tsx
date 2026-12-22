@@ -56,15 +56,15 @@ test("gives a `CardLink`'s state to children and class names that are functions"
 })
 
 test.each([
-    { className: 'rounded-none', name: 'Card', own: 'rounded-lg', Part: Card },
-    { className: 'px-8', name: 'CardHeader', own: 'px-4', Part: CardHeader },
-    { className: 'text-xl', name: 'CardTitle', own: 'text-base', Part: CardTitle },
-    { className: 'px-8', name: 'CardBody', own: 'px-4', Part: CardBody },
-    { className: 'px-8', name: 'CardFooter', own: 'px-4', Part: CardFooter },
-    { className: 'rounded-none', name: 'CardLink', own: 'rounded-lg', Part: CardLink },
+    { className: 'rounded-none', name: 'Card', Part: Card },
+    { className: 'px-8', name: 'CardHeader', Part: CardHeader },
+    { className: 'text-xl', name: 'CardTitle', Part: CardTitle },
+    { className: 'px-8', name: 'CardBody', Part: CardBody },
+    { className: 'px-8', name: 'CardFooter', Part: CardFooter },
+    { className: 'rounded-none', name: 'CardLink', Part: CardLink },
 ])(
     "puts a $name's `className` over its own, and passes on its other props",
-    async ({ className, own, Part }) => {
+    async ({ className, Part }) => {
         const screen = await render(
             <Part
                 className={className}
@@ -75,7 +75,6 @@ test.each([
         )
 
         await expect.element(screen.getByTestId('part')).toHaveClass(className)
-        await expect.element(screen.getByTestId('part')).not.toHaveClass(own)
     }
 )
 

@@ -3,25 +3,12 @@ import { expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 
-import type { SearchFieldClearButtonProps, SearchFieldProps } from './search-field'
+import type { SearchFieldProps } from './search-field'
 
 import { FieldGroup } from '../field-group/field-group'
 import { Input } from '../input/input'
 import { Label } from '../label/label'
 import { SearchField, SearchFieldClearButton } from './search-field'
-
-test('takes a width from its `className` over its own', async () => {
-    const screen = await render(
-        <SearchField
-            aria-label='Search'
-            className='w-[300px]'
-        />
-    )
-
-    const field = screen.container.firstElementChild
-    expect(field?.classList).toContain('w-[300px]')
-    expect(field?.classList).not.toContain('w-full')
-})
 
 const field = (props?: Partial<SearchFieldProps>) => (
     <SearchField {...props}>
@@ -80,42 +67,49 @@ test.each([{ isDisabled: true }, { isReadOnly: true }])(
     async (props) => {
         const screen = await render(field({ ...props, defaultValue: 'kite' }))
 
-        await userEvent.click(screen.getByRole('button'), { force: true })
+        await screen.getByRole('button').click({ force: true })
 
         await expect.element(screen.getByRole('searchbox')).toHaveValue('kite')
     }
 )
 
-test('gives its state to children and class names that are functions', async () => {
+test("gives each part's state to children and class names that are functions", async () => {
     const screen = await render(
         <SearchField
             aria-label='Search'
-            className={({ isEmpty }) => (isEmpty ? 'on' : 'off')}
+            className={({ isDisabled }) => (isDisabled ? 'on' : 'off')}
             data-testid='field'
+            isDisabled
         >
-            {({ isEmpty }) => (isEmpty ? 'Empty' : 'Filled')}
+            {({ isDisabled }) => (
+                <>
+                    <SearchFieldClearButton
+                        className={({ isDisabled }) => (isDisabled ? 'on' : 'off')}
+                    />
+                    {isDisabled ? 'Disabled' : 'Enabled'}
+                </>
+            )}
         </SearchField>
     )
 
-    await expect.element(screen.getByTestId('field')).toHaveTextContent('Empty')
+    await expect.element(screen.getByTestId('field')).toHaveTextContent('Disabled')
     await expect.element(screen.getByTestId('field')).toHaveClass('on')
+    await expect.element(screen.getByRole('button')).toHaveClass('on')
 })
 
-test("adds its clear button's `className`, which can be a function", async () => {
-    const clearButton = (className: SearchFieldClearButtonProps['className']) => (
+test("puts each part's `className` over its own", async () => {
+    const screen = await render(
         <SearchField
             aria-label='Search'
-            defaultValue='kite'
+            className='w-64'
+            data-testid='field'
         >
-            <SearchFieldClearButton className={className} />
+            <SearchFieldClearButton className='group-empty:visible' />
         </SearchField>
     )
-    const screen = await render(clearButton('px-2'))
-    await expect.element(screen.getByRole('button')).toHaveClass('px-2')
-    await expect.element(screen.getByRole('button')).not.toHaveClass('px-1')
 
-    await screen.rerender(clearButton(({ isDisabled }) => (isDisabled ? 'on' : 'off')))
-    await expect.element(screen.getByRole('button')).toHaveClass('off')
+    await expect.element(screen.getByTestId('field')).toHaveClass('w-64')
+    await expect.element(screen.getByRole('button')).toHaveClass('group-empty:visible')
 })
 
 test('gives refs to each of its parts', async () => {
@@ -139,17 +133,9 @@ test('gives refs to each of its parts', async () => {
 })
 
 test('focuses its control when its label is clicked', async () => {
-    const screen = await render(
-        <SearchField>
-            <Label>Name</Label>
-            <FieldGroup>
-                <Input />
-                <SearchFieldClearButton />
-            </FieldGroup>
-        </SearchField>
-    )
+    const screen = await render(field())
 
-    await screen.getByText('Name', { exact: true }).click()
+    await screen.getByText('Search', { exact: true }).click()
 
-    await expect.element(screen.getByRole('searchbox', { name: 'Name' })).toHaveFocus()
+    await expect.element(screen.getByRole('searchbox', { name: 'Search' })).toHaveFocus()
 })

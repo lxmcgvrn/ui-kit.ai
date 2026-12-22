@@ -68,7 +68,6 @@ test('puts its `className` over its own', async () => {
     )
 
     await expect.element(screen.getByText('Enter a name')).toHaveClass('mt-2')
-    await expect.element(screen.getByText('Enter a name')).not.toHaveClass('mt-1')
 })
 
 test('gives its ref to its root element', async () => {

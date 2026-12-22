@@ -14,7 +14,7 @@ describe.each([
         const screen = await render(<Component onPress={onPress}>Save</Component>)
         const element = screen.getByRole(role, { name: 'Save' })
 
-        await userEvent.click(element)
+        await element.click()
         expect(onPress).toHaveBeenCalledOnce()
 
         await screen.rerender(
@@ -25,7 +25,7 @@ describe.each([
                 Save
             </Component>
         )
-        await userEvent.click(element, { force: true })
+        await element.click({ force: true })
         expect(onPress).toHaveBeenCalledOnce()
     })
 
@@ -81,7 +81,6 @@ describe.each([
         const element = screen.getByRole(role)
 
         await expect.element(element).toHaveClass('px-8', 'error')
-        await expect.element(element).not.toHaveClass('px-4')
     })
 })
 
@@ -96,7 +95,7 @@ describe('Button', () => {
         const onPress = vi.fn()
         const screen = await render(<Button onPress={onPress}>Save</Button>)
         const button = screen.getByRole('button')
-        await userEvent.click(button)
+        await button.click()
 
         await screen.rerender(
             <Button
@@ -106,7 +105,7 @@ describe('Button', () => {
                 Save
             </Button>
         )
-        await userEvent.click(button, { force: true })
+        await button.click({ force: true })
         await userEvent.keyboard('{Enter}')
 
         expect(onPress).toHaveBeenCalledOnce()
@@ -136,14 +135,14 @@ describe('Button', () => {
             </form>
         )
 
-        await userEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+        await screen.getByRole('button', { name: 'Cancel' }).click()
         expect(onSubmit).not.toHaveBeenCalled()
 
-        await userEvent.click(screen.getByRole('button', { name: 'Save' }))
+        await screen.getByRole('button', { name: 'Save' }).click()
         expect(onSubmit).toHaveBeenCalledOnce()
     })
 
-    test('gives its ref to the button', async () => {
+    test('gives its ref to its root element', async () => {
         const ref = createRef<HTMLButtonElement>()
         await render(<Button ref={ref}>Save</Button>)
 
@@ -160,7 +159,7 @@ describe('LinkButton', () => {
             .toHaveAttribute('href', '/docs')
     })
 
-    test('gives its ref to the link', async () => {
+    test('gives its ref to its root element', async () => {
         const ref = createRef<HTMLAnchorElement>()
         await render(
             <LinkButton

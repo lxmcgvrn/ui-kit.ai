@@ -51,24 +51,21 @@ test.each([
     await expect.element(part).toHaveClass('on')
 })
 
-test.each([
-    { className: 'items-end', name: 'FieldGroup', own: 'items-center', Part: FieldGroup },
-    {
-        className: 'items-end',
-        name: 'FieldGroupSegment',
-        own: 'items-center',
-        Part: FieldGroupSegment,
-    },
-])("puts a $name's `className` over its own", async ({ className, own, Part }) => {
+test("puts each part's `className` over its own", async () => {
     const screen = await render(
-        <Part
-            className={className}
-            data-testid='part'
-        />
+        <FieldGroup
+            className='items-end'
+            data-testid='group'
+        >
+            <FieldGroupSegment
+                className='items-end'
+                data-testid='segment'
+            />
+        </FieldGroup>
     )
 
-    await expect.element(screen.getByTestId('part')).toHaveClass(className)
-    await expect.element(screen.getByTestId('part')).not.toHaveClass(own)
+    await expect.element(screen.getByTestId('group')).toHaveClass('items-end')
+    await expect.element(screen.getByTestId('segment')).toHaveClass('items-end')
 })
 
 test('gives refs to each of its parts', async () => {

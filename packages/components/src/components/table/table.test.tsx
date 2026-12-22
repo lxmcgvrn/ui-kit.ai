@@ -3,7 +3,6 @@ import type { Selection as RACSelection } from 'react-aria-components'
 import { createRef } from 'react'
 import { expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
-import { userEvent } from 'vitest/browser'
 
 import { Cell, Column, ResizableTableContainer, Row, Table, TableBody, TableHeader } from './table'
 
@@ -38,13 +37,13 @@ test("selects a row with its checkbox, and every row with the header's", async (
     const pear = screen.getByRole('checkbox', { name: 'Select Pear' })
     const apple = screen.getByRole('checkbox', { name: 'Select Apple' })
 
-    await userEvent.click(pear, { force: true })
+    await pear.click({ force: true })
     await expect.element(pear).toBeChecked()
     await expect.element(apple).not.toBeChecked()
     await expect.element(all).toBePartiallyChecked()
     expect([...(onSelectionChange.mock.lastCall?.[0] ?? [])]).toEqual(['pear'])
 
-    await userEvent.click(all, { force: true })
+    await all.click({ force: true })
     await expect.element(apple).toBeChecked()
     await expect.element(all).toBeChecked()
     expect(onSelectionChange).toHaveBeenLastCalledWith('all')
@@ -167,6 +166,38 @@ test('has a cell for each of its `columns`', async () => {
     await expect.element(screen.getByRole('gridcell')).toHaveTextContent('Red')
 })
 
+test("gives each part's state to a `className` that is a function", async () => {
+    const screen = await render(
+        <Table
+            aria-label='Fruit'
+            className={({ isFocused }) => (isFocused ? 'on' : 'off')}
+        >
+            <TableHeader>
+                <Column
+                    className={({ allowsSorting }) => (allowsSorting ? 'on' : 'off')}
+                    isRowHeader
+                >
+                    Name
+                </Column>
+            </TableHeader>
+            <TableBody>
+                <Row
+                    className={({ isSelected }) => (isSelected ? 'on' : 'off')}
+                    data-testid='row'
+                >
+                    <Cell className={({ isFocused }) => (isFocused ? 'on' : 'off')}>Apple</Cell>
+                </Row>
+            </TableBody>
+        </Table>
+    )
+
+    await expect.element(screen.getByRole('grid')).toHaveClass('off')
+    // The element inside the column that takes its `className` has no role.
+    expect(screen.getByRole('columnheader').element().querySelector('.off')).toBeInTheDocument()
+    await expect.element(screen.getByTestId('row')).toHaveClass('off')
+    await expect.element(screen.getByRole('rowheader')).toHaveClass('off')
+})
+
 test("puts each part's `className` over its own", async () => {
     const screen = await render(
         <ResizableTableContainer
@@ -197,18 +228,12 @@ test("puts each part's `className` over its own", async () => {
         </ResizableTableContainer>
     )
 
-    for (const element of [
-        screen.getByTestId('container'),
-        screen.getByRole('grid'),
-        screen.getByTestId('row'),
-    ])
-        await expect.element(element).not.toHaveClass('w-full')
     await expect.element(screen.getByTestId('container')).toHaveClass('w-64')
+    await expect.element(screen.getByRole('grid')).toHaveClass('w-fit')
+    // The element inside the column that takes its `className` has no role.
+    expect(screen.getByRole('columnheader').element().querySelector('.px-2')).toBeInTheDocument()
+    await expect.element(screen.getByTestId('row')).toHaveClass('w-fit')
     await expect.element(screen.getByRole('rowheader')).toHaveClass('px-2')
-    await expect.element(screen.getByRole('rowheader')).not.toHaveClass('px-4')
-    expect(screen.getByRole('columnheader').element().querySelector('.px-2')).toHaveTextContent(
-        'Name'
-    )
 })
 
 test('gives refs to each of its parts', async () => {

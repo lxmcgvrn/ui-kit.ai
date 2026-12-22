@@ -75,10 +75,9 @@ test('puts its `className` over its own', async () => {
     )
 
     await expect.element(screen.getByRole('textbox')).toHaveClass('px-2')
-    await expect.element(screen.getByRole('textbox')).not.toHaveClass('px-3')
 })
 
-test('gives its ref to the input', async () => {
+test('gives its ref to its root element', async () => {
     const ref = createRef<HTMLInputElement>()
 
     await render(

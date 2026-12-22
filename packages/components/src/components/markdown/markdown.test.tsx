@@ -7,10 +7,10 @@ import { Markdown } from './markdown'
 const FENCE = '```ts\nconst a = 1\n```'
 
 test('highlights a code block that names its language', async () => {
-    const { container } = await render(<Markdown>{FENCE}</Markdown>)
+    const screen = await render(<Markdown>{FENCE}</Markdown>)
 
-    await expect.poll(() => container.querySelectorAll('pre span').length).toBeGreaterThan(1)
-    expect(container.querySelector('pre')?.textContent).toBe('const a = 1')
+    await expect.poll(() => screen.container.querySelectorAll('pre span').length).toBeGreaterThan(1)
+    expect(screen.container.querySelector('pre')?.textContent).toBe('const a = 1')
 })
 
 test('keeps code that a plugin has highlighted', async () => {
@@ -18,11 +18,11 @@ test('keeps code that a plugin has highlighted', async () => {
         const code = tree.children[0]?.children[0]
         if (code) code.children = [{ ...code, children: code.children, tagName: 'mark' }]
     }
-    const { container } = await render(
+    const screen = await render(
         <Markdown options={{ rehypePlugins: [rehypeMark] }}>{FENCE}</Markdown>
     )
 
-    expect(container.querySelector('pre mark')?.textContent).toBe('const a = 1\n')
+    expect(screen.container.querySelector('pre mark')?.textContent).toBe('const a = 1\n')
 })
 
 test('renders Markdown, with tables', async () => {
@@ -67,7 +67,7 @@ test('copies the code of a code block', async () => {
 test('adds its `className`', async () => {
     const screen = await render(<Markdown className='max-w-lg'>Release</Markdown>)
 
-    expect(screen.container.firstElementChild?.classList).toContain('max-w-lg')
+    expect(screen.container.firstElementChild).toHaveClass('max-w-lg')
 })
 
 test('gives its ref to its root element', async () => {

@@ -1,5 +1,5 @@
 import { createRef } from 'react'
-import { describe, expect, it, test } from 'vitest'
+import { expect, test } from 'vitest'
 import { render } from 'vitest-browser-react'
 
 import { Avatar, getInitials } from './avatar'
@@ -8,13 +8,13 @@ const PICTURE = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAA
 
 test('shows the initials of its `name`, or `?` without one', async () => {
     const screen = await render(<Avatar name='Ada Lovelace' />)
-    expect(screen.container).toHaveTextContent('AL')
+    await expect.element(screen.getByText('AL')).toBeVisible()
 
     await screen.rerender(<Avatar />)
-    expect(screen.container).toHaveTextContent('?')
+    await expect.element(screen.getByText('?')).toBeVisible()
 })
 
-test('shows its picture in place of its initials', async () => {
+test('shows its picture in place of its initials, named after the person', async () => {
     const screen = await render(
         <Avatar
             name='Ada Lovelace'
@@ -22,19 +22,10 @@ test('shows its picture in place of its initials', async () => {
         />
     )
 
-    await expect.element(screen.getByRole('img')).toHaveAttribute('src', PICTURE)
-    expect(screen.container).toHaveTextContent('')
-})
-
-test('names its picture after the person', async () => {
-    const screen = await render(
-        <Avatar
-            name='Ada Lovelace'
-            src={PICTURE}
-        />
-    )
-
-    await expect.element(screen.getByRole('img')).toHaveAccessibleName('Ada Lovelace')
+    await expect
+        .element(screen.getByRole('img', { name: 'Ada Lovelace' }))
+        .toHaveAttribute('src', PICTURE)
+    await expect.element(screen.getByText('AL')).not.toBeInTheDocument()
 })
 
 test('goes back to its initials when its `src` is removed', async () => {
@@ -73,9 +64,9 @@ test('shows a loader in place of its picture and initials', async () => {
         />
     )
 
-    expect(screen.container.querySelector('svg')).toBeInTheDocument()
-    expect(screen.container.querySelector('img')).not.toBeInTheDocument()
-    expect(screen.container).toHaveTextContent('')
+    await expect.element(screen.getByRole('img', { includeHidden: true })).toBeVisible()
+    await expect.element(screen.getByRole('img', { name: 'Ada Lovelace' })).not.toBeInTheDocument()
+    await expect.element(screen.getByText('AL')).not.toBeInTheDocument()
 })
 
 test('puts its `className` over its own', async () => {
@@ -87,7 +78,6 @@ test('puts its `className` over its own', async () => {
     )
 
     await expect.element(screen.getByText('AL')).toHaveClass('size-6')
-    await expect.element(screen.getByText('AL')).not.toHaveClass('size-12')
 })
 
 test.each([{ name: 'Ada Lovelace' }, { src: 'data:,' }, { isLoading: true }])(
@@ -106,21 +96,11 @@ test.each([{ name: 'Ada Lovelace' }, { src: 'data:,' }, { isLoading: true }])(
     }
 )
 
-describe('getInitials', () => {
-    it('single word name', () => {
-        expect(getInitials('Foo')).toBe('F')
-    })
-    it('two word name', () => {
-        expect(getInitials('Foo Bar')).toBe('FB')
-    })
-    it('three word name', () => {
-        expect(getInitials('Foo Bar')).toBe('FB')
-    })
-    it('undefined', () => {
-        expect(getInitials()).toBe('?')
-    })
-    it('null', () => {
-        // @ts-expect-error test case
-        expect(getInitials(null)).toBe('?')
-    })
+test.each([
+    { initials: 'A', name: 'Ada' },
+    { initials: 'AL', name: 'Ada Lovelace' },
+    { initials: 'AK', name: 'Ada King Lovelace' },
+    { initials: '?', name: undefined },
+])('`getInitials` gives $initials for $name', ({ initials, name }) => {
+    expect(getInitials(name)).toBe(initials)
 })

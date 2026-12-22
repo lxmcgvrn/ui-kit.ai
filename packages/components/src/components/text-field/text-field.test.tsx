@@ -84,7 +84,7 @@ test('goes back to its `defaultValue` when its form is reset', async () => {
     )
 
     await userEvent.type(screen.getByLabelText('City'), 's')
-    await userEvent.click(screen.getByRole('button', { name: 'Reset' }))
+    await screen.getByRole('button', { name: 'Reset' }).click()
 
     await expect.element(screen.getByLabelText('City')).toHaveValue('Pari')
 })
@@ -100,7 +100,7 @@ test('clears its value', async () => {
         </TextField>
     )
 
-    await userEvent.click(screen.getByRole('button', { name: 'Clear' }))
+    await screen.getByRole('button', { name: 'Clear' }).click()
 
     await expect.element(screen.getByLabelText('City')).toHaveValue('')
     expect(onChange).toHaveBeenCalledExactlyOnceWith('')
@@ -127,7 +127,7 @@ test('copies what was typed', async () => {
     const screen = await render(<TextField defaultValue='Pari'>{children}</TextField>)
 
     await userEvent.type(screen.getByLabelText('City'), 's')
-    await userEvent.click(screen.getByRole('button', { name: 'Copy to clipboard' }))
+    await screen.getByRole('button', { name: 'Copy to clipboard' }).click()
 
     expect(writeText).toHaveBeenCalledExactlyOnceWith('Paris')
 })
@@ -135,10 +135,10 @@ test('copies what was typed', async () => {
 test('shows and hides a password', async () => {
     const screen = await render(<TextField type='password'>{children}</TextField>)
 
-    await userEvent.click(screen.getByRole('button', { name: 'Show' }))
+    await screen.getByRole('button', { name: 'Show' }).click()
     await expect.element(screen.getByLabelText('City')).toHaveAttribute('type', 'text')
 
-    await userEvent.click(screen.getByRole('button', { name: 'Hide' }))
+    await screen.getByRole('button', { name: 'Hide' }).click()
     await expect.element(screen.getByLabelText('City')).toHaveAttribute('type', 'password')
 })
 
@@ -156,20 +156,51 @@ test('is described by its description and its error', async () => {
         .toHaveAccessibleDescription('Where you live Enter a city')
 })
 
-test('gives its state to children and class names that are functions', async () => {
+test("gives each part's state to children and class names that are functions", async () => {
     const screen = await render(
         <TextField
-            aria-label='City'
             className={({ isDisabled }) => (isDisabled ? 'on' : 'off')}
             data-testid='field'
             isDisabled
         >
-            {({ isDisabled }) => (isDisabled ? 'Disabled' : 'Enabled')}
+            {({ isDisabled }) => (
+                <>
+                    <Label>{isDisabled ? 'Disabled' : 'Enabled'}</Label>
+                    <Input />
+                    <TextFieldClearButton
+                        className={({ isDisabled }) => (isDisabled ? 'on' : 'off')}
+                    />
+                </>
+            )}
         </TextField>
     )
 
-    await expect.element(screen.getByTestId('field')).toHaveTextContent('Disabled')
+    await expect.element(screen.getByRole('textbox', { name: 'Disabled' })).toBeVisible()
     await expect.element(screen.getByTestId('field')).toHaveClass('on')
+    await expect.element(screen.getByRole('button', { name: 'Clear' })).toHaveClass('on')
+})
+
+test("puts each part's `className` over its own", async () => {
+    const screen = await render(
+        <TextField
+            aria-label='City'
+            className='w-64'
+            data-testid='field'
+        >
+            <TextFieldClearButton className='transition-none' />
+            <TextFieldCopyButton className='px-2' />
+            <TextFieldVisibilityButton className='px-2' />
+        </TextField>
+    )
+
+    await expect.element(screen.getByTestId('field')).toHaveClass('w-64')
+    await expect
+        .element(screen.getByRole('button', { name: 'Clear' }))
+        .toHaveClass('transition-none')
+    await expect
+        .element(screen.getByRole('button', { name: 'Copy to clipboard' }))
+        .toHaveClass('px-2')
+    await expect.element(screen.getByRole('button', { name: 'Hide' })).toHaveClass('px-2')
 })
 
 test('gives refs to each of its parts', async () => {
@@ -222,7 +253,6 @@ describe.each([
     afterEach(() => {
         expect(console.error).not.toHaveBeenCalled()
         expect(console.warn).not.toHaveBeenCalled()
-        vi.restoreAllMocks()
     })
 
     test("marks it required, and shows no error before it's submitted", async () => {

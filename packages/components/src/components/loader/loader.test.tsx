@@ -24,7 +24,6 @@ test('puts its `className` over its own', async () => {
     )
 
     await expect.element(screen.getByTestId('loader')).toHaveClass('animate-none')
-    await expect.element(screen.getByTestId('loader')).not.toHaveClass('animate-spin')
 })
 
 test('gives its ref to its root element', async () => {

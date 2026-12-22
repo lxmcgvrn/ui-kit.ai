@@ -39,6 +39,21 @@ test('shows its actions, which can be pressed', async () => {
     expect(onPress).toHaveBeenCalledOnce()
 })
 
+test('takes actions without a `key`', async () => {
+    const consoleError = vi.spyOn(console, 'error')
+    const undo = <Button>Undo</Button>
+    const close = <Button>Close</Button>
+
+    await render(
+        <Alert
+            actions={[undo, close]}
+            text='Saved'
+        />
+    )
+
+    expect(consoleError).not.toHaveBeenCalled()
+})
+
 test('hides its icon from screen readers', async () => {
     const screen = await render(
         <Alert
@@ -54,31 +69,13 @@ test('puts its `className` over its own, and adds its `intent`', async () => {
     const screen = await render(
         <Alert
             className='w-64'
+            data-testid='alert'
             intent='success'
             text='Saved'
         />
     )
-    const alert = screen.container.firstElementChild
 
-    expect(alert?.classList).toContain('w-64')
-    expect(alert?.classList).toContain('success')
-    expect(alert?.classList).not.toContain('w-full')
-})
-
-test('takes actions without a `key`', async () => {
-    const consoleError = vi.spyOn(console, 'error')
-    const undo = <Button>Undo</Button>
-    const close = <Button>Close</Button>
-
-    await render(
-        <Alert
-            actions={[undo, close]}
-            text='Saved'
-        />
-    )
-
-    expect(consoleError).not.toHaveBeenCalled()
-    consoleError.mockRestore()
+    await expect.element(screen.getByTestId('alert')).toHaveClass('w-64', 'success')
 })
 
 test('gives its ref to its root element', async () => {

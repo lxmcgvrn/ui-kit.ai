@@ -37,6 +37,6 @@ test('lists the options its own `filter` keeps', async () => {
     await userEvent.type(screen.getByRole('searchbox'), 'ea')
     await expect.element(screen.getByRole('option')).not.toBeInTheDocument()
 
-    await userEvent.fill(screen.getByRole('searchbox'), 'Pe')
+    await screen.getByRole('searchbox').fill('Pe')
     await expect.element(screen.getByRole('option', { name: 'Pear' })).toBeVisible()
 })

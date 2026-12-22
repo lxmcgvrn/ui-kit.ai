@@ -28,7 +28,6 @@ test('puts its `className` over its own, and passes on its other props', async (
     const heading = screen.getByRole('heading')
 
     await expect.element(heading).toHaveClass('mb-0')
-    await expect.element(heading).not.toHaveClass('mb-4')
     await expect.element(heading).toHaveAttribute('id', 'releases')
 })
 

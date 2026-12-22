@@ -39,6 +39,18 @@ test("shows a message's `content` as Markdown", async () => {
         .toHaveAttribute('href', '/changelog')
 })
 
+test('names each message by its content', async () => {
+    const screen = await render(
+        <ChatMessage
+            content='Is it out?'
+            id='1'
+            origin='them'
+        />
+    )
+
+    await expect.element(screen.getByRole('article', { name: 'Is it out?' })).toBeInTheDocument()
+})
+
 test("puts a chat's `className` over its own, and adds a message's", async () => {
     const screen = await render(
         <Chat className='gap-8'>
@@ -50,23 +62,9 @@ test("puts a chat's `className` over its own, and adds a message's", async () =>
             />
         </Chat>
     )
-    const chat = screen.container.firstElementChild
 
-    expect(chat?.classList).toContain('gap-8')
-    expect(chat?.classList).not.toContain('gap-4')
+    expect(screen.container.firstElementChild).toHaveClass('gap-8')
     await expect.element(screen.getByRole('article')).toHaveClass('mt-2')
-})
-
-test('names each message by its content', async () => {
-    const screen = await render(
-        <ChatMessage
-            content='Is it out?'
-            id='1'
-            origin='them'
-        />
-    )
-
-    await expect.element(screen.getByRole('article', { name: 'Is it out?' })).toBeInTheDocument()
 })
 
 test('gives refs to each of its parts', async () => {

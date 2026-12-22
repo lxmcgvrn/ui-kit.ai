@@ -80,10 +80,10 @@ test.each([true, false])(
             />
         )
         const checkmark = (name: string) =>
-            screen.getByRole('option', { name }).element().querySelector('svg')
+            screen.getByRole('option', { name }).getByRole('img', { includeHidden: true })
 
-        expect(checkmark('Pear') != null).toBe(showCheckmarkOnSelected)
-        expect(checkmark('Apple')).toBeNull()
+        expect(checkmark('Pear').elements()).toHaveLength(showCheckmarkOnSelected ? 1 : 0)
+        expect(checkmark('Apple').elements()).toHaveLength(0)
     }
 )
 
@@ -97,7 +97,39 @@ test('shows a checkmark on a selected option in a section', async () => {
         />
     )
 
-    expect(
-        screen.getByRole('option', { name: 'Pear' }).element().querySelector('svg')
-    ).not.toBeNull()
+    await expect
+        .element(
+            screen.getByRole('option', { name: 'Pear' }).getByRole('img', { includeHidden: true })
+        )
+        .toBeVisible()
+})
+
+test("gives an option's state to a `className` that is a function", async () => {
+    const screen = await render(
+        <ListBox
+            aria-label='Fruit'
+            disabledKeys={['pear']}
+            items={[
+                {
+                    className: ({ isDisabled }: { isDisabled: boolean }) =>
+                        isDisabled ? 'on' : 'off',
+                    id: 'pear',
+                    textValue: 'Pear',
+                },
+            ]}
+        />
+    )
+
+    await expect.element(screen.getByRole('option')).toHaveClass('on')
+})
+
+test("puts an option's `className` over its own, and adds its `intent`", async () => {
+    const screen = await render(
+        <ListBox
+            aria-label='Fruit'
+            items={[{ className: 'gap-4', id: 'pear', intent: 'error', textValue: 'Pear' }]}
+        />
+    )
+
+    await expect.element(screen.getByRole('option')).toHaveClass('gap-4', 'error')
 })

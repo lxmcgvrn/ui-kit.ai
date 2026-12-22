@@ -4,7 +4,6 @@ import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 
 import { Button } from '../button/button'
-import { type DialogModalOverlayProps, DialogTrigger } from './dialog'
 import {
     Dialog,
     DialogCloseButton,
@@ -13,7 +12,9 @@ import {
     DialogHeader,
     DialogModal,
     DialogModalOverlay,
+    type DialogModalOverlayProps,
     DialogTitle,
+    DialogTrigger,
 } from './dialog'
 
 const modal = (props?: Partial<DialogModalOverlayProps>, onPress?: () => void) => (
@@ -96,10 +97,30 @@ test('stays open when pressed outside, if `isDismissable` is false', async () =>
     await expect.element(screen.getByRole('dialog')).toBeVisible()
 })
 
+test("gives its modal's and its close button's state to class names that are functions", async () => {
+    const screen = await render(
+        <DialogModal
+            className={({ isEntering }) => (isEntering ? 'off' : 'on')}
+            data-testid='modal'
+            isOpen
+        >
+            <Dialog aria-label='Publish'>
+                <DialogCloseButton
+                    className={({ isDisabled }) => (isDisabled ? 'on' : 'off')}
+                    isDisabled
+                />
+            </Dialog>
+        </DialogModal>
+    )
+
+    await expect.element(screen.getByTestId('modal')).toHaveClass('on')
+    await expect.element(screen.getByRole('button', { name: 'Close' })).toHaveClass('on')
+})
+
 test("puts each part's `className` over its own", async () => {
     const screen = await render(
         <DialogModal
-            className='shadow-none'
+            className='items-end'
             data-testid='modal'
             isOpen
         >
@@ -112,6 +133,7 @@ test("puts each part's `className` over its own", async () => {
                     data-testid='header'
                 >
                     <DialogTitle className='text-xl'>Publish</DialogTitle>
+                    <DialogCloseButton className='px-8' />
                 </DialogHeader>
                 <DialogContent
                     className='p-6'
@@ -129,14 +151,12 @@ test("puts each part's `className` over its own", async () => {
         </DialogModal>
     )
 
-    await expect.element(screen.getByTestId('modal')).toHaveClass('shadow-none')
+    await expect.element(screen.getByTestId('modal')).toHaveClass('items-end')
     await expect.element(screen.getByTestId('dialog')).toHaveClass('outline-1')
     await expect.element(screen.getByRole('heading')).toHaveClass('text-xl')
-    await expect.element(screen.getByRole('heading')).not.toHaveClass('text-base')
-    for (const part of ['header', 'content', 'footer']) {
+    await expect.element(screen.getByRole('button', { name: 'Close' })).toHaveClass('px-8')
+    for (const part of ['header', 'content', 'footer'])
         await expect.element(screen.getByTestId(part)).toHaveClass('p-6')
-        await expect.element(screen.getByTestId(part)).not.toHaveClass('p-4')
-    }
 })
 
 test('gives refs to each of its parts', async () => {

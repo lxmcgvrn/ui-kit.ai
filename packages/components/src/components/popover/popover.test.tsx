@@ -12,7 +12,10 @@ import { Popover, PopoverDialog } from './popover'
 const popover = (props?: Partial<PopoverProps>) => (
     <DialogTrigger>
         <Button>Details</Button>
-        <Popover {...props}>
+        <Popover
+            data-testid='popover'
+            {...props}
+        >
             <PopoverDialog aria-label='Release'>Fixes the build.</PopoverDialog>
         </Popover>
     </DialogTrigger>
@@ -43,40 +46,36 @@ test('closes when pressed outside', async () => {
 })
 
 test('has an arrow only with `showArrow`', async () => {
-    const ref = createRef<HTMLElement>()
-    const screen = await render(popover({ isOpen: true, ref }))
-    expect(ref.current?.querySelector('svg')).not.toBeInTheDocument()
+    const screen = await render(popover({ isOpen: true }))
+    const arrow = screen.getByTestId('popover').getByRole('img')
+    await expect.element(screen.getByRole('dialog')).toBeVisible()
+    await expect.element(arrow).not.toBeInTheDocument()
 
-    await screen.rerender(popover({ isOpen: true, ref, showArrow: true }))
+    await screen.rerender(popover({ isOpen: true, showArrow: true }))
 
-    expect(ref.current?.querySelector('svg')).toBeInTheDocument()
+    await expect.element(arrow).toBeVisible()
 })
 
-test('puts its `className` over its own, and gives its state to one that is a function', async () => {
-    const ref = createRef<HTMLElement>()
-    const screen = await render(popover({ className: 'rounded-none', isOpen: true, ref }))
-    expect(ref.current?.classList).toContain('rounded-none')
-    expect(
-        [...(ref.current?.classList ?? [])].filter((name) => name.startsWith('rounded'))
-    ).toHaveLength(1)
-
-    await screen.rerender(
+test('gives its state to a `className` that is a function', async () => {
+    const screen = await render(
         popover({
             className: ({ placement }) => `on-${placement}`,
             isOpen: true,
             placement: 'bottom',
-            ref,
         })
     )
 
-    expect(ref.current?.classList).toContain('on-bottom')
+    await expect.element(screen.getByTestId('popover')).toHaveClass('on-bottom')
 })
 
-test("puts its dialog's `className` over its own", async () => {
+test("puts each part's `className` over its own", async () => {
     const screen = await render(
         <DialogTrigger defaultOpen>
             <Button>Details</Button>
-            <Popover>
+            <Popover
+                className='rounded-none'
+                data-testid='popover'
+            >
                 <PopoverDialog
                     aria-label='Release'
                     className='p-2'
@@ -87,8 +86,8 @@ test("puts its dialog's `className` over its own", async () => {
         </DialogTrigger>
     )
 
+    await expect.element(screen.getByTestId('popover')).toHaveClass('rounded-none')
     await expect.element(screen.getByRole('dialog')).toHaveClass('p-2')
-    await expect.element(screen.getByRole('dialog')).not.toHaveClass('p-4')
 })
 
 test('gives refs to each of its parts', async () => {

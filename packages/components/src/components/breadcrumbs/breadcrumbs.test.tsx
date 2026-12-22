@@ -1,7 +1,6 @@
 import { createRef } from 'react'
 import { expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
-import { userEvent } from 'vitest/browser'
 
 import { Breadcrumb, Breadcrumbs } from './breadcrumbs'
 
@@ -30,8 +29,8 @@ test('calls `onAction` with the `id` of the breadcrumb pressed, unless it is the
         </Breadcrumbs>
     )
 
-    await userEvent.click(screen.getByRole('link', { name: 'Docs' }))
-    await userEvent.click(screen.getByRole('link', { name: 'Breadcrumbs' }), { force: true })
+    await screen.getByRole('link', { name: 'Docs' }).click()
+    await screen.getByRole('link', { name: 'Breadcrumbs' }).click({ force: true })
 
     expect(onAction).toHaveBeenCalledExactlyOnceWith('docs')
 })
@@ -48,7 +47,7 @@ test('does nothing when pressed while disabled', async () => {
         </Breadcrumbs>
     )
 
-    await userEvent.click(screen.getByRole('link', { name: 'Docs' }), { force: true })
+    await screen.getByRole('link', { name: 'Docs' }).click({ force: true })
 
     expect(onAction).not.toHaveBeenCalled()
 })
@@ -61,28 +60,12 @@ test('separates each breadcrumb from the next, with or without an `href`', async
             <Breadcrumb href='/docs/components/breadcrumbs'>Breadcrumbs</Breadcrumb>
         </Breadcrumbs>
     )
-    const items = screen.getByRole('listitem').elements()
+    const separator = (index: number) =>
+        screen.getByRole('listitem').nth(index).getByRole('img', { includeHidden: true })
 
-    expect(items.map((item) => item.querySelector('svg') != null)).toEqual([true, true, false])
-})
-
-test('gives its `className` and `style` to the item, over its own', async () => {
-    const screen = await render(
-        <Breadcrumbs>
-            <Breadcrumb
-                className='gap-4'
-                style={{ order: 1 }}
-            >
-                Docs
-            </Breadcrumb>
-        </Breadcrumbs>
-    )
-    const item = screen.getByRole('listitem')
-
-    await expect.element(item).toHaveClass('gap-4')
-    await expect.element(item).not.toHaveClass('gap-2')
-    await expect.element(item).toHaveStyle({ order: '1' })
-    await expect.element(screen.getByRole('link')).not.toHaveStyle({ order: '1' })
+    await expect.element(separator(0)).toBeVisible()
+    await expect.element(separator(1)).toBeVisible()
+    await expect.element(separator(2)).not.toBeInTheDocument()
 })
 
 test('gives its other props to the link alone, so handlers are called once', async () => {
@@ -99,10 +82,39 @@ test('gives its other props to the link alone, so handlers are called once', asy
         </Breadcrumbs>
     )
 
-    await userEvent.hover(screen.getByRole('link', { name: 'Documentation' }))
+    await screen.getByRole('link', { name: 'Documentation' }).hover()
 
     expect(onMouseEnter).toHaveBeenCalledOnce()
     await expect.element(screen.getByRole('listitem')).not.toHaveAttribute('aria-label')
+})
+
+test('gives its state to a `className` that is a function', async () => {
+    const screen = await render(
+        <Breadcrumbs>
+            <Breadcrumb className={({ isCurrent }) => (isCurrent ? 'on' : 'off')}>Docs</Breadcrumb>
+        </Breadcrumbs>
+    )
+
+    await expect.element(screen.getByRole('listitem')).toHaveClass('on')
+})
+
+test("puts each part's `className` over its own, and gives an item its `style`", async () => {
+    const screen = await render(
+        <Breadcrumbs className='gap-4'>
+            <Breadcrumb
+                className='gap-4'
+                style={{ order: 1 }}
+            >
+                Docs
+            </Breadcrumb>
+        </Breadcrumbs>
+    )
+    const item = screen.getByRole('listitem')
+
+    await expect.element(screen.getByRole('list')).toHaveClass('gap-4')
+    await expect.element(item).toHaveClass('gap-4')
+    await expect.element(item).toHaveStyle({ order: '1' })
+    await expect.element(screen.getByRole('link')).not.toHaveStyle({ order: '1' })
 })
 
 test('gives refs to each of its parts', async () => {

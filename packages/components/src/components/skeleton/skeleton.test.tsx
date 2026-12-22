@@ -13,7 +13,6 @@ test('puts its `className` over its own, and passes on its other props', async (
     )
 
     await expect.element(screen.getByTestId('skeleton')).toHaveClass('h-8')
-    await expect.element(screen.getByTestId('skeleton')).not.toHaveClass('h-4')
 })
 
 test('gives its ref to its root element', async () => {

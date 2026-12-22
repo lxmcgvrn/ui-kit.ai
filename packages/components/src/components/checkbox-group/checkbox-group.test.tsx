@@ -91,6 +91,17 @@ test('gives its state to children and class names that are functions', async () 
     await expect.element(screen.getByRole('group')).toHaveClass('on')
 })
 
+test('adds its `className`', async () => {
+    const screen = await render(
+        <CheckboxGroup
+            aria-label='Events'
+            className='w-64'
+        />
+    )
+
+    await expect.element(screen.getByRole('group')).toHaveClass('w-64')
+})
+
 test('gives its ref to its root element', async () => {
     const ref = createRef<HTMLDivElement>()
 
@@ -119,7 +130,6 @@ describe.each([
     afterEach(() => {
         expect(console.error).not.toHaveBeenCalled()
         expect(console.warn).not.toHaveBeenCalled()
-        vi.restoreAllMocks()
     })
 
     test("marks it required, and shows no error before it's submitted", async () => {

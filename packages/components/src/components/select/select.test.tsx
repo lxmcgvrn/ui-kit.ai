@@ -40,8 +40,8 @@ test('shows its placeholder until the user picks an option', async () => {
     const button = screen.getByRole('button')
     await expect.element(button).toHaveTextContent('Pick a fruit')
 
-    await userEvent.click(button)
-    await userEvent.click(screen.getByRole('option', { name: 'Apple' }))
+    await button.click()
+    await screen.getByRole('option', { name: 'Apple' }).click()
 
     await expect.element(button).toHaveTextContent('Apple')
     expect(onChange).toHaveBeenCalledExactlyOnceWith('apple')
@@ -83,10 +83,10 @@ test('goes back to its `defaultValue` when its form is reset', async () => {
     )
     const button = screen.getByRole('button', { name: /Fruit/ })
 
-    await userEvent.click(button)
-    await userEvent.click(screen.getByRole('option', { name: 'Pear' }))
+    await button.click()
+    await screen.getByRole('option', { name: 'Pear' }).click()
     await expect.element(button).toHaveTextContent('Pear')
-    await userEvent.click(screen.getByRole('button', { name: 'Reset' }))
+    await screen.getByRole('button', { name: 'Reset' }).click()
 
     await expect.element(button).toHaveTextContent('Apple')
 })
@@ -154,6 +154,43 @@ test('is described by its description and its error', async () => {
         .toHaveAccessibleDescription('In season Pick a fruit')
 })
 
+test("gives each part's state to children and class names that are functions", async () => {
+    const screen = await render(
+        <Select
+            className={({ isDisabled }) => (isDisabled ? 'on' : 'off')}
+            data-testid='select'
+            isDisabled
+            items={items}
+        >
+            {({ isDisabled }) => (
+                <>
+                    <Label>{isDisabled ? 'Out of season' : 'In season'}</Label>
+                    <SelectButton className={({ isDisabled }) => (isDisabled ? 'on' : 'off')} />
+                </>
+            )}
+        </Select>
+    )
+
+    await expect.element(screen.getByTestId('select')).toHaveClass('on')
+    await expect.element(screen.getByRole('button', { name: /Out of season/ })).toHaveClass('on')
+})
+
+test("puts each part's `className` over its own", async () => {
+    const screen = await render(
+        <Select
+            aria-label='Fruit'
+            className='w-64'
+            data-testid='select'
+            items={items}
+        >
+            <SelectButton className='w-fit' />
+        </Select>
+    )
+
+    await expect.element(screen.getByTestId('select')).toHaveClass('w-64')
+    await expect.element(screen.getByRole('button')).toHaveClass('w-fit')
+})
+
 test('gives refs to each of its parts', async () => {
     const select = createRef<HTMLDivElement>()
     const button = createRef<HTMLButtonElement>()
@@ -195,7 +232,6 @@ describe.each([
     afterEach(() => {
         expect(console.error).not.toHaveBeenCalled()
         expect(console.warn).not.toHaveBeenCalled()
-        vi.restoreAllMocks()
     })
 
     test("shows no error before it's submitted", async () => {

@@ -42,6 +42,21 @@ test('shows its actions, which can be pressed', async () => {
     expect(onPress).toHaveBeenCalledOnce()
 })
 
+test('takes actions without a `key`', async () => {
+    const consoleError = vi.spyOn(console, 'error')
+    const undo = <Button>Undo</Button>
+    const close = <Button>Close</Button>
+
+    await render(
+        <EmptyState
+            actions={[undo, close]}
+            title='No results'
+        />
+    )
+
+    expect(consoleError).not.toHaveBeenCalled()
+})
+
 test('hides its icon from screen readers', async () => {
     const screen = await render(
         <EmptyState
@@ -61,24 +76,7 @@ test('puts its `className` over its own', async () => {
         />
     )
 
-    expect(screen.container.firstElementChild?.classList).toContain('p-2')
-    expect(screen.container.firstElementChild?.classList).not.toContain('p-6')
-})
-
-test('takes actions without a `key`', async () => {
-    const consoleError = vi.spyOn(console, 'error')
-    const undo = <Button>Undo</Button>
-    const close = <Button>Close</Button>
-
-    await render(
-        <EmptyState
-            actions={[undo, close]}
-            title='No results'
-        />
-    )
-
-    expect(consoleError).not.toHaveBeenCalled()
-    consoleError.mockRestore()
+    expect(screen.container.firstElementChild).toHaveClass('p-2')
 })
 
 test('gives its ref to its root element', async () => {

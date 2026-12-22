@@ -42,31 +42,6 @@ test("can't be opened when disabled", async () => {
     await expect.element(screen.getByRole('button')).toBeDisabled()
 })
 
-test("puts each part's `className` over its own", async () => {
-    const screen = await render(
-        <Disclosure
-            className='gap-4'
-            data-testid='disclosure'
-            defaultExpanded
-        >
-            <DisclosureButton className='w-fit'>Details</DisclosureButton>
-            <DisclosurePanel
-                className='text-lg'
-                data-testid='panel'
-            >
-                Fixes the build.
-            </DisclosurePanel>
-        </Disclosure>
-    )
-
-    await expect.element(screen.getByTestId('disclosure')).toHaveClass('gap-4')
-    await expect.element(screen.getByTestId('disclosure')).not.toHaveClass('gap-2')
-    await expect.element(screen.getByRole('button')).toHaveClass('w-fit')
-    await expect.element(screen.getByRole('button')).not.toHaveClass('w-full')
-    await expect.element(screen.getByTestId('panel')).toHaveClass('text-lg')
-    await expect.element(screen.getByTestId('panel')).not.toHaveClass('text-sm')
-})
-
 test("gives each part's state to a `className` that is a function", async () => {
     const screen = await render(
         <Disclosure
@@ -89,6 +64,28 @@ test("gives each part's state to a `className` that is a function", async () => 
     await expect.element(screen.getByTestId('disclosure')).toHaveClass('on')
     await expect.element(screen.getByRole('button')).toHaveClass('on')
     await expect.element(screen.getByTestId('panel')).toHaveClass('on')
+})
+
+test("puts each part's `className` over its own", async () => {
+    const screen = await render(
+        <Disclosure
+            className='gap-4'
+            data-testid='disclosure'
+            defaultExpanded
+        >
+            <DisclosureButton className='w-fit'>Details</DisclosureButton>
+            <DisclosurePanel
+                className='text-lg'
+                data-testid='panel'
+            >
+                Fixes the build.
+            </DisclosurePanel>
+        </Disclosure>
+    )
+
+    await expect.element(screen.getByTestId('disclosure')).toHaveClass('gap-4')
+    await expect.element(screen.getByRole('button')).toHaveClass('w-fit')
+    await expect.element(screen.getByTestId('panel')).toHaveClass('text-lg')
 })
 
 test('gives refs to each of its parts', async () => {

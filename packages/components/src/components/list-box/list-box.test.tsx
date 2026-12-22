@@ -40,23 +40,6 @@ test('selects one option, in place of the last', async () => {
     expect(new Set(onSelectionChange.mock.lastCall?.[0])).toEqual(new Set(['gpl']))
 })
 
-test('selects several options', async () => {
-    const onSelectionChange = vi.fn<(keys: RACSelection) => void>()
-    const screen = await render(
-        <ListBox
-            aria-label='License'
-            items={items}
-            onSelectionChange={onSelectionChange}
-            selectionMode='multiple'
-        />
-    )
-
-    await screen.getByRole('option', { name: 'MIT' }).click()
-    await screen.getByRole('option', { name: 'GPL' }).click()
-
-    expect(new Set(onSelectionChange.mock.lastCall?.[0])).toEqual(new Set(['gpl', 'mit']))
-})
-
 test('moves with the arrow keys, skipping disabled options', async () => {
     const screen = await render(
         <ListBox
@@ -88,24 +71,28 @@ test('shows its empty state without options', async () => {
     await expect.element(screen.getByRole('listbox')).toHaveTextContent('No licenses')
 })
 
-test('adds its `className`, which can be a function', async () => {
+test('gives its state to a `className` that is a function', async () => {
     const screen = await render(
-        <ListBox
-            aria-label='License'
-            className='w-64'
-            items={items}
-        />
-    )
-    await expect.element(screen.getByRole('listbox')).toHaveClass('w-64')
-
-    await screen.rerender(
         <ListBox
             aria-label='License'
             className={({ isEmpty }) => (isEmpty ? 'on' : 'off')}
             items={[]}
         />
     )
+
     await expect.element(screen.getByRole('listbox')).toHaveClass('on')
+})
+
+test('puts its `className` over its own', async () => {
+    const screen = await render(
+        <ListBox
+            aria-label='License'
+            className='outline-1'
+            items={items}
+        />
+    )
+
+    await expect.element(screen.getByRole('listbox')).toHaveClass('outline-1')
 })
 
 test('gives its ref to its root element', async () => {
@@ -114,7 +101,7 @@ test('gives its ref to its root element', async () => {
     await render(
         <ListBox
             aria-label='License'
-            items={[{ id: 'mit', textValue: 'MIT' }]}
+            items={items}
             ref={ref}
         />
     )

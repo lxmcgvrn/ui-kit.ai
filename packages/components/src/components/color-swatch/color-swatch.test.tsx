@@ -17,18 +17,6 @@ test('names its color for screen readers', async () => {
     await expect.element(screen.getByRole('img')).toHaveAccessibleName('Fire truck')
 })
 
-test('puts its `className` over its own', async () => {
-    const screen = await render(
-        <ColorSwatch
-            className='size-4'
-            color='#f00'
-        />
-    )
-
-    await expect.element(screen.getByRole('img')).toHaveClass('size-4')
-    await expect.element(screen.getByRole('img')).not.toHaveClass('size-8')
-})
-
 test('gives its color to a `className` that is a function', async () => {
     const screen = await render(
         <ColorSwatch
@@ -38,6 +26,17 @@ test('gives its color to a `className` that is a function', async () => {
     )
 
     await expect.element(screen.getByRole('img')).toHaveClass('#FF0000')
+})
+
+test('puts its `className` over its own', async () => {
+    const screen = await render(
+        <ColorSwatch
+            className='size-4'
+            color='#f00'
+        />
+    )
+
+    await expect.element(screen.getByRole('img')).toHaveClass('size-4')
 })
 
 test('gives its ref to its root element', async () => {

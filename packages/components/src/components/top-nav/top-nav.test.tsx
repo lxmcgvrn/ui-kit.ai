@@ -19,8 +19,6 @@ test('puts its `className` over its own', async () => {
     const screen = await render(<TopNav className='static h-16' />)
 
     await expect.element(screen.getByRole('navigation')).toHaveClass('static', 'h-16')
-    await expect.element(screen.getByRole('navigation')).not.toHaveClass('sticky')
-    await expect.element(screen.getByRole('navigation')).not.toHaveClass('h-12')
 })
 
 test('gives its ref to its root element', async () => {

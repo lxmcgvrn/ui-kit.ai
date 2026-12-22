@@ -9,7 +9,7 @@ test('copies its value, and says so', async () => {
     const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
     const screen = await render(<CopyButton value='npm i' />)
 
-    await userEvent.click(screen.getByRole('button', { name: 'Copy' }))
+    await screen.getByRole('button', { name: 'Copy' }).click()
 
     expect(writeText).toHaveBeenCalledWith('npm i')
     await expect.element(screen.getByRole('status')).toHaveTextContent('Copied')
@@ -19,7 +19,7 @@ test('is named by its children, when it has them', async () => {
     const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
     const screen = await render(<CopyButton value='npm i'>Copy command</CopyButton>)
 
-    await userEvent.click(screen.getByRole('button', { name: 'Copy command' }))
+    await screen.getByRole('button', { name: 'Copy command' }).click()
 
     expect(writeText).toHaveBeenCalledWith('npm i')
     await expect.element(screen.getByRole('status')).toHaveTextContent('Copied')
@@ -33,7 +33,7 @@ test('gives its children whether it has copied', async () => {
         </CopyButton>
     )
 
-    await userEvent.click(screen.getByRole('button', { name: 'Copy command' }))
+    await screen.getByRole('button', { name: 'Copy command' }).click()
 
     await expect.element(screen.getByRole('button', { name: 'Copied command' })).toBeVisible()
 })
@@ -51,14 +51,14 @@ test('gives its children its own icon', async () => {
     )
     const button = screen.getByRole('button', { name: 'Copy command' })
 
-    expect(button.element().querySelector('svg')).not.toBeNull()
+    await expect.element(button.getByRole('img', { includeHidden: true })).toBeVisible()
 })
 
 test('does not say it copied when the browser refuses', async () => {
     vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('denied'))
     const screen = await render(<CopyButton value='npm i' />)
 
-    await userEvent.click(screen.getByRole('button', { name: 'Copy' }))
+    await screen.getByRole('button', { name: 'Copy' }).click()
 
     await expect.element(screen.getByRole('status')).toHaveTextContent('')
 })
@@ -72,17 +72,28 @@ test('shows only "Copied" after a copy, then closes it', async () => {
     await userEvent.tab()
     await expect.element(tooltip).toHaveTextContent('Copy')
 
-    await userEvent.click(button)
+    await button.click()
     await expect.element(tooltip).toHaveTextContent('Copied')
 
-    await userEvent.unhover(button)
-    await userEvent.hover(button)
+    await button.unhover()
+    await button.hover()
     await expect.element(tooltip).toHaveTextContent('Copied')
 
     await expect.element(tooltip, { timeout: 3000 }).not.toBeInTheDocument()
 })
 
-test('gives its ref to the button', async () => {
+test('puts its `className` over its own', async () => {
+    const screen = await render(
+        <CopyButton
+            className='px-8'
+            value='npm i'
+        />
+    )
+
+    await expect.element(screen.getByRole('button')).toHaveClass('px-8')
+})
+
+test('gives its ref to its root element', async () => {
     const ref = createRef<HTMLButtonElement>()
 
     await render(

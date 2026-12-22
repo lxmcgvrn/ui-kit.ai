@@ -1,5 +1,5 @@
 import { createRef } from 'react'
-import { describe, expect, test, vi } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 
@@ -7,84 +7,34 @@ import { Tag } from './tag'
 import { TagButton } from './tag-button'
 import { TagLink } from './tag-link'
 
-describe.each([
-    { Component: Tag, name: 'Tag' },
-    { Component: TagButton, name: 'TagButton' },
-    { Component: TagLink, name: 'TagLink' },
-])('$name', ({ Component }) => {
-    test('shows its slots on either side of its content, with their own props', async () => {
+const tags = [
+    { name: 'Tag', Part: Tag },
+    { name: 'TagButton', Part: TagButton },
+    { name: 'TagLink', Part: TagLink },
+]
+
+const pressableTags = [
+    { name: 'TagButton', Part: TagButton, role: 'button' },
+    { name: 'TagLink', Part: TagLink, role: 'link' },
+] as const
+
+test.each(tags)(
+    "shows a $name's slots on either side of its content, with their own props",
+    async ({ Part }) => {
         const screen = await render(
-            <Component
+            <Part
                 data-testid='tag'
                 slotLeft={<span title='Status'>1</span>}
                 slotRight={<span>3</span>}
             >
                 2
-            </Component>
+            </Part>
         )
 
         await expect.element(screen.getByTestId('tag')).toHaveTextContent('123')
         await expect.element(screen.getByTitle('Status')).toHaveTextContent('1')
-    })
-
-    test('puts its `className` over its own, and adds its `intent`', async () => {
-        const screen = await render(
-            <Component
-                className='rounded-none'
-                data-testid='tag'
-                intent='error'
-            >
-                Failed
-            </Component>
-        )
-
-        await expect.element(screen.getByTestId('tag')).toHaveClass('rounded-none', 'error')
-        await expect.element(screen.getByTestId('tag')).not.toHaveClass('rounded-full')
-    })
-})
-
-describe.each([
-    { Component: TagButton, name: 'TagButton', role: 'button' },
-    { Component: TagLink, name: 'TagLink', role: 'link' },
-] as const)('$name', ({ Component, role }) => {
-    test('calls `onPress` when pressed, unless disabled', async () => {
-        const onPress = vi.fn()
-        const screen = await render(<Component onPress={onPress}>Beta</Component>)
-        const element = screen.getByRole(role, { name: 'Beta' })
-
-        await userEvent.click(element)
-        expect(onPress).toHaveBeenCalledOnce()
-
-        await screen.rerender(
-            <Component
-                isDisabled
-                onPress={onPress}
-            >
-                Beta
-            </Component>
-        )
-        await userEvent.click(element, { force: true })
-        expect(onPress).toHaveBeenCalledOnce()
-    })
-
-    test('gives its state to children and class names that are functions', async () => {
-        const screen = await render(
-            <Component
-                className={({ isFocused }: { isFocused: boolean }) => (isFocused ? 'on' : 'off')}
-            >
-                {({ isFocused }: { isFocused: boolean }) => (isFocused ? 'Focused' : 'Not focused')}
-            </Component>
-        )
-        const element = screen.getByRole(role)
-        await expect.element(element).toHaveTextContent('Not focused')
-        await expect.element(element).toHaveClass('off')
-
-        await userEvent.tab()
-
-        await expect.element(element).toHaveTextContent('Focused')
-        await expect.element(element).toHaveClass('on')
-    })
-})
+    }
+)
 
 test('links to its `href`, as a `TagLink`', async () => {
     const screen = await render(<TagLink href='/beta'>Beta</TagLink>)
@@ -94,7 +44,66 @@ test('links to its `href`, as a `TagLink`', async () => {
         .toHaveAttribute('href', '/beta')
 })
 
-test('gives each kind of tag its ref', async () => {
+test.each(pressableTags)(
+    "calls a $name's `onPress` when pressed, unless disabled",
+    async ({ Part, role }) => {
+        const onPress = vi.fn()
+        const screen = await render(<Part onPress={onPress}>Beta</Part>)
+        const tag = screen.getByRole(role, { name: 'Beta' })
+
+        await tag.click()
+        expect(onPress).toHaveBeenCalledOnce()
+
+        await screen.rerender(
+            <Part
+                isDisabled
+                onPress={onPress}
+            >
+                Beta
+            </Part>
+        )
+        await tag.click({ force: true })
+        expect(onPress).toHaveBeenCalledOnce()
+    }
+)
+
+test.each(pressableTags)(
+    "gives a $name's state to children and class names that are functions",
+    async ({ Part, role }) => {
+        const screen = await render(
+            <Part className={({ isFocused }: { isFocused: boolean }) => (isFocused ? 'on' : 'off')}>
+                {({ isFocused }: { isFocused: boolean }) => (isFocused ? 'Focused' : 'Not focused')}
+            </Part>
+        )
+        const tag = screen.getByRole(role)
+        await expect.element(tag).toHaveTextContent('Not focused')
+        await expect.element(tag).toHaveClass('off')
+
+        await userEvent.tab()
+
+        await expect.element(tag).toHaveTextContent('Focused')
+        await expect.element(tag).toHaveClass('on')
+    }
+)
+
+test.each(tags)(
+    "puts a $name's `className` over its own, and adds its `intent`",
+    async ({ Part }) => {
+        const screen = await render(
+            <Part
+                className='rounded-none'
+                data-testid='tag'
+                intent='error'
+            >
+                Failed
+            </Part>
+        )
+
+        await expect.element(screen.getByTestId('tag')).toHaveClass('rounded-none', 'error')
+    }
+)
+
+test('gives refs to each kind of tag', async () => {
     const tag = createRef<HTMLDivElement>()
     const button = createRef<HTMLButtonElement>()
     const link = createRef<HTMLAnchorElement>()

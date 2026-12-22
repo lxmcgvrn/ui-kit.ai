@@ -39,7 +39,7 @@ const children = (
 test('opens its list when its input is clicked', async () => {
     const screen = await render(<ComboBox items={items}>{children}</ComboBox>)
 
-    await userEvent.click(screen.getByRole('combobox'))
+    await screen.getByRole('combobox').click()
 
     await expect.element(screen.getByRole('option', { name: 'Pear' })).toBeVisible()
 })
@@ -57,7 +57,7 @@ test('lists the options that match what is typed, and selects one', async () => 
 
     await userEvent.type(screen.getByRole('combobox'), 'pe')
     await expect.element(screen.getByRole('option', { name: 'Apple' })).not.toBeInTheDocument()
-    await userEvent.click(screen.getByRole('option', { name: 'Pear' }))
+    await screen.getByRole('option', { name: 'Pear' }).click()
 
     await expect.element(screen.getByRole('combobox')).toHaveValue('Pear')
     expect(onChange).toHaveBeenCalledExactlyOnceWith('pear')
@@ -98,9 +98,9 @@ test('goes back to its `defaultValue` when its form is reset', async () => {
         </form>
     )
 
-    await userEvent.click(screen.getByRole('button', { name: 'Clear' }))
+    await screen.getByRole('button', { name: 'Clear' }).click()
     await expect.element(screen.getByRole('combobox')).toHaveValue('')
-    await userEvent.click(screen.getByRole('button', { name: 'Reset' }))
+    await screen.getByRole('button', { name: 'Reset' }).click()
 
     await expect.element(screen.getByRole('combobox')).toHaveValue('Apple')
 })
@@ -130,7 +130,7 @@ test('clears its value', async () => {
         </ComboBox>
     )
 
-    await userEvent.click(screen.getByRole('button', { name: 'Clear' }))
+    await screen.getByRole('button', { name: 'Clear' }).click()
 
     await expect.element(screen.getByRole('combobox')).toHaveValue('')
     expect(onChange).toHaveBeenCalledExactlyOnceWith(null)
@@ -164,7 +164,7 @@ test('shows its empty state when nothing matches', async () => {
         </ComboBox>
     )
 
-    await userEvent.fill(screen.getByRole('combobox'), 'zzz')
+    await screen.getByRole('combobox').fill('zzz')
 
     await expect.element(screen.getByRole('listbox')).toHaveTextContent('No fruit')
 })
@@ -184,6 +184,66 @@ test('is described by its description and its error', async () => {
     await expect
         .element(screen.getByRole('combobox'))
         .toHaveAccessibleDescription('In season Pick a fruit')
+})
+
+test("gives each part's state to children and class names that are functions", async () => {
+    const state = ({ isDisabled }: { isDisabled: boolean }) => (isDisabled ? 'on' : 'off')
+    const screen = await render(
+        <ComboBox
+            className={state}
+            data-testid='combo-box'
+            defaultValue='apple'
+            isDisabled
+            items={items}
+        >
+            {({ isDisabled }) => (
+                <>
+                    <Label>{isDisabled ? 'Out of season' : 'In season'}</Label>
+                    <ComboBoxFieldGroup className={state}>
+                        <ComboBoxInput className={state} />
+                        <ComboBoxClearButton className={state} />
+                        <ComboBoxButton
+                            aria-label='Open'
+                            className={state}
+                        />
+                    </ComboBoxFieldGroup>
+                </>
+            )}
+        </ComboBox>
+    )
+
+    await expect.element(screen.getByTestId('combo-box')).toHaveClass('on')
+    await expect.element(screen.getByRole('group')).toHaveClass('on')
+    await expect.element(screen.getByRole('combobox', { name: 'Out of season' })).toHaveClass('on')
+    await expect.element(screen.getByRole('button', { name: 'Clear' })).toHaveClass('on')
+    await expect.element(screen.getByRole('button', { name: /Open/ })).toHaveClass('on')
+})
+
+test("puts each part's `className` over its own", async () => {
+    const screen = await render(
+        <ComboBox
+            aria-label='Fruit'
+            className='w-64'
+            data-testid='combo-box'
+            defaultValue='apple'
+            items={items}
+        >
+            <ComboBoxFieldGroup className='items-end'>
+                <ComboBoxInput className='px-2' />
+                <ComboBoxClearButton className='opacity-50' />
+                <ComboBoxButton
+                    aria-label='Open'
+                    className='px-2'
+                />
+            </ComboBoxFieldGroup>
+        </ComboBox>
+    )
+
+    await expect.element(screen.getByTestId('combo-box')).toHaveClass('w-64')
+    await expect.element(screen.getByRole('group')).toHaveClass('items-end')
+    await expect.element(screen.getByRole('combobox')).toHaveClass('px-2')
+    await expect.element(screen.getByRole('button', { name: 'Clear' })).toHaveClass('opacity-50')
+    await expect.element(screen.getByRole('button', { name: 'Open' })).toHaveClass('px-2')
 })
 
 test('gives refs to each of its parts', async () => {
@@ -238,7 +298,6 @@ describe.each([
     afterEach(() => {
         expect(console.error).not.toHaveBeenCalled()
         expect(console.warn).not.toHaveBeenCalled()
-        vi.restoreAllMocks()
     })
 
     test("marks it required, and shows no error before it's submitted", async () => {

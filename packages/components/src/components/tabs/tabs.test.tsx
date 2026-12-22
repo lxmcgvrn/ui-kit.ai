@@ -111,7 +111,12 @@ test("puts each part's `className` over its own", async () => {
                 aria-label='Package'
                 className='max-w-sm'
             >
-                <Tab id='readme'>Readme</Tab>
+                <Tab
+                    className='px-8'
+                    id='readme'
+                >
+                    Readme
+                </Tab>
             </TabList>
             <TabPanel
                 className='rounded-lg'
@@ -123,11 +128,9 @@ test("puts each part's `className` over its own", async () => {
     )
 
     await expect.element(screen.getByTestId('tabs')).toHaveClass('grid')
-    await expect.element(screen.getByTestId('tabs')).not.toHaveClass('flex')
     await expect.element(screen.getByRole('tablist')).toHaveClass('max-w-sm')
-    await expect.element(screen.getByRole('tablist')).not.toHaveClass('max-w-full')
+    await expect.element(screen.getByRole('tab')).toHaveClass('px-8')
     await expect.element(screen.getByRole('tabpanel')).toHaveClass('rounded-lg')
-    await expect.element(screen.getByRole('tabpanel')).not.toHaveClass('rounded-sm')
 })
 
 test('gives refs to each of its parts', async () => {

@@ -10,7 +10,7 @@ test('calls `onPress` when pressed, unless disabled', async () => {
     const screen = await render(<FieldButton onPress={onPress}>Clear</FieldButton>)
     const button = screen.getByRole('button', { name: 'Clear' })
 
-    await userEvent.click(button)
+    await button.click()
     expect(onPress).toHaveBeenCalledOnce()
 
     await screen.rerender(
@@ -21,7 +21,7 @@ test('calls `onPress` when pressed, unless disabled', async () => {
             Clear
         </FieldButton>
     )
-    await userEvent.click(button, { force: true })
+    await button.click({ force: true })
     expect(onPress).toHaveBeenCalledOnce()
 })
 
@@ -55,7 +55,6 @@ test('puts its `className` over its own', async () => {
     const screen = await render(<FieldButton className='px-2'>Clear</FieldButton>)
 
     await expect.element(screen.getByRole('button')).toHaveClass('px-2')
-    await expect.element(screen.getByRole('button')).not.toHaveClass('px-1')
 })
 
 test('gives its ref to its root element', async () => {

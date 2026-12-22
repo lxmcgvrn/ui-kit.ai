@@ -38,7 +38,6 @@ test('puts its `className` over its own', async () => {
     )
 
     await expect.element(screen.getByRole('form')).toHaveClass('gap-8')
-    await expect.element(screen.getByRole('form')).not.toHaveClass('gap-4')
 })
 
 test('gives its ref to its root element', async () => {
@@ -64,7 +63,6 @@ describe.each([
     afterEach(() => {
         expect(console.error).not.toHaveBeenCalled()
         expect(console.warn).not.toHaveBeenCalled()
-        vi.restoreAllMocks()
     })
 
     test("marks its fields required, and shows no errors before it's submitted", async () => {

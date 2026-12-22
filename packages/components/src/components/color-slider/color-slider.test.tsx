@@ -91,7 +91,6 @@ test('puts its `className` over its own', async () => {
     )
 
     await expect.element(screen.getByTestId('slider')).toHaveClass('w-32')
-    await expect.element(screen.getByTestId('slider')).not.toHaveClass('w-full')
 })
 
 test('gives its ref to its root element', async () => {

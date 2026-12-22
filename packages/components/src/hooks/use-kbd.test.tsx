@@ -11,7 +11,6 @@ const callback = vi.fn()
 
 afterEach(() => {
     callback.mockClear()
-    vi.restoreAllMocks()
 })
 
 test.each([

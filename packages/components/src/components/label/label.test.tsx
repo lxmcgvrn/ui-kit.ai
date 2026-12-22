@@ -27,7 +27,6 @@ test('puts its `className` over its own', async () => {
     const screen = await render(<Label className='text-xs'>Name</Label>)
 
     await expect.element(screen.getByText('Name')).toHaveClass('text-xs')
-    await expect.element(screen.getByText('Name')).not.toHaveClass('text-sm')
 })
 
 test('gives its ref to its root element', async () => {

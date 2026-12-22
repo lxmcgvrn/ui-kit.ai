@@ -24,7 +24,6 @@ test('puts its `className` over its own', async () => {
     const screen = await render(<Description className='text-xs'>As on npm</Description>)
 
     await expect.element(screen.getByText('As on npm')).toHaveClass('text-xs')
-    await expect.element(screen.getByText('As on npm')).not.toHaveClass('text-sm')
 })
 
 test('gives its ref to its root element', async () => {

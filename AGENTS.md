@@ -103,6 +103,36 @@ read it, not behind a click.
 snapshots each page's size and its Markdown copy. When a change is meant to
 change them, run `pnpm turbo check:site -- -u` and commit the snapshots.
 
+### Component tests
+
+Each component's behavior is tested in `<name>.test.tsx`, next to it, in a real
+browser. Test all of what it does, never one thing alone, and write each test as
+the other components do:
+
+1. What it does: its role and name, what its props change, and what stops it,
+   such as `isDisabled`.
+2. "gives its state to children and class names that are functions"
+3. "puts its `className` over its own"
+4. "gives its ref to its root element"
+5. For a field, "focuses its control when its label is clicked", then its form
+   library examples.
+
+Leave out what doesn't apply. For a component with parts, test them together, as
+in "puts each part's `className` over its own".
+
+- Don't test how it looks, or name the classes it sets itself: a visual test
+  does that. To test its `className`, pass a class that conflicts with one of its
+  own, and check that yours is there. The merge drops whichever comes first.
+- Don't retest React Aria. Check that the component passes a prop on, not every
+  way that React Aria handles it.
+- Find elements by role and name. Use a `data-testid` when there's no role, and
+  `querySelector` only for what neither can reach, such as highlighted code.
+- Act through the locator, as in `button.click()`, and use `userEvent` for the
+  keyboard. Check with `await expect.element()`, which waits.
+- Render the least that shows the behavior. Share what several tests render, and
+  leave mocks alone afterwards, as Vitest restores them.
+- Break the component to see each new test fail.
+
 ### Visual tests
 
 A behavior test checks what a component does. A screenshot pins how it looks in

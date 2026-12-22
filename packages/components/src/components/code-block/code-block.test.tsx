@@ -8,42 +8,42 @@ const SOURCE = 'const a = 1\n\n// The end\n'
 
 test('highlights code once its language loads, and keeps the text as written', async () => {
     const example = <CodeBlock language='ts'>{SOURCE}</CodeBlock>
-    const { container, rerender } = await render(example)
+    const screen = await render(example)
 
-    expect(container.textContent).toBe(SOURCE.trimEnd())
+    expect(screen.container.textContent).toBe(SOURCE.trimEnd())
     await vi.dynamicImportSettled()
-    await rerender(example)
-    expect(container.querySelectorAll('span').length).toBeGreaterThan(1)
-    expect(container.textContent).toBe(SOURCE.trimEnd())
+    await screen.rerender(example)
+    expect(screen.container.querySelectorAll('span').length).toBeGreaterThan(1)
+    expect(screen.container.textContent).toBe(SOURCE.trimEnd())
 })
 
 test.each([undefined, 'not-a-language'])(
     'code stays plain when language is %s',
     async (language) => {
-        const { container } = await render(<CodeBlock language={language}>{SOURCE}</CodeBlock>)
+        const screen = await render(<CodeBlock language={language}>{SOURCE}</CodeBlock>)
 
-        expect(container.querySelector('code')?.innerHTML).toBe(SOURCE.trimEnd())
+        expect(screen.container.querySelector('code')?.innerHTML).toBe(SOURCE.trimEnd())
     }
 )
 
 test('line numbers are not part of the text', async () => {
-    const { container } = await render(<CodeBlock showLineNumbers>{SOURCE}</CodeBlock>)
+    const screen = await render(<CodeBlock showLineNumbers>{SOURCE}</CodeBlock>)
 
-    expect(container.textContent).toBe(SOURCE.trimEnd())
-    expect(container.querySelector('pre')).toHaveAttribute('data-lines', '1\n2\n3')
+    expect(screen.container.textContent).toBe(SOURCE.trimEnd())
+    expect(screen.container.querySelector('pre')).toHaveAttribute('data-lines', '1\n2\n3')
 })
 
 test('puts its `className` over its own, and passes on its other props', async () => {
-    const { container } = await render(
+    const screen = await render(
         <CodeBlock
             className='text-lg'
-            id='source'
+            data-testid='code'
         >
             {SOURCE}
         </CodeBlock>
     )
 
-    expect(container.querySelector('#source')?.classList).toContain('text-lg')
+    await expect.element(screen.getByTestId('code')).toHaveClass('text-lg')
 })
 
 test('gives its ref to its root element', async () => {

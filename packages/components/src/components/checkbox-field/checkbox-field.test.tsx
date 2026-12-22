@@ -24,10 +24,10 @@ test('turns on and off when its label is clicked', async () => {
     const checkbox = screen.getByRole('checkbox', { name: 'Newsletter' })
     const label = screen.getByText('Newsletter')
 
-    await userEvent.click(label)
+    await label.click()
     await expect.element(checkbox).toBeChecked()
 
-    await userEvent.click(label)
+    await label.click()
     await expect.element(checkbox).not.toBeChecked()
     expect(onChange.mock.calls).toEqual([[true], [false]])
 })
@@ -52,7 +52,7 @@ test("can't be turned on when disabled", async () => {
         </CheckboxField>
     )
 
-    await userEvent.click(screen.getByText('Newsletter'), { force: true })
+    await screen.getByText('Newsletter').click({ force: true })
 
     await expect.element(screen.getByRole('checkbox')).toBeDisabled()
     await expect.element(screen.getByRole('checkbox')).not.toBeChecked()
@@ -99,15 +99,15 @@ test('shows its error until it is turned on', async () => {
     const checkbox = screen.getByRole('checkbox')
     await expect.element(error).not.toBeInTheDocument()
 
-    await userEvent.click(screen.getByRole('button'))
+    await screen.getByRole('button').click()
     await expect.element(error).toBeVisible()
     await expect.element(checkbox).toHaveAccessibleDescription('Accept the terms to continue')
     expect(onSubmit).not.toHaveBeenCalled()
 
-    await userEvent.click(screen.getByText('Accept the terms', { exact: true }))
+    await screen.getByText('Accept the terms', { exact: true }).click()
     await expect.element(error).not.toBeInTheDocument()
 
-    await userEvent.click(screen.getByRole('button'))
+    await screen.getByRole('button').click()
     expect(onSubmit).toHaveBeenCalledOnce()
 })
 
@@ -129,46 +129,11 @@ test('adds its `value` to its form only when on, and goes back to `defaultSelect
     const readEmails = () => new FormData(form.element() as HTMLFormElement).getAll('emails')
     expect(readEmails()).toEqual(['newsletter'])
 
-    await userEvent.click(screen.getByText('Newsletter'))
+    await screen.getByText('Newsletter').click()
     await expect.poll(readEmails).toEqual([])
 
-    await userEvent.click(screen.getByRole('button'))
+    await screen.getByRole('button').click()
     await expect.poll(readEmails).toEqual(['newsletter'])
-})
-
-test('gives its state to children and class names that are functions', async () => {
-    const screen = await render(
-        <CheckboxField className={({ isSelected }) => (isSelected ? 'field-on' : 'field-off')}>
-            <CheckboxButton className={({ isSelected }) => (isSelected ? 'on' : 'off')}>
-                {({ isSelected }) => (isSelected ? 'Subscribed' : 'Subscribe')}
-            </CheckboxButton>
-        </CheckboxField>
-    )
-
-    await userEvent.click(screen.getByText('Subscribe'))
-
-    const button = screen.getByText('Subscribed')
-    await expect.element(button).toHaveClass('on')
-    expect(button.element().parentElement).toHaveClass('field-on')
-})
-
-test('gives refs to the field, its button and its input', async () => {
-    const field = createRef<HTMLDivElement>()
-    const button = createRef<HTMLLabelElement>()
-    const input = createRef<HTMLInputElement>()
-
-    await render(
-        <CheckboxField
-            inputRef={input}
-            ref={field}
-        >
-            <CheckboxButton ref={button}>Newsletter</CheckboxButton>
-        </CheckboxField>
-    )
-
-    expect(field.current?.tagName).toBe('DIV')
-    expect(button.current?.tagName).toBe('LABEL')
-    expect(input.current?.type).toBe('checkbox')
 })
 
 test('adds its `value` to its group, and keeps its own description', async () => {
@@ -195,10 +160,61 @@ test('adds its `value` to its group, and keeps its own description', async () =>
     await expect.element(newsletter).toHaveAccessibleDescription('Once a month')
     await expect.element(offers).toHaveAccessibleDescription('Once a week')
 
-    await userEvent.click(screen.getByText('Offers'))
+    await screen.getByText('Offers').click()
 
     await expect.element(offers).toBeChecked()
     expect(onChange).toHaveBeenCalledExactlyOnceWith(['newsletter', 'offers'])
+})
+
+test('gives its state to children and class names that are functions', async () => {
+    const screen = await render(
+        <CheckboxField
+            className={({ isSelected }) => (isSelected ? 'on' : 'off')}
+            data-testid='field'
+        >
+            <CheckboxButton className={({ isSelected }) => (isSelected ? 'on' : 'off')}>
+                {({ isSelected }) => (isSelected ? 'Subscribed' : 'Subscribe')}
+            </CheckboxButton>
+        </CheckboxField>
+    )
+
+    await screen.getByText('Subscribe').click()
+
+    await expect.element(screen.getByText('Subscribed')).toHaveClass('on')
+    await expect.element(screen.getByTestId('field')).toHaveClass('on')
+})
+
+test("puts each part's `className` over its own", async () => {
+    const screen = await render(
+        <CheckboxField
+            className='flex-row'
+            data-testid='field'
+        >
+            <CheckboxButton className='gap-1'>Newsletter</CheckboxButton>
+        </CheckboxField>
+    )
+
+    await expect.element(screen.getByTestId('field')).toHaveClass('flex-row')
+    await expect.element(screen.getByText('Newsletter')).toHaveClass('gap-1')
+})
+
+test('gives refs to each of its parts', async () => {
+    const field = createRef<HTMLDivElement>()
+    const button = createRef<HTMLLabelElement>()
+    const input = createRef<HTMLInputElement>()
+
+    await render(
+        <CheckboxField
+            inputRef={input}
+            ref={field}
+        >
+            <CheckboxButton ref={button}>Newsletter</CheckboxButton>
+        </CheckboxField>
+    )
+
+    expect(field.current?.tagName).toBe('DIV')
+    expect(button.current?.tagName).toBe('LABEL')
+    expect(input.current?.type).toBe('checkbox')
 })
 
 test('focuses its control when its label is clicked', async () => {
@@ -228,7 +244,6 @@ describe.each([
     afterEach(() => {
         expect(console.error).not.toHaveBeenCalled()
         expect(console.warn).not.toHaveBeenCalled()
-        vi.restoreAllMocks()
     })
 
     test("marks it required, and shows no error before it's submitted", async () => {
