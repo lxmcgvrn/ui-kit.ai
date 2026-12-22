@@ -5,6 +5,11 @@ import { userEvent } from 'vitest/browser'
 
 import type { TooltipTriggerProps } from './tooltip'
 
+import { ComboBox } from '../combo-box/combo-box'
+import { Label } from '../label/label'
+import { SearchField } from '../search-field/search-field'
+import { Select } from '../select/select'
+import { TextField } from '../text-field/text-field'
 import { Tooltip, TooltipInfoButton, TooltipTrigger } from './tooltip'
 
 const tooltip = (props?: Partial<TooltipTriggerProps>) => (
@@ -57,6 +62,23 @@ test('shows while its trigger is hovered', async () => {
 
     await screen.getByRole('button').unhover()
     await expect.element(screen.getByRole('tooltip')).not.toBeInTheDocument()
+})
+
+test.each([
+    { Field: ComboBox, name: 'ComboBox' },
+    { Field: SearchField, name: 'SearchField' },
+    { Field: Select, name: 'Select' },
+    { Field: TextField, name: 'TextField' },
+])('can be focused in the label of a $name, even when the field is disabled', async ({ Field }) => {
+    const screen = await render(
+        <Field isDisabled>
+            <Label>License {tooltip()}</Label>
+        </Field>
+    )
+
+    await userEvent.tab()
+
+    await expect.element(screen.getByRole('button', { name: 'More information' })).toHaveFocus()
 })
 
 test('names its info button, unless given an `aria-label`', async () => {

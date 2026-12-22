@@ -123,6 +123,7 @@ export function TooltipInfoButton({ ref, ...props }: TooltipInfoButtonProps) {
     return (
         <Button
             aria-label='More information'
+            slot={null} // Don't inherit default Button behavior from a field.
             {...props}
             className={(renderProps) =>
                 twMerge(
