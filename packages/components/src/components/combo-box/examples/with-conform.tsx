@@ -2,7 +2,16 @@
 
 import { BaseControl, useControl, useForm } from '@conform-to/react/future'
 import { coerceFormValue } from '@conform-to/valibot/future'
-import { Button, ComboBox, ComboBoxInput, FieldError, Form, Label } from '@ui-kit.ai/components'
+import {
+    Button,
+    ComboBox,
+    ComboBoxButton,
+    ComboBoxFieldGroup,
+    ComboBoxInput,
+    FieldError,
+    Form,
+    Label,
+} from '@ui-kit.ai/components'
 import { useRef } from 'react'
 import * as v from 'valibot'
 
@@ -50,7 +59,10 @@ export default function ComboBoxWithConform({
                 value={value ?? null}
             >
                 <Label>License</Label>
-                <ComboBoxInput ref={control} />
+                <ComboBoxFieldGroup>
+                    <ComboBoxInput ref={control} />
+                    <ComboBoxButton />
+                </ComboBoxFieldGroup>
                 <FieldError>{fields.license.errors}</FieldError>
             </ComboBox>
             <Button

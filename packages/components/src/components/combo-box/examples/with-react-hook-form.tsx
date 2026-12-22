@@ -1,6 +1,15 @@
 'use client'
 
-import { Button, ComboBox, ComboBoxInput, FieldError, Form, Label } from '@ui-kit.ai/components'
+import {
+    Button,
+    ComboBox,
+    ComboBoxButton,
+    ComboBoxFieldGroup,
+    ComboBoxInput,
+    FieldError,
+    Form,
+    Label,
+} from '@ui-kit.ai/components'
 import { Controller, useForm } from 'react-hook-form'
 
 export default function ComboBoxWithReactHookForm({
@@ -35,7 +44,10 @@ export default function ComboBoxWithReactHookForm({
                     >
                         <Label>License</Label>
                         {/* React Hook Form focuses the element in its ref, so give it the control, not the field. */}
-                        <ComboBoxInput ref={ref} />
+                        <ComboBoxFieldGroup>
+                            <ComboBoxInput ref={ref} />
+                            <ComboBoxButton />
+                        </ComboBoxFieldGroup>
                         <FieldError>{fieldState.error?.message}</FieldError>
                     </ComboBox>
                 )}

@@ -1,7 +1,16 @@
 'use client'
 
 import { revalidateLogic, useForm } from '@tanstack/react-form'
-import { Button, ComboBox, ComboBoxInput, FieldError, Form, Label } from '@ui-kit.ai/components'
+import {
+    Button,
+    ComboBox,
+    ComboBoxButton,
+    ComboBoxFieldGroup,
+    ComboBoxInput,
+    FieldError,
+    Form,
+    Label,
+} from '@ui-kit.ai/components'
 import { useRef } from 'react'
 
 export default function ComboBoxWithTanStackForm({
@@ -48,7 +57,10 @@ export default function ComboBoxWithTanStackForm({
                         value={field.state.value}
                     >
                         <Label>License</Label>
-                        <ComboBoxInput ref={control} />
+                        <ComboBoxFieldGroup>
+                            <ComboBoxInput ref={control} />
+                            <ComboBoxButton />
+                        </ComboBoxFieldGroup>
                         <FieldError>{field.state.meta.errors[0]}</FieldError>
                     </ComboBox>
                 )}

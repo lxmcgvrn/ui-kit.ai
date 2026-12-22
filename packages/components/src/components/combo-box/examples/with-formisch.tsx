@@ -1,7 +1,16 @@
 'use client'
 
 import { Field, handleSubmit, useForm } from '@formisch/react'
-import { Button, ComboBox, ComboBoxInput, FieldError, Form, Label } from '@ui-kit.ai/components'
+import {
+    Button,
+    ComboBox,
+    ComboBoxButton,
+    ComboBoxFieldGroup,
+    ComboBoxInput,
+    FieldError,
+    Form,
+    Label,
+} from '@ui-kit.ai/components'
 import * as v from 'valibot'
 
 // Formisch starts a string field at '', which v.string() accepts, so check that it isn't empty.
@@ -41,7 +50,10 @@ export default function ComboBoxWithFormisch({
                     >
                         <Label>License</Label>
                         {/* Formisch focuses the element in its ref, so give it the control, not the field. */}
-                        <ComboBoxInput ref={field.props.ref} />
+                        <ComboBoxFieldGroup>
+                            <ComboBoxInput ref={field.props.ref} />
+                            <ComboBoxButton />
+                        </ComboBoxFieldGroup>
                         <FieldError>{field.errors?.[0]}</FieldError>
                     </ComboBox>
                 )}

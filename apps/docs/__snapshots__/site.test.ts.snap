@@ -30,7 +30,7 @@ exports[`/docs/components/color-slider 1`] = `{"document":22545,"font":173580,"s
 
 exports[`/docs/components/color-swatch 1`] = `{"document":19498,"font":173580,"stylesheet":12683,"script":289628}`;
 
-exports[`/docs/components/combo-box 1`] = `{"document":89347,"font":173580,"stylesheet":13031,"script":350127}`;
+exports[`/docs/components/combo-box 1`] = `{"document":94431,"font":173580,"stylesheet":13031,"script":350168}`;
 
 exports[`/docs/components/copy-button 1`] = `{"document":27535,"font":173580,"stylesheet":12683,"script":274956}`;
 

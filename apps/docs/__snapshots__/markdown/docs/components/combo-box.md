@@ -218,7 +218,7 @@ import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, Comb
 See [React Hook Form's docs](https://react-hook-form.com/get-started#IntegratingwithUIlibraries) for more.
 
 ```tsx
-import { Button, ComboBox, ComboBoxInput, FieldError, Form, Label } from "@ui-kit.ai/components";
+import { Button, ComboBox, ComboBoxButton, ComboBoxFieldGroup, ComboBoxInput, FieldError, Form, Label } from "@ui-kit.ai/components";
 import { Controller, useForm } from "react-hook-form";
 
 export default function ComboBoxWithReactHookForm({
@@ -258,7 +258,10 @@ export default function ComboBoxWithReactHookForm({
           >
             <Label>License</Label>
             {/* React Hook Form focuses the element in its ref, so give it the control, not the field. */}
-            <ComboBoxInput ref={ref} />
+            <ComboBoxFieldGroup>
+              <ComboBoxInput ref={ref} />
+              <ComboBoxButton />
+            </ComboBoxFieldGroup>
             <FieldError>{fieldState.error?.message}</FieldError>
           </ComboBox>
         )}
@@ -278,7 +281,7 @@ See [TanStack Form's docs](https://tanstack.com/form/latest/docs/framework/react
 
 ```tsx
 import { revalidateLogic, useForm } from "@tanstack/react-form";
-import { Button, ComboBox, ComboBoxInput, FieldError, Form, Label } from "@ui-kit.ai/components";
+import { Button, ComboBox, ComboBoxButton, ComboBoxFieldGroup, ComboBoxInput, FieldError, Form, Label } from "@ui-kit.ai/components";
 import { useRef } from "react";
 
 export default function ComboBoxWithTanStackForm({
@@ -326,7 +329,10 @@ export default function ComboBoxWithTanStackForm({
             value={field.state.value}
           >
             <Label>License</Label>
-            <ComboBoxInput ref={control} />
+            <ComboBoxFieldGroup>
+              <ComboBoxInput ref={control} />
+              <ComboBoxButton />
+            </ComboBoxFieldGroup>
             <FieldError>{field.state.meta.errors[0]}</FieldError>
           </ComboBox>
         )}
@@ -346,7 +352,7 @@ See [Conform's docs](https://conform.guide/integration/ui-libraries) for more.
 ```tsx
 import { BaseControl, useControl, useForm } from "@conform-to/react/future";
 import { coerceFormValue } from "@conform-to/valibot/future";
-import { Button, ComboBox, ComboBoxInput, FieldError, Form, Label } from "@ui-kit.ai/components";
+import { Button, ComboBox, ComboBoxButton, ComboBoxFieldGroup, ComboBoxInput, FieldError, Form, Label } from "@ui-kit.ai/components";
 import { useRef } from "react";
 import * as v from "valibot";
 
@@ -388,7 +394,10 @@ export default function ComboBoxWithConform({
         value={value ?? null}
       >
         <Label>License</Label>
-        <ComboBoxInput ref={control} />
+        <ComboBoxFieldGroup>
+          <ComboBoxInput ref={control} />
+          <ComboBoxButton />
+        </ComboBoxFieldGroup>
         <FieldError>{fields.license.errors}</FieldError>
       </ComboBox>
       <Button type="submit" variant="primary">
@@ -405,7 +414,7 @@ See [Formisch's docs](https://formisch.dev/react/guides/react-aria/) for more.
 
 ```tsx
 import { Field, handleSubmit, useForm } from "@formisch/react";
-import { Button, ComboBox, ComboBoxInput, FieldError, Form, Label } from "@ui-kit.ai/components";
+import { Button, ComboBox, ComboBoxButton, ComboBoxFieldGroup, ComboBoxInput, FieldError, Form, Label } from "@ui-kit.ai/components";
 import * as v from "valibot";
 
 // Formisch starts a string field at '', which v.string() accepts, so check that it isn't empty.
@@ -444,7 +453,10 @@ export default function ComboBoxWithFormisch({
           >
             <Label>License</Label>
             {/* Formisch focuses the element in its ref, so give it the control, not the field. */}
-            <ComboBoxInput ref={field.props.ref} />
+            <ComboBoxFieldGroup>
+              <ComboBoxInput ref={field.props.ref} />
+              <ComboBoxButton />
+            </ComboBoxFieldGroup>
             <FieldError>{field.errors?.[0]}</FieldError>
           </ComboBox>
         )}
@@ -462,7 +474,7 @@ export default function ComboBoxWithFormisch({
 See [Formik's docs](https://formik.org/docs/api/useFormik) for more.
 
 ```tsx
-import { Button, ComboBox, ComboBoxInput, FieldError, Form, Label } from "@ui-kit.ai/components";
+import { Button, ComboBox, ComboBoxButton, ComboBoxFieldGroup, ComboBoxInput, FieldError, Form, Label } from "@ui-kit.ai/components";
 import { useFormik } from "formik";
 import { useRef } from "react";
 
@@ -503,7 +515,10 @@ export default function ComboBoxWithFormik({
         value={formik.values.license}
       >
         <Label>License</Label>
-        <ComboBoxInput ref={control} />
+        <ComboBoxFieldGroup>
+          <ComboBoxInput ref={control} />
+          <ComboBoxButton />
+        </ComboBoxFieldGroup>
         <FieldError>{error}</FieldError>
       </ComboBox>
       <Button type="submit" variant="primary">

@@ -1,6 +1,15 @@
 'use client'
 
-import { Button, ComboBox, ComboBoxInput, FieldError, Form, Label } from '@ui-kit.ai/components'
+import {
+    Button,
+    ComboBox,
+    ComboBoxButton,
+    ComboBoxFieldGroup,
+    ComboBoxInput,
+    FieldError,
+    Form,
+    Label,
+} from '@ui-kit.ai/components'
 import { useFormik } from 'formik'
 import { useRef } from 'react'
 
@@ -40,7 +49,10 @@ export default function ComboBoxWithFormik({
                 value={formik.values.license}
             >
                 <Label>License</Label>
-                <ComboBoxInput ref={control} />
+                <ComboBoxFieldGroup>
+                    <ComboBoxInput ref={control} />
+                    <ComboBoxButton />
+                </ComboBoxFieldGroup>
                 <FieldError>{error}</FieldError>
             </ComboBox>
             <Button
