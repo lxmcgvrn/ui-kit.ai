@@ -32,13 +32,7 @@
 - [FieldButton](https://ui-kit.ai/docs/components/field-button.md): `FieldButton` is a small button inside a field, such as one that clears, copies or reveals its value.
 - [FieldError](https://ui-kit.ai/docs/components/field-error.md): `FieldError` shows why a field's value is invalid, and screen readers read it out with the field.
 - [FieldGroup](https://ui-kit.ai/docs/components/field-group.md): `FieldGroup` styles a row of controls as a single field, such as an input together with its buttons.
-- [Form](https://ui-kit.ai/docs/components/form.md): `Form` holds a set of fields, which `react-hook-form` validates before it calls its `onSubmit` prop.
-- [FormCheckboxGroup](https://ui-kit.ai/docs/components/form-checkbox-group.md): `FormCheckboxGroup` is a [`CheckboxGroup`](https://ui-kit.ai/docs/components/checkbox-group) that gets its value and errors from its [`Form`](https://ui-kit.ai/docs/components/form), by `name`.
-- [FormComboBox](https://ui-kit.ai/docs/components/form-combo-box.md): `FormComboBox` is a [`ComboBox`](https://ui-kit.ai/docs/components/combo-box) that gets its value and validation errors from its [`Form`](https://ui-kit.ai/docs/components/form), by `name`.
-- [FormResetOnSubmit](https://ui-kit.ai/docs/components/form-reset-on-submit.md): `FormResetOnSubmit` resets its [`Form`](https://ui-kit.ai/docs/components/form) to its default values each time it's submitted successfully.
-- [FormSelect](https://ui-kit.ai/docs/components/form-select.md): `FormSelect` is a [`Select`](https://ui-kit.ai/docs/components/select) that gets its value and validation errors from its own [`Form`](https://ui-kit.ai/docs/components/form), by `name`.
-- [FormSubmitButton](https://ui-kit.ai/docs/components/form-submit-button.md): `FormSubmitButton` submits its [`Form`](https://ui-kit.ai/docs/components/form). It's disabled until it's edited, and pending while it submits.
-- [FormTextField](https://ui-kit.ai/docs/components/form-text-field.md): `FormTextField` is a [`TextField`](https://ui-kit.ai/docs/components/text-field) that gets its value and errors from its [`Form`](https://ui-kit.ai/docs/components/form), by its `name` prop.
+- [Form](https://ui-kit.ai/docs/components/form.md): `Form` stacks fields, checks them with React Aria's validation, and focuses the first invalid one.
 - [Heading](https://ui-kit.ai/docs/components/heading.md): `Heading` titles a section of a page, as an `h1` to an `h6`, in the library's title font and type scale.
 - [Input](https://ui-kit.ai/docs/components/input.md): `Input` is the text box inside a field, such as a [`TextField`](https://ui-kit.ai/docs/components/text-field), with an optional icon at the start of it.
 - [Kbd](https://ui-kit.ai/docs/components/kbd.md): `Kbd` shows a keyboard shortcut as a row of keys, such as the one that opens a search dialog.

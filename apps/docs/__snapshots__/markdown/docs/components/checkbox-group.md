@@ -62,6 +62,318 @@ import { CheckboxButton, CheckboxField, CheckboxGroup, Description, Label } from
 </CheckboxGroup>
 ```
 
+### With React Hook Form
+
+See [React Hook Form's docs](https://react-hook-form.com/get-started#IntegratingwithUIlibraries) for more.
+
+```tsx
+import { Button, CheckboxButton, CheckboxField, CheckboxGroup, FieldError, Form, Label } from "@ui-kit.ai/components";
+import { Controller, useForm } from "react-hook-form";
+
+export default function CheckboxGroupWithReactHookForm({
+  onSubmit,
+}: {
+  onSubmit?: (values: { events: string[] }) => void;
+}) {
+  const { control, handleSubmit } = useForm({
+    defaultValues: { events: [] as string[] },
+  });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={handleSubmit((values) => onSubmit?.(values))}
+      validationBehavior="aria"
+    >
+      <Controller
+        control={control}
+        name="events"
+        render={({
+          field: { name, onBlur, onChange, ref, value },
+          fieldState,
+        }) => (
+          <CheckboxGroup
+            isInvalid={fieldState.invalid}
+            isRequired
+            name={name}
+            onBlur={onBlur}
+            onChange={onChange}
+            value={value}
+          >
+            <Label>Notify me about</Label>
+            {/* React Hook Form focuses the element in its ref, so give it the first checkbox, not the group. */}
+            <CheckboxField inputRef={ref} value="releases">
+              <CheckboxButton>Releases</CheckboxButton>
+            </CheckboxField>
+            <CheckboxField value="advisories">
+              <CheckboxButton>Security advisories</CheckboxButton>
+            </CheckboxField>
+            <FieldError>{fieldState.error?.message}</FieldError>
+          </CheckboxGroup>
+        )}
+        rules={{ required: "Choose at least one" }}
+      />
+      <Button type="submit" variant="primary">
+        Save
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With TanStack Form
+
+See [TanStack Form's docs](https://tanstack.com/form/latest/docs/framework/react/guides/ui-libraries) for more.
+
+```tsx
+import { revalidateLogic, useForm } from "@tanstack/react-form";
+import { Button, CheckboxButton, CheckboxField, CheckboxGroup, FieldError, Form, Label } from "@ui-kit.ai/components";
+import { useRef } from "react";
+
+export default function CheckboxGroupWithTanStackForm({
+  onSubmit,
+}: {
+  onSubmit?: (values: { events: string[] }) => void;
+}) {
+  const control = useRef<HTMLInputElement>(null);
+  const form = useForm({
+    defaultValues: { events: [] as string[] },
+    onSubmit: ({ value }) => onSubmit?.(value),
+    // TanStack Form doesn't move focus, so focus the control when a submit fails.
+    onSubmitInvalid: () => control.current?.focus(),
+    validationLogic: revalidateLogic(),
+  });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void form.handleSubmit();
+      }}
+      validationBehavior="aria"
+    >
+      <form.Field
+        name="events"
+        validators={{
+          onDynamic: ({ value }) =>
+            value.length > 0 ? undefined : "Choose at least one",
+        }}
+      >
+        {(field) => (
+          <CheckboxGroup
+            isInvalid={!field.state.meta.isValid}
+            isRequired
+            name={field.name}
+            onBlur={field.handleBlur}
+            onChange={field.handleChange}
+            value={field.state.value}
+          >
+            <Label>Notify me about</Label>
+            <CheckboxField inputRef={control} value="releases">
+              <CheckboxButton>Releases</CheckboxButton>
+            </CheckboxField>
+            <CheckboxField value="advisories">
+              <CheckboxButton>Security advisories</CheckboxButton>
+            </CheckboxField>
+            <FieldError>{field.state.meta.errors[0]}</FieldError>
+          </CheckboxGroup>
+        )}
+      </form.Field>
+      <Button type="submit" variant="primary">
+        Save
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Conform
+
+See [Conform's docs](https://conform.guide/integration/ui-libraries) for more.
+
+```tsx
+import { BaseControl, useControl, useForm } from "@conform-to/react/future";
+import { coerceFormValue } from "@conform-to/valibot/future";
+import { Button, CheckboxButton, CheckboxField, CheckboxGroup, FieldError, Form, Label } from "@ui-kit.ai/components";
+import { useRef } from "react";
+import * as v from "valibot";
+
+const schema = coerceFormValue(
+  v.object({
+    events: v.pipe(v.array(v.string()), v.minLength(1, "Choose at least one")),
+  }),
+);
+
+export default function CheckboxGroupWithConform({
+  onSubmit,
+}: {
+  onSubmit?: (values: { events: string[] }) => void;
+}) {
+  const { fields, form } = useForm(schema, {
+    onSubmit: (event, { value }) => {
+      event.preventDefault();
+      onSubmit?.(value);
+    },
+    shouldRevalidate: "onInput",
+  });
+  const control = useRef<HTMLInputElement>(null);
+  const { blur, change, options, register } = useControl({
+    onFocus: () => control.current?.focus(),
+  });
+
+  return (
+    <Form {...form.props} className="w-full max-w-sm" validationBehavior="aria">
+      {/* React Aria sets this value without an input event, so Conform reads a named base control in its place. */}
+      <BaseControl
+        defaultValue={[]}
+        multiple
+        name={fields.events.name}
+        ref={register}
+        type="select"
+      />
+      <CheckboxGroup
+        isInvalid={!fields.events.valid}
+        isRequired
+        onBlur={blur}
+        onChange={change}
+        value={options ?? []}
+      >
+        <Label>Notify me about</Label>
+        <CheckboxField inputRef={control} value="releases">
+          <CheckboxButton>Releases</CheckboxButton>
+        </CheckboxField>
+        <CheckboxField value="advisories">
+          <CheckboxButton>Security advisories</CheckboxButton>
+        </CheckboxField>
+        <FieldError>{fields.events.errors}</FieldError>
+      </CheckboxGroup>
+      <Button type="submit" variant="primary">
+        Save
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Formisch
+
+See [Formisch's docs](https://formisch.dev/react/guides/react-aria/) for more.
+
+```tsx
+import { Field, handleSubmit, useForm } from "@formisch/react";
+import { Button, CheckboxButton, CheckboxField, CheckboxGroup, FieldError, Form, Label } from "@ui-kit.ai/components";
+import * as v from "valibot";
+
+const schema = v.object({
+  events: v.pipe(v.array(v.string()), v.minLength(1, "Choose at least one")),
+});
+
+export default function CheckboxGroupWithFormisch({
+  onSubmit,
+}: {
+  onSubmit?: (values: { events: string[] }) => void;
+}) {
+  const form = useForm({ schema });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={handleSubmit(form, (output) => onSubmit?.(output))}
+      validationBehavior="aria"
+    >
+      <Field of={form} path={["events"]}>
+        {(field) => (
+          <CheckboxGroup
+            isInvalid={field.errors !== null}
+            isRequired
+            name={field.props.name}
+            onBlur={field.props.onBlur}
+            onChange={field.onChange}
+            onFocus={field.props.onFocus}
+            value={field.input}
+          >
+            <Label>Notify me about</Label>
+            {/* Formisch focuses the element in its ref, so give it the first checkbox, not the group. */}
+            <CheckboxField inputRef={field.props.ref} value="releases">
+              <CheckboxButton>Releases</CheckboxButton>
+            </CheckboxField>
+            <CheckboxField value="advisories">
+              <CheckboxButton>Security advisories</CheckboxButton>
+            </CheckboxField>
+            <FieldError>{field.errors?.[0]}</FieldError>
+          </CheckboxGroup>
+        )}
+      </Field>
+      <Button type="submit" variant="primary">
+        Save
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Formik
+
+See [Formik's docs](https://formik.org/docs/api/useFormik) for more.
+
+```tsx
+import { Button, CheckboxButton, CheckboxField, CheckboxGroup, FieldError, Form, Label } from "@ui-kit.ai/components";
+import { useFormik } from "formik";
+import { useRef } from "react";
+
+export default function CheckboxGroupWithFormik({
+  onSubmit,
+}: {
+  onSubmit?: (values: { events: string[] }) => void;
+}) {
+  const control = useRef<HTMLInputElement>(null);
+  const formik = useFormik({
+    initialValues: { events: [] as string[] },
+    onSubmit: (values) => onSubmit?.(values),
+    validate,
+  });
+  const { error, touched } = formik.getFieldMeta("events");
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={(event) => {
+        formik.handleSubmit(event);
+        // Formik doesn't move focus, and sets its errors after this handler, so validate again.
+        if (validate(formik.values).events !== undefined)
+          control.current?.focus();
+      }}
+      validationBehavior="aria"
+    >
+      <CheckboxGroup
+        isInvalid={touched && error !== undefined}
+        isRequired
+        name="events"
+        onChange={(value) => formik.setFieldValue("events", value)}
+        value={formik.values.events}
+      >
+        <Label>Notify me about</Label>
+        <CheckboxField inputRef={control} value="releases">
+          <CheckboxButton>Releases</CheckboxButton>
+        </CheckboxField>
+        <CheckboxField value="advisories">
+          <CheckboxButton>Security advisories</CheckboxButton>
+        </CheckboxField>
+        <FieldError>{error}</FieldError>
+      </CheckboxGroup>
+      <Button type="submit" variant="primary">
+        Save
+      </Button>
+    </Form>
+  );
+}
+
+function validate(values: { events: string[] }) {
+  return values.events.length > 0 ? {} : { events: "Choose at least one" };
+}
+```
+
 ## Props
 
 ### CheckboxGroup

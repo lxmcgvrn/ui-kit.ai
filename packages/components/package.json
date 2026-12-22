@@ -50,14 +50,18 @@
         "tailwindcss-react-aria-components": "2.2.0"
     },
     "devDependencies": {
+        "@conform-to/react": "1.21.5",
+        "@conform-to/valibot": "1.21.5",
         "@fontsource-variable/inter": "5.3.2",
-        "@hookform/resolvers": "7.0.14",
+        "@formisch/react": "1.2.0",
         "@microsoft/api-extractor": "catalog:",
+        "@tanstack/react-form": "1.33.6",
         "@types/node": "22.20.8",
         "@types/react": "19.3.3",
         "@types/react-dom": "19.3.0",
         "@ui-kit.ai/theme": "workspace:*",
         "@vitejs/plugin-react": "catalog:",
+        "formik": "2.4.9",
         "react": "catalog:",
         "react-aria-components": "1.23.0",
         "react-dom": "catalog:",
@@ -66,18 +70,17 @@
         "react-server-dom-parcel": "catalog:",
         "tailwindcss": "4.3.5",
         "typescript": "catalog:",
+        "valibot": "1.6.0",
         "vite": "catalog:",
         "vite-plugin-dts": "catalog:",
         "vitest": "catalog:",
-        "vitest-browser-react": "catalog:",
-        "zod": "4.6.7"
+        "vitest-browser-react": "catalog:"
     },
     "peerDependencies": {
         "@types/react": "^19.0.0",
         "react": "^19.0.0",
         "react-aria-components": "^1.23.0",
         "react-dom": "^19.0.0",
-        "react-hook-form": "^7.56.4",
         "react-markdown": "^10.1.0",
         "tailwindcss": "^4.3.0"
     },
