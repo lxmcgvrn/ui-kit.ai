@@ -49,7 +49,7 @@ test('stays closed when its trigger is disabled', async () => {
 test('shows while its trigger is hovered', async () => {
     const screen = await render(
         <>
-            <p>License</p>
+            <span>License</span>
             {tooltip()}
         </>
     )
