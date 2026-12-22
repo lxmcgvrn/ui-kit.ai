@@ -1,3 +1,4 @@
+import { IconApple, IconBanana } from '@tabler/icons-react'
 import { Label, Select, SelectButton } from '@ui-kit.ai/components'
 
 export default function SelectIsBorderless() {
@@ -8,8 +9,8 @@ export default function SelectIsBorderless() {
         >
             <Select
                 items={[
-                    { id: 'apple', textValue: 'Apple' },
-                    { id: 'banana', textValue: 'Banana' },
+                    { icon: <IconApple />, id: 'apple', textValue: 'Apple' },
+                    { icon: <IconBanana />, id: 'banana', textValue: 'Banana' },
                 ]}
             >
                 <Label>Favorite fruit</Label>

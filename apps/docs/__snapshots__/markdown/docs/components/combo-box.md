@@ -69,17 +69,18 @@ import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, Comb
 ### Borderless
 
 ```tsx
+import { IconApple, IconBanana, IconSearch } from "@tabler/icons-react";
 import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput, Label } from "@ui-kit.ai/components";
 
 <ComboBox
   items={[
-    { id: "apple", textValue: "Apple" },
-    { id: "banana", textValue: "Banana" },
+    { icon: <IconApple />, id: "apple", textValue: "Apple" },
+    { icon: <IconBanana />, id: "banana", textValue: "Banana" },
   ]}
 >
   <Label>Favorite fruit</Label>
   <ComboBoxFieldGroup isBorderless>
-    <ComboBoxInput placeholder="Type to search..." />
+    <ComboBoxInput icon={<IconSearch />} placeholder="Type to search..." />
     <ComboBoxClearButton />
     <ComboBoxButton />
   </ComboBoxFieldGroup>
