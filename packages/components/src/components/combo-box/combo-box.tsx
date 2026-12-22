@@ -66,9 +66,9 @@ export function ComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'lis
             }
             ref={ref}
         >
-            {(rp) => (
+            {(renderProps) => (
                 <>
-                    {typeof children === 'function' ? children(rp) : children}
+                    {typeof children === 'function' ? children(renderProps) : children}
 
                     <Popover
                         className='w-[calc(var(--trigger-width)+var(--spacing))]' // Account for the margin on the combobox button

@@ -14,7 +14,7 @@ describe.each([
         const screen = await render(<Component onPress={onPress}>Save</Component>)
         const element = screen.getByRole(role, { name: 'Save' })
 
-        await userEvent.click(element)
+        await element.click()
         expect(onPress).toHaveBeenCalledOnce()
 
         await screen.rerender(
@@ -25,7 +25,7 @@ describe.each([
                 Save
             </Component>
         )
-        await userEvent.click(element, { force: true })
+        await element.click({ force: true })
         expect(onPress).toHaveBeenCalledOnce()
     })
 
@@ -50,7 +50,7 @@ describe.each([
         await expect.element(screen.getByTitle('Back')).toHaveClass('size-4')
     })
 
-    test('gives its state to children and class names that are functions', async () => {
+    test('gives its render props to `className` and `children`', async () => {
         const screen = await render(
             <Component
                 className={({ isFocused }: { isFocused: boolean }) => (isFocused ? 'on' : 'off')}
@@ -69,8 +69,12 @@ describe.each([
         await expect.element(element).toHaveClass('on')
     })
 
-    test('puts its `className` over its own, and adds its `intent`', async () => {
-        const screen = await render(
+    test('allows overriding its styles with `className`, and adds its `intent`', async () => {
+        const screen = await render(<Component intent='error'>Delete</Component>)
+        const element = screen.getByRole(role)
+        await expect.element(element).toHaveClass('px-4')
+
+        await screen.rerender(
             <Component
                 className='px-8'
                 intent='error'
@@ -78,10 +82,10 @@ describe.each([
                 Delete
             </Component>
         )
-        const element = screen.getByRole(role)
 
-        await expect.element(element).toHaveClass('px-8', 'error')
+        await expect.element(element).toHaveClass('px-8')
         await expect.element(element).not.toHaveClass('px-4')
+        await expect.element(element).toHaveClass('error')
     })
 })
 
@@ -96,7 +100,7 @@ describe('Button', () => {
         const onPress = vi.fn()
         const screen = await render(<Button onPress={onPress}>Save</Button>)
         const button = screen.getByRole('button')
-        await userEvent.click(button)
+        await button.click()
 
         await screen.rerender(
             <Button
@@ -106,7 +110,7 @@ describe('Button', () => {
                 Save
             </Button>
         )
-        await userEvent.click(button, { force: true })
+        await button.click({ force: true })
         await userEvent.keyboard('{Enter}')
 
         expect(onPress).toHaveBeenCalledOnce()
@@ -116,9 +120,7 @@ describe('Button', () => {
     test('tells children that are a function when it is pending', async () => {
         const children = ({ isPending }: { isPending: boolean }) => (isPending ? 'Saving' : 'Save')
         const screen = await render(<Button>{children}</Button>)
-        await expect
-            .element(screen.getByRole('button', { exact: true, name: 'Save' }))
-            .toBeVisible()
+        await expect.element(screen.getByRole('button', { name: 'Save' })).toBeVisible()
 
         await screen.rerender(<Button isPending>{children}</Button>)
 
@@ -136,18 +138,18 @@ describe('Button', () => {
             </form>
         )
 
-        await userEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+        await screen.getByRole('button', { name: 'Cancel' }).click()
         expect(onSubmit).not.toHaveBeenCalled()
 
-        await userEvent.click(screen.getByRole('button', { name: 'Save' }))
+        await screen.getByRole('button', { name: 'Save' }).click()
         expect(onSubmit).toHaveBeenCalledOnce()
     })
 
-    test('gives its ref to the button', async () => {
+    test('gives its ref to its root element', async () => {
         const ref = createRef<HTMLButtonElement>()
-        await render(<Button ref={ref}>Save</Button>)
+        const screen = await render(<Button ref={ref}>Save</Button>)
 
-        expect(ref.current?.tagName).toBe('BUTTON')
+        expect(ref.current).toBe(screen.getByRole('button').element())
     })
 })
 
@@ -160,9 +162,9 @@ describe('LinkButton', () => {
             .toHaveAttribute('href', '/docs')
     })
 
-    test('gives its ref to the link', async () => {
+    test('gives its ref to its root element', async () => {
         const ref = createRef<HTMLAnchorElement>()
-        await render(
+        const screen = await render(
             <LinkButton
                 href='/docs'
                 ref={ref}
@@ -171,6 +173,6 @@ describe('LinkButton', () => {
             </LinkButton>
         )
 
-        expect(ref.current?.tagName).toBe('A')
+        expect(ref.current).toBe(screen.getByRole('link').element())
     })
 })

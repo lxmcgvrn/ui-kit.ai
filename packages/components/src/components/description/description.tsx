@@ -1,11 +1,18 @@
 'use client'
 
+import type { ForwardedRef } from 'react'
+
 import { Text as RACText } from 'react-aria-components'
 import { twMerge } from 'tailwind-variants'
 
 import type { LabelProps } from '../label/label'
 
-export interface DescriptionProps extends LabelProps {}
+export interface DescriptionProps extends Omit<LabelProps, 'ref'> {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLElement>
+}
 
 /**
  * {@linkcode Description} gives a field a line of help text, which screen readers read out along with the field.

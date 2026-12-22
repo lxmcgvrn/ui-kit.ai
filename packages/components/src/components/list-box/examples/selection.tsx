@@ -8,6 +8,7 @@ export default function ListBoxSelection() {
             data-example-layout
         >
             <ListBox
+                aria-label='Food'
                 defaultSelectedKeys={['apple', 'carrot']}
                 items={[
                     { icon: <IconApple />, id: 'apple', textValue: 'Apple' },

@@ -57,7 +57,11 @@
         },
         "check:visual": {
             "dependsOn": ["^gen"],
-            "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/.github/workflows/_visual-regression.yml"],
+            "inputs": [
+                "$TURBO_DEFAULT$",
+                "$TURBO_ROOT$/.github/workflows/_visual-regression.yml",
+                "$TURBO_ROOT$/apps/docs/public/**"
+            ],
             "outputLogs": "new-only",
             "passThroughEnv": ["PLAYWRIGHT_BROWSERS_PATH"]
         },

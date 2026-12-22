@@ -61,18 +61,20 @@ export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listb
     return (
         <RACSelect
             {...props}
-            className={(rp) =>
+            className={(renderProps) =>
                 twMerge(
                     'group invalid:error relative w-full',
-                    typeof props.className === 'function' ? props.className(rp) : props.className
+                    typeof props.className === 'function'
+                        ? props.className(renderProps)
+                        : props.className
                 )
             }
             ref={ref}
         >
-            {(rp) => {
+            {(renderProps) => {
                 return (
                     <>
-                        {typeof children === 'function' ? children(rp) : children}
+                        {typeof children === 'function' ? children(renderProps) : children}
                         <Popover className='min-w-(--trigger-width)'>
                             <RACListBox<T>
                                 className='max-h-[inherit] overflow-auto p-1 outline-none [clip-path:inset(0_0_0_0_round_.25rem)]'
@@ -133,12 +135,14 @@ export function SelectButton({
     return (
         <RACButton
             {...props}
-            className={(rp) =>
+            className={(renderProps) =>
                 twMerge(
                     selectButtonStyles({
                         isBorderless,
                     }),
-                    typeof props.className === 'function' ? props.className(rp) : props.className
+                    typeof props.className === 'function'
+                        ? props.className(renderProps)
+                        : props.className
                 )
             }
         >

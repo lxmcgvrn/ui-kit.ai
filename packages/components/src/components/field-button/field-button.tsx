@@ -18,13 +18,15 @@ export function FieldButton({ ...props }: FieldButtonProps) {
             isIcon
             variant='tertiary'
             {...props}
-            className={(rp) =>
+            className={(renderProps) =>
                 twMerge(
                     'px-1 py-px',
                     'text-placeholder',
                     'group-invalid:error',
                     'not-last-of-type:mr-px last-of-type:mr-1',
-                    typeof props.className === 'function' ? props.className(rp) : props.className
+                    typeof props.className === 'function'
+                        ? props.className(renderProps)
+                        : props.className
                 )
             }
             excludeFromTabOrder

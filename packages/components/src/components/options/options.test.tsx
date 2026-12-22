@@ -80,9 +80,68 @@ test.each([true, false])(
             />
         )
         const checkmark = (name: string) =>
-            screen.getByRole('option', { name }).element().querySelector('svg')
+            screen.getByRole('option', { name }).getByRole('img', { includeHidden: true })
 
-        expect(checkmark('Pear') != null).toBe(showCheckmarkOnSelected)
-        expect(checkmark('Apple')).toBeNull()
+        await expect.element(checkmark('Pear')).toHaveLength(showCheckmarkOnSelected ? 1 : 0)
+        await expect.element(checkmark('Apple')).toHaveLength(0)
     }
 )
+
+test('shows a checkmark on a selected option in a section', async () => {
+    const screen = await render(
+        <ListBox
+            aria-label='Food'
+            defaultSelectedKeys={['pear']}
+            items={[{ id: 'fruit', items, textValue: 'Fruit' }]}
+            selectionMode='single'
+        />
+    )
+
+    await expect
+        .element(
+            screen.getByRole('option', { name: 'Pear' }).getByRole('img', { includeHidden: true })
+        )
+        .toBeVisible()
+})
+
+test("gives an option's render props to `className`", async () => {
+    const screen = await render(
+        <ListBox
+            aria-label='Fruit'
+            disabledKeys={['pear']}
+            items={[
+                {
+                    className: ({ isDisabled }: { isDisabled: boolean }) =>
+                        isDisabled ? 'on' : 'off',
+                    id: 'pear',
+                    textValue: 'Pear',
+                },
+            ]}
+        />
+    )
+
+    await expect.element(screen.getByRole('option')).toHaveClass('on')
+})
+
+test("allows overriding an option's styles with `className`, and adds its `intent`", async () => {
+    const pear = { id: 'pear', intent: 'error', textValue: 'Pear' } as const
+    const screen = await render(
+        <ListBox
+            aria-label='Fruit'
+            items={[pear]}
+        />
+    )
+    const option = screen.getByRole('option')
+    await expect.element(option).toHaveClass('gap-1.5')
+
+    await screen.rerender(
+        <ListBox
+            aria-label='Fruit'
+            items={[{ ...pear, className: 'gap-4' }]}
+        />
+    )
+
+    await expect.element(option).toHaveClass('gap-4')
+    await expect.element(option).not.toHaveClass('gap-1.5')
+    await expect.element(option).toHaveClass('error')
+})

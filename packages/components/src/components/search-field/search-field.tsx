@@ -61,7 +61,14 @@ export function SearchFieldClearButton(props: SearchFieldClearButtonProps) {
         <TooltipTrigger delay={0}>
             <FieldButton
                 {...props}
-                className='group-empty:invisible'
+                className={(renderProps) =>
+                    twMerge(
+                        'group-empty:invisible',
+                        typeof props.className === 'function'
+                            ? props.className(renderProps)
+                            : props.className
+                    )
+                }
                 slot='clear'
             >
                 <IconX aria-hidden />

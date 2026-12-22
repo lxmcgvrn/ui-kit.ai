@@ -1,5 +1,6 @@
 'use client'
 
+import type { ForwardedRef } from 'react'
 import type {
     TabListProps as RACTabListProps,
     TabPanelProps as RACTabPanelProps,
@@ -20,7 +21,12 @@ import { tv, twMerge } from 'tailwind-variants'
  * Tabs
  * ---------------------------------------------------------------------------*/
 
-export interface TabsProps extends RACTabsProps {}
+export interface TabsProps extends RACTabsProps {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLDivElement>
+}
 
 /**
  * {@linkcode Tabs} organize content into panels, showing one at a time, which a user picks from a list of tabs.
@@ -33,10 +39,10 @@ export function Tabs(props: TabsProps) {
             {...props}
             className={(renderProps) =>
                 twMerge(
+                    'orientation-horizontal:flex-col flex',
                     typeof props.className === 'function'
                         ? props.className(renderProps)
-                        : props.className,
-                    'orientation-horizontal:flex-col flex'
+                        : props.className
                 )
             }
         />
@@ -48,7 +54,12 @@ Tabs.displayName = 'Tabs'
  * TabList
  * ---------------------------------------------------------------------------*/
 
-export interface TabListProps<T extends object> extends RACTabListProps<T> {}
+export interface TabListProps<T extends object> extends RACTabListProps<T> {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLDivElement>
+}
 
 /**
  * {@linkcode TabList} holds the tabs a user switches between in {@linkcode Tabs}. Give each {@linkcode Tab} the `id` of
@@ -88,7 +99,12 @@ const tabListStyles = tv({
  * Tab
  * ---------------------------------------------------------------------------*/
 
-export interface TabProps extends RACTabProps {}
+export interface TabProps extends RACTabProps {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLDivElement>
+}
 
 /**
  * {@linkcode Tab} is the title of one tab, in a {@linkcode TabList}.
@@ -141,7 +157,12 @@ const tabStyles = tv({
  * TabPanel
  * ---------------------------------------------------------------------------*/
 
-export interface TabPanelProps extends RACTabPanelProps {}
+export interface TabPanelProps extends RACTabPanelProps {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLDivElement>
+}
 
 /**
  * {@linkcode TabPanel} holds the content of one tab.
@@ -150,10 +171,12 @@ export function TabPanel(props: TabPanelProps) {
     return (
         <RACTabPanel
             {...props}
-            className={(rp) =>
+            className={(renderProps) =>
                 twMerge(
                     'focus-ring flex-1 rounded-sm',
-                    typeof props.className === 'function' ? props.className(rp) : props.className
+                    typeof props.className === 'function'
+                        ? props.className(renderProps)
+                        : props.className
                 )
             }
         />

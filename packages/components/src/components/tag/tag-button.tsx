@@ -35,14 +35,14 @@ export function TagButton({
     return (
         <RACButton
             {...props}
-            className={(rp) =>
+            className={(renderProps) =>
                 twMerge(
                     tagVariants({
                         isDashed,
                         variant,
                     }),
                     intent,
-                    typeof className === 'function' ? className(rp) : className
+                    typeof className === 'function' ? className(renderProps) : className
                 )
             }
             ref={ref}

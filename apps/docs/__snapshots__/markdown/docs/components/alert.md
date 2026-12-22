@@ -86,3 +86,4 @@ import { Alert, Button } from "@ui-kit.ai/components";
 | `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
 | `icon` | `React.JSX.Element` | The icon shown before the text. Default: `<IconInfoCircle />` |
 | `intent` | `Intent` | The [intent](https://ui-kit.ai/docs/getting-started/theme#intent-api) to express, which restyles the element in its semantic color. |
+| `ref` | `React.ForwardedRef<HTMLDivElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |

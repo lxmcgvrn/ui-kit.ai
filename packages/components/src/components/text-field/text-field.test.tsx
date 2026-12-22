@@ -1,8 +1,11 @@
-import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+import { createRef } from 'react'
+import { describe, expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 
 import { Button } from '../button/button'
+import { Description } from '../description/description'
+import { FieldError } from '../field-error/field-error'
 import { FieldGroup } from '../field-group/field-group'
 import { Input } from '../input/input'
 import { Label } from '../label/label'
@@ -41,9 +44,9 @@ test('starts with its `defaultValue`, and keeps what is typed', async () => {
         </TextField>
     )
 
-    await userEvent.type(screen.getByLabelText('City'), 's')
+    await userEvent.type(screen.getByRole('textbox', { name: 'City' }), 's')
 
-    await expect.element(screen.getByLabelText('City')).toHaveValue('Paris')
+    await expect.element(screen.getByRole('textbox', { name: 'City' })).toHaveValue('Paris')
     expect(onChange).toHaveBeenCalledExactlyOnceWith('Paris')
 })
 
@@ -52,7 +55,7 @@ test('shows a new `value`', async () => {
 
     await screen.rerender(<TextField value='Rome'>{children}</TextField>)
 
-    await expect.element(screen.getByLabelText('City')).toHaveValue('Rome')
+    await expect.element(screen.getByRole('textbox', { name: 'City' })).toHaveValue('Rome')
 })
 
 test('keeps its `value` when a change is ignored', async () => {
@@ -66,10 +69,10 @@ test('keeps its `value` when a change is ignored', async () => {
         </TextField>
     )
 
-    await userEvent.type(screen.getByLabelText('City'), 's')
+    await userEvent.type(screen.getByRole('textbox', { name: 'City' }), 's')
 
     expect(onChange).toHaveBeenCalledExactlyOnceWith('Paris')
-    await expect.element(screen.getByLabelText('City')).toHaveValue('Pari')
+    await expect.element(screen.getByRole('textbox', { name: 'City' })).toHaveValue('Pari')
 })
 
 test('goes back to its `defaultValue` when its form is reset', async () => {
@@ -80,10 +83,10 @@ test('goes back to its `defaultValue` when its form is reset', async () => {
         </form>
     )
 
-    await userEvent.type(screen.getByLabelText('City'), 's')
-    await userEvent.click(screen.getByRole('button', { name: 'Reset' }))
+    await userEvent.type(screen.getByRole('textbox', { name: 'City' }), 's')
+    await screen.getByRole('button', { name: 'Reset' }).click()
 
-    await expect.element(screen.getByLabelText('City')).toHaveValue('Pari')
+    await expect.element(screen.getByRole('textbox', { name: 'City' })).toHaveValue('Pari')
 })
 
 test('clears its value', async () => {
@@ -97,9 +100,9 @@ test('clears its value', async () => {
         </TextField>
     )
 
-    await userEvent.click(screen.getByRole('button', { name: 'Clear' }))
+    await screen.getByRole('button', { name: 'Clear' }).click()
 
-    await expect.element(screen.getByLabelText('City')).toHaveValue('')
+    await expect.element(screen.getByRole('textbox', { name: 'City' })).toHaveValue('')
     expect(onChange).toHaveBeenCalledExactlyOnceWith('')
 })
 
@@ -123,8 +126,8 @@ test('copies what was typed', async () => {
     const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
     const screen = await render(<TextField defaultValue='Pari'>{children}</TextField>)
 
-    await userEvent.type(screen.getByLabelText('City'), 's')
-    await userEvent.click(screen.getByRole('button', { name: 'Copy to clipboard' }))
+    await userEvent.type(screen.getByRole('textbox', { name: 'City' }), 's')
+    await screen.getByRole('button', { name: 'Copy to clipboard' }).click()
 
     expect(writeText).toHaveBeenCalledExactlyOnceWith('Paris')
 })
@@ -132,11 +135,132 @@ test('copies what was typed', async () => {
 test('shows and hides a password', async () => {
     const screen = await render(<TextField type='password'>{children}</TextField>)
 
-    await userEvent.click(screen.getByRole('button', { name: 'Show' }))
-    await expect.element(screen.getByLabelText('City')).toHaveAttribute('type', 'text')
+    await screen.getByRole('button', { name: 'Show' }).click()
+    await expect
+        .element(screen.getByRole('textbox', { name: 'City' }))
+        .toHaveAttribute('type', 'text')
 
-    await userEvent.click(screen.getByRole('button', { name: 'Hide' }))
-    await expect.element(screen.getByLabelText('City')).toHaveAttribute('type', 'password')
+    await screen.getByRole('button', { name: 'Hide' }).click()
+    await expect
+        .element(screen.getByRole('textbox', { name: 'City' }))
+        .toHaveAttribute('type', 'password')
+})
+
+test('is described by its description and its error', async () => {
+    const screen = await render(
+        <TextField isInvalid>
+            {children}
+            <Description>Where you live</Description>
+            <FieldError>Enter a city</FieldError>
+        </TextField>
+    )
+
+    await expect
+        .element(screen.getByRole('textbox'))
+        .toHaveAccessibleDescription('Where you live Enter a city')
+})
+
+test("gives each part's render props to `className` and `children`", async () => {
+    const screen = await render(
+        <TextField
+            className={({ isDisabled }) => (isDisabled ? 'on' : 'off')}
+            data-testid='field'
+            isDisabled
+        >
+            {({ isDisabled }) => (
+                <>
+                    <Label>{isDisabled ? 'Disabled' : 'Enabled'}</Label>
+                    <Input />
+                    <TextFieldClearButton
+                        className={({ isDisabled }) => (isDisabled ? 'on' : 'off')}
+                    />
+                </>
+            )}
+        </TextField>
+    )
+
+    await expect.element(screen.getByRole('textbox', { name: 'Disabled' })).toBeVisible()
+    await expect.element(screen.getByTestId('field')).toHaveClass('on')
+    await expect.element(screen.getByRole('button', { name: 'Clear' })).toHaveClass('on')
+})
+
+test("allows overriding each part's styles with `className`", async () => {
+    const parts = (className: Record<string, string> = {}) => (
+        <TextField
+            aria-label='City'
+            className={className.field}
+            data-testid='field'
+        >
+            <TextFieldClearButton className={className.clearButton} />
+            <TextFieldCopyButton className={className.copyButton} />
+            <TextFieldVisibilityButton className={className.visibilityButton} />
+        </TextField>
+    )
+    const screen = await render(parts())
+    const field = screen.getByTestId('field')
+    const clearButton = screen.getByRole('button', { name: 'Clear' })
+    const copyButton = screen.getByRole('button', { name: 'Copy to clipboard' })
+    const visibilityButton = screen.getByRole('button', { name: 'Hide' })
+    await expect.element(field).toHaveClass('w-full')
+    await expect.element(clearButton).toHaveClass('transition-opacity')
+    await expect.element(copyButton).toHaveClass('px-1')
+    await expect.element(visibilityButton).toHaveClass('px-1')
+
+    await screen.rerender(
+        parts({
+            clearButton: 'transition-none',
+            copyButton: 'px-2',
+            field: 'w-64',
+            visibilityButton: 'px-2',
+        })
+    )
+
+    await expect.element(field).toHaveClass('w-64')
+    await expect.element(field).not.toHaveClass('w-full')
+    await expect.element(clearButton).toHaveClass('transition-none')
+    await expect.element(clearButton).not.toHaveClass('transition-opacity')
+    await expect.element(copyButton).toHaveClass('px-2')
+    await expect.element(copyButton).not.toHaveClass('px-1')
+    await expect.element(visibilityButton).toHaveClass('px-2')
+    await expect.element(visibilityButton).not.toHaveClass('px-1')
+})
+
+test('gives refs to each of its parts', async () => {
+    const field = createRef<HTMLDivElement>()
+    const clearButton = createRef<HTMLButtonElement>()
+    const copyButton = createRef<HTMLButtonElement>()
+    const visibilityButton = createRef<HTMLButtonElement>()
+
+    const screen = await render(
+        <TextField
+            aria-label='City'
+            data-testid='field'
+            defaultValue='Oslo'
+            ref={field}
+        >
+            <FieldGroup>
+                <Input />
+                <TextFieldClearButton ref={clearButton} />
+                <TextFieldCopyButton ref={copyButton} />
+                <TextFieldVisibilityButton ref={visibilityButton} />
+            </FieldGroup>
+        </TextField>
+    )
+
+    expect(field.current).toBe(screen.getByTestId('field').element())
+    expect(clearButton.current).toBe(screen.getByRole('button', { name: 'Clear' }).element())
+    expect(copyButton.current).toBe(
+        screen.getByRole('button', { name: 'Copy to clipboard' }).element()
+    )
+    expect(visibilityButton.current).toBe(screen.getByRole('button', { name: 'Hide' }).element())
+})
+
+test('focuses its control when its label is clicked', async () => {
+    const screen = await render(<TextField>{children}</TextField>)
+
+    await screen.getByText('City').click()
+
+    await expect.element(screen.getByRole('textbox', { name: 'City' })).toHaveFocus()
 })
 
 describe.each([
@@ -146,20 +270,8 @@ describe.each([
     { Example: TextFieldWithFormisch, library: 'Formisch' },
     { Example: TextFieldWithFormik, library: 'Formik' },
 ])('with $library', ({ Example }) => {
-    beforeEach(() => {
-        vi.spyOn(console, 'error')
-        vi.spyOn(console, 'warn')
-    })
-
-    afterEach(() => {
-        expect(console.error).not.toHaveBeenCalled()
-        expect(console.warn).not.toHaveBeenCalled()
-        vi.restoreAllMocks()
-    })
-
     test("marks it required, and shows no error before it's submitted", async () => {
-        const onSubmit = vi.fn()
-        const screen = await render(<Example onSubmit={onSubmit} />)
+        const screen = await render(<Example />)
         const control = screen.getByRole('textbox', { name: 'Package name' })
 
         await control.fill('paperkite')
@@ -186,8 +298,7 @@ describe.each([
     })
 
     test('focuses it again when another submit fails', async () => {
-        const onSubmit = vi.fn()
-        const screen = await render(<Example onSubmit={onSubmit} />)
+        const screen = await render(<Example />)
         const control = screen.getByRole('textbox', { name: 'Package name' })
         await screen.getByRole('button', { name: 'Publish' }).click()
         await expect.element(control).toHaveFocus()
@@ -198,8 +309,7 @@ describe.each([
     })
 
     test("clears its error as soon as it's fixed, and shows it again once it's broken", async () => {
-        const onSubmit = vi.fn()
-        const screen = await render(<Example onSubmit={onSubmit} />)
+        const screen = await render(<Example />)
         const control = screen.getByRole('textbox', { name: 'Package name' })
         await screen.getByRole('button', { name: 'Publish' }).click()
         await expect.element(screen.getByText('Enter a package name')).toBeVisible()

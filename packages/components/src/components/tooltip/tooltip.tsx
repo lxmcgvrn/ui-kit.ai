@@ -26,6 +26,10 @@ export interface TooltipProps extends Omit<RACTooltipProps, 'children'> {
      * The tooltip's content.
      */
     children: React.ReactNode
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLDivElement>
 }
 
 /**
@@ -119,11 +123,14 @@ export function TooltipInfoButton({ ref, ...props }: TooltipInfoButtonProps) {
     return (
         <Button
             aria-label='More information'
+            slot={null} // Don't inherit default Button behavior from a field.
             {...props}
-            className={(rp) =>
+            className={(renderProps) =>
                 twMerge(
                     'px-1 py-px',
-                    typeof props.className === 'function' ? props.className(rp) : props.className
+                    typeof props.className === 'function'
+                        ? props.className(renderProps)
+                        : props.className
                 )
             }
             isIcon

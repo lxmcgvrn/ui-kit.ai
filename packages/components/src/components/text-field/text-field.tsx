@@ -86,11 +86,11 @@ export function TextField({ children = <Input />, ref, ...props }: TextFieldProp
         <RACButtonContext.Provider value={buttonContext}>
             <RACTextField
                 {...props}
-                className={(rp) =>
+                className={(renderProps) =>
                     twMerge(
                         'group invalid:error relative w-full',
                         typeof props.className === 'function'
-                            ? props.className(rp)
+                            ? props.className(renderProps)
                             : props.className
                     )
                 }

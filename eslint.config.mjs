@@ -82,6 +82,7 @@ const typescript = {
             'error',
             { allowInterfaces: 'with-single-extends' },
         ],
+        '@typescript-eslint/no-floating-promises': 'error',
         '@typescript-eslint/no-misused-promises': [
             'error',
             { checksVoidReturn: { attributes: false } },

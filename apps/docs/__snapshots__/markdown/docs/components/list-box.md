@@ -10,6 +10,7 @@ import { IconApple, IconBanana, IconCarrot, IconLeaf } from "@tabler/icons-react
 import { ListBox } from "@ui-kit.ai/components";
 
 <ListBox
+  aria-label="Food"
   items={[
     { icon: <IconApple />, id: "apple", textValue: "Apple" },
     { icon: <IconBanana />, id: "banana", textValue: "Banana" },
@@ -28,6 +29,7 @@ import { IconApple, IconBanana, IconCarrot, IconLeaf } from "@tabler/icons-react
 import { ListBox } from "@ui-kit.ai/components";
 
 <ListBox
+  aria-label="Food"
   disabledKeys={["carrot", "spinach"]}
   items={[
     {
@@ -57,6 +59,7 @@ import { IconApple, IconBanana, IconCarrot, IconLeaf } from "@tabler/icons-react
 import { ListBox } from "@ui-kit.ai/components";
 
 <ListBox
+  aria-label="Food"
   items={[
     {
       id: "fruits",
@@ -85,6 +88,7 @@ import { IconApple, IconBanana, IconCarrot, IconLeaf } from "@tabler/icons-react
 import { ListBox } from "@ui-kit.ai/components";
 
 <ListBox
+  aria-label="Food"
   defaultSelectedKeys={["apple", "carrot"]}
   items={[
     { icon: <IconApple />, id: "apple", textValue: "Apple" },
@@ -103,6 +107,7 @@ import { IconApple, IconBanana, IconCarrot, IconLeaf } from "@tabler/icons-react
 import { ListBox } from "@ui-kit.ai/components";
 
 <ListBox
+  aria-label="Food"
   items={[
     {
       description: "Crisp and sweet",
@@ -139,6 +144,7 @@ import { IconCopy, IconPencil, IconTrash } from "@tabler/icons-react";
 import { ListBox } from "@ui-kit.ai/components";
 
 <ListBox
+  aria-label="Actions"
   items={[
     { icon: <IconPencil />, id: "rename", textValue: "Rename" },
     { icon: <IconCopy />, id: "duplicate", textValue: "Duplicate" },
@@ -172,6 +178,7 @@ import { ListBox } from "@ui-kit.ai/components";
 | `onFocus` | `(e: React.FocusEvent<Element, Element>) => void` | Handler that is called when the element receives focus. |
 | `onFocusChange` | `(isFocused: boolean) => void` | Handler that is called when the element's focus status changes. |
 | `onSelectionChange` | `(keys: Selection) => void` | Handler that is called when the selection changes. |
+| `ref` | `React.ForwardedRef<HTMLDivElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 | `render` | `DOMRenderFunction<"div", ListBoxRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `renderEmptyState` | `(props: ListBoxRenderProps) => React.ReactNode` | Provides content to display when there are no items in the list. |
 | `selectedKeys` | `"all" \| Iterable<Key>` | The currently selected keys in the collection (controlled). |

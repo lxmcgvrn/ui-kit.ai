@@ -8,6 +8,7 @@ export default function ListBoxSections() {
             data-example-layout
         >
             <ListBox
+                aria-label='Food'
                 items={[
                     {
                         id: 'fruits',

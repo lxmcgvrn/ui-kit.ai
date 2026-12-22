@@ -19,7 +19,6 @@ export function TableOfContents({ headings }: { headings: DocsHeading[] }) {
             </Heading>
             <ListBox
                 aria-label='On this page'
-                className='mb-4 w-64'
                 items={headings.map(({ id, level, text }) => ({
                     className: level > 2 ? 'ml-2 truncate max-w-full' : 'truncate max-w-full',
                     href: `#${id}`,

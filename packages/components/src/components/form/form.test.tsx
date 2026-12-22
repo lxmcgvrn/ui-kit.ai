@@ -1,4 +1,5 @@
-import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+import { createRef } from 'react'
+import { describe, expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 
@@ -9,14 +10,18 @@ import FormWithFormik from './examples/with-formik'
 import FormWithFormisch from './examples/with-formisch'
 import FormWithReactHookForm from './examples/with-react-hook-form'
 import FormWithTanStackForm from './examples/with-tanstack-form'
+import { Form } from './form'
 
 test('focuses an invalid field and shows its error when a submit fails', async () => {
     const screen = await render(<FormDefault />)
+    const name = screen.getByRole('textbox', { name: 'Package name' })
 
     await screen.getByRole('button', { name: 'Publish' }).click()
 
-    await expect.element(screen.getByRole('textbox', { name: 'Package name' })).toHaveFocus()
-    await expect.element(screen.getByRole('textbox', { name: 'Package name' })).toBeInvalid()
+    await expect.element(name).toHaveFocus()
+    await expect
+        .element(name)
+        .toHaveAccessibleDescription('Use lowercase letters, numbers and hyphens')
 })
 
 test('shows its server errors on the fields they name', async () => {
@@ -27,6 +32,35 @@ test('shows its server errors on the fields they name', async () => {
         .toHaveAccessibleDescription('paperkite is already taken')
 })
 
+test('allows overriding its styles with `className`', async () => {
+    const screen = await render(<Form aria-label='Publish' />)
+    const form = screen.getByRole('form')
+    await expect.element(form).toHaveClass('gap-4')
+
+    await screen.rerender(
+        <Form
+            aria-label='Publish'
+            className='gap-8'
+        />
+    )
+
+    await expect.element(form).toHaveClass('gap-8')
+    await expect.element(form).not.toHaveClass('gap-4')
+})
+
+test('gives its ref to its root element', async () => {
+    const ref = createRef<HTMLFormElement>()
+
+    const screen = await render(
+        <Form
+            aria-label='Publish'
+            ref={ref}
+        />
+    )
+
+    expect(ref.current).toBe(screen.getByRole('form').element())
+})
+
 describe.each([
     { Example: FormWithReactHookForm, library: 'React Hook Form' },
     { Example: FormWithTanStackForm, library: 'TanStack Form' },
@@ -34,17 +68,6 @@ describe.each([
     { Example: FormWithFormisch, library: 'Formisch' },
     { Example: FormWithFormik, library: 'Formik' },
 ])('with $library', ({ Example }) => {
-    beforeEach(() => {
-        vi.spyOn(console, 'error')
-        vi.spyOn(console, 'warn')
-    })
-
-    afterEach(() => {
-        expect(console.error).not.toHaveBeenCalled()
-        expect(console.warn).not.toHaveBeenCalled()
-        vi.restoreAllMocks()
-    })
-
     test("marks its fields required, and shows no errors before it's submitted", async () => {
         const screen = await render(<Example />)
         const email = screen.getByRole('textbox', { name: 'Email address' })

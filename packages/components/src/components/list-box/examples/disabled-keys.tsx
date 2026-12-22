@@ -8,6 +8,7 @@ export default function ListBoxDisabledKeys() {
             data-example-layout
         >
             <ListBox
+                aria-label='Food'
                 disabledKeys={['carrot', 'spinach']}
                 items={[
                     {

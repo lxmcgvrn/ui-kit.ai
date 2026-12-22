@@ -1,8 +1,10 @@
 'use client'
 
+import type { ForwardedRef } from 'react'
 import type { ListBoxProps as RACListBoxProps } from 'react-aria-components'
 
 import { ListBox as RACListBox } from 'react-aria-components'
+import { twMerge } from 'tailwind-variants'
 
 import type { OptionsSchema } from '../../types/options'
 
@@ -11,6 +13,10 @@ import { OptionRenderer } from '../options/options'
 export interface ListBoxProps<
     T extends OptionsSchema<'listbox'> = OptionsSchema<'listbox'>,
 > extends Omit<RACListBoxProps<T>, 'children' | 'layout' | 'orientation'> {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLDivElement>
     /**
      * Whether to show a checkmark next to the selected options.
      */
@@ -29,12 +35,14 @@ export function ListBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'list
     return (
         <RACListBox
             {...props}
-            className={(renderProps) => (
-                typeof props.className === 'function'
-                    ? props.className(renderProps)
-                    : props.className,
-                'outline-0'
-            )}
+            className={(renderProps) =>
+                twMerge(
+                    'outline-0',
+                    typeof props.className === 'function'
+                        ? props.className(renderProps)
+                        : props.className
+                )
+            }
         >
             {(props) => (
                 <OptionRenderer

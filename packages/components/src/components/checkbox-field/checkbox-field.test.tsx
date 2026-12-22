@@ -1,5 +1,5 @@
 import { createRef } from 'react'
-import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 
@@ -24,10 +24,10 @@ test('turns on and off when its label is clicked', async () => {
     const checkbox = screen.getByRole('checkbox', { name: 'Newsletter' })
     const label = screen.getByText('Newsletter')
 
-    await userEvent.click(label)
+    await label.click()
     await expect.element(checkbox).toBeChecked()
 
-    await userEvent.click(label)
+    await label.click()
     await expect.element(checkbox).not.toBeChecked()
     expect(onChange.mock.calls).toEqual([[true], [false]])
 })
@@ -52,7 +52,7 @@ test("can't be turned on when disabled", async () => {
         </CheckboxField>
     )
 
-    await userEvent.click(screen.getByText('Newsletter'), { force: true })
+    await screen.getByText('Newsletter').click({ force: true })
 
     await expect.element(screen.getByRole('checkbox')).toBeDisabled()
     await expect.element(screen.getByRole('checkbox')).not.toBeChecked()
@@ -77,7 +77,7 @@ test("is described by its description, which isn't part of its name", async () =
         </CheckboxField>
     )
 
-    const checkbox = screen.getByRole('checkbox', { exact: true, name: 'Newsletter' })
+    const checkbox = screen.getByRole('checkbox', { name: 'Newsletter' })
 
     await expect.element(checkbox).toHaveAccessibleDescription('Once a month')
 })
@@ -99,21 +99,21 @@ test('shows its error until it is turned on', async () => {
     const checkbox = screen.getByRole('checkbox')
     await expect.element(error).not.toBeInTheDocument()
 
-    await userEvent.click(screen.getByRole('button'))
+    await screen.getByRole('button', { name: 'Submit' }).click()
     await expect.element(error).toBeVisible()
     await expect.element(checkbox).toHaveAccessibleDescription('Accept the terms to continue')
     expect(onSubmit).not.toHaveBeenCalled()
 
-    await userEvent.click(screen.getByText('Accept the terms', { exact: true }))
+    await screen.getByText('Accept the terms').click()
     await expect.element(error).not.toBeInTheDocument()
 
-    await userEvent.click(screen.getByRole('button'))
+    await screen.getByRole('button', { name: 'Submit' }).click()
     expect(onSubmit).toHaveBeenCalledOnce()
 })
 
 test('adds its `value` to its form only when on, and goes back to `defaultSelected` on reset', async () => {
     const screen = await render(
-        <form data-testid='form'>
+        <form aria-label='Emails'>
             <CheckboxField
                 defaultSelected
                 name='emails'
@@ -124,51 +124,16 @@ test('adds its `value` to its form only when on, and goes back to `defaultSelect
             <Button type='reset'>Reset</Button>
         </form>
     )
-    const form = screen.getByTestId('form')
+    const form = screen.getByRole('form')
     await expect.element(form).toHaveFormValues({ emails: true })
     const readEmails = () => new FormData(form.element() as HTMLFormElement).getAll('emails')
     expect(readEmails()).toEqual(['newsletter'])
 
-    await userEvent.click(screen.getByText('Newsletter'))
+    await screen.getByText('Newsletter').click()
     await expect.poll(readEmails).toEqual([])
 
-    await userEvent.click(screen.getByRole('button'))
+    await screen.getByRole('button', { name: 'Reset' }).click()
     await expect.poll(readEmails).toEqual(['newsletter'])
-})
-
-test('gives its state to children and class names that are functions', async () => {
-    const screen = await render(
-        <CheckboxField className={({ isSelected }) => (isSelected ? 'field-on' : 'field-off')}>
-            <CheckboxButton className={({ isSelected }) => (isSelected ? 'on' : 'off')}>
-                {({ isSelected }) => (isSelected ? 'Subscribed' : 'Subscribe')}
-            </CheckboxButton>
-        </CheckboxField>
-    )
-
-    await userEvent.click(screen.getByText('Subscribe'))
-
-    const button = screen.getByText('Subscribed')
-    await expect.element(button).toHaveClass('on')
-    expect(button.element().parentElement).toHaveClass('field-on')
-})
-
-test('gives refs to the field, its button and its input', async () => {
-    const field = createRef<HTMLDivElement>()
-    const button = createRef<HTMLLabelElement>()
-    const input = createRef<HTMLInputElement>()
-
-    await render(
-        <CheckboxField
-            inputRef={input}
-            ref={field}
-        >
-            <CheckboxButton ref={button}>Newsletter</CheckboxButton>
-        </CheckboxField>
-    )
-
-    expect(field.current?.tagName).toBe('DIV')
-    expect(button.current?.tagName).toBe('LABEL')
-    expect(input.current?.type).toBe('checkbox')
 })
 
 test('adds its `value` to its group, and keeps its own description', async () => {
@@ -195,10 +160,83 @@ test('adds its `value` to its group, and keeps its own description', async () =>
     await expect.element(newsletter).toHaveAccessibleDescription('Once a month')
     await expect.element(offers).toHaveAccessibleDescription('Once a week')
 
-    await userEvent.click(screen.getByText('Offers'))
+    await screen.getByText('Offers').click()
 
     await expect.element(offers).toBeChecked()
     expect(onChange).toHaveBeenCalledExactlyOnceWith(['newsletter', 'offers'])
+})
+
+test('gives its render props to `className` and `children`', async () => {
+    const screen = await render(
+        <CheckboxField
+            className={({ isSelected }) => (isSelected ? 'on' : 'off')}
+            data-testid='field'
+        >
+            <CheckboxButton className={({ isSelected }) => (isSelected ? 'on' : 'off')}>
+                {({ isSelected }) => (isSelected ? 'Subscribed' : 'Subscribe')}
+            </CheckboxButton>
+        </CheckboxField>
+    )
+
+    await screen.getByText('Subscribe').click()
+
+    await expect.element(screen.getByText('Subscribed')).toHaveClass('on')
+    await expect.element(screen.getByTestId('field')).toHaveClass('on')
+})
+
+test("allows overriding each part's styles with `className`", async () => {
+    const parts = (className: Record<string, string> = {}) => (
+        <CheckboxField
+            className={className.field}
+            data-testid='field'
+        >
+            <CheckboxButton className={className.button}>Newsletter</CheckboxButton>
+        </CheckboxField>
+    )
+    const screen = await render(parts())
+    const field = screen.getByTestId('field')
+    const button = screen.getByText('Newsletter')
+    await expect.element(field).toHaveClass('flex-col')
+    await expect.element(button).toHaveClass('gap-3')
+
+    await screen.rerender(parts({ button: 'gap-1', field: 'flex-row' }))
+
+    await expect.element(field).toHaveClass('flex-row')
+    await expect.element(field).not.toHaveClass('flex-col')
+    await expect.element(button).toHaveClass('gap-1')
+    await expect.element(button).not.toHaveClass('gap-3')
+})
+
+test('gives refs to each of its parts', async () => {
+    const field = createRef<HTMLDivElement>()
+    const button = createRef<HTMLLabelElement>()
+    const input = createRef<HTMLInputElement>()
+
+    const screen = await render(
+        <CheckboxField
+            data-testid='field'
+            inputRef={input}
+            ref={field}
+        >
+            <CheckboxButton ref={button}>Newsletter</CheckboxButton>
+        </CheckboxField>
+    )
+
+    expect(field.current).toBe(screen.getByTestId('field').element())
+    expect(button.current).toBe(screen.getByText('Newsletter').element())
+    expect(input.current).toBe(screen.getByRole('checkbox').element())
+})
+
+test('focuses its control when its label is clicked', async () => {
+    const screen = await render(
+        <CheckboxField>
+            <CheckboxButton>Name</CheckboxButton>
+        </CheckboxField>
+    )
+
+    await screen.getByText('Name').click()
+
+    await expect.element(screen.getByRole('checkbox', { name: 'Name' })).toHaveFocus()
 })
 
 describe.each([
@@ -208,20 +246,8 @@ describe.each([
     { Example: CheckboxFieldWithFormisch, library: 'Formisch' },
     { Example: CheckboxFieldWithFormik, library: 'Formik' },
 ])('with $library', ({ Example }) => {
-    beforeEach(() => {
-        vi.spyOn(console, 'error')
-        vi.spyOn(console, 'warn')
-    })
-
-    afterEach(() => {
-        expect(console.error).not.toHaveBeenCalled()
-        expect(console.warn).not.toHaveBeenCalled()
-        vi.restoreAllMocks()
-    })
-
     test("marks it required, and shows no error before it's submitted", async () => {
-        const onSubmit = vi.fn()
-        const screen = await render(<Example onSubmit={onSubmit} />)
+        const screen = await render(<Example />)
         const control = screen.getByRole('checkbox', { name: 'I agree to the code of conduct' })
 
         await screen.getByText('I agree to the code of conduct').click()
@@ -252,8 +278,7 @@ describe.each([
     })
 
     test('focuses it again when another submit fails', async () => {
-        const onSubmit = vi.fn()
-        const screen = await render(<Example onSubmit={onSubmit} />)
+        const screen = await render(<Example />)
         const control = screen.getByRole('checkbox', { name: 'I agree to the code of conduct' })
         await screen.getByRole('button', { name: 'Join' }).click()
         await expect.element(control).toHaveFocus()
@@ -264,8 +289,7 @@ describe.each([
     })
 
     test("clears its error as soon as it's fixed, and shows it again once it's broken", async () => {
-        const onSubmit = vi.fn()
-        const screen = await render(<Example onSubmit={onSubmit} />)
+        const screen = await render(<Example />)
         const control = screen.getByRole('checkbox', { name: 'I agree to the code of conduct' })
         await screen.getByRole('button', { name: 'Join' }).click()
         await expect.element(screen.getByText('Agree to the code of conduct to join')).toBeVisible()

@@ -29,14 +29,14 @@ export const TextArea = ({ isBorderless, ref, ...props }: TextAreaProps) => {
         <div className='relative inline-flex w-full items-center'>
             <RACTextArea
                 {...props}
-                className={(rp) =>
+                className={(renderProps) =>
                     twMerge(
                         textAreaStyles({
-                            ...rp,
+                            ...renderProps,
                             isBorderless,
                         }),
                         typeof props.className === 'function'
-                            ? props.className(rp)
+                            ? props.className(renderProps)
                             : props.className
                     )
                 }

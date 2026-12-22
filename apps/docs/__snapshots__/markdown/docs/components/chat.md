@@ -21,6 +21,7 @@ import { Chat, ChatMessage } from "@ui-kit.ai/components";
 | --- | --- | --- |
 | `children` (required) | `React.ReactNode` | The messages, as `ChatMessage` elements. |
 | `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
+| `ref` | `React.ForwardedRef<HTMLElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 
 ### ChatMessage
 
@@ -30,3 +31,4 @@ import { Chat, ChatMessage } from "@ui-kit.ai/components";
 | `id` (required) | `string` | A unique id for the message. |
 | `origin` (required) | `ChatOrigin` | Who sent the message. Messages from `us` are shown on the right, in a bubble. |
 | `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
+| `ref` | `React.ForwardedRef<HTMLElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
