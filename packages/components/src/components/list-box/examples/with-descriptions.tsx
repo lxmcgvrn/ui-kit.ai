@@ -8,6 +8,7 @@ export default function ListBoxWithDescriptions() {
             data-example-layout
         >
             <ListBox
+                aria-label='Food'
                 items={[
                     {
                         description: 'Crisp and sweet',

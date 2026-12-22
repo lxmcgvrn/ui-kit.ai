@@ -8,6 +8,7 @@ export default function ListBoxDefault() {
             data-example-layout
         >
             <ListBox
+                aria-label='Food'
                 items={[
                     { icon: <IconApple />, id: 'apple', textValue: 'Apple' },
                     { icon: <IconBanana />, id: 'banana', textValue: 'Banana' },

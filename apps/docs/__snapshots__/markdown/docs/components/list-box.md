@@ -10,6 +10,7 @@ import { IconApple, IconBanana, IconCarrot, IconLeaf } from "@tabler/icons-react
 import { ListBox } from "@ui-kit.ai/components";
 
 <ListBox
+  aria-label="Food"
   items={[
     { icon: <IconApple />, id: "apple", textValue: "Apple" },
     { icon: <IconBanana />, id: "banana", textValue: "Banana" },
@@ -28,6 +29,7 @@ import { IconApple, IconBanana, IconCarrot, IconLeaf } from "@tabler/icons-react
 import { ListBox } from "@ui-kit.ai/components";
 
 <ListBox
+  aria-label="Food"
   disabledKeys={["carrot", "spinach"]}
   items={[
     {
@@ -57,6 +59,7 @@ import { IconApple, IconBanana, IconCarrot, IconLeaf } from "@tabler/icons-react
 import { ListBox } from "@ui-kit.ai/components";
 
 <ListBox
+  aria-label="Food"
   items={[
     {
       id: "fruits",
@@ -85,6 +88,7 @@ import { IconApple, IconBanana, IconCarrot, IconLeaf } from "@tabler/icons-react
 import { ListBox } from "@ui-kit.ai/components";
 
 <ListBox
+  aria-label="Food"
   defaultSelectedKeys={["apple", "carrot"]}
   items={[
     { icon: <IconApple />, id: "apple", textValue: "Apple" },
@@ -103,6 +107,7 @@ import { IconApple, IconBanana, IconCarrot, IconLeaf } from "@tabler/icons-react
 import { ListBox } from "@ui-kit.ai/components";
 
 <ListBox
+  aria-label="Food"
   items={[
     {
       description: "Crisp and sweet",
@@ -139,6 +144,7 @@ import { IconCopy, IconPencil, IconTrash } from "@tabler/icons-react";
 import { ListBox } from "@ui-kit.ai/components";
 
 <ListBox
+  aria-label="Actions"
   items={[
     { icon: <IconPencil />, id: "rename", textValue: "Rename" },
     { icon: <IconCopy />, id: "duplicate", textValue: "Duplicate" },

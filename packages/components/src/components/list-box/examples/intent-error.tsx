@@ -8,6 +8,7 @@ export default function ListBoxIntentError() {
             data-example-layout
         >
             <ListBox
+                aria-label='Actions'
                 items={[
                     { icon: <IconPencil />, id: 'rename', textValue: 'Rename' },
                     { icon: <IconCopy />, id: 'duplicate', textValue: 'Duplicate' },
