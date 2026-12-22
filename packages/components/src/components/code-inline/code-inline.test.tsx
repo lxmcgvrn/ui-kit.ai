@@ -19,7 +19,11 @@ test('highlights code once its language loads, and keeps the text as written', a
 test.each([undefined, 'not-a-language'])(
     'code stays plain when language is %s',
     async (language) => {
-        const screen = await render(<CodeInline language={language}>const a = 1</CodeInline>)
+        const example = <CodeInline language={language}>const a = 1</CodeInline>
+        const screen = await render(example)
+
+        await vi.dynamicImportSettled()
+        await screen.rerender(example)
 
         expect(screen.container.querySelector('code')?.innerHTML).toBe('const a = 1')
     }

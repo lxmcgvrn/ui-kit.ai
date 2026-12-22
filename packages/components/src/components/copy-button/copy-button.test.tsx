@@ -55,12 +55,15 @@ test('gives its children its own icon', async () => {
 })
 
 test('does not say it copied when the browser refuses', async () => {
-    vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('denied'))
+    const writeText = vi
+        .spyOn(navigator.clipboard, 'writeText')
+        .mockRejectedValue(new Error('denied'))
     const screen = await render(<CopyButton value='npm i' />)
 
     await screen.getByRole('button', { name: 'Copy' }).click()
 
-    await expect.element(screen.getByRole('status')).toHaveTextContent('')
+    expect(writeText).toHaveBeenCalledOnce()
+    expect(screen.getByRole('status').element()).toBeEmptyDOMElement()
 })
 
 test('shows only "Copied" after a copy, then closes it', async () => {
