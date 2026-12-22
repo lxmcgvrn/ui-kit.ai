@@ -124,10 +124,12 @@ export function TooltipInfoButton({ ref, ...props }: TooltipInfoButtonProps) {
         <Button
             aria-label='More information'
             {...props}
-            className={(rp) =>
+            className={(renderProps) =>
                 twMerge(
                     'px-1 py-px',
-                    typeof props.className === 'function' ? props.className(rp) : props.className
+                    typeof props.className === 'function'
+                        ? props.className(renderProps)
+                        : props.className
                 )
             }
             isIcon

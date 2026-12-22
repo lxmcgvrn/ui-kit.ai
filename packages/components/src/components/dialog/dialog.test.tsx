@@ -100,7 +100,7 @@ test('stays open when pressed outside, if `isDismissable` is false', async () =>
     await expect.element(screen.getByRole('dialog')).toBeVisible()
 })
 
-test("gives its modal's and its close button's state to class names that are functions", async () => {
+test("gives its modal's and its close button's render props to `className`", async () => {
     const screen = await render(
         <DialogModal
             className={({ state }) => (state.isOpen ? 'on' : 'off')}

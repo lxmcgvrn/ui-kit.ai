@@ -171,10 +171,12 @@ export function TabPanel(props: TabPanelProps) {
     return (
         <RACTabPanel
             {...props}
-            className={(rp) =>
+            className={(renderProps) =>
                 twMerge(
                     'focus-ring flex-1 rounded-sm',
-                    typeof props.className === 'function' ? props.className(rp) : props.className
+                    typeof props.className === 'function'
+                        ? props.className(renderProps)
+                        : props.className
                 )
             }
         />

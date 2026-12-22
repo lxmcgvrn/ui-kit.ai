@@ -166,7 +166,7 @@ test('adds its `value` to its group, and keeps its own description', async () =>
     expect(onChange).toHaveBeenCalledExactlyOnceWith(['newsletter', 'offers'])
 })
 
-test('gives its state to children and class names that are functions', async () => {
+test('gives its render props to `className` and `children`', async () => {
     const screen = await render(
         <CheckboxField
             className={({ isSelected }) => (isSelected ? 'on' : 'off')}

@@ -88,7 +88,7 @@ test('gives its other props to the link alone, so handlers are called once', asy
     await expect.element(screen.getByRole('listitem')).not.toHaveAttribute('aria-label')
 })
 
-test('gives its state to a `className` that is a function', async () => {
+test('gives its render props to `className`', async () => {
     const screen = await render(
         <Breadcrumbs>
             <Breadcrumb className={({ isCurrent }) => (isCurrent ? 'on' : 'off')}>Docs</Breadcrumb>

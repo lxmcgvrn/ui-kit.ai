@@ -76,7 +76,7 @@ test('is described by its description and its error', async () => {
         .toHaveAccessibleDescription('When to run Pick an event')
 })
 
-test('gives its state to children and class names that are functions', async () => {
+test('gives its render props to `className` and `children`', async () => {
     const screen = await render(
         <CheckboxGroup
             aria-label='Events'

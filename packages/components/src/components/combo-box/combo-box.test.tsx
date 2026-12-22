@@ -186,7 +186,7 @@ test('is described by its description and its error', async () => {
         .toHaveAccessibleDescription('In season Pick a fruit')
 })
 
-test("gives each part's state to children and class names that are functions", async () => {
+test("gives each part's render props to `className` and `children`", async () => {
     const state = ({ isDisabled }: { isDisabled: boolean }) => (isDisabled ? 'on' : 'off')
     const screen = await render(
         <ComboBox

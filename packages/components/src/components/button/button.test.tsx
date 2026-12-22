@@ -50,7 +50,7 @@ describe.each([
         await expect.element(screen.getByTitle('Back')).toHaveClass('size-4')
     })
 
-    test('gives its state to children and class names that are functions', async () => {
+    test('gives its render props to `className` and `children`', async () => {
         const screen = await render(
             <Component
                 className={({ isFocused }: { isFocused: boolean }) => (isFocused ? 'on' : 'off')}

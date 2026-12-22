@@ -56,10 +56,10 @@ export function Table({ className, isCompact, ...props }: TableProps) {
     return (
         <RACTable
             {...props}
-            className={(rp) =>
+            className={(renderProps) =>
                 twMerge(
                     'group/table w-full border-separate border-spacing-0 focus:outline-0',
-                    typeof className === 'function' ? className(rp) : className
+                    typeof className === 'function' ? className(renderProps) : className
                 )
             }
             data-compact={isCompact === true || undefined}
@@ -94,10 +94,10 @@ export function Cell({ alignment, children, className, showSkeleton, ...props }:
     return (
         <RACCell
             {...props}
-            className={(rp) =>
+            className={(renderProps) =>
                 twMerge(
                     cellStyles({ alignment }),
-                    typeof className === 'function' ? className(rp) : className
+                    typeof className === 'function' ? className(renderProps) : className
                 )
             }
         >
@@ -321,8 +321,11 @@ export function Row<TColumn extends object>({
         <RACRow
             id={id}
             {...props}
-            className={(rp) =>
-                twMerge(rowStyles(), typeof className === 'function' ? className(rp) : className)
+            className={(renderProps) =>
+                twMerge(
+                    rowStyles(),
+                    typeof className === 'function' ? className(renderProps) : className
+                )
             }
         >
             {allowsDragging && (

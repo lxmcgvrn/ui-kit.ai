@@ -41,7 +41,7 @@ test("shows its field's own errors when it has no children", async () => {
     await expect.element(screen.getByRole('textbox')).toHaveAccessibleDescription('Too short')
 })
 
-test('gives the errors to children and class names that are functions', async () => {
+test('gives its render props to `className` and `children`', async () => {
     const screen = await render(
         <TextField
             aria-label='Name'

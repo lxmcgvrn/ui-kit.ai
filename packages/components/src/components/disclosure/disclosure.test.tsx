@@ -44,7 +44,7 @@ test("can't be opened when disabled", async () => {
     await expect.element(screen.getByRole('button')).toBeDisabled()
 })
 
-test("gives each part's state to a `className` that is a function", async () => {
+test("gives each part's render props to `className`", async () => {
     const screen = await render(
         <Disclosure
             className={({ isExpanded }) => (isExpanded ? 'on' : 'off')}

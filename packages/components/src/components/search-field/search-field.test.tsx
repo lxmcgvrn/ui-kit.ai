@@ -73,7 +73,7 @@ test.each([{ isDisabled: true }, { isReadOnly: true }])(
     }
 )
 
-test("gives each part's state to children and class names that are functions", async () => {
+test("gives each part's render props to `className` and `children`", async () => {
     const screen = await render(
         <SearchField
             aria-label='Search'

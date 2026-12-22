@@ -96,9 +96,11 @@ export function DialogCloseButton(props: DialogCloseButtonProps) {
         <Button
             {...props}
             aria-label='Close'
-            className={(rp) =>
+            className={(renderProps) =>
                 twMerge(
-                    typeof props.className === 'function' ? props.className(rp) : props.className
+                    typeof props.className === 'function'
+                        ? props.className(renderProps)
+                        : props.className
                 )
             }
             isIcon

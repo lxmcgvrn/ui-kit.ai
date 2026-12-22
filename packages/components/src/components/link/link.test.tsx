@@ -33,7 +33,7 @@ test('calls `onPress` when pressed, unless disabled', async () => {
     expect(onPress).toHaveBeenCalledOnce()
 })
 
-test('gives its state to children and class names that are functions', async () => {
+test('gives its render props to `className` and `children`', async () => {
     const screen = await render(
         <Link
             className={({ isFocused }) => (isFocused ? 'on' : 'off')}

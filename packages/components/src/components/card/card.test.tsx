@@ -36,7 +36,7 @@ test('is a link to its `href`, as a `CardLink`', async () => {
     expect(onPress).toHaveBeenCalledOnce()
 })
 
-test("gives a `CardLink`'s state to children and class names that are functions", async () => {
+test("gives a `CardLink`'s render props to `className` and `children`", async () => {
     const screen = await render(
         <CardLink
             className={({ isFocused }) => (isFocused ? 'on' : 'off')}

@@ -104,7 +104,7 @@ test('shows a checkmark on a selected option in a section', async () => {
         .toBeVisible()
 })
 
-test("gives an option's state to a `className` that is a function", async () => {
+test("gives an option's render props to `className`", async () => {
     const screen = await render(
         <ListBox
             aria-label='Fruit'

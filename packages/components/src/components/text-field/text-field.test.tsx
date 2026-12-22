@@ -156,7 +156,7 @@ test('is described by its description and its error', async () => {
         .toHaveAccessibleDescription('Where you live Enter a city')
 })
 
-test("gives each part's state to children and class names that are functions", async () => {
+test("gives each part's render props to `className` and `children`", async () => {
     const screen = await render(
         <TextField
             className={({ isDisabled }) => (isDisabled ? 'on' : 'off')}

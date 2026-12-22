@@ -61,7 +61,7 @@ test("can't be moved when disabled", async () => {
     await expect.element(screen.getByRole('slider')).toBeDisabled()
 })
 
-test('gives its state to children and class names that are functions', async () => {
+test('gives its render props to `className` and `children`', async () => {
     const screen = await render(
         <ColorSlider
             aria-label='Hue'

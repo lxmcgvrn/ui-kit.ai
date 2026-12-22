@@ -27,7 +27,7 @@ test('is one group, whose segments are not groups of their own', async () => {
 test.each([
     { name: 'FieldGroup', Part: FieldGroup },
     { name: 'FieldGroupSegment', Part: FieldGroupSegment },
-])("gives a $name's state to children and class names that are functions", async ({ Part }) => {
+])("gives a $name's render props to `className` and `children`", async ({ Part }) => {
     const screen = await render(
         <Part
             className={({ isFocusWithin }) => (isFocusWithin ? 'on' : 'off')}

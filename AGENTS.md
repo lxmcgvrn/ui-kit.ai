@@ -111,7 +111,7 @@ the other components do:
 
 1. What it does: its role and name, what its props change, and what stops it,
    such as `isDisabled`.
-2. "gives its state to children and class names that are functions"
+2. "gives its render props to `className` and `children`"
 3. "puts its `className` over its own"
 4. "gives its ref to its root element"
 5. For a field, "focuses its control when its label is clicked", then its form

@@ -71,7 +71,7 @@ test('shows its empty state without options', async () => {
     await expect.element(screen.getByRole('listbox')).toHaveTextContent('No licenses')
 })
 
-test('gives its state to a `className` that is a function', async () => {
+test('gives its render props to `className`', async () => {
     const screen = await render(
         <ListBox
             aria-label='License'

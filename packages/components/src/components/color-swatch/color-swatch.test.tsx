@@ -17,7 +17,7 @@ test('names its color for screen readers', async () => {
     await expect.element(screen.getByRole('img')).toHaveAccessibleName('Fire truck')
 })
 
-test('gives its color to a `className` that is a function', async () => {
+test('gives its render props to `className`', async () => {
     const screen = await render(
         <ColorSwatch
             className={({ color }) => color.toString('hex')}

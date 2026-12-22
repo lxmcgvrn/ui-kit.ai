@@ -69,7 +69,7 @@ test("can't switch to a disabled tab", async () => {
     await expect.element(screen.getByRole('tabpanel', { name: 'Readme' })).toBeVisible()
 })
 
-test("gives each part's state to a `className` that is a function", async () => {
+test("gives each part's render props to `className`", async () => {
     const screen = await render(
         <Tabs
             className={({ orientation }) => `tabs-${orientation}`}

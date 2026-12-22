@@ -166,7 +166,7 @@ test('has a cell for each of its `columns`', async () => {
     await expect.element(screen.getByRole('gridcell')).toHaveTextContent('Red')
 })
 
-test("gives each part's state to a `className` that is a function", async () => {
+test("gives each part's render props to `className`", async () => {
     const screen = await render(
         <Table
             aria-label='Fruit'

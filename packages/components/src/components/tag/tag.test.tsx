@@ -68,7 +68,7 @@ test.each(pressableTags)(
 )
 
 test.each(pressableTags)(
-    "gives a $name's state to children and class names that are functions",
+    "gives a $name's render props to `className` and `children`",
     async ({ Part, role }) => {
         const screen = await render(
             <Part className={({ isFocused }: { isFocused: boolean }) => (isFocused ? 'on' : 'off')}>

@@ -45,7 +45,7 @@ test("can't be typed in when its field is disabled", async () => {
     await expect.element(screen.getByRole('textbox')).toBeDisabled()
 })
 
-test('gives its state to a `className` that is a function', async () => {
+test('gives its render props to `className`', async () => {
     const screen = await render(
         <TextArea
             aria-label='Notes'

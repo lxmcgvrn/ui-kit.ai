@@ -38,7 +38,7 @@ test('is skipped by the Tab key', async () => {
     await expect.element(screen.getByRole('button', { name: 'Next' })).toHaveFocus()
 })
 
-test('gives its state to a `className` that is a function', async () => {
+test('gives its render props to `className`', async () => {
     const screen = await render(
         <FieldButton
             className={({ isDisabled }) => (isDisabled ? 'on' : 'off')}

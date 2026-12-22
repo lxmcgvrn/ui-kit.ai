@@ -24,10 +24,12 @@ export function ColorField({ children = <Input />, ref, ...props }: ColorFieldPr
     return (
         <RACColorField
             {...props}
-            className={(rp) =>
+            className={(renderProps) =>
                 twMerge(
                     'group relative w-full grow',
-                    typeof props.className === 'function' ? props.className(rp) : props.className
+                    typeof props.className === 'function'
+                        ? props.className(renderProps)
+                        : props.className
                 )
             }
             ref={ref}

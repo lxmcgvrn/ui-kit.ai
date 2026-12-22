@@ -48,15 +48,15 @@ export const Input = ({ icon, isBorderless, ref, ...props }: InputProps) => {
             ) : null}
             <RACInput
                 {...props}
-                className={(rp) =>
+                className={(renderProps) =>
                     twMerge(
                         inputStyles({
-                            ...rp,
+                            ...renderProps,
                             hasIcon: Boolean(icon),
                             isBorderless,
                         }),
                         typeof props.className === 'function'
-                            ? props.className(rp)
+                            ? props.className(renderProps)
                             : props.className
                     )
                 }

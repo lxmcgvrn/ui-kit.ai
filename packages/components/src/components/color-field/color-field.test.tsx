@@ -86,7 +86,7 @@ test('is described by its description and its error', async () => {
     await expect.element(input).toHaveAccessibleDescription('As a hex value Pick a color')
 })
 
-test('gives its state to children and class names that are functions', async () => {
+test('gives its render props to `className` and `children`', async () => {
     const screen = await render(
         <ColorField
             aria-label='Color'

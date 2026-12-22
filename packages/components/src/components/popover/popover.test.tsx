@@ -59,7 +59,7 @@ test('has an arrow only with `showArrow`', async () => {
     await expect.element(arrow).toBeVisible()
 })
 
-test('gives its state to a `className` that is a function', async () => {
+test('gives its render props to `className`', async () => {
     const screen = await render(
         popover({
             className: ({ placement }) => `on-${placement}`,

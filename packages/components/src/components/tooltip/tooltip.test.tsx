@@ -15,7 +15,7 @@ const tooltip = (props?: Partial<TooltipTriggerProps>) => (
 )
 
 test('describes its info button', async () => {
-    const screen = await render(tooltip({ defaultOpen: true }))
+    const screen = await render(tooltip({ isOpen: true }))
 
     await expect
         .element(screen.getByRole('button', { name: 'More information' }))
@@ -67,9 +67,9 @@ test('names its info button, unless given an `aria-label`', async () => {
     await expect.element(screen.getByRole('button')).toHaveAccessibleName('About licenses')
 })
 
-test("gives each part's state to a `className` that is a function", async () => {
+test("gives each part's render props to `className`", async () => {
     const screen = await render(
-        <TooltipTrigger defaultOpen>
+        <TooltipTrigger isOpen>
             <TooltipInfoButton
                 className={({ isDisabled }) => (isDisabled ? 'on' : 'off')}
                 isDisabled
@@ -89,7 +89,7 @@ test("gives each part's state to a `className` that is a function", async () => 
 
 test("puts each part's `className` over its own", async () => {
     const screen = await render(
-        <TooltipTrigger defaultOpen>
+        <TooltipTrigger isOpen>
             <TooltipInfoButton className='px-2' />
             <Tooltip className='px-4'>Only you can see this</Tooltip>
         </TooltipTrigger>
@@ -104,7 +104,7 @@ test('gives refs to each of its parts', async () => {
     const tooltip = createRef<HTMLDivElement>()
 
     await render(
-        <TooltipTrigger defaultOpen>
+        <TooltipTrigger isOpen>
             <TooltipInfoButton ref={button} />
             <Tooltip ref={tooltip}>Only you can see this</Tooltip>
         </TooltipTrigger>
