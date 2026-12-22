@@ -1,0 +1,92 @@
+import { createRef } from 'react'
+import { expect, test, vi } from 'vitest'
+import { render } from 'vitest-browser-react'
+import { userEvent } from 'vitest/browser'
+
+import { Label } from '../label/label'
+import { TextField } from '../text-field/text-field'
+import { Input } from './input'
+
+test('takes its name and value from its field, and reports what is typed', async () => {
+    const onChange = vi.fn()
+    const screen = await render(
+        <TextField
+            defaultValue='Os'
+            onChange={onChange}
+        >
+            <Label>City</Label>
+            <Input />
+        </TextField>
+    )
+    const input = screen.getByRole('textbox', { name: 'City' })
+    await expect.element(input).toHaveValue('Os')
+
+    await userEvent.type(input, 'lo')
+
+    await expect.element(input).toHaveValue('Oslo')
+    expect(onChange).toHaveBeenLastCalledWith('Oslo')
+})
+
+test('shows its icon, which is not part of its name', async () => {
+    const screen = await render(
+        <Input
+            aria-label='Search'
+            icon={<svg data-testid='icon' />}
+        />
+    )
+
+    await expect.element(screen.getByTestId('icon')).toBeInTheDocument()
+    await expect.element(screen.getByRole('textbox')).toHaveAccessibleName('Search')
+})
+
+test("can't be typed in when its field is disabled", async () => {
+    const screen = await render(
+        <TextField
+            aria-label='City'
+            isDisabled
+        >
+            <Input />
+        </TextField>
+    )
+
+    await expect.element(screen.getByRole('textbox')).toBeDisabled()
+})
+
+test('gives its state to a `className` that is a function', async () => {
+    const screen = await render(
+        <Input
+            aria-label='City'
+            className={({ isFocused }) => (isFocused ? 'on' : 'off')}
+        />
+    )
+    await expect.element(screen.getByRole('textbox')).toHaveClass('off')
+
+    await userEvent.tab()
+
+    await expect.element(screen.getByRole('textbox')).toHaveClass('on')
+})
+
+test('puts its `className` over its own', async () => {
+    const screen = await render(
+        <Input
+            aria-label='City'
+            className='px-2'
+        />
+    )
+
+    await expect.element(screen.getByRole('textbox')).toHaveClass('px-2')
+    await expect.element(screen.getByRole('textbox')).not.toHaveClass('px-3')
+})
+
+test('gives its ref to the input', async () => {
+    const ref = createRef<HTMLInputElement>()
+
+    await render(
+        <Input
+            aria-label='Name'
+            ref={ref}
+        />
+    )
+
+    expect(ref.current?.tagName).toBe('INPUT')
+})

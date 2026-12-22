@@ -1,0 +1,89 @@
+import { createRef } from 'react'
+import { expect, test } from 'vitest'
+import { render } from 'vitest-browser-react'
+
+import { Chat, ChatMessage } from './chat'
+
+test('shows its messages in order', async () => {
+    const screen = await render(
+        <Chat>
+            <ChatMessage
+                content='Is it out?'
+                id='1'
+                origin='them'
+            />
+            <ChatMessage
+                content='It is now'
+                id='2'
+                origin='us'
+            />
+        </Chat>
+    )
+    const messages = screen.getByRole('article')
+
+    await expect.element(messages.nth(0)).toHaveTextContent('Is it out?')
+    await expect.element(messages.nth(1)).toHaveTextContent('It is now')
+})
+
+test("shows a message's `content` as Markdown", async () => {
+    const screen = await render(
+        <ChatMessage
+            content='See the [changelog](/changelog)'
+            id='1'
+            origin='us'
+        />
+    )
+
+    await expect
+        .element(screen.getByRole('link', { name: 'changelog' }))
+        .toHaveAttribute('href', '/changelog')
+})
+
+test("puts a chat's `className` over its own, and adds a message's", async () => {
+    const screen = await render(
+        <Chat className='gap-8'>
+            <ChatMessage
+                className='mt-2'
+                content='Hello'
+                id='1'
+                origin='us'
+            />
+        </Chat>
+    )
+    const chat = screen.container.firstElementChild
+
+    expect(chat?.classList).toContain('gap-8')
+    expect(chat?.classList).not.toContain('gap-4')
+    await expect.element(screen.getByRole('article')).toHaveClass('mt-2')
+})
+
+test('names each message by its content', async () => {
+    const screen = await render(
+        <ChatMessage
+            content='Is it out?'
+            id='1'
+            origin='them'
+        />
+    )
+
+    await expect.element(screen.getByRole('article', { name: 'Is it out?' })).toBeInTheDocument()
+})
+
+test('gives refs to each of its parts', async () => {
+    const chat = createRef<HTMLElement>()
+    const message = createRef<HTMLElement>()
+
+    await render(
+        <Chat ref={chat}>
+            <ChatMessage
+                content='Hello'
+                id='1'
+                origin='us'
+                ref={message}
+            />
+        </Chat>
+    )
+
+    expect(chat.current?.tagName).toBe('SECTION')
+    expect(message.current?.tagName).toBe('SECTION')
+})

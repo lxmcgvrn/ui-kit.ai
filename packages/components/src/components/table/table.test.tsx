@@ -1,10 +1,11 @@
 import type { Selection as RACSelection } from 'react-aria-components'
 
+import { createRef } from 'react'
 import { expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 
-import { Cell, Column, Row, Table, TableBody, TableHeader } from './table'
+import { Cell, Column, ResizableTableContainer, Row, Table, TableBody, TableHeader } from './table'
 
 const children = (
     <>
@@ -66,4 +67,184 @@ test("has no checkboxes when rows can't be selected", async () => {
     const screen = await render(<Table aria-label='Fruit'>{children}</Table>)
 
     expect(screen.getByRole('checkbox').elements()).toHaveLength(0)
+})
+
+test('sorts by a column when its header is pressed', async () => {
+    const onSortChange = vi.fn()
+    const screen = await render(
+        <Table
+            aria-label='Fruit'
+            onSortChange={onSortChange}
+            sortDescriptor={{ column: 'name', direction: 'ascending' }}
+        >
+            <TableHeader>
+                <Column
+                    allowsSorting
+                    id='name'
+                    isRowHeader
+                >
+                    Name
+                </Column>
+                <Column id='color'>Color</Column>
+            </TableHeader>
+            <TableBody>
+                <Row>
+                    <Cell>Apple</Cell>
+                    <Cell>Red</Cell>
+                </Row>
+            </TableBody>
+        </Table>
+    )
+    const name = screen.getByRole('columnheader', { name: 'Name' })
+    await expect.element(name).toHaveAttribute('aria-sort', 'ascending')
+    await expect
+        .element(screen.getByRole('columnheader', { name: 'Color' }))
+        .not.toHaveAttribute('aria-sort')
+
+    await name.click()
+
+    expect(onSortChange).toHaveBeenCalledExactlyOnceWith({
+        column: 'name',
+        direction: 'descending',
+    })
+})
+
+test('shows a placeholder in place of the content of a cell with `showSkeleton`', async () => {
+    const screen = await render(
+        <Table aria-label='Fruit'>
+            <TableHeader>
+                <Column isRowHeader>Name</Column>
+            </TableHeader>
+            <TableBody>
+                <Row>
+                    <Cell showSkeleton>Apple</Cell>
+                </Row>
+            </TableBody>
+        </Table>
+    )
+
+    await expect.element(screen.getByRole('rowheader')).toHaveTextContent('')
+    expect(screen.getByRole('rowheader').element().childElementCount).toBe(1)
+})
+
+test('titles a column by its children, or its `textValue` without any', async () => {
+    const screen = await render(
+        <Table aria-label='Fruit'>
+            <TableHeader>
+                <Column
+                    isRowHeader
+                    textValue='Name'
+                />
+                <Column>{({ allowsSorting }) => (allowsSorting ? 'Sortable' : 'Color')}</Column>
+            </TableHeader>
+            <TableBody>{[]}</TableBody>
+        </Table>
+    )
+
+    await expect.element(screen.getByRole('columnheader', { name: 'Name' })).toBeVisible()
+    await expect.element(screen.getByRole('columnheader', { name: 'Color' })).toBeVisible()
+})
+
+test('has a cell for each of its `columns`', async () => {
+    const columns = [{ id: 'name' }, { id: 'color' }]
+    const screen = await render(
+        <Table aria-label='Fruit'>
+            <TableHeader columns={columns}>
+                {({ id }) => <Column isRowHeader={id === 'name'}>{id}</Column>}
+            </TableHeader>
+            <TableBody items={[{ color: 'Red', id: 1, name: 'Apple' }]}>
+                {(item) => (
+                    <Row columns={columns}>
+                        {({ id }) => <Cell>{item[id as 'color' | 'name']}</Cell>}
+                    </Row>
+                )}
+            </TableBody>
+        </Table>
+    )
+
+    expect(screen.getByRole('columnheader').elements()).toHaveLength(2)
+    await expect.element(screen.getByRole('rowheader')).toHaveTextContent('Apple')
+    await expect.element(screen.getByRole('gridcell')).toHaveTextContent('Red')
+})
+
+test("puts each part's `className` over its own", async () => {
+    const screen = await render(
+        <ResizableTableContainer
+            className='w-64'
+            data-testid='container'
+        >
+            <Table
+                aria-label='Fruit'
+                className='w-fit'
+            >
+                <TableHeader>
+                    <Column
+                        className='px-2'
+                        isRowHeader
+                    >
+                        Name
+                    </Column>
+                </TableHeader>
+                <TableBody>
+                    <Row
+                        className='w-fit'
+                        data-testid='row'
+                    >
+                        <Cell className='px-2'>Apple</Cell>
+                    </Row>
+                </TableBody>
+            </Table>
+        </ResizableTableContainer>
+    )
+
+    for (const element of [
+        screen.getByTestId('container'),
+        screen.getByRole('grid'),
+        screen.getByTestId('row'),
+    ])
+        await expect.element(element).not.toHaveClass('w-full')
+    await expect.element(screen.getByTestId('container')).toHaveClass('w-64')
+    await expect.element(screen.getByRole('rowheader')).toHaveClass('px-2')
+    await expect.element(screen.getByRole('rowheader')).not.toHaveClass('px-4')
+    expect(screen.getByRole('columnheader').element().querySelector('.px-2')).toHaveTextContent(
+        'Name'
+    )
+})
+
+test('gives refs to each of its parts', async () => {
+    const container = createRef<HTMLDivElement>()
+    const table = createRef<HTMLTableElement>()
+    const header = createRef<HTMLTableSectionElement>()
+    const column = createRef<HTMLTableCellElement>()
+    const body = createRef<HTMLTableSectionElement>()
+    const row = createRef<HTMLTableRowElement>()
+    const cell = createRef<HTMLTableCellElement>()
+
+    await render(
+        <ResizableTableContainer ref={container}>
+            <Table
+                aria-label='Fruit'
+                ref={table}
+            >
+                <TableHeader ref={header}>
+                    <Column ref={column}>Color</Column>
+                    <Column isRowHeader>Name</Column>
+                </TableHeader>
+                <TableBody ref={body}>
+                    <Row ref={row}>
+                        <Cell ref={cell}>Red</Cell>
+                        <Cell>Apple</Cell>
+                    </Row>
+                </TableBody>
+            </Table>
+        </ResizableTableContainer>
+    )
+
+    expect(container.current?.tagName).toBe('DIV')
+    expect(table.current?.tagName).toBe('TABLE')
+    expect(header.current?.tagName).toBe('THEAD')
+    expect(column.current?.tagName).toBe('TH')
+    expect(body.current?.tagName).toBe('TBODY')
+    expect(row.current?.tagName).toBe('TR')
+    expect(cell.current?.tagName).toBe('TD')
 })

@@ -1,3 +1,4 @@
+import { createRef } from 'react'
 import { expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
@@ -79,4 +80,17 @@ test('shows only "Copied" after a copy, then closes it', async () => {
     await expect.element(tooltip).toHaveTextContent('Copied')
 
     await expect.element(tooltip, { timeout: 3000 }).not.toBeInTheDocument()
+})
+
+test('gives its ref to the button', async () => {
+    const ref = createRef<HTMLButtonElement>()
+
+    await render(
+        <CopyButton
+            ref={ref}
+            value='npm i'
+        />
+    )
+
+    expect(ref.current?.tagName).toBe('BUTTON')
 })

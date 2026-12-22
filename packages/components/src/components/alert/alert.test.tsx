@@ -1,0 +1,95 @@
+import { createRef } from 'react'
+import { expect, test, vi } from 'vitest'
+import { render } from 'vitest-browser-react'
+
+import { Button } from '../button/button'
+import { Alert } from './alert'
+
+test('announces its text, but not its actions', async () => {
+    const screen = await render(
+        <Alert
+            actions={[<Button key='undo'>Undo</Button>]}
+            text='Saved'
+        />
+    )
+
+    await expect.element(screen.getByRole('alert')).toHaveTextContent('Saved')
+})
+
+test('shows its actions, which can be pressed', async () => {
+    const onPress = vi.fn()
+    const screen = await render(
+        <Alert
+            actions={[
+                <Button
+                    key='undo'
+                    onPress={onPress}
+                >
+                    Undo
+                </Button>,
+                <Button key='close'>Close</Button>,
+            ]}
+            text='Saved'
+        />
+    )
+    await expect.element(screen.getByRole('button', { name: 'Close' })).toBeVisible()
+
+    await screen.getByRole('button', { name: 'Undo' }).click()
+
+    expect(onPress).toHaveBeenCalledOnce()
+})
+
+test('hides its icon from screen readers', async () => {
+    const screen = await render(
+        <Alert
+            icon={<svg data-testid='icon' />}
+            text='Saved'
+        />
+    )
+
+    await expect.element(screen.getByTestId('icon')).toHaveAttribute('aria-hidden', 'true')
+})
+
+test('puts its `className` over its own, and adds its `intent`', async () => {
+    const screen = await render(
+        <Alert
+            className='w-64'
+            intent='success'
+            text='Saved'
+        />
+    )
+    const alert = screen.container.firstElementChild
+
+    expect(alert?.classList).toContain('w-64')
+    expect(alert?.classList).toContain('success')
+    expect(alert?.classList).not.toContain('w-full')
+})
+
+test('takes actions without a `key`', async () => {
+    const consoleError = vi.spyOn(console, 'error')
+    const undo = <Button>Undo</Button>
+    const close = <Button>Close</Button>
+
+    await render(
+        <Alert
+            actions={[undo, close]}
+            text='Saved'
+        />
+    )
+
+    expect(consoleError).not.toHaveBeenCalled()
+    consoleError.mockRestore()
+})
+
+test('gives its ref to its root element', async () => {
+    const ref = createRef<HTMLDivElement>()
+
+    await render(
+        <Alert
+            ref={ref}
+            text='Saved'
+        />
+    )
+
+    expect(ref.current?.tagName).toBe('DIV')
+})

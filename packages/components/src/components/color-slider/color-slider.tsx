@@ -1,5 +1,6 @@
 'use client'
 
+import type { ForwardedRef } from 'react'
 import type { ColorSliderProps as RACColorSliderProps } from 'react-aria-components'
 
 import {
@@ -9,7 +10,12 @@ import {
 } from 'react-aria-components'
 import { tv, twMerge } from 'tailwind-variants'
 
-export interface ColorSliderProps extends RACColorSliderProps {}
+export interface ColorSliderProps extends RACColorSliderProps {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLDivElement>
+}
 
 /**
  * {@linkcode ColorSlider} lets a user drag a thumb to adjust one channel of a color, such as its hue or alpha.

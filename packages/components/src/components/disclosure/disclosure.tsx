@@ -1,5 +1,6 @@
 'use client'
 
+import type { ForwardedRef } from 'react'
 import type {
     DisclosurePanelProps as RACDisclosurePanelProps,
     DisclosureProps as RACDisclosureProps,
@@ -18,7 +19,12 @@ import { Button, type ButtonProps } from '../button/button'
  * Disclosure
  * ---------------------------------------------------------------------------*/
 
-export interface DisclosureProps extends RACDisclosureProps {}
+export interface DisclosureProps extends RACDisclosureProps {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLDivElement>
+}
 
 /**
  * {@linkcode Disclosure} is a section of content that expands and collapses when a user presses its button.
@@ -46,7 +52,12 @@ Disclosure.displayName = 'Disclosure'
  * DisclosurePanel
  * ---------------------------------------------------------------------------*/
 
-export interface DisclosurePanelProps extends RACDisclosurePanelProps {}
+export interface DisclosurePanelProps extends RACDisclosurePanelProps {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLDivElement>
+}
 
 /**
  * {@linkcode DisclosurePanel} holds the content of a {@linkcode Disclosure}, shown while it's expanded.

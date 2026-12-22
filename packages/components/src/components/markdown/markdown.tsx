@@ -1,4 +1,4 @@
-import type { ReactElement, ReactNode } from 'react'
+import type { ForwardedRef, ReactElement, ReactNode } from 'react'
 
 import ReactMarkdown, {
     type Components as ReactMarkdownComponents,
@@ -27,14 +27,21 @@ export interface MarkdownProps {
      * Options for [`react-markdown`](https://github.com/remarkjs/react-markdown#options).
      */
     options?: ReactMarkdownOptions
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLDivElement>
 }
 
 /**
  * {@linkcode Markdown} renders Markdown, with GitHub's extensions, such as tables, in the library's styles.
  */
-export function Markdown({ children, className, options }: MarkdownProps) {
+export function Markdown({ children, className, options, ref }: MarkdownProps) {
     return (
-        <div className={className}>
+        <div
+            className={className}
+            ref={ref}
+        >
             <ReactMarkdown
                 components={COMPONENTS}
                 remarkPlugins={[remarkGfm]}

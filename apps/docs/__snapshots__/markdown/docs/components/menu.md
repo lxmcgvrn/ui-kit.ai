@@ -147,6 +147,7 @@ import { Button, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
 | `onAction` | `(key: Key, value: T) => void` | Handler that is called when an item is selected. |
 | `onClose` | `() => void` | Handler that is called when the menu should close after selecting an item. |
 | `onSelectionChange` | `(keys: Selection) => void` | Handler that is called when the selection changes. |
+| `ref` | `React.ForwardedRef<HTMLDivElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 | `render` | `DOMRenderFunction<"div", MenuRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `renderEmptyState` | `() => React.ReactNode` | Provides content to display when there are no items in the menu. |
 | `selectedKeys` | `"all" \| Iterable<Key>` | The currently selected keys in the collection (controlled). |
@@ -164,6 +165,7 @@ Also takes the standard props of its element.
 | Prop | Type | Description |
 | --- | --- | --- |
 | `children` (required) | `React.ReactNode` | The section's content. |
+| `ref` | `React.ForwardedRef<HTMLDivElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 
 ### MenuTrigger
 

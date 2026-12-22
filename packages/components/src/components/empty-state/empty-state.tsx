@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { ForwardedRef, ReactNode } from 'react'
 
 import { IconInfoCircle } from '@tabler/icons-react'
 import { tv, twMerge } from 'tailwind-variants'
@@ -27,6 +27,10 @@ export interface EmptyStateProps {
      */
     icon?: SlotNode
     /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLDivElement>
+    /**
      * The heading, shown as an `h2`.
      */
     title: string
@@ -40,6 +44,7 @@ export function EmptyState({
     body,
     className,
     icon = <IconInfoCircle />,
+    ref,
     title,
 }: EmptyStateProps) {
     return (
@@ -51,6 +56,7 @@ export function EmptyState({
                 'flex flex-col items-center justify-center',
                 className
             )}
+            ref={ref}
         >
             {renderSlot(icon, {
                 'aria-hidden': true,
@@ -72,7 +78,8 @@ export function EmptyState({
                         actions: actions.length,
                     })}
                 >
-                    {actions}
+                    {actions[0]}
+                    {actions[1]}
                 </div>
             ) : null}
         </div>

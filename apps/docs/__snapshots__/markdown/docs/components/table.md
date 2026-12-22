@@ -200,6 +200,7 @@ import { Card, Cell, Column, Row, Table, TableBody, TableHeader } from "@ui-kit.
 | `onRowAction` | `(key: Key) => void` | Handler that is called when a user performs an action on the row. |
 | `onSelectionChange` | `(keys: Selection) => void` | Handler that is called when the selection changes. |
 | `onSortChange` | `(descriptor: SortDescriptor) => any` | Handler that is called when the sorted column or direction changes. |
+| `ref` | `React.ForwardedRef<HTMLTableElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 | `render` | `DOMRenderFunction<"div" \| "table", TableRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `selectedKeys` | `"all" \| Iterable<Key>` | The currently selected keys in the collection (controlled). |
 | `selectionBehavior` | `SelectionBehavior` | How multiple selection should behave in the collection. Default: `"toggle"` |
@@ -223,6 +224,7 @@ Also takes the standard props of its element.
 | `colSpan` | `number` | Indicates how many columns the data cell spans. |
 | `focusMode` | `"cell" \| "child"` | Whether the cell or its first focusable child element should be focused when the cell is focused. Defaults to 'child' in arrow keyboard navigation mode and 'cell' in tab keyboard navigation mode. |
 | `id` | `Key` | The unique id of the cell. |
+| `ref` | `React.ForwardedRef<HTMLTableCellElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 | `render` | `DOMRenderFunction<"div" \| "td", CellRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `showSkeleton` | `boolean` | Whether to show a loading placeholder in place of the content. |
 | `style` | `StyleOrFunction<CellRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
@@ -245,6 +247,7 @@ Also takes the standard props of its element.
 | `isRowHeader` | `boolean` | Whether a column is a [row header](https://www.w3.org/TR/wai-aria-1.1/#rowheader) and should be announced by assistive technology during row navigation. |
 | `maxWidth` | `ColumnStaticSize \| null` | The maximum width of the column. This prop only applies when the `<Table>` is wrapped in a `<ResizableTableContainer>`. |
 | `minWidth` | `ColumnStaticSize \| null` | The minimum width of the column. This prop only applies when the `<Table>` is wrapped in a `<ResizableTableContainer>`. |
+| `ref` | `React.ForwardedRef<HTMLTableCellElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 | `render` | `DOMRenderFunction<"div" \| "th", ColumnRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `style` | `StyleOrFunction<ColumnRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 | `textValue` | `string` | A string representation of the column's contents, used for accessibility announcements. |
@@ -262,6 +265,7 @@ Also takes the standard props of its element.
 | `onResize` | `(widths: Map<Key, ColumnSize>) => void` | Handler that is called when a user performs a column resize. Can be used with the width property on columns to put the column widths into a controlled state. |
 | `onResizeEnd` | `(widths: Map<Key, ColumnSize>) => void` | Handler that is called after a user performs a column resize. Can be used to store the widths of columns for another future session. |
 | `onResizeStart` | `(widths: Map<Key, ColumnSize>) => void` | Handler that is called when a user starts a column resize. |
+| `ref` | `React.ForwardedRef<HTMLDivElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 | `render` | `DOMRenderFunction<"div", undefined>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `style` | `React.CSSProperties` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. |
 
@@ -296,6 +300,7 @@ Also takes the standard props of its element.
 | `onPressStart` | `(e: PressEvent) => void` | Handler that is called when a press interaction starts. |
 | `onPressUp` | `(e: PressEvent) => void` | Handler that is called when a press is released over the target, regardless of whether it started on the target or not. |
 | `ping` | `string` | A space-separated list of URLs to ping when the link is followed. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#ping). |
+| `ref` | `React.ForwardedRef<HTMLTableRowElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 | `referrerPolicy` | `React.HTMLAttributeReferrerPolicy` | How much of the referrer to send when following the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#referrerpolicy). |
 | `rel` | `string` | The relationship between the linked resource and the current page. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel). |
 | `render` | `DOMRenderFunction<"div" \| "tr", RowRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
@@ -315,6 +320,7 @@ Also takes the standard props of its element.
 | `className` | `ClassNameOrFunction<TableBodyRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
 | `dependencies` | `readonly any[]` | Values that should invalidate the item cache when using dynamic collections. |
 | `items` | `Iterable<T>` | Item objects in the collection. |
+| `ref` | `React.ForwardedRef<HTMLTableSectionElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 | `render` | `DOMRenderFunction<"div" \| "tbody", TableBodyRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `renderEmptyState` | `(props: TableBodyRenderProps) => React.ReactNode` | Provides content to display when there are no rows in the table. |
 | `style` | `StyleOrFunction<TableBodyRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
@@ -332,6 +338,7 @@ Also takes the standard props of its element.
 | `onHoverChange` | `(isHovering: boolean) => void` | Handler that is called when the hover state changes. |
 | `onHoverEnd` | `(e: HoverEvent) => void` | Handler that is called when a hover interaction ends. |
 | `onHoverStart` | `(e: HoverEvent) => void` | Handler that is called when a hover interaction starts. |
+| `ref` | `React.ForwardedRef<HTMLTableSectionElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 | `render` | `DOMRenderFunction<"div" \| "thead", TableHeaderRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `style` | `StyleOrFunction<TableHeaderRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 

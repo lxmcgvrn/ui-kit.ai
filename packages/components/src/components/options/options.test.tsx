@@ -86,3 +86,18 @@ test.each([true, false])(
         expect(checkmark('Apple')).toBeNull()
     }
 )
+
+test('shows a checkmark on a selected option in a section', async () => {
+    const screen = await render(
+        <ListBox
+            aria-label='Food'
+            defaultSelectedKeys={['pear']}
+            items={[{ id: 'fruit', items, textValue: 'Fruit' }]}
+            selectionMode='single'
+        />
+    )
+
+    expect(
+        screen.getByRole('option', { name: 'Pear' }).element().querySelector('svg')
+    ).not.toBeNull()
+})

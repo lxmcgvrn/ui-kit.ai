@@ -1,5 +1,6 @@
 'use client'
 
+import type { ForwardedRef } from 'react'
 import type {
     CellProps as RACCellProps,
     ColumnProps as RACColumnProps,
@@ -40,6 +41,10 @@ export interface TableProps extends RACTableProps {
      * Whether to remove the padding before the first column and after the last, to line the table up with the content around it.
      */
     isCompact?: boolean
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLTableElement>
 }
 
 /**
@@ -72,6 +77,10 @@ export interface CellProps extends RACCellProps {
      * How the content is aligned horizontally.
      */
     alignment?: 'center' | 'end' | 'start'
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLTableCellElement>
     /**
      * Whether to show a loading placeholder in place of the content.
      */
@@ -158,6 +167,10 @@ export interface ColumnProps extends RACColumnProps {
      * How the content is aligned horizontally.
      */
     alignment?: 'center' | 'end' | 'start'
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLTableCellElement>
 }
 
 /**
@@ -256,7 +269,12 @@ ColumnSortControl.displayName = 'ColumnSortControl'
  * ResizableTableContainer
  * ---------------------------------------------------------------------------*/
 
-export interface ResizableTableContainerProps extends RACResizableTableContainerProps {}
+export interface ResizableTableContainerProps extends RACResizableTableContainerProps {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLDivElement>
+}
 
 /**
  * {@linkcode ResizableTableContainer} holds a {@linkcode Table} whose columns people can resize.
@@ -280,7 +298,12 @@ ResizableTableContainer.displayName = 'ResizableTableContainer'
  * Row
  * ---------------------------------------------------------------------------*/
 
-export interface RowProps<TColumn extends object> extends RACRowProps<TColumn> {}
+export interface RowProps<TColumn extends object> extends RACRowProps<TColumn> {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLTableRowElement>
+}
 
 /**
  * {@linkcode Row} is one row of a {@linkcode Table}.
@@ -349,7 +372,12 @@ const rowStyles = tv({
  * TableBody
  * ---------------------------------------------------------------------------*/
 
-export interface TableBodyProps<T extends object> extends RACTableBodyProps<T> {}
+export interface TableBodyProps<T extends object> extends RACTableBodyProps<T> {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLTableSectionElement>
+}
 
 /**
  * {@linkcode TableBody} is the body of a {@linkcode Table}, which holds its rows.
@@ -363,7 +391,12 @@ TableBody.displayName = 'TableBody'
  * TableHeader
  * ---------------------------------------------------------------------------*/
 
-export interface TableHeaderProps<TColumn extends object> extends RACTableHeaderProps<TColumn> {}
+export interface TableHeaderProps<TColumn extends object> extends RACTableHeaderProps<TColumn> {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLTableSectionElement>
+}
 
 /**
  * {@linkcode TableHeader} is the header of a {@linkcode Table}, which holds its columns.

@@ -34,3 +34,4 @@ import { Button, EmptyState } from "@ui-kit.ai/components";
 | `body` | `React.ReactNode` | More detail, shown below the title. |
 | `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
 | `icon` | `React.JSX.Element` | The icon shown above the title. Default: `<IconInfoCircle />` |
+| `ref` | `React.ForwardedRef<HTMLDivElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |

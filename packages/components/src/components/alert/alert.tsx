@@ -1,3 +1,5 @@
+import type { ForwardedRef } from 'react'
+
 import { IconInfoCircle } from '@tabler/icons-react'
 import { tv, twMerge } from 'tailwind-variants'
 
@@ -24,6 +26,10 @@ export interface AlertProps {
      * The [intent](https://ui-kit.ai/docs/getting-started/theme#intent-api) to express, which restyles the element in its semantic color.
      */
     intent?: Intent
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLDivElement>
     /**
      * The message.
      */
@@ -68,7 +74,6 @@ export function Alert({
             {renderActionNodes({
                 actions,
                 className: 'ml-auto',
-                props: {},
             })}
         </div>
     )

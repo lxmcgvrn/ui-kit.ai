@@ -87,6 +87,7 @@ import { Breadcrumb, Breadcrumbs } from "@ui-kit.ai/components";
 | `isDisabled` | `boolean` | Whether the breadcrumbs are disabled. |
 | `items` | `Iterable<T>` | Item objects in the collection. |
 | `onAction` | `(key: Key) => void` | Handler that is called when a breadcrumb is clicked. |
+| `ref` | `React.ForwardedRef<HTMLOListElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 | `render` | `DOMRenderFunction<"ol", undefined>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `slot` | `string \| null` | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `style` | `React.CSSProperties` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. |
@@ -125,6 +126,7 @@ Also takes the standard props of its element.
 | `onPressStart` | `(e: PressEvent) => void` | Handler that is called when a press interaction starts. |
 | `onPressUp` | `(e: PressEvent) => void` | Handler that is called when a press is released over the target, regardless of whether it started on the target or not. |
 | `ping` | `string` | A space-separated list of URLs to ping when the link is followed. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#ping). |
+| `ref` | `React.ForwardedRef<HTMLLIElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 | `referrerPolicy` | `React.HTMLAttributeReferrerPolicy` | How much of the referrer to send when following the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#referrerpolicy). |
 | `rel` | `string` | The relationship between the linked resource and the current page. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel). |
 | `routerOptions` | `undefined` | Options for the configured client side router. |

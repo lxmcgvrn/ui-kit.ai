@@ -1,8 +1,11 @@
+import { createRef } from 'react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 
 import { Button } from '../button/button'
+import { Description } from '../description/description'
+import { FieldError } from '../field-error/field-error'
 import { Label } from '../label/label'
 import {
     ComboBox,
@@ -149,6 +152,76 @@ test.each([{ isDisabled: true }, { isReadOnly: true }])(
         await expect.element(screen.getByRole('button', { name: 'Clear' })).toBeDisabled()
     }
 )
+
+test('shows its empty state when nothing matches', async () => {
+    const screen = await render(
+        <ComboBox
+            allowsEmptyCollection
+            items={items}
+            renderEmptyState={() => 'No fruit'}
+        >
+            {children}
+        </ComboBox>
+    )
+
+    await userEvent.fill(screen.getByRole('combobox'), 'zzz')
+
+    await expect.element(screen.getByRole('listbox')).toHaveTextContent('No fruit')
+})
+
+test('is described by its description and its error', async () => {
+    const screen = await render(
+        <ComboBox
+            isInvalid
+            items={items}
+        >
+            {children}
+            <Description>In season</Description>
+            <FieldError>Pick a fruit</FieldError>
+        </ComboBox>
+    )
+
+    await expect
+        .element(screen.getByRole('combobox'))
+        .toHaveAccessibleDescription('In season Pick a fruit')
+})
+
+test('gives refs to each of its parts', async () => {
+    const comboBox = createRef<HTMLDivElement>()
+    const group = createRef<HTMLDivElement>()
+    const input = createRef<HTMLInputElement>()
+    const clearButton = createRef<HTMLButtonElement>()
+    const button = createRef<HTMLButtonElement>()
+
+    await render(
+        <ComboBox
+            aria-label='Fruit'
+            defaultValue='apple'
+            items={items}
+            ref={comboBox}
+        >
+            <ComboBoxFieldGroup ref={group}>
+                <ComboBoxInput ref={input} />
+                <ComboBoxClearButton ref={clearButton} />
+                <ComboBoxButton ref={button} />
+            </ComboBoxFieldGroup>
+        </ComboBox>
+    )
+
+    expect(comboBox.current?.tagName).toBe('DIV')
+    expect(group.current?.tagName).toBe('DIV')
+    expect(input.current?.tagName).toBe('INPUT')
+    expect(clearButton.current?.tagName).toBe('BUTTON')
+    expect(button.current?.tagName).toBe('BUTTON')
+})
+
+test('focuses its control when its label is clicked', async () => {
+    const screen = await render(<ComboBox items={items}>{children}</ComboBox>)
+
+    await screen.getByText('Fruit', { exact: true }).click()
+
+    await expect.element(screen.getByRole('combobox', { name: 'Fruit' })).toHaveFocus()
+})
 
 describe.each([
     { Example: ComboBoxWithReactHookForm, library: 'React Hook Form' },

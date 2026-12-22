@@ -1,5 +1,7 @@
 'use client'
 
+import type { ForwardedRef } from 'react'
+
 import { useEffect, useState } from 'react'
 import { tv } from 'tailwind-variants'
 
@@ -20,6 +22,10 @@ export interface AvatarProps {
      */
     name?: string
     /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLDivElement>
+    /**
      * The URL of the person's picture, such as a remote or data URL.
      */
     src?: string
@@ -32,7 +38,7 @@ export interface AvatarProps {
 /**
  * {@linkcode Avatar} shows a person's picture, or the initials of their name when there's no picture to show.
  */
-export function Avatar({ className, isLoading, name, src, variant = 'circle' }: AvatarProps) {
+export function Avatar({ className, isLoading, name, ref, src, variant = 'circle' }: AvatarProps) {
     const initials: string | undefined = getInitials(name)
 
     const [img_src, setImgSrc] = useState(src)
@@ -47,58 +53,33 @@ export function Avatar({ className, isLoading, name, src, variant = 'circle' }: 
         }
     }, [src])
 
-    if (isLoading === true) {
-        return (
-            <div
-                className={avatarStyles({
-                    className,
-                    variant,
-                })}
-            >
-                <Loader />
-            </div>
-        )
-    }
-
-    if (img_src != null) {
-        return (
+    const picture =
+        src == null || img_src == null ? (
+            initials
+        ) : (
             <img
-                alt='avatar'
-                className={avatarStyles({
-                    className,
-                    variant,
-                })}
+                alt={name ?? 'avatar'}
+                className='size-full'
                 src={img_src}
             />
         )
-    }
-
-    if (initials == null) {
-        return (
-            <div
-                className={avatarStyles({
-                    className,
-                    variant,
-                })}
-            />
-        )
-    }
 
     return (
         <div
-            className={avatarStyles({
-                className,
-                variant,
-            })}
+            className={avatarStyles({ className, variant })}
+            ref={ref}
         >
-            {initials}
+            {isLoading === true ? <Loader /> : picture}
         </div>
     )
 }
 Avatar.displayName = 'Avatar'
 
 const avatarStyles = tv({
-    base: 'bg-tint border-default flex size-12 shrink-0 items-center justify-center uppercase',
+    base: [
+        'bg-tint border-default size-12 shrink-0 overflow-hidden uppercase',
+        'flex items-center justify-center',
+    ],
     variants: {
         variant: {
             circle: 'rounded-full',

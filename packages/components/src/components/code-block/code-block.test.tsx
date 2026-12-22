@@ -1,3 +1,4 @@
+import { createRef } from 'react'
 import { expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 
@@ -30,4 +31,25 @@ test('line numbers are not part of the text', async () => {
 
     expect(container.textContent).toBe(SOURCE.trimEnd())
     expect(container.querySelector('pre')).toHaveAttribute('data-lines', '1\n2\n3')
+})
+
+test('puts its `className` over its own, and passes on its other props', async () => {
+    const { container } = await render(
+        <CodeBlock
+            className='text-lg'
+            id='source'
+        >
+            {SOURCE}
+        </CodeBlock>
+    )
+
+    expect(container.querySelector('#source')?.classList).toContain('text-lg')
+})
+
+test('gives its ref to its root element', async () => {
+    const ref = createRef<HTMLPreElement>()
+
+    await render(<CodeBlock ref={ref}>{SOURCE}</CodeBlock>)
+
+    expect(ref.current?.tagName).toBe('PRE')
 })

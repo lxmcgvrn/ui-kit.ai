@@ -1,5 +1,6 @@
 'use client'
 
+import type { ForwardedRef } from 'react'
 import type { LabelProps as RACLabelProps } from 'react-aria-components'
 
 import { Label as RACLabel } from 'react-aria-components'
@@ -10,6 +11,10 @@ export interface LabelProps extends RACLabelProps {
      * The HTML element to render.
      */
     elementType?: string
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLLabelElement>
 }
 
 /**

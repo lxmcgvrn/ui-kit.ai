@@ -106,6 +106,7 @@ import { Button, Tooltip, TooltipTrigger } from "@ui-kit.ai/components";
 | `offset` | `number` | The additional offset applied along the main axis between the element and its anchor element. Default: `0` |
 | `onOpenChange` | `(isOpen: boolean) => void` | Handler that is called when the overlay's open state changes. |
 | `placement` | `Placement` | The placement of the tooltip with respect to the trigger. Default: `"top"` |
+| `ref` | `React.ForwardedRef<HTMLDivElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 | `render` | `DOMRenderFunction<"div", TooltipRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `shouldFlip` | `boolean` | Whether the element should flip its orientation (e.g. top to bottom or left to right) when there is insufficient room for it to render completely. Default: `true` |
 | `style` | `StyleOrFunction<TooltipRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |

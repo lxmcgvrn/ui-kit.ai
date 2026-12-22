@@ -146,6 +146,7 @@ const optionStyle = tv({
 })
 
 type OptionsSectionProps<TType extends OptionType> = OptionsSectionSchema<TType> & {
+    showCheckmarkOnSelected?: boolean
     type: TType
 }
 
@@ -155,7 +156,11 @@ function isSection<TType extends OptionType>(
     return 'items' in item === true
 }
 
-function OptionsSection<TType extends OptionType>({ type, ...props }: OptionsSectionProps<TType>) {
+function OptionsSection<TType extends OptionType>({
+    showCheckmarkOnSelected,
+    type,
+    ...props
+}: OptionsSectionProps<TType>) {
     const Component = type === 'listbox' ? RACListBoxSection : RACMenuSection
 
     return (
@@ -168,6 +173,7 @@ function OptionsSection<TType extends OptionType>({ type, ...props }: OptionsSec
                 {(props) => (
                     <OptionsItem
                         {...props}
+                        showCheckmarkOnSelected={showCheckmarkOnSelected}
                         type={type}
                     />
                 )}

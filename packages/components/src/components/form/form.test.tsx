@@ -1,3 +1,4 @@
+import { createRef } from 'react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
@@ -9,6 +10,7 @@ import FormWithFormik from './examples/with-formik'
 import FormWithFormisch from './examples/with-formisch'
 import FormWithReactHookForm from './examples/with-react-hook-form'
 import FormWithTanStackForm from './examples/with-tanstack-form'
+import { Form } from './form'
 
 test('focuses an invalid field and shows its error when a submit fails', async () => {
     const screen = await render(<FormDefault />)
@@ -25,6 +27,26 @@ test('shows its server errors on the fields they name', async () => {
     await expect
         .element(screen.getByRole('textbox', { name: 'Package name' }))
         .toHaveAccessibleDescription('paperkite is already taken')
+})
+
+test('puts its `className` over its own', async () => {
+    const screen = await render(
+        <Form
+            aria-label='Publish'
+            className='gap-8'
+        />
+    )
+
+    await expect.element(screen.getByRole('form')).toHaveClass('gap-8')
+    await expect.element(screen.getByRole('form')).not.toHaveClass('gap-4')
+})
+
+test('gives its ref to its root element', async () => {
+    const ref = createRef<HTMLFormElement>()
+
+    await render(<Form ref={ref} />)
+
+    expect(ref.current?.tagName).toBe('FORM')
 })
 
 describe.each([

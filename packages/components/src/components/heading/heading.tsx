@@ -1,5 +1,6 @@
 'use client'
 
+import type { ForwardedRef } from 'react'
 import type { HeadingProps as RACHeadingProps } from 'react-aria-components'
 
 import { Heading as RACHeading } from 'react-aria-components'
@@ -10,6 +11,10 @@ export interface HeadingProps extends Omit<RACHeadingProps, 'level'> {
      * The heading's level, from `h1` to `h6`.
      */
     level?: 1 | 2 | 3 | 4 | 5 | 6
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLHeadingElement>
 }
 
 /**

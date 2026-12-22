@@ -69,3 +69,4 @@ function greet(user: User) {
 | `children` (required) | `string` | The Markdown to render. |
 | `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
 | `options` | `Options` | Options for [`react-markdown`](https://github.com/remarkjs/react-markdown#options). |
+| `ref` | `React.ForwardedRef<HTMLDivElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |

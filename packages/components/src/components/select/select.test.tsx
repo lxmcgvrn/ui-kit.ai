@@ -1,8 +1,11 @@
+import { createRef } from 'react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 
 import { Button } from '../button/button'
+import { Description } from '../description/description'
+import { FieldError } from '../field-error/field-error'
 import { Label } from '../label/label'
 import SelectWithConform from './examples/with-conform'
 import SelectWithFormik from './examples/with-formik'
@@ -99,6 +102,82 @@ test("shows the selected option's icon", async () => {
     )
 
     await expect.element(screen.getByRole('button').getByTestId('apple-icon')).toBeInTheDocument()
+})
+
+test('picks an option with the keyboard, skipping disabled ones', async () => {
+    const screen = await render(
+        <Select
+            disabledKeys={['apple']}
+            items={items}
+        >
+            {children}
+        </Select>
+    )
+
+    await userEvent.tab()
+    await userEvent.keyboard('{Enter}')
+    await expect
+        .element(screen.getByRole('option', { name: 'Apple' }))
+        .toHaveAttribute('aria-disabled', 'true')
+    await userEvent.keyboard('{Enter}')
+
+    await expect.element(screen.getByRole('button')).toHaveTextContent('Pear')
+})
+
+test("can't be opened when disabled", async () => {
+    const screen = await render(
+        <Select
+            isDisabled
+            items={items}
+        >
+            {children}
+        </Select>
+    )
+
+    await expect.element(screen.getByRole('button')).toBeDisabled()
+})
+
+test('is described by its description and its error', async () => {
+    const screen = await render(
+        <Select
+            isInvalid
+            items={items}
+        >
+            {children}
+            <Description>In season</Description>
+            <FieldError>Pick a fruit</FieldError>
+        </Select>
+    )
+
+    await expect
+        .element(screen.getByRole('button'))
+        .toHaveAccessibleDescription('In season Pick a fruit')
+})
+
+test('gives refs to each of its parts', async () => {
+    const select = createRef<HTMLDivElement>()
+    const button = createRef<HTMLButtonElement>()
+
+    await render(
+        <Select
+            aria-label='Fruit'
+            items={items}
+            ref={select}
+        >
+            <SelectButton ref={button} />
+        </Select>
+    )
+
+    expect(select.current?.tagName).toBe('DIV')
+    expect(button.current?.tagName).toBe('BUTTON')
+})
+
+test('focuses its control when its label is clicked', async () => {
+    const screen = await render(<Select items={items}>{children}</Select>)
+
+    await screen.getByText('Fruit', { exact: true }).click()
+
+    await expect.element(screen.getByRole('button', { name: /Fruit/ })).toHaveFocus()
 })
 
 describe.each([

@@ -1,12 +1,101 @@
+import { createRef } from 'react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 
+import { Label } from '../label/label'
+import { TextField } from '../text-field/text-field'
 import TextAreaWithConform from './examples/with-conform'
 import TextAreaWithFormik from './examples/with-formik'
 import TextAreaWithFormisch from './examples/with-formisch'
 import TextAreaWithReactHookForm from './examples/with-react-hook-form'
 import TextAreaWithTanStackForm from './examples/with-tanstack-form'
+import { TextArea } from './text-area'
+
+test('takes its name and value from its field, and reports what is typed', async () => {
+    const onChange = vi.fn()
+    const screen = await render(
+        <TextField
+            defaultValue='Fixes'
+            onChange={onChange}
+        >
+            <Label>Notes</Label>
+            <TextArea />
+        </TextField>
+    )
+    const textArea = screen.getByRole('textbox', { name: 'Notes' })
+    await expect.element(textArea).toHaveValue('Fixes')
+
+    await userEvent.fill(textArea, 'Fixes\nit')
+
+    await expect.element(textArea).toHaveValue('Fixes\nit')
+    expect(onChange).toHaveBeenLastCalledWith('Fixes\nit')
+})
+
+test("can't be typed in when its field is disabled", async () => {
+    const screen = await render(
+        <TextField
+            aria-label='Notes'
+            isDisabled
+        >
+            <TextArea />
+        </TextField>
+    )
+
+    await expect.element(screen.getByRole('textbox')).toBeDisabled()
+})
+
+test('gives its state to a `className` that is a function', async () => {
+    const screen = await render(
+        <TextArea
+            aria-label='Notes'
+            className={({ isFocused }) => (isFocused ? 'on' : 'off')}
+        />
+    )
+    await expect.element(screen.getByRole('textbox')).toHaveClass('off')
+
+    await userEvent.tab()
+
+    await expect.element(screen.getByRole('textbox')).toHaveClass('on')
+})
+
+test('puts its `className` over its own', async () => {
+    const screen = await render(
+        <TextArea
+            aria-label='Notes'
+            className='min-h-48'
+        />
+    )
+
+    await expect.element(screen.getByRole('textbox')).toHaveClass('min-h-48')
+    await expect.element(screen.getByRole('textbox')).not.toHaveClass('min-h-24')
+})
+
+test('gives its ref to its root element', async () => {
+    const ref = createRef<HTMLTextAreaElement>()
+
+    await render(
+        <TextArea
+            aria-label='Notes'
+            ref={ref}
+        />
+    )
+
+    expect(ref.current?.tagName).toBe('TEXTAREA')
+})
+
+test('focuses its control when its label is clicked', async () => {
+    const screen = await render(
+        <TextField>
+            <Label>Name</Label>
+            <TextArea />
+        </TextField>
+    )
+
+    await screen.getByText('Name', { exact: true }).click()
+
+    await expect.element(screen.getByRole('textbox', { name: 'Name' })).toHaveFocus()
+})
 
 describe.each([
     { Example: TextAreaWithReactHookForm, library: 'React Hook Form' },

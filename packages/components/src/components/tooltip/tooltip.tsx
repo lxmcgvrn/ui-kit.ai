@@ -26,6 +26,10 @@ export interface TooltipProps extends Omit<RACTooltipProps, 'children'> {
      * The tooltip's content.
      */
     children: React.ReactNode
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLDivElement>
 }
 
 /**

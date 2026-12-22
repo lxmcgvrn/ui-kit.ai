@@ -1,12 +1,108 @@
+import { createRef } from 'react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 
+import { CheckboxButton, CheckboxField } from '../checkbox-field/checkbox-field'
+import { Description } from '../description/description'
+import { FieldError } from '../field-error/field-error'
+import { Label } from '../label/label'
+import { CheckboxGroup } from './checkbox-group'
 import CheckboxGroupWithConform from './examples/with-conform'
 import CheckboxGroupWithFormik from './examples/with-formik'
 import CheckboxGroupWithFormisch from './examples/with-formisch'
 import CheckboxGroupWithReactHookForm from './examples/with-react-hook-form'
 import CheckboxGroupWithTanStackForm from './examples/with-tanstack-form'
+
+const children = (
+    <>
+        <Label>Events</Label>
+        <CheckboxField value='push'>
+            <CheckboxButton>Push</CheckboxButton>
+        </CheckboxField>
+        <CheckboxField value='tag'>
+            <CheckboxButton>Tag</CheckboxButton>
+        </CheckboxField>
+    </>
+)
+
+test('is named by its label, and reports every value that is on', async () => {
+    const onChange = vi.fn()
+    const screen = await render(
+        <CheckboxGroup
+            defaultValue={['push']}
+            onChange={onChange}
+        >
+            {children}
+        </CheckboxGroup>
+    )
+    const group = screen.getByRole('group', { name: 'Events' })
+    await expect.element(group.getByRole('checkbox', { name: 'Push' })).toBeChecked()
+
+    await screen.getByText('Tag').click()
+    expect(onChange).toHaveBeenLastCalledWith(['push', 'tag'])
+
+    await screen.getByText('Push').click()
+    expect(onChange).toHaveBeenLastCalledWith(['tag'])
+})
+
+test('shows a new `value`', async () => {
+    const screen = await render(<CheckboxGroup value={['push']}>{children}</CheckboxGroup>)
+
+    await screen.rerender(<CheckboxGroup value={['tag']}>{children}</CheckboxGroup>)
+
+    await expect.element(screen.getByRole('checkbox', { name: 'Push' })).not.toBeChecked()
+    await expect.element(screen.getByRole('checkbox', { name: 'Tag' })).toBeChecked()
+})
+
+test('disables all of its checkboxes', async () => {
+    const screen = await render(<CheckboxGroup isDisabled>{children}</CheckboxGroup>)
+
+    await expect.element(screen.getByRole('checkbox', { name: 'Push' })).toBeDisabled()
+    await expect.element(screen.getByRole('checkbox', { name: 'Tag' })).toBeDisabled()
+})
+
+test('is described by its description and its error', async () => {
+    const screen = await render(
+        <CheckboxGroup isInvalid>
+            {children}
+            <Description>When to run</Description>
+            <FieldError>Pick an event</FieldError>
+        </CheckboxGroup>
+    )
+
+    await expect
+        .element(screen.getByRole('group'))
+        .toHaveAccessibleDescription('When to run Pick an event')
+})
+
+test('gives its state to children and class names that are functions', async () => {
+    const screen = await render(
+        <CheckboxGroup
+            aria-label='Events'
+            className={({ isDisabled }) => (isDisabled ? 'on' : 'off')}
+            isDisabled
+        >
+            {({ isDisabled }) => (isDisabled ? 'Disabled' : 'Enabled')}
+        </CheckboxGroup>
+    )
+
+    await expect.element(screen.getByRole('group')).toHaveTextContent('Disabled')
+    await expect.element(screen.getByRole('group')).toHaveClass('on')
+})
+
+test('gives its ref to its root element', async () => {
+    const ref = createRef<HTMLDivElement>()
+
+    await render(
+        <CheckboxGroup
+            aria-label='Events'
+            ref={ref}
+        />
+    )
+
+    expect(ref.current?.tagName).toBe('DIV')
+})
 
 describe.each([
     { Example: CheckboxGroupWithReactHookForm, library: 'React Hook Form' },

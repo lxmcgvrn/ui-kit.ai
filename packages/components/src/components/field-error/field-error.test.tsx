@@ -1,0 +1,87 @@
+import { createRef } from 'react'
+import { expect, test } from 'vitest'
+import { render } from 'vitest-browser-react'
+
+import { Input } from '../input/input'
+import { TextField } from '../text-field/text-field'
+import { FieldError } from './field-error'
+
+test('describes its field, but only while the field is invalid', async () => {
+    const field = (isInvalid: boolean) => (
+        <TextField
+            aria-label='Name'
+            isInvalid={isInvalid}
+        >
+            <Input />
+            <FieldError>Enter a name</FieldError>
+        </TextField>
+    )
+    const screen = await render(field(true))
+    const input = screen.getByRole('textbox')
+    await expect.element(input).toHaveAccessibleDescription('Enter a name')
+
+    await screen.rerender(field(false))
+
+    await expect.element(screen.getByText('Enter a name')).not.toBeInTheDocument()
+    await expect.element(input).toHaveAccessibleDescription('')
+})
+
+test("shows its field's own errors when it has no children", async () => {
+    const screen = await render(
+        <TextField
+            aria-label='Name'
+            validate={() => 'Too short'}
+            validationBehavior='aria'
+        >
+            <Input />
+            <FieldError />
+        </TextField>
+    )
+
+    await expect.element(screen.getByRole('textbox')).toHaveAccessibleDescription('Too short')
+})
+
+test('gives the errors to children and class names that are functions', async () => {
+    const screen = await render(
+        <TextField
+            aria-label='Name'
+            validate={() => ['Too short', 'Taken']}
+            validationBehavior='aria'
+        >
+            <FieldError className={({ isInvalid }) => (isInvalid ? 'on' : 'off')}>
+                {({ validationErrors }) => validationErrors.join(' and ')}
+            </FieldError>
+        </TextField>
+    )
+
+    await expect.element(screen.getByText('Too short and Taken')).toHaveClass('on')
+})
+
+test('puts its `className` over its own', async () => {
+    const screen = await render(
+        <TextField
+            aria-label='Name'
+            isInvalid
+        >
+            <FieldError className='mt-2'>Enter a name</FieldError>
+        </TextField>
+    )
+
+    await expect.element(screen.getByText('Enter a name')).toHaveClass('mt-2')
+    await expect.element(screen.getByText('Enter a name')).not.toHaveClass('mt-1')
+})
+
+test('gives its ref to its root element', async () => {
+    const ref = createRef<HTMLSpanElement>()
+
+    await render(
+        <TextField
+            aria-label='Name'
+            isInvalid
+        >
+            <FieldError ref={ref}>Enter a name</FieldError>
+        </TextField>
+    )
+
+    expect(ref.current?.tagName).toBe('SPAN')
+})

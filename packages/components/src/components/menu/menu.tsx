@@ -1,6 +1,6 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import type { ForwardedRef, ReactNode } from 'react'
 import type {
     MenuProps as RACMenuProps,
     MenuTriggerProps as RACMenuTriggerProps,
@@ -21,6 +21,10 @@ export interface MenuProps<T extends OptionsSchema<'menu'>> extends Omit<
     RACMenuProps<T>,
     'children' | 'className'
 > {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLDivElement>
     /**
      * Whether to show a checkmark next to the selected options.
      */
@@ -64,6 +68,10 @@ export interface MenuDecorativeSectionProps {
      * The section's content.
      */
     children: ReactNode
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLDivElement>
 }
 
 /**

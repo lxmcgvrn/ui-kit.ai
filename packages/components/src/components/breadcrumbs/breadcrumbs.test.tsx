@@ -1,3 +1,4 @@
+import { createRef } from 'react'
 import { expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
@@ -102,4 +103,26 @@ test('gives its other props to the link alone, so handlers are called once', asy
 
     expect(onMouseEnter).toHaveBeenCalledOnce()
     await expect.element(screen.getByRole('listitem')).not.toHaveAttribute('aria-label')
+})
+
+test('gives refs to each of its parts', async () => {
+    const breadcrumbs = createRef<HTMLOListElement>()
+    const docs = createRef<HTMLLIElement>()
+    const current = createRef<HTMLLIElement>()
+
+    await render(
+        <Breadcrumbs ref={breadcrumbs}>
+            <Breadcrumb
+                href='/docs'
+                ref={docs}
+            >
+                Docs
+            </Breadcrumb>
+            <Breadcrumb ref={current}>Breadcrumbs</Breadcrumb>
+        </Breadcrumbs>
+    )
+
+    expect(breadcrumbs.current?.tagName).toBe('OL')
+    expect(docs.current?.tagName).toBe('LI')
+    expect(current.current?.tagName).toBe('LI')
 })

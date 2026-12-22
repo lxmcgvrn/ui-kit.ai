@@ -1,3 +1,5 @@
+import type { ForwardedRef } from 'react'
+
 import { twMerge } from 'tailwind-variants'
 
 import { Highlighted } from '#highlighted'
@@ -15,12 +17,16 @@ export interface CodeInlineProps {
      * The language to highlight, such as `tsx`. The code is plain without one.
      */
     language?: string
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLElement>
 }
 
 /**
  * {@linkcode CodeInline} shows a short piece of code within a line of text, with syntax highlighting by Shiki.
  */
-export function CodeInline({ children, className, language }: CodeInlineProps) {
+export function CodeInline({ children, className, language, ref }: CodeInlineProps) {
     return (
         <code
             className={twMerge(
@@ -29,6 +35,7 @@ export function CodeInline({ children, className, language }: CodeInlineProps) {
                 className
             )}
             dir='ltr'
+            ref={ref}
         >
             {language != null ? (
                 <Highlighted language={language}>{children}</Highlighted>

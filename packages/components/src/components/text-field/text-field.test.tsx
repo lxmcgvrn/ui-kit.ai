@@ -1,8 +1,11 @@
+import { createRef } from 'react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 
 import { Button } from '../button/button'
+import { Description } from '../description/description'
+import { FieldError } from '../field-error/field-error'
 import { FieldGroup } from '../field-group/field-group'
 import { Input } from '../input/input'
 import { Label } from '../label/label'
@@ -137,6 +140,71 @@ test('shows and hides a password', async () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Hide' }))
     await expect.element(screen.getByLabelText('City')).toHaveAttribute('type', 'password')
+})
+
+test('is described by its description and its error', async () => {
+    const screen = await render(
+        <TextField isInvalid>
+            {children}
+            <Description>Where you live</Description>
+            <FieldError>Enter a city</FieldError>
+        </TextField>
+    )
+
+    await expect
+        .element(screen.getByRole('textbox'))
+        .toHaveAccessibleDescription('Where you live Enter a city')
+})
+
+test('gives its state to children and class names that are functions', async () => {
+    const screen = await render(
+        <TextField
+            aria-label='City'
+            className={({ isDisabled }) => (isDisabled ? 'on' : 'off')}
+            data-testid='field'
+            isDisabled
+        >
+            {({ isDisabled }) => (isDisabled ? 'Disabled' : 'Enabled')}
+        </TextField>
+    )
+
+    await expect.element(screen.getByTestId('field')).toHaveTextContent('Disabled')
+    await expect.element(screen.getByTestId('field')).toHaveClass('on')
+})
+
+test('gives refs to each of its parts', async () => {
+    const field = createRef<HTMLDivElement>()
+    const clearButton = createRef<HTMLButtonElement>()
+    const copyButton = createRef<HTMLButtonElement>()
+    const visibilityButton = createRef<HTMLButtonElement>()
+
+    await render(
+        <TextField
+            aria-label='City'
+            defaultValue='Oslo'
+            ref={field}
+        >
+            <FieldGroup>
+                <Input />
+                <TextFieldClearButton ref={clearButton} />
+                <TextFieldCopyButton ref={copyButton} />
+                <TextFieldVisibilityButton ref={visibilityButton} />
+            </FieldGroup>
+        </TextField>
+    )
+
+    expect(field.current?.tagName).toBe('DIV')
+    expect(clearButton.current?.tagName).toBe('BUTTON')
+    expect(copyButton.current?.tagName).toBe('BUTTON')
+    expect(visibilityButton.current?.tagName).toBe('BUTTON')
+})
+
+test('focuses its control when its label is clicked', async () => {
+    const screen = await render(<TextField>{children}</TextField>)
+
+    await screen.getByText('City', { exact: true }).click()
+
+    await expect.element(screen.getByRole('textbox', { name: 'City' })).toHaveFocus()
 })
 
 describe.each([

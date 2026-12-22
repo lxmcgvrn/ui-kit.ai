@@ -32,7 +32,6 @@ export default function Layout({
                         Getting started
                     </Heading>
                     <ListBox
-                        className='w-64 mb-4'
                         items={[
                             {
                                 href: hrefs.docs.getting_started.introduction,
@@ -63,7 +62,6 @@ export default function Layout({
                         Components
                     </Heading>
                     <ListBox
-                        className='w-64 mb-4'
                         items={items}
                         selectedKeys={selectedLayoutSegment != null ? [selectedLayoutSegment] : []}
                         selectionMode='single'

@@ -1,5 +1,6 @@
 'use client'
 
+import type { ForwardedRef } from 'react'
 import type {
     DialogProps as RACDialogProps,
     PopoverProps as RACPopoverProps,
@@ -26,6 +27,10 @@ export interface PopoverProps extends Omit<RACPopoverProps, 'children'> {
      * The popover's content.
      */
     children: React.ReactNode
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLElement>
     /**
      * Whether to show an arrow that points at the trigger.
      */
@@ -109,7 +114,12 @@ const popoverStyles = tv({
  * PopoverDialog
  * ---------------------------------------------------------------------------*/
 
-export interface PopoverDialogProps extends RACDialogProps {}
+export interface PopoverDialogProps extends RACDialogProps {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLElement>
+}
 
 /**
  * {@linkcode PopoverDialog} is a dialog inside a {@linkcode Popover}.
@@ -118,7 +128,7 @@ export function PopoverDialog(props: PopoverDialogProps) {
     return (
         <RACDialog
             {...props}
-            className={twMerge(props.className, 'p-4 outline-0')}
+            className={twMerge('p-4 outline-0', props.className)}
         />
     )
 }

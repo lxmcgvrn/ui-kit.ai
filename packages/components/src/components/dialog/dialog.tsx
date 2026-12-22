@@ -1,6 +1,6 @@
 'use client'
 
-import type { HTMLProps, ReactNode } from 'react'
+import type { ForwardedRef, HTMLProps, ReactNode } from 'react'
 import type {
     DialogProps as RACDialogProps,
     DialogTriggerProps as RACDialogTriggerProps,
@@ -26,6 +26,10 @@ import { Heading, type HeadingProps } from '../heading/heading'
  * ---------------------------------------------------------------------------*/
 
 export interface DialogProps extends RACDialogProps {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLElement>
     /**
      * How wide the dialog is on larger screens. On small screens, it fills the width.
      */
@@ -244,7 +248,12 @@ DialogTrigger.displayName = 'DialogTrigger'
  * DialogModal
  * ---------------------------------------------------------------------------*/
 
-export interface DialogModalProps extends RACModalOverlayProps {}
+export interface DialogModalProps extends RACModalOverlayProps {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLDivElement>
+}
 
 /**
  * {@linkcode DialogModal} holds a {@linkcode Dialog}, and blocks the rest of the page while it's open.
@@ -290,7 +299,12 @@ const modalStyles = tv({
  * DialogModalOverlay
  * ---------------------------------------------------------------------------*/
 
-export interface DialogModalOverlayProps extends Omit<RACModalOverlayProps, 'className'> {}
+export interface DialogModalOverlayProps extends Omit<RACModalOverlayProps, 'className'> {
+    /**
+     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+     */
+    ref?: ForwardedRef<HTMLDivElement>
+}
 
 /**
  * {@linkcode DialogModalOverlay} dims the page behind a {@linkcode DialogModal}.

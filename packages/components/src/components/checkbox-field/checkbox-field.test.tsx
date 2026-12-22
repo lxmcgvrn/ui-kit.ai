@@ -201,6 +201,18 @@ test('adds its `value` to its group, and keeps its own description', async () =>
     expect(onChange).toHaveBeenCalledExactlyOnceWith(['newsletter', 'offers'])
 })
 
+test('focuses its control when its label is clicked', async () => {
+    const screen = await render(
+        <CheckboxField>
+            <CheckboxButton>Name</CheckboxButton>
+        </CheckboxField>
+    )
+
+    await screen.getByText('Name', { exact: true }).click()
+
+    await expect.element(screen.getByRole('checkbox', { name: 'Name' })).toHaveFocus()
+})
+
 describe.each([
     { Example: CheckboxFieldWithReactHookForm, library: 'React Hook Form' },
     { Example: CheckboxFieldWithTanStackForm, library: 'TanStack Form' },
