@@ -11,13 +11,18 @@ import {
 } from '@ui-kit.ai/components'
 import { Controller, useForm } from 'react-hook-form'
 
-export default function CheckboxGroupWithReactHookForm() {
-    const { control, handleSubmit } = useForm({ defaultValues: { events: [] } })
+export default function CheckboxGroupWithReactHookForm({
+    onSubmit,
+}: {
+    onSubmit?: (values: { events: string[] }) => void
+}) {
+    const { control, handleSubmit } = useForm({ defaultValues: { events: [] as string[] } })
 
     return (
         <Form
             className='w-full max-w-sm'
-            onSubmit={handleSubmit(() => {})}
+            onSubmit={handleSubmit((values) => onSubmit?.(values))}
+            validationBehavior='aria'
         >
             <Controller
                 control={control}
@@ -25,10 +30,10 @@ export default function CheckboxGroupWithReactHookForm() {
                 render={({ field: { name, onBlur, onChange, ref, value }, fieldState }) => (
                     <CheckboxGroup
                         isInvalid={fieldState.invalid}
+                        isRequired
                         name={name}
                         onBlur={onBlur}
                         onChange={onChange}
-                        validationBehavior='aria'
                         value={value}
                     >
                         <Label>Notify me about</Label>
@@ -44,7 +49,7 @@ export default function CheckboxGroupWithReactHookForm() {
                         <FieldError>{fieldState.error?.message}</FieldError>
                     </CheckboxGroup>
                 )}
-                rules={{ required: 'Choose at least one' }}
+                rules={{ validate: (value) => value.length > 0 || 'Choose at least one' }}
             />
             <Button
                 type='submit'

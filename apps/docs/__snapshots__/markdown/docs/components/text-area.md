@@ -43,11 +43,19 @@ import { TextArea } from "@ui-kit.ai/components";
 import { Button, FieldError, Form, Label, TextArea, TextField } from "@ui-kit.ai/components";
 import { Controller, useForm } from "react-hook-form";
 
-export default function TextAreaWithReactHookForm() {
+export default function TextAreaWithReactHookForm({
+  onSubmit,
+}: {
+  onSubmit?: (values: { notes: string }) => void;
+}) {
   const { control, handleSubmit } = useForm({ defaultValues: { notes: "" } });
 
   return (
-    <Form className="w-full max-w-sm" onSubmit={handleSubmit(() => {})}>
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={handleSubmit((values) => onSubmit?.(values))}
+      validationBehavior="aria"
+    >
       <Controller
         control={control}
         name="notes"
@@ -57,10 +65,10 @@ export default function TextAreaWithReactHookForm() {
         }) => (
           <TextField
             isInvalid={fieldState.invalid}
+            isRequired
             name={name}
             onBlur={onBlur}
             onChange={onChange}
-            validationBehavior="aria"
             value={value}
           >
             <Label>Release notes</Label>
@@ -75,6 +83,210 @@ export default function TextAreaWithReactHookForm() {
       </Button>
     </Form>
   );
+}
+```
+
+### With TanStack Form
+
+```tsx
+import { revalidateLogic, useForm } from "@tanstack/react-form";
+import { Button, FieldError, Form, Label, TextArea, TextField } from "@ui-kit.ai/components";
+import { useRef } from "react";
+
+export default function TextAreaWithTanStackForm({
+  onSubmit,
+}: {
+  onSubmit?: (values: { notes: string }) => void;
+}) {
+  const control = useRef<HTMLTextAreaElement>(null);
+  const form = useForm({
+    defaultValues: { notes: "" },
+    onSubmit: ({ value }) => onSubmit?.(value),
+    onSubmitInvalid: () => control.current?.focus(),
+    validationLogic: revalidateLogic(),
+  });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void form.handleSubmit();
+      }}
+      validationBehavior="aria"
+    >
+      <form.Field
+        name="notes"
+        validators={{
+          onDynamic: ({ value }) =>
+            value ? undefined : "Write the release notes",
+        }}
+      >
+        {(field) => (
+          <TextField
+            isInvalid={!field.state.meta.isValid}
+            isRequired
+            name={field.name}
+            onBlur={field.handleBlur}
+            onChange={field.handleChange}
+            value={field.state.value}
+          >
+            <Label>Release notes</Label>
+            <TextArea ref={control} />
+            <FieldError>{field.state.meta.errors[0]}</FieldError>
+          </TextField>
+        )}
+      </form.Field>
+      <Button type="submit" variant="primary">
+        Release
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Conform
+
+```tsx
+import { useForm } from "@conform-to/react/future";
+import { coerceFormValue } from "@conform-to/valibot/future";
+import { Button, FieldError, Form, Label, TextArea, TextField } from "@ui-kit.ai/components";
+import * as v from "valibot";
+
+const schema = coerceFormValue(
+  v.object({ notes: v.string("Write the release notes") }),
+);
+
+export default function TextAreaWithConform({
+  onSubmit,
+}: {
+  onSubmit?: (values: { notes: string }) => void;
+}) {
+  const { fields, form } = useForm(schema, {
+    onSubmit: (event, { value }) => {
+      event.preventDefault();
+      onSubmit?.(value);
+    },
+    shouldRevalidate: "onInput",
+  });
+
+  return (
+    <Form {...form.props} className="w-full max-w-sm" validationBehavior="aria">
+      <TextField
+        isInvalid={!fields.notes.valid}
+        isRequired
+        name={fields.notes.name}
+      >
+        <Label>Release notes</Label>
+        <TextArea />
+        <FieldError>{fields.notes.errors}</FieldError>
+      </TextField>
+      <Button type="submit" variant="primary">
+        Release
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Formisch
+
+```tsx
+import { Field, handleSubmit, useForm } from "@formisch/react";
+import { Button, FieldError, Form, Label, TextArea, TextField } from "@ui-kit.ai/components";
+import * as v from "valibot";
+
+const schema = v.object({
+  notes: v.pipe(v.string(), v.nonEmpty("Write the release notes")),
+});
+
+export default function TextAreaWithFormisch({
+  onSubmit,
+}: {
+  onSubmit?: (values: { notes: string }) => void;
+}) {
+  const form = useForm({ initialInput: { notes: "" }, schema });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={handleSubmit(form, (output) => onSubmit?.(output))}
+      validationBehavior="aria"
+    >
+      <Field of={form} path={["notes"]}>
+        {(field) => (
+          <TextField
+            isInvalid={field.errors !== null}
+            isRequired
+            name={field.props.name}
+            onBlur={field.props.onBlur}
+            onChange={field.onChange}
+            value={field.input}
+          >
+            <Label>Release notes</Label>
+            <TextArea ref={field.props.ref} />
+            <FieldError>{field.errors?.[0]}</FieldError>
+          </TextField>
+        )}
+      </Field>
+      <Button type="submit" variant="primary">
+        Release
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Formik
+
+```tsx
+import { Button, FieldError, Form, Label, TextArea, TextField } from "@ui-kit.ai/components";
+import { useFormik } from "formik";
+import { useRef } from "react";
+
+export default function TextAreaWithFormik({
+  onSubmit,
+}: {
+  onSubmit?: (values: { notes: string }) => void;
+}) {
+  const control = useRef<HTMLTextAreaElement>(null);
+  const formik = useFormik({
+    initialValues: { notes: "" },
+    onSubmit: (values) => onSubmit?.(values),
+    validate,
+  });
+  const { error, touched } = formik.getFieldMeta("notes");
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={(event) => {
+        formik.handleSubmit(event);
+        if (validate(formik.values).notes !== undefined)
+          control.current?.focus();
+      }}
+      validationBehavior="aria"
+    >
+      <TextField
+        isInvalid={touched && error !== undefined}
+        isRequired
+        name="notes"
+        onChange={(value) => void formik.setFieldValue("notes", value)}
+        value={formik.values.notes}
+      >
+        <Label>Release notes</Label>
+        <TextArea ref={control} />
+        <FieldError>{error}</FieldError>
+      </TextField>
+      <Button type="submit" variant="primary">
+        Release
+      </Button>
+    </Form>
+  );
+}
+
+function validate(values: { notes: string }): { notes?: string } {
+  return values.notes ? {} : { notes: "Write the release notes" };
 }
 ```
 

@@ -30,13 +30,21 @@ import { Button, FieldError, Form, Input, Label, TextField } from "@ui-kit.ai/co
 
 ## Usage guidelines
 
-A `Form` checks its fields with React Aria's own validation, such as `isRequired` and `validate`, and needs nothing else. Reach for a form library such as React Hook Form only for state that the fields can't hold, such as one field that depends on another. Each field's page shows how to connect it.
+A `Form` checks its fields with React Aria's own validation, such as `isRequired` and `validate`, and needs nothing else. Use a form library for state that the fields can't hold, such as one field that depends on another. The library then owns each field's value and error, and the field shows them with `isInvalid` and a `FieldError`. Each field's page shows how to connect it to each library, and every example behaves the same: no errors until the first submit, focus on the first invalid field when a submit fails, and each error cleared as soon as its field is fixed.
+
+The libraries reach that focus in different ways:
+
+-   React Hook Form and Formisch focus the element that has their `ref`.
+-   Conform focuses an input by its `name`, and a custom control through `useControl`.
+-   TanStack Form and Formik don't move focus, so their examples focus the control themselves.
 
 ### Dos and don'ts
 
 -   **Do:** Give each field a `name`, so its value is submitted and server errors can find it.
--   **Do:** With React Hook Form, give the `ref` to the control, such as the `Input`, not to the field.
--   **Don't:** Mix React Aria's validation with React Hook Form's in one field.
+-   **Do:** Set `validationBehavior='aria'` on a `Form` whose fields a form library checks.
+-   **Do:** Mark a required field `isRequired`, so assistive technology announces it.
+-   **Don't:** Check one field with both React Aria's validation and a form library's.
+-   **Don't:** Give a form library's `ref` to the field: it's a `div`, which can't take focus.
 
 ## Examples
 
@@ -63,35 +71,21 @@ import { FieldError, Form, Input, Label, TextField } from "@ui-kit.ai/components
 import { Button, FieldError, Form, Input, Label, TextField } from "@ui-kit.ai/components";
 import { Controller, useForm } from "react-hook-form";
 
-export default function FormWithReactHookForm() {
+export default function FormWithReactHookForm({
+  onSubmit,
+}: {
+  onSubmit?: (values: { email: string; username: string }) => void;
+}) {
   const { control, handleSubmit } = useForm({
     defaultValues: { email: "", username: "" },
   });
 
   return (
-    <Form className="w-full max-w-sm" onSubmit={handleSubmit(() => {})}>
-      <Controller
-        control={control}
-        name="username"
-        render={({
-          field: { name, onBlur, onChange, ref, value },
-          fieldState,
-        }) => (
-          <TextField
-            isInvalid={fieldState.invalid}
-            name={name}
-            onBlur={onBlur}
-            onChange={onChange}
-            validationBehavior="aria"
-            value={value}
-          >
-            <Label>Username</Label>
-            <Input ref={ref} />
-            <FieldError>{fieldState.error?.message}</FieldError>
-          </TextField>
-        )}
-        rules={{ required: "Enter their username" }}
-      />
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={handleSubmit((values) => onSubmit?.(values))}
+      validationBehavior="aria"
+    >
       <Controller
         control={control}
         name="email"
@@ -101,11 +95,11 @@ export default function FormWithReactHookForm() {
         }) => (
           <TextField
             isInvalid={fieldState.invalid}
+            isRequired
             name={name}
             onBlur={onBlur}
             onChange={onChange}
             type="email"
-            validationBehavior="aria"
             value={value}
           >
             <Label>Email address</Label>
@@ -115,11 +109,317 @@ export default function FormWithReactHookForm() {
         )}
         rules={{ required: "Enter their email address" }}
       />
+      <Controller
+        control={control}
+        name="username"
+        render={({
+          field: { name, onBlur, onChange, ref, value },
+          fieldState,
+        }) => (
+          <TextField
+            isInvalid={fieldState.invalid}
+            isRequired
+            name={name}
+            onBlur={onBlur}
+            onChange={onChange}
+            value={value}
+          >
+            <Label>Username</Label>
+            <Input ref={ref} />
+            <FieldError>{fieldState.error?.message}</FieldError>
+          </TextField>
+        )}
+        rules={{ required: "Enter their username" }}
+      />
       <Button type="submit" variant="primary">
         Send invite
       </Button>
     </Form>
   );
+}
+```
+
+### With TanStack Form
+
+```tsx
+import { revalidateLogic, useForm } from "@tanstack/react-form";
+import { Button, FieldError, Form, Input, Label, TextField } from "@ui-kit.ai/components";
+import { useRef } from "react";
+
+export default function FormWithTanStackForm({
+  onSubmit,
+}: {
+  onSubmit?: (values: { email: string; username: string }) => void;
+}) {
+  const emailInput = useRef<HTMLInputElement>(null);
+  const usernameInput = useRef<HTMLInputElement>(null);
+  const form = useForm({
+    defaultValues: { email: "", username: "" },
+    onSubmit: ({ value }) => onSubmit?.(value),
+    onSubmitInvalid: ({ formApi }) => {
+      if (formApi.getFieldMeta("email")?.isValid === false)
+        emailInput.current?.focus();
+      else usernameInput.current?.focus();
+    },
+    validationLogic: revalidateLogic(),
+  });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void form.handleSubmit();
+      }}
+      validationBehavior="aria"
+    >
+      <form.Field
+        name="email"
+        validators={{
+          onDynamic: ({ value }) =>
+            value ? undefined : "Enter their email address",
+        }}
+      >
+        {(field) => (
+          <TextField
+            isInvalid={!field.state.meta.isValid}
+            isRequired
+            name={field.name}
+            onBlur={field.handleBlur}
+            onChange={field.handleChange}
+            type="email"
+            value={field.state.value}
+          >
+            <Label>Email address</Label>
+            <Input ref={emailInput} />
+            <FieldError>{field.state.meta.errors[0]}</FieldError>
+          </TextField>
+        )}
+      </form.Field>
+      <form.Field
+        name="username"
+        validators={{
+          onDynamic: ({ value }) =>
+            value ? undefined : "Enter their username",
+        }}
+      >
+        {(field) => (
+          <TextField
+            isInvalid={!field.state.meta.isValid}
+            isRequired
+            name={field.name}
+            onBlur={field.handleBlur}
+            onChange={field.handleChange}
+            value={field.state.value}
+          >
+            <Label>Username</Label>
+            <Input ref={usernameInput} />
+            <FieldError>{field.state.meta.errors[0]}</FieldError>
+          </TextField>
+        )}
+      </form.Field>
+      <Button type="submit" variant="primary">
+        Send invite
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Conform
+
+```tsx
+import { useForm } from "@conform-to/react/future";
+import { coerceFormValue } from "@conform-to/valibot/future";
+import { Button, FieldError, Form, Input, Label, TextField } from "@ui-kit.ai/components";
+import * as v from "valibot";
+
+const schema = coerceFormValue(
+  v.object({
+    email: v.string("Enter their email address"),
+    username: v.string("Enter their username"),
+  }),
+);
+
+export default function FormWithConform({
+  onSubmit,
+}: {
+  onSubmit?: (values: { email: string; username: string }) => void;
+}) {
+  const { fields, form } = useForm(schema, {
+    onSubmit: (event, { value }) => {
+      event.preventDefault();
+      onSubmit?.(value);
+    },
+    shouldRevalidate: "onInput",
+  });
+
+  return (
+    <Form {...form.props} className="w-full max-w-sm" validationBehavior="aria">
+      <TextField
+        isInvalid={!fields.email.valid}
+        isRequired
+        name={fields.email.name}
+        type="email"
+      >
+        <Label>Email address</Label>
+        <Input />
+        <FieldError>{fields.email.errors}</FieldError>
+      </TextField>
+      <TextField
+        isInvalid={!fields.username.valid}
+        isRequired
+        name={fields.username.name}
+      >
+        <Label>Username</Label>
+        <Input />
+        <FieldError>{fields.username.errors}</FieldError>
+      </TextField>
+      <Button type="submit" variant="primary">
+        Send invite
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Formisch
+
+```tsx
+import { Field, handleSubmit, useForm } from "@formisch/react";
+import { Button, FieldError, Form, Input, Label, TextField } from "@ui-kit.ai/components";
+import * as v from "valibot";
+
+const schema = v.object({
+  email: v.pipe(v.string(), v.nonEmpty("Enter their email address")),
+  username: v.pipe(v.string(), v.nonEmpty("Enter their username")),
+});
+
+export default function FormWithFormisch({
+  onSubmit,
+}: {
+  onSubmit?: (values: { email: string; username: string }) => void;
+}) {
+  const form = useForm({ initialInput: { email: "", username: "" }, schema });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={handleSubmit(form, (output) => onSubmit?.(output))}
+      validationBehavior="aria"
+    >
+      <Field of={form} path={["email"]}>
+        {(field) => (
+          <TextField
+            isInvalid={field.errors !== null}
+            isRequired
+            name={field.props.name}
+            onBlur={field.props.onBlur}
+            onChange={field.onChange}
+            type="email"
+            value={field.input}
+          >
+            <Label>Email address</Label>
+            <Input ref={field.props.ref} />
+            <FieldError>{field.errors?.[0]}</FieldError>
+          </TextField>
+        )}
+      </Field>
+      <Field of={form} path={["username"]}>
+        {(field) => (
+          <TextField
+            isInvalid={field.errors !== null}
+            isRequired
+            name={field.props.name}
+            onBlur={field.props.onBlur}
+            onChange={field.onChange}
+            value={field.input}
+          >
+            <Label>Username</Label>
+            <Input ref={field.props.ref} />
+            <FieldError>{field.errors?.[0]}</FieldError>
+          </TextField>
+        )}
+      </Field>
+      <Button type="submit" variant="primary">
+        Send invite
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Formik
+
+```tsx
+import { Button, FieldError, Form, Input, Label, TextField } from "@ui-kit.ai/components";
+import { useFormik } from "formik";
+import { useRef } from "react";
+
+export default function FormWithFormik({
+  onSubmit,
+}: {
+  onSubmit?: (values: { email: string; username: string }) => void;
+}) {
+  const emailInput = useRef<HTMLInputElement>(null);
+  const usernameInput = useRef<HTMLInputElement>(null);
+  const formik = useFormik({
+    initialValues: { email: "", username: "" },
+    onSubmit: (values) => onSubmit?.(values),
+    validate,
+  });
+  const email = formik.getFieldMeta("email");
+  const username = formik.getFieldMeta("username");
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={(event) => {
+        formik.handleSubmit(event);
+        const errors = validate(formik.values);
+        if (errors.email !== undefined) emailInput.current?.focus();
+        else if (errors.username !== undefined) usernameInput.current?.focus();
+      }}
+      validationBehavior="aria"
+    >
+      <TextField
+        isInvalid={email.touched && email.error !== undefined}
+        isRequired
+        name="email"
+        onChange={(value) => void formik.setFieldValue("email", value)}
+        type="email"
+        value={formik.values.email}
+      >
+        <Label>Email address</Label>
+        <Input ref={emailInput} />
+        <FieldError>{email.error}</FieldError>
+      </TextField>
+      <TextField
+        isInvalid={username.touched && username.error !== undefined}
+        isRequired
+        name="username"
+        onChange={(value) => void formik.setFieldValue("username", value)}
+        value={formik.values.username}
+      >
+        <Label>Username</Label>
+        <Input ref={usernameInput} />
+        <FieldError>{username.error}</FieldError>
+      </TextField>
+      <Button type="submit" variant="primary">
+        Send invite
+      </Button>
+    </Form>
+  );
+}
+
+function validate(values: { email: string; username: string }): {
+  email?: string;
+  username?: string;
+} {
+  return {
+    ...(values.email ? {} : { email: "Enter their email address" }),
+    ...(values.username ? {} : { username: "Enter their username" }),
+  };
 }
 ```
 

@@ -1,5 +1,5 @@
 import { createRef } from 'react'
-import { expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 
@@ -8,7 +8,11 @@ import { CheckboxGroup } from '../checkbox-group/checkbox-group'
 import { Description } from '../description/description'
 import { FieldError } from '../field-error/field-error'
 import { CheckboxButton, CheckboxField } from './checkbox-field'
+import CheckboxFieldWithConform from './examples/with-conform'
+import CheckboxFieldWithFormik from './examples/with-formik'
+import CheckboxFieldWithFormisch from './examples/with-formisch'
 import CheckboxFieldWithReactHookForm from './examples/with-react-hook-form'
+import CheckboxFieldWithTanStackForm from './examples/with-tanstack-form'
 
 test('turns on and off when its label is clicked', async () => {
     const onChange = vi.fn()
@@ -197,25 +201,109 @@ test('adds its `value` to its group, and keeps its own description', async () =>
     expect(onChange).toHaveBeenCalledExactlyOnceWith(['newsletter', 'offers'])
 })
 
-test('with React Hook Form, focuses its checkbox and shows its error when a submit fails', async () => {
-    const screen = await render(<CheckboxFieldWithReactHookForm />)
+describe.each([
+    { Example: CheckboxFieldWithReactHookForm, library: 'React Hook Form' },
+    { Example: CheckboxFieldWithTanStackForm, library: 'TanStack Form' },
+    { Example: CheckboxFieldWithConform, library: 'Conform' },
+    { Example: CheckboxFieldWithFormisch, library: 'Formisch' },
+    { Example: CheckboxFieldWithFormik, library: 'Formik' },
+])('with $library', ({ Example }) => {
+    beforeEach(() => {
+        vi.spyOn(console, 'error')
+        vi.spyOn(console, 'warn')
+    })
 
-    await screen.getByRole('button', { name: 'Join' }).click()
+    afterEach(() => {
+        expect(console.error).not.toHaveBeenCalled()
+        expect(console.warn).not.toHaveBeenCalled()
+        vi.restoreAllMocks()
+    })
 
-    await expect.element(screen.getByText('Agree to the code of conduct to join')).toBeVisible()
-    await expect
-        .element(screen.getByRole('checkbox', { name: 'I agree to the code of conduct' }))
-        .toHaveFocus()
-})
+    test("marks it required, and shows no error before it's submitted", async () => {
+        const onSubmit = vi.fn()
+        const screen = await render(<Example onSubmit={onSubmit} />)
+        const control = screen.getByRole('checkbox', { name: 'I agree to the code of conduct' })
 
-test("with React Hook Form, clears its error once it's checked", async () => {
-    const screen = await render(<CheckboxFieldWithReactHookForm />)
-    await screen.getByRole('button', { name: 'Join' }).click()
-    await expect.element(screen.getByText('Agree to the code of conduct to join')).toBeVisible()
+        await screen.getByText('I agree to the code of conduct').click()
+        await screen.getByText('I agree to the code of conduct').click()
+        await userEvent.tab()
 
-    await screen.getByText('I agree to the code of conduct').click()
+        await expect
+            .element(screen.getByText('Agree to the code of conduct to join'))
+            .not.toBeInTheDocument()
+        await expect.element(control).toBeRequired()
+        await expect.element(control).not.toBeInvalid()
+    })
 
-    await expect
-        .element(screen.getByText('Agree to the code of conduct to join'))
-        .not.toBeInTheDocument()
+    test("shows its error, focuses it and doesn't submit when a submit fails", async () => {
+        const onSubmit = vi.fn()
+        const screen = await render(<Example onSubmit={onSubmit} />)
+        const control = screen.getByRole('checkbox', { name: 'I agree to the code of conduct' })
+
+        await screen.getByRole('button', { name: 'Join' }).click()
+
+        await expect.element(screen.getByText('Agree to the code of conduct to join')).toBeVisible()
+        await expect
+            .element(control)
+            .toHaveAccessibleDescription('Agree to the code of conduct to join')
+        await expect.element(control).toBeInvalid()
+        await expect.element(control).toHaveFocus()
+        expect(onSubmit).not.toHaveBeenCalled()
+    })
+
+    test('focuses it again when another submit fails', async () => {
+        const onSubmit = vi.fn()
+        const screen = await render(<Example onSubmit={onSubmit} />)
+        const control = screen.getByRole('checkbox', { name: 'I agree to the code of conduct' })
+        await screen.getByRole('button', { name: 'Join' }).click()
+        await expect.element(control).toHaveFocus()
+
+        await screen.getByRole('button', { name: 'Join' }).click()
+
+        await expect.element(control).toHaveFocus()
+    })
+
+    test("clears its error as soon as it's fixed, and shows it again once it's broken", async () => {
+        const onSubmit = vi.fn()
+        const screen = await render(<Example onSubmit={onSubmit} />)
+        const control = screen.getByRole('checkbox', { name: 'I agree to the code of conduct' })
+        await screen.getByRole('button', { name: 'Join' }).click()
+        await expect.element(screen.getByText('Agree to the code of conduct to join')).toBeVisible()
+
+        await screen.getByText('I agree to the code of conduct').click()
+
+        await expect
+            .element(screen.getByText('Agree to the code of conduct to join'))
+            .not.toBeInTheDocument()
+        await expect.element(control).not.toBeInvalid()
+
+        await screen.getByText('I agree to the code of conduct').click()
+
+        await expect.element(screen.getByText('Agree to the code of conduct to join')).toBeVisible()
+    })
+
+    test('submits its value', async () => {
+        const onSubmit = vi.fn()
+        const screen = await render(<Example onSubmit={onSubmit} />)
+
+        await screen.getByText('I agree to the code of conduct').click()
+        await screen.getByRole('button', { name: 'Join' }).click()
+
+        await expect.poll(() => onSubmit).toHaveBeenCalledExactlyOnceWith({ agreed: true })
+        await expect
+            .element(screen.getByText('Agree to the code of conduct to join'))
+            .not.toBeInTheDocument()
+    })
+
+    test("submits its value once it's fixed after a failed submit", async () => {
+        const onSubmit = vi.fn()
+        const screen = await render(<Example onSubmit={onSubmit} />)
+        await screen.getByRole('button', { name: 'Join' }).click()
+        await expect.element(screen.getByText('Agree to the code of conduct to join')).toBeVisible()
+
+        await screen.getByText('I agree to the code of conduct').click()
+        await screen.getByRole('button', { name: 'Join' }).click()
+
+        await expect.poll(() => onSubmit).toHaveBeenCalledExactlyOnceWith({ agreed: true })
+    })
 })

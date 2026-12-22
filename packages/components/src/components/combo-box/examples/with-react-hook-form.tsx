@@ -3,13 +3,18 @@
 import { Button, ComboBox, ComboBoxInput, FieldError, Form, Label } from '@ui-kit.ai/components'
 import { Controller, useForm } from 'react-hook-form'
 
-export default function ComboBoxWithReactHookForm() {
-    const { control, handleSubmit } = useForm({ defaultValues: { license: null } })
+export default function ComboBoxWithReactHookForm({
+    onSubmit,
+}: {
+    onSubmit?: (values: { license: null | string }) => void
+}) {
+    const { control, handleSubmit } = useForm({ defaultValues: { license: null as null | string } })
 
     return (
         <Form
             className='w-full max-w-sm'
-            onSubmit={handleSubmit(() => {})}
+            onSubmit={handleSubmit((values) => onSubmit?.(values))}
+            validationBehavior='aria'
         >
             <Controller
                 control={control}
@@ -17,6 +22,7 @@ export default function ComboBoxWithReactHookForm() {
                 render={({ field: { name, onBlur, onChange, ref, value }, fieldState }) => (
                     <ComboBox
                         isInvalid={fieldState.invalid}
+                        isRequired
                         items={[
                             { id: 'mit', textValue: 'MIT' },
                             { id: 'apache-2.0', textValue: 'Apache 2.0' },
@@ -25,7 +31,6 @@ export default function ComboBoxWithReactHookForm() {
                         name={name}
                         onBlur={onBlur}
                         onChange={onChange}
-                        validationBehavior='aria'
                         value={value}
                     >
                         <Label>License</Label>

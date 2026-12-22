@@ -3,13 +3,18 @@
 import { Button, FieldError, Form, Label, Select, SelectButton } from '@ui-kit.ai/components'
 import { Controller, useForm } from 'react-hook-form'
 
-export default function SelectWithReactHookForm() {
-    const { control, handleSubmit } = useForm({ defaultValues: { license: null } })
+export default function SelectWithReactHookForm({
+    onSubmit,
+}: {
+    onSubmit?: (values: { license: null | string }) => void
+}) {
+    const { control, handleSubmit } = useForm({ defaultValues: { license: null as null | string } })
 
     return (
         <Form
             className='w-full max-w-sm'
-            onSubmit={handleSubmit(() => {})}
+            onSubmit={handleSubmit((values) => onSubmit?.(values))}
+            validationBehavior='aria'
         >
             <Controller
                 control={control}
@@ -17,6 +22,7 @@ export default function SelectWithReactHookForm() {
                 render={({ field: { name, onBlur, onChange, ref, value }, fieldState }) => (
                     <Select
                         isInvalid={fieldState.invalid}
+                        isRequired
                         items={[
                             { id: 'mit', textValue: 'MIT' },
                             { id: 'apache-2.0', textValue: 'Apache 2.0' },
@@ -25,7 +31,6 @@ export default function SelectWithReactHookForm() {
                         name={name}
                         onBlur={onBlur}
                         onChange={onChange}
-                        validationBehavior='aria'
                         value={value}
                     >
                         <Label>License</Label>

@@ -219,13 +219,21 @@ import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, Comb
 import { Button, ComboBox, ComboBoxInput, FieldError, Form, Label } from "@ui-kit.ai/components";
 import { Controller, useForm } from "react-hook-form";
 
-export default function ComboBoxWithReactHookForm() {
+export default function ComboBoxWithReactHookForm({
+  onSubmit,
+}: {
+  onSubmit?: (values: { license: null | string }) => void;
+}) {
   const { control, handleSubmit } = useForm({
-    defaultValues: { license: null },
+    defaultValues: { license: null as null | string },
   });
 
   return (
-    <Form className="w-full max-w-sm" onSubmit={handleSubmit(() => {})}>
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={handleSubmit((values) => onSubmit?.(values))}
+      validationBehavior="aria"
+    >
       <Controller
         control={control}
         name="license"
@@ -235,6 +243,7 @@ export default function ComboBoxWithReactHookForm() {
         }) => (
           <ComboBox
             isInvalid={fieldState.invalid}
+            isRequired
             items={[
               { id: "mit", textValue: "MIT" },
               { id: "apache-2.0", textValue: "Apache 2.0" },
@@ -243,7 +252,6 @@ export default function ComboBoxWithReactHookForm() {
             name={name}
             onBlur={onBlur}
             onChange={onChange}
-            validationBehavior="aria"
             value={value}
           >
             <Label>License</Label>
@@ -258,6 +266,238 @@ export default function ComboBoxWithReactHookForm() {
       </Button>
     </Form>
   );
+}
+```
+
+### With TanStack Form
+
+```tsx
+import { revalidateLogic, useForm } from "@tanstack/react-form";
+import { Button, ComboBox, ComboBoxInput, FieldError, Form, Label } from "@ui-kit.ai/components";
+import { useRef } from "react";
+
+export default function ComboBoxWithTanStackForm({
+  onSubmit,
+}: {
+  onSubmit?: (values: { license: null | string }) => void;
+}) {
+  const control = useRef<HTMLInputElement>(null);
+  const form = useForm({
+    defaultValues: { license: null as null | string },
+    onSubmit: ({ value }) => onSubmit?.(value),
+    onSubmitInvalid: () => control.current?.focus(),
+    validationLogic: revalidateLogic(),
+  });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void form.handleSubmit();
+      }}
+      validationBehavior="aria"
+    >
+      <form.Field
+        name="license"
+        validators={{
+          onDynamic: ({ value }) =>
+            value !== null ? undefined : "Choose a license",
+        }}
+      >
+        {(field) => (
+          <ComboBox
+            isInvalid={!field.state.meta.isValid}
+            isRequired
+            items={[
+              { id: "mit", textValue: "MIT" },
+              { id: "apache-2.0", textValue: "Apache 2.0" },
+              { id: "isc", textValue: "ISC" },
+            ]}
+            name={field.name}
+            onBlur={field.handleBlur}
+            onChange={(key) => field.handleChange(key?.toString() ?? null)}
+            value={field.state.value}
+          >
+            <Label>License</Label>
+            <ComboBoxInput ref={control} />
+            <FieldError>{field.state.meta.errors[0]}</FieldError>
+          </ComboBox>
+        )}
+      </form.Field>
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Conform
+
+```tsx
+import { BaseControl, useControl, useForm } from "@conform-to/react/future";
+import { coerceFormValue } from "@conform-to/valibot/future";
+import { Button, ComboBox, ComboBoxInput, FieldError, Form, Label } from "@ui-kit.ai/components";
+import { useRef } from "react";
+import * as v from "valibot";
+
+const schema = coerceFormValue(
+  v.object({ license: v.string("Choose a license") }),
+);
+
+export default function ComboBoxWithConform({
+  onSubmit,
+}: {
+  onSubmit?: (values: { license: string }) => void;
+}) {
+  const { fields, form } = useForm(schema, {
+    onSubmit: (event, { value }) => {
+      event.preventDefault();
+      onSubmit?.(value);
+    },
+    shouldRevalidate: "onInput",
+  });
+  const control = useRef<HTMLInputElement>(null);
+  const { blur, change, register, value } = useControl({
+    onFocus: () => control.current?.focus(),
+  });
+
+  return (
+    <Form {...form.props} className="w-full max-w-sm" validationBehavior="aria">
+      <BaseControl defaultValue="" name={fields.license.name} ref={register} />
+      <ComboBox
+        isInvalid={!fields.license.valid}
+        isRequired
+        items={[
+          { id: "mit", textValue: "MIT" },
+          { id: "apache-2.0", textValue: "Apache 2.0" },
+          { id: "isc", textValue: "ISC" },
+        ]}
+        onBlur={blur}
+        onChange={(key) => change(key?.toString() ?? null)}
+        value={value ?? null}
+      >
+        <Label>License</Label>
+        <ComboBoxInput ref={control} />
+        <FieldError>{fields.license.errors}</FieldError>
+      </ComboBox>
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Formisch
+
+```tsx
+import { Field, handleSubmit, useForm } from "@formisch/react";
+import { Button, ComboBox, ComboBoxInput, FieldError, Form, Label } from "@ui-kit.ai/components";
+import * as v from "valibot";
+
+const schema = v.object({
+  license: v.pipe(v.string(), v.nonEmpty("Choose a license")),
+});
+
+export default function ComboBoxWithFormisch({
+  onSubmit,
+}: {
+  onSubmit?: (values: { license: string }) => void;
+}) {
+  const form = useForm({ initialInput: { license: "" }, schema });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={handleSubmit(form, (output) => onSubmit?.(output))}
+      validationBehavior="aria"
+    >
+      <Field of={form} path={["license"]}>
+        {(field) => (
+          <ComboBox
+            isInvalid={field.errors !== null}
+            isRequired
+            items={[
+              { id: "mit", textValue: "MIT" },
+              { id: "apache-2.0", textValue: "Apache 2.0" },
+              { id: "isc", textValue: "ISC" },
+            ]}
+            name={field.props.name}
+            onBlur={field.props.onBlur}
+            onChange={(key) => field.onChange(key?.toString() ?? "")}
+            value={field.input}
+          >
+            <Label>License</Label>
+            <ComboBoxInput ref={field.props.ref} />
+            <FieldError>{field.errors?.[0]}</FieldError>
+          </ComboBox>
+        )}
+      </Field>
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Formik
+
+```tsx
+import { Button, ComboBox, ComboBoxInput, FieldError, Form, Label } from "@ui-kit.ai/components";
+import { useFormik } from "formik";
+import { useRef } from "react";
+
+export default function ComboBoxWithFormik({
+  onSubmit,
+}: {
+  onSubmit?: (values: { license: null | string }) => void;
+}) {
+  const control = useRef<HTMLInputElement>(null);
+  const formik = useFormik({
+    initialValues: { license: null as null | string },
+    onSubmit: (values) => onSubmit?.(values),
+    validate,
+  });
+  const { error, touched } = formik.getFieldMeta("license");
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={(event) => {
+        formik.handleSubmit(event);
+        if (validate(formik.values).license !== undefined)
+          control.current?.focus();
+      }}
+      validationBehavior="aria"
+    >
+      <ComboBox
+        isInvalid={touched && error !== undefined}
+        isRequired
+        items={[
+          { id: "mit", textValue: "MIT" },
+          { id: "apache-2.0", textValue: "Apache 2.0" },
+          { id: "isc", textValue: "ISC" },
+        ]}
+        name="license"
+        onChange={(value) => void formik.setFieldValue("license", value)}
+        value={formik.values.license}
+      >
+        <Label>License</Label>
+        <ComboBoxInput ref={control} />
+        <FieldError>{error}</FieldError>
+      </ComboBox>
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+
+function validate(values: { license: null | string }): { license?: string } {
+  return values.license !== null ? {} : { license: "Choose a license" };
 }
 ```
 

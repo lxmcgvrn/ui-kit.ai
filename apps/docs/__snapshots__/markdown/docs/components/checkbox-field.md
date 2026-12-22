@@ -52,13 +52,21 @@ import { CheckboxButton, CheckboxField } from "@ui-kit.ai/components";
 import { Button, CheckboxButton, CheckboxField, FieldError, Form } from "@ui-kit.ai/components";
 import { Controller, useForm } from "react-hook-form";
 
-export default function CheckboxFieldWithReactHookForm() {
+export default function CheckboxFieldWithReactHookForm({
+  onSubmit,
+}: {
+  onSubmit?: (values: { agreed: boolean }) => void;
+}) {
   const { control, handleSubmit } = useForm({
     defaultValues: { agreed: false },
   });
 
   return (
-    <Form className="w-full max-w-sm" onSubmit={handleSubmit(() => {})}>
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={handleSubmit((values) => onSubmit?.(values))}
+      validationBehavior="aria"
+    >
       <Controller
         control={control}
         name="agreed"
@@ -69,11 +77,11 @@ export default function CheckboxFieldWithReactHookForm() {
           <CheckboxField
             inputRef={ref}
             isInvalid={fieldState.invalid}
+            isRequired
             isSelected={value}
             name={name}
             onBlur={onBlur}
             onChange={onChange}
-            validationBehavior="aria"
           >
             <CheckboxButton>I agree to the code of conduct</CheckboxButton>
             <FieldError>{fieldState.error?.message}</FieldError>
@@ -86,6 +94,234 @@ export default function CheckboxFieldWithReactHookForm() {
       </Button>
     </Form>
   );
+}
+```
+
+### With TanStack Form
+
+```tsx
+import { revalidateLogic, useForm } from "@tanstack/react-form";
+import { Button, CheckboxButton, CheckboxField, FieldError, Form } from "@ui-kit.ai/components";
+import { useRef } from "react";
+
+export default function CheckboxFieldWithTanStackForm({
+  onSubmit,
+}: {
+  onSubmit?: (values: { agreed: boolean }) => void;
+}) {
+  const control = useRef<HTMLInputElement>(null);
+  const form = useForm({
+    defaultValues: { agreed: false },
+    onSubmit: ({ value }) => onSubmit?.(value),
+    onSubmitInvalid: () => control.current?.focus(),
+    validationLogic: revalidateLogic(),
+  });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void form.handleSubmit();
+      }}
+      validationBehavior="aria"
+    >
+      <form.Field
+        name="agreed"
+        validators={{
+          onDynamic: ({ value }) =>
+            value ? undefined : "Agree to the code of conduct to join",
+        }}
+      >
+        {(field) => (
+          <CheckboxField
+            inputRef={control}
+            isInvalid={!field.state.meta.isValid}
+            isRequired
+            isSelected={field.state.value}
+            name={field.name}
+            onBlur={field.handleBlur}
+            onChange={field.handleChange}
+          >
+            <CheckboxButton>I agree to the code of conduct</CheckboxButton>
+            <FieldError>{field.state.meta.errors[0]}</FieldError>
+          </CheckboxField>
+        )}
+      </form.Field>
+      <Button type="submit" variant="primary">
+        Join
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Conform
+
+```tsx
+import { BaseControl, useControl, useForm } from "@conform-to/react/future";
+import { coerceFormValue } from "@conform-to/valibot/future";
+import { Button, CheckboxButton, CheckboxField, FieldError, Form } from "@ui-kit.ai/components";
+import { useRef } from "react";
+import * as v from "valibot";
+
+const schema = coerceFormValue(
+  v.object({
+    agreed: v.pipe(
+      v.optional(v.boolean(), false),
+      v.value(true, "Agree to the code of conduct to join"),
+    ),
+  }),
+);
+
+export default function CheckboxFieldWithConform({
+  onSubmit,
+}: {
+  onSubmit?: (values: { agreed: boolean }) => void;
+}) {
+  const { fields, form } = useForm(schema, {
+    onSubmit: (event, { value }) => {
+      event.preventDefault();
+      onSubmit?.(value);
+    },
+    shouldRevalidate: "onInput",
+  });
+  const control = useRef<HTMLInputElement>(null);
+  const { blur, change, checked, register } = useControl({
+    defaultChecked: false,
+    onFocus: () => control.current?.focus(),
+  });
+
+  return (
+    <Form {...form.props} className="w-full max-w-sm" validationBehavior="aria">
+      <BaseControl
+        defaultChecked={false}
+        name={fields.agreed.name}
+        ref={register}
+        type="checkbox"
+      />
+      <CheckboxField
+        inputRef={control}
+        isInvalid={!fields.agreed.valid}
+        isRequired
+        isSelected={checked ?? false}
+        onBlur={blur}
+        onChange={change}
+      >
+        <CheckboxButton>I agree to the code of conduct</CheckboxButton>
+        <FieldError>{fields.agreed.errors}</FieldError>
+      </CheckboxField>
+      <Button type="submit" variant="primary">
+        Join
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Formisch
+
+```tsx
+import { Field, handleSubmit, useForm } from "@formisch/react";
+import { Button, CheckboxButton, CheckboxField, FieldError, Form } from "@ui-kit.ai/components";
+import * as v from "valibot";
+
+const schema = v.object({
+  agreed: v.pipe(
+    v.boolean(),
+    v.value(true, "Agree to the code of conduct to join"),
+  ),
+});
+
+export default function CheckboxFieldWithFormisch({
+  onSubmit,
+}: {
+  onSubmit?: (values: { agreed: boolean }) => void;
+}) {
+  const form = useForm({ initialInput: { agreed: false }, schema });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={handleSubmit(form, (output) => onSubmit?.(output))}
+      validationBehavior="aria"
+    >
+      <Field of={form} path={["agreed"]}>
+        {(field) => (
+          <CheckboxField
+            inputRef={field.props.ref}
+            isInvalid={field.errors !== null}
+            isRequired
+            isSelected={field.input}
+            name={field.props.name}
+            onBlur={field.props.onBlur}
+            onChange={field.onChange}
+          >
+            <CheckboxButton>I agree to the code of conduct</CheckboxButton>
+            <FieldError>{field.errors?.[0]}</FieldError>
+          </CheckboxField>
+        )}
+      </Field>
+      <Button type="submit" variant="primary">
+        Join
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Formik
+
+```tsx
+import { Button, CheckboxButton, CheckboxField, FieldError, Form } from "@ui-kit.ai/components";
+import { useFormik } from "formik";
+import { useRef } from "react";
+
+export default function CheckboxFieldWithFormik({
+  onSubmit,
+}: {
+  onSubmit?: (values: { agreed: boolean }) => void;
+}) {
+  const control = useRef<HTMLInputElement>(null);
+  const formik = useFormik({
+    initialValues: { agreed: false },
+    onSubmit: (values) => onSubmit?.(values),
+    validate,
+  });
+  const { error, touched } = formik.getFieldMeta("agreed");
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={(event) => {
+        formik.handleSubmit(event);
+        if (validate(formik.values).agreed !== undefined)
+          control.current?.focus();
+      }}
+      validationBehavior="aria"
+    >
+      <CheckboxField
+        inputRef={control}
+        isInvalid={touched && error !== undefined}
+        isRequired
+        isSelected={formik.values.agreed}
+        name="agreed"
+        onChange={(value) => void formik.setFieldValue("agreed", value)}
+      >
+        <CheckboxButton>I agree to the code of conduct</CheckboxButton>
+        <FieldError>{error}</FieldError>
+      </CheckboxField>
+      <Button type="submit" variant="primary">
+        Join
+      </Button>
+    </Form>
+  );
+}
+
+function validate(values: { agreed: boolean }): { agreed?: string } {
+  return values.agreed
+    ? {}
+    : { agreed: "Agree to the code of conduct to join" };
 }
 ```
 

@@ -79,11 +79,19 @@ import { Description, FieldGroup, Input, Label, TextField, TextFieldClearButton,
 import { Button, FieldError, Form, Input, Label, TextField } from "@ui-kit.ai/components";
 import { Controller, useForm } from "react-hook-form";
 
-export default function TextFieldWithReactHookForm() {
+export default function TextFieldWithReactHookForm({
+  onSubmit,
+}: {
+  onSubmit?: (values: { name: string }) => void;
+}) {
   const { control, handleSubmit } = useForm({ defaultValues: { name: "" } });
 
   return (
-    <Form className="w-full max-w-sm" onSubmit={handleSubmit(() => {})}>
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={handleSubmit((values) => onSubmit?.(values))}
+      validationBehavior="aria"
+    >
       <Controller
         control={control}
         name="name"
@@ -93,10 +101,10 @@ export default function TextFieldWithReactHookForm() {
         }) => (
           <TextField
             isInvalid={fieldState.invalid}
+            isRequired
             name={name}
             onBlur={onBlur}
             onChange={onChange}
-            validationBehavior="aria"
             value={value}
           >
             <Label>Package name</Label>
@@ -111,6 +119,210 @@ export default function TextFieldWithReactHookForm() {
       </Button>
     </Form>
   );
+}
+```
+
+### With TanStack Form
+
+```tsx
+import { revalidateLogic, useForm } from "@tanstack/react-form";
+import { Button, FieldError, Form, Input, Label, TextField } from "@ui-kit.ai/components";
+import { useRef } from "react";
+
+export default function TextFieldWithTanStackForm({
+  onSubmit,
+}: {
+  onSubmit?: (values: { name: string }) => void;
+}) {
+  const control = useRef<HTMLInputElement>(null);
+  const form = useForm({
+    defaultValues: { name: "" },
+    onSubmit: ({ value }) => onSubmit?.(value),
+    onSubmitInvalid: () => control.current?.focus(),
+    validationLogic: revalidateLogic(),
+  });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void form.handleSubmit();
+      }}
+      validationBehavior="aria"
+    >
+      <form.Field
+        name="name"
+        validators={{
+          onDynamic: ({ value }) =>
+            value ? undefined : "Enter a package name",
+        }}
+      >
+        {(field) => (
+          <TextField
+            isInvalid={!field.state.meta.isValid}
+            isRequired
+            name={field.name}
+            onBlur={field.handleBlur}
+            onChange={field.handleChange}
+            value={field.state.value}
+          >
+            <Label>Package name</Label>
+            <Input ref={control} />
+            <FieldError>{field.state.meta.errors[0]}</FieldError>
+          </TextField>
+        )}
+      </form.Field>
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Conform
+
+```tsx
+import { useForm } from "@conform-to/react/future";
+import { coerceFormValue } from "@conform-to/valibot/future";
+import { Button, FieldError, Form, Input, Label, TextField } from "@ui-kit.ai/components";
+import * as v from "valibot";
+
+const schema = coerceFormValue(
+  v.object({ name: v.string("Enter a package name") }),
+);
+
+export default function TextFieldWithConform({
+  onSubmit,
+}: {
+  onSubmit?: (values: { name: string }) => void;
+}) {
+  const { fields, form } = useForm(schema, {
+    onSubmit: (event, { value }) => {
+      event.preventDefault();
+      onSubmit?.(value);
+    },
+    shouldRevalidate: "onInput",
+  });
+
+  return (
+    <Form {...form.props} className="w-full max-w-sm" validationBehavior="aria">
+      <TextField
+        isInvalid={!fields.name.valid}
+        isRequired
+        name={fields.name.name}
+      >
+        <Label>Package name</Label>
+        <Input />
+        <FieldError>{fields.name.errors}</FieldError>
+      </TextField>
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Formisch
+
+```tsx
+import { Field, handleSubmit, useForm } from "@formisch/react";
+import { Button, FieldError, Form, Input, Label, TextField } from "@ui-kit.ai/components";
+import * as v from "valibot";
+
+const schema = v.object({
+  name: v.pipe(v.string(), v.nonEmpty("Enter a package name")),
+});
+
+export default function TextFieldWithFormisch({
+  onSubmit,
+}: {
+  onSubmit?: (values: { name: string }) => void;
+}) {
+  const form = useForm({ initialInput: { name: "" }, schema });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={handleSubmit(form, (output) => onSubmit?.(output))}
+      validationBehavior="aria"
+    >
+      <Field of={form} path={["name"]}>
+        {(field) => (
+          <TextField
+            isInvalid={field.errors !== null}
+            isRequired
+            name={field.props.name}
+            onBlur={field.props.onBlur}
+            onChange={field.onChange}
+            value={field.input}
+          >
+            <Label>Package name</Label>
+            <Input ref={field.props.ref} />
+            <FieldError>{field.errors?.[0]}</FieldError>
+          </TextField>
+        )}
+      </Field>
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Formik
+
+```tsx
+import { Button, FieldError, Form, Input, Label, TextField } from "@ui-kit.ai/components";
+import { useFormik } from "formik";
+import { useRef } from "react";
+
+export default function TextFieldWithFormik({
+  onSubmit,
+}: {
+  onSubmit?: (values: { name: string }) => void;
+}) {
+  const control = useRef<HTMLInputElement>(null);
+  const formik = useFormik({
+    initialValues: { name: "" },
+    onSubmit: (values) => onSubmit?.(values),
+    validate,
+  });
+  const { error, touched } = formik.getFieldMeta("name");
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={(event) => {
+        formik.handleSubmit(event);
+        if (validate(formik.values).name !== undefined)
+          control.current?.focus();
+      }}
+      validationBehavior="aria"
+    >
+      <TextField
+        isInvalid={touched && error !== undefined}
+        isRequired
+        name="name"
+        onChange={(value) => void formik.setFieldValue("name", value)}
+        value={formik.values.name}
+      >
+        <Label>Package name</Label>
+        <Input ref={control} />
+        <FieldError>{error}</FieldError>
+      </TextField>
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+
+function validate(values: { name: string }): { name?: string } {
+  return values.name ? {} : { name: "Enter a package name" };
 }
 ```
 

@@ -1,6 +1,10 @@
 import FormDefault from '@ui-kit.ai/components/form/examples/default'
 import FormServerErrors from '@ui-kit.ai/components/form/examples/server-errors'
 import FormWithReactHookForm from '@ui-kit.ai/components/form/examples/with-react-hook-form'
+import FormWithTanStackForm from '@ui-kit.ai/components/form/examples/with-tanstack-form'
+import FormWithConform from '@ui-kit.ai/components/form/examples/with-conform'
+import FormWithFormisch from '@ui-kit.ai/components/form/examples/with-formisch'
+import FormWithFormik from '@ui-kit.ai/components/form/examples/with-formik'
 
 import { getComponentMetadata } from '../../../../lib/pages'
 
@@ -15,15 +19,25 @@ export const generateMetadata = () => getComponentMetadata('form')
 ## Usage guidelines
 
 A `Form` checks its fields with React Aria's own validation, such as `isRequired` and `validate`, and needs nothing
-else. Reach for a form library such as React Hook Form only for state that the fields can't hold, such as one field
-that depends on another. Each field's page shows how to connect it.
+else. Use a form library for state that the fields can't hold, such as one field that depends on another. The library
+then owns each field's value and error, and the field shows them with `isInvalid` and a `FieldError`. Each field's page
+shows how to connect it to each library, and every example behaves the same: no errors until the first submit, focus on
+the first invalid field when a submit fails, and each error cleared as soon as its field is fixed.
+
+The libraries reach that focus in different ways:
+
+- React Hook Form and Formisch focus the element that has their `ref`.
+- Conform focuses an input by its `name`, and a custom control through `useControl`.
+- TanStack Form and Formik don't move focus, so their examples focus the control themselves.
 
 ### Dos and don'ts
 
 <Guidelines>
     <Do>Give each field a `name`, so its value is submitted and server errors can find it.</Do>
-    <Do>With React Hook Form, give the `ref` to the control, such as the `Input`, not to the field.</Do>
-    <Dont>Mix React Aria's validation with React Hook Form's in one field.</Dont>
+    <Do>Set `validationBehavior='aria'` on a `Form` whose fields a form library checks.</Do>
+    <Do>Mark a required field `isRequired`, so assistive technology announces it.</Do>
+    <Dont>Check one field with both React Aria's validation and a form library's.</Dont>
+    <Dont>Give a form library's `ref` to the field: it's a `div`, which can't take focus.</Dont>
 </Guidelines>
 
 ## Examples
@@ -38,6 +52,30 @@ that depends on another. Each field's page shows how to connect it.
 
 <ComponentPreview name='form/with-react-hook-form'>
     <FormWithReactHookForm />
+</ComponentPreview>
+
+### With TanStack Form
+
+<ComponentPreview name='form/with-tanstack-form'>
+    <FormWithTanStackForm />
+</ComponentPreview>
+
+### With Conform
+
+<ComponentPreview name='form/with-conform'>
+    <FormWithConform />
+</ComponentPreview>
+
+### With Formisch
+
+<ComponentPreview name='form/with-formisch'>
+    <FormWithFormisch />
+</ComponentPreview>
+
+### With Formik
+
+<ComponentPreview name='form/with-formik'>
+    <FormWithFormik />
 </ComponentPreview>
 
 ## Props

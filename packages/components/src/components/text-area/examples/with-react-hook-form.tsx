@@ -3,13 +3,18 @@
 import { Button, FieldError, Form, Label, TextArea, TextField } from '@ui-kit.ai/components'
 import { Controller, useForm } from 'react-hook-form'
 
-export default function TextAreaWithReactHookForm() {
+export default function TextAreaWithReactHookForm({
+    onSubmit,
+}: {
+    onSubmit?: (values: { notes: string }) => void
+}) {
     const { control, handleSubmit } = useForm({ defaultValues: { notes: '' } })
 
     return (
         <Form
             className='w-full max-w-sm'
-            onSubmit={handleSubmit(() => {})}
+            onSubmit={handleSubmit((values) => onSubmit?.(values))}
+            validationBehavior='aria'
         >
             <Controller
                 control={control}
@@ -17,10 +22,10 @@ export default function TextAreaWithReactHookForm() {
                 render={({ field: { name, onBlur, onChange, ref, value }, fieldState }) => (
                     <TextField
                         isInvalid={fieldState.invalid}
+                        isRequired
                         name={name}
                         onBlur={onBlur}
                         onChange={onChange}
-                        validationBehavior='aria'
                         value={value}
                     >
                         <Label>Release notes</Label>

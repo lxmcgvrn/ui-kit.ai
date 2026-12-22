@@ -1,10 +1,14 @@
-import { expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 
 import { Button } from '../button/button'
 import { Label } from '../label/label'
+import SelectWithConform from './examples/with-conform'
+import SelectWithFormik from './examples/with-formik'
+import SelectWithFormisch from './examples/with-formisch'
 import SelectWithReactHookForm from './examples/with-react-hook-form'
+import SelectWithTanStackForm from './examples/with-tanstack-form'
 import { Select, SelectButton } from './select'
 
 const items = [
@@ -97,22 +101,98 @@ test("shows the selected option's icon", async () => {
     await expect.element(screen.getByRole('button').getByTestId('apple-icon')).toBeInTheDocument()
 })
 
-test('with React Hook Form, focuses its button and shows its error when a submit fails', async () => {
-    const screen = await render(<SelectWithReactHookForm />)
+describe.each([
+    { Example: SelectWithReactHookForm, library: 'React Hook Form' },
+    { Example: SelectWithTanStackForm, library: 'TanStack Form' },
+    { Example: SelectWithConform, library: 'Conform' },
+    { Example: SelectWithFormisch, library: 'Formisch' },
+    { Example: SelectWithFormik, library: 'Formik' },
+])('with $library', ({ Example }) => {
+    beforeEach(() => {
+        vi.spyOn(console, 'error')
+        vi.spyOn(console, 'warn')
+    })
 
-    await screen.getByRole('button', { name: 'Publish' }).click()
+    afterEach(() => {
+        expect(console.error).not.toHaveBeenCalled()
+        expect(console.warn).not.toHaveBeenCalled()
+        vi.restoreAllMocks()
+    })
 
-    await expect.element(screen.getByText('Choose a license')).toBeVisible()
-    await expect.element(screen.getByRole('button', { name: /License/ })).toHaveFocus()
-})
+    test("shows no error before it's submitted", async () => {
+        const onSubmit = vi.fn()
+        const screen = await render(<Example onSubmit={onSubmit} />)
+        const control = screen.getByRole('button', { name: /License/ })
 
-test('with React Hook Form, clears its error once an option is chosen', async () => {
-    const screen = await render(<SelectWithReactHookForm />)
-    await screen.getByRole('button', { name: 'Publish' }).click()
-    await expect.element(screen.getByText('Choose a license')).toBeVisible()
+        await control.click()
+        await userEvent.keyboard('{Escape}')
+        await userEvent.tab()
 
-    await screen.getByRole('button', { name: /License/ }).click()
-    await screen.getByRole('option', { name: 'MIT' }).click()
+        await expect.element(screen.getByText('Choose a license')).not.toBeInTheDocument()
+    })
 
-    await expect.element(screen.getByText('Choose a license')).not.toBeInTheDocument()
+    test("shows its error, focuses it and doesn't submit when a submit fails", async () => {
+        const onSubmit = vi.fn()
+        const screen = await render(<Example onSubmit={onSubmit} />)
+        const control = screen.getByRole('button', { name: /License/ })
+
+        await screen.getByRole('button', { name: 'Publish' }).click()
+
+        await expect.element(screen.getByText('Choose a license')).toBeVisible()
+        await expect.element(control).toHaveAccessibleDescription('Choose a license')
+        await expect.element(control).toHaveFocus()
+        expect(onSubmit).not.toHaveBeenCalled()
+    })
+
+    test('focuses it again when another submit fails', async () => {
+        const onSubmit = vi.fn()
+        const screen = await render(<Example onSubmit={onSubmit} />)
+        const control = screen.getByRole('button', { name: /License/ })
+        await screen.getByRole('button', { name: 'Publish' }).click()
+        await expect.element(control).toHaveFocus()
+
+        await screen.getByRole('button', { name: 'Publish' }).click()
+
+        await expect.element(control).toHaveFocus()
+    })
+
+    test("clears its error as soon as it's fixed", async () => {
+        const onSubmit = vi.fn()
+        const screen = await render(<Example onSubmit={onSubmit} />)
+        const control = screen.getByRole('button', { name: /License/ })
+        await screen.getByRole('button', { name: 'Publish' }).click()
+        await expect.element(screen.getByText('Choose a license')).toBeVisible()
+
+        await control.click()
+        await screen.getByRole('option', { name: 'MIT' }).click()
+
+        await expect.element(screen.getByText('Choose a license')).not.toBeInTheDocument()
+    })
+
+    test('submits its value', async () => {
+        const onSubmit = vi.fn()
+        const screen = await render(<Example onSubmit={onSubmit} />)
+        const control = screen.getByRole('button', { name: /License/ })
+
+        await control.click()
+        await screen.getByRole('option', { name: 'MIT' }).click()
+        await screen.getByRole('button', { name: 'Publish' }).click()
+
+        await expect.poll(() => onSubmit).toHaveBeenCalledExactlyOnceWith({ license: 'mit' })
+        await expect.element(screen.getByText('Choose a license')).not.toBeInTheDocument()
+    })
+
+    test("submits its value once it's fixed after a failed submit", async () => {
+        const onSubmit = vi.fn()
+        const screen = await render(<Example onSubmit={onSubmit} />)
+        const control = screen.getByRole('button', { name: /License/ })
+        await screen.getByRole('button', { name: 'Publish' }).click()
+        await expect.element(screen.getByText('Choose a license')).toBeVisible()
+
+        await control.click()
+        await screen.getByRole('option', { name: 'MIT' }).click()
+        await screen.getByRole('button', { name: 'Publish' }).click()
+
+        await expect.poll(() => onSubmit).toHaveBeenCalledExactlyOnceWith({ license: 'mit' })
+    })
 })

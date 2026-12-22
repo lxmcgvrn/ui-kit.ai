@@ -1,4 +1,4 @@
-import { expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 
@@ -11,7 +11,11 @@ import {
     ComboBoxFieldGroup,
     ComboBoxInput,
 } from './combo-box'
+import ComboBoxWithConform from './examples/with-conform'
+import ComboBoxWithFormik from './examples/with-formik'
+import ComboBoxWithFormisch from './examples/with-formisch'
 import ComboBoxWithReactHookForm from './examples/with-react-hook-form'
+import ComboBoxWithTanStackForm from './examples/with-tanstack-form'
 
 const items = [
     { icon: <svg data-testid='apple-icon' />, id: 'apple', textValue: 'Apple' },
@@ -146,22 +150,107 @@ test.each([{ isDisabled: true }, { isReadOnly: true }])(
     }
 )
 
-test('with React Hook Form, focuses its input and shows its error when a submit fails', async () => {
-    const screen = await render(<ComboBoxWithReactHookForm />)
+describe.each([
+    { Example: ComboBoxWithReactHookForm, library: 'React Hook Form' },
+    { Example: ComboBoxWithTanStackForm, library: 'TanStack Form' },
+    { Example: ComboBoxWithConform, library: 'Conform' },
+    { Example: ComboBoxWithFormisch, library: 'Formisch' },
+    { Example: ComboBoxWithFormik, library: 'Formik' },
+])('with $library', ({ Example }) => {
+    beforeEach(() => {
+        vi.spyOn(console, 'error')
+        vi.spyOn(console, 'warn')
+    })
 
-    await screen.getByRole('button', { name: 'Publish' }).click()
+    afterEach(() => {
+        expect(console.error).not.toHaveBeenCalled()
+        expect(console.warn).not.toHaveBeenCalled()
+        vi.restoreAllMocks()
+    })
 
-    await expect.element(screen.getByText('Choose a license')).toBeVisible()
-    await expect.element(screen.getByRole('combobox', { name: 'License' })).toHaveFocus()
-})
+    test("marks it required, and shows no error before it's submitted", async () => {
+        const onSubmit = vi.fn()
+        const screen = await render(<Example onSubmit={onSubmit} />)
+        const control = screen.getByRole('combobox', { name: 'License' })
 
-test('with React Hook Form, clears its error once an option is chosen', async () => {
-    const screen = await render(<ComboBoxWithReactHookForm />)
-    await screen.getByRole('button', { name: 'Publish' }).click()
-    await expect.element(screen.getByText('Choose a license')).toBeVisible()
+        await control.fill('MI')
+        await screen.getByRole('option', { name: 'MIT' }).click()
+        await control.fill('')
+        await userEvent.tab()
 
-    await screen.getByRole('combobox', { name: 'License' }).fill('MI')
-    await screen.getByRole('option', { name: 'MIT' }).click()
+        await expect.element(screen.getByText('Choose a license')).not.toBeInTheDocument()
+        await expect.element(control).toBeRequired()
+        await expect.element(control).not.toBeInvalid()
+    })
 
-    await expect.element(screen.getByText('Choose a license')).not.toBeInTheDocument()
+    test("shows its error, focuses it and doesn't submit when a submit fails", async () => {
+        const onSubmit = vi.fn()
+        const screen = await render(<Example onSubmit={onSubmit} />)
+        const control = screen.getByRole('combobox', { name: 'License' })
+
+        await screen.getByRole('button', { name: 'Publish' }).click()
+
+        await expect.element(screen.getByText('Choose a license')).toBeVisible()
+        await expect.element(control).toHaveAccessibleDescription('Choose a license')
+        await expect.element(control).toBeInvalid()
+        await expect.element(control).toHaveFocus()
+        expect(onSubmit).not.toHaveBeenCalled()
+    })
+
+    test('focuses it again when another submit fails', async () => {
+        const onSubmit = vi.fn()
+        const screen = await render(<Example onSubmit={onSubmit} />)
+        const control = screen.getByRole('combobox', { name: 'License' })
+        await screen.getByRole('button', { name: 'Publish' }).click()
+        await expect.element(control).toHaveFocus()
+
+        await screen.getByRole('button', { name: 'Publish' }).click()
+
+        await expect.element(control).toHaveFocus()
+    })
+
+    test("clears its error as soon as it's fixed, and shows it again once it's broken", async () => {
+        const onSubmit = vi.fn()
+        const screen = await render(<Example onSubmit={onSubmit} />)
+        const control = screen.getByRole('combobox', { name: 'License' })
+        await screen.getByRole('button', { name: 'Publish' }).click()
+        await expect.element(screen.getByText('Choose a license')).toBeVisible()
+
+        await control.fill('MI')
+        await screen.getByRole('option', { name: 'MIT' }).click()
+
+        await expect.element(screen.getByText('Choose a license')).not.toBeInTheDocument()
+        await expect.element(control).not.toBeInvalid()
+
+        await control.fill('')
+
+        await expect.element(screen.getByText('Choose a license')).toBeVisible()
+    })
+
+    test('submits its value', async () => {
+        const onSubmit = vi.fn()
+        const screen = await render(<Example onSubmit={onSubmit} />)
+        const control = screen.getByRole('combobox', { name: 'License' })
+
+        await control.fill('MI')
+        await screen.getByRole('option', { name: 'MIT' }).click()
+        await screen.getByRole('button', { name: 'Publish' }).click()
+
+        await expect.poll(() => onSubmit).toHaveBeenCalledExactlyOnceWith({ license: 'mit' })
+        await expect.element(screen.getByText('Choose a license')).not.toBeInTheDocument()
+    })
+
+    test("submits its value once it's fixed after a failed submit", async () => {
+        const onSubmit = vi.fn()
+        const screen = await render(<Example onSubmit={onSubmit} />)
+        const control = screen.getByRole('combobox', { name: 'License' })
+        await screen.getByRole('button', { name: 'Publish' }).click()
+        await expect.element(screen.getByText('Choose a license')).toBeVisible()
+
+        await control.fill('MI')
+        await screen.getByRole('option', { name: 'MIT' }).click()
+        await screen.getByRole('button', { name: 'Publish' }).click()
+
+        await expect.poll(() => onSubmit).toHaveBeenCalledExactlyOnceWith({ license: 'mit' })
+    })
 })
