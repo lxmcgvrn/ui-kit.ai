@@ -11,7 +11,7 @@ export default function TextFieldWithFormisch({
 }: {
     onSubmit?: (values: { name: string }) => void
 }) {
-    const form = useForm({ initialInput: { name: '' }, schema })
+    const form = useForm({ schema })
 
     return (
         <Form
@@ -30,6 +30,7 @@ export default function TextFieldWithFormisch({
                         name={field.props.name}
                         onBlur={field.props.onBlur}
                         onChange={field.onChange}
+                        onFocus={field.props.onFocus}
                         value={field.input}
                     >
                         <Label>Package name</Label>

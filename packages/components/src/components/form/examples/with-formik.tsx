@@ -24,7 +24,7 @@ export default function FormWithFormik({
             className='w-full max-w-sm'
             onSubmit={(event) => {
                 formik.handleSubmit(event)
-                // Formik doesn't move focus, so check the values again and focus the first invalid control.
+                // Formik doesn't move focus, and sets its errors after this handler, so validate again.
                 const errors = validate(formik.values)
                 if (errors.email !== undefined) emailInput.current?.focus()
                 else if (errors.username !== undefined) usernameInput.current?.focus()
@@ -35,7 +35,7 @@ export default function FormWithFormik({
                 isInvalid={email.touched && email.error !== undefined}
                 isRequired
                 name='email'
-                onChange={(value) => void formik.setFieldValue('email', value)}
+                onChange={(value) => formik.setFieldValue('email', value)}
                 type='email'
                 value={formik.values.email}
             >
@@ -47,7 +47,7 @@ export default function FormWithFormik({
                 isInvalid={username.touched && username.error !== undefined}
                 isRequired
                 name='username'
-                onChange={(value) => void formik.setFieldValue('username', value)}
+                onChange={(value) => formik.setFieldValue('username', value)}
                 value={formik.values.username}
             >
                 <Label>Username</Label>
@@ -64,10 +64,7 @@ export default function FormWithFormik({
     )
 }
 
-function validate(values: { email: string; username: string }): {
-    email?: string
-    username?: string
-} {
+function validate(values: { email: string; username: string }) {
     return {
         ...(values.email ? {} : { email: 'Enter their email address' }),
         ...(values.username ? {} : { username: 'Enter their username' }),

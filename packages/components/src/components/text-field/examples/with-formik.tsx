@@ -22,7 +22,7 @@ export default function TextFieldWithFormik({
             className='w-full max-w-sm'
             onSubmit={(event) => {
                 formik.handleSubmit(event)
-                // Formik doesn't move focus, so check the values again and focus the control.
+                // Formik doesn't move focus, and sets its errors after this handler, so validate again.
                 if (validate(formik.values).name !== undefined) control.current?.focus()
             }}
             validationBehavior='aria'
@@ -31,7 +31,7 @@ export default function TextFieldWithFormik({
                 isInvalid={touched && error !== undefined}
                 isRequired
                 name='name'
-                onChange={(value) => void formik.setFieldValue('name', value)}
+                onChange={(value) => formik.setFieldValue('name', value)}
                 value={formik.values.name}
             >
                 <Label>Package name</Label>
@@ -48,6 +48,6 @@ export default function TextFieldWithFormik({
     )
 }
 
-function validate(values: { name: string }): { name?: string } {
+function validate(values: { name: string }) {
     return values.name ? {} : { name: 'Enter a package name' }
 }

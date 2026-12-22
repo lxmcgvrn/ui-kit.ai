@@ -196,6 +196,7 @@ export default function CheckboxFieldWithConform({
 
   return (
     <Form {...form.props} className="w-full max-w-sm" validationBehavior="aria">
+      {/* React Aria sets this field's value without an input event, so give Conform a base control to read. */}
       <BaseControl
         defaultChecked={false}
         name={fields.agreed.name}
@@ -258,6 +259,7 @@ export default function CheckboxFieldWithFormisch({
             name={field.props.name}
             onBlur={field.props.onBlur}
             onChange={field.onChange}
+            onFocus={field.props.onFocus}
           >
             <CheckboxButton>I agree to the code of conduct</CheckboxButton>
             <FieldError>{field.errors?.[0]}</FieldError>
@@ -297,7 +299,7 @@ export default function CheckboxFieldWithFormik({
       className="w-full max-w-sm"
       onSubmit={(event) => {
         formik.handleSubmit(event);
-        // Formik doesn't move focus, so check the values again and focus the control.
+        // Formik doesn't move focus, and sets its errors after this handler, so validate again.
         if (validate(formik.values).agreed !== undefined)
           control.current?.focus();
       }}
@@ -309,7 +311,7 @@ export default function CheckboxFieldWithFormik({
         isRequired
         isSelected={formik.values.agreed}
         name="agreed"
-        onChange={(value) => void formik.setFieldValue("agreed", value)}
+        onChange={(value) => formik.setFieldValue("agreed", value)}
       >
         <CheckboxButton>I agree to the code of conduct</CheckboxButton>
         <FieldError>{error}</FieldError>
@@ -321,7 +323,7 @@ export default function CheckboxFieldWithFormik({
   );
 }
 
-function validate(values: { agreed: boolean }): { agreed?: string } {
+function validate(values: { agreed: boolean }) {
   return values.agreed
     ? {}
     : { agreed: "Agree to the code of conduct to join" };

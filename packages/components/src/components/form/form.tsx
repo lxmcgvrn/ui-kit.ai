@@ -14,7 +14,7 @@ export interface FormProps extends RACFormProps {
 }
 
 /**
- * {@linkcode Form} stacks a set of fields, checks them when it's submitted, and focuses the first that's invalid.
+ * {@linkcode Form} stacks fields, checks them with React Aria's validation, and focuses the first invalid one.
  *
  * @see https://react-aria.adobe.com/Form
  */

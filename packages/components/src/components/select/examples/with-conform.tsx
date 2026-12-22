@@ -31,6 +31,7 @@ export default function SelectWithConform({
             className='w-full max-w-sm'
             validationBehavior='aria'
         >
+            {/* React Aria sets this field's value without an input event, so give Conform a base control to read. */}
             <BaseControl
                 defaultValue=''
                 name={fields.license.name}

@@ -30,7 +30,7 @@ export default function CheckboxGroupWithFormik({
             className='w-full max-w-sm'
             onSubmit={(event) => {
                 formik.handleSubmit(event)
-                // Formik doesn't move focus, so check the values again and focus the control.
+                // Formik doesn't move focus, and sets its errors after this handler, so validate again.
                 if (validate(formik.values).events !== undefined) control.current?.focus()
             }}
             validationBehavior='aria'
@@ -39,7 +39,7 @@ export default function CheckboxGroupWithFormik({
                 isInvalid={touched && error !== undefined}
                 isRequired
                 name='events'
-                onChange={(value) => void formik.setFieldValue('events', value)}
+                onChange={(value) => formik.setFieldValue('events', value)}
                 value={formik.values.events}
             >
                 <Label>Notify me about</Label>
@@ -64,6 +64,6 @@ export default function CheckboxGroupWithFormik({
     )
 }
 
-function validate(values: { events: string[] }): { events?: string } {
+function validate(values: { events: string[] }) {
     return values.events.length > 0 ? {} : { events: 'Choose at least one' }
 }

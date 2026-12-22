@@ -34,6 +34,7 @@ export default function CheckboxFieldWithFormisch({
                         name={field.props.name}
                         onBlur={field.props.onBlur}
                         onChange={field.onChange}
+                        onFocus={field.props.onFocus}
                     >
                         <CheckboxButton>I agree to the code of conduct</CheckboxButton>
                         <FieldError>{field.errors?.[0]}</FieldError>

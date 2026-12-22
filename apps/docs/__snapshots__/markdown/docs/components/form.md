@@ -1,6 +1,6 @@
 # Form
 
-`Form` stacks a set of fields, checks them when it's submitted, and focuses the first that's invalid.
+`Form` stacks fields, checks them with React Aria's validation, and focuses the first invalid one.
 
 -   [Source](https://github.com/lxmcgvrn/ui-kit.ai/blob/main/packages/components/src/components/form)
 -   [React Aria](https://react-aria.adobe.com/Form)
@@ -36,9 +36,9 @@ The libraries reach that focus in different ways:
 
 -   React Hook Form and Formisch focus the element that has their `ref`.
 -   Conform focuses an input by its `name`, and a custom control through `useControl`.
--   TanStack Form and Formik don't move focus, so their examples focus the control themselves.
+-   TanStack Form and Formik don't move focus, so their examples focus a ref to the control. TanStack Form's own focus guide looks for `aria-invalid`, which a `Select`'s button doesn't have.
 
-Each library documents more than these examples show: React Hook Form's [`Controller`](https://react-hook-form.com/docs/usecontroller/controller), TanStack Form's [UI libraries](https://tanstack.com/form/latest/docs/framework/react/guides/ui-libraries) guide, Conform's [UI libraries](https://conform.guide/integration/ui-libraries) guide, Formisch's [controlled fields](https://formisch.dev/react/guides/controlled-fields/) and Formik's [`useFormik`](https://formik.org/docs/api/useFormik).
+Each library documents more than these examples show: React Hook Form's [`Controller`](https://react-hook-form.com/docs/usecontroller/controller), TanStack Form's [dynamic validation](https://tanstack.com/form/latest/docs/framework/react/guides/dynamic-validation) guide, Conform's [UI libraries](https://conform.guide/integration/ui-libraries) guide, Formisch's [React Aria](https://formisch.dev/react/guides/react-aria/) guide and Formik's [`useFormik`](https://formik.org/docs/api/useFormik).
 
 ### Dos and don'ts
 
@@ -47,6 +47,7 @@ Each library documents more than these examples show: React Hook Form's [`Contro
 -   **Do:** Mark a required field `isRequired`, so assistive technology announces it.
 -   **Don't:** Check one field with both React Aria's validation and a form library's.
 -   **Don't:** Give a form library's `ref` to the field: it's a `div`, which can't take focus.
+-   **Don't:** Name both a field and its Conform `BaseControl`: its value is sent twice.
 
 ## Examples
 
@@ -304,7 +305,7 @@ export default function FormWithFormisch({
 }: {
   onSubmit?: (values: { email: string; username: string }) => void;
 }) {
-  const form = useForm({ initialInput: { email: "", username: "" }, schema });
+  const form = useForm({ schema });
 
   return (
     <Form
@@ -320,6 +321,7 @@ export default function FormWithFormisch({
             name={field.props.name}
             onBlur={field.props.onBlur}
             onChange={field.onChange}
+            onFocus={field.props.onFocus}
             type="email"
             value={field.input}
           >
@@ -338,6 +340,7 @@ export default function FormWithFormisch({
             name={field.props.name}
             onBlur={field.props.onBlur}
             onChange={field.onChange}
+            onFocus={field.props.onFocus}
             value={field.input}
           >
             <Label>Username</Label>
@@ -381,7 +384,7 @@ export default function FormWithFormik({
       className="w-full max-w-sm"
       onSubmit={(event) => {
         formik.handleSubmit(event);
-        // Formik doesn't move focus, so check the values again and focus the first invalid control.
+        // Formik doesn't move focus, and sets its errors after this handler, so validate again.
         const errors = validate(formik.values);
         if (errors.email !== undefined) emailInput.current?.focus();
         else if (errors.username !== undefined) usernameInput.current?.focus();
@@ -392,7 +395,7 @@ export default function FormWithFormik({
         isInvalid={email.touched && email.error !== undefined}
         isRequired
         name="email"
-        onChange={(value) => void formik.setFieldValue("email", value)}
+        onChange={(value) => formik.setFieldValue("email", value)}
         type="email"
         value={formik.values.email}
       >
@@ -404,7 +407,7 @@ export default function FormWithFormik({
         isInvalid={username.touched && username.error !== undefined}
         isRequired
         name="username"
-        onChange={(value) => void formik.setFieldValue("username", value)}
+        onChange={(value) => formik.setFieldValue("username", value)}
         value={formik.values.username}
       >
         <Label>Username</Label>
@@ -418,10 +421,7 @@ export default function FormWithFormik({
   );
 }
 
-function validate(values: { email: string; username: string }): {
-  email?: string;
-  username?: string;
-} {
+function validate(values: { email: string; username: string }) {
   return {
     ...(values.email ? {} : { email: "Enter their email address" }),
     ...(values.username ? {} : { username: "Enter their username" }),

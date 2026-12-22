@@ -14,7 +14,7 @@ export default function FormWithFormisch({
 }: {
     onSubmit?: (values: { email: string; username: string }) => void
 }) {
-    const form = useForm({ initialInput: { email: '', username: '' }, schema })
+    const form = useForm({ schema })
 
     return (
         <Form
@@ -33,6 +33,7 @@ export default function FormWithFormisch({
                         name={field.props.name}
                         onBlur={field.props.onBlur}
                         onChange={field.onChange}
+                        onFocus={field.props.onFocus}
                         type='email'
                         value={field.input}
                     >
@@ -54,6 +55,7 @@ export default function FormWithFormisch({
                         name={field.props.name}
                         onBlur={field.props.onBlur}
                         onChange={field.onChange}
+                        onFocus={field.props.onFocus}
                         value={field.input}
                     >
                         <Label>Username</Label>

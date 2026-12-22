@@ -11,7 +11,7 @@ export default function TextAreaWithFormisch({
 }: {
     onSubmit?: (values: { notes: string }) => void
 }) {
-    const form = useForm({ initialInput: { notes: '' }, schema })
+    const form = useForm({ schema })
 
     return (
         <Form
@@ -30,6 +30,7 @@ export default function TextAreaWithFormisch({
                         name={field.props.name}
                         onBlur={field.props.onBlur}
                         onChange={field.onChange}
+                        onFocus={field.props.onFocus}
                         value={field.input}
                     >
                         <Label>Release notes</Label>

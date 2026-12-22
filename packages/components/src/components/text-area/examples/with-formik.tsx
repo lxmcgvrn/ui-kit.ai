@@ -22,7 +22,7 @@ export default function TextAreaWithFormik({
             className='w-full max-w-sm'
             onSubmit={(event) => {
                 formik.handleSubmit(event)
-                // Formik doesn't move focus, so check the values again and focus the control.
+                // Formik doesn't move focus, and sets its errors after this handler, so validate again.
                 if (validate(formik.values).notes !== undefined) control.current?.focus()
             }}
             validationBehavior='aria'
@@ -31,7 +31,7 @@ export default function TextAreaWithFormik({
                 isInvalid={touched && error !== undefined}
                 isRequired
                 name='notes'
-                onChange={(value) => void formik.setFieldValue('notes', value)}
+                onChange={(value) => formik.setFieldValue('notes', value)}
                 value={formik.values.notes}
             >
                 <Label>Release notes</Label>
@@ -48,6 +48,6 @@ export default function TextAreaWithFormik({
     )
 }
 
-function validate(values: { notes: string }): { notes?: string } {
+function validate(values: { notes: string }) {
     return values.notes ? {} : { notes: 'Write the release notes' }
 }

@@ -22,7 +22,7 @@ export default function ComboBoxWithFormik({
             className='w-full max-w-sm'
             onSubmit={(event) => {
                 formik.handleSubmit(event)
-                // Formik doesn't move focus, so check the values again and focus the control.
+                // Formik doesn't move focus, and sets its errors after this handler, so validate again.
                 if (validate(formik.values).license !== undefined) control.current?.focus()
             }}
             validationBehavior='aria'
@@ -36,7 +36,7 @@ export default function ComboBoxWithFormik({
                     { id: 'isc', textValue: 'ISC' },
                 ]}
                 name='license'
-                onChange={(value) => void formik.setFieldValue('license', value)}
+                onChange={(value) => formik.setFieldValue('license', value)}
                 value={formik.values.license}
             >
                 <Label>License</Label>
@@ -53,6 +53,6 @@ export default function ComboBoxWithFormik({
     )
 }
 
-function validate(values: { license: null | string }): { license?: string } {
+function validate(values: { license: null | string }) {
     return values.license !== null ? {} : { license: 'Choose a license' }
 }

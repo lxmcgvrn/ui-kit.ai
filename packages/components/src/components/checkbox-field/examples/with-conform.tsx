@@ -40,6 +40,7 @@ export default function CheckboxFieldWithConform({
             className='w-full max-w-sm'
             validationBehavior='aria'
         >
+            {/* React Aria sets this field's value without an input event, so give Conform a base control to read. */}
             <BaseControl
                 defaultChecked={false}
                 name={fields.agreed.name}

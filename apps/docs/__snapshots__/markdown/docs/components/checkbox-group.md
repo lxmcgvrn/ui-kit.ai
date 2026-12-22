@@ -99,6 +99,7 @@ export default function CheckboxGroupWithReactHookForm({
             value={value}
           >
             <Label>Notify me about</Label>
+            {/* React Hook Form focuses the element in its ref, so give it the first checkbox, not the group. */}
             <CheckboxField inputRef={ref} value="releases">
               <CheckboxButton>Releases</CheckboxButton>
             </CheckboxField>
@@ -108,9 +109,7 @@ export default function CheckboxGroupWithReactHookForm({
             <FieldError>{fieldState.error?.message}</FieldError>
           </CheckboxGroup>
         )}
-        rules={{
-          validate: (value) => value.length > 0 || "Choose at least one",
-        }}
+        rules={{ required: "Choose at least one" }}
       />
       <Button type="submit" variant="primary">
         Save
@@ -196,10 +195,7 @@ import * as v from "valibot";
 
 const schema = coerceFormValue(
   v.object({
-    events: v.pipe(
-      v.array(v.string(), "Choose at least one"),
-      v.minLength(1, "Choose at least one"),
-    ),
+    events: v.pipe(v.array(v.string()), v.minLength(1, "Choose at least one")),
   }),
 );
 
@@ -222,6 +218,7 @@ export default function CheckboxGroupWithConform({
 
   return (
     <Form {...form.props} className="w-full max-w-sm" validationBehavior="aria">
+      {/* React Aria sets this field's value without an input event, so give Conform a base control to read. */}
       <BaseControl
         defaultValue={[]}
         multiple
@@ -269,7 +266,7 @@ export default function CheckboxGroupWithFormisch({
 }: {
   onSubmit?: (values: { events: string[] }) => void;
 }) {
-  const form = useForm({ initialInput: { events: [] }, schema });
+  const form = useForm({ schema });
 
   return (
     <Form
@@ -285,9 +282,11 @@ export default function CheckboxGroupWithFormisch({
             name={field.props.name}
             onBlur={field.props.onBlur}
             onChange={field.onChange}
+            onFocus={field.props.onFocus}
             value={field.input}
           >
             <Label>Notify me about</Label>
+            {/* Formisch focuses the element in its ref, so give it the first checkbox, not the group. */}
             <CheckboxField inputRef={field.props.ref} value="releases">
               <CheckboxButton>Releases</CheckboxButton>
             </CheckboxField>
@@ -331,7 +330,7 @@ export default function CheckboxGroupWithFormik({
       className="w-full max-w-sm"
       onSubmit={(event) => {
         formik.handleSubmit(event);
-        // Formik doesn't move focus, so check the values again and focus the control.
+        // Formik doesn't move focus, and sets its errors after this handler, so validate again.
         if (validate(formik.values).events !== undefined)
           control.current?.focus();
       }}
@@ -341,7 +340,7 @@ export default function CheckboxGroupWithFormik({
         isInvalid={touched && error !== undefined}
         isRequired
         name="events"
-        onChange={(value) => void formik.setFieldValue("events", value)}
+        onChange={(value) => formik.setFieldValue("events", value)}
         value={formik.values.events}
       >
         <Label>Notify me about</Label>
@@ -360,7 +359,7 @@ export default function CheckboxGroupWithFormik({
   );
 }
 
-function validate(values: { events: string[] }): { events?: string } {
+function validate(values: { events: string[] }) {
   return values.events.length > 0 ? {} : { events: "Choose at least one" };
 }
 ```

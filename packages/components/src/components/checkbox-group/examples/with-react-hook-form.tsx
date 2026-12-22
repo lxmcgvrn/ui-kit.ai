@@ -37,6 +37,7 @@ export default function CheckboxGroupWithReactHookForm({
                         value={value}
                     >
                         <Label>Notify me about</Label>
+                        {/* React Hook Form focuses the element in its ref, so give it the first checkbox, not the group. */}
                         <CheckboxField
                             inputRef={ref}
                             value='releases'
@@ -49,7 +50,7 @@ export default function CheckboxGroupWithReactHookForm({
                         <FieldError>{fieldState.error?.message}</FieldError>
                     </CheckboxGroup>
                 )}
-                rules={{ validate: (value) => value.length > 0 || 'Choose at least one' }}
+                rules={{ required: 'Choose at least one' }}
             />
             <Button
                 type='submit'

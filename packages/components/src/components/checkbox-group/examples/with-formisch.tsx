@@ -21,7 +21,7 @@ export default function CheckboxGroupWithFormisch({
 }: {
     onSubmit?: (values: { events: string[] }) => void
 }) {
-    const form = useForm({ initialInput: { events: [] }, schema })
+    const form = useForm({ schema })
 
     return (
         <Form
@@ -40,9 +40,11 @@ export default function CheckboxGroupWithFormisch({
                         name={field.props.name}
                         onBlur={field.props.onBlur}
                         onChange={field.onChange}
+                        onFocus={field.props.onFocus}
                         value={field.input}
                     >
                         <Label>Notify me about</Label>
+                        {/* Formisch focuses the element in its ref, so give it the first checkbox, not the group. */}
                         <CheckboxField
                             inputRef={field.props.ref}
                             value='releases'

@@ -367,6 +367,7 @@ export default function ComboBoxWithConform({
 
   return (
     <Form {...form.props} className="w-full max-w-sm" validationBehavior="aria">
+      {/* React Aria sets this field's value without an input event, so give Conform a base control to read. */}
       <BaseControl defaultValue="" name={fields.license.name} ref={register} />
       <ComboBox
         isInvalid={!fields.license.valid}
@@ -399,7 +400,7 @@ import { Field, handleSubmit, useForm } from "@formisch/react";
 import { Button, ComboBox, ComboBoxInput, FieldError, Form, Label } from "@ui-kit.ai/components";
 import * as v from "valibot";
 
-// An empty field holds '', which v.string() accepts, so check that it isn't empty.
+// Formisch starts a string field at '', which v.string() accepts, so check that it isn't empty.
 const schema = v.object({
   license: v.pipe(v.string(), v.nonEmpty("Choose a license")),
 });
@@ -409,7 +410,7 @@ export default function ComboBoxWithFormisch({
 }: {
   onSubmit?: (values: { license: string }) => void;
 }) {
-  const form = useForm({ initialInput: { license: "" }, schema });
+  const form = useForm({ schema });
 
   return (
     <Form
@@ -430,6 +431,7 @@ export default function ComboBoxWithFormisch({
             name={field.props.name}
             onBlur={field.props.onBlur}
             onChange={(key) => field.onChange(key?.toString() ?? "")}
+            onFocus={field.props.onFocus}
             value={field.input}
           >
             <Label>License</Label>
@@ -472,7 +474,7 @@ export default function ComboBoxWithFormik({
       className="w-full max-w-sm"
       onSubmit={(event) => {
         formik.handleSubmit(event);
-        // Formik doesn't move focus, so check the values again and focus the control.
+        // Formik doesn't move focus, and sets its errors after this handler, so validate again.
         if (validate(formik.values).license !== undefined)
           control.current?.focus();
       }}
@@ -487,7 +489,7 @@ export default function ComboBoxWithFormik({
           { id: "isc", textValue: "ISC" },
         ]}
         name="license"
-        onChange={(value) => void formik.setFieldValue("license", value)}
+        onChange={(value) => formik.setFieldValue("license", value)}
         value={formik.values.license}
       >
         <Label>License</Label>
@@ -501,7 +503,7 @@ export default function ComboBoxWithFormik({
   );
 }
 
-function validate(values: { license: null | string }): { license?: string } {
+function validate(values: { license: null | string }) {
   return values.license !== null ? {} : { license: "Choose a license" };
 }
 ```

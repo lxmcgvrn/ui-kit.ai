@@ -4,7 +4,7 @@ import { Field, handleSubmit, useForm } from '@formisch/react'
 import { Button, ComboBox, ComboBoxInput, FieldError, Form, Label } from '@ui-kit.ai/components'
 import * as v from 'valibot'
 
-// An empty field holds '', which v.string() accepts, so check that it isn't empty.
+// Formisch starts a string field at '', which v.string() accepts, so check that it isn't empty.
 const schema = v.object({ license: v.pipe(v.string(), v.nonEmpty('Choose a license')) })
 
 export default function ComboBoxWithFormisch({
@@ -12,7 +12,7 @@ export default function ComboBoxWithFormisch({
 }: {
     onSubmit?: (values: { license: string }) => void
 }) {
-    const form = useForm({ initialInput: { license: '' }, schema })
+    const form = useForm({ schema })
 
     return (
         <Form
@@ -36,6 +36,7 @@ export default function ComboBoxWithFormisch({
                         name={field.props.name}
                         onBlur={field.props.onBlur}
                         onChange={(key) => field.onChange(key?.toString() ?? '')}
+                        onFocus={field.props.onFocus}
                         value={field.input}
                     >
                         <Label>License</Label>

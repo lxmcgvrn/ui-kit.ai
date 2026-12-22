@@ -16,10 +16,7 @@ import * as v from 'valibot'
 
 const schema = coerceFormValue(
     v.object({
-        events: v.pipe(
-            v.array(v.string(), 'Choose at least one'),
-            v.minLength(1, 'Choose at least one')
-        ),
+        events: v.pipe(v.array(v.string()), v.minLength(1, 'Choose at least one')),
     })
 )
 
@@ -46,6 +43,7 @@ export default function CheckboxGroupWithConform({
             className='w-full max-w-sm'
             validationBehavior='aria'
         >
+            {/* React Aria sets this field's value without an input event, so give Conform a base control to read. */}
             <BaseControl
                 defaultValue={[]}
                 multiple
