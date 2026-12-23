@@ -5,6 +5,7 @@ export default function MenuIntentError() {
     return (
         <MenuTrigger defaultOpen>
             <Button
+                aria-label='Actions'
                 isIcon
                 variant='secondary'
             >

@@ -10,7 +10,7 @@ import { IconApple, IconBanana, IconCarrot, IconLeaf, IconMenu2 } from "@tabler/
 import { Button, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
 
 <MenuTrigger defaultOpen>
-  <Button isIcon variant="secondary">
+  <Button aria-label="Food" isIcon variant="secondary">
     <IconMenu2 />
   </Button>
   <Popover placement="right">
@@ -31,33 +31,20 @@ import { Button, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
 ### Disabled keys
 
 ```tsx
-import { IconApple, IconBanana, IconCarrot, IconLeaf, IconMenu2 } from "@tabler/icons-react";
+import { IconApple, IconBanana, IconCherry, IconMenu2 } from "@tabler/icons-react";
 import { Button, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
 
 <MenuTrigger>
-  <Button isIcon variant="secondary">
+  <Button aria-label="Fruit" isIcon variant="secondary">
     <IconMenu2 />
   </Button>
   <Popover>
     <Menu
-      disabledKeys={["carrot", "spinach"]}
+      disabledKeys={["banana"]}
       items={[
-        {
-          id: "fruits",
-          items: [
-            { icon: <IconBanana />, id: "banana", textValue: "Banana" },
-            { icon: <IconApple />, id: "apple", textValue: "Apple" },
-          ],
-          textValue: "Fruits",
-        },
-        {
-          id: "vegetables",
-          items: [
-            { icon: <IconCarrot />, id: "carrot", textValue: "Carrot" },
-            { icon: <IconLeaf />, id: "spinach", textValue: "Spinach" },
-          ],
-          textValue: "Vegetables",
-        },
+        { icon: <IconApple />, id: "apple", textValue: "Apple" },
+        { icon: <IconBanana />, id: "banana", textValue: "Banana" },
+        { icon: <IconCherry />, id: "cherry", textValue: "Cherry" },
       ]}
     />
   </Popover>
@@ -71,7 +58,7 @@ import { IconApple, IconBanana, IconCarrot, IconLeaf, IconMenu2 } from "@tabler/
 import { Button, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
 
 <MenuTrigger>
-  <Button isIcon variant="secondary">
+  <Button aria-label="Food" isIcon variant="secondary">
     <IconMenu2 />
   </Button>
   <Popover>
@@ -106,7 +93,7 @@ import { IconCopy, IconDots, IconPencil, IconTrash } from "@tabler/icons-react";
 import { Button, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
 
 <MenuTrigger defaultOpen>
-  <Button isIcon variant="secondary">
+  <Button aria-label="Actions" isIcon variant="secondary">
     <IconDots />
   </Button>
   <Popover placement="right">

@@ -5,7 +5,6 @@ import {
     ComboBoxClearButton,
     ComboBoxFieldGroup,
     ComboBoxInput,
-    Description,
     Label,
 } from '@ui-kit.ai/components'
 
@@ -35,7 +34,7 @@ export default function ComboBoxWithSections() {
                     },
                 ]}
             >
-                <Label>This is a label for a field</Label>
+                <Label>Favorite food</Label>
                 <ComboBoxFieldGroup>
                     <ComboBoxInput
                         icon={<IconSearch />}
@@ -44,7 +43,6 @@ export default function ComboBoxWithSections() {
                     <ComboBoxClearButton />
                     <ComboBoxButton />
                 </ComboBoxFieldGroup>
-                <Description>This is a description for a field</Description>
             </ComboBox>
         </div>
     )

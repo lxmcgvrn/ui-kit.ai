@@ -5,6 +5,7 @@ export default function MenuDefault() {
     return (
         <MenuTrigger defaultOpen>
             <Button
+                aria-label='Food'
                 isIcon
                 variant='secondary'
             >
