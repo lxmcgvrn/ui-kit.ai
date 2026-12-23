@@ -1,0 +1,46 @@
+import NavigationTreeCount from '@ui-kit.ai/components/navigation-tree/examples/count'
+import NavigationTreeDefault from '@ui-kit.ai/components/navigation-tree/examples/default'
+import NavigationTreeIcons from '@ui-kit.ai/components/navigation-tree/examples/icons'
+import NavigationTreeNested from '@ui-kit.ai/components/navigation-tree/examples/nested'
+
+import { getComponentMetadata } from '../../../../lib/pages'
+
+export const generateMetadata = () => getComponentMetadata('navigation-tree')
+
+<ComponentHeader name='navigation-tree' />
+
+<ComponentPreview name='navigation-tree/default'>
+    <NavigationTreeDefault />
+</ComponentPreview>
+
+## Examples
+
+### Count
+
+<ComponentPreview name='navigation-tree/count'>
+    <NavigationTreeCount />
+</ComponentPreview>
+
+### Icons
+
+<ComponentPreview name='navigation-tree/icons'>
+    <NavigationTreeIcons />
+</ComponentPreview>
+
+### Nested
+
+An item with no `href` folds when it's pressed. One with an `href` folds with its chevron.
+
+<ComponentPreview name='navigation-tree/nested'>
+    <NavigationTreeNested />
+</ComponentPreview>
+
+## Props
+
+### NavigationTree
+
+<Props component='NavigationTree' />
+
+### NavigationTreeItem
+
+<Props component='NavigationTreeItem' />

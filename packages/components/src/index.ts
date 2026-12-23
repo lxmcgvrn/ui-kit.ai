@@ -118,6 +118,12 @@ export {
     type MenuTriggerProps,
 } from './components/menu/menu'
 export {
+    NavigationTree,
+    NavigationTreeItem,
+    type NavigationTreeItemProps,
+    type NavigationTreeProps,
+} from './components/navigation-tree/navigation-tree'
+export {
     Popover,
     PopoverDialog,
     type PopoverDialogProps,

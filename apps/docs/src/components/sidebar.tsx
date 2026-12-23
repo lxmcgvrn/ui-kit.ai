@@ -1,16 +1,15 @@
-import type { ReactNode } from 'react'
+import type { ComponentProps } from 'react'
 
 import { twMerge } from 'tailwind-variants'
 
-export function Sidebar({ children, className }: { children: ReactNode; className?: string }) {
+export function Sidebar({ className, ...props }: ComponentProps<'nav'>) {
     return (
         <nav
+            {...props}
             className={twMerge(
-                'h-[calc(100dvh-3rem)] sticky top-12 px-5 py-6 min-w-0 overflow-y-auto scrollbar-thin',
+                'sticky top-12 h-[calc(100dvh-3rem)] min-w-0 scrollbar-thin overflow-y-auto px-5 py-6',
                 className
             )}
-        >
-            {children}
-        </nav>
+        />
     )
 }
