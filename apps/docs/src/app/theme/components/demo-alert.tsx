@@ -10,22 +10,22 @@ export function DemoAlert() {
         <DemoContainer className='flex flex-col gap-4'>
             <Alert
                 icon={<IconInfoCircle />}
-                text='You do not have any active subscriptions.'
+                text='Version 2.0 is available.'
             />
             <Alert
                 icon={<IconAlertTriangle />}
                 intent='error'
-                text='Your last payment was unsuccessful.'
+                text='Your package could not be published.'
             />
             <Alert
                 icon={<IconAlertTriangle />}
                 intent='warning'
-                text='Your subscription will expire in 3 days.'
+                text='This package is deprecated.'
             />
             <Alert
                 icon={<IconCircleCheck />}
                 intent='success'
-                text='Your payment was successful.'
+                text='Your package is published.'
             />
         </DemoContainer>
     )

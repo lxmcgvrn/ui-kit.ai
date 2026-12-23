@@ -8,7 +8,7 @@ export default function InputDisabled() {
         >
             <Input
                 disabled
-                placeholder='This is a placeholder'
+                placeholder='Package name'
             />
         </div>
     )

@@ -9,7 +9,7 @@
 import { CheckboxButton, CheckboxField } from "@ui-kit.ai/components";
 
 <CheckboxField>
-  <CheckboxButton>Remember me</CheckboxButton>
+  <CheckboxButton>Show line numbers</CheckboxButton>
 </CheckboxField>
 ```
 
@@ -32,7 +32,7 @@ import { CheckboxButton, CheckboxField, Description } from "@ui-kit.ai/component
 import { CheckboxButton, CheckboxField } from "@ui-kit.ai/components";
 
 <CheckboxField isIndeterminate>
-  <CheckboxButton>Remember me</CheckboxButton>
+  <CheckboxButton>Select all</CheckboxButton>
 </CheckboxField>
 ```
 
@@ -42,7 +42,7 @@ import { CheckboxButton, CheckboxField } from "@ui-kit.ai/components";
 import { CheckboxButton, CheckboxField } from "@ui-kit.ai/components";
 
 <CheckboxField isInvalid>
-  <CheckboxButton>Remember me</CheckboxButton>
+  <CheckboxButton>I agree to the code of conduct</CheckboxButton>
 </CheckboxField>
 ```
 

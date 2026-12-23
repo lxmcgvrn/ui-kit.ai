@@ -37,7 +37,7 @@ export default function PopoverPlacement() {
                         {icon}
                     </Button>
                     <Popover placement={placement}>
-                        <PopoverDialog aria-label='Help'>Contact support for help.</PopoverDialog>
+                        <PopoverDialog aria-label='Help'>Open an issue on GitHub.</PopoverDialog>
                     </Popover>
                 </DialogTrigger>
             ))}

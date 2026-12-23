@@ -15,15 +15,18 @@ export default function TextFieldIsInvalid() {
             className='w-full max-w-sm'
             data-example-layout
         >
-            <TextField isInvalid>
-                <Label>This is a label for a field</Label>
+            <TextField
+                defaultValue='you@example'
+                isInvalid
+            >
+                <Label>Email address</Label>
                 <FieldGroup>
-                    <Input placeholder='This is a placeholder' />
+                    <Input />
                     <TextFieldClearButton />
                     <TextFieldVisibilityButton />
                     <TextFieldCopyButton />
                 </FieldGroup>
-                <Description>This is a description for a field</Description>
+                <Description>We only email you about new releases.</Description>
             </TextField>
         </div>
     )

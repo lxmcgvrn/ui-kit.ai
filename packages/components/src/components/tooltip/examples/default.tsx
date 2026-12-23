@@ -4,7 +4,7 @@ export default function TooltipDefault() {
     return (
         <TooltipTrigger defaultOpen>
             <TooltipInfoButton />
-            <Tooltip placement='top'>This is the tooltip</Tooltip>
+            <Tooltip placement='top'>Only you can see this</Tooltip>
         </TooltipTrigger>
     )
 }

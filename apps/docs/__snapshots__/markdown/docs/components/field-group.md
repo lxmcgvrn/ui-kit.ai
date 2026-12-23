@@ -10,7 +10,7 @@ import { FieldGroup, Input, TextField, TextFieldClearButton, TextFieldCopyButton
 
 <TextField
   aria-label="Repository URL"
-  defaultValue="https://git.example.com/paperkite.git"
+  defaultValue="https://github.com/lxmcgvrn/ui-kit.ai"
 >
   <FieldGroup>
     <Input />
@@ -78,9 +78,9 @@ import { Button, ComboBox, ComboBoxButton, ComboBoxFieldGroup, ComboBoxInput, Fi
     <ComboBox
       aria-label="Project"
       items={[
-        { id: "paperkite", textValue: "paperkite" },
-        { id: "quiltdb", textValue: "quiltdb" },
-        { id: "tidewater-cli", textValue: "tidewater-cli" },
+        { id: "components", textValue: "components" },
+        { id: "docs", textValue: "docs" },
+        { id: "theme", textValue: "theme" },
       ]}
     >
       <ComboBoxFieldGroup>
@@ -169,7 +169,7 @@ import { Button, FieldGroup, FieldGroupSegment, Input, Select, SelectButton, Tex
 import { IconSearch } from "@tabler/icons-react";
 import { FieldGroup, Input, Loader, SearchField } from "@ui-kit.ai/components";
 
-<SearchField aria-label="Search repositories" defaultValue="paperkite">
+<SearchField aria-label="Search repositories" defaultValue="ui-kit.ai">
   <FieldGroup>
     <Input icon={<IconSearch />} />
     <Loader className="mr-2" />

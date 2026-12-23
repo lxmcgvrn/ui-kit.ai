@@ -65,8 +65,8 @@ export default function CheckboxGroupWithConform({
                 >
                     <CheckboxButton>Releases</CheckboxButton>
                 </CheckboxField>
-                <CheckboxField value='advisories'>
-                    <CheckboxButton>Security advisories</CheckboxButton>
+                <CheckboxField value='discussions'>
+                    <CheckboxButton>Discussions</CheckboxButton>
                 </CheckboxField>
                 <FieldError>{fields.events.errors}</FieldError>
             </CheckboxGroup>

@@ -11,15 +11,15 @@ import { Button, EmptyState } from "@ui-kit.ai/components";
 <EmptyState
   actions={[
     <Button key="secondary" variant="secondary">
-      Secondary
+      Clear search
     </Button>,
     <Button key="primary" variant="primary">
-      Primary
+      Browse all
     </Button>,
   ]}
-  body="This is the body"
+  body="Try another word, or browse them all."
   icon={<IconSearchOff />}
-  title="This is the title"
+  title="No components found"
 />
 ```
 

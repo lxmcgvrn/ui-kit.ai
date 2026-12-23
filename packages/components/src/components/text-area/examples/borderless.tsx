@@ -8,7 +8,7 @@ export default function TextAreaBorderless() {
         >
             <TextArea
                 isBorderless
-                placeholder='This is a placeholder'
+                placeholder='What changed in this release?'
             />
         </div>
     )

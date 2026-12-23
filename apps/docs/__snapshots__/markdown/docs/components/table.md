@@ -8,7 +8,7 @@
 ```tsx
 import { Cell, Column, Row, Table, TableBody, TableHeader } from "@ui-kit.ai/components";
 
-<Table aria-label="Table">
+<Table aria-label="Stocks">
   <TableHeader>
     <Column isRowHeader>Code</Column>
     <Column>Name</Column>
@@ -18,19 +18,19 @@ import { Cell, Column, Row, Table, TableBody, TableHeader } from "@ui-kit.ai/com
   <TableBody>
     <Row>
       <Cell>TSLA</Cell>
-      <Cell>Tesla Inc.</Cell>
+      <Cell>Tesla</Cell>
       <Cell alignment="end">720.00</Cell>
       <Cell alignment="end">735.00</Cell>
     </Row>
     <Row>
       <Cell>AMZN</Cell>
-      <Cell>Amazon.com Inc.</Cell>
+      <Cell>Amazon</Cell>
       <Cell alignment="end">3450.00</Cell>
       <Cell alignment="end">3475.00</Cell>
     </Row>
     <Row>
       <Cell>GOOGL</Cell>
-      <Cell>Alphabet Inc.</Cell>
+      <Cell>Alphabet</Cell>
       <Cell alignment="end">2800.50</Cell>
       <Cell alignment="end">2825.00</Cell>
     </Row>
@@ -55,12 +55,12 @@ import { Cell, Column, Heading, Row, Table, TableBody, TableHeader } from "@ui-k
   <TableBody>
     <Row>
       <Cell>TSLA</Cell>
-      <Cell>Tesla Inc.</Cell>
+      <Cell>Tesla</Cell>
       <Cell alignment="end">720.00</Cell>
     </Row>
     <Row>
       <Cell>AMZN</Cell>
-      <Cell>Amazon.com Inc.</Cell>
+      <Cell>Amazon</Cell>
       <Cell alignment="end">3450.00</Cell>
     </Row>
   </TableBody>
@@ -82,17 +82,17 @@ import { Button, Cell, Column, Label, Row, Select, SelectButton, Table, TableBod
   <TableBody>
     <Row>
       <Cell>TSLA</Cell>
-      <Cell>Tesla Inc.</Cell>
+      <Cell>Tesla</Cell>
       <Cell alignment="end">735.00</Cell>
     </Row>
     <Row>
       <Cell>AMZN</Cell>
-      <Cell>Amazon.com Inc.</Cell>
+      <Cell>Amazon</Cell>
       <Cell alignment="end">3475.00</Cell>
     </Row>
     <Row>
       <Cell>GOOGL</Cell>
-      <Cell>Alphabet Inc.</Cell>
+      <Cell>Alphabet</Cell>
       <Cell alignment="end">2825.00</Cell>
     </Row>
   </TableBody>
@@ -139,7 +139,7 @@ import { Button, Cell, Column, Label, Row, Select, SelectButton, Table, TableBod
 import { Card, Cell, Column, Row, Table, TableBody, TableHeader } from "@ui-kit.ai/components";
 
 <Card>
-  <Table aria-label="Table">
+  <Table aria-label="Stocks">
     <TableHeader>
       <Column isRowHeader>Code</Column>
       <Column>Name</Column>
@@ -149,19 +149,19 @@ import { Card, Cell, Column, Row, Table, TableBody, TableHeader } from "@ui-kit.
     <TableBody>
       <Row>
         <Cell>TSLA</Cell>
-        <Cell>Tesla Inc.</Cell>
+        <Cell>Tesla</Cell>
         <Cell alignment="end">720.00</Cell>
         <Cell alignment="end">735.00</Cell>
       </Row>
       <Row>
         <Cell>AMZN</Cell>
-        <Cell>Amazon.com Inc.</Cell>
+        <Cell>Amazon</Cell>
         <Cell alignment="end">3450.00</Cell>
         <Cell alignment="end">3475.00</Cell>
       </Row>
       <Row>
         <Cell>GOOGL</Cell>
-        <Cell>Alphabet Inc.</Cell>
+        <Cell>Alphabet</Cell>
         <Cell alignment="end">2800.50</Cell>
         <Cell alignment="end">2825.00</Cell>
       </Row>

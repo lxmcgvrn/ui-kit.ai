@@ -8,12 +8,12 @@ export default function CardBorderedHeader() {
         >
             <Card>
                 <CardHeader variant='bordered'>
-                    <CardTitle>Card title</CardTitle>
-                    <Button variant='tertiary'>Edit</Button>
+                    <CardTitle>Accessibility</CardTitle>
+                    <Button variant='tertiary'>Learn more</Button>
                 </CardHeader>
                 <CardBody>
-                    This is the card body content. Lorem ipsum dolor sit amet, consectetur
-                    adipiscing elit, sed do eiusmod tempor incididunt ut labore.
+                    Interactive components are built on React Aria, so they work with a keyboard, a
+                    mouse, a touchscreen and a screen reader. Keyboard focus is easy to see.
                 </CardBody>
             </Card>
         </div>

@@ -52,9 +52,9 @@ import { FieldError, Form, Input, Label, TextField } from "@ui-kit.ai/components
 
 <Form
   className="w-full max-w-sm"
-  validationErrors={{ name: "paperkite is already taken" }}
+  validationErrors={{ name: "react is already taken" }}
 >
-  <TextField defaultValue="paperkite" name="name">
+  <TextField defaultValue="react" name="name">
     <Label>Package name</Label>
     <Input />
     <FieldError />

@@ -7,7 +7,7 @@
 ```tsx
 import { Input } from "@ui-kit.ai/components";
 
-<Input placeholder="This is a placeholder" />
+<Input placeholder="Package name" />
 ```
 
 ## Examples
@@ -17,7 +17,7 @@ import { Input } from "@ui-kit.ai/components";
 ```tsx
 import { Input } from "@ui-kit.ai/components";
 
-<Input isBorderless placeholder="This is a placeholder" />
+<Input isBorderless placeholder="Package name" />
 ```
 
 ### Disabled
@@ -25,7 +25,7 @@ import { Input } from "@ui-kit.ai/components";
 ```tsx
 import { Input } from "@ui-kit.ai/components";
 
-<Input disabled placeholder="This is a placeholder" />
+<Input disabled placeholder="Package name" />
 ```
 
 ### With Icon
@@ -34,7 +34,7 @@ import { Input } from "@ui-kit.ai/components";
 import { IconSearch } from "@tabler/icons-react";
 import { Input } from "@ui-kit.ai/components";
 
-<Input icon={<IconSearch />} placeholder="This is a placeholder" />
+<Input icon={<IconSearch />} placeholder="Search packages..." />
 ```
 
 ### Invalid
@@ -42,7 +42,7 @@ import { Input } from "@ui-kit.ai/components";
 ```tsx
 import { Input } from "@ui-kit.ai/components";
 
-<Input aria-invalid placeholder="This is a placeholder" />
+<Input aria-invalid placeholder="Package name" />
 ```
 
 ## Props

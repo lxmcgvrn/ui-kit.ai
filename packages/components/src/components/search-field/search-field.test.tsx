@@ -26,11 +26,11 @@ test('has an input of its own when it has no children', async () => {
     const screen = await render(
         <SearchField
             aria-label='Search'
-            defaultValue='kite'
+            defaultValue='button'
         />
     )
 
-    await expect.element(screen.getByRole('searchbox', { name: 'Search' })).toHaveValue('kite')
+    await expect.element(screen.getByRole('searchbox', { name: 'Search' })).toHaveValue('button')
 })
 
 test('reports what is typed, and submits it with Enter', async () => {
@@ -38,16 +38,16 @@ test('reports what is typed, and submits it with Enter', async () => {
     const onSubmit = vi.fn()
     const screen = await render(field({ onChange, onSubmit }))
 
-    await screen.getByRole('searchbox').fill('kite')
+    await screen.getByRole('searchbox').fill('button')
     await userEvent.keyboard('{Enter}')
 
-    expect(onChange).toHaveBeenLastCalledWith('kite')
-    expect(onSubmit).toHaveBeenCalledExactlyOnceWith('kite')
+    expect(onChange).toHaveBeenLastCalledWith('button')
+    expect(onSubmit).toHaveBeenCalledExactlyOnceWith('button')
 })
 
 test('clears its value with its button', async () => {
     const onClear = vi.fn()
-    const screen = await render(field({ defaultValue: 'kite', onClear }))
+    const screen = await render(field({ defaultValue: 'button', onClear }))
 
     await screen.getByRole('button', { name: 'Clear search' }).click()
 
@@ -57,7 +57,7 @@ test('clears its value with its button', async () => {
 })
 
 test('clears its value with Escape', async () => {
-    const screen = await render(field({ defaultValue: 'kite' }))
+    const screen = await render(field({ defaultValue: 'button' }))
 
     await userEvent.tab()
     await userEvent.keyboard('{Escape}')
@@ -68,12 +68,12 @@ test('clears its value with Escape', async () => {
 test.each([{ isDisabled: true }, { isReadOnly: true }])(
     "can't be typed in or cleared with %o",
     async (props) => {
-        const screen = await render(field({ ...props, defaultValue: 'kite' }))
+        const screen = await render(field({ ...props, defaultValue: 'button' }))
 
         await userEvent.tab()
         await userEvent.keyboard('s')
 
-        await expect.element(screen.getByRole('searchbox')).toHaveValue('kite')
+        await expect.element(screen.getByRole('searchbox')).toHaveValue('button')
         await expect.element(screen.getByRole('button', { name: 'Clear search' })).toBeDisabled()
     }
 )

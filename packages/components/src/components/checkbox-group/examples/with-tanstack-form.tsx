@@ -58,8 +58,8 @@ export default function CheckboxGroupWithTanStackForm({
                         >
                             <CheckboxButton>Releases</CheckboxButton>
                         </CheckboxField>
-                        <CheckboxField value='advisories'>
-                            <CheckboxButton>Security advisories</CheckboxButton>
+                        <CheckboxField value='discussions'>
+                            <CheckboxButton>Discussions</CheckboxButton>
                         </CheckboxField>
                         <FieldError>{field.state.meta.errors[0]}</FieldError>
                     </CheckboxGroup>

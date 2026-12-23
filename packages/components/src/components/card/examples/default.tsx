@@ -8,15 +8,15 @@ export default function CardDefault() {
         >
             <Card>
                 <CardHeader>
-                    <CardTitle>Card title</CardTitle>
+                    <CardTitle>Theme</CardTitle>
                 </CardHeader>
                 <CardBody>
-                    This is the card body content. Lorem ipsum dolor sit amet, consectetur
-                    adipiscing elit, sed do eiusmod tempor incididunt ut labore.
+                    The colors come from a Tailwind CSS theme, which you can change in the theme
+                    editor. Choose a color, and you get a light and a dark mode, ready to use.
                 </CardBody>
                 <CardFooter className='flex justify-end gap-2'>
-                    <Button variant='secondary'>Secondary</Button>
-                    <Button variant='primary'>Primary</Button>
+                    <Button variant='secondary'>Learn more</Button>
+                    <Button variant='primary'>Open editor</Button>
                 </CardFooter>
             </Card>
         </div>

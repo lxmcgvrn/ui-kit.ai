@@ -6,7 +6,7 @@ export default function TextAreaDefault() {
             className='w-full max-w-sm'
             data-example-layout
         >
-            <TextArea placeholder='This is a placeholder' />
+            <TextArea placeholder='What changed in this release?' />
         </div>
     )
 }

@@ -8,10 +8,7 @@
 import { IconInfoCircle } from "@tabler/icons-react";
 import { Alert } from "@ui-kit.ai/components";
 
-<Alert
-  icon={<IconInfoCircle />}
-  text="You do not have any active subscriptions."
-/>
+<Alert icon={<IconInfoCircle />} text="Version 2.0 is available." />
 ```
 
 ## Examples
@@ -19,39 +16,39 @@ import { Alert } from "@ui-kit.ai/components";
 ### Intent: Error
 
 ```tsx
-import { IconInfoCircle } from "@tabler/icons-react";
+import { IconAlertCircle } from "@tabler/icons-react";
 import { Alert } from "@ui-kit.ai/components";
 
 <Alert
-  icon={<IconInfoCircle />}
+  icon={<IconAlertCircle />}
   intent="error"
-  text="You do not have any active subscriptions."
+  text="Your package could not be published."
 />
 ```
 
 ### Intent: Success
 
 ```tsx
-import { IconInfoCircle } from "@tabler/icons-react";
+import { IconCircleCheck } from "@tabler/icons-react";
 import { Alert } from "@ui-kit.ai/components";
 
 <Alert
-  icon={<IconInfoCircle />}
+  icon={<IconCircleCheck />}
   intent="success"
-  text="You do not have any active subscriptions."
+  text="Your package is published."
 />
 ```
 
 ### Intent: Warning
 
 ```tsx
-import { IconInfoCircle } from "@tabler/icons-react";
+import { IconAlertTriangle } from "@tabler/icons-react";
 import { Alert } from "@ui-kit.ai/components";
 
 <Alert
-  icon={<IconInfoCircle />}
+  icon={<IconAlertTriangle />}
   intent="warning"
-  text="You do not have any active subscriptions."
+  text="This package is deprecated."
 />
 ```
 
@@ -64,14 +61,14 @@ import { Alert, Button } from "@ui-kit.ai/components";
 <Alert
   actions={[
     <Button key="secondary" variant="secondary">
-      Secondary
+      Dismiss
     </Button>,
     <Button key="primary" variant="primary">
-      Primary
+      Update
     </Button>,
   ]}
   icon={<IconInfoCircle />}
-  text="You do not have any active subscriptions."
+  text="Version 2.0 is out."
 />
 ```
 

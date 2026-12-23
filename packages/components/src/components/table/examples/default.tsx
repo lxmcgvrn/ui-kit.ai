@@ -6,7 +6,7 @@ export default function TableDefault() {
             className='w-full max-w-sm'
             data-example-layout
         >
-            <Table aria-label='Table'>
+            <Table aria-label='Stocks'>
                 <TableHeader>
                     <Column isRowHeader>Code</Column>
                     <Column>Name</Column>
@@ -16,19 +16,19 @@ export default function TableDefault() {
                 <TableBody>
                     <Row>
                         <Cell>TSLA</Cell>
-                        <Cell>Tesla Inc.</Cell>
+                        <Cell>Tesla</Cell>
                         <Cell alignment='end'>720.00</Cell>
                         <Cell alignment='end'>735.00</Cell>
                     </Row>
                     <Row>
                         <Cell>AMZN</Cell>
-                        <Cell>Amazon.com Inc.</Cell>
+                        <Cell>Amazon</Cell>
                         <Cell alignment='end'>3450.00</Cell>
                         <Cell alignment='end'>3475.00</Cell>
                     </Row>
                     <Row>
                         <Cell>GOOGL</Cell>
-                        <Cell>Alphabet Inc.</Cell>
+                        <Cell>Alphabet</Cell>
                         <Cell alignment='end'>2800.50</Cell>
                         <Cell alignment='end'>2825.00</Cell>
                     </Row>

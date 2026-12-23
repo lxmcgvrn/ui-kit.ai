@@ -1,4 +1,4 @@
-import { IconInfoCircle } from '@tabler/icons-react'
+import { IconAlertCircle } from '@tabler/icons-react'
 import { Alert } from '@ui-kit.ai/components'
 
 export default function AlertIntentError() {
@@ -8,9 +8,9 @@ export default function AlertIntentError() {
             data-example-layout
         >
             <Alert
-                icon={<IconInfoCircle />}
+                icon={<IconAlertCircle />}
                 intent='error'
-                text='You do not have any active subscriptions.'
+                text='Your package could not be published.'
             />
         </div>
     )

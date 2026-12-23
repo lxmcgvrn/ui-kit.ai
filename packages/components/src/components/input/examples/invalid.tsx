@@ -8,7 +8,7 @@ export default function InputInvalid() {
         >
             <Input
                 aria-invalid
-                placeholder='This is a placeholder'
+                placeholder='Package name'
             />
         </div>
     )

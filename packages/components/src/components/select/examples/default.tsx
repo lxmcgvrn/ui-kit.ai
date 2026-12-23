@@ -15,9 +15,9 @@ export default function SelectDefault() {
                     { icon: <IconLeaf />, id: 'spinach', textValue: 'Spinach' },
                 ]}
             >
-                <Label>This is a label for a field</Label>
+                <Label>Favorite food</Label>
                 <SelectButton />
-                <Description>This is a description for a field</Description>
+                <Description>You can change this at any time.</Description>
             </Select>
         </div>
     )

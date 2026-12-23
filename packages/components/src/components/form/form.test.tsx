@@ -29,7 +29,7 @@ test('shows its server errors on the fields they name', async () => {
 
     await expect
         .element(screen.getByRole('textbox', { name: 'Package name' }))
-        .toHaveAccessibleDescription('paperkite is already taken')
+        .toHaveAccessibleDescription('react is already taken')
 })
 
 test('allows overriding its styles with `className`', async () => {
@@ -72,7 +72,7 @@ describe.each([
         const screen = await render(<Example />)
         const email = screen.getByRole('textbox', { name: 'Email address' })
 
-        await email.fill('kite')
+        await email.fill('sam')
         await email.fill('')
         await userEvent.tab()
 
@@ -100,7 +100,7 @@ describe.each([
 
     test("focuses the first invalid field when it isn't the first field", async () => {
         const screen = await render(<Example />)
-        await screen.getByRole('textbox', { name: 'Email address' }).fill('kite@paperkite.dev')
+        await screen.getByRole('textbox', { name: 'Email address' }).fill('sam@example.com')
 
         await screen.getByRole('button', { name: 'Send invite' }).click()
 
@@ -113,7 +113,7 @@ describe.each([
         await screen.getByRole('button', { name: 'Send invite' }).click()
         await expect.element(screen.getByText('Enter their email address')).toBeVisible()
 
-        await screen.getByRole('textbox', { name: 'Email address' }).fill('kite@paperkite.dev')
+        await screen.getByRole('textbox', { name: 'Email address' }).fill('sam@example.com')
 
         await expect.element(screen.getByText('Enter their email address')).not.toBeInTheDocument()
         await expect.element(screen.getByText('Enter their username')).toBeVisible()
@@ -123,25 +123,25 @@ describe.each([
         const onSubmit = vi.fn()
         const screen = await render(<Example onSubmit={onSubmit} />)
 
-        await screen.getByRole('textbox', { name: 'Email address' }).fill('kite@paperkite.dev')
-        await screen.getByRole('textbox', { name: 'Username' }).fill('kite')
+        await screen.getByRole('textbox', { name: 'Email address' }).fill('sam@example.com')
+        await screen.getByRole('textbox', { name: 'Username' }).fill('sam')
         await screen.getByRole('button', { name: 'Send invite' }).click()
 
         await expect
             .poll(() => onSubmit)
-            .toHaveBeenCalledExactlyOnceWith({ email: 'kite@paperkite.dev', username: 'kite' })
+            .toHaveBeenCalledExactlyOnceWith({ email: 'sam@example.com', username: 'sam' })
     })
 
     test('submits with Enter, as its button does', async () => {
         const onSubmit = vi.fn()
         const screen = await render(<Example onSubmit={onSubmit} />)
 
-        await screen.getByRole('textbox', { name: 'Email address' }).fill('kite@paperkite.dev')
-        await screen.getByRole('textbox', { name: 'Username' }).fill('kite')
+        await screen.getByRole('textbox', { name: 'Email address' }).fill('sam@example.com')
+        await screen.getByRole('textbox', { name: 'Username' }).fill('sam')
         await userEvent.keyboard('{Enter}')
 
         await expect
             .poll(() => onSubmit)
-            .toHaveBeenCalledExactlyOnceWith({ email: 'kite@paperkite.dev', username: 'kite' })
+            .toHaveBeenCalledExactlyOnceWith({ email: 'sam@example.com', username: 'sam' })
     })
 })

@@ -1,4 +1,4 @@
-import { IconInfoCircle } from '@tabler/icons-react'
+import { IconCircleCheck } from '@tabler/icons-react'
 import { Alert } from '@ui-kit.ai/components'
 
 export default function AlertIntentSuccess() {
@@ -8,9 +8,9 @@ export default function AlertIntentSuccess() {
             data-example-layout
         >
             <Alert
-                icon={<IconInfoCircle />}
+                icon={<IconCircleCheck />}
                 intent='success'
-                text='You do not have any active subscriptions.'
+                text='Your package is published.'
             />
         </div>
     )

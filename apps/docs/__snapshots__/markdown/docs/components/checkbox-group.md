@@ -9,16 +9,16 @@
 import { CheckboxButton, CheckboxField, CheckboxGroup, Description, Label } from "@ui-kit.ai/components";
 
 <CheckboxGroup>
-  <Label>This is a label for a field</Label>
-  <CheckboxField value="item-a">
-    <CheckboxButton>Item A</CheckboxButton>
-    <Description>Optional description</Description>
+  <Label>Notify me about</Label>
+  <CheckboxField value="releases">
+    <CheckboxButton>Releases</CheckboxButton>
+    <Description>When a new version is out</Description>
   </CheckboxField>
-  <CheckboxField value="item-b">
-    <CheckboxButton>Item B</CheckboxButton>
-    <Description>Optional description</Description>
+  <CheckboxField value="discussions">
+    <CheckboxButton>Discussions</CheckboxButton>
+    <Description>When someone replies to you</Description>
   </CheckboxField>
-  <Description>This is a description for a field</Description>
+  <Description>You can change this at any time.</Description>
 </CheckboxGroup>
 ```
 
@@ -30,16 +30,16 @@ import { CheckboxButton, CheckboxField, CheckboxGroup, Description, Label } from
 import { CheckboxButton, CheckboxField, CheckboxGroup, Description, Label } from "@ui-kit.ai/components";
 
 <CheckboxGroup isDisabled>
-  <Label>This is a label for a field</Label>
-  <CheckboxField value="item-a">
-    <CheckboxButton>Item A</CheckboxButton>
-    <Description>Optional description</Description>
+  <Label>Notify me about</Label>
+  <CheckboxField value="releases">
+    <CheckboxButton>Releases</CheckboxButton>
+    <Description>When a new version is out</Description>
   </CheckboxField>
-  <CheckboxField value="item-b">
-    <CheckboxButton>Item B</CheckboxButton>
-    <Description>Optional description</Description>
+  <CheckboxField value="discussions">
+    <CheckboxButton>Discussions</CheckboxButton>
+    <Description>When someone replies to you</Description>
   </CheckboxField>
-  <Description>This is a description for a field</Description>
+  <Description>You can change this at any time.</Description>
 </CheckboxGroup>
 ```
 
@@ -49,16 +49,16 @@ import { CheckboxButton, CheckboxField, CheckboxGroup, Description, Label } from
 import { CheckboxButton, CheckboxField, CheckboxGroup, Description, Label } from "@ui-kit.ai/components";
 
 <CheckboxGroup isInvalid>
-  <Label>This is a label for a field</Label>
-  <CheckboxField value="item-a">
-    <CheckboxButton>Item A</CheckboxButton>
-    <Description>Optional description</Description>
+  <Label>Notify me about</Label>
+  <CheckboxField value="releases">
+    <CheckboxButton>Releases</CheckboxButton>
+    <Description>When a new version is out</Description>
   </CheckboxField>
-  <CheckboxField value="item-b">
-    <CheckboxButton>Item B</CheckboxButton>
-    <Description>Optional description</Description>
+  <CheckboxField value="discussions">
+    <CheckboxButton>Discussions</CheckboxButton>
+    <Description>When someone replies to you</Description>
   </CheckboxField>
-  <Description>This is a description for a field</Description>
+  <Description>You can change this at any time.</Description>
 </CheckboxGroup>
 ```
 
@@ -105,8 +105,8 @@ export default function CheckboxGroupWithReactHookForm({
             <CheckboxField inputRef={ref} value="releases">
               <CheckboxButton>Releases</CheckboxButton>
             </CheckboxField>
-            <CheckboxField value="advisories">
-              <CheckboxButton>Security advisories</CheckboxButton>
+            <CheckboxField value="discussions">
+              <CheckboxButton>Discussions</CheckboxButton>
             </CheckboxField>
             <FieldError>{fieldState.error?.message}</FieldError>
           </CheckboxGroup>
@@ -173,8 +173,8 @@ export default function CheckboxGroupWithTanStackForm({
             <CheckboxField inputRef={control} value="releases">
               <CheckboxButton>Releases</CheckboxButton>
             </CheckboxField>
-            <CheckboxField value="advisories">
-              <CheckboxButton>Security advisories</CheckboxButton>
+            <CheckboxField value="discussions">
+              <CheckboxButton>Discussions</CheckboxButton>
             </CheckboxField>
             <FieldError>{field.state.meta.errors[0]}</FieldError>
           </CheckboxGroup>
@@ -243,8 +243,8 @@ export default function CheckboxGroupWithConform({
         <CheckboxField inputRef={control} value="releases">
           <CheckboxButton>Releases</CheckboxButton>
         </CheckboxField>
-        <CheckboxField value="advisories">
-          <CheckboxButton>Security advisories</CheckboxButton>
+        <CheckboxField value="discussions">
+          <CheckboxButton>Discussions</CheckboxButton>
         </CheckboxField>
         <FieldError>{fields.events.errors}</FieldError>
       </CheckboxGroup>
@@ -298,8 +298,8 @@ export default function CheckboxGroupWithFormisch({
             <CheckboxField inputRef={field.props.ref} value="releases">
               <CheckboxButton>Releases</CheckboxButton>
             </CheckboxField>
-            <CheckboxField value="advisories">
-              <CheckboxButton>Security advisories</CheckboxButton>
+            <CheckboxField value="discussions">
+              <CheckboxButton>Discussions</CheckboxButton>
             </CheckboxField>
             <FieldError>{field.errors?.[0]}</FieldError>
           </CheckboxGroup>
@@ -358,8 +358,8 @@ export default function CheckboxGroupWithFormik({
         <CheckboxField inputRef={control} value="releases">
           <CheckboxButton>Releases</CheckboxButton>
         </CheckboxField>
-        <CheckboxField value="advisories">
-          <CheckboxButton>Security advisories</CheckboxButton>
+        <CheckboxField value="discussions">
+          <CheckboxButton>Discussions</CheckboxButton>
         </CheckboxField>
         <FieldError>{error}</FieldError>
       </CheckboxGroup>

@@ -7,7 +7,7 @@ export default function LinkWithIcon() {
             className='flex items-center gap-1'
             href='#'
         >
-            Learn more
+            View on GitHub
             <IconExternalLink className='size-4' />
         </Link>
     )

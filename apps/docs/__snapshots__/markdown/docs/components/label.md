@@ -7,7 +7,7 @@
 ```tsx
 import { Label } from "@ui-kit.ai/components";
 
-<Label>This is a label</Label>
+<Label>Package name</Label>
 ```
 
 ## Props

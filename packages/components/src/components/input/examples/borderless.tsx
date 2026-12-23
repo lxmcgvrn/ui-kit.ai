@@ -8,7 +8,7 @@ export default function InputBorderless() {
         >
             <Input
                 isBorderless
-                placeholder='This is a placeholder'
+                placeholder='Package name'
             />
         </div>
     )

@@ -8,7 +8,7 @@ export default function TextAreaDisabled() {
         >
             <TextArea
                 disabled
-                placeholder='This is a placeholder'
+                placeholder='What changed in this release?'
             />
         </div>
     )

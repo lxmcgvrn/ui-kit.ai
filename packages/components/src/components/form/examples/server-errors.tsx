@@ -4,10 +4,10 @@ export default function FormServerErrors() {
     return (
         <Form
             className='w-full max-w-sm'
-            validationErrors={{ name: 'paperkite is already taken' }}
+            validationErrors={{ name: 'react is already taken' }}
         >
             <TextField
-                defaultValue='paperkite'
+                defaultValue='react'
                 name='name'
             >
                 <Label>Package name</Label>

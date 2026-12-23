@@ -1,4 +1,4 @@
-import { IconInfoCircle } from '@tabler/icons-react'
+import { IconAlertTriangle } from '@tabler/icons-react'
 import { Alert } from '@ui-kit.ai/components'
 
 export default function AlertIntentWarning() {
@@ -8,9 +8,9 @@ export default function AlertIntentWarning() {
             data-example-layout
         >
             <Alert
-                icon={<IconInfoCircle />}
+                icon={<IconAlertTriangle />}
                 intent='warning'
-                text='You do not have any active subscriptions.'
+                text='This package is deprecated.'
             />
         </div>
     )

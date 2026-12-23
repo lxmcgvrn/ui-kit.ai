@@ -9,9 +9,13 @@
 import { Disclosure, DisclosureButton, DisclosurePanel } from "@ui-kit.ai/components";
 
 <Disclosure defaultExpanded>
-  <DisclosureButton>Toggle Content</DisclosureButton>
+  <DisclosureButton>What&apos;s included?</DisclosureButton>
   <DisclosurePanel>
-    <p>This is the content inside the disclosure panel.</p>
+    <p>
+      More than 40 React components: buttons, forms, menus, tables, dialogs,
+      code blocks and a chat, in light and dark mode. Each one is documented,
+      with examples to copy.
+    </p>
   </DisclosurePanel>
 </Disclosure>
 ```
