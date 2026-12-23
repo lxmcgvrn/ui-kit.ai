@@ -1,4 +1,11 @@
-import { NavigationTree, NavigationTreeItem } from '@ui-kit.ai/components'
+import {
+    NavigationTree,
+    NavigationTreeHeader,
+    NavigationTreeItem,
+    NavigationTreeItemContent,
+    NavigationTreeItemLink,
+    NavigationTreeSection,
+} from '@ui-kit.ai/components'
 
 export default function NavigationTreeDefault() {
     return (
@@ -9,37 +16,46 @@ export default function NavigationTreeDefault() {
             <nav aria-label='Docs'>
                 <NavigationTree
                     aria-label='Pages'
-                    defaultExpandedKeys={['getting-started', 'components']}
                     selectedRoute='#installation'
                 >
-                    <NavigationTreeItem
-                        id='getting-started'
-                        title='Getting started'
-                        variant='category'
-                    >
+                    <NavigationTreeSection>
+                        <NavigationTreeHeader>Getting started</NavigationTreeHeader>
                         <NavigationTreeItem
                             href='#introduction'
-                            title='Introduction'
-                        />
+                            textValue='Introduction'
+                        >
+                            <NavigationTreeItemContent>
+                                <NavigationTreeItemLink>Introduction</NavigationTreeItemLink>
+                            </NavigationTreeItemContent>
+                        </NavigationTreeItem>
                         <NavigationTreeItem
                             href='#installation'
-                            title='Installation'
-                        />
-                    </NavigationTreeItem>
-                    <NavigationTreeItem
-                        id='components'
-                        title='Components'
-                        variant='category'
-                    >
+                            textValue='Installation'
+                        >
+                            <NavigationTreeItemContent>
+                                <NavigationTreeItemLink>Installation</NavigationTreeItemLink>
+                            </NavigationTreeItemContent>
+                        </NavigationTreeItem>
+                    </NavigationTreeSection>
+                    <NavigationTreeSection>
+                        <NavigationTreeHeader>Components</NavigationTreeHeader>
                         <NavigationTreeItem
                             href='#button'
-                            title='Button'
-                        />
+                            textValue='Button'
+                        >
+                            <NavigationTreeItemContent>
+                                <NavigationTreeItemLink>Button</NavigationTreeItemLink>
+                            </NavigationTreeItemContent>
+                        </NavigationTreeItem>
                         <NavigationTreeItem
                             href='#card'
-                            title='Card'
-                        />
-                    </NavigationTreeItem>
+                            textValue='Card'
+                        >
+                            <NavigationTreeItemContent>
+                                <NavigationTreeItemLink>Card</NavigationTreeItemLink>
+                            </NavigationTreeItemContent>
+                        </NavigationTreeItem>
+                    </NavigationTreeSection>
                 </NavigationTree>
             </nav>
         </div>

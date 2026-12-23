@@ -1,5 +1,10 @@
 import { IconBook, IconComponents, IconPalette } from '@tabler/icons-react'
-import { NavigationTree, NavigationTreeItem } from '@ui-kit.ai/components'
+import {
+    NavigationTree,
+    NavigationTreeItem,
+    NavigationTreeItemContent,
+    NavigationTreeItemLink,
+} from '@ui-kit.ai/components'
 
 export default function NavigationTreeIcons() {
     return (
@@ -13,19 +18,37 @@ export default function NavigationTreeIcons() {
             >
                 <NavigationTreeItem
                     href='#docs'
-                    icon={<IconBook />}
-                    title='Docs'
-                />
+                    textValue='Docs'
+                >
+                    <NavigationTreeItemContent>
+                        <NavigationTreeItemLink>
+                            <IconBook />
+                            Docs
+                        </NavigationTreeItemLink>
+                    </NavigationTreeItemContent>
+                </NavigationTreeItem>
                 <NavigationTreeItem
                     href='#components'
-                    icon={<IconComponents />}
-                    title='Components'
-                />
+                    textValue='Components'
+                >
+                    <NavigationTreeItemContent>
+                        <NavigationTreeItemLink>
+                            <IconComponents />
+                            Components
+                        </NavigationTreeItemLink>
+                    </NavigationTreeItemContent>
+                </NavigationTreeItem>
                 <NavigationTreeItem
                     href='#theme'
-                    icon={<IconPalette />}
-                    title='Theme'
-                />
+                    textValue='Theme'
+                >
+                    <NavigationTreeItemContent>
+                        <NavigationTreeItemLink>
+                            <IconPalette />
+                            Theme
+                        </NavigationTreeItemLink>
+                    </NavigationTreeItemContent>
+                </NavigationTreeItem>
             </NavigationTree>
         </div>
     )

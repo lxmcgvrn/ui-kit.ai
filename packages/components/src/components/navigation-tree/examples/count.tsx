@@ -1,4 +1,9 @@
-import { NavigationTree, NavigationTreeItem } from '@ui-kit.ai/components'
+import {
+    NavigationTree,
+    NavigationTreeItem,
+    NavigationTreeItemContent,
+    NavigationTreeItemLink,
+} from '@ui-kit.ai/components'
 
 export default function NavigationTreeCount() {
     return (
@@ -12,18 +17,34 @@ export default function NavigationTreeCount() {
             >
                 <NavigationTreeItem
                     href='#code'
-                    title='Code'
-                />
+                    textValue='Code'
+                >
+                    <NavigationTreeItemContent>
+                        <NavigationTreeItemLink>Code</NavigationTreeItemLink>
+                    </NavigationTreeItemContent>
+                </NavigationTreeItem>
                 <NavigationTreeItem
-                    count={12}
                     href='#issues'
-                    title='Issues'
-                />
+                    textValue='Issues'
+                >
+                    <NavigationTreeItemContent>
+                        <NavigationTreeItemLink>
+                            Issues
+                            <span className='ml-auto text-xs'>12</span>
+                        </NavigationTreeItemLink>
+                    </NavigationTreeItemContent>
+                </NavigationTreeItem>
                 <NavigationTreeItem
-                    count={3}
                     href='#pull-requests'
-                    title='Pull requests'
-                />
+                    textValue='Pull requests'
+                >
+                    <NavigationTreeItemContent>
+                        <NavigationTreeItemLink>
+                            Pull requests
+                            <span className='ml-auto text-xs'>3</span>
+                        </NavigationTreeItemLink>
+                    </NavigationTreeItemContent>
+                </NavigationTreeItem>
             </NavigationTree>
         </div>
     )

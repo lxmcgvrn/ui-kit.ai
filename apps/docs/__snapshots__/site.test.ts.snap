@@ -68,7 +68,7 @@ exports[`/docs/components/markdown 1`] = `{"document":16043,"font":173580,"style
 
 exports[`/docs/components/menu 1`] = `{"document":30481,"font":173580,"stylesheet":13294,"script":288291}`;
 
-exports[`/docs/components/navigation-tree 1`] = `{"document":36614,"font":173580,"stylesheet":13294,"script":287737}`;
+exports[`/docs/components/navigation-tree 1`] = `{"document":50250,"font":173580,"stylesheet":13312,"script":288175}`;
 
 exports[`/docs/components/popover 1`] = `{"document":34319,"font":173580,"stylesheet":13294,"script":288291}`;
 

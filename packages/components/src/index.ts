@@ -119,9 +119,17 @@ export {
 } from './components/menu/menu'
 export {
     NavigationTree,
+    NavigationTreeHeader,
+    type NavigationTreeHeaderProps,
     NavigationTreeItem,
+    NavigationTreeItemContent,
+    type NavigationTreeItemContentProps,
+    NavigationTreeItemLink,
+    type NavigationTreeItemLinkProps,
     type NavigationTreeItemProps,
     type NavigationTreeProps,
+    NavigationTreeSection,
+    type NavigationTreeSectionProps,
 } from './components/navigation-tree/navigation-tree'
 export {
     Popover,
