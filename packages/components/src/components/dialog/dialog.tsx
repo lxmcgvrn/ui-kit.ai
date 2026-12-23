@@ -133,7 +133,7 @@ export function DialogContent({ ref, ...props }: DialogContentProps) {
             {...props}
             className={twMerge(
                 'scrollbar-thin overflow-y-auto',
-                'text-base',
+                'text-sm',
                 'shrink grow',
                 // padding
                 'p-4',

@@ -24,8 +24,8 @@ export default function DialogModalExample() {
                         </DialogHeader>
                         <DialogContent>
                             <p>
-                                <b>This action cannot be undone.</b> All of your account data will
-                                be permanently deleted.
+                                <b>This action cannot be undone.</b> All of your data will be
+                                permanently deleted, and you will be signed out.
                             </p>
                         </DialogContent>
                         <DialogFooter className='justify-end'>

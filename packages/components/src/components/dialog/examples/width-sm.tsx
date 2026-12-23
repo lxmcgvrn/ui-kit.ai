@@ -14,8 +14,8 @@ export default function DialogWidthSm() {
                 <DialogCloseButton />
             </DialogHeader>
             <DialogContent>
-                ui-kit.ai is an open source React component library for building AI apps. It has
-                everything from buttons and forms to chat, ready to use.
+                ui-kit.ai is an open source React component library for building rich AI apps. It
+                includes everything from buttons and forms to tables and chat, ready to use.
             </DialogContent>
         </Dialog>
     )

@@ -26,8 +26,8 @@ export default function DialogWithLongContent() {
                             {Array.from({ length: 20 }, (_, index) => (
                                 <p key={index}>
                                     ui-kit.ai is an open source React component library for building
-                                    AI apps. It has everything from buttons and forms to chat, ready
-                                    to use.
+                                    rich AI apps. It includes everything from buttons and forms to
+                                    tables and chat, ready to use.
                                 </p>
                             ))}
                         </DialogContent>

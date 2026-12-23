@@ -15,8 +15,8 @@ import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogH
   </DialogHeader>
   <DialogContent>
     <p>
-      <b>This action cannot be undone.</b> All of your account data will be
-      permanently deleted.
+      <b>This action cannot be undone.</b> All of your data will be permanently
+      deleted, and you will be signed out.
     </p>
   </DialogContent>
   <DialogFooter className="justify-end">
@@ -48,8 +48,8 @@ import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogH
         </DialogHeader>
         <DialogContent>
           <p>
-            <b>This action cannot be undone.</b> All of your account data will
-            be permanently deleted.
+            <b>This action cannot be undone.</b> All of your data will be
+            permanently deleted, and you will be signed out.
           </p>
         </DialogContent>
         <DialogFooter className="justify-end">
@@ -77,8 +77,9 @@ import { Dialog, DialogCloseButton, DialogContent, DialogHeader, DialogTitle } f
     <DialogCloseButton />
   </DialogHeader>
   <DialogContent>
-    ui-kit.ai is an open source React component library for building AI apps. It
-    has everything from buttons and forms to chat, ready to use.
+    ui-kit.ai is an open source React component library for building rich AI
+    apps. It includes everything from buttons and forms to tables and chat,
+    ready to use.
   </DialogContent>
 </Dialog>
 ```
@@ -94,8 +95,9 @@ import { Dialog, DialogCloseButton, DialogContent, DialogHeader, DialogTitle } f
     <DialogCloseButton />
   </DialogHeader>
   <DialogContent>
-    ui-kit.ai is an open source React component library for building AI apps. It
-    has everything from buttons and forms to chat, ready to use.
+    ui-kit.ai is an open source React component library for building rich AI
+    apps. It includes everything from buttons and forms to tables and chat,
+    ready to use.
   </DialogContent>
 </Dialog>
 ```
@@ -111,8 +113,9 @@ import { Dialog, DialogCloseButton, DialogContent, DialogHeader, DialogTitle } f
     <DialogCloseButton />
   </DialogHeader>
   <DialogContent>
-    ui-kit.ai is an open source React component library for building AI apps. It
-    has everything from buttons and forms to chat, ready to use.
+    ui-kit.ai is an open source React component library for building rich AI
+    apps. It includes everything from buttons and forms to tables and chat,
+    ready to use.
   </DialogContent>
 </Dialog>
 ```
@@ -135,8 +138,8 @@ import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogH
           {Array.from({ length: 20 }, (_, index) => (
             <p key={index}>
               ui-kit.ai is an open source React component library for building
-              AI apps. It has everything from buttons and forms to chat, ready
-              to use.
+              rich AI apps. It includes everything from buttons and forms to
+              tables and chat, ready to use.
             </p>
           ))}
         </DialogContent>
