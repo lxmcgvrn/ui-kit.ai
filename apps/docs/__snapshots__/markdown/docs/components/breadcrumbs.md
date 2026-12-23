@@ -20,27 +20,15 @@ import { Breadcrumb, Breadcrumbs } from "@ui-kit.ai/components";
 ### Custom Items
 
 ```tsx
+import { IconHome } from "@tabler/icons-react";
 import { Breadcrumb, Breadcrumbs } from "@ui-kit.ai/components";
 
 <Breadcrumbs>
-  <Breadcrumb href="#">
-    <span className="flex items-center gap-1">
-      <span>🏠</span>
-      <span>Home</span>
-    </span>
+  <Breadcrumb aria-label="Home" href="#">
+    <IconHome className="size-4" />
   </Breadcrumb>
-  <Breadcrumb href="#">
-    <span className="flex items-center gap-1">
-      <span>📦</span>
-      <span>Products</span>
-    </span>
-  </Breadcrumb>
-  <Breadcrumb>
-    <span className="flex items-center gap-1">
-      <span>📄</span>
-      <span>Current Page</span>
-    </span>
-  </Breadcrumb>
+  <Breadcrumb href="#">Components</Breadcrumb>
+  <Breadcrumb>Breadcrumbs</Breadcrumb>
 </Breadcrumbs>
 ```
 

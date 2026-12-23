@@ -37,13 +37,13 @@ import { Button } from "@ui-kit.ai/components";
 import { IconStar } from "@tabler/icons-react";
 import { Button } from "@ui-kit.ai/components";
 
-<Button aria-label="button" isIcon variant="primary">
+<Button aria-label="Favorite" isIcon variant="primary">
   <IconStar />
 </Button>
-<Button aria-label="button" isIcon variant="secondary">
+<Button aria-label="Favorite" isIcon variant="secondary">
   <IconStar />
 </Button>
-<Button aria-label="button" isIcon variant="tertiary">
+<Button aria-label="Favorite" isIcon variant="tertiary">
   <IconStar />
 </Button>
 ```

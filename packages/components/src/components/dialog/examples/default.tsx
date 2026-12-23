@@ -1,5 +1,3 @@
-'use client'
-
 import {
     Button,
     Dialog,
@@ -19,24 +17,22 @@ export default function DialogDefault() {
             </DialogHeader>
             <DialogContent>
                 <p>
-                    <b>This action cannot be undone.</b> All of your account data will be
-                    permanently deleted.
+                    <b>This action cannot be undone.</b> All of your data will be permanently
+                    deleted, and you will be signed out.
                 </p>
             </DialogContent>
-            <DialogFooter>
+            <DialogFooter className='justify-end'>
                 <Button
-                    className='ml-auto'
                     slot='close'
                     variant='secondary'
                 >
                     Cancel
                 </Button>
                 <Button
-                    className='error'
-                    onPress={() => alert('Confirmed')}
-                    type='submit'
+                    intent='error'
+                    slot='close'
                 >
-                    Confirm
+                    Delete
                 </Button>
             </DialogFooter>
         </Dialog>

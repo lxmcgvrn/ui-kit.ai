@@ -1,5 +1,3 @@
-'use client'
-
 import {
     Button,
     Dialog,
@@ -16,57 +14,29 @@ import {
 export default function DialogWithLongContent() {
     return (
         <DialogTrigger>
-            <Button className='error'>Delete account</Button>
+            <Button variant='secondary'>About ui-kit.ai</Button>
             <DialogModalOverlay>
                 <DialogModal>
                     <Dialog>
                         <DialogHeader>
-                            <DialogTitle>Delete account</DialogTitle>
+                            <DialogTitle>About ui-kit.ai</DialogTitle>
                             <DialogCloseButton />
                         </DialogHeader>
-                        <DialogContent>
-                            <p className='mb-2'>
-                                Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque
-                                faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi
-                                pretium tellus duis convallis. Tempus leo eu aenean sed diam urna
-                                tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas.
-                                Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut
-                                hendrerit semper vel class aptent taciti sociosqu. Ad litora
-                                torquent per conubia nostra inceptos himenaeos.
-                            </p>
-                            <p className='mb-2'>
-                                Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque
-                                faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi
-                                pretium tellus duis convallis. Tempus leo eu aenean sed diam urna
-                                tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas.
-                                Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut
-                                hendrerit semper vel class aptent taciti sociosqu. Ad litora
-                                torquent per conubia nostra inceptos himenaeos.
-                            </p>
-                            <p className='mb-2'>
-                                Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque
-                                faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi
-                                pretium tellus duis convallis. Tempus leo eu aenean sed diam urna
-                                tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas.
-                                Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut
-                                hendrerit semper vel class aptent taciti sociosqu. Ad litora
-                                torquent per conubia nostra inceptos himenaeos.
-                            </p>
+                        <DialogContent className='flex flex-col gap-4'>
+                            {Array.from({ length: 20 }, (_, index) => (
+                                <p key={index}>
+                                    ui-kit.ai is an open source React component library for building
+                                    rich AI apps. It includes everything from buttons and forms to
+                                    tables and chat, ready to use.
+                                </p>
+                            ))}
                         </DialogContent>
-                        <DialogFooter>
+                        <DialogFooter className='justify-end'>
                             <Button
-                                className='ml-auto'
                                 slot='close'
                                 variant='secondary'
                             >
-                                Cancel
-                            </Button>
-                            <Button
-                                className='error'
-                                onPress={() => alert('Confirmed')}
-                                type='submit'
-                            >
-                                Confirm
+                                Close
                             </Button>
                         </DialogFooter>
                     </Dialog>

@@ -52,17 +52,13 @@ import { Button, Card, CardBody, CardFooter, CardHeader, CardTitle, Form, Input,
   </CardHeader>
   <CardBody>
     <Form id="invite">
-      <TextField isRequired name="username">
-        <Label>Username</Label>
-        <Input />
-      </TextField>
       <TextField isRequired name="email" type="email">
         <Label>Email address</Label>
         <Input />
       </TextField>
     </Form>
   </CardBody>
-  <CardFooter className="flex justify-end">
+  <CardFooter className="justify-end">
     <Button form="invite" type="submit" variant="primary">
       Send invite
     </Button>

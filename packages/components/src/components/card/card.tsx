@@ -101,7 +101,7 @@ export function CardBody(props: CardBodyProps) {
     return (
         <div
             {...props}
-            className={twMerge('my-4 px-4 text-base', props.className)}
+            className={twMerge('my-4 px-4 text-sm', props.className)}
         />
     )
 }

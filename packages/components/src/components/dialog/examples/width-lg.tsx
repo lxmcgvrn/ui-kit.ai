@@ -1,11 +1,7 @@
-'use client'
-
 import {
-    Button,
     Dialog,
     DialogCloseButton,
     DialogContent,
-    DialogFooter,
     DialogHeader,
     DialogTitle,
 } from '@ui-kit.ai/components'
@@ -14,31 +10,13 @@ export default function DialogWidthLg() {
     return (
         <Dialog width='lg'>
             <DialogHeader>
-                <DialogTitle>Delete account</DialogTitle>
+                <DialogTitle>About ui-kit.ai</DialogTitle>
                 <DialogCloseButton />
             </DialogHeader>
             <DialogContent>
-                <p>
-                    <b>This action cannot be undone.</b> All of your account data will be
-                    permanently deleted.
-                </p>
+                ui-kit.ai is an open source React component library for building rich AI apps. It
+                includes everything from buttons and forms to tables and chat, ready to use.
             </DialogContent>
-            <DialogFooter>
-                <Button
-                    className='ml-auto'
-                    slot='close'
-                    variant='secondary'
-                >
-                    Cancel
-                </Button>
-                <Button
-                    className='error'
-                    onPress={() => alert('Confirmed')}
-                    type='submit'
-                >
-                    Confirm
-                </Button>
-            </DialogFooter>
         </Dialog>
     )
 }

@@ -61,7 +61,7 @@ const dialogStyles = tv({
         'text-left',
         'bg-base-raised',
         // height
-        'h-dvh max-h-dvh md:h-[unset]',
+        'h-dvh max-h-dvh md:h-[unset] md:max-h-[inherit]',
         'w-full max-w-dvw',
         // border
         'rounded-none md:rounded-lg',
@@ -133,7 +133,7 @@ export function DialogContent({ ref, ...props }: DialogContentProps) {
             {...props}
             className={twMerge(
                 'scrollbar-thin overflow-y-auto',
-                'text-base',
+                'text-sm',
                 'shrink grow',
                 // padding
                 'p-4',

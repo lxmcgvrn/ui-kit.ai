@@ -70,7 +70,7 @@ export function EmptyState({
             >
                 {title}
             </Heading>
-            {body != null ? <p className='mb-4 max-w-lg text-base text-balance'>{body}</p> : null}
+            {body != null ? <p className='mb-4 max-w-lg text-sm text-balance'>{body}</p> : null}
 
             {actions && actions.length > 0 ? (
                 <div
