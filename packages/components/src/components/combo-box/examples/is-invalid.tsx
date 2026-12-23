@@ -1,11 +1,10 @@
-import { IconApple, IconBanana, IconCarrot, IconLeaf, IconSearch } from '@tabler/icons-react'
+import { IconApple, IconBanana, IconCherry, IconSearch } from '@tabler/icons-react'
 import {
     ComboBox,
     ComboBoxButton,
     ComboBoxClearButton,
     ComboBoxFieldGroup,
     ComboBoxInput,
-    Description,
     Label,
 } from '@ui-kit.ai/components'
 
@@ -18,25 +17,12 @@ export default function ComboBoxIsInvalid() {
             <ComboBox
                 isInvalid
                 items={[
-                    {
-                        id: 'fruits',
-                        items: [
-                            { icon: <IconBanana />, id: 'banana', textValue: 'Banana' },
-                            { icon: <IconApple />, id: 'apple', textValue: 'Apple' },
-                        ],
-                        textValue: 'Fruits',
-                    },
-                    {
-                        id: 'vegetables',
-                        items: [
-                            { icon: <IconCarrot />, id: 'carrot', textValue: 'Carrot' },
-                            { icon: <IconLeaf />, id: 'spinach', textValue: 'Spinach' },
-                        ],
-                        textValue: 'Vegetables',
-                    },
+                    { icon: <IconApple />, id: 'apple', textValue: 'Apple' },
+                    { icon: <IconBanana />, id: 'banana', textValue: 'Banana' },
+                    { icon: <IconCherry />, id: 'cherry', textValue: 'Cherry' },
                 ]}
             >
-                <Label>This is a label for a field</Label>
+                <Label>Favorite fruit</Label>
                 <ComboBoxFieldGroup>
                     <ComboBoxInput
                         icon={<IconSearch />}
@@ -45,7 +31,6 @@ export default function ComboBoxIsInvalid() {
                     <ComboBoxClearButton />
                     <ComboBoxButton />
                 </ComboBoxFieldGroup>
-                <Description>This is a description for a field</Description>
             </ComboBox>
         </div>
     )

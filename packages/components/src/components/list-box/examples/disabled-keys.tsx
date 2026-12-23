@@ -1,4 +1,4 @@
-import { IconApple, IconBanana, IconCarrot, IconLeaf } from '@tabler/icons-react'
+import { IconApple, IconBanana, IconCherry } from '@tabler/icons-react'
 import { ListBox } from '@ui-kit.ai/components'
 
 export default function ListBoxDisabledKeys() {
@@ -8,25 +8,12 @@ export default function ListBoxDisabledKeys() {
             data-example-layout
         >
             <ListBox
-                aria-label='Food'
-                disabledKeys={['carrot', 'spinach']}
+                aria-label='Fruit'
+                disabledKeys={['banana']}
                 items={[
-                    {
-                        id: 'fruits',
-                        items: [
-                            { icon: <IconBanana />, id: 'banana', textValue: 'Banana' },
-                            { icon: <IconApple />, id: 'apple', textValue: 'Apple' },
-                        ],
-                        textValue: 'Fruits',
-                    },
-                    {
-                        id: 'vegetables',
-                        items: [
-                            { icon: <IconCarrot />, id: 'carrot', textValue: 'Carrot' },
-                            { icon: <IconLeaf />, id: 'spinach', textValue: 'Spinach' },
-                        ],
-                        textValue: 'Vegetables',
-                    },
+                    { icon: <IconApple />, id: 'apple', textValue: 'Apple' },
+                    { icon: <IconBanana />, id: 'banana', textValue: 'Banana' },
+                    { icon: <IconCherry />, id: 'cherry', textValue: 'Cherry' },
                 ]}
             />
         </div>

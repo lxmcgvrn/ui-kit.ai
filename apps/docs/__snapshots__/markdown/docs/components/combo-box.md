@@ -32,37 +32,23 @@ import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, Comb
 ### With disabled keys
 
 ```tsx
-import { IconApple, IconBanana, IconCarrot, IconLeaf, IconSearch } from "@tabler/icons-react";
-import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput, Description, Label } from "@ui-kit.ai/components";
+import { IconApple, IconBanana, IconCherry, IconSearch } from "@tabler/icons-react";
+import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput, Label } from "@ui-kit.ai/components";
 
 <ComboBox
-  disabledKeys={["carrot", "spinach"]}
+  disabledKeys={["banana"]}
   items={[
-    {
-      id: "fruits",
-      items: [
-        { icon: <IconBanana />, id: "banana", textValue: "Banana" },
-        { icon: <IconApple />, id: "apple", textValue: "Apple" },
-      ],
-      textValue: "Fruits",
-    },
-    {
-      id: "vegetables",
-      items: [
-        { icon: <IconCarrot />, id: "carrot", textValue: "Carrot" },
-        { icon: <IconLeaf />, id: "spinach", textValue: "Spinach" },
-      ],
-      textValue: "Vegetables",
-    },
+    { icon: <IconApple />, id: "apple", textValue: "Apple" },
+    { icon: <IconBanana />, id: "banana", textValue: "Banana" },
+    { icon: <IconCherry />, id: "cherry", textValue: "Cherry" },
   ]}
 >
-  <Label>This is a label for a field</Label>
+  <Label>Favorite fruit</Label>
   <ComboBoxFieldGroup>
     <ComboBoxInput icon={<IconSearch />} placeholder="Type to search..." />
     <ComboBoxClearButton />
     <ComboBoxButton />
   </ComboBoxFieldGroup>
-  <Description>This is a description for a field</Description>
 </ComboBox>
 ```
 
@@ -90,74 +76,46 @@ import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, Comb
 ### Disabled
 
 ```tsx
-import { IconApple, IconBanana, IconCarrot, IconLeaf, IconSearch } from "@tabler/icons-react";
-import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput, Description, Label } from "@ui-kit.ai/components";
+import { IconApple, IconBanana, IconCherry, IconSearch } from "@tabler/icons-react";
+import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput, Label } from "@ui-kit.ai/components";
 
 <ComboBox
   isDisabled
   items={[
-    {
-      id: "fruits",
-      items: [
-        { icon: <IconBanana />, id: "banana", textValue: "Banana" },
-        { icon: <IconApple />, id: "apple", textValue: "Apple" },
-      ],
-      textValue: "Fruits",
-    },
-    {
-      id: "vegetables",
-      items: [
-        { icon: <IconCarrot />, id: "carrot", textValue: "Carrot" },
-        { icon: <IconLeaf />, id: "spinach", textValue: "Spinach" },
-      ],
-      textValue: "Vegetables",
-    },
+    { icon: <IconApple />, id: "apple", textValue: "Apple" },
+    { icon: <IconBanana />, id: "banana", textValue: "Banana" },
+    { icon: <IconCherry />, id: "cherry", textValue: "Cherry" },
   ]}
 >
-  <Label>This is a label for a field</Label>
+  <Label>Favorite fruit</Label>
   <ComboBoxFieldGroup>
     <ComboBoxInput icon={<IconSearch />} placeholder="Type to search..." />
     <ComboBoxClearButton />
     <ComboBoxButton />
   </ComboBoxFieldGroup>
-  <Description>This is a description for a field</Description>
 </ComboBox>
 ```
 
 ### Invalid
 
 ```tsx
-import { IconApple, IconBanana, IconCarrot, IconLeaf, IconSearch } from "@tabler/icons-react";
-import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput, Description, Label } from "@ui-kit.ai/components";
+import { IconApple, IconBanana, IconCherry, IconSearch } from "@tabler/icons-react";
+import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput, Label } from "@ui-kit.ai/components";
 
 <ComboBox
   isInvalid
   items={[
-    {
-      id: "fruits",
-      items: [
-        { icon: <IconBanana />, id: "banana", textValue: "Banana" },
-        { icon: <IconApple />, id: "apple", textValue: "Apple" },
-      ],
-      textValue: "Fruits",
-    },
-    {
-      id: "vegetables",
-      items: [
-        { icon: <IconCarrot />, id: "carrot", textValue: "Carrot" },
-        { icon: <IconLeaf />, id: "spinach", textValue: "Spinach" },
-      ],
-      textValue: "Vegetables",
-    },
+    { icon: <IconApple />, id: "apple", textValue: "Apple" },
+    { icon: <IconBanana />, id: "banana", textValue: "Banana" },
+    { icon: <IconCherry />, id: "cherry", textValue: "Cherry" },
   ]}
 >
-  <Label>This is a label for a field</Label>
+  <Label>Favorite fruit</Label>
   <ComboBoxFieldGroup>
     <ComboBoxInput icon={<IconSearch />} placeholder="Type to search..." />
     <ComboBoxClearButton />
     <ComboBoxButton />
   </ComboBoxFieldGroup>
-  <Description>This is a description for a field</Description>
 </ComboBox>
 ```
 
@@ -165,7 +123,7 @@ import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, Comb
 
 ```tsx
 import { IconApple, IconBanana, IconCarrot, IconLeaf, IconSearch } from "@tabler/icons-react";
-import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput, Description, Label } from "@ui-kit.ai/components";
+import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput, Label } from "@ui-kit.ai/components";
 
 <ComboBox
   items={[
@@ -187,13 +145,12 @@ import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, Comb
     },
   ]}
 >
-  <Label>This is a label for a field</Label>
+  <Label>Favorite food</Label>
   <ComboBoxFieldGroup>
     <ComboBoxInput icon={<IconSearch />} placeholder="Type to search..." />
     <ComboBoxClearButton />
     <ComboBoxButton />
   </ComboBoxFieldGroup>
-  <Description>This is a description for a field</Description>
 </ComboBox>
 ```
 

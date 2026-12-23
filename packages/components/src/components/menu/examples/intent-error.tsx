@@ -3,8 +3,9 @@ import { Button, Menu, MenuTrigger, Popover } from '@ui-kit.ai/components'
 
 export default function MenuIntentError() {
     return (
-        <MenuTrigger defaultOpen>
+        <MenuTrigger>
             <Button
+                aria-label='Actions'
                 isIcon
                 variant='secondary'
             >

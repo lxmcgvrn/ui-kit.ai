@@ -5,12 +5,13 @@ export default function MenuWithSections() {
     return (
         <MenuTrigger>
             <Button
+                aria-label='Food'
                 isIcon
                 variant='secondary'
             >
                 <IconMenu2 />
             </Button>
-            <Popover>
+            <Popover placement='right'>
                 <Menu
                     items={[
                         {
