@@ -203,7 +203,7 @@ export const ComboBoxInput = ({ ref, ...props }: ComboBoxInputProps) => {
             defaultValue={value?.name ?? props.defaultValue}
             icon={icon ?? props.icon}
             onClick={(e) => {
-                state?.toggle(null, 'focus')
+                if (!e.currentTarget.readOnly) state?.toggle(null, 'focus')
                 props.onClick?.(e)
             }}
             placeholder={selectedItem?.value.name ?? props.placeholder ?? ''}

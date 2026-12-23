@@ -107,7 +107,7 @@ test('clears its value', async () => {
 })
 
 test.each([{ isDisabled: true }, { isReadOnly: true }])(
-    'cannot be cleared with %o',
+    "can't be typed in or cleared with %o",
     async (props) => {
         const screen = await render(
             <TextField
@@ -118,6 +118,10 @@ test.each([{ isDisabled: true }, { isReadOnly: true }])(
             </TextField>
         )
 
+        await userEvent.tab()
+        await userEvent.keyboard('s')
+
+        await expect.element(screen.getByRole('textbox', { name: 'City' })).toHaveValue('Paris')
         await expect.element(screen.getByRole('button', { name: 'Clear' })).toBeDisabled()
     }
 )

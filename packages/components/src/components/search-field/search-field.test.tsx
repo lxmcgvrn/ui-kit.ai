@@ -5,6 +5,8 @@ import { userEvent } from 'vitest/browser'
 
 import type { SearchFieldProps } from './search-field'
 
+import { Description } from '../description/description'
+import { FieldError } from '../field-error/field-error'
 import { FieldGroup } from '../field-group/field-group'
 import { Input } from '../input/input'
 import { Label } from '../label/label'
@@ -64,13 +66,32 @@ test('clears its value with Escape', async () => {
 })
 
 test.each([{ isDisabled: true }, { isReadOnly: true }])(
-    'cannot be cleared with %o',
+    "can't be typed in or cleared with %o",
     async (props) => {
         const screen = await render(field({ ...props, defaultValue: 'kite' }))
 
+        await userEvent.tab()
+        await userEvent.keyboard('s')
+
+        await expect.element(screen.getByRole('searchbox')).toHaveValue('kite')
         await expect.element(screen.getByRole('button', { name: 'Clear search' })).toBeDisabled()
     }
 )
+
+test('is described by its description and its error', async () => {
+    const screen = await render(
+        <SearchField isInvalid>
+            <Label>Search</Label>
+            <Input />
+            <Description>By name</Description>
+            <FieldError>Enter a name</FieldError>
+        </SearchField>
+    )
+    const input = screen.getByRole('searchbox', { name: 'Search' })
+
+    await expect.element(input).toBeInvalid()
+    await expect.element(input).toHaveAccessibleDescription('By name Enter a name')
+})
 
 test("gives each part's render props to `className` and `children`", async () => {
     const screen = await render(

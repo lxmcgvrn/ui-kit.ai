@@ -137,7 +137,7 @@ test('clears its value', async () => {
 })
 
 test.each([{ isDisabled: true }, { isReadOnly: true }])(
-    'cannot be cleared with %o',
+    "can't be opened, typed in or cleared with %o",
     async (props) => {
         const screen = await render(
             <ComboBox
@@ -148,7 +148,13 @@ test.each([{ isDisabled: true }, { isReadOnly: true }])(
                 {children}
             </ComboBox>
         )
+        const input = screen.getByRole('combobox')
 
+        await input.click({ force: true })
+        await expect.element(screen.getByRole('listbox')).not.toBeInTheDocument()
+        await userEvent.keyboard('s')
+
+        await expect.element(input).toHaveValue('Apple')
         await expect.element(screen.getByRole('button', { name: 'Clear' })).toBeDisabled()
     }
 )
