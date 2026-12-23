@@ -144,7 +144,6 @@ const javascript = {
     files: SOURCE_FILES,
     name: 'ui-kit/javascript',
     rules: {
-        // Prettier's config turns this off.
         curly: ['error', 'all'],
         eqeqeq: ['error', 'smart'],
         'no-console': ['error', { allow: ['warn', 'error', 'info'] }],
