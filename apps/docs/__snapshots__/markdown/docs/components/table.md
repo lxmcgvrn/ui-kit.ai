@@ -73,46 +73,42 @@ import { Cell, Column, Heading, Row, Table, TableBody, TableHeader } from "@ui-k
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 import { Button, Cell, Column, Label, Row, Select, SelectButton, Table, TableBody, TableHeader } from "@ui-kit.ai/components";
 
-<Table aria-label="Table">
+<Table aria-label="Stocks">
   <TableHeader>
     <Column isRowHeader>Code</Column>
     <Column>Name</Column>
-    <Column alignment="end">High</Column>
-    <Column alignment="end">Close</Column>
+    <Column alignment="end">Price</Column>
   </TableHeader>
   <TableBody>
     <Row>
       <Cell>TSLA</Cell>
       <Cell>Tesla Inc.</Cell>
-      <Cell alignment="end">720.00</Cell>
       <Cell alignment="end">735.00</Cell>
     </Row>
     <Row>
       <Cell>AMZN</Cell>
       <Cell>Amazon.com Inc.</Cell>
-      <Cell alignment="end">3450.00</Cell>
       <Cell alignment="end">3475.00</Cell>
     </Row>
     <Row>
       <Cell>GOOGL</Cell>
       <Cell>Alphabet Inc.</Cell>
-      <Cell alignment="end">2800.50</Cell>
       <Cell alignment="end">2825.00</Cell>
     </Row>
   </TableBody>
 </Table>
 <div className="mt-4 flex w-full items-center justify-between">
   <span className="text-lo-contrast block shrink-0 text-sm font-medium whitespace-nowrap">
-    1-10 of 100
+    7–9 of 100
   </span>
-  <div className="flex items-center justify-center gap-1">
+  <nav aria-label="Pages" className="flex items-center justify-center gap-1">
     <Button aria-label="Previous page" isIcon variant="tertiary">
       <IconChevronLeft />
     </Button>
     <Button aria-label="Page 2" isIcon variant="tertiary">
       2
     </Button>
-    <Button aria-label="Page 3" data-current isIcon variant="primary">
+    <Button aria-current="page" aria-label="Page 3" isIcon variant="primary">
       3
     </Button>
     <Button aria-label="Page 4" isIcon variant="tertiary">
@@ -121,14 +117,14 @@ import { Button, Cell, Column, Label, Row, Select, SelectButton, Table, TableBod
     <Button aria-label="Next page" isIcon variant="tertiary">
       <IconChevronRight />
     </Button>
-  </div>
+  </nav>
   <Select
     className="flex w-auto items-center gap-2"
-    defaultValue="10"
+    defaultValue="3"
     items={[
+      { id: "3", textValue: "3" },
+      { id: "5", textValue: "5" },
       { id: "10", textValue: "10" },
-      { id: "20", textValue: "20" },
-      { id: "50", textValue: "50" },
     ]}
   >
     <Label className="mb-0">Rows</Label>
