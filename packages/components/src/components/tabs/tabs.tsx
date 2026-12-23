@@ -39,7 +39,7 @@ export function Tabs(props: TabsProps) {
             {...props}
             className={(renderProps) =>
                 twMerge(
-                    'orientation-horizontal:flex-col flex',
+                    'orientation-horizontal:flex-col flex w-full',
                     typeof props.className === 'function'
                         ? props.className(renderProps)
                         : props.className
