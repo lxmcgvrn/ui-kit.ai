@@ -8,17 +8,27 @@
 ```tsx
 import { Tab, TabList, TabPanel, Tabs } from "@ui-kit.ai/components";
 
-<Tabs>
-  <TabList aria-label="Project" className="mb-2">
+<Tabs className="text-sm">
+  <TabList aria-label="About ui-kit.ai" className="mb-2">
     <Tab id="overview">Overview</Tab>
-    <Tab id="activity">Activity</Tab>
-    <Tab id="settings">Settings</Tab>
+    <Tab id="accessibility">Accessibility</Tab>
+    <Tab id="theme">Theme</Tab>
   </TabList>
   <TabPanel id="overview">
-    What the project is for, and who works on it.
+    ui-kit.ai is a React component library for building rich AI apps. It comes
+    as a single npm package, with everything from buttons and forms to tables
+    and chat, ready to use.
   </TabPanel>
-  <TabPanel id="activity">Everything that changed this week.</TabPanel>
-  <TabPanel id="settings">Its name, and who can see it.</TabPanel>
+  <TabPanel id="accessibility">
+    The interactive components are built with React Aria, so they work well with
+    a keyboard, a mouse, a touchscreen and a screen reader. A clear ring shows
+    keyboard focus.
+  </TabPanel>
+  <TabPanel id="theme">
+    The colors come from a Tailwind CSS theme, which you can customize in the
+    theme editor. Any theme you make comes with a light and a dark mode, with no
+    extra work.
+  </TabPanel>
 </Tabs>
 ```
 
@@ -50,17 +60,24 @@ import { Tab, TabList, TabPanel, Tabs } from "@ui-kit.ai/components";
 ```tsx
 import { Tab, TabList, TabPanel, Tabs } from "@ui-kit.ai/components";
 
-<Tabs orientation="vertical">
-  <TabList aria-label="Project" className="mr-4">
+<Tabs className="text-sm" orientation="vertical">
+  <TabList aria-label="About ui-kit.ai" className="mr-4">
     <Tab id="overview">Overview</Tab>
-    <Tab id="activity">Activity</Tab>
-    <Tab id="settings">Settings</Tab>
+    <Tab id="accessibility">Accessibility</Tab>
+    <Tab id="theme">Theme</Tab>
   </TabList>
   <TabPanel id="overview">
-    What the project is for, and who works on it.
+    ui-kit.ai has React components for building modern AI apps. It ships as one
+    npm package, with everything from buttons to chat, ready to use.
   </TabPanel>
-  <TabPanel id="activity">Everything that changed this week.</TabPanel>
-  <TabPanel id="settings">Its name, and who can see it.</TabPanel>
+  <TabPanel id="accessibility">
+    The components are built on React Aria, so they work with a keyboard, touch
+    and a screen reader. A clear ring always shows keyboard focus.
+  </TabPanel>
+  <TabPanel id="theme">
+    The colors come from a Tailwind CSS theme, which you can change in the theme
+    editor. Any theme you make works in light and dark mode.
+  </TabPanel>
 </Tabs>
 ```
 
