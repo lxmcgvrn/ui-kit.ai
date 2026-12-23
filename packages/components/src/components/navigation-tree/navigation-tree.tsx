@@ -20,6 +20,12 @@ import {
 } from 'react-aria-components'
 import { twMerge } from 'tailwind-variants'
 
+import {
+    collectionHeaderStyles,
+    collectionItemPaddingStyles,
+    collectionItemStyles,
+} from '../../styles/collection-item'
+
 /* -----------------------------------------------------------------------------
  * NavigationTree
  * ---------------------------------------------------------------------------*/
@@ -42,7 +48,7 @@ export function NavigationTree<T extends object>(props: NavigationTreeProps<T>) 
             {...props}
             className={(renderProps) =>
                 twMerge(
-                    'flex w-full flex-col gap-px',
+                    'w-full',
                     typeof props.className === 'function'
                         ? props.className(renderProps)
                         : props.className
@@ -77,7 +83,7 @@ export function NavigationTreeSection<T extends object>(props: NavigationTreeSec
     return (
         <RACNavigationTreeSection
             {...props}
-            className={twMerge('flex flex-col gap-px not-first:mt-4', props.className)}
+            className={twMerge('not-first:mt-4', props.className)}
         />
     )
 }
@@ -105,10 +111,7 @@ export function NavigationTreeHeader(props: NavigationTreeHeaderProps) {
     return (
         <RACNavigationTreeHeader
             {...props}
-            className={twMerge(
-                'text-lo-contrast px-2 py-1 text-xs font-medium select-none',
-                props.className
-            )}
+            className={twMerge(collectionHeaderStyles(), props.className)}
         />
     )
 }
@@ -134,18 +137,14 @@ export function NavigationTreeItem<T extends object>(props: NavigationTreeItemPr
             {...props}
             className={(renderProps) =>
                 twMerge(
+                    collectionItemStyles(),
                     'group/navigation-tree-item',
-                    'flex items-center',
-                    'text-lo-contrast text-sm font-medium',
-                    'focus-ring-inset rounded-sm select-none',
-                    'transition-colors forced-color-adjust-none',
-                    // hover
-                    'hover:bg-tint',
-                    // the current page, or the folded item that hides it
-                    'current:bg-tint current:text-hi-contrast',
-                    'data-current-ancestor:not-expanded:text-hi-contrast',
-                    // disabled
-                    'disabled:text-placeholder',
+                    // indents each level by an icon and its gap
+                    'pl-[calc((var(--tree-item-level)-1)*(1em+(--spacing(1.5))))]',
+                    // the current page
+                    'not-focus-visible:current:bg-tint current:font-medium',
+                    // the folded item that hides it
+                    'data-current-ancestor:not-expanded:font-medium',
                     typeof props.className === 'function'
                         ? props.className(renderProps)
                         : props.className
@@ -178,7 +177,8 @@ export function NavigationTreeItemContent({ children }: NavigationTreeItemConten
                     {children}
                     {hasChildItems ? (
                         <RACButton
-                            className='svg-lh text-placeholder focus-ring mr-2 rounded-sm'
+                            className='svg-lh text-placeholder focus-ring mr-2 rounded-sm
+                                group-focus-visible/navigation-tree-item:text-inherit'
                             slot='chevron'
                         >
                             <IconChevronRight
@@ -209,9 +209,8 @@ export function NavigationTreeItemLink(props: NavigationTreeItemLinkProps) {
             {...props}
             className={(renderProps) =>
                 twMerge(
-                    'svg-lh flex min-w-0 flex-1 cursor-default items-center gap-2 py-1 pr-2 outline-0',
-                    // indents each level by an icon and its gap
-                    'pl-[calc(--spacing(2)+(var(--tree-item-level)-1)*(1em+(--spacing(2))))]',
+                    collectionItemPaddingStyles(),
+                    'svg-lh flex min-w-0 flex-1 cursor-default items-center gap-1.5 outline-0',
                     typeof props.className === 'function'
                         ? props.className(renderProps)
                         : props.className

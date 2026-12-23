@@ -25,7 +25,7 @@ export function SideNav() {
     return (
         <Sidebar
             aria-label='Docs'
-            className='hidden px-4 md:block'
+            className='hidden px-3 md:block'
         >
             <NavigationTree
                 aria-label='Pages'

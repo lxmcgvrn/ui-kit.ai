@@ -14,7 +14,7 @@ export function TableOfContents({ headings }: { headings: DocsHeading[] }) {
     return (
         <section className='mb-4'>
             <Heading
-                className='text-lo-contrast mb-2 ml-1 text-sm'
+                className='text-lo-contrast mb-2 ml-3 text-sm'
                 level={3}
             >
                 On this page
@@ -22,7 +22,7 @@ export function TableOfContents({ headings }: { headings: DocsHeading[] }) {
             <ListBox
                 aria-label='On this page'
                 items={headings.map(({ id, level, text }) => ({
-                    className: level > 2 ? 'pl-4' : undefined,
+                    className: level > 2 ? 'pl-5' : undefined,
                     href: `#${id}`,
                     id,
                     textValue: text,

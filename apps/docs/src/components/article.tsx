@@ -7,7 +7,7 @@ export function Article({ children, headings }: { children: ReactNode; headings:
     return (
         <>
             <main className='w-full max-w-3xl py-8 px-4 min-w-0 mx-auto'>{children}</main>
-            <nav className='hidden md:block h-[calc(100dvh-3rem)] sticky top-12 px-4 py-6 min-w-0 overflow-y-auto scrollbar-thin'>
+            <nav className='hidden md:block h-[calc(100dvh-3rem)] sticky top-12 px-3 py-6 min-w-0 overflow-y-auto scrollbar-thin'>
                 <TableOfContents headings={JSON.parse(headings) as DocsHeading[]} />
             </nav>
         </>

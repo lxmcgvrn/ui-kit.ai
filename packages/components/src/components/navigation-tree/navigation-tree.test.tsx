@@ -215,31 +215,31 @@ test("allows overriding each part's styles with `className`", async () => {
     const item = screen.getByRole('row', { name: 'Docs' })
     const link = screen.getByRole('link')
     await expect.element(tree).toHaveClass('w-full')
-    await expect.element(section).toHaveClass('gap-px')
+    await expect.element(section).toHaveClass('not-first:mt-4')
     await expect.element(header).toHaveClass('text-xs')
     await expect.element(item).toHaveClass('rounded-sm')
-    await expect.element(link).toHaveClass('gap-2')
+    await expect.element(link).toHaveClass('gap-1.5')
 
     await screen.rerender(
         parts({
             header: 'text-sm',
             item: 'rounded-lg',
             link: 'gap-4',
-            section: 'gap-1',
+            section: 'not-first:mt-8',
             tree: 'w-sm',
         })
     )
 
     await expect.element(tree).toHaveClass('w-sm')
     await expect.element(tree).not.toHaveClass('w-full')
-    await expect.element(section).toHaveClass('gap-1')
-    await expect.element(section).not.toHaveClass('gap-px')
+    await expect.element(section).toHaveClass('not-first:mt-8')
+    await expect.element(section).not.toHaveClass('not-first:mt-4')
     await expect.element(header).toHaveClass('text-sm')
     await expect.element(header).not.toHaveClass('text-xs')
     await expect.element(item).toHaveClass('rounded-lg')
     await expect.element(item).not.toHaveClass('rounded-sm')
     await expect.element(link).toHaveClass('gap-4')
-    await expect.element(link).not.toHaveClass('gap-2')
+    await expect.element(link).not.toHaveClass('gap-1.5')
 })
 
 test('gives refs to each of its parts', async () => {

@@ -21,6 +21,12 @@ import type {
 import type { ListBox } from '../list-box/list-box'
 import type { Menu } from '../menu/menu'
 
+import {
+    collectionHeaderStyles,
+    collectionItemPaddingStyles,
+    collectionItemStyles,
+} from '../../styles/collection-item'
+
 /**
  * Renders an option, or a section of options, in a {@linkcode ListBox} or {@linkcode Menu}.
  */
@@ -78,18 +84,7 @@ function OptionsItem<TType extends OptionType>({
         >
             {({ isSelected }) => (
                 <>
-                    {props.icon != null ? (
-                        <div
-                            className={twMerge(
-                                'flex',
-                                'text-lo-contrast group-focus-visible/options-item:text-inherit',
-                                'pointer-events-none',
-                                'svg-lh'
-                            )}
-                        >
-                            {props.icon}
-                        </div>
-                    ) : null}
+                    {props.icon}
                     <div className='flex-1 truncate'>
                         <span
                             className={twMerge(
@@ -111,10 +106,7 @@ function OptionsItem<TType extends OptionType>({
                         ) : null}
                     </div>
                     {showCheckmarkOnSelected === true && isSelected ? (
-                        <IconCheck
-                            aria-hidden
-                            className='text-lo-contrast svg-lh group-focus-visible/options-item:text-inherit'
-                        />
+                        <IconCheck aria-hidden />
                     ) : null}
                 </>
             )}
@@ -126,23 +118,16 @@ OptionsItem.displayName = 'OptionsItem'
 const optionStyle = tv({
     base: [
         'group/options-item',
-        'flex items-center gap-1.5',
-        'cursor-default',
-        'text-hi-contrast text-sm',
-        'rounded-sm outline-0 select-none',
-        'px-2 py-0.5',
-        'forced-color-adjust-none',
-        // disabled
-        'disabled:text-placeholder',
-        // hover, unless a keyboard is moving focus through the list
-        'not-in-[:is([role=listbox],[role=menu]):has([data-focus-visible])]:hover:bg-tint',
-        // focus
+        collectionItemPaddingStyles(),
+        // icons, which take the text's color when it changes
+        '[&>svg]:svg-lh',
+        'not-disabled:not-focus-visible:[:where(&)>svg]:text-lo-contrast',
+        // focus, which follows the pointer in a menu
         'focus:bg-tint',
         // selected
         'not-focus-visible:selected:bg-tint',
-        // keyboard focus: the primary color, in place of a ring
-        'focus-visible:bg-primary focus-visible:text-accent',
     ],
+    extend: collectionItemStyles,
 })
 
 type OptionsSectionProps<TType extends OptionType> = OptionsSectionSchema<TType> & {
@@ -186,7 +171,7 @@ OptionsSection.displayName = 'OptionsSection'
 function OptionsSectionHeader(props: RACHeaderProps) {
     return (
         <RACHeader
-            className='text-lo-contrast px-1.5 py-1 text-xs font-medium tracking-wide uppercase'
+            className={collectionHeaderStyles()}
             {...props}
         />
     )
