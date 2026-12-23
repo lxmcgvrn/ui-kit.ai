@@ -1,49 +1,36 @@
-import { Skeleton, Tab, TabList, TabPanel, Tabs } from '@ui-kit.ai/components'
+import { Tab, TabList, TabPanel, Tabs } from '@ui-kit.ai/components'
 
 export default function TabsVertical() {
     return (
-        <Tabs orientation='vertical'>
-            <TabList
-                aria-label='Tabs'
-                className='mr-2'
+        <div
+            className='w-full max-w-sm'
+            data-example-layout
+        >
+            <Tabs
+                className='text-sm'
+                orientation='vertical'
             >
-                <Tab id='tab-1'>Tab 1</Tab>
-                <Tab id='tab-2'>Tab 2</Tab>
-                <Tab id='tab-3'>Tab 3</Tab>
-            </TabList>
-            <TabPanel id='tab-1'>
-                <div className='bg-base-raised border-default w-full rounded-lg border border-dashed p-4'>
-                    <div className='mb-4 flex items-center justify-start gap-2'>
-                        <Skeleton className='size-10 rounded-full' />
-                        <Skeleton className='h-6 w-24 rounded-sm' />
-                    </div>
-                    <Skeleton className='mb-4 h-4 w-full rounded-sm' />
-                    <Skeleton className='mb-4 h-4 w-full rounded-sm' />
-                    <Skeleton className='h-4 w-1/3 rounded-sm' />
-                </div>
-            </TabPanel>
-            <TabPanel id='tab-2'>
-                <div className='bg-base-raised border-default w-full rounded-lg border border-dashed p-4'>
-                    <div className='mb-4 flex items-center justify-start gap-2'>
-                        <Skeleton className='size-10 rounded-full' />
-                        <Skeleton className='h-6 w-24 rounded-sm' />
-                    </div>
-                    <Skeleton className='mb-4 h-4 w-full rounded-sm' />
-                    <Skeleton className='mb-4 h-4 w-full rounded-sm' />
-                    <Skeleton className='h-4 w-1/3 rounded-sm' />
-                </div>
-            </TabPanel>
-            <TabPanel id='tab-3'>
-                <div className='bg-base-raised border-default w-full rounded-lg border border-dashed p-4'>
-                    <div className='mb-4 flex items-center justify-start gap-2'>
-                        <Skeleton className='size-10 rounded-full' />
-                        <Skeleton className='h-6 w-24 rounded-sm' />
-                    </div>
-                    <Skeleton className='mb-4 h-4 w-full rounded-sm' />
-                    <Skeleton className='mb-4 h-4 w-full rounded-sm' />
-                    <Skeleton className='h-4 w-1/3 rounded-sm' />
-                </div>
-            </TabPanel>
-        </Tabs>
+                <TabList
+                    aria-label='About ui-kit.ai'
+                    className='mr-4'
+                >
+                    <Tab id='overview'>Overview</Tab>
+                    <Tab id='accessibility'>Accessibility</Tab>
+                    <Tab id='theme'>Theme</Tab>
+                </TabList>
+                <TabPanel id='overview'>
+                    ui-kit.ai has React components for building modern AI apps. It ships as one npm
+                    package, with everything from buttons to chat, ready to use.
+                </TabPanel>
+                <TabPanel id='accessibility'>
+                    The components are built on React Aria, so they work with a keyboard, touch and
+                    a screen reader. A clear ring always shows keyboard focus.
+                </TabPanel>
+                <TabPanel id='theme'>
+                    The colors come from a Tailwind CSS theme, which you can change in the theme
+                    editor. Any theme you make works in light and dark mode.
+                </TabPanel>
+            </Tabs>
+        </div>
     )
 }

@@ -17,6 +17,8 @@ import {
 } from '@ui-kit.ai/components'
 import { useState } from 'react'
 
+const CHANNELS = ['hue', 'saturation', 'lightness'] as const
+
 export default function ColorFieldThemePicker() {
     const [value, setValue] = useState('#5000ff')
 
@@ -34,9 +36,7 @@ export default function ColorFieldThemePicker() {
                 onChange={onChange}
                 value={value}
             >
-                <div className='flex items-center justify-between'>
-                    <Label>Accent Color</Label>
-                </div>
+                <Label>Accent color</Label>
                 <FieldGroup>
                     <Input
                         icon={
@@ -47,38 +47,23 @@ export default function ColorFieldThemePicker() {
                         }
                     />
                     <DialogTrigger>
-                        <FieldButton>
+                        <FieldButton aria-label='Pick a color'>
                             <IconColorPicker />
                         </FieldButton>
                         <Popover>
                             <PopoverDialog className='min-w-64'>
-                                <ColorSlider
-                                    channel='hue'
-                                    className='mb-4'
-                                    colorSpace='hsl'
-                                    onChange={onChange}
-                                    value={value}
-                                >
-                                    <Label>Hue</Label>
-                                </ColorSlider>
-                                <ColorSlider
-                                    channel='saturation'
-                                    className='mb-4'
-                                    colorSpace='hsl'
-                                    onChange={onChange}
-                                    value={value}
-                                >
-                                    <Label>Saturation</Label>
-                                </ColorSlider>
-                                <ColorSlider
-                                    channel='lightness'
-                                    className='mb-4'
-                                    colorSpace='hsl'
-                                    onChange={onChange}
-                                    value={value}
-                                >
-                                    <Label>Lightness</Label>
-                                </ColorSlider>
+                                {CHANNELS.map((channel) => (
+                                    <ColorSlider
+                                        channel={channel}
+                                        className='mb-4'
+                                        colorSpace='hsl'
+                                        key={channel}
+                                        onChange={onChange}
+                                        value={value}
+                                    >
+                                        <Label className='capitalize'>{channel}</Label>
+                                    </ColorSlider>
+                                ))}
                             </PopoverDialog>
                         </Popover>
                     </DialogTrigger>

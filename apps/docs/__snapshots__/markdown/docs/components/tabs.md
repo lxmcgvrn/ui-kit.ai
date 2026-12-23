@@ -6,46 +6,28 @@
 -   [React Aria](https://react-aria.adobe.com/Tabs)
 
 ```tsx
-import { Skeleton, Tab, TabList, TabPanel, Tabs } from "@ui-kit.ai/components";
+import { Tab, TabList, TabPanel, Tabs } from "@ui-kit.ai/components";
 
-<Tabs>
-  <TabList aria-label="Tabs" className="mb-2">
-    <Tab id="tab-1">Tab 1</Tab>
-    <Tab id="tab-2">Tab 2</Tab>
-    <Tab id="tab-3">Tab 3</Tab>
+<Tabs className="text-sm">
+  <TabList aria-label="About ui-kit.ai" className="mb-2">
+    <Tab id="overview">Overview</Tab>
+    <Tab id="accessibility">Accessibility</Tab>
+    <Tab id="theme">Theme</Tab>
   </TabList>
-  <TabPanel id="tab-1">
-    <div className="bg-base-raised border-default w-full rounded-lg border border-dashed p-4">
-      <div className="mb-4 flex items-center justify-start gap-2">
-        <Skeleton className="size-10 rounded-full" />
-        <Skeleton className="h-6 w-24 rounded-sm" />
-      </div>
-      <Skeleton className="mb-4 h-4 w-full rounded-sm" />
-      <Skeleton className="mb-4 h-4 w-full rounded-sm" />
-      <Skeleton className="h-4 w-1/3 rounded-sm" />
-    </div>
+  <TabPanel id="overview">
+    ui-kit.ai is a React component library for building rich AI apps. It comes
+    as a single npm package, with everything from buttons and forms to tables
+    and chat, ready to use.
   </TabPanel>
-  <TabPanel id="tab-2">
-    <div className="bg-base-raised border-default w-full rounded-lg border border-dashed p-4">
-      <div className="mb-4 flex items-center justify-start gap-2">
-        <Skeleton className="size-10 rounded-full" />
-        <Skeleton className="h-6 w-24 rounded-sm" />
-      </div>
-      <Skeleton className="mb-4 h-4 w-full rounded-sm" />
-      <Skeleton className="mb-4 h-4 w-full rounded-sm" />
-      <Skeleton className="h-4 w-1/3 rounded-sm" />
-    </div>
+  <TabPanel id="accessibility">
+    The interactive components are built with React Aria, so they work well with
+    a keyboard, a mouse, a touchscreen and a screen reader. A clear ring shows
+    keyboard focus.
   </TabPanel>
-  <TabPanel id="tab-3">
-    <div className="bg-base-raised border-default w-full rounded-lg border border-dashed p-4">
-      <div className="mb-4 flex items-center justify-start gap-2">
-        <Skeleton className="size-10 rounded-full" />
-        <Skeleton className="h-6 w-24 rounded-sm" />
-      </div>
-      <Skeleton className="mb-4 h-4 w-full rounded-sm" />
-      <Skeleton className="mb-4 h-4 w-full rounded-sm" />
-      <Skeleton className="h-4 w-1/3 rounded-sm" />
-    </div>
+  <TabPanel id="theme">
+    The colors come from a Tailwind CSS theme, which you can customize in the
+    theme editor. Any theme you make comes with a light and a dark mode, with no
+    extra work.
   </TabPanel>
 </Tabs>
 ```
@@ -76,46 +58,25 @@ import { Tab, TabList, TabPanel, Tabs } from "@ui-kit.ai/components";
 ### Vertical orientation
 
 ```tsx
-import { Skeleton, Tab, TabList, TabPanel, Tabs } from "@ui-kit.ai/components";
+import { Tab, TabList, TabPanel, Tabs } from "@ui-kit.ai/components";
 
-<Tabs orientation="vertical">
-  <TabList aria-label="Tabs" className="mr-2">
-    <Tab id="tab-1">Tab 1</Tab>
-    <Tab id="tab-2">Tab 2</Tab>
-    <Tab id="tab-3">Tab 3</Tab>
+<Tabs className="text-sm" orientation="vertical">
+  <TabList aria-label="About ui-kit.ai" className="mr-4">
+    <Tab id="overview">Overview</Tab>
+    <Tab id="accessibility">Accessibility</Tab>
+    <Tab id="theme">Theme</Tab>
   </TabList>
-  <TabPanel id="tab-1">
-    <div className="bg-base-raised border-default w-full rounded-lg border border-dashed p-4">
-      <div className="mb-4 flex items-center justify-start gap-2">
-        <Skeleton className="size-10 rounded-full" />
-        <Skeleton className="h-6 w-24 rounded-sm" />
-      </div>
-      <Skeleton className="mb-4 h-4 w-full rounded-sm" />
-      <Skeleton className="mb-4 h-4 w-full rounded-sm" />
-      <Skeleton className="h-4 w-1/3 rounded-sm" />
-    </div>
+  <TabPanel id="overview">
+    ui-kit.ai has React components for building modern AI apps. It ships as one
+    npm package, with everything from buttons to chat, ready to use.
   </TabPanel>
-  <TabPanel id="tab-2">
-    <div className="bg-base-raised border-default w-full rounded-lg border border-dashed p-4">
-      <div className="mb-4 flex items-center justify-start gap-2">
-        <Skeleton className="size-10 rounded-full" />
-        <Skeleton className="h-6 w-24 rounded-sm" />
-      </div>
-      <Skeleton className="mb-4 h-4 w-full rounded-sm" />
-      <Skeleton className="mb-4 h-4 w-full rounded-sm" />
-      <Skeleton className="h-4 w-1/3 rounded-sm" />
-    </div>
+  <TabPanel id="accessibility">
+    The components are built on React Aria, so they work with a keyboard, touch
+    and a screen reader. A clear ring always shows keyboard focus.
   </TabPanel>
-  <TabPanel id="tab-3">
-    <div className="bg-base-raised border-default w-full rounded-lg border border-dashed p-4">
-      <div className="mb-4 flex items-center justify-start gap-2">
-        <Skeleton className="size-10 rounded-full" />
-        <Skeleton className="h-6 w-24 rounded-sm" />
-      </div>
-      <Skeleton className="mb-4 h-4 w-full rounded-sm" />
-      <Skeleton className="mb-4 h-4 w-full rounded-sm" />
-      <Skeleton className="h-4 w-1/3 rounded-sm" />
-    </div>
+  <TabPanel id="theme">
+    The colors come from a Tailwind CSS theme, which you can change in the theme
+    editor. Any theme you make works in light and dark mode.
   </TabPanel>
 </Tabs>
 ```
