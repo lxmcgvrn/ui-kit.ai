@@ -94,13 +94,17 @@ const BG_PRIMARY: ShadeLightDark = {
     dark: {
         muted: (hsl) => {
             const contrastRatio = wcagContrast(hsl, BG_BASE.dark.muted(hsl))
-            if (contrastRatio > 2) return hsl
+            if (contrastRatio > 2) {
+                return hsl
+            }
 
             return { ...hsl, l: 1 - hsl.l }
         },
         vibrant: (hsl) => {
             const contrastRatio = wcagContrast(hsl, BG_BASE.dark.vibrant(hsl))
-            if (contrastRatio > 2) return hsl
+            if (contrastRatio > 2) {
+                return hsl
+            }
 
             return { ...hsl, l: 1 - hsl.l }
         },
@@ -108,13 +112,17 @@ const BG_PRIMARY: ShadeLightDark = {
     light: {
         muted: (hsl) => {
             const contrastRatio = wcagContrast(hsl, BG_BASE.light.muted(hsl))
-            if (contrastRatio > 2) return hsl
+            if (contrastRatio > 2) {
+                return hsl
+            }
 
             return { ...hsl, l: 1 - hsl.l }
         },
         vibrant: (hsl) => {
             const contrastRatio = wcagContrast(hsl, BG_BASE.light.vibrant(hsl))
-            if (contrastRatio > 2) return hsl
+            if (contrastRatio > 2) {
+                return hsl
+            }
 
             return { ...hsl, l: 1 - hsl.l }
         },

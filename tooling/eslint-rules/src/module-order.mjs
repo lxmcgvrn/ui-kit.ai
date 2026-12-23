@@ -38,7 +38,9 @@ export const moduleOrder = {
         Program() {
             const blocks = readBlocks(sourceCode)
             for (const comment of sourceCode.getAllComments().filter(isDivider)) {
-                if (blocks.some(({ range }) => contains(range, comment))) continue
+                if (blocks.some(({ range }) => contains(range, comment))) {
+                    continue
+                }
                 report({
                     fix: (fixer) => fixer.remove(comment),
                     loc: comment.loc,
@@ -55,7 +57,9 @@ export const moduleOrder = {
                 ({ range }, i) => sourceCode.text.slice(...range) !== written[i]
             )
             const misplaced = sorted[index]
-            if (!misplaced) return
+            if (!misplaced) {
+                return
+            }
 
             const { id, title } = misplaced
             const previous = sorted[index - 1]
@@ -100,7 +104,9 @@ function readBlocks(sourceCode) {
             .getCommentsBefore(statement)
             .filter(({ range }) => range[0] >= end)
         end = findEnd(statement, sourceCode)
-        if (statement.type === 'ImportDeclaration') continue
+        if (statement.type === 'ImportDeclaration') {
+            continue
+        }
 
         const isExported = 'declaration' in statement
         const node = (isExported ? statement.declaration : null) ?? statement
@@ -126,7 +132,9 @@ function readBlocks(sourceCode) {
         }
     }
 
-    for (const block of blocks) block.uses = readUses(block, blocks)
+    for (const block of blocks) {
+        block.uses = readUses(block, blocks)
+    }
     return blocks
 }
 
@@ -166,9 +174,13 @@ const contains = ([start, end], { range }) => start <= range[0] && range[1] <= e
  */
 function isNeededToDeclare({ identifier, isTypeReference }) {
     for (let node = identifier.parent; node.parent; node = node.parent) {
-        if (!('params' in node && 'body' in node && node.body)) continue
+        if (!('params' in node && 'body' in node && node.body)) {
+            continue
+        }
         const isNeeded = isTypeReference ? !contains(node.body.range, identifier) : isInCall(node)
-        if (!isNeeded) return false
+        if (!isNeeded) {
+            return false
+        }
     }
     return true
 }
@@ -196,7 +208,9 @@ function sortBlocks(blocks, fileName) {
     /** @type {Block[]} */
     const sorted = []
 
-    for (const value of exports) addSection(value.id.name, [value], value)
+    for (const value of exports) {
+        addSection(value.id.name, [value], value)
+    }
     addSection('Shared', [...users.keys(), ...blocks])
 
     return sorted
@@ -206,7 +220,9 @@ function sortBlocks(blocks, fileName) {
         const { length } = sorted
         roots.forEach(addWithRest)
         const opener = sorted[length]
-        if (opener && hasSections) opener.title = title
+        if (opener && hasSections) {
+            opener.title = title
+        }
 
         /** @type {(block: Block) => void} */
         function addWithRest(block) {
@@ -218,7 +234,9 @@ function sortBlocks(blocks, fileName) {
          * @type {(block: Block) => Block[]}
          */
         function add(block) {
-            if (seen.has(block)) return []
+            if (seen.has(block)) {
+                return []
+            }
             seen.add(block)
             const above = block.uses.filter(({ isAbove }) => isAbove).map((use) => use.block)
             const below = block.uses.filter(({ isAbove }) => !isAbove).map((use) => use.block)
@@ -247,7 +265,9 @@ const needs = ({ uses }, used) => uses.some(({ block, isAbove }) => isAbove && b
 function readUsers(exports) {
     /** @type {Map<Block, Set<Block>>} */
     const users = new Map()
-    for (const value of exports) follow(value, value)
+    for (const value of exports) {
+        follow(value, value)
+    }
     return users
 
     /** @type {(user: Block, value: Block) => void} */
@@ -256,7 +276,9 @@ function readUsers(exports) {
             const owners = exports.filter((owner) => needs(owner, block))
             const isElsewhere = owners.length === 1 && owners[0] !== value
             const usedBy = users.get(block) ?? new Set()
-            if (exports.includes(block) || isElsewhere || usedBy.has(value)) continue
+            if (exports.includes(block) || isElsewhere || usedBy.has(value)) {
+                continue
+            }
             users.set(block, usedBy.add(value))
             follow(block, value)
         }

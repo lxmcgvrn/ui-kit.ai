@@ -144,6 +144,7 @@ const javascript = {
     files: SOURCE_FILES,
     name: 'ui-kit/javascript',
     rules: {
+        curly: ['error', 'all'],
         eqeqeq: ['error', 'smart'],
         'no-console': ['error', { allow: ['warn', 'error', 'info'] }],
         'no-implicit-coercion': 'error',

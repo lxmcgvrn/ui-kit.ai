@@ -27,7 +27,9 @@ export function renderActionNodes({
     actions: ActionNodes | undefined
     className?: string
 }) {
-    if (!Array.isArray(actions)) return null
+    if (!Array.isArray(actions)) {
+        return null
+    }
 
     return (
         <div

@@ -84,16 +84,22 @@ async function visit(url: string) {
     const files = new Map<string, string>()
     page.on('pageerror', (error) => errors.push(error.message))
     page.on('console', (message) => {
-        if (message.type() === 'error') errors.push(`${message.text()} ${message.location().url}`)
+        if (message.type() === 'error') {
+            errors.push(`${message.text()} ${message.location().url}`)
+        }
     })
     await page.route('**', (route) => {
         const { origin, pathname } = new URL(route.request().url())
-        if (origin !== ORIGIN) return route.abort()
+        if (origin !== ORIGIN) {
+            return route.abort()
+        }
 
         const found = [pathname, `${pathname}.html`, `${pathname}/index.html`]
             .map((name) => path.join(OUT, name))
             .find((name) => statSync(name, { throwIfNoEntry: false })?.isFile() === true)
-        if (found == null) return route.fulfill({ status: 404 })
+        if (found == null) {
+            return route.fulfill({ status: 404 })
+        }
 
         files.set(found, route.request().resourceType())
         return route.fulfill({ path: found })

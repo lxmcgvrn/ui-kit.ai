@@ -41,23 +41,25 @@ test('shows a new `isSelected`', async () => {
     await expect.element(screen.getByRole('checkbox')).toBeChecked()
 })
 
-test("can't be turned on when disabled", async () => {
-    const onChange = vi.fn()
-    const screen = await render(
-        <CheckboxField
-            isDisabled
-            onChange={onChange}
-        >
-            <CheckboxButton>Newsletter</CheckboxButton>
-        </CheckboxField>
-    )
+test.each([{ isDisabled: true }, { isReadOnly: true }])(
+    "can't be turned on with %o",
+    async (props) => {
+        const onChange = vi.fn()
+        const screen = await render(
+            <CheckboxField
+                {...props}
+                onChange={onChange}
+            >
+                <CheckboxButton>Newsletter</CheckboxButton>
+            </CheckboxField>
+        )
 
-    await screen.getByText('Newsletter').click({ force: true })
+        await screen.getByText('Newsletter').click({ force: true })
 
-    await expect.element(screen.getByRole('checkbox')).toBeDisabled()
-    await expect.element(screen.getByRole('checkbox')).not.toBeChecked()
-    expect(onChange).not.toHaveBeenCalled()
-})
+        await expect.element(screen.getByRole('checkbox')).not.toBeChecked()
+        expect(onChange).not.toHaveBeenCalled()
+    }
+)
 
 test('is neither on nor off when indeterminate', async () => {
     const screen = await render(

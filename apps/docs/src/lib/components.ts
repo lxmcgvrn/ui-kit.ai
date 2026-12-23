@@ -76,7 +76,9 @@ export const getComponent = createComponentReader('@ui-kit.ai/components', PAGES
  */
 export function createComponentReader(module: string, pages: string) {
     const { resolvedModule } = ts.resolveModuleName(module, HERE, OPTIONS, ts.sys)
-    if (resolvedModule == null) throw new Error(`Cannot find ${module}`)
+    if (resolvedModule == null) {
+        throw new Error(`Cannot find ${module}`)
+    }
 
     const entry = resolvedModule.resolvedFileName
     const service = createService(entry)
@@ -92,7 +94,9 @@ export function createComponentReader(module: string, pages: string) {
         }
 
         const component = components.get(name)
-        if (component == null) throw new Error(`${name} is not exported by ${module}`)
+        if (component == null) {
+            throw new Error(`${name} is not exported by ${module}`)
+        }
 
         return component
     }
@@ -207,8 +211,12 @@ function readDefaultTag(checker: ts.TypeChecker, prop: ts.Symbol) {
  */
 function readMarkdown(parts: ts.SymbolDisplayPart[], links: ReadonlySet<string>) {
     const markdown = parts.map((part) => {
-        if (part.kind === 'link') return ''
-        if (part.kind !== 'linkName') return part.text
+        if (part.kind === 'link') {
+            return ''
+        }
+        if (part.kind !== 'linkName') {
+            return part.text
+        }
 
         const code = `\`${part.text}\``
         const page = readPage((part as ts.JSDocLinkDisplayPart).target)
@@ -274,7 +282,9 @@ function readTags(checker: ts.TypeChecker, symbol: ts.Symbol, name: string) {
 
 function readType(checker: ts.TypeChecker, prop: ts.Symbol) {
     const type = checker.typeToTypeNode(checker.getTypeOfSymbol(prop), undefined, TYPE_FORMAT)
-    if (type == null) throw new Error(`Cannot read the type of ${prop.name}`)
+    if (type == null) {
+        throw new Error(`Cannot read the type of ${prop.name}`)
+    }
 
     return TYPE_PRINTER.printNode(ts.EmitHint.Unspecified, type, NO_FILE)
 }
@@ -286,14 +296,20 @@ function readType(checker: ts.TypeChecker, prop: ts.Symbol) {
  */
 function readTypeAsWritten(checker: ts.TypeChecker, prop: ts.Symbol) {
     const declaration = prop.valueDeclaration
-    if (declaration == null || !ts.isPropertySignature(declaration)) return
+    if (declaration == null || !ts.isPropertySignature(declaration)) {
+        return
+    }
     const written = declaration.type
-    if (isFromPackage(declaration) || written == null || !ts.isTypeReferenceNode(written)) return
+    if (isFromPackage(declaration) || written == null || !ts.isTypeReferenceNode(written)) {
+        return
+    }
 
     const name = checker.getSymbolAtLocation(written.typeName)
     const type = name && resolve(checker, name)
 
-    if (type?.declarations?.every(isFromPackage) !== true) return
+    if (type?.declarations?.every(isFromPackage) !== true) {
+        return
+    }
 
     const typeArguments = written.getText().slice(written.typeName.getEnd() - written.getStart())
     return `${readQualifiedName(checker, type)}${typeArguments}`

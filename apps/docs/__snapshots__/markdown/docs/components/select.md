@@ -416,8 +416,9 @@ export default function SelectWithFormik({
       onSubmit={(event) => {
         formik.handleSubmit(event);
         // Formik doesn't move focus, and sets its errors after this handler, so validate again.
-        if (validate(formik.values).license !== undefined)
+        if (validate(formik.values).license !== undefined) {
           control.current?.focus();
+        }
       }}
       validationBehavior="aria"
     >

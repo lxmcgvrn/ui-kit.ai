@@ -313,8 +313,9 @@ export default function TextFieldWithFormik({
       onSubmit={(event) => {
         formik.handleSubmit(event);
         // Formik doesn't move focus, and sets its errors after this handler, so validate again.
-        if (validate(formik.values).name !== undefined)
+        if (validate(formik.values).name !== undefined) {
           control.current?.focus();
+        }
       }}
       validationBehavior="aria"
     >

@@ -21,7 +21,9 @@ type SlotNodeProps = HTMLAttributes<HTMLElement> & {
  * Renders a slot node with the given props, merging their class names.
  */
 export function renderSlot(node: SlotNode | undefined, props: SlotNodeProps) {
-    if (!node) return null
+    if (!node) {
+        return null
+    }
 
     return cloneElement(node, {
         ...node.props,

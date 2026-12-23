@@ -55,12 +55,28 @@ test('shows a new `value`', async () => {
     await expect.element(screen.getByRole('checkbox', { name: 'Tag' })).toBeChecked()
 })
 
-test('disables all of its checkboxes', async () => {
-    const screen = await render(<CheckboxGroup isDisabled>{children}</CheckboxGroup>)
+test.each([{ isDisabled: true }, { isReadOnly: true }])(
+    "can't be changed with %o",
+    async (props) => {
+        const onChange = vi.fn()
+        const screen = await render(
+            <CheckboxGroup
+                {...props}
+                defaultValue={['push']}
+                onChange={onChange}
+            >
+                {children}
+            </CheckboxGroup>
+        )
 
-    await expect.element(screen.getByRole('checkbox', { name: 'Push' })).toBeDisabled()
-    await expect.element(screen.getByRole('checkbox', { name: 'Tag' })).toBeDisabled()
-})
+        await screen.getByText('Push').click({ force: true })
+        await screen.getByText('Tag').click({ force: true })
+
+        await expect.element(screen.getByRole('checkbox', { name: 'Push' })).toBeChecked()
+        await expect.element(screen.getByRole('checkbox', { name: 'Tag' })).not.toBeChecked()
+        expect(onChange).not.toHaveBeenCalled()
+    }
+)
 
 test('is described by its description and its error', async () => {
     const screen = await render(

@@ -39,7 +39,9 @@ const turndown = new Turndown({
 /** Converts the `main` of a page's HTML, leaving out what has `data-no-markdown`. */
 export function toMarkdown(html: string): string {
     const [main] = /<main[\s\S]*<\/main>/.exec(html) ?? []
-    if (main == null) throw new Error('The page has no <main>')
+    if (main == null) {
+        throw new Error('The page has no <main>')
+    }
 
     return `${turndown.turndown(main)}\n`
 }

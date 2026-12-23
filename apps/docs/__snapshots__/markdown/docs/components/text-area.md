@@ -277,8 +277,9 @@ export default function TextAreaWithFormik({
       onSubmit={(event) => {
         formik.handleSubmit(event);
         // Formik doesn't move focus, and sets its errors after this handler, so validate again.
-        if (validate(formik.values).notes !== undefined)
+        if (validate(formik.values).notes !== undefined) {
           control.current?.focus();
+        }
       }}
       validationBehavior="aria"
     >

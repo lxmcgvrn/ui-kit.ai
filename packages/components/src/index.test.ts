@@ -45,7 +45,9 @@ test.each(components)('%s takes its props as an exported interface', (name, _, s
 
 function findProblems(name: string, signature: ts.Signature) {
     const props = exports.get(`${name}Props`)
-    if (props == null) return [`${name}Props is not exported`]
+    if (props == null) {
+        return [`${name}Props is not exported`]
+    }
 
     const problems = []
     const [declaration] = props.declarations ?? []
@@ -61,11 +63,13 @@ function findProblems(name: string, signature: ts.Signature) {
 
     const expected = `${name}Props${readTypeParameters(signature)}`
     const written = readFirstParameter(signature)
-    if (written !== expected)
+    if (written !== expected) {
         problems.push(`${name} takes ${written ?? 'no props'}, not ${expected}`)
+    }
 
-    for (const type of findUnexportedTypes(props))
+    for (const type of findUnexportedTypes(props)) {
         problems.push(`${type} is used, but not exported`)
+    }
 
     return problems
 }
@@ -80,7 +84,9 @@ function findUnexportedTypes(props: ts.Symbol) {
     const seen = new Set<ts.Symbol>()
 
     const visitType = (symbol: ts.Symbol) => {
-        if (seen.has(symbol)) return
+        if (seen.has(symbol)) {
+            return
+        }
         seen.add(symbol)
         readParts(symbol).forEach(visit)
     }
@@ -93,7 +99,9 @@ function findUnexportedTypes(props: ts.Symbol) {
                 !(type.flags & ts.SymbolFlags.TypeParameter) &&
                 type.declarations?.some(isOurs) === true
             if (isOwnType) {
-                if (!exported.has(type)) missing.add(type.name)
+                if (!exported.has(type)) {
+                    missing.add(type.name)
+                }
                 visitType(type)
             }
         }

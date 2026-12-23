@@ -22,7 +22,9 @@ const { body, headRefOid, labels } = JSON.parse(
     gh(['pr', 'view', PR, '--json', 'body,headRefOid,labels'])
 )
 // A newer commit gets its own report.
-if (headRefOid !== HEAD_SHA) process.exit()
+if (headRefOid !== HEAD_SHA) {
+    process.exit()
+}
 
 const images = readdirSync('.', { encoding: 'utf8', recursive: true })
     .filter((file) => file.endsWith('.png'))
@@ -35,7 +37,9 @@ let text = `The comparison failed before it finished. See the [run](${RUN_URL}).
 let isShown = section.includes('\nAccepted in ')
 if (changed.length > 0) {
     const hash = createHash('sha256')
-    for (const image of images) hash.update(image).update(readFileSync(image))
+    for (const image of images) {
+        hash.update(image).update(readFileSync(image))
+    }
     const fingerprint = hash.digest('hex')
     const rows = changed.slice(0, MAX_ROWS).map((name) => {
         const cells = ['before', 'after', 'diff']
@@ -67,7 +71,9 @@ if (!isShown) {
     edits.push('--body-file', '-', ...shown.flatMap((image) => ['--attach', image]))
 }
 // The label only accepts what was in the description when it was added.
-if (labels.some(({ name }) => name === LABEL)) edits.push('--remove-label', LABEL)
+if (labels.some(({ name }) => name === LABEL)) {
+    edits.push('--remove-label', LABEL)
+}
 
 if (edits.length > 0) {
     const result = `${START}\n${text}\n${END}`

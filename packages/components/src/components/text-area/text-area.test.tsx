@@ -32,18 +32,25 @@ test('takes its name and value from its field, and reports what is typed', async
     expect(onChange).toHaveBeenLastCalledWith('Fixes\nit')
 })
 
-test("can't be typed in when its field is disabled", async () => {
-    const screen = await render(
-        <TextField
-            aria-label='Notes'
-            isDisabled
-        >
-            <TextArea />
-        </TextField>
-    )
+test.each([{ isDisabled: true }, { isReadOnly: true }])(
+    "can't be typed in when its field has %o",
+    async (props) => {
+        const screen = await render(
+            <TextField
+                {...props}
+                aria-label='Notes'
+                defaultValue='Fixes'
+            >
+                <TextArea />
+            </TextField>
+        )
 
-    await expect.element(screen.getByRole('textbox')).toBeDisabled()
-})
+        await userEvent.tab()
+        await userEvent.keyboard('s')
+
+        await expect.element(screen.getByRole('textbox')).toHaveValue('Fixes')
+    }
+)
 
 test('gives its render props to `className`', async () => {
     const screen = await render(

@@ -82,7 +82,9 @@ function getInitials(name = '?') {
  */
 function replayEvents(img: HTMLImageElement | null) {
     const src = img?.getAttribute('src')
-    if (img?.complete === true && src != null) img.src = src
+    if (img?.complete === true && src != null) {
+        img.src = src
+    }
 }
 
 const avatarStyles = tv({

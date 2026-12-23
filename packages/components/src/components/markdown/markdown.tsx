@@ -63,12 +63,13 @@ function MarkdownPre({ children }: { children?: ReactNode }) {
     ).props
 
     // A plugin in `options` has already highlighted it.
-    if (typeof code !== 'string')
+    if (typeof code !== 'string') {
         return (
             <pre className='my-8 overflow-auto'>
                 <code className={className}>{code}</code>
             </pre>
         )
+    }
 
     return (
         <Card className='my-8 flex items-start'>

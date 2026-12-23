@@ -60,16 +60,23 @@ test('shows a new `value`', async () => {
     await expect.element(screen.getByRole('textbox')).toHaveValue('#0000FF')
 })
 
-test("can't be typed in when disabled", async () => {
-    const screen = await render(
-        <ColorField
-            aria-label='Color'
-            isDisabled
-        />
-    )
+test.each([{ isDisabled: true }, { isReadOnly: true }])(
+    "can't be typed in with %o",
+    async (props) => {
+        const screen = await render(
+            <ColorField
+                {...props}
+                aria-label='Color'
+                defaultValue='#f00'
+            />
+        )
 
-    await expect.element(screen.getByRole('textbox')).toBeDisabled()
-})
+        await userEvent.tab()
+        await userEvent.keyboard('0')
+
+        await expect.element(screen.getByRole('textbox')).toHaveValue('#FF0000')
+    }
+)
 
 test('is described by its description and its error', async () => {
     const screen = await render(
