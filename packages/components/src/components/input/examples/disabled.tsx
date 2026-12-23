@@ -7,7 +7,7 @@ export default function InputDisabled() {
             data-example-layout
         >
             <Input
-                aria-disabled
+                disabled
                 placeholder='This is a placeholder'
             />
         </div>

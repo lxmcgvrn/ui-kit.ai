@@ -69,37 +69,21 @@ import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, Comb
 ### Borderless
 
 ```tsx
-import { IconApple, IconBanana, IconCarrot, IconLeaf, IconSearch } from "@tabler/icons-react";
-import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput, Description, Label } from "@ui-kit.ai/components";
+import { IconApple, IconBanana, IconSearch } from "@tabler/icons-react";
+import { ComboBox, ComboBoxButton, ComboBoxClearButton, ComboBoxFieldGroup, ComboBoxInput, Label } from "@ui-kit.ai/components";
 
 <ComboBox
-  isDisabled
   items={[
-    {
-      id: "fruits",
-      items: [
-        { icon: <IconBanana />, id: "banana", textValue: "Banana" },
-        { icon: <IconApple />, id: "apple", textValue: "Apple" },
-      ],
-      textValue: "Fruits",
-    },
-    {
-      id: "vegetables",
-      items: [
-        { icon: <IconCarrot />, id: "carrot", textValue: "Carrot" },
-        { icon: <IconLeaf />, id: "spinach", textValue: "Spinach" },
-      ],
-      textValue: "Vegetables",
-    },
+    { icon: <IconApple />, id: "apple", textValue: "Apple" },
+    { icon: <IconBanana />, id: "banana", textValue: "Banana" },
   ]}
 >
-  <Label>This is a label for a field</Label>
-  <ComboBoxFieldGroup>
+  <Label>Favorite fruit</Label>
+  <ComboBoxFieldGroup isBorderless>
     <ComboBoxInput icon={<IconSearch />} placeholder="Type to search..." />
     <ComboBoxClearButton />
     <ComboBoxButton />
   </ComboBoxFieldGroup>
-  <Description>This is a description for a field</Description>
 </ComboBox>
 ```
 
