@@ -2,7 +2,7 @@ import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from '@ui-kit.
 
 export default function PopoverDefault() {
     return (
-        <DialogTrigger defaultOpen>
+        <DialogTrigger>
             <Button>Show popover</Button>
             <Popover showArrow>
                 <PopoverDialog>

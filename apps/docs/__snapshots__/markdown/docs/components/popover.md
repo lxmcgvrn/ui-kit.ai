@@ -8,7 +8,7 @@
 ```tsx
 import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from "@ui-kit.ai/components";
 
-<DialogTrigger defaultOpen>
+<DialogTrigger>
   <Button>Show popover</Button>
   <Popover showArrow>
     <PopoverDialog>

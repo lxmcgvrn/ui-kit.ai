@@ -3,7 +3,7 @@ import { Button, Menu, MenuTrigger, Popover } from '@ui-kit.ai/components'
 
 export default function MenuDefault() {
     return (
-        <MenuTrigger defaultOpen>
+        <MenuTrigger>
             <Button
                 aria-label='Food'
                 isIcon

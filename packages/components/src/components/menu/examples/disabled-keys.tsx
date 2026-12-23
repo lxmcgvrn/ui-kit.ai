@@ -11,7 +11,7 @@ export default function MenuDisabledKeys() {
             >
                 <IconMenu2 />
             </Button>
-            <Popover>
+            <Popover placement='right'>
                 <Menu
                     disabledKeys={['banana']}
                     items={[

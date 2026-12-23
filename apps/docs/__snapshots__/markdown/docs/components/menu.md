@@ -9,7 +9,7 @@
 import { IconApple, IconBanana, IconCarrot, IconLeaf, IconMenu2 } from "@tabler/icons-react";
 import { Button, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
 
-<MenuTrigger defaultOpen>
+<MenuTrigger>
   <Button aria-label="Food" isIcon variant="secondary">
     <IconMenu2 />
   </Button>
@@ -38,7 +38,7 @@ import { Button, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
   <Button aria-label="Fruit" isIcon variant="secondary">
     <IconMenu2 />
   </Button>
-  <Popover>
+  <Popover placement="right">
     <Menu
       disabledKeys={["banana"]}
       items={[
@@ -61,7 +61,7 @@ import { Button, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
   <Button aria-label="Food" isIcon variant="secondary">
     <IconMenu2 />
   </Button>
-  <Popover>
+  <Popover placement="right">
     <Menu
       items={[
         {
@@ -92,7 +92,7 @@ import { Button, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
 import { IconCopy, IconDots, IconPencil, IconTrash } from "@tabler/icons-react";
 import { Button, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
 
-<MenuTrigger defaultOpen>
+<MenuTrigger>
   <Button aria-label="Actions" isIcon variant="secondary">
     <IconDots />
   </Button>

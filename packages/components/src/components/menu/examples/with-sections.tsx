@@ -11,7 +11,7 @@ export default function MenuWithSections() {
             >
                 <IconMenu2 />
             </Button>
-            <Popover>
+            <Popover placement='right'>
                 <Menu
                     items={[
                         {
