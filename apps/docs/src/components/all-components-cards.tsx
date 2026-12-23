@@ -50,7 +50,9 @@ async function getImages(slug: string) {
 /** A component's default example, or a blank box until it has a screenshot. */
 async function Screenshot({ page }: { page: Page }) {
     const images = await getImages(page.slug)
-    if (!images) return <div className='aspect-video bg-base-raised' />
+    if (!images) {
+        return <div className='aspect-video bg-base-raised' />
+    }
 
     return (
         <>

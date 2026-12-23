@@ -23,7 +23,9 @@ export default function CheckboxFieldWithFormik({
             onSubmit={(event) => {
                 formik.handleSubmit(event)
                 // Formik doesn't move focus, and sets its errors after this handler, so validate again.
-                if (validate(formik.values).agreed !== undefined) control.current?.focus()
+                if (validate(formik.values).agreed !== undefined) {
+                    control.current?.focus()
+                }
             }}
             validationBehavior='aria'
         >

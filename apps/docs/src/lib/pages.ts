@@ -32,7 +32,9 @@ export function getComponentMetadata(slug: string): Metadata {
 
 /** A component's page, by its slug, such as `card`. */
 export function getComponentPage(slug: string) {
-    if (!existsSync(path.join(PAGES, slug))) throw new Error(`There is no page for ${slug}`)
+    if (!existsSync(path.join(PAGES, slug))) {
+        throw new Error(`There is no page for ${slug}`)
+    }
 
     return readPage(slug)
 }
@@ -47,7 +49,9 @@ export function getComponentPages(): Page[] {
 function readPage(slug: string): Page {
     const title = readTitle(slug)
     const { description, see } = getComponent(title)
-    if (description === '') throw new Error(`${title} has no JSDoc`)
+    if (description === '') {
+        throw new Error(`${title} has no JSDoc`)
+    }
 
     return {
         description,

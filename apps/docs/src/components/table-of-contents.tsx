@@ -7,7 +7,9 @@ export interface DocsHeading {
 }
 
 export function TableOfContents({ headings }: { headings: DocsHeading[] }) {
-    if (headings.length === 0) return null
+    if (headings.length === 0) {
+        return null
+    }
 
     return (
         <section className='mb-4'>

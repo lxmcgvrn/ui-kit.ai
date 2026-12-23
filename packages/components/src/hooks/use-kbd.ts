@@ -65,9 +65,15 @@ export function useKbd(
 
         function handleKeyDown(event: KeyboardEvent) {
             // Browsers also send a `keydown` without a key when they fill in a form.
-            if (!(event instanceof KeyboardEvent)) return
-            if (event.repeat || MODIFIERS.has(event.key)) return
-            if (disableTextInputs && isTextInput(document.activeElement)) return
+            if (!(event instanceof KeyboardEvent)) {
+                return
+            }
+            if (event.repeat || MODIFIERS.has(event.key)) {
+                return
+            }
+            if (disableTextInputs && isTextInput(document.activeElement)) {
+                return
+            }
 
             lastEvents.current = [...lastEvents.current, event].slice(-longest)
             const match = shortcuts.find(({ presses }) =>
@@ -75,7 +81,9 @@ export function useKbd(
                     isPressed(press, lastEvents.current.at(index - presses.length))
                 )
             )
-            if (match == null) return
+            if (match == null) {
+                return
+            }
 
             lastEvents.current = []
             event.preventDefault()
@@ -92,17 +100,23 @@ export function useKbd(
 }
 
 function isPressed({ key, modifiers }: Press, event?: KeyboardEvent) {
-    if (event?.key.toLowerCase() !== key) return false
+    if (event?.key.toLowerCase() !== key) {
+        return false
+    }
 
     return [...MODIFIERS.values()].every((modifier) => {
         // Some keys need Shift, such as `?`, so a key on its own can be pressed with it.
-        if (modifier === 'shiftKey' && modifiers.length === 0) return true
+        if (modifier === 'shiftKey' && modifiers.length === 0) {
+            return true
+        }
         return event[modifier] === modifiers.includes(modifier)
     })
 }
 
 function isTextInput(element: Element | null) {
-    if (element instanceof HTMLInputElement) return !NON_TEXT_INPUTS.has(element.type)
+    if (element instanceof HTMLInputElement) {
+        return !NON_TEXT_INPUTS.has(element.type)
+    }
     return (
         element instanceof HTMLTextAreaElement ||
         (element instanceof HTMLElement && element.isContentEditable)
@@ -120,9 +134,13 @@ function parsePress(press: string): Press {
 }
 
 function readModifier(name: string) {
-    if (name === 'Mod') return navigator.userAgent.includes('Mac') ? 'metaKey' : 'ctrlKey'
+    if (name === 'Mod') {
+        return navigator.userAgent.includes('Mac') ? 'metaKey' : 'ctrlKey'
+    }
 
     const modifier = MODIFIERS.get(name)
-    if (modifier == null) throw new Error(`useKbd doesn't know the modifier "${name}"`)
+    if (modifier == null) {
+        throw new Error(`useKbd doesn't know the modifier "${name}"`)
+    }
     return modifier
 }

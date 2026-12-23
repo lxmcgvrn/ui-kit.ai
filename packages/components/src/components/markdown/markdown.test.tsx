@@ -16,7 +16,9 @@ test('highlights a code block that names its language', async () => {
 test('keeps code that a plugin has highlighted', async () => {
     const rehypeMark = () => (tree: { children: { children: { children: unknown[] }[] }[] }) => {
         const code = tree.children[0]?.children[0]
-        if (code) code.children = [{ ...code, children: code.children, tagName: 'mark' }]
+        if (code) {
+            code.children = [{ ...code, children: code.children, tagName: 'mark' }]
+        }
     }
     const screen = await render(
         <Markdown options={{ rehypePlugins: [rehypeMark] }}>{FENCE}</Markdown>

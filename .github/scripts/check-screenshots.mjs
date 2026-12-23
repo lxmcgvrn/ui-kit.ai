@@ -19,5 +19,7 @@ for (const entry of readdirSync(dir, { recursive: true, withFileTypes: true })) 
         IMAGE.test(name) &&
         statSync(file).size < MAX_BYTES &&
         readFileSync(file).subarray(0, PNG_SIGNATURE.length).equals(PNG_SIGNATURE)
-    if (!isFolder && !isImage) throw new Error(`Unexpected entry: ${JSON.stringify(name)}`)
+    if (!isFolder && !isImage) {
+        throw new Error(`Unexpected entry: ${JSON.stringify(name)}`)
+    }
 }

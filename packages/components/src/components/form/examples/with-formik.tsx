@@ -26,8 +26,11 @@ export default function FormWithFormik({
                 formik.handleSubmit(event)
                 // Formik doesn't move focus, and sets its errors after this handler, so validate again.
                 const errors = validate(formik.values)
-                if (errors.email !== undefined) emailInput.current?.focus()
-                else if (errors.username !== undefined) usernameInput.current?.focus()
+                if (errors.email !== undefined) {
+                    emailInput.current?.focus()
+                } else if (errors.username !== undefined) {
+                    usernameInput.current?.focus()
+                }
             }}
             validationBehavior='aria'
         >

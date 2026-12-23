@@ -41,7 +41,9 @@ const unmarkedExamples = files.filter((file) => file.isExample && !file.isMarked
 
 beforeEach(() => {
     vi.resetModules()
-    for (const file of files) vi.doMock(file.path, file.isMarked ? asClient(file) : asServer(file))
+    for (const file of files) {
+        vi.doMock(file.path, file.isMarked ? asClient(file) : asServer(file))
+    }
 })
 
 describe('works on the server without `use client`', () => {
@@ -68,11 +70,15 @@ function asServer({ imports, path }: SourceFile) {
     return async (importOriginal: () => Promise<object>) => {
         for (const { importName, moduleRequest } of imports) {
             const [name, from] = [importName.name, moduleRequest?.value]
-            if (name == null || from == null || from.startsWith('.')) continue
+            if (name == null || from == null || from.startsWith('.')) {
+                continue
+            }
             const exports = await import(from).catch((cause) => {
                 throw new Error(`${path} can't import ${from}`, { cause })
             })
-            if (!(name in exports)) throw new Error(`${path} can't import ${name} from ${from}`)
+            if (!(name in exports)) {
+                throw new Error(`${path} can't import ${name} from ${from}`)
+            }
         }
         return importOriginal()
     }

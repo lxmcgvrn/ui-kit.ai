@@ -341,8 +341,9 @@ export default function CheckboxGroupWithFormik({
       onSubmit={(event) => {
         formik.handleSubmit(event);
         // Formik doesn't move focus, and sets its errors after this handler, so validate again.
-        if (validate(formik.values).events !== undefined)
+        if (validate(formik.values).events !== undefined) {
           control.current?.focus();
+        }
       }}
       validationBehavior="aria"
     >
