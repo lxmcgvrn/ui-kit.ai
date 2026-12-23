@@ -3,7 +3,7 @@ import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from '@ui-kit.
 export default function PopoverDefault() {
     return (
         <DialogTrigger>
-            <Button>Show popover</Button>
+            <Button>Get help</Button>
             <Popover showArrow>
                 <PopoverDialog>
                     <Heading
@@ -13,9 +13,7 @@ export default function PopoverDefault() {
                     >
                         Help
                     </Heading>
-                    <p className='text-sm'>
-                        For help accessing your account, please contact support.
-                    </p>
+                    <p className='text-sm'>Search the docs, or open an issue on GitHub.</p>
                 </PopoverDialog>
             </Popover>
         </DialogTrigger>

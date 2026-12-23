@@ -16,14 +16,14 @@ export default function TextFieldDefault() {
             data-example-layout
         >
             <TextField>
-                <Label>This is a label for a field</Label>
+                <Label>Email address</Label>
                 <FieldGroup>
-                    <Input placeholder='This is a placeholder' />
+                    <Input placeholder='you@example.com' />
                     <TextFieldClearButton />
                     <TextFieldVisibilityButton />
                     <TextFieldCopyButton />
                 </FieldGroup>
-                <Description>This is a description for a field</Description>
+                <Description>We only email you about new releases.</Description>
             </TextField>
         </div>
     )

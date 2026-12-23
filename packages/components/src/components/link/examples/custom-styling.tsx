@@ -6,7 +6,7 @@ export default function LinkCustomStyling() {
             className='error text-lo-contrast underline'
             href='#'
         >
-            Learn more
+            Read the docs
         </Link>
     )
 }

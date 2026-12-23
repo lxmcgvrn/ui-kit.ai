@@ -220,11 +220,11 @@ describe.each([
         const screen = await render(<Example onSubmit={onSubmit} />)
 
         await screen.getByText('Releases').click()
-        await screen.getByText('Security advisories').click()
+        await screen.getByText('Discussions').click()
         await screen.getByRole('button', { name: 'Save' }).click()
 
         await expect
             .poll(() => onSubmit)
-            .toHaveBeenCalledExactlyOnceWith({ events: ['releases', 'advisories'] })
+            .toHaveBeenCalledExactlyOnceWith({ events: ['releases', 'discussions'] })
     })
 })

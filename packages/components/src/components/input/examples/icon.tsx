@@ -9,7 +9,7 @@ export default function InputIcon() {
         >
             <Input
                 icon={<IconSearch />}
-                placeholder='This is a placeholder'
+                placeholder='Search packages...'
             />
         </div>
     )

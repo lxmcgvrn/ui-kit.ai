@@ -9,7 +9,7 @@ export default function FieldGroupSearchFieldLoader() {
         >
             <SearchField
                 aria-label='Search repositories'
-                defaultValue='paperkite'
+                defaultValue='ui-kit.ai'
             >
                 <FieldGroup>
                     <Input icon={<IconSearch />} />

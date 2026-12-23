@@ -8,7 +8,7 @@ export default function TextAreaInvalid() {
         >
             <TextArea
                 aria-invalid
-                placeholder='This is a placeholder'
+                placeholder='What changed in this release?'
             />
         </div>
     )

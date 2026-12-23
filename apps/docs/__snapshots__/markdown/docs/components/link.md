@@ -8,7 +8,7 @@
 ```tsx
 import { Link } from "@ui-kit.ai/components";
 
-<Link href="#">Learn more</Link>
+<Link href="#">Read the docs</Link>
 ```
 
 ## Examples
@@ -19,7 +19,7 @@ import { Link } from "@ui-kit.ai/components";
 import { Link } from "@ui-kit.ai/components";
 
 <Link className="error text-lo-contrast underline" href="#">
-  Learn more
+  Read the docs
 </Link>
 ```
 
@@ -30,7 +30,7 @@ import { IconExternalLink } from "@tabler/icons-react";
 import { Link } from "@ui-kit.ai/components";
 
 <Link className="flex items-center gap-1" href="#">
-  Learn more
+  View on GitHub
   <IconExternalLink className="size-4" />
 </Link>
 ```

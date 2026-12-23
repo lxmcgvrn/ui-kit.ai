@@ -7,37 +7,37 @@ export default function HeadingDefault() {
                 className='mb-0 truncate'
                 level={1}
             >
-                H1 Lorem ipsum dolor...
+                Heading 1
             </Heading>
             <Heading
                 className='mb-0 truncate'
                 level={2}
             >
-                H2 Lorem ipsum dolor...
+                Heading 2
             </Heading>
             <Heading
                 className='mb-0 truncate'
                 level={3}
             >
-                H3 Lorem ipsum dolor...
+                Heading 3
             </Heading>
             <Heading
                 className='mb-0 truncate'
                 level={4}
             >
-                H4 Lorem ipsum dolor...
+                Heading 4
             </Heading>
             <Heading
                 className='mb-0 truncate'
                 level={5}
             >
-                H5 Lorem ipsum dolor...
+                Heading 5
             </Heading>
             <Heading
                 className='mb-0 truncate'
                 level={6}
             >
-                H6 Lorem ipsum dolor...
+                Heading 6
             </Heading>
         </div>
     )

@@ -13,17 +13,17 @@ export default function AlertWithActions() {
                         key='secondary'
                         variant='secondary'
                     >
-                        Secondary
+                        Dismiss
                     </Button>,
                     <Button
                         key='primary'
                         variant='primary'
                     >
-                        Primary
+                        Update
                     </Button>,
                 ]}
                 icon={<IconInfoCircle />}
-                text='You do not have any active subscriptions.'
+                text='Version 2.0 is out.'
             />
         </div>
     )

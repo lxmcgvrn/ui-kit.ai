@@ -44,8 +44,8 @@ export default function CheckboxGroupWithReactHookForm({
                         >
                             <CheckboxButton>Releases</CheckboxButton>
                         </CheckboxField>
-                        <CheckboxField value='advisories'>
-                            <CheckboxButton>Security advisories</CheckboxButton>
+                        <CheckboxField value='discussions'>
+                            <CheckboxButton>Discussions</CheckboxButton>
                         </CheckboxField>
                         <FieldError>{fieldState.error?.message}</FieldError>
                     </CheckboxGroup>

@@ -4,8 +4,8 @@ export default function BreadcrumbsDisabled() {
     return (
         <Breadcrumbs isDisabled>
             <Breadcrumb href='#'>Home</Breadcrumb>
-            <Breadcrumb href='#'>Products</Breadcrumb>
-            <Breadcrumb>Current Page</Breadcrumb>
+            <Breadcrumb href='#'>Components</Breadcrumb>
+            <Breadcrumb>Breadcrumbs</Breadcrumb>
         </Breadcrumbs>
     )
 }

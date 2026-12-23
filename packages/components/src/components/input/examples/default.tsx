@@ -6,7 +6,7 @@ export default function InputDefault() {
             className='w-full max-w-sm'
             data-example-layout
         >
-            <Input placeholder='This is a placeholder' />
+            <Input placeholder='Package name' />
         </div>
     )
 }

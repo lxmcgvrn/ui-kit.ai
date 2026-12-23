@@ -9,7 +9,7 @@ export default function SearchFieldReadOnly() {
         >
             <SearchField
                 aria-label='Search'
-                defaultValue='Read only search field'
+                defaultValue='button'
                 isReadOnly
             >
                 <FieldGroup>

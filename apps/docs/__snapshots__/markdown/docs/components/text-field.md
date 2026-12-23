@@ -9,14 +9,14 @@
 import { Description, FieldGroup, Input, Label, TextField, TextFieldClearButton, TextFieldCopyButton, TextFieldVisibilityButton } from "@ui-kit.ai/components";
 
 <TextField>
-  <Label>This is a label for a field</Label>
+  <Label>Email address</Label>
   <FieldGroup>
-    <Input placeholder="This is a placeholder" />
+    <Input placeholder="you@example.com" />
     <TextFieldClearButton />
     <TextFieldVisibilityButton />
     <TextFieldCopyButton />
   </FieldGroup>
-  <Description>This is a description for a field</Description>
+  <Description>We only email you about new releases.</Description>
 </TextField>
 ```
 
@@ -28,14 +28,14 @@ import { Description, FieldGroup, Input, Label, TextField, TextFieldClearButton,
 import { Description, FieldGroup, Input, Label, TextField, TextFieldClearButton, TextFieldCopyButton, TextFieldVisibilityButton } from "@ui-kit.ai/components";
 
 <TextField isDisabled>
-  <Label>This is a label for a field</Label>
+  <Label>Email address</Label>
   <FieldGroup>
-    <Input placeholder="This is a placeholder" />
+    <Input placeholder="you@example.com" />
     <TextFieldClearButton />
     <TextFieldVisibilityButton />
     <TextFieldCopyButton />
   </FieldGroup>
-  <Description>This is a description for a field</Description>
+  <Description>We only email you about new releases.</Description>
 </TextField>
 ```
 
@@ -44,15 +44,15 @@ import { Description, FieldGroup, Input, Label, TextField, TextFieldClearButton,
 ```tsx
 import { Description, FieldGroup, Input, Label, TextField, TextFieldClearButton, TextFieldCopyButton, TextFieldVisibilityButton } from "@ui-kit.ai/components";
 
-<TextField isInvalid>
-  <Label>This is a label for a field</Label>
+<TextField defaultValue="you@example" isInvalid>
+  <Label>Email address</Label>
   <FieldGroup>
-    <Input placeholder="This is a placeholder" />
+    <Input />
     <TextFieldClearButton />
     <TextFieldVisibilityButton />
     <TextFieldCopyButton />
   </FieldGroup>
-  <Description>This is a description for a field</Description>
+  <Description>We only email you about new releases.</Description>
 </TextField>
 ```
 
@@ -61,15 +61,15 @@ import { Description, FieldGroup, Input, Label, TextField, TextFieldClearButton,
 ```tsx
 import { Description, FieldGroup, Input, Label, TextField, TextFieldClearButton, TextFieldCopyButton, TextFieldVisibilityButton } from "@ui-kit.ai/components";
 
-<TextField isReadOnly>
-  <Label>This is a label for a field</Label>
+<TextField defaultValue="you@example.com" isReadOnly>
+  <Label>Email address</Label>
   <FieldGroup>
-    <Input placeholder="This is a placeholder" />
+    <Input />
     <TextFieldClearButton />
     <TextFieldVisibilityButton />
     <TextFieldCopyButton />
   </FieldGroup>
-  <Description>This is a description for a field</Description>
+  <Description>We only email you about new releases.</Description>
 </TextField>
 ```
 

@@ -9,7 +9,7 @@ export default function AlertDefault() {
         >
             <Alert
                 icon={<IconInfoCircle />}
-                text='You do not have any active subscriptions.'
+                text='Version 2.0 is available.'
             />
         </div>
     )

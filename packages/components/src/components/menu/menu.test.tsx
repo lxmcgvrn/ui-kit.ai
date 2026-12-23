@@ -82,14 +82,14 @@ test('keeps the content of a decorative section out of the menu', async () => {
         <MenuTrigger defaultOpen>
             <Button>Actions</Button>
             <Popover>
-                <MenuDecorativeSection>Paperkite</MenuDecorativeSection>
+                <MenuDecorativeSection>ui-kit.ai</MenuDecorativeSection>
                 <Menu items={items} />
             </Popover>
         </MenuTrigger>
     )
 
-    await expect.element(screen.getByText('Paperkite')).toBeVisible()
-    await expect.element(screen.getByRole('menu').getByText('Paperkite')).not.toBeInTheDocument()
+    await expect.element(screen.getByText('ui-kit.ai')).toBeVisible()
+    await expect.element(screen.getByRole('menu').getByText('ui-kit.ai')).not.toBeInTheDocument()
 })
 
 test('gives refs to each of its parts', async () => {
@@ -100,7 +100,7 @@ test('gives refs to each of its parts', async () => {
         <MenuTrigger defaultOpen>
             <Button>Actions</Button>
             <Popover>
-                <MenuDecorativeSection ref={section}>Paperkite</MenuDecorativeSection>
+                <MenuDecorativeSection ref={section}>ui-kit.ai</MenuDecorativeSection>
                 <Menu
                     items={[{ id: 'publish', textValue: 'Publish' }]}
                     ref={menu}
@@ -109,6 +109,6 @@ test('gives refs to each of its parts', async () => {
         </MenuTrigger>
     )
 
-    expect(section.current).toBe(screen.getByText('Paperkite').element())
+    expect(section.current).toBe(screen.getByText('ui-kit.ai').element())
     expect(menu.current).toBe(screen.getByRole('menu').element())
 })

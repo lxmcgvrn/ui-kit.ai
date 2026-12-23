@@ -14,7 +14,7 @@ export default function FieldGroupDefault() {
         >
             <TextField
                 aria-label='Repository URL'
-                defaultValue='https://git.example.com/paperkite.git'
+                defaultValue='https://github.com/lxmcgvrn/ui-kit.ai'
             >
                 <FieldGroup>
                     <Input />

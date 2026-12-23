@@ -19,12 +19,12 @@ export default function TableCompact() {
                 <TableBody>
                     <Row>
                         <Cell>TSLA</Cell>
-                        <Cell>Tesla Inc.</Cell>
+                        <Cell>Tesla</Cell>
                         <Cell alignment='end'>720.00</Cell>
                     </Row>
                     <Row>
                         <Cell>AMZN</Cell>
-                        <Cell>Amazon.com Inc.</Cell>
+                        <Cell>Amazon</Cell>
                         <Cell alignment='end'>3450.00</Cell>
                     </Row>
                 </TableBody>

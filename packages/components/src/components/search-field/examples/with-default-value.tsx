@@ -9,7 +9,7 @@ export default function SearchFieldWithDefaultValue() {
         >
             <SearchField
                 aria-label='Search'
-                defaultValue='Initial search term'
+                defaultValue='button'
             >
                 <FieldGroup>
                     <Input

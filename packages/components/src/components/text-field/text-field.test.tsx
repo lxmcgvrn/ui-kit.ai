@@ -278,7 +278,7 @@ describe.each([
         const screen = await render(<Example />)
         const control = screen.getByRole('textbox', { name: 'Package name' })
 
-        await control.fill('paperkite')
+        await control.fill('my-package')
         await control.fill('')
         await userEvent.tab()
 
@@ -318,7 +318,7 @@ describe.each([
         await screen.getByRole('button', { name: 'Publish' }).click()
         await expect.element(screen.getByText('Enter a package name')).toBeVisible()
 
-        await control.fill('paperkite')
+        await control.fill('my-package')
 
         await expect.element(screen.getByText('Enter a package name')).not.toBeInTheDocument()
         await expect.element(control).not.toBeInvalid()
@@ -333,10 +333,10 @@ describe.each([
         const screen = await render(<Example onSubmit={onSubmit} />)
         const control = screen.getByRole('textbox', { name: 'Package name' })
 
-        await control.fill('paperkite')
+        await control.fill('my-package')
         await screen.getByRole('button', { name: 'Publish' }).click()
 
-        await expect.poll(() => onSubmit).toHaveBeenCalledExactlyOnceWith({ name: 'paperkite' })
+        await expect.poll(() => onSubmit).toHaveBeenCalledExactlyOnceWith({ name: 'my-package' })
         await expect.element(screen.getByText('Enter a package name')).not.toBeInTheDocument()
     })
 
@@ -347,10 +347,10 @@ describe.each([
         await screen.getByRole('button', { name: 'Publish' }).click()
         await expect.element(screen.getByText('Enter a package name')).toBeVisible()
 
-        await control.fill('paperkite')
+        await control.fill('my-package')
         await screen.getByRole('button', { name: 'Publish' }).click()
 
-        await expect.poll(() => onSubmit).toHaveBeenCalledExactlyOnceWith({ name: 'paperkite' })
+        await expect.poll(() => onSubmit).toHaveBeenCalledExactlyOnceWith({ name: 'my-package' })
     })
 
     test('submits with Enter, as its button does', async () => {
@@ -363,9 +363,9 @@ describe.each([
         await expect.element(screen.getByText('Enter a package name')).toBeVisible()
         await expect.element(control).toHaveFocus()
 
-        await control.fill('paperkite')
+        await control.fill('my-package')
         await userEvent.keyboard('{Enter}')
 
-        await expect.poll(() => onSubmit).toHaveBeenCalledExactlyOnceWith({ name: 'paperkite' })
+        await expect.poll(() => onSubmit).toHaveBeenCalledExactlyOnceWith({ name: 'my-package' })
     })
 })

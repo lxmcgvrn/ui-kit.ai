@@ -4,10 +4,10 @@ export default function BreadcrumbsLongPath() {
     return (
         <Breadcrumbs>
             <Breadcrumb href='#'>Home</Breadcrumb>
-            <Breadcrumb href='#'>Category</Breadcrumb>
-            <Breadcrumb href='#'>Subcategory</Breadcrumb>
-            <Breadcrumb href='#'>Section</Breadcrumb>
-            <Breadcrumb>Current Page</Breadcrumb>
+            <Breadcrumb href='#'>Docs</Breadcrumb>
+            <Breadcrumb href='#'>Theme</Breadcrumb>
+            <Breadcrumb href='#'>Colors</Breadcrumb>
+            <Breadcrumb>Accent</Breadcrumb>
         </Breadcrumbs>
     )
 }

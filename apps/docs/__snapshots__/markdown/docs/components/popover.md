@@ -9,15 +9,13 @@
 import { Button, DialogTrigger, Heading, Popover, PopoverDialog } from "@ui-kit.ai/components";
 
 <DialogTrigger>
-  <Button>Show popover</Button>
+  <Button>Get help</Button>
   <Popover showArrow>
     <PopoverDialog>
       <Heading className="mb-2 text-base" level={3} slot="title">
         Help
       </Heading>
-      <p className="text-sm">
-        For help accessing your account, please contact support.
-      </p>
+      <p className="text-sm">Search the docs, or open an issue on GitHub.</p>
     </PopoverDialog>
   </Popover>
 </DialogTrigger>
@@ -49,7 +47,7 @@ const PLACEMENTS = [
     </Button>
     <Popover placement={placement}>
       <PopoverDialog aria-label="Help">
-        Contact support for help.
+        Open an issue on GitHub.
       </PopoverDialog>
     </Popover>
   </DialogTrigger>

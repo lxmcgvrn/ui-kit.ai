@@ -9,15 +9,15 @@ import { Button, Card, CardBody, CardFooter, CardHeader, CardTitle } from "@ui-k
 
 <Card>
   <CardHeader>
-    <CardTitle>Card title</CardTitle>
+    <CardTitle>Theme</CardTitle>
   </CardHeader>
   <CardBody>
-    This is the card body content. Lorem ipsum dolor sit amet, consectetur
-    adipiscing elit, sed do eiusmod tempor incididunt ut labore.
+    The colors come from a Tailwind CSS theme, which you can change in the theme
+    editor. Choose a color, and you get a light and a dark mode, ready to use.
   </CardBody>
   <CardFooter className="flex justify-end gap-2">
-    <Button variant="secondary">Secondary</Button>
-    <Button variant="primary">Primary</Button>
+    <Button variant="secondary">Learn more</Button>
+    <Button variant="primary">Open editor</Button>
   </CardFooter>
 </Card>
 ```
@@ -31,12 +31,13 @@ import { Button, Card, CardBody, CardHeader, CardTitle } from "@ui-kit.ai/compon
 
 <Card>
   <CardHeader variant="bordered">
-    <CardTitle>Card title</CardTitle>
-    <Button variant="tertiary">Edit</Button>
+    <CardTitle>Accessibility</CardTitle>
+    <Button variant="tertiary">Learn more</Button>
   </CardHeader>
   <CardBody>
-    This is the card body content. Lorem ipsum dolor sit amet, consectetur
-    adipiscing elit, sed do eiusmod tempor incididunt ut labore.
+    Interactive components are built on React Aria, so they work with a
+    keyboard, a mouse, a touchscreen and a screen reader. Keyboard focus is easy
+    to see.
   </CardBody>
 </Card>
 ```

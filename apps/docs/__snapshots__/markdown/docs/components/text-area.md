@@ -8,7 +8,7 @@
 ```tsx
 import { TextArea } from "@ui-kit.ai/components";
 
-<TextArea placeholder="This is a placeholder" />
+<TextArea placeholder="What changed in this release?" />
 ```
 
 ## Examples
@@ -18,7 +18,7 @@ import { TextArea } from "@ui-kit.ai/components";
 ```tsx
 import { TextArea } from "@ui-kit.ai/components";
 
-<TextArea isBorderless placeholder="This is a placeholder" />
+<TextArea isBorderless placeholder="What changed in this release?" />
 ```
 
 ### Disabled
@@ -26,7 +26,7 @@ import { TextArea } from "@ui-kit.ai/components";
 ```tsx
 import { TextArea } from "@ui-kit.ai/components";
 
-<TextArea disabled placeholder="This is a placeholder" />
+<TextArea disabled placeholder="What changed in this release?" />
 ```
 
 ### Invalid
@@ -34,7 +34,7 @@ import { TextArea } from "@ui-kit.ai/components";
 ```tsx
 import { TextArea } from "@ui-kit.ai/components";
 
-<TextArea aria-invalid placeholder="This is a placeholder" />
+<TextArea aria-invalid placeholder="What changed in this release?" />
 ```
 
 ### With React Hook Form

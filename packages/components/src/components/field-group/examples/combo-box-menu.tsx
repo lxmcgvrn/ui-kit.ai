@@ -23,9 +23,9 @@ export default function FieldGroupComboBoxMenu() {
                     <ComboBox
                         aria-label='Project'
                         items={[
-                            { id: 'paperkite', textValue: 'paperkite' },
-                            { id: 'quiltdb', textValue: 'quiltdb' },
-                            { id: 'tidewater-cli', textValue: 'tidewater-cli' },
+                            { id: 'components', textValue: 'components' },
+                            { id: 'docs', textValue: 'docs' },
+                            { id: 'theme', textValue: 'theme' },
                         ]}
                     >
                         <ComboBoxFieldGroup>

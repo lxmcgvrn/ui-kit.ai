@@ -17,7 +17,7 @@ const children = (
                 Files
             </Tab>
         </TabList>
-        <TabPanel id='readme'>Paperkite</TabPanel>
+        <TabPanel id='readme'>ui-kit.ai</TabPanel>
         <TabPanel id='versions'>1.0.0</TabPanel>
         <TabPanel id='files'>index.js</TabPanel>
     </>
@@ -28,7 +28,7 @@ test("shows the panel of its first tab, then of the tab that's pressed", async (
     const screen = await render(<Tabs onSelectionChange={onSelectionChange}>{children}</Tabs>)
     await expect
         .element(screen.getByRole('tabpanel', { name: 'Readme' }))
-        .toHaveTextContent('Paperkite')
+        .toHaveTextContent('ui-kit.ai')
 
     await screen.getByRole('tab', { name: 'Versions' }).click()
 
@@ -38,7 +38,7 @@ test("shows the panel of its first tab, then of the tab that's pressed", async (
     await expect
         .element(screen.getByRole('tabpanel', { name: 'Versions' }))
         .toHaveTextContent('1.0.0')
-    await expect.element(screen.getByText('Paperkite')).not.toBeInTheDocument()
+    await expect.element(screen.getByText('ui-kit.ai')).not.toBeInTheDocument()
     expect(onSelectionChange).toHaveBeenLastCalledWith('versions')
 })
 
@@ -90,7 +90,7 @@ test("gives each part's render props to `className`", async () => {
                 className={({ isFocused }) => (isFocused ? 'on' : 'off')}
                 id='readme'
             >
-                Paperkite
+                ui-kit.ai
             </TabPanel>
         </Tabs>
     )
@@ -126,7 +126,7 @@ test("allows overriding each part's styles with `className`", async () => {
                 className={className.panel}
                 id='readme'
             >
-                Paperkite
+                ui-kit.ai
             </TabPanel>
         </Tabs>
     )
@@ -180,7 +180,7 @@ test('gives refs to each of its parts', async () => {
                 id='readme'
                 ref={panel}
             >
-                Paperkite
+                ui-kit.ai
             </TabPanel>
         </Tabs>
     )

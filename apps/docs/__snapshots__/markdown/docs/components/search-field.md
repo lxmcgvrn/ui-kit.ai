@@ -39,11 +39,7 @@ import { FieldGroup, Input, SearchField, SearchFieldClearButton } from "@ui-kit.
 import { IconSearch } from "@tabler/icons-react";
 import { FieldGroup, Input, SearchField, SearchFieldClearButton } from "@ui-kit.ai/components";
 
-<SearchField
-  aria-label="Search"
-  defaultValue="Read only search field"
-  isReadOnly
->
+<SearchField aria-label="Search" defaultValue="button" isReadOnly>
   <FieldGroup>
     <Input icon={<IconSearch />} placeholder="Search..." />
     <SearchFieldClearButton />
@@ -71,7 +67,7 @@ import { FieldGroup, Input, SearchField, SearchFieldClearButton } from "@ui-kit.
 import { IconSearch } from "@tabler/icons-react";
 import { FieldGroup, Input, SearchField, SearchFieldClearButton } from "@ui-kit.ai/components";
 
-<SearchField aria-label="Search" defaultValue="Initial search term">
+<SearchField aria-label="Search" defaultValue="button">
   <FieldGroup>
     <Input icon={<IconSearch />} placeholder="Search..." />
     <SearchFieldClearButton />

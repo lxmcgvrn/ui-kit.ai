@@ -51,8 +51,8 @@ export default function CheckboxGroupWithFormisch({
                         >
                             <CheckboxButton>Releases</CheckboxButton>
                         </CheckboxField>
-                        <CheckboxField value='advisories'>
-                            <CheckboxButton>Security advisories</CheckboxButton>
+                        <CheckboxField value='discussions'>
+                            <CheckboxButton>Discussions</CheckboxButton>
                         </CheckboxField>
                         <FieldError>{field.errors?.[0]}</FieldError>
                     </CheckboxGroup>
