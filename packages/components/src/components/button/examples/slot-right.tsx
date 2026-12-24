@@ -1,30 +1,18 @@
-import { IconStar } from '@tabler/icons-react'
-import { Button } from '@ui-kit.ai/components'
+import { IconStar } from "@tabler/icons-react";
+import { Button } from "@ui-kit.ai/components";
 
 export default function ButtonSlotRight() {
-    return (
-        <div
-            className='flex gap-2'
-            data-example-layout
-        >
-            <Button
-                slotRight={<IconStar />}
-                variant='primary'
-            >
-                Primary
-            </Button>
-            <Button
-                slotRight={<IconStar />}
-                variant='secondary'
-            >
-                Secondary
-            </Button>
-            <Button
-                slotRight={<IconStar />}
-                variant='tertiary'
-            >
-                Tertiary
-            </Button>
-        </div>
-    )
+  return (
+    <div className="flex gap-2" data-example-layout>
+      <Button slotRight={<IconStar />} variant="primary">
+        Primary
+      </Button>
+      <Button slotRight={<IconStar />} variant="secondary">
+        Secondary
+      </Button>
+      <Button slotRight={<IconStar />} variant="tertiary">
+        Tertiary
+      </Button>
+    </div>
+  );
 }

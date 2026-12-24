@@ -1,128 +1,115 @@
-'use client'
+"use client";
 
-import { IconMail, IconWorld } from '@tabler/icons-react'
+import { IconMail, IconWorld } from "@tabler/icons-react";
 import {
-    Button,
-    CheckboxButton,
-    CheckboxField,
-    CheckboxGroup,
-    ComboBox,
-    ComboBoxButton,
-    ComboBoxClearButton,
-    ComboBoxFieldGroup,
-    ComboBoxInput,
-    Description,
-    FieldGroup,
-    Input,
-    Label,
-    Select,
-    SelectButton,
-    TextField,
-    TextFieldClearButton,
-} from '@ui-kit.ai/components'
+  Button,
+  CheckboxButton,
+  CheckboxField,
+  CheckboxGroup,
+  ComboBox,
+  ComboBoxButton,
+  ComboBoxClearButton,
+  ComboBoxFieldGroup,
+  ComboBoxInput,
+  Description,
+  FieldGroup,
+  Input,
+  Label,
+  Select,
+  SelectButton,
+  TextField,
+  TextFieldClearButton,
+} from "@ui-kit.ai/components";
 
-import { DemoContainer } from './demo-container'
+import { DemoContainer } from "./demo-container";
 
 export function DemoForm() {
-    return (
-        <DemoContainer>
-            <div className='grid grid-cols-2 gap-4'>
-                <TextField
-                    className='mb-4'
-                    name='first_name'
-                >
-                    <Label>First name</Label>
-                    <FieldGroup data-focus-within={true}>
-                        <Input placeholder='e.g. John' />
-                        <TextFieldClearButton />
-                    </FieldGroup>
-                </TextField>
+  return (
+    <DemoContainer>
+      <div className="grid grid-cols-2 gap-4">
+        <TextField className="mb-4" name="first_name">
+          <Label>First name</Label>
+          <FieldGroup data-focus-within={true}>
+            <Input placeholder="e.g. John" />
+            <TextFieldClearButton />
+          </FieldGroup>
+        </TextField>
 
-                <TextField
-                    className='mb-4'
-                    name='last_name'
-                >
-                    <Label>Last name</Label>
-                    <FieldGroup data-focus-within={true}>
-                        <Input placeholder='e.g. Doe' />
-                        <TextFieldClearButton />
-                    </FieldGroup>
-                </TextField>
-            </div>
+        <TextField className="mb-4" name="last_name">
+          <Label>Last name</Label>
+          <FieldGroup data-focus-within={true}>
+            <Input placeholder="e.g. Doe" />
+            <TextFieldClearButton />
+          </FieldGroup>
+        </TextField>
+      </div>
 
-            <TextField
-                className='mb-4'
-                isInvalid
-                name='email'
-                type='email'
-            >
-                <Label>Email address</Label>
-                <FieldGroup>
-                    <Input
-                        icon={<IconMail />}
-                        placeholder='e.g. john@doe.com'
-                    />
-                    <TextFieldClearButton />
-                </FieldGroup>
-            </TextField>
+      <TextField className="mb-4" isInvalid name="email" type="email">
+        <Label>Email address</Label>
+        <FieldGroup>
+          <Input icon={<IconMail />} placeholder="e.g. john@doe.com" />
+          <TextFieldClearButton />
+        </FieldGroup>
+      </TextField>
 
-            <Select
-                className='mb-4'
-                items={[
-                    {
-                        id: 'ireland',
-                        textValue: 'Ireland',
-                    },
-                ]}
-                name='country_of_birth'
-            >
-                <Label>Country of birth (Select)</Label>
-                <SelectButton slotLeft={<IconWorld />} />
-            </Select>
+      <Select
+        className="mb-4"
+        items={[
+          {
+            id: "ireland",
+            textValue: "Ireland",
+          },
+        ]}
+        name="country_of_birth"
+      >
+        <Label>Country of birth (Select)</Label>
+        <SelectButton slotLeft={<IconWorld />} />
+      </Select>
 
-            <ComboBox
-                className='mb-4'
-                items={[
-                    {
-                        id: 'ireland',
-                        textValue: 'Ireland',
-                    },
-                ]}
-                name='country_of_residence'
-            >
-                <Label>Country of residence (ComboBox)</Label>
-                <ComboBoxFieldGroup>
-                    <ComboBoxInput
-                        icon={<IconWorld />}
-                        placeholder='Type to search...'
-                    />
-                    <ComboBoxClearButton />
-                    <ComboBoxButton />
-                </ComboBoxFieldGroup>
-            </ComboBox>
+      <ComboBox
+        className="mb-4"
+        items={[
+          {
+            id: "ireland",
+            textValue: "Ireland",
+          },
+        ]}
+        name="country_of_residence"
+      >
+        <Label>Country of residence (ComboBox)</Label>
+        <ComboBoxFieldGroup>
+          <ComboBoxInput icon={<IconWorld />} placeholder="Type to search..." />
+          <ComboBoxClearButton />
+          <ComboBoxButton />
+        </ComboBoxFieldGroup>
+      </ComboBox>
 
-            <CheckboxGroup
-                className='mb-4'
-                defaultValue={['account-updates']}
-                name='communication_preference'
-            >
-                <Label>Communication preferences</Label>
-                <CheckboxField value='account-updates'>
-                    <CheckboxButton>Account updates</CheckboxButton>
-                    <Description>Necessary emails about your account & security.</Description>
-                </CheckboxField>
-                <CheckboxField value='newsletter'>
-                    <CheckboxButton>Newsletter</CheckboxButton>
-                    <Description>Max 1 email per month with updates from our team.</Description>
-                </CheckboxField>
-                <CheckboxField value='promotions'>
-                    <CheckboxButton>Promotions and Offers</CheckboxButton>
-                    <Description>
-                        Deals, discounts and suggestions we think you'll love.
-                    </Description>
-                </CheckboxField>
-            </CheckboxGroup>
-            <Button>Submit</Button>
-        </DemoContainer>
-    )
+      <CheckboxGroup
+        className="mb-4"
+        defaultValue={["account-updates"]}
+        name="communication_preference"
+      >
+        <Label>Communication preferences</Label>
+        <CheckboxField value="account-updates">
+          <CheckboxButton>Account updates</CheckboxButton>
+          <Description>
+            Necessary emails about your account & security.
+          </Description>
+        </CheckboxField>
+        <CheckboxField value="newsletter">
+          <CheckboxButton>Newsletter</CheckboxButton>
+          <Description>
+            Max 1 email per month with updates from our team.
+          </Description>
+        </CheckboxField>
+        <CheckboxField value="promotions">
+          <CheckboxButton>Promotions and Offers</CheckboxButton>
+          <Description>
+            Deals, discounts and suggestions we think you'll love.
+          </Description>
+        </CheckboxField>
+      </CheckboxGroup>
+      <Button>Submit</Button>
+    </DemoContainer>
+  );
 }

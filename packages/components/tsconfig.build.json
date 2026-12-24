@@ -1,5 +1,11 @@
 {
-    "extends": "./tsconfig.json",
-    "include": ["src/**/*"],
-    "exclude": ["dist", "node_modules", "src/**/*.test.*", "src/**/examples", "src/test"]
+  "extends": "./tsconfig.json",
+  "include": ["src/**/*"],
+  "exclude": [
+    "dist",
+    "node_modules",
+    "src/**/*.test.*",
+    "src/**/examples",
+    "src/test"
+  ]
 }

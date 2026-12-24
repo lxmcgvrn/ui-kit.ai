@@ -1,4 +1,4 @@
-@import '@ui-kit.ai/theme/style.css';
+@import "@ui-kit.ai/theme/style.css";
 
 /*
 ████████╗██╗  ██╗███████╗███╗   ███╗███████╗
@@ -10,7 +10,7 @@
 */
 
 @theme {
-    --default-transition-duration: 50ms;
+  --default-transition-duration: 50ms;
 }
 
 /*
@@ -18,12 +18,12 @@ Sizes an icon, or the icons inside an element, to the text: as wide as the
 text is tall, and a line tall, so that an icon button matches a text one.
 */
 @utility svg-lh {
-    &:is(svg),
-    & svg {
-        width: 1em;
-        height: 1lh;
-        flex-shrink: 0;
-    }
+  &:is(svg),
+  & svg {
+    width: 1em;
+    height: 1lh;
+    flex-shrink: 0;
+  }
 }
 
 /*
@@ -32,23 +32,23 @@ outline, not even the browser's own, and its color is set, so that a color
 transition doesn't fade it in from the text color.
 */
 @utility focus-ring {
-    @apply outline-focus;
-    outline-style: none;
+  @apply outline-focus;
+  outline-style: none;
 
-    @variant focus-visible {
-        outline-style: solid;
-        outline-width: 2px;
-        outline-offset: 2px;
-    }
+  @variant focus-visible {
+    outline-style: solid;
+    outline-width: 2px;
+    outline-offset: 2px;
+  }
 }
 
 /* The same ring, drawn inside the element, such as a table cell. */
 @utility focus-ring-inset {
-    @apply focus-ring;
+  @apply focus-ring;
 
-    @variant focus-visible {
-        outline-offset: -2px;
-    }
+  @variant focus-visible {
+    outline-offset: -2px;
+  }
 }
 
 /*
@@ -57,11 +57,11 @@ changes the theme's own colors, as an intent does, so everything inside stays
 readable without knowing what it's on.
 */
 @utility on-primary {
-    --theme-default-text-hi-contrast: var(--theme-default-text-accent);
-    --theme-default-text-lo-contrast: var(--theme-default-text-accent);
-    --theme-default-text-placeholder: var(--theme-default-text-accent);
-    --theme-default-bg-tint-hi-contrast: var(--theme-default-bg-primary-hover);
-    --theme-default-bg-tint-lo-contrast: var(--theme-default-bg-primary);
+  --theme-default-text-hi-contrast: var(--theme-default-text-accent);
+  --theme-default-text-lo-contrast: var(--theme-default-text-accent);
+  --theme-default-text-placeholder: var(--theme-default-text-accent);
+  --theme-default-bg-tint-hi-contrast: var(--theme-default-bg-primary-hover);
+  --theme-default-bg-tint-lo-contrast: var(--theme-default-bg-primary);
 }
 
 /*
@@ -74,63 +74,63 @@ readable without knowing what it's on.
 
 /* Scale up hit targets on high resolution mobile devices. */
 @media (min-resolution: 200dpi) {
-    :root {
-        font-size: 18px;
-    }
+  :root {
+    font-size: 18px;
+  }
 }
 
 :root {
-    @apply bg-base text-lo-contrast;
-    color-scheme: dark light;
+  @apply bg-base text-lo-contrast;
+  color-scheme: dark light;
 
-    scrollbar-color: var(--gray-400) transparent;
-    accent-color: var(--color-accent);
-    overscroll-behavior: none; /* Prevents scroll chaining */
+  scrollbar-color: var(--gray-400) transparent;
+  accent-color: var(--color-accent);
+  overscroll-behavior: none; /* Prevents scroll chaining */
 
-    font-size: 16px; /* Basis for REM units */
+  font-size: 16px; /* Basis for REM units */
 
-    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
-    -webkit-text-size-adjust: 100%; /* Prevents iOS from resizing text */
-    -webkit-tap-highlight-color: transparent; /* Prevents iOS from highlighting text on tap */
+  -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+  -webkit-text-size-adjust: 100%; /* Prevents iOS from resizing text */
+  -webkit-tap-highlight-color: transparent; /* Prevents iOS from highlighting text on tap */
 
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased; /* Smoother fonts on webkit browsers */
-    -moz-osx-font-smoothing: grayscale; /* Smoother fonts on Firefox */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased; /* Smoother fonts on webkit browsers */
+  -moz-osx-font-smoothing: grayscale; /* Smoother fonts on Firefox */
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
 }
 
 p:not(:last-child) {
-    margin-bottom: calc(var(--spacing) * 4);
+  margin-bottom: calc(var(--spacing) * 4);
 }
 
 strong {
-    font-weight: 500;
-    color: var(--theme-default-text-hi-contrast);
+  font-weight: 500;
+  color: var(--theme-default-text-hi-contrast);
 }
 
 /* Global colors for highlighted text */
 ::selection {
-    background: var(--theme-default-bg-primary);
-    color: var(--theme-default-text-accent);
+  background: var(--theme-default-bg-primary);
+  color: var(--theme-default-text-accent);
 }
 
 textarea {
-    resize: vertical; /* user can resize vertically, but width is fixed */
+  resize: vertical; /* user can resize vertically, but width is fixed */
 }
 
 /* Hide the user agent default clear button on search inputs */
-[type='search']::-webkit-search-cancel-button,
-[type='search']::-webkit-search-decoration {
-    -webkit-appearance: none;
-    appearance: none;
+[type="search"]::-webkit-search-cancel-button,
+[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 /* Override cursor for all disabled elements */
 [disabled],
-[aria-disabled='true'] {
-    cursor: not-allowed;
+[aria-disabled="true"] {
+  cursor: not-allowed;
 }

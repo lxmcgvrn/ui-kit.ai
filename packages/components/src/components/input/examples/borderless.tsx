@@ -1,15 +1,9 @@
-import { Input } from '@ui-kit.ai/components'
+import { Input } from "@ui-kit.ai/components";
 
 export default function InputBorderless() {
-    return (
-        <div
-            className='w-full max-w-sm'
-            data-example-layout
-        >
-            <Input
-                isBorderless
-                placeholder='Package name'
-            />
-        </div>
-    )
+  return (
+    <div className="w-full max-w-sm" data-example-layout>
+      <Input isBorderless placeholder="Package name" />
+    </div>
+  );
 }

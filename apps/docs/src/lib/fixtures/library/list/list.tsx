@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react";
 
-import { Card } from '../card/card'
-import { Unpaged } from '../unpaged/unpaged'
+import { Card } from "../card/card";
+import { Unpaged } from "../unpaged/unpaged";
 
 interface ListProps {
-    /** The {@linkcode Item}s, in a {@linkcode Card}. */
-    children: ReactNode
+  /** The {@linkcode Item}s, in a {@linkcode Card}. */
+  children: ReactNode;
 }
 
 /**
@@ -16,10 +16,10 @@ interface ListProps {
  * @see https://example.com/item
  */
 export const List = ({ children }: ListProps) => (
-    <Card>
-        <Unpaged />
-        {children}
-    </Card>
-)
+  <Card>
+    <Unpaged />
+    {children}
+  </Card>
+);
 
-export const Item = () => <li />
+export const Item = () => <li />;

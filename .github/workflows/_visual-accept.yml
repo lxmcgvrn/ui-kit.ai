@@ -5,123 +5,123 @@
 name: Visual accept
 
 on:
-    workflow_call:
-        secrets:
-            AUTOMATION_TOKEN:
-                required: true
+  workflow_call:
+    secrets:
+      AUTOMATION_TOKEN:
+        required: true
 
 permissions: {}
 
 jobs:
-    accept:
-        name: Commit the new screenshots
-        runs-on: ubuntu-latest
-        timeout-minutes: 5
-        environment: github
-        permissions:
-            actions: read
-            contents: read
-            pull-requests: read
+  accept:
+    name: Commit the new screenshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: github
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    env:
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ github.event.workflow_run.pull_requests[0].number }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: main
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+
+      # Never run anything from this folder.
+      - name: Checkout the pull request
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: pull-request
+          persist-credentials: false
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      # The table names its run, so this takes the images that were reviewed, even
+      # if a newer run has others.
+      - name: Find the reviewed run
+        id: reviewed
         env:
-            GH_REPO: ${{ github.repository }}
-            PR: ${{ github.event.workflow_run.pull_requests[0].number }}
-        steps:
-            - name: Checkout main
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-              with:
-                  path: main
-                  persist-credentials: false
-                  sparse-checkout: .github/scripts
+          GH_TOKEN: ${{ github.token }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          id=$(gh pr view "$PR" --json body --jq .body | sed -nE \
+              '/visual-regression:start/,/visual-regression:end/ s/^Add the .*<!-- run ([0-9]+),.*/\1/p')
+          if [[ ! $id =~ ^[0-9]+$ ]]; then
+              echo '::error::The description must name one run of screenshots to accept'
+              exit 1
+          fi
+          # Whoever can edit the description could name another branch's run.
+          run=$(gh api "repos/$GH_REPO/actions/runs/$id" \
+              --jq '"\(.head_repository.full_name) \(.head_branch)"')
+          if [ "$run" != "$GH_REPO $HEAD_BRANCH" ]; then
+              echo "::error::Run $id is from $run, not this pull request's branch"
+              exit 1
+          fi
+          echo "run-id=$id" >> "$GITHUB_OUTPUT"
 
-            # Never run anything from this folder.
-            - name: Checkout the pull request
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-              with:
-                  path: pull-request
-                  persist-credentials: false
-                  ref: ${{ github.event.workflow_run.head_sha }}
+      - name: Download the changed screenshots
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          github-token: ${{ github.token }}
+          name: screenshots
+          path: ${{ runner.temp }}/screenshots
+          run-id: ${{ steps.reviewed.outputs.run-id }}
 
-            # The table names its run, so this takes the images that were reviewed, even
-            # if a newer run has others.
-            - name: Find the reviewed run
-              id: reviewed
-              env:
-                  GH_TOKEN: ${{ github.token }}
-                  HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
-              run: |
-                  id=$(gh pr view "$PR" --json body --jq .body | sed -nE \
-                      '/visual-regression:start/,/visual-regression:end/ s/^Add the .*<!-- run ([0-9]+),.*/\1/p')
-                  if [[ ! $id =~ ^[0-9]+$ ]]; then
-                      echo '::error::The description must name one run of screenshots to accept'
-                      exit 1
-                  fi
-                  # Whoever can edit the description could name another branch's run.
-                  run=$(gh api "repos/$GH_REPO/actions/runs/$id" \
-                      --jq '"\(.head_repository.full_name) \(.head_branch)"')
-                  if [ "$run" != "$GH_REPO $HEAD_BRANCH" ]; then
-                      echo "::error::Run $id is from $run, not this pull request's branch"
-                      exit 1
-                  fi
-                  echo "run-id=$id" >> "$GITHUB_OUTPUT"
+      - name: Check the files
+        run: node main/.github/scripts/check-screenshots.mjs "$RUNNER_TEMP/screenshots"
 
-            - name: Download the changed screenshots
-              uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-              with:
-                  github-token: ${{ github.token }}
-                  name: screenshots
-                  path: ${{ runner.temp }}/screenshots
-                  run-id: ${{ steps.reviewed.outputs.run-id }}
+      - name: Commit the new screenshots
+        working-directory: pull-request
+        run: |
+          if git ls-files --stage packages | grep '^120000'; then
+              echo '::error::A symbolic link could redirect the files copied below'
+              exit 1
+          fi
+          baselines=packages/components/__screenshots__
+          cp -R "$RUNNER_TEMP/screenshots/after/." "$baselines"
+          # Delete those of renamed and removed examples. Visual tests' own
+          # screenshots, of states and compositions, are theirs to remove.
+          shopt -s nullglob
+          for image in "$baselines"/*/*/{dark,light}.png; do
+              example=${image#"$baselines/"}
+              example=${example%/*}
+              source=packages/components/src/components/${example%/*}/examples/${example#*/}.tsx
+              if [ ! -f "$source" ]; then rm "$image"; fi
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all -- "$baselines"
+          git commit --message 'chore: update example screenshots'
 
-            - name: Check the files
-              run: node main/.github/scripts/check-screenshots.mjs "$RUNNER_TEMP/screenshots"
+      # Fails if the branch has moved. Checks run on the new commit, because
+      # this isn't the workflow's own token.
+      - name: Push
+        working-directory: pull-request
+        env:
+          GH_TOKEN: ${{ secrets.AUTOMATION_TOKEN }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$HEAD_BRANCH"
 
-            - name: Commit the new screenshots
-              working-directory: pull-request
-              run: |
-                  if git ls-files --stage packages | grep '^120000'; then
-                      echo '::error::A symbolic link could redirect the files copied below'
-                      exit 1
-                  fi
-                  baselines=packages/components/__screenshots__
-                  cp -R "$RUNNER_TEMP/screenshots/after/." "$baselines"
-                  # Delete those of renamed and removed examples. Visual tests' own
-                  # screenshots, of states and compositions, are theirs to remove.
-                  shopt -s nullglob
-                  for image in "$baselines"/*/*/{dark,light}.png; do
-                      example=${image#"$baselines/"}
-                      example=${example%/*}
-                      source=packages/components/src/components/${example%/*}/examples/${example#*/}.tsx
-                      if [ ! -f "$source" ]; then rm "$image"; fi
-                  done
-                  git config user.name 'github-actions[bot]'
-                  git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-                  git add --all -- "$baselines"
-                  git commit --message 'chore: update example screenshots'
+      - name: Mark the table as accepted
+        working-directory: pull-request
+        env:
+          GH_TOKEN: ${{ secrets.AUTOMATION_TOKEN }}
+        run: |
+          accepted="Accepted in $(git rev-parse HEAD)."
+          gh pr view "$PR" --json body --jq .body > "$RUNNER_TEMP/body.md"
+          sed -i "/visual-regression:start/,/visual-regression:end/ s/^Add the .* label to accept.*/$accepted/" \
+              "$RUNNER_TEMP/body.md"
+          gh pr edit "$PR" --body-file "$RUNNER_TEMP/body.md"
 
-            # Fails if the branch has moved. Checks run on the new commit, because
-            # this isn't the workflow's own token.
-            - name: Push
-              working-directory: pull-request
-              env:
-                  GH_TOKEN: ${{ secrets.AUTOMATION_TOKEN }}
-                  HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
-              run: |
-                  gh auth setup-git
-                  git push origin "HEAD:refs/heads/$HEAD_BRANCH"
-
-            - name: Mark the table as accepted
-              working-directory: pull-request
-              env:
-                  GH_TOKEN: ${{ secrets.AUTOMATION_TOKEN }}
-              run: |
-                  accepted="Accepted in $(git rev-parse HEAD)."
-                  gh pr view "$PR" --json body --jq .body > "$RUNNER_TEMP/body.md"
-                  sed -i "/visual-regression:start/,/visual-regression:end/ s/^Add the .* label to accept.*/$accepted/" \
-                      "$RUNNER_TEMP/body.md"
-                  gh pr edit "$PR" --body-file "$RUNNER_TEMP/body.md"
-
-            - name: Remove the label
-              if: always()
-              env:
-                  GH_TOKEN: ${{ secrets.AUTOMATION_TOKEN }}
-              run: gh pr edit "$PR" --remove-label visual-regression:accept
+      - name: Remove the label
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.AUTOMATION_TOKEN }}
+        run: gh pr edit "$PR" --remove-label visual-regression:accept

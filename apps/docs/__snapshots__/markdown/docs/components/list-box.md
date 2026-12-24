@@ -158,7 +158,12 @@ import { ListBox } from "@ui-kit.ai/components";
   items={[
     { icon: <IconPencil />, id: "rename", textValue: "Rename" },
     { icon: <IconCopy />, id: "duplicate", textValue: "Duplicate" },
-    { icon: <IconTrash />, id: "delete", intent: "error", textValue: "Delete" },
+    {
+      icon: <IconTrash />,
+      id: "delete",
+      intent: "error",
+      textValue: "Delete",
+    },
   ]}
 />
 ```

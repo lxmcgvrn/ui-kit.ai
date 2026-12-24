@@ -1,16 +1,10 @@
-import { IconSearch } from '@tabler/icons-react'
-import { Input } from '@ui-kit.ai/components'
+import { IconSearch } from "@tabler/icons-react";
+import { Input } from "@ui-kit.ai/components";
 
 export default function InputIcon() {
-    return (
-        <div
-            className='w-full max-w-sm'
-            data-example-layout
-        >
-            <Input
-                icon={<IconSearch />}
-                placeholder='Search packages...'
-            />
-        </div>
-    )
+  return (
+    <div className="w-full max-w-sm" data-example-layout>
+      <Input icon={<IconSearch />} placeholder="Search packages..." />
+    </div>
+  );
 }

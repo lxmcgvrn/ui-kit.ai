@@ -1,1 +1,1 @@
-export const Unpaged = () => <hr />
+export const Unpaged = () => <hr />;

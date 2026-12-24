@@ -17,8 +17,8 @@ This library depends on Tailwind V4.3.0 or later. If you don't have Tailwind CSS
 Once you have Tailwind installed, you will need to add the following to your CSS file that imports tailwind:
 
 ```css
-@import 'tailwindcss';
-@import '../node_modules/@ui-kit.ai/components/dist/style.css';
+@import "tailwindcss";
+@import "../node_modules/@ui-kit.ai/components/dist/style.css";
 
 @plugin "tailwindcss-react-aria-components";
 @source "../node_modules/@ui-kit.ai/components/dist";

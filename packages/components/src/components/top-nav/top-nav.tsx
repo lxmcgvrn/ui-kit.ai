@@ -1,30 +1,30 @@
-import type { HTMLProps } from 'react'
+import type { HTMLProps } from "react";
 
-import { twMerge } from 'tailwind-variants'
+import { twMerge } from "tailwind-variants";
 
 export interface TopNavProps extends HTMLProps<HTMLElement> {
-    /**
-     * Whether the nav stays at the top of the page as it scrolls.
-     */
-    sticky?: boolean
+  /**
+   * Whether the nav stays at the top of the page as it scrolls.
+   */
+  sticky?: boolean;
 }
 
 /**
  * {@linkcode TopNav} is a bar of navigation at the top of the page, which stays in view while the page scrolls.
  */
 export function TopNav({ sticky = true, ...props }: TopNavProps) {
-    return (
-        <nav
-            {...props}
-            className={twMerge(
-                sticky === true ? 'sticky top-0 z-50' : '',
-                'bg-base-raised/10 backdrop-blur-xs',
-                'border-lo-contrast h-12 border-b',
-                'flex items-center justify-between',
-                'px-6 py-2',
-                props.className
-            )}
-        />
-    )
+  return (
+    <nav
+      {...props}
+      className={twMerge(
+        sticky === true ? "sticky top-0 z-50" : "",
+        "bg-base-raised/10 backdrop-blur-xs",
+        "border-lo-contrast h-12 border-b",
+        "flex items-center justify-between",
+        "px-6 py-2",
+        props.className,
+      )}
+    />
+  );
 }
-TopNav.displayName = 'TopNav'
+TopNav.displayName = "TopNav";

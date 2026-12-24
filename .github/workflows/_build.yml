@@ -1,57 +1,57 @@
 name: Build
 
 on:
-    workflow_call:
-        inputs:
-            upload:
-                description: Keep the packages and docs for publishing
-                type: boolean
-                default: false
+  workflow_call:
+    inputs:
+      upload:
+        description: Keep the packages and docs for publishing
+        type: boolean
+        default: false
 
 permissions: {}
 
 jobs:
-    build:
-        name: Packages and docs
-        runs-on: ubuntu-latest
-        timeout-minutes: 15
-        permissions:
-            contents: read
-        steps:
-            - name: Checkout
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-              with:
-                  persist-credentials: false
+  build:
+    name: Packages and docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-            - name: Setup
-              uses: ./.github/actions/setup
-              with:
-                  turbo-cache: build
+      - name: Setup
+        uses: ./.github/actions/setup
+        with:
+          turbo-cache: build
 
-            - name: Build
-              run: pnpm turbo build
+      - name: Build
+        run: pnpm turbo build
 
-            - name: Install Chromium
-              run: pnpm exec playwright install --only-shell chromium
+      - name: Install Chromium
+        run: pnpm exec playwright install --only-shell chromium
 
-            - name: Check the docs in a browser
-              run: pnpm turbo check:site
+      - name: Check the docs in a browser
+        run: pnpm turbo check:site
 
-            - name: Pack the packages
-              run: pnpm --filter @ui-kit.ai/components pack --pack-destination "$GITHUB_WORKSPACE/tarballs"
+      - name: Pack the packages
+        run: pnpm --filter @ui-kit.ai/components pack --pack-destination "$GITHUB_WORKSPACE/tarballs"
 
-            - name: Upload the packages
-              if: inputs.upload
-              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-              with:
-                  name: packages
-                  path: tarballs
-                  if-no-files-found: error
+      - name: Upload the packages
+        if: inputs.upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages
+          path: tarballs
+          if-no-files-found: error
 
-            - name: Upload the docs
-              if: inputs.upload
-              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-              with:
-                  name: docs
-                  path: apps/docs/out
-                  if-no-files-found: error
+      - name: Upload the docs
+        if: inputs.upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: docs
+          path: apps/docs/out
+          if-no-files-found: error

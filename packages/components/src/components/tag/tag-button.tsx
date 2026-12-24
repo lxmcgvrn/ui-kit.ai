@@ -1,65 +1,65 @@
-'use client'
+"use client";
 
-import type { ForwardedRef } from 'react'
-import type { ButtonProps as RACButtonProps } from 'react-aria-components'
+import type { ForwardedRef } from "react";
+import type { ButtonProps as RACButtonProps } from "react-aria-components";
 
-import { Button as RACButton } from 'react-aria-components'
+import { Button as RACButton } from "react-aria-components";
 
-import type { Tag, TagCommonProps } from './tag'
+import type { Tag, TagCommonProps } from "./tag";
 
-import { mergeClassName } from '../../lib/merge-class-name'
-import { renderSlot, Slot } from '../../types/slotted-node'
-import { tagVariants } from './tag-variants'
+import { mergeClassName } from "../../lib/merge-class-name";
+import { renderSlot, Slot } from "../../types/slotted-node";
+import { tagVariants } from "./tag-variants";
 
 export interface TagButtonProps extends RACButtonProps, TagCommonProps {
-    /**
-     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
-     */
-    ref?: ForwardedRef<HTMLButtonElement>
+  /**
+   * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+   */
+  ref?: ForwardedRef<HTMLButtonElement>;
 }
 
 /**
  * {@linkcode TagButton} is a {@linkcode Tag} that's a button.
  */
 export function TagButton({
-    children,
-    className,
-    intent,
-    isDashed,
-    ref,
-    slotLeft,
-    slotRight,
-    variant,
-    ...props
+  children,
+  className,
+  intent,
+  isDashed,
+  ref,
+  slotLeft,
+  slotRight,
+  variant,
+  ...props
 }: TagButtonProps) {
-    return (
-        <RACButton
-            {...props}
-            className={mergeClassName(
-                [
-                    tagVariants({
-                        isDashed,
-                        variant,
-                    }),
-                    intent,
-                ],
-                className
-            )}
-            ref={ref}
-        >
-            {(renderProps) => (
-                <>
-                    {renderSlot(slotLeft, {
-                        'data-slot': Slot.LEFT,
-                    })}
-                    {typeof children === 'function' ? children(renderProps) : children}
+  return (
+    <RACButton
+      {...props}
+      className={mergeClassName(
+        [
+          tagVariants({
+            isDashed,
+            variant,
+          }),
+          intent,
+        ],
+        className,
+      )}
+      ref={ref}
+    >
+      {(renderProps) => (
+        <>
+          {renderSlot(slotLeft, {
+            "data-slot": Slot.LEFT,
+          })}
+          {typeof children === "function" ? children(renderProps) : children}
 
-                    {renderSlot(slotRight, {
-                        'data-slot': Slot.RIGHT,
-                    })}
-                </>
-            )}
-        </RACButton>
-    )
+          {renderSlot(slotRight, {
+            "data-slot": Slot.RIGHT,
+          })}
+        </>
+      )}
+    </RACButton>
+  );
 }
-TagButton.displayName = 'TagButton'
+TagButton.displayName = "TagButton";

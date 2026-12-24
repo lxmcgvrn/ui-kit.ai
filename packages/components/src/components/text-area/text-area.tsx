@@ -1,23 +1,23 @@
-'use client'
+"use client";
 
-import type { ForwardedRef } from 'react'
-import type { TextAreaProps as RACTextAreaProps } from 'react-aria-components'
+import type { ForwardedRef } from "react";
+import type { TextAreaProps as RACTextAreaProps } from "react-aria-components";
 
-import { TextArea as RACTextArea } from 'react-aria-components'
-import { tv } from 'tailwind-variants'
+import { TextArea as RACTextArea } from "react-aria-components";
+import { tv } from "tailwind-variants";
 
-import { mergeClassName } from '../../lib/merge-class-name'
-import { fieldVariants } from '../../styles/field-variants'
+import { mergeClassName } from "../../lib/merge-class-name";
+import { fieldVariants } from "../../styles/field-variants";
 
 export interface TextAreaProps extends RACTextAreaProps {
-    /**
-     * Whether to hide the field's border, such as when it sits inside another bordered element.
-     */
-    isBorderless?: boolean
-    /**
-     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
-     */
-    ref?: ForwardedRef<HTMLTextAreaElement>
+  /**
+   * Whether to hide the field's border, such as when it sits inside another bordered element.
+   */
+  isBorderless?: boolean;
+  /**
+   * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+   */
+  ref?: ForwardedRef<HTMLTextAreaElement>;
 }
 
 /**
@@ -26,24 +26,24 @@ export interface TextAreaProps extends RACTextAreaProps {
  * @see https://react-aria.adobe.com/TextField
  */
 export const TextArea = ({ isBorderless, ref, ...props }: TextAreaProps) => {
-    return (
-        <div className='relative inline-flex w-full items-center'>
-            <RACTextArea
-                {...props}
-                className={mergeClassName(
-                    textAreaStyles({
-                        isBorderless,
-                    }),
-                    props.className
-                )}
-                ref={ref}
-            />
-        </div>
-    )
-}
-TextArea.displayName = 'TextArea'
+  return (
+    <div className="relative inline-flex w-full items-center">
+      <RACTextArea
+        {...props}
+        className={mergeClassName(
+          textAreaStyles({
+            isBorderless,
+          }),
+          props.className,
+        )}
+        ref={ref}
+      />
+    </div>
+  );
+};
+TextArea.displayName = "TextArea";
 
 const textAreaStyles = tv({
-    base: ['px-3 py-1.25', 'w-full', 'text-start', 'min-h-24'],
-    extend: fieldVariants,
-})
+  base: ["px-3 py-1.25", "w-full", "text-start", "min-h-24"],
+  extend: fieldVariants,
+});

@@ -1,13 +1,16 @@
-'use client'
+"use client";
 
-import type { AutocompleteProps as RACAutocompleteProps } from 'react-aria-components'
+import type { AutocompleteProps as RACAutocompleteProps } from "react-aria-components";
 
-import { Autocomplete as RACAutocomplete, useFilter } from 'react-aria-components'
+import {
+  Autocomplete as RACAutocomplete,
+  useFilter,
+} from "react-aria-components";
 
-import type { ListBox } from '../list-box/list-box'
-import type { Menu } from '../menu/menu'
-import type { SearchField } from '../search-field/search-field'
-import type { TextField } from '../text-field/text-field'
+import type { ListBox } from "../list-box/list-box";
+import type { Menu } from "../menu/menu";
+import type { SearchField } from "../search-field/search-field";
+import type { TextField } from "../text-field/text-field";
 
 export interface AutocompleteProps extends RACAutocompleteProps {}
 
@@ -16,14 +19,10 @@ export interface AutocompleteProps extends RACAutocompleteProps {}
  * {@linkcode TextField} or {@linkcode SearchField}.
  */
 export function Autocomplete(props: AutocompleteProps) {
-    const { contains } = useFilter({ sensitivity: 'base' })
-    const filter = (textValue: string, inputValue: string) => contains(textValue, inputValue)
+  const { contains } = useFilter({ sensitivity: "base" });
+  const filter = (textValue: string, inputValue: string) =>
+    contains(textValue, inputValue);
 
-    return (
-        <RACAutocomplete
-            {...props}
-            filter={props.filter ?? filter}
-        />
-    )
+  return <RACAutocomplete {...props} filter={props.filter ?? filter} />;
 }
-Autocomplete.displayName = 'Autocomplete'
+Autocomplete.displayName = "Autocomplete";

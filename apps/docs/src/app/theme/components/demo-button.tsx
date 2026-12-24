@@ -1,77 +1,50 @@
-'use client'
+"use client";
 
-import { Button } from '@ui-kit.ai/components'
+import { Button } from "@ui-kit.ai/components";
 
-import { DemoContainer } from './demo-container'
+import { DemoContainer } from "./demo-container";
 
 export function DemoButton() {
   return (
-    <DemoContainer className='grid grid-cols-4 gap-2'>
-      <div className='flex gap-2 flex-col items-center justify-center'>
-        <Button variant='primary'>Default</Button>
-        <Button variant='secondary'>Default</Button>
-        <Button variant='tertiary'>Default</Button>
+    <DemoContainer className="grid grid-cols-4 gap-2">
+      <div className="flex flex-col items-center justify-center gap-2">
+        <Button variant="primary">Default</Button>
+        <Button variant="secondary">Default</Button>
+        <Button variant="tertiary">Default</Button>
       </div>
-      <div className='flex gap-2 flex-col items-center justify-center'>
-        <Button
-          intent='error'
-          variant='primary'
-        >
+      <div className="flex flex-col items-center justify-center gap-2">
+        <Button intent="error" variant="primary">
           Default
         </Button>
-        <Button
-          intent='error'
-          variant='secondary'
-        >
+        <Button intent="error" variant="secondary">
           Default
         </Button>
-        <Button
-          intent='error'
-          variant='tertiary'
-        >
+        <Button intent="error" variant="tertiary">
           Default
         </Button>
       </div>
-      <div className='flex gap-2 flex-col items-center justify-center'>
-        <Button
-          intent='warning'
-          variant='primary'
-        >
+      <div className="flex flex-col items-center justify-center gap-2">
+        <Button intent="warning" variant="primary">
           Default
         </Button>
-        <Button
-          intent='warning'
-          variant='secondary'
-        >
+        <Button intent="warning" variant="secondary">
           Default
         </Button>
-        <Button
-          intent='warning'
-          variant='tertiary'
-        >
+        <Button intent="warning" variant="tertiary">
           Default
         </Button>
       </div>
-      <div className='flex gap-2 flex-col items-center justify-center'>
-        <Button
-          intent='success'
-          variant='primary'
-        >
+      <div className="flex flex-col items-center justify-center gap-2">
+        <Button intent="success" variant="primary">
           Default
         </Button>
-        <Button
-          intent='success'
-          variant='secondary'
-        >
+        <Button intent="success" variant="secondary">
           Default
         </Button>
-        <Button
-          intent='success'
-          variant='tertiary'
-        >
+        <Button intent="success" variant="tertiary">
           Default
         </Button>
       </div>
     </DemoContainer>
-  )
+  );
 }
