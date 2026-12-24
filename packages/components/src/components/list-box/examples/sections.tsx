@@ -27,6 +27,7 @@ export default function ListBoxSections() {
                         textValue: 'Vegetables',
                     },
                 ]}
+                selectionMode='single'
             />
         </div>
     )

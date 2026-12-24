@@ -17,6 +17,7 @@ import { ListBox } from "@ui-kit.ai/components";
     { icon: <IconCarrot />, id: "carrot", textValue: "Carrot" },
     { icon: <IconLeaf />, id: "spinach", textValue: "Spinach" },
   ]}
+  selectionMode="single"
 />
 ```
 
@@ -36,6 +37,7 @@ import { ListBox } from "@ui-kit.ai/components";
     { icon: <IconBanana />, id: "banana", textValue: "Banana" },
     { icon: <IconCherry />, id: "cherry", textValue: "Cherry" },
   ]}
+  selectionMode="single"
 />
 ```
 
@@ -65,6 +67,7 @@ import { ListBox } from "@ui-kit.ai/components";
       textValue: "Vegetables",
     },
   ]}
+  selectionMode="single"
 />
 ```
 
@@ -121,6 +124,7 @@ import { ListBox } from "@ui-kit.ai/components";
       textValue: "Spinach",
     },
   ]}
+  selectionMode="single"
 />
 ```
 

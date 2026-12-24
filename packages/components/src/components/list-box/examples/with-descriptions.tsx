@@ -35,6 +35,7 @@ export default function ListBoxWithDescriptions() {
                         textValue: 'Spinach',
                     },
                 ]}
+                selectionMode='single'
             />
         </div>
     )
