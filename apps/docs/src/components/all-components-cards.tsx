@@ -1,4 +1,4 @@
-import { CardBody, CardLink, CardTitle, Markdown } from '@ui-kit.ai/components'
+import { CardTitle, Link, Markdown } from '@ui-kit.ai/components'
 import Image, { type StaticImageData } from 'next/image'
 
 import { getComponentPages, type Page } from '../lib/pages'
@@ -11,24 +11,27 @@ export function AllComponentsCards() {
     return (
         <>
             {getComponentPages().map((page) => (
-                <CardLink
-                    className='group bg-transparent border-none rounded-none shadow-none!'
-                    href={page.href}
+                <div
+                    className='group relative'
                     key={page.slug}
                 >
                     <div className='overflow-hidden rounded-lg border border-default group-hover:border-field transition-colors'>
                         <Screenshot page={page} />
                     </div>
-                    <CardBody className='p-0'>
-                        <CardTitle className='mb-2 group-hover:underline decoration-dotted'>
+                    <CardTitle className='mt-4 mb-2'>
+                        {/* Covers the card, so all of it is clickable. */}
+                        <Link
+                            className='after:absolute after:inset-0'
+                            href={page.href}
+                        >
                             {page.title}
-                        </CardTitle>
-                        {/* The card is a link, so its description has none. */}
-                        <Markdown options={{ disallowedElements: ['a'], unwrapDisallowed: true }}>
-                            {page.description}
-                        </Markdown>
-                    </CardBody>
-                </CardLink>
+                        </Link>
+                    </CardTitle>
+                    {/* The whole card goes to one page, so its description has no links. */}
+                    <Markdown options={{ disallowedElements: ['a'], unwrapDisallowed: true }}>
+                        {page.description}
+                    </Markdown>
+                </div>
             ))}
         </>
     )
@@ -57,12 +60,12 @@ async function Screenshot({ page }: { page: Page }) {
     return (
         <>
             <Image
-                alt={page.title}
+                alt=''
                 className='not-dark:hidden ease-out'
                 src={images.dark}
             />
             <Image
-                alt={page.title}
+                alt=''
                 className='dark:hidden ease-in-out'
                 src={images.light}
             />

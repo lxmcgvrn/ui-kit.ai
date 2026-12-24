@@ -1,5 +1,6 @@
 import CardBorderedHeader from '@ui-kit.ai/components/card/examples/bordered-header'
 import CardDefault from '@ui-kit.ai/components/card/examples/default'
+import CardLinked from '@ui-kit.ai/components/card/examples/linked'
 import CardWithForm from '@ui-kit.ai/components/card/examples/with-form'
 
 import { getComponentMetadata } from '../../../../lib/pages'
@@ -18,6 +19,14 @@ export const generateMetadata = () => getComponentMetadata('card')
 
 <ComponentPreview name='card/bordered-header'>
     <CardBorderedHeader />
+</ComponentPreview>
+
+### Linked
+
+Don't wrap a whole card in a link. A screen reader reads all of the card's text as the link's name, and a link can't contain other links or buttons. Instead, link the title, and stretch it over the card.
+
+<ComponentPreview name='card/linked'>
+    <CardLinked />
 </ComponentPreview>
 
 ### Card with form
@@ -47,7 +56,3 @@ export const generateMetadata = () => getComponentMetadata('card')
 ### CardFooter
 
 <Props component='CardFooter' />
-
-### CardLink
-
-<Props component='CardLink' />

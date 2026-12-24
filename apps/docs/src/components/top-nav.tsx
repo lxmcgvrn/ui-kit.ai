@@ -13,8 +13,7 @@ export function TopNav() {
         <UIKitTopNav>
             <div className='flex items-center gap-6'>
                 <Link
-                    className='text-hi-contrast hover:text-lo-contrast flex items-center gap-1 font-semibold no-underline!
-                        transition-colors'
+                    className='flex items-center gap-1 font-semibold hover:no-underline'
                     href='/'
                 >
                     ❖ ui-kit.ai
@@ -52,7 +51,7 @@ function TopNavLink(props: ComponentProps<typeof Link>) {
     return (
         <Link
             {...props}
-            className='text-hi-contrast hover:text-lo-contrast text-sm no-underline! transition-colors'
+            className='text-sm'
         />
     )
 }

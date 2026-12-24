@@ -78,7 +78,7 @@ export function CardTitle({ children, ...props }: CardTitleProps) {
     return (
         <Heading
             {...props}
-            className={twMerge('mb-0 truncate text-base', props.className)}
+            className={twMerge('mb-0 text-base', props.className)}
             level={3}
             slot='title'
         >
