@@ -22,5 +22,5 @@ jobs:
         with:
           turbo-cache: static-checks
 
-      - name: Run ESLint, Prettier and TypeScript
-        run: pnpm turbo check:eslint check:eslint-root check:prettier check:tsc
+      - name: Run ESLint, Prettier, Syncpack and TypeScript
+        run: pnpm turbo check:eslint check:eslint-root check:prettier check:syncpack check:tsc

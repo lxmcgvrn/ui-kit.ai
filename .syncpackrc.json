@@ -1,0 +1,9 @@
+{
+  "versionGroups": [
+    {
+      "label": "Peer ranges say what people can install, so they're wider than our own versions",
+      "dependencyTypes": ["peer"],
+      "isIgnored": true
+    }
+  ]
+}

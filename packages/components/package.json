@@ -40,11 +40,10 @@
     "fix:eslint": "eslint . --fix"
   },
   "dependencies": {
-    "@tabler/icons-react": "3.57.0",
+    "@tabler/icons-react": "catalog:",
     "remark-gfm": "4.0.1",
     "shiki": "4.6.1",
-    "tailwind-variants": "4.1.0",
-    "tailwindcss-animate": "1.0.7",
+    "tailwind-variants": "catalog:",
     "tailwindcss-react-aria-components": "2.2.0"
   },
   "devDependencies": {
@@ -54,25 +53,25 @@
     "@formisch/react": "1.2.0",
     "@microsoft/api-extractor": "catalog:",
     "@tanstack/react-form": "1.33.6",
-    "@types/node": "22.20.8",
-    "@types/react": "19.3.3",
-    "@types/react-dom": "19.3.0",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
     "@ui-kit.ai/theme": "workspace:*",
     "@vitejs/plugin-react": "catalog:",
     "formik": "2.4.9",
     "react": "catalog:",
-    "react-aria-components": "1.23.0",
+    "react-aria-components": "catalog:",
     "react-dom": "catalog:",
     "react-hook-form": "7.93.0",
-    "react-markdown": "10.1.0",
+    "react-markdown": "catalog:",
     "react-server-dom-parcel": "catalog:",
-    "tailwindcss": "4.3.5",
+    "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "valibot": "1.6.0",
     "vite": "catalog:",
     "vite-plugin-dts": "catalog:",
     "vitest": "catalog:",
-    "vitest-browser-react": "catalog:"
+    "vitest-browser-react": "2.3.0"
   },
   "peerDependencies": {
     "@types/react": "^19.0.0",
