@@ -1,10 +1,12 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`/ 1`] = `{"document":26672,"font":173580,"stylesheet":13147,"script":290559,"image":290662}`;
+exports[`/ 1`] = `{"document":26672,"font":173580,"stylesheet":13280,"script":292135,"image":282932}`;
 
 exports[`/404 1`] = `{"document":6279,"stylesheet":12683,"script":234685,"font":48250}`;
 
 exports[`/docs/components/alert 1`] = `{"document":19429,"font":173580,"stylesheet":13294,"script":287737}`;
+
+exports[`/docs/components/animated-icon 1`] = `{"document":15911,"font":173580,"stylesheet":13280,"script":288512}`;
 
 exports[`/docs/components/avatar 1`] = `{"document":17840,"font":173580,"image":31244,"stylesheet":13294,"script":288048}`;
 

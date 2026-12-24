@@ -16,6 +16,7 @@ import {
 } from "react-aria-components";
 
 import { mergeClassName } from "../../lib/merge-class-name";
+import { AnimatedIcon } from "../animated-icon/animated-icon";
 import { FieldButton } from "../field-button/field-button";
 import { Input } from "../input/input";
 import { Tooltip, TooltipTrigger } from "../tooltip/tooltip";
@@ -193,7 +194,9 @@ export function TextFieldVisibilityButton(
   return (
     <TooltipTrigger delay={0}>
       <FieldButton aria-label={label} {...props} slot="visibility">
-        {isHidden ? <IconEyeOff aria-hidden /> : <IconEye aria-hidden />}
+        <AnimatedIcon>
+          {isHidden ? <IconEyeOff aria-hidden /> : <IconEye aria-hidden />}
+        </AnimatedIcon>
       </FieldButton>
 
       <Tooltip placement="top">{label}</Tooltip>
