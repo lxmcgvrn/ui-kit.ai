@@ -65,9 +65,7 @@ Input.displayName = "Input";
 
 const inputStyles = tv({
   base: [
-    "px-3 py-1.25",
     "w-full",
-    "text-start",
     // A search input draws its own clear button, as a FieldButton.
     "[&::-webkit-search-cancel-button]:appearance-none",
     "[&::-webkit-search-decoration]:appearance-none",

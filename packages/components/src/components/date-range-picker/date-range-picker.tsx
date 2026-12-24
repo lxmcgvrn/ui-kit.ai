@@ -69,7 +69,7 @@ export function DateRangePickerButton({
   return (
     <FieldButton
       {...props}
-      className={mergeClassName("ms-auto", props.className)}
+      className={mergeClassName("ml-auto", props.className)}
     >
       {children}
     </FieldButton>

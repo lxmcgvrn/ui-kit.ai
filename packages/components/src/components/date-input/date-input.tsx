@@ -52,22 +52,17 @@ DateInput.displayName = "DateInput";
 
 const dateInputStyles = tv({
   base: [
-    "flex items-center",
-    "px-3 py-1.25",
-    "in-data-field-group:not-first:ps-1 in-data-field-group:not-last:pe-1",
-    "w-full in-data-field-group:w-auto",
-    // Keeps the space in a separator such as ", ", which would collapse.
-    "whitespace-pre",
+    "whitespace-nowrap",
+    "in-data-field-group:pr-1 in-data-field-group:not-first:pl-1",
   ],
   extend: fieldVariants,
 });
 
 const segmentStyles = tv({
   base: [
-    "rounded-sm caret-transparent outline-0",
+    "rounded-sm outline-0",
     "not-type-literal:px-0.5 not-type-literal:tabular-nums",
-    "type-literal:text-placeholder",
-    "placeholder-shown:text-placeholder disabled:text-placeholder",
+    "type-literal:text-placeholder placeholder-shown:text-placeholder",
     "focus:bg-primary focus:text-accent",
   ],
 });
