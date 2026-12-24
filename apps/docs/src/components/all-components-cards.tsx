@@ -18,10 +18,10 @@ export function AllComponentsCards() {
                     <div className='overflow-hidden rounded-lg border border-default group-hover:border-field transition-colors'>
                         <Screenshot page={page} />
                     </div>
-                    <CardTitle className='mt-4 mb-2 overflow-visible'>
+                    <CardTitle className='mt-4 mb-2'>
                         {/* Covers the card, so all of it is clickable. */}
                         <Link
-                            className='text-hi-contrast no-underline group-hover:underline after:absolute after:inset-0'
+                            className='after:absolute after:inset-0'
                             href={page.href}
                         >
                             {page.title}

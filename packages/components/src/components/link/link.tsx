@@ -18,8 +18,8 @@ export function Link(props: LinkProps) {
             {...props}
             className={(renderProps) =>
                 twMerge(
-                    `text-lo-contrast hover:text-hi-contrast focus-ring rounded-sm underline decoration-dotted
-                    transition-colors hover:no-underline`,
+                    `text-hi-contrast focus-ring rounded-sm decoration-(--theme-default-text-lo-contrast)
+                    hover:underline`,
                     typeof props.className === 'function'
                         ? props.className(renderProps)
                         : props.className

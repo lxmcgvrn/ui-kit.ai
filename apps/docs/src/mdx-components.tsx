@@ -24,7 +24,7 @@ import { getComponent } from './lib/components'
 const mdxComponents: MDXComponents = {
     a: ({ children, href }: ComponentProps<'a'>) => (
         <Link
-            className='text-hi-contrast hover:text-lo-contrast'
+            className='underline'
             href={href}
             // Other sites open in a new tab.
             target={href?.startsWith('http') === true ? '_blank' : undefined}

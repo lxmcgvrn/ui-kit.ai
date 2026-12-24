@@ -74,7 +74,7 @@ export function Breadcrumb({ className, id, ref, style, ...props }: BreadcrumbPr
                 <>
                     <Link
                         {...props}
-                        className={isCurrent ? 'text-placeholder no-underline' : undefined}
+                        className={isCurrent ? 'text-placeholder' : undefined}
                     />
                     {!isCurrent && (
                         <IconChevronRight

@@ -60,7 +60,13 @@ export default function Page() {
                     </p>
                     <p className='mb-2'>
                         To learn more, check out the{' '}
-                        <Link href={hrefs.docs.getting_started.theme}>docs</Link>.
+                        <Link
+                            className='underline'
+                            href={hrefs.docs.getting_started.theme}
+                        >
+                            docs
+                        </Link>
+                        .
                     </p>
                 </section>
 

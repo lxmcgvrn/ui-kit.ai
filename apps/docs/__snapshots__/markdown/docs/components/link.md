@@ -23,6 +23,22 @@ import { Link } from "@ui-kit.ai/components";
 </Link>
 ```
 
+### In text
+
+Underline a link in a sentence, as its color alone doesn't set it apart from the text around it.
+
+```tsx
+import { Link } from "@ui-kit.ai/components";
+
+<p>
+  To get started, read the{" "}
+  <Link className="underline" href="#">
+    installation guide
+  </Link>
+  .
+</p>
+```
+
 ### With Icon
 
 ```tsx
