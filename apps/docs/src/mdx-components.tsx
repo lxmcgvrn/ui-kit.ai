@@ -15,6 +15,7 @@ import { Article } from "./components/article";
 import { ComponentHeader } from "./components/component-header";
 import { ComponentPreview } from "./components/component-preview/component-preview";
 import { Do, Dont, Guidelines } from "./components/guidelines";
+import { Paragraph } from "./components/paragraph";
 import { PropsTable } from "./components/props-table/props-table";
 import { getComponent } from "./lib/components";
 
@@ -64,8 +65,12 @@ const mdxComponents: MDXComponents = {
   ol: ({ children }: ComponentProps<"ol">) => (
     <ol className="mb-4 list-outside list-decimal pl-4">{children}</ol>
   ),
+  p: Paragraph,
   pre: CodeFence,
   Props,
+  strong: ({ children }: ComponentProps<"strong">) => (
+    <strong className="text-hi-contrast font-medium">{children}</strong>
+  ),
   ul: ({ children }: ComponentProps<"ul">) => (
     <ul className="mb-4 list-outside list-disc pl-4">{children}</ul>
   ),

@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { IconCheck, IconX } from "@tabler/icons-react";
 import { isValidElement } from "react";
 
+import { Paragraph } from "./paragraph";
+
 /** Something to do, marked with a check. */
 export function Do({ children }: { children: ReactNode }) {
   return (
@@ -48,7 +50,8 @@ function Guideline({
         {icon}
       </span>
       <span>
-        <strong>{label}:</strong> {unwrap(children)}
+        <strong className="text-hi-contrast font-medium">{label}:</strong>{" "}
+        {unwrap(children)}
       </span>
     </li>
   );
@@ -58,7 +61,7 @@ function Guideline({
 function unwrap(children: ReactNode): ReactNode {
   if (
     isValidElement<{ children: ReactNode }>(children) &&
-    children.type === "p"
+    children.type === Paragraph
   ) {
     return children.props.children;
   }

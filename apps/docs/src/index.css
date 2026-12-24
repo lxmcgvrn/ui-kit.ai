@@ -14,14 +14,6 @@
     @apply bg-base text-lo-contrast;
   }
 
-  p:not(:last-child) {
-    @apply mb-4;
-  }
-
-  strong {
-    @apply text-hi-contrast font-medium;
-  }
-
   ::selection {
     @apply bg-primary text-accent;
   }

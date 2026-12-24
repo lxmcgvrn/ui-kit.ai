@@ -88,14 +88,14 @@ function CellBorder({
         </RACButton>
         <Tooltip>
           <p>
-            <strong className="text-(--theme-default-bg-base)">
+            <strong className="font-medium text-(--theme-default-bg-base)">
               Utility class
             </strong>
             : {colorName} <br />
-            <strong className="text-(--theme-default-bg-base)">
+            <strong className="font-medium text-(--theme-default-bg-base)">
               Intent
-            </strong>: <span className="capitalize">{intent ?? "default"}</span>{" "}
-            <br />
+            </strong>
+            : <span className="capitalize">{intent ?? "default"}</span> <br />
           </p>
         </Tooltip>
       </TooltipTrigger>
@@ -129,14 +129,14 @@ function CellColor({
         <RACButton className={swatchStyles({ className })}>Aa</RACButton>
         <Tooltip>
           <p>
-            <strong className="text-(--theme-default-bg-base)">
+            <strong className="font-medium text-(--theme-default-bg-base)">
               Utility class
             </strong>
             : {colorName} <br />
-            <strong className="text-(--theme-default-bg-base)">
+            <strong className="font-medium text-(--theme-default-bg-base)">
               Intent
-            </strong>: <span className="capitalize">{intent ?? "default"}</span>{" "}
-            <br />
+            </strong>
+            : <span className="capitalize">{intent ?? "default"}</span> <br />
           </p>
         </Tooltip>
       </TooltipTrigger>
