@@ -11,6 +11,7 @@ import { Menu as RACMenu, MenuTrigger as RACMenuTrigger } from 'react-aria-compo
 import type { OptionsSchema } from '../../types/options'
 import type { Popover } from '../popover/popover'
 
+import { collectionPopoverStyles } from '../../styles/collection-item'
 import { OptionRenderer } from '../options/options'
 
 /* -----------------------------------------------------------------------------
@@ -44,8 +45,7 @@ export function Menu<T extends OptionsSchema<'menu'>>({
     return (
         <RACMenu
             {...props}
-            className='max-h-[inherit] scrollbar-thin overflow-auto p-1 outline-0
-                [clip-path:inset(0_0_0_0_round_.25rem)]'
+            className={collectionPopoverStyles()}
         >
             {(renderProps) => (
                 <OptionRenderer<'menu'>

@@ -24,6 +24,8 @@ import type { Menu } from '../menu/menu'
 import {
     collectionHeaderStyles,
     collectionItemContentStyles,
+    collectionItemDescriptionStyles,
+    collectionItemLabelStyles,
     collectionItemStyles,
 } from '../../styles/collection-item'
 
@@ -86,12 +88,12 @@ function OptionsItem<TType extends OptionType>({
                 <>
                     {props.icon}
                     <div className='flex-1 truncate'>
-                        <span className='flex items-center gap-1 truncate'>
+                        <span className={collectionItemLabelStyles()}>
                             {props.children ?? props.textValue}
                         </span>
                         {props.description != null ? (
                             <RACText
-                                className='text-lo-contrast group-focus/options-item:text-hi-contrast truncate text-sm font-normal'
+                                className={collectionItemDescriptionStyles()}
                                 slot='description'
                             >
                                 {props.description}
@@ -110,10 +112,7 @@ OptionsItem.displayName = 'OptionsItem'
 
 const optionStyle = tv({
     base: [
-        'group/options-item',
         collectionItemContentStyles(),
-        // icons, unless they have a color of their own
-        'not-disabled:[:where(&)>svg]:text-lo-contrast',
         // focus, which follows the pointer in a menu
         'focus:bg-tint',
     ],

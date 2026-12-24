@@ -138,7 +138,6 @@ export function NavigationTreeItem<T extends object>(props: NavigationTreeItemPr
             className={(renderProps) =>
                 twMerge(
                     collectionItemStyles(),
-                    'group/navigation-tree-item',
                     'flex items-center gap-1.5',
                     // indents each level by an icon and its gap
                     'pl-[calc((var(--tree-item-level)-1)*(--spacing(5)))]',
@@ -181,7 +180,7 @@ export function NavigationTreeItemContent({ children }: NavigationTreeItemConten
                         >
                             <IconChevronRight
                                 aria-hidden
-                                className='group-expanded/navigation-tree-item:rotate-90 transition-transform ease-out'
+                                className='group-expanded/collection-item:rotate-90 transition-transform ease-out'
                             />
                         </RACButton>
                     ) : null}

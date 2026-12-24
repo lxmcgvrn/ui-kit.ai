@@ -19,6 +19,7 @@ import { tv, twMerge } from 'tailwind-variants'
 
 import type { OptionsSchema } from '../../types/options'
 
+import { collectionPopoverStyles } from '../../styles/collection-item'
 import { fieldVariants } from '../../styles/field-variants'
 import { renderSlot, type SlotNode } from '../../types/slotted-node'
 import { OptionRenderer } from '../options/options'
@@ -77,7 +78,7 @@ export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listb
                         {typeof children === 'function' ? children(renderProps) : children}
                         <Popover className='min-w-(--trigger-width)'>
                             <RACListBox<T>
-                                className='max-h-[inherit] overflow-auto p-1 outline-none [clip-path:inset(0_0_0_0_round_.25rem)]'
+                                className={collectionPopoverStyles()}
                                 items={items}
                             >
                                 {(props) => (
