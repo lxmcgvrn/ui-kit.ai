@@ -18,7 +18,9 @@ import { DateInput, DateRangePicker, DateRangePickerButton, Description, FieldGr
   <Label>Release dates</Label>
   <FieldGroup>
     <DateInput slot="start" />
-    <span aria-hidden>–</span>
+    <span aria-hidden className="-mx-2">
+      –
+    </span>
     <DateInput slot="end" />
     <DateRangePickerButton />
   </FieldGroup>
@@ -53,7 +55,9 @@ import { DateInput, DateRangePicker, DateRangePickerButton, Description, FieldGr
   <Label>Release dates</Label>
   <FieldGroup>
     <DateInput slot="start" />
-    <span aria-hidden>–</span>
+    <span aria-hidden className="-mx-2">
+      –
+    </span>
     <DateInput slot="end" />
     <DateRangePickerButton />
   </FieldGroup>
@@ -84,10 +88,12 @@ import { DateInput, DateRangePicker, FieldGroup, Label, RangeCalendar } from "@u
   <Label>Release dates</Label>
   <FieldGroup className="mb-4">
     <DateInput slot="start" />
-    <span aria-hidden>–</span>
+    <span aria-hidden className="-mx-2">
+      –
+    </span>
     <DateInput slot="end" />
   </FieldGroup>
-  <RangeCalendar autoFocus={false} />
+  <RangeCalendar autoFocus={false} className="mx-auto" />
 </DateRangePicker>
 ```
 
@@ -107,7 +113,9 @@ import { DateInput, DateRangePicker, DateRangePickerButton, FieldError, FieldGro
   <Label>Release dates</Label>
   <FieldGroup>
     <DateInput slot="start" />
-    <span aria-hidden>–</span>
+    <span aria-hidden className="-mx-2">
+      –
+    </span>
     <DateInput slot="end" />
     <DateRangePickerButton />
   </FieldGroup>
@@ -136,7 +144,9 @@ import { DateInput, DateRangePicker, DateRangePickerButton, Description, FieldGr
   <Label>Release dates</Label>
   <FieldGroup>
     <DateInput slot="start" />
-    <span aria-hidden>–</span>
+    <span aria-hidden className="-mx-2">
+      –
+    </span>
     <DateInput slot="end" />
     <DateRangePickerButton />
   </FieldGroup>

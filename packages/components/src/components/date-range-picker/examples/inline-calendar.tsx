@@ -21,10 +21,12 @@ export default function DateRangePickerInlineCalendar() {
       <Label>Release dates</Label>
       <FieldGroup className="mb-4">
         <DateInput slot="start" />
-        <span aria-hidden>–</span>
+        <span aria-hidden className="-mx-2">
+          –
+        </span>
         <DateInput slot="end" />
       </FieldGroup>
-      <RangeCalendar autoFocus={false} />
+      <RangeCalendar autoFocus={false} className="mx-auto" />
     </DateRangePicker>
   );
 }

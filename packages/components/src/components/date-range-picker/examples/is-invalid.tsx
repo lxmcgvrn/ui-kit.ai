@@ -26,7 +26,9 @@ export default function DateRangePickerIsInvalid() {
         <Label>Release dates</Label>
         <FieldGroup>
           <DateInput slot="start" />
-          <span aria-hidden>–</span>
+          <span aria-hidden className="-mx-2">
+            –
+          </span>
           <DateInput slot="end" />
           <DateRangePickerButton />
         </FieldGroup>

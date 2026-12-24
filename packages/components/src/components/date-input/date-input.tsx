@@ -51,10 +51,7 @@ export function DateInput({ isBorderless, ref, ...props }: DateInputProps) {
 DateInput.displayName = "DateInput";
 
 const dateInputStyles = tv({
-  base: [
-    "whitespace-nowrap",
-    "in-data-field-group:pr-1 in-data-field-group:not-first:pl-1",
-  ],
+  base: "whitespace-nowrap",
   extend: fieldVariants,
 });
 
