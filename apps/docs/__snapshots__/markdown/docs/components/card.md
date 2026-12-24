@@ -44,20 +44,24 @@ import { Button, Card, CardBody, CardHeader, CardTitle } from "@ui-kit.ai/compon
 
 ### Linked
 
-The link is only the card's title, so that's all a screen reader reads out, but clicking anywhere in the card follows it. Give other links and buttons in the card `className='relative'`, so they still work.
+Don't wrap a whole card in a link. A screen reader reads all of the card's text as the link's name, and a link can't contain other links or buttons. Instead, link the title, and stretch it over the card.
 
 ```tsx
-import { Card, CardBody, CardHeader, CardTitle, Link } from "@ui-kit.ai/components";
+import { Card, CardBody, CardHeader, CardTitle, CopyButton, Link } from "@ui-kit.ai/components";
 
 <Card className="hover:border-field transition-colors">
   <CardHeader>
-    <CardTitle className="overflow-visible">
+    <CardTitle>
+      {/* A link's name is all of the text in it, so link only the title. */}
+      {/* Card is `relative`, so the `after` element fills it, and makes it all clickable. */}
       <Link className="after:absolute after:inset-0" href="#">
-        Weekly report
+        Installation
       </Link>
     </CardTitle>
+    {/* `relative` puts the button above the `after` element, so it can still be pressed. */}
+    <CopyButton className="relative" value="npm i @ui-kit.ai/components" />
   </CardHeader>
-  <CardBody>A summary of your orders, sent every Monday.</CardBody>
+  <CardBody>Install the package, then set up Tailwind CSS.</CardBody>
 </Card>
 ```
 

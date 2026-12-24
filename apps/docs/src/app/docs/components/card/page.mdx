@@ -23,8 +23,7 @@ export const generateMetadata = () => getComponentMetadata('card')
 
 ### Linked
 
-The link is only the card's title, so that's all a screen reader reads out, but clicking anywhere in the card follows it.
-Give other links and buttons in the card `className='relative'`, so they still work.
+Don't wrap a whole card in a link. A screen reader reads all of the card's text as the link's name, and a link can't contain other links or buttons. Instead, link the title, and stretch it over the card.
 
 <ComponentPreview name='card/linked'>
     <CardLinked />
