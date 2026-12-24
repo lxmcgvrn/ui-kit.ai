@@ -23,12 +23,6 @@ export enum Intent {
   WARNING = "warning",
 }
 
-export enum TwBorderUtility {
-  HI_CONTRAST = "border-hi-contrast",
-  LO_CONTRAST = "border-lo-contrast",
-  MD_CONTRAST = "border-md-contrast",
-}
-
 export interface ColorPaletteInput {
   accent: string;
   error: string;
