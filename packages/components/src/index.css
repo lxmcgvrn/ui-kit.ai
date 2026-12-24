@@ -57,7 +57,6 @@ changes the theme's own colors, as an intent does, so everything inside stays
 readable without knowing what it's on.
 */
 @utility on-primary {
-    @apply text-accent;
     --theme-default-text-hi-contrast: var(--theme-default-text-accent);
     --theme-default-text-lo-contrast: var(--theme-default-text-accent);
     --theme-default-text-placeholder: var(--theme-default-text-accent);
