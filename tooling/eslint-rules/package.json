@@ -18,9 +18,9 @@
   },
   "devDependencies": {
     "@typescript-eslint/utils": "8.76.0",
-    "eslint": "10.17.0",
+    "eslint": "catalog:",
     "typescript": "catalog:",
-    "typescript-eslint": "8.76.0",
+    "typescript-eslint": "catalog:",
     "vitest": "catalog:"
   },
   "engines": {
