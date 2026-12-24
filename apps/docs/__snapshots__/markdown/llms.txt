@@ -11,6 +11,7 @@
 ## Components
 
 - [Alert](https://ui-kit.ai/docs/components/alert.md): `Alert` shows a brief message, with an icon and any actions, which screen readers announce.
+- [AnimatedIcon](https://ui-kit.ai/docs/components/animated-icon.md): `AnimatedIcon` fades from one icon to the next when its icon changes, such as play to pause.
 - [Avatar](https://ui-kit.ai/docs/components/avatar.md): `Avatar` shows a person's picture, or the initials of their name when there's no picture to show.
 - [Breadcrumbs](https://ui-kit.ai/docs/components/breadcrumbs.md): `Breadcrumbs` show where the current page sits in an application, as a trail of links leading to it.
 - [Button](https://ui-kit.ai/docs/components/button.md): `Button` performs an action when a user presses it with a mouse, by touch or with the keyboard.

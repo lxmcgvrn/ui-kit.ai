@@ -3,6 +3,8 @@ import { expect, onTestFinished, test, vi } from "vitest";
 import { render } from "vitest-browser-react";
 import { userEvent } from "vitest/browser";
 
+import { Button } from "../button/button";
+import { Tooltip, TooltipTrigger } from "../tooltip/tooltip";
 import { CopyButton } from "./copy-button";
 
 test("copies its value, and says so", async () => {
@@ -76,7 +78,7 @@ test("does not say it copied when the browser refuses", async () => {
   expect(screen.getByRole("status").element()).toBeEmptyDOMElement();
 });
 
-test('shows only "Copied" after a copy, then closes it', async () => {
+test('shows "Copied" in its tooltip for a moment after a copy', async () => {
   vi.useFakeTimers({ toFake: ["clearTimeout", "setTimeout"] });
   onTestFinished(() => {
     vi.useRealTimers();
@@ -92,12 +94,30 @@ test('shows only "Copied" after a copy, then closes it', async () => {
   await button.click();
   await expect.element(tooltip).toHaveTextContent("Copied");
 
-  await button.unhover();
-  await button.hover();
+  vi.advanceTimersByTime(1500);
+  await expect.element(tooltip).toHaveTextContent("Copy");
+});
+
+test("closes its tooltip when another opens", async () => {
+  vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue();
+  const screen = await render(
+    <>
+      <CopyButton value="npm i" />
+      <TooltipTrigger>
+        <Button>Star</Button>
+        <Tooltip>Star on GitHub</Tooltip>
+      </TooltipTrigger>
+    </>,
+  );
+  const tooltip = screen.getByRole("tooltip");
+
+  await screen.getByRole("button", { name: "Copy" }).click();
   await expect.element(tooltip).toHaveTextContent("Copied");
 
-  vi.advanceTimersByTime(1500);
-  await expect.element(tooltip).not.toBeInTheDocument();
+  await screen.getByRole("button", { name: "Star" }).hover();
+  await expect.element(screen.getByText("Star on GitHub")).toBeVisible();
+  // Checked once, as "Copied" would close by itself if this retried.
+  expect(tooltip.elements()).toHaveLength(1);
 });
 
 test("allows overriding its styles with `className`", async () => {

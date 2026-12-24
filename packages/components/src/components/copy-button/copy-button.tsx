@@ -5,6 +5,7 @@ import type { ButtonRenderProps as RACButtonRenderProps } from "react-aria-compo
 import { IconCheck, IconCopy } from "@tabler/icons-react";
 import { type ReactNode, useRef, useState } from "react";
 
+import { AnimatedIcon } from "../animated-icon/animated-icon";
 import { Button, type ButtonProps } from "../button/button";
 import { Tooltip, TooltipTrigger } from "../tooltip/tooltip";
 
@@ -31,14 +32,13 @@ export interface CopyButtonProps extends Omit<
  */
 export function CopyButton({ children, value, ...props }: CopyButtonProps) {
   const [hasCopied, setHasCopied] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
   const timeout = useRef<number>(undefined);
   // With no children, it's its own copy icon, named for what it does.
   const isIcon = children === undefined;
-  const defaultChildren = hasCopied ? (
-    <IconCheck aria-hidden />
-  ) : (
-    <IconCopy aria-hidden />
+  const defaultChildren = (
+    <AnimatedIcon>
+      {hasCopied ? <IconCheck aria-hidden /> : <IconCopy aria-hidden />}
+    </AnimatedIcon>
   );
 
   const copy = async () => {
@@ -57,7 +57,7 @@ export function CopyButton({ children, value, ...props }: CopyButtonProps) {
 
   return (
     <>
-      <TooltipTrigger isOpen={isOpen || hasCopied} onOpenChange={setIsOpen}>
+      <TooltipTrigger shouldCloseOnPress={false}>
         <Button
           aria-label={isIcon ? "Copy" : undefined}
           variant="tertiary"

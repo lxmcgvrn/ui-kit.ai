@@ -1,5 +1,9 @@
 export { Alert, type AlertProps } from "./components/alert/alert";
 export {
+  AnimatedIcon,
+  type AnimatedIconProps,
+} from "./components/animated-icon/animated-icon";
+export {
   Autocomplete,
   type AutocompleteProps,
 } from "./components/autocomplete/autocomplete";

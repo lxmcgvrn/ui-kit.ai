@@ -12,7 +12,11 @@ import type {
   TableProps as RACTableProps,
 } from "react-aria-components";
 
-import { IconArrowsUpDown, IconArrowUp } from "@tabler/icons-react";
+import {
+  IconArrowDown,
+  IconArrowsUpDown,
+  IconArrowUp,
+} from "@tabler/icons-react";
 import {
   Button as RACButton,
   Cell as RACCell,
@@ -30,6 +34,7 @@ import {
 import { tv, twMerge } from "tailwind-variants";
 
 import { mergeClassName } from "../../lib/merge-class-name";
+import { AnimatedIcon } from "../animated-icon/animated-icon";
 import {
   CheckboxButton,
   CheckboxField,
@@ -268,19 +273,25 @@ function ColumnSortControl({
         "svg-lh",
         "transition-opacity",
         "forced-colors:text-[ButtonText]",
-        sortDirection === "descending" ? "rotate-180" : null,
         !sortDirection ? "opacity-50" : null,
       )}
     >
-      {sortDirection ? (
-        <IconArrowUp aria-hidden />
-      ) : (
-        <IconArrowsUpDown aria-hidden />
-      )}
+      <AnimatedIcon>
+        {sortDirection ? (
+          SORT_ICONS[sortDirection]
+        ) : (
+          <IconArrowsUpDown aria-hidden />
+        )}
+      </AnimatedIcon>
     </span>
   );
 }
 ColumnSortControl.displayName = "ColumnSortControl";
+
+const SORT_ICONS = {
+  ascending: <IconArrowUp aria-hidden />,
+  descending: <IconArrowDown aria-hidden />,
+};
 
 /* -----------------------------------------------------------------------------
  * ResizableTableContainer
