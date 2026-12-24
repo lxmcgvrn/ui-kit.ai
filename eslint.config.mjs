@@ -177,8 +177,7 @@ const tailwind = {
   },
   settings: {
     "better-tailwindcss": {
-      cwd: `${import.meta.dirname}/apps/docs`,
-      entryPoint: "src/index.css",
+      cwd: import.meta.dirname,
       selectors: [
         ...getDefaultSelectors(),
         {
@@ -188,6 +187,28 @@ const tailwind = {
         },
       ],
     },
+  },
+};
+
+// Each package can use only the classes in its own stylesheet.
+
+/** @type {import('eslint').Linter.Config} */
+const tailwindComponents = {
+  files: ["packages/components/**"],
+  name: "ui-kit/tailwind-components",
+  settings: {
+    "better-tailwindcss": {
+      entryPoint: "packages/components/src/test/screenshot.css",
+    },
+  },
+};
+
+/** @type {import('eslint').Linter.Config} */
+const tailwindDocs = {
+  files: ["apps/docs/**"],
+  name: "ui-kit/tailwind-docs",
+  settings: {
+    "better-tailwindcss": { entryPoint: "apps/docs/src/index.css" },
   },
 };
 
@@ -332,6 +353,8 @@ export default defineConfig([
   imports,
   sonarjs,
   tailwind,
+  tailwindComponents,
+  tailwindDocs,
   components,
   modules,
   jsdoc,

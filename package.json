@@ -54,6 +54,7 @@
     "prettier-plugin-packagejson": "3.1.0",
     "prettier-plugin-tailwindcss": "0.8.1",
     "syncpack": "15.5.0",
+    "tailwindcss": "catalog:",
     "tsx": "4.23.16",
     "turbo": "2.11.17",
     "typescript": "catalog:",
