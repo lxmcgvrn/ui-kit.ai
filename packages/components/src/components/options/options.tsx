@@ -27,6 +27,7 @@ import {
     collectionItemDescriptionStyles,
     collectionItemLabelStyles,
     collectionItemStyles,
+    collectionSubgridStyles,
 } from '../../styles/collection'
 
 /**
@@ -78,6 +79,8 @@ function OptionsItem<TType extends OptionType>({
                 twMerge(
                     collectionItemStyles(),
                     collectionItemContentStyles(),
+                    collectionSubgridStyles(),
+                    'px-2 [&>svg]:first:mr-0.5',
                     intent,
                     typeof props.className === 'function'
                         ? props.className(renderProps)
@@ -85,10 +88,10 @@ function OptionsItem<TType extends OptionType>({
                 )
             }
         >
-            {({ isSelected }) => (
+            {({ isSelected, selectionMode }) => (
                 <>
                     {props.icon}
-                    <div className='flex-1 truncate'>
+                    <div className='col-start-2 truncate px-1'>
                         <span className={collectionItemLabelStyles()}>
                             {props.children ?? props.textValue}
                         </span>
@@ -101,8 +104,12 @@ function OptionsItem<TType extends OptionType>({
                             </RACText>
                         ) : null}
                     </div>
-                    {showCheckmarkOnSelected === true && isSelected ? (
-                        <IconCheck aria-hidden />
+                    {showCheckmarkOnSelected === true && selectionMode !== 'none' ? (
+                        // hidden until it's selected, so that selecting it moves nothing
+                        <IconCheck
+                            aria-hidden
+                            visibility={isSelected ? 'visible' : 'hidden'}
+                        />
                     ) : null}
                 </>
             )}
@@ -130,7 +137,7 @@ function OptionsSection<TType extends OptionType>({
     const Component = type === 'listbox' ? RACListBoxSection : RACMenuSection
 
     return (
-        <Component className='mb-2 last:mb-0'>
+        <Component className={twMerge(collectionSubgridStyles(), 'mb-2 last:mb-0')}>
             {props.textValue != null ? (
                 <OptionsSectionHeader>{props.textValue}</OptionsSectionHeader>
             ) : null}

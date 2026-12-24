@@ -1,3 +1,4 @@
+import { IconApple } from '@tabler/icons-react'
 import { test } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 
@@ -14,6 +15,21 @@ const selectable = (
                 { id: 'apple', textValue: 'Apple' },
                 { id: 'banana', textValue: 'Banana' },
                 { id: 'carrot', textValue: 'Carrot' },
+            ]}
+            selectionMode='single'
+        />
+    </div>
+)
+
+// Only one option has an icon, and the last one's text is too long to fit.
+const uneven = (
+    <div className='w-3xs'>
+        <ListBox
+            aria-label='Fruit'
+            items={[
+                { icon: <IconApple />, id: 'apple', textValue: 'Apple' },
+                { id: 'banana', textValue: 'Banana' },
+                { id: 'cherry', textValue: 'Cherries, sweet and sour, by the kilo' },
             ]}
             selectionMode='single'
         />
@@ -40,5 +56,14 @@ test.each(COLOR_SCHEMES)(
         await userEvent.tab()
         await userEvent.keyboard('{ArrowDown}')
         await card.toMatchScreenshot(`list-box/selectable/focus-option-pointer-elsewhere-${scheme}`)
+    }
+)
+
+test.each(COLOR_SCHEMES)(
+    'options lined up around an icon and a checkmark, in %s',
+    async (scheme) => {
+        const card = await renderCard(uneven, scheme)
+        await page.getByRole('option', { name: 'Banana' }).click()
+        await card.toMatchScreenshot(`list-box/uneven/selected-option-${scheme}`)
     }
 )

@@ -210,7 +210,9 @@ export function NavigationTreeItemLink(props: NavigationTreeItemLinkProps) {
             className={(renderProps) =>
                 twMerge(
                     collectionItemContentStyles(),
-                    'min-w-0 flex-1 cursor-default outline-0',
+                    'flex min-w-0 flex-1 cursor-default gap-1.5 px-3 outline-0',
+                    // an icon at either end has less space beside it
+                    'has-[>*+svg:last-child]:pr-2 has-[>svg:first-child]:pl-2',
                     typeof props.className === 'function'
                         ? props.className(renderProps)
                         : props.className

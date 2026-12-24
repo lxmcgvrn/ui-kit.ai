@@ -8,18 +8,33 @@ export const collectionStyles = tv({
 })
 
 /**
+ * A list whose rows share three columns, for an icon, text and a checkmark, so that the text lines up. A column that no row uses takes no space.
+ */
+export const collectionGridStyles = tv({
+    base: 'grid grid-cols-[auto_1fr_auto] content-start empty:block',
+    extend: collectionStyles,
+})
+
+/**
+ * A row, or a section of rows, that lines up with the columns of the list it's in.
+ */
+export const collectionSubgridStyles = tv({
+    base: 'col-span-full grid grid-cols-subgrid',
+})
+
+/**
  * A list that fills a popover, and scrolls inside it, such as a `Menu`.
  */
 export const collectionPopoverStyles = tv({
     base: 'max-h-[inherit] scrollbar-thin overflow-auto rounded-sm p-1',
-    extend: collectionStyles,
+    extend: collectionGridStyles,
 })
 
 /**
  * The heading of a section of rows.
  */
 export const collectionHeaderStyles = tv({
-    base: 'text-lo-contrast px-3 py-1 text-xs font-medium tracking-wide uppercase',
+    base: 'text-lo-contrast col-span-full px-3 py-1 text-xs font-medium tracking-wide uppercase',
 })
 
 /**
@@ -45,10 +60,8 @@ export const collectionItemStyles = tv({
  */
 export const collectionItemContentStyles = tv({
     base: [
-        'svg-lh flex items-center gap-1.5 px-3 py-1',
-        // an icon at either end has less space beside it
-        'has-[>*+svg:last-child]:pr-2 has-[>svg:first-child]:pl-2',
-        // and is quieter than the text, unless it has a color of its own
+        'svg-lh items-center py-1',
+        // icons are quieter than the text, unless they have a color of their own
         '[:where(&)>svg]:text-lo-contrast',
     ],
 })
