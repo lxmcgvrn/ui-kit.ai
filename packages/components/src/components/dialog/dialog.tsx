@@ -217,7 +217,7 @@ export function DialogTitle({ children, ...props }: DialogTitleProps) {
     return (
         <Heading
             {...props}
-            className={twMerge('mb-0 truncate text-base', props.className)}
+            className={twMerge('mb-0 text-base', props.className)}
             level={3}
             slot='title'
         >
