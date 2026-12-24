@@ -177,8 +177,8 @@ const tailwind = {
   },
   settings: {
     "better-tailwindcss": {
-      cwd: import.meta.dirname,
-      entryPoint: "apps/docs/src/index.css",
+      cwd: `${import.meta.dirname}/apps/docs`,
+      entryPoint: "src/index.css",
       selectors: [
         ...getDefaultSelectors(),
         {
