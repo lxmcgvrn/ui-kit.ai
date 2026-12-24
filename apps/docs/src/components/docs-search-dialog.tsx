@@ -55,7 +55,7 @@ export function DocsSearchDialog() {
                         width='md'
                     >
                         <Autocomplete>
-                            <DialogHeader className='border-b border-default p-2'>
+                            <DialogHeader className='border-b border-lo-contrast p-2'>
                                 <SearchField
                                     aria-label='Search...'
                                     autoFocus

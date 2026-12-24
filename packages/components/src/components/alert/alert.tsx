@@ -85,7 +85,7 @@ const alertStyles = tv({
         'w-full',
         'rounded-lg',
         'shadow-xs',
-        'border-default border',
+        'border-lo-contrast border',
         'bg-tint-hi-contrast',
         'text-lo-contrast',
         'p-2 pl-3',

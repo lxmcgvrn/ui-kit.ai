@@ -85,7 +85,7 @@ const tabListStyles = tv({
         'group/tabs',
         'relative flex max-w-full',
         // carries the tabs' line to the end of the list
-        'after:border-default after:grow',
+        'after:border-lo-contrast after:grow',
     ],
     variants: {
         orientation: {
@@ -146,10 +146,10 @@ const tabStyles = tv({
         'disabled:selected:text-lo-contrast forced-color-adjust-none',
         // horizontal
         'group-orientation-horizontal/tabs:border-b',
-        'group-orientation-horizontal/tabs:border-default',
+        'group-orientation-horizontal/tabs:border-lo-contrast',
         // vertical
         'group-orientation-vertical/tabs:border-r',
-        'group-orientation-vertical/tabs:border-default',
+        'group-orientation-vertical/tabs:border-lo-contrast',
     ],
 })
 

@@ -15,7 +15,7 @@ export function AllComponentsCards() {
                     className='group relative'
                     key={page.slug}
                 >
-                    <div className='overflow-hidden rounded-lg border border-default group-hover:border-field transition-colors'>
+                    <div className='overflow-hidden rounded-lg border border-lo-contrast group-hover:border-md-contrast transition-colors'>
                         <Screenshot page={page} />
                     </div>
                     <CardTitle className='mt-4 mb-2'>

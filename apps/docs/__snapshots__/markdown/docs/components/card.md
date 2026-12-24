@@ -49,7 +49,7 @@ Don't wrap a whole card in a link. A screen reader reads all of the card's text 
 ```tsx
 import { Card, CardBody, CardHeader, CardTitle, CopyButton, Link } from "@ui-kit.ai/components";
 
-<Card className="hover:border-field transition-colors">
+<Card className="hover:border-md-contrast transition-colors">
   <CardHeader>
     <CardTitle>
       {/* A link's name is all of the text in it, so link only the title. */}

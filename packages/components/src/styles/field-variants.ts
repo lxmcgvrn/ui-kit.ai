@@ -18,16 +18,16 @@ export const fieldVariants = tv({
         isBorderless: {
             false: [
                 [
-                    'border-field border',
+                    'border-md-contrast border',
                     'bg-base',
                     'transition-colors',
                     // hover
-                    'hover:[&:not([data-disabled])]:border-field-hover',
+                    'hover:[&:not([data-disabled])]:border-hi-contrast',
                     // focus visible
-                    'focus-visible:border-field-hover',
+                    'focus-visible:border-hi-contrast',
                     'focus-visible:forced-colors:border-[ButtonBorder]',
                     // disabled
-                    'disabled:border-default disabled:forced-colors:border-[GrayText]',
+                    'disabled:border-lo-contrast disabled:forced-colors:border-[GrayText]',
                     'forced-colors:border-[Highlight]',
                 ],
             ],

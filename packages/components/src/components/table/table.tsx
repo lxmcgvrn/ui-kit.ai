@@ -126,7 +126,7 @@ const cellStyles = tv({
         'focus-ring-inset',
         'group-data-compact/table:first:pl-0 group-data-compact/table:last:pr-0',
         // border styles
-        'border-default border-b group-last/row:border-b-0',
+        'border-lo-contrast border-b group-last/row:border-b-0',
     ],
     defaultVariants: {
         alignment: 'start',
@@ -219,7 +219,7 @@ Column.displayName = 'Column'
 const columnWrapperStyles = tv({
     base: [
         'group/column',
-        'border-default border-b',
+        'border-lo-contrast border-b',
         '[&:focus-within]:z-20 [&:hover]:z-20',
         'text-lo-contrast hover:text-hi-contrast',
         'align-bottom',

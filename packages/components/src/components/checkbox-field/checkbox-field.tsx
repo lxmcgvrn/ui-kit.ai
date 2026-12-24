@@ -117,14 +117,14 @@ const buttonStyles = tv({
 const boxStyles = tv({
     base: [
         'bg-base',
-        'border-field border',
+        'border-md-contrast border',
         'size-4',
         'transition-colors',
         'flex shrink-0 items-center justify-center',
         'rounded-sm',
         // hover
         'group-hover:bg-tint-lo-contrast',
-        'group-hover:border-field-hover',
+        'group-hover:border-hi-contrast',
         // selected
         'group-selected:bg-primary',
         'group-selected:group-hover:bg-primary',

@@ -216,13 +216,13 @@ const buttonStyle = tv({
             primary: [
                 'text-accent',
                 'shadow-xs',
-                'border-field bg-primary',
+                'border-md-contrast bg-primary',
                 'hover:bg-primary-hover',
                 'pressed:bg-primary',
             ],
             secondary: [
                 'shadow-xs',
-                'border-field text-lo-contrast bg-transparent',
+                'border-md-contrast text-lo-contrast bg-transparent',
                 'hover:bg-tint-lo-contrast',
                 'pressed:bg-tint-lo-contrast',
             ],

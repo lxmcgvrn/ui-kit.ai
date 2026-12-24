@@ -64,7 +64,7 @@ export function Popover({ children, className, showArrow, ...props }: PopoverPro
                     <svg
                         className='group-placement-left:-rotate-90 group-placement-right:rotate-90
                             group-placement-bottom:rotate-180 block fill-(--theme-default-bg-base-raised)
-                            stroke-(--theme-default-border-default) stroke-1 forced-colors:fill-[Canvas]
+                            stroke-(--theme-default-border-lo-contrast) stroke-1 forced-colors:fill-[Canvas]
                             forced-colors:stroke-[ButtonBorder]'
                         height={12}
                         viewBox='0 0 12 12'
@@ -84,7 +84,7 @@ const popoverStyles = tv({
     base: [
         'bg-base-raised rounded-sm',
         'text-hi-contrast shadow-2xl forced-colors:bg-[Canvas]',
-        'border-default border',
+        'border-lo-contrast border',
         // transition
         'transition-[opacity,translate] duration-200 ease-out will-change-transform',
         'translate-y-0',
