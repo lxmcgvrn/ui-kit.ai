@@ -16,6 +16,7 @@ import { twMerge } from 'tailwind-variants'
 
 import type { OptionsSchema } from '../../types/options'
 
+import { collectionPopoverStyles } from '../../styles/collection'
 import { FieldButton } from '../field-button/field-button'
 import { FieldGroup } from '../field-group/field-group'
 import { Input } from '../input/input'
@@ -74,7 +75,7 @@ export function ComboBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'lis
                         className='w-[calc(var(--trigger-width)+var(--spacing))]' // Account for the margin on the combobox button
                     >
                         <RACListBox<T>
-                            className='max-h-[inherit] overflow-auto p-1 outline-0 [clip-path:inset(0_0_0_0_round_.25rem)]'
+                            className={collectionPopoverStyles()}
                             items={items}
                             renderEmptyState={renderEmptyState}
                         >

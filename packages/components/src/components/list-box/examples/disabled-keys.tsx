@@ -15,6 +15,7 @@ export default function ListBoxDisabledKeys() {
                     { icon: <IconBanana />, id: 'banana', textValue: 'Banana' },
                     { icon: <IconCherry />, id: 'cherry', textValue: 'Cherry' },
                 ]}
+                selectionMode='single'
             />
         </div>
     )

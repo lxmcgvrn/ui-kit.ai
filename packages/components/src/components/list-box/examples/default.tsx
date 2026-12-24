@@ -15,6 +15,7 @@ export default function ListBoxDefault() {
                     { icon: <IconCarrot />, id: 'carrot', textValue: 'Carrot' },
                     { icon: <IconLeaf />, id: 'spinach', textValue: 'Spinach' },
                 ]}
+                selectionMode='single'
             />
         </div>
     )

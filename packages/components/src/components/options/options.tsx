@@ -1,5 +1,3 @@
-import type { HeaderProps as RACHeaderProps } from 'react-aria-components'
-
 import { IconCheck } from '@tabler/icons-react'
 import {
     Collection as RACCollection,
@@ -10,7 +8,7 @@ import {
     MenuSection as RACMenuSection,
     Text as RACText,
 } from 'react-aria-components'
-import { tv, twMerge } from 'tailwind-variants'
+import { twMerge } from 'tailwind-variants'
 
 import type {
     OptionsItemSchema,
@@ -20,6 +18,13 @@ import type {
 } from '../../types/options'
 import type { ListBox } from '../list-box/list-box'
 import type { Menu } from '../menu/menu'
+
+import {
+    collectionHeaderStyles,
+    collectionItemStyles,
+    collectionItemTextStyles,
+    collectionSubgridStyles,
+} from '../../styles/collection'
 
 /**
  * Renders an option, or a section of options, in a {@linkcode ListBox} or {@linkcode Menu}.
@@ -68,7 +73,8 @@ function OptionsItem<TType extends OptionType>({
             aria-label={props.textValue}
             className={(renderProps) =>
                 twMerge(
-                    optionStyle(),
+                    collectionItemStyles(),
+                    collectionSubgridStyles(),
                     intent,
                     typeof props.className === 'function'
                         ? props.className(renderProps)
@@ -76,44 +82,25 @@ function OptionsItem<TType extends OptionType>({
                 )
             }
         >
-            {({ isSelected }) => (
+            {({ isSelected, selectionMode }) => (
                 <>
-                    {props.icon != null ? (
-                        <div
-                            className={twMerge(
-                                'flex',
-                                'text-lo-contrast group-focus-visible/options-item:text-inherit',
-                                'pointer-events-none',
-                                'svg-lh'
-                            )}
-                        >
-                            {props.icon}
-                        </div>
-                    ) : null}
-                    <div className='flex-1 truncate'>
-                        <span
-                            className={twMerge(
-                                'flex items-center gap-1',
-                                'truncate font-normal',
-                                'group-selected/options-item:font-medium'
-                            )}
-                        >
-                            {props.children ?? props.textValue}
-                        </span>
+                    {props.icon}
+                    <div className={twMerge(collectionItemTextStyles(), 'col-start-2')}>
+                        <span className='block truncate'>{props.children ?? props.textValue}</span>
                         {props.description != null ? (
                             <RACText
-                                className='text-lo-contrast group-focus/options-item:text-hi-contrast truncate text-sm font-normal
-                                    group-focus-visible/options-item:text-inherit'
+                                className='text-lo-contrast block truncate'
                                 slot='description'
                             >
                                 {props.description}
                             </RACText>
                         ) : null}
                     </div>
-                    {showCheckmarkOnSelected === true && isSelected ? (
+                    {showCheckmarkOnSelected === true && selectionMode !== 'none' ? (
+                        // hidden until it's selected, so that selecting it moves nothing
                         <IconCheck
                             aria-hidden
-                            className='text-lo-contrast svg-lh group-focus-visible/options-item:text-inherit'
+                            visibility={isSelected ? 'visible' : 'hidden'}
                         />
                     ) : null}
                 </>
@@ -122,28 +109,6 @@ function OptionsItem<TType extends OptionType>({
     )
 }
 OptionsItem.displayName = 'OptionsItem'
-
-const optionStyle = tv({
-    base: [
-        'group/options-item',
-        'flex items-center gap-1.5',
-        'cursor-default',
-        'text-hi-contrast text-sm',
-        'rounded-sm outline-0 select-none',
-        'px-2 py-0.5',
-        'forced-color-adjust-none',
-        // disabled
-        'disabled:text-placeholder',
-        // hover, unless a keyboard is moving focus through the list
-        'not-in-[:is([role=listbox],[role=menu]):has([data-focus-visible])]:hover:bg-tint',
-        // focus
-        'focus:bg-tint',
-        // selected
-        'not-focus-visible:selected:bg-tint',
-        // keyboard focus: the primary color, in place of a ring
-        'focus-visible:bg-primary focus-visible:text-accent',
-    ],
-})
 
 type OptionsSectionProps<TType extends OptionType> = OptionsSectionSchema<TType> & {
     showCheckmarkOnSelected?: boolean
@@ -164,9 +129,9 @@ function OptionsSection<TType extends OptionType>({
     const Component = type === 'listbox' ? RACListBoxSection : RACMenuSection
 
     return (
-        <Component className='mb-2 last:mb-0'>
+        <Component className={twMerge(collectionSubgridStyles(), 'not-last:mb-2')}>
             {props.textValue != null ? (
-                <OptionsSectionHeader>{props.textValue}</OptionsSectionHeader>
+                <RACHeader className={collectionHeaderStyles()}>{props.textValue}</RACHeader>
             ) : null}
 
             <RACCollection items={props.items}>
@@ -182,13 +147,3 @@ function OptionsSection<TType extends OptionType>({
     )
 }
 OptionsSection.displayName = 'OptionsSection'
-
-function OptionsSectionHeader(props: RACHeaderProps) {
-    return (
-        <RACHeader
-            className='text-lo-contrast px-1.5 py-1 text-xs font-medium tracking-wide uppercase'
-            {...props}
-        />
-    )
-}
-OptionsSectionHeader.displayName = 'OptionsSectionHeader'

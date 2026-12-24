@@ -67,25 +67,37 @@ test('names a section by its `textValue`', async () => {
     await expect.element(section.getByRole('option', { name: 'Apple' })).toBeVisible()
 })
 
-test.each([true, false])(
-    'shows a checkmark on a selected option, if `showCheckmarkOnSelected` is %s',
-    async (showCheckmarkOnSelected) => {
-        const screen = await render(
-            <ListBox
-                aria-label='Fruit'
-                defaultSelectedKeys={['pear']}
-                items={items}
-                selectionMode='single'
-                showCheckmarkOnSelected={showCheckmarkOnSelected}
-            />
-        )
-        const checkmark = (name: string) =>
-            screen.getByRole('option', { name }).getByRole('img', { includeHidden: true })
+test('shows a checkmark on a selected option, and leaves space for one on the others', async () => {
+    const screen = await render(
+        <ListBox
+            aria-label='Fruit'
+            defaultSelectedKeys={['pear']}
+            items={items}
+            selectionMode='single'
+        />
+    )
+    const checkmark = (name: string) =>
+        screen.getByRole('option', { name }).getByRole('img', { includeHidden: true })
 
-        await expect.element(checkmark('Pear')).toHaveLength(showCheckmarkOnSelected ? 1 : 0)
-        await expect.element(checkmark('Apple')).toHaveLength(0)
-    }
-)
+    await expect.element(checkmark('Pear')).toBeVisible()
+    await expect.element(checkmark('Apple')).toBeInTheDocument()
+    await expect.element(checkmark('Apple')).not.toBeVisible()
+})
+
+test('shows no checkmark if `showCheckmarkOnSelected` is false', async () => {
+    const screen = await render(
+        <ListBox
+            aria-label='Fruit'
+            defaultSelectedKeys={['pear']}
+            items={items}
+            selectionMode='single'
+            showCheckmarkOnSelected={false}
+        />
+    )
+
+    await expect.element(screen.getByRole('option', { name: 'Pear', selected: true })).toBeVisible()
+    await expect.element(screen.getByRole('img', { includeHidden: true })).not.toBeInTheDocument()
+})
 
 test('shows a checkmark on a selected option in a section', async () => {
     const screen = await render(
@@ -132,16 +144,16 @@ test("allows overriding an option's styles with `className`, and adds its `inten
         />
     )
     const option = screen.getByRole('option')
-    await expect.element(option).toHaveClass('gap-1.5')
+    await expect.element(option).toHaveClass('px-1.5')
 
     await screen.rerender(
         <ListBox
             aria-label='Fruit'
-            items={[{ ...pear, className: 'gap-4' }]}
+            items={[{ ...pear, className: 'px-4' }]}
         />
     )
 
-    await expect.element(option).toHaveClass('gap-4')
-    await expect.element(option).not.toHaveClass('gap-1.5')
+    await expect.element(option).toHaveClass('px-4')
+    await expect.element(option).not.toHaveClass('px-1.5')
     await expect.element(option).toHaveClass('error')
 })
