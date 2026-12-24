@@ -33,7 +33,7 @@ import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSepar
 
 ## Usage guidelines
 
-To set a date, use [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) in a Client Component, as a Server Component can't pass its dates to another component.
+To set a date, create it with [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) in a Client Component. Its dates are class instances, which React can't pass to a Client Component from a Server Component.
 
 ## Examples
 
@@ -68,7 +68,7 @@ import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSepar
 
 ### Inline calendar
 
-Leave out the `Popover` where there's room for the calendar, such as in a `Dialog`. It takes the focus as it appears, unless `autoFocus` is `false`.
+Leave out the `Popover` where there's room for the calendar, such as in a `Dialog`. The calendar takes the focus as soon as it appears, unless you set the calendar's `autoFocus` to `false`.
 
 ```tsx
 import { parseDate } from "@internationalized/date";
@@ -200,7 +200,7 @@ import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSepar
 | `validationBehavior` | `"aria" \| "native"` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. Default: `"native"` |
 | `value` | `RangeValue<T> \| null` | The current value (controlled). |
 
-Also takes the standard props of its element.
+Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
 
 ### DateRangePickerButton
 
@@ -254,7 +254,7 @@ Also takes the standard props of its element.
 | `type` | `"button" \| "reset" \| "submit"` | The behavior of the button when used in an HTML form. Default: `"button"` |
 | `value` | `string` | The value associated with the button's name when it's submitted with the form data. |
 
-Also takes the standard props of its element.
+Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
 
 ### DateRangePickerSeparator
 
@@ -262,4 +262,4 @@ Also takes the standard props of its element.
 | --- | --- | --- |
 | `ref` | `React.ForwardedRef<HTMLSpanElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 
-Also takes the standard props of its element.
+Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.

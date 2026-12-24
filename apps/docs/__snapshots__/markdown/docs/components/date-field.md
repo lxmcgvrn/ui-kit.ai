@@ -18,7 +18,7 @@ import { DateField, DateInput, Description, Label } from "@ui-kit.ai/components"
 
 ## Usage guidelines
 
-To set a date, use [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) in a Client Component, as a Server Component can't pass its dates to another component.
+To set a date, create it with [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) in a Client Component. Its dates are class instances, which React can't pass to a Client Component from a Server Component.
 
 ## Examples
 
@@ -122,4 +122,4 @@ import { DateField, DateInput, Description, Label } from "@ui-kit.ai/components"
 | `validationBehavior` | `"aria" \| "native"` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. Default: `"native"` |
 | `value` | `T \| null` | The current value (controlled). |
 
-Also takes the standard props of its element.
+Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.

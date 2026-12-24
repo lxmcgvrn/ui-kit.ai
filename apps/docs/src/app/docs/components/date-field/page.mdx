@@ -16,7 +16,7 @@ export const generateMetadata = () => getComponentMetadata("date-field");
 
 ## Usage guidelines
 
-To set a date, use [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) in a Client Component, as a Server Component can't pass its dates to another component.
+To set a date, create it with [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) in a Client Component. Its dates are class instances, which React can't pass to a Client Component from a Server Component.
 
 ## Examples
 

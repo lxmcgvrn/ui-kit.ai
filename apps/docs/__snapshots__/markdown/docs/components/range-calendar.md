@@ -20,7 +20,7 @@ import { RangeCalendar } from "@ui-kit.ai/components";
 
 ## Usage guidelines
 
-To set a date, use [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) in a Client Component, as a Server Component can't pass its dates to another component.
+To set a date, create it with [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) in a Client Component. Its dates are class instances, which React can't pass to a Client Component from a Server Component.
 
 ## Examples
 
@@ -111,11 +111,11 @@ import { RangeCalendar, RangeCalendarGrid, RangeCalendarHeader } from "@ui-kit.a
 | `visibleDuration` | `DateDuration` | The amount of days that will be displayed at once. This affects how pagination works. Default: `{ months: 1 }` |
 | `weeksInMonth` | `number` | The number of weeks in a month. This overrides the default set by the locale. |
 
-Also takes the standard props of its element.
+Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
 
 ### RangeCalendarHeader
 
-Takes the standard props of its element.
+Takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
 
 ### RangeCalendarGrid
 
@@ -128,4 +128,4 @@ Takes the standard props of its element.
 | `style` | `React.CSSProperties` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. |
 | `weekdayStyle` | `"long" \| "narrow" \| "short"` | The style of weekday names to display in the calendar grid header, e.g. single letter, abbreviation, or full day name. Default: `"narrow"` |
 
-Also takes the standard props of its element.
+Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
