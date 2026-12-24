@@ -10,7 +10,7 @@ import {
     MenuSection as RACMenuSection,
     Text as RACText,
 } from 'react-aria-components'
-import { tv, twMerge } from 'tailwind-variants'
+import { twMerge } from 'tailwind-variants'
 
 import type {
     OptionsItemSchema,
@@ -27,7 +27,7 @@ import {
     collectionItemDescriptionStyles,
     collectionItemLabelStyles,
     collectionItemStyles,
-} from '../../styles/collection-item'
+} from '../../styles/collection'
 
 /**
  * Renders an option, or a section of options, in a {@linkcode ListBox} or {@linkcode Menu}.
@@ -76,7 +76,8 @@ function OptionsItem<TType extends OptionType>({
             aria-label={props.textValue}
             className={(renderProps) =>
                 twMerge(
-                    optionStyle(),
+                    collectionItemStyles(),
+                    collectionItemContentStyles(),
                     intent,
                     typeof props.className === 'function'
                         ? props.className(renderProps)
@@ -109,15 +110,6 @@ function OptionsItem<TType extends OptionType>({
     )
 }
 OptionsItem.displayName = 'OptionsItem'
-
-const optionStyle = tv({
-    base: [
-        collectionItemContentStyles(),
-        // focus, which follows the pointer in a menu
-        'focus:bg-tint',
-    ],
-    extend: collectionItemStyles,
-})
 
 type OptionsSectionProps<TType extends OptionType> = OptionsSectionSchema<TType> & {
     showCheckmarkOnSelected?: boolean

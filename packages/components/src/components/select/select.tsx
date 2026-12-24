@@ -19,7 +19,7 @@ import { tv, twMerge } from 'tailwind-variants'
 
 import type { OptionsSchema } from '../../types/options'
 
-import { collectionPopoverStyles } from '../../styles/collection-item'
+import { collectionPopoverStyles } from '../../styles/collection'
 import { fieldVariants } from '../../styles/field-variants'
 import { renderSlot, type SlotNode } from '../../types/slotted-node'
 import { OptionRenderer } from '../options/options'

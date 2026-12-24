@@ -8,6 +8,7 @@ import { twMerge } from 'tailwind-variants'
 
 import type { OptionsSchema } from '../../types/options'
 
+import { collectionStyles } from '../../styles/collection'
 import { OptionRenderer } from '../options/options'
 
 export interface ListBoxProps<
@@ -37,7 +38,7 @@ export function ListBox<T extends OptionsSchema<'listbox'> = OptionsSchema<'list
             {...props}
             className={(renderProps) =>
                 twMerge(
-                    'outline-0',
+                    collectionStyles(),
                     typeof props.className === 'function'
                         ? props.className(renderProps)
                         : props.className

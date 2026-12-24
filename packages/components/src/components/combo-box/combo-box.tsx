@@ -16,7 +16,7 @@ import { twMerge } from 'tailwind-variants'
 
 import type { OptionsSchema } from '../../types/options'
 
-import { collectionPopoverStyles } from '../../styles/collection-item'
+import { collectionPopoverStyles } from '../../styles/collection'
 import { FieldButton } from '../field-button/field-button'
 import { FieldGroup } from '../field-group/field-group'
 import { Input } from '../input/input'

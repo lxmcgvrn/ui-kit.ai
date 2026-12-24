@@ -11,7 +11,7 @@ import { Menu as RACMenu, MenuTrigger as RACMenuTrigger } from 'react-aria-compo
 import type { OptionsSchema } from '../../types/options'
 import type { Popover } from '../popover/popover'
 
-import { collectionPopoverStyles } from '../../styles/collection-item'
+import { collectionPopoverStyles } from '../../styles/collection'
 import { OptionRenderer } from '../options/options'
 
 /* -----------------------------------------------------------------------------
