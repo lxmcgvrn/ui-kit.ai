@@ -17,6 +17,8 @@ const browser = () => ({
     enabled: true,
     expect: {
         toMatchScreenshot: {
+            // The default, 0.1, misses a selected row that loses its background.
+            comparatorOptions: { threshold: 0.005 },
             // `<name>-diff` goes in `diff/`, and `-actual` or `-reference` in `after/`.
             resolveDiffPath: ({ arg, ext, root }) => {
                 const name = arg.replace(/-\w+$/, '')
