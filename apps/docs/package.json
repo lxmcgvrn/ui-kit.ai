@@ -37,7 +37,7 @@
     "tailwindcss": "catalog:"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "4.3.5",
+    "@tailwindcss/postcss": "catalog:",
     "@types/mdx": "2.0.14",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
@@ -46,7 +46,6 @@
     "@ui-kit.ai/theme": "workspace:*",
     "playwright": "catalog:",
     "postcss": "8.5.35",
-    "tailwindcss-react-aria-components": "catalog:",
     "turndown": "7.2.5",
     "typescript": "catalog:",
     "vitest": "catalog:"

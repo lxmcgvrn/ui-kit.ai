@@ -44,8 +44,7 @@
     "remark-gfm": "4.0.1",
     "shiki": "4.6.1",
     "tailwind-variants": "catalog:",
-    "tailwindcss-animate": "1.0.7",
-    "tailwindcss-react-aria-components": "catalog:"
+    "tailwindcss-react-aria-components": "2.2.0"
   },
   "devDependencies": {
     "@conform-to/react": "1.21.5",
