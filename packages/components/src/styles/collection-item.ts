@@ -5,29 +5,32 @@ import { tv } from 'tailwind-variants'
  */
 export const collectionItemStyles = tv({
     base: [
-        'flex items-center gap-1.5',
-        'cursor-default',
         'text-hi-contrast text-sm',
-        'rounded-sm outline-0 select-none',
-        'mb-px',
+        'mb-px rounded-sm outline-0',
+        'cursor-default select-none',
         'forced-color-adjust-none',
         // disabled
         'disabled:text-placeholder',
         // hover, unless a keyboard is moving focus through the list
         'not-in-[:is([role=listbox],[role=menu],[role=treegrid]):has([data-focus-visible])]:hover:bg-tint',
+        // selected, or the current page
+        'selected:font-medium current:font-medium',
+        'not-focus-visible:selected:bg-tint not-focus-visible:current:bg-tint',
         // keyboard focus: the primary color, in place of a ring
-        'focus-visible:bg-primary focus-visible:text-accent',
+        'focus-visible:bg-primary focus-visible:on-primary',
     ],
 })
 
 /**
- * The space around what a row shows. An icon at either end is as far from the edge as from the top and bottom.
+ * What a row shows: text, with less space beside an icon at either end. It goes on the row, or on the link that fills it.
  */
-export const collectionItemPaddingStyles = tv({
+export const collectionItemContentStyles = tv({
     base: [
+        'flex items-center gap-1.5',
         'px-3 py-1',
+        'svg-lh',
         'has-[>svg:first-child]:pl-2',
-        // CSS ignores text, so an icon before plain text is also the last child
+        // CSS can't see plain text, so an only child counts as first: wrap the text to put an icon after it
         'has-[>svg:last-child:not(:only-child)]:pr-2',
     ],
 })

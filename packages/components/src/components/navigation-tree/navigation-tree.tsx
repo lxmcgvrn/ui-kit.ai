@@ -22,7 +22,7 @@ import { twMerge } from 'tailwind-variants'
 
 import {
     collectionHeaderStyles,
-    collectionItemPaddingStyles,
+    collectionItemContentStyles,
     collectionItemStyles,
 } from '../../styles/collection-item'
 
@@ -139,11 +139,10 @@ export function NavigationTreeItem<T extends object>(props: NavigationTreeItemPr
                 twMerge(
                     collectionItemStyles(),
                     'group/navigation-tree-item',
+                    'flex items-center gap-1.5',
                     // indents each level by an icon and its gap
-                    'pl-[calc((var(--tree-item-level)-1)*(1em+(--spacing(1.5))))]',
-                    // the current page
-                    'not-focus-visible:current:bg-tint current:font-medium',
-                    // the folded item that hides it
+                    'pl-[calc((var(--tree-item-level)-1)*(--spacing(5)))]',
+                    // the folded item that hides the current page
                     'data-current-ancestor:not-expanded:font-medium',
                     typeof props.className === 'function'
                         ? props.className(renderProps)
@@ -177,8 +176,7 @@ export function NavigationTreeItemContent({ children }: NavigationTreeItemConten
                     {children}
                     {hasChildItems ? (
                         <RACButton
-                            className='svg-lh text-placeholder focus-ring mr-2 rounded-sm
-                                group-focus-visible/navigation-tree-item:text-inherit'
+                            className='svg-lh text-placeholder focus-ring mr-2 rounded-sm'
                             slot='chevron'
                         >
                             <IconChevronRight
@@ -209,8 +207,8 @@ export function NavigationTreeItemLink(props: NavigationTreeItemLinkProps) {
             {...props}
             className={(renderProps) =>
                 twMerge(
-                    collectionItemPaddingStyles(),
-                    'svg-lh flex min-w-0 flex-1 cursor-default items-center gap-1.5 outline-0',
+                    collectionItemContentStyles(),
+                    'min-w-0 flex-1 cursor-default outline-0',
                     typeof props.className === 'function'
                         ? props.className(renderProps)
                         : props.className

@@ -23,7 +23,7 @@ import type { Menu } from '../menu/menu'
 
 import {
     collectionHeaderStyles,
-    collectionItemPaddingStyles,
+    collectionItemContentStyles,
     collectionItemStyles,
 } from '../../styles/collection-item'
 
@@ -86,19 +86,12 @@ function OptionsItem<TType extends OptionType>({
                 <>
                     {props.icon}
                     <div className='flex-1 truncate'>
-                        <span
-                            className={twMerge(
-                                'flex items-center gap-1',
-                                'truncate font-normal',
-                                'group-selected/options-item:font-medium'
-                            )}
-                        >
+                        <span className='flex items-center gap-1 truncate'>
                             {props.children ?? props.textValue}
                         </span>
                         {props.description != null ? (
                             <RACText
-                                className='text-lo-contrast group-focus/options-item:text-hi-contrast truncate text-sm font-normal
-                                    group-focus-visible/options-item:text-inherit'
+                                className='text-lo-contrast group-focus/options-item:text-hi-contrast truncate text-sm font-normal'
                                 slot='description'
                             >
                                 {props.description}
@@ -118,14 +111,11 @@ OptionsItem.displayName = 'OptionsItem'
 const optionStyle = tv({
     base: [
         'group/options-item',
-        collectionItemPaddingStyles(),
-        // icons, which take the text's color when it changes
-        '[&>svg]:svg-lh',
-        'not-disabled:not-focus-visible:[:where(&)>svg]:text-lo-contrast',
+        collectionItemContentStyles(),
+        // icons, unless they have a color of their own
+        'not-disabled:[:where(&)>svg]:text-lo-contrast',
         // focus, which follows the pointer in a menu
         'focus:bg-tint',
-        // selected
-        'not-focus-visible:selected:bg-tint',
     ],
     extend: collectionItemStyles,
 })
