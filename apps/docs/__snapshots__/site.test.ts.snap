@@ -80,7 +80,7 @@ exports[`/docs/components/select 1`] = `{"document":74103,"font":173580,"stylesh
 
 exports[`/docs/components/skeleton 1`] = `{"document":14153,"font":173580,"stylesheet":13294,"script":287737}`;
 
-exports[`/docs/components/table 1`] = `{"document":62016,"font":173580,"stylesheet":13294,"script":292124}`;
+exports[`/docs/components/table 1`] = `{"document":69950,"font":173580,"stylesheet":13291,"script":293231}`;
 
 exports[`/docs/components/tabs 1`] = `{"document":39915,"font":173580,"stylesheet":13294,"script":287737}`;
 

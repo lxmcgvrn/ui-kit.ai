@@ -1,6 +1,7 @@
 import TableCompact from "@ui-kit.ai/components/table/examples/compact";
 import TableDefault from "@ui-kit.ai/components/table/examples/default";
 import TablePagination from "@ui-kit.ai/components/table/examples/pagination";
+import TableSorting from "@ui-kit.ai/components/table/examples/sorting";
 import TableWithCard from "@ui-kit.ai/components/table/examples/with-card";
 
 import { getComponentMetadata } from "../../../../lib/pages";
@@ -25,6 +26,14 @@ export const generateMetadata = () => getComponentMetadata("table");
 
 <ComponentPreview name="table/pagination">
   <TablePagination />
+</ComponentPreview>
+
+### Sorting
+
+`Table` shows which column it's sorted by, and calls `onSortChange` when a header is pressed. Sort the rows yourself.
+
+<ComponentPreview name="table/sorting">
+  <TableSorting />
 </ComponentPreview>
 
 ### With card
