@@ -22,9 +22,7 @@ export function Description(props: DescriptionProps) {
     <RACText
       {...props}
       className={twMerge(
-        "mb-1 block w-fit cursor-default",
-        // Below the field, where React Aria may add hidden elements after it.
-        "nth-last-[1_of_:not([aria-hidden],[type=hidden])]:mt-2",
+        "mt-2 mb-1 block w-fit cursor-default",
         "text-lo-contrast text-sm font-normal",
         "group-invalid:error",
         "group-disabled:cursor-not-allowed group-disabled:opacity-50",
