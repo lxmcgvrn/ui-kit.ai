@@ -15,6 +15,7 @@ import {
   DateRangePicker,
   DateRangePickerButton,
   type DateRangePickerProps,
+  DateRangePickerSeparator,
 } from "./date-range-picker";
 
 const june = {
@@ -27,6 +28,7 @@ const picker = (props?: DateRangePickerProps) => (
     <Label>Release</Label>
     <FieldGroup>
       <DateInput slot="start" />
+      <DateRangePickerSeparator />
       <DateInput slot="end" />
       <DateRangePickerButton />
     </FieldGroup>
@@ -94,6 +96,14 @@ test("shows the month of a typed date in a calendar without a popover, and keeps
   await expect.element(startMonth).toHaveFocus();
 });
 
+test("hides its separator from screen readers", async () => {
+  const screen = await render(picker());
+
+  await expect
+    .element(screen.getByText("–"))
+    .toHaveAttribute("aria-hidden", "true");
+});
+
 test("can't be typed in or opened with `isDisabled`", async () => {
   const screen = await render(picker({ isDisabled: true }));
 
@@ -155,34 +165,44 @@ test("allows overriding each part's styles with `className`", async () => {
       data-testid="picker"
     >
       <DateRangePickerButton className={className.button} />
+      <DateRangePickerSeparator className={className.separator} />
     </DateRangePicker>
   );
   const screen = await render(parts());
   const root = screen.getByTestId("picker");
   const button = screen.getByRole("button");
+  const separator = screen.getByText("–");
   await expect.element(root).toHaveClass("w-full");
   await expect.element(button).toHaveClass("px-1");
+  await expect.element(separator).toHaveClass("-mx-2");
 
-  await screen.rerender(parts({ button: "px-2", picker: "w-64" }));
+  await screen.rerender(
+    parts({ button: "px-2", picker: "w-64", separator: "mx-0" }),
+  );
 
   await expect.element(root).toHaveClass("w-64");
   await expect.element(root).not.toHaveClass("w-full");
   await expect.element(button).toHaveClass("px-2");
   await expect.element(button).not.toHaveClass("px-1");
+  await expect.element(separator).toHaveClass("mx-0");
+  await expect.element(separator).not.toHaveClass("-mx-2");
 });
 
 test("gives refs to each of its parts", async () => {
   const root = createRef<HTMLDivElement>();
   const button = createRef<HTMLButtonElement>();
+  const separator = createRef<HTMLSpanElement>();
 
   const screen = await render(
     <DateRangePicker aria-label="Release" data-testid="picker" ref={root}>
       <DateRangePickerButton ref={button} />
+      <DateRangePickerSeparator ref={separator} />
     </DateRangePicker>,
   );
 
   expect(root.current).toBe(screen.getByTestId("picker").element());
   expect(button.current).toBe(screen.getByRole("button").element());
+  expect(separator.current).toBe(screen.getByText("–").element());
 });
 
 test("focuses its first date when its label is clicked", async () => {

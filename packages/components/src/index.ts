@@ -99,6 +99,8 @@ export {
   DateRangePickerButton,
   type DateRangePickerButtonProps,
   type DateRangePickerProps,
+  DateRangePickerSeparator,
+  type DateRangePickerSeparatorProps,
 } from "./components/date-range-picker/date-range-picker";
 export {
   Description,

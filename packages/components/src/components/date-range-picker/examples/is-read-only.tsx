@@ -5,6 +5,7 @@ import {
   DateInput,
   DateRangePicker,
   DateRangePickerButton,
+  DateRangePickerSeparator,
   Description,
   FieldGroup,
   Label,
@@ -26,9 +27,7 @@ export default function DateRangePickerIsReadOnly() {
         <Label>Release dates</Label>
         <FieldGroup>
           <DateInput slot="start" />
-          <span aria-hidden className="-mx-2">
-            –
-          </span>
+          <DateRangePickerSeparator />
           <DateInput slot="end" />
           <DateRangePickerButton />
         </FieldGroup>

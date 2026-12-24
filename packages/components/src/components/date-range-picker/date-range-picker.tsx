@@ -1,6 +1,6 @@
 "use client";
 
-import type { ForwardedRef } from "react";
+import type { ComponentPropsWithoutRef, ForwardedRef } from "react";
 import type {
   DateRangePickerProps as RACDateRangePickerProps,
   DateValue as RACDateValue,
@@ -8,7 +8,9 @@ import type {
 
 import { IconCalendar } from "@tabler/icons-react";
 import { DateRangePicker as RACDateRangePicker } from "react-aria-components";
+import { twMerge } from "tailwind-variants";
 
+import type { DateInput } from "../date-input/date-input";
 import type { Popover } from "../popover/popover";
 import type { RangeCalendar } from "../range-calendar/range-calendar";
 
@@ -76,3 +78,33 @@ export function DateRangePickerButton({
   );
 }
 DateRangePickerButton.displayName = "DateRangePickerButton";
+
+/* -----------------------------------------------------------------------------
+ * DateRangePickerSeparator
+ * ---------------------------------------------------------------------------*/
+
+export interface DateRangePickerSeparatorProps extends Omit<
+  ComponentPropsWithoutRef<"span">,
+  "aria-hidden" | "children"
+> {
+  /**
+   * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+   */
+  ref?: ForwardedRef<HTMLSpanElement>;
+}
+
+/**
+ * {@linkcode DateRangePickerSeparator} is the dash between the start and end {@linkcode DateInput} of a
+ * {@linkcode DateRangePicker}. Screen readers skip it, as each date is already named.
+ */
+export function DateRangePickerSeparator({
+  className,
+  ...props
+}: DateRangePickerSeparatorProps) {
+  return (
+    <span {...props} aria-hidden className={twMerge("-mx-2", className)}>
+      –
+    </span>
+  );
+}
+DateRangePickerSeparator.displayName = "DateRangePickerSeparator";

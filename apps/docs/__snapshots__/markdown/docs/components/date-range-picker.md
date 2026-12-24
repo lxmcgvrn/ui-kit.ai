@@ -7,7 +7,7 @@
 
 ```tsx
 import { parseDate } from "@internationalized/date";
-import { DateInput, DateRangePicker, DateRangePickerButton, Description, FieldGroup, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
+import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSeparator, Description, FieldGroup, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
 
 <DateRangePicker
   defaultValue={{
@@ -18,9 +18,7 @@ import { DateInput, DateRangePicker, DateRangePickerButton, Description, FieldGr
   <Label>Release dates</Label>
   <FieldGroup>
     <DateInput slot="start" />
-    <span aria-hidden className="-mx-2">
-      –
-    </span>
+    <DateRangePickerSeparator />
     <DateInput slot="end" />
     <DateRangePickerButton />
   </FieldGroup>
@@ -43,7 +41,7 @@ To set a date, use [`@internationalized/date`](https://react-aria.adobe.com/inte
 
 ```tsx
 import { parseDate } from "@internationalized/date";
-import { DateInput, DateRangePicker, DateRangePickerButton, Description, FieldGroup, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
+import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSeparator, Description, FieldGroup, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
 
 <DateRangePicker
   defaultValue={{
@@ -55,9 +53,7 @@ import { DateInput, DateRangePicker, DateRangePickerButton, Description, FieldGr
   <Label>Release dates</Label>
   <FieldGroup>
     <DateInput slot="start" />
-    <span aria-hidden className="-mx-2">
-      –
-    </span>
+    <DateRangePickerSeparator />
     <DateInput slot="end" />
     <DateRangePickerButton />
   </FieldGroup>
@@ -76,7 +72,7 @@ Leave out the `Popover` where there's room for the calendar, such as in a `Dialo
 
 ```tsx
 import { parseDate } from "@internationalized/date";
-import { DateInput, DateRangePicker, FieldGroup, Label, RangeCalendar } from "@ui-kit.ai/components";
+import { DateInput, DateRangePicker, DateRangePickerSeparator, FieldGroup, Label, RangeCalendar } from "@ui-kit.ai/components";
 
 <DateRangePicker
   className="w-fit"
@@ -88,9 +84,7 @@ import { DateInput, DateRangePicker, FieldGroup, Label, RangeCalendar } from "@u
   <Label>Release dates</Label>
   <FieldGroup className="mb-4">
     <DateInput slot="start" />
-    <span aria-hidden className="-mx-2">
-      –
-    </span>
+    <DateRangePickerSeparator />
     <DateInput slot="end" />
   </FieldGroup>
   <RangeCalendar autoFocus={false} className="mx-auto" />
@@ -101,7 +95,7 @@ import { DateInput, DateRangePicker, FieldGroup, Label, RangeCalendar } from "@u
 
 ```tsx
 import { parseDate } from "@internationalized/date";
-import { DateInput, DateRangePicker, DateRangePickerButton, FieldError, FieldGroup, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
+import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSeparator, FieldError, FieldGroup, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
 
 <DateRangePicker
   defaultValue={{
@@ -113,9 +107,7 @@ import { DateInput, DateRangePicker, DateRangePickerButton, FieldError, FieldGro
   <Label>Release dates</Label>
   <FieldGroup>
     <DateInput slot="start" />
-    <span aria-hidden className="-mx-2">
-      –
-    </span>
+    <DateRangePickerSeparator />
     <DateInput slot="end" />
     <DateRangePickerButton />
   </FieldGroup>
@@ -132,7 +124,7 @@ import { DateInput, DateRangePicker, DateRangePickerButton, FieldError, FieldGro
 
 ```tsx
 import { parseDate } from "@internationalized/date";
-import { DateInput, DateRangePicker, DateRangePickerButton, Description, FieldGroup, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
+import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSeparator, Description, FieldGroup, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
 
 <DateRangePicker
   defaultValue={{
@@ -144,9 +136,7 @@ import { DateInput, DateRangePicker, DateRangePickerButton, Description, FieldGr
   <Label>Release dates</Label>
   <FieldGroup>
     <DateInput slot="start" />
-    <span aria-hidden className="-mx-2">
-      –
-    </span>
+    <DateRangePickerSeparator />
     <DateInput slot="end" />
     <DateRangePickerButton />
   </FieldGroup>
@@ -263,5 +253,13 @@ Also takes the standard props of its element.
 | `style` | `StyleOrFunction<ButtonRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 | `type` | `"button" \| "reset" \| "submit"` | The behavior of the button when used in an HTML form. Default: `"button"` |
 | `value` | `string` | The value associated with the button's name when it's submitted with the form data. |
+
+Also takes the standard props of its element.
+
+### DateRangePickerSeparator
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `ref` | `React.ForwardedRef<HTMLSpanElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 
 Also takes the standard props of its element.

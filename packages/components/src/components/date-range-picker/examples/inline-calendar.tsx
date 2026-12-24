@@ -4,6 +4,7 @@ import { parseDate } from "@internationalized/date";
 import {
   DateInput,
   DateRangePicker,
+  DateRangePickerSeparator,
   FieldGroup,
   Label,
   RangeCalendar,
@@ -21,9 +22,7 @@ export default function DateRangePickerInlineCalendar() {
       <Label>Release dates</Label>
       <FieldGroup className="mb-4">
         <DateInput slot="start" />
-        <span aria-hidden className="-mx-2">
-          –
-        </span>
+        <DateRangePickerSeparator />
         <DateInput slot="end" />
       </FieldGroup>
       <RangeCalendar autoFocus={false} className="mx-auto" />
