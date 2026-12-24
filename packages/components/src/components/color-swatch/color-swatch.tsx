@@ -36,5 +36,5 @@ export function ColorSwatch(props: ColorSwatchProps) {
 ColorSwatch.displayName = 'ColorSwatch'
 
 const colorSwatchStyles = tv({
-    base: ['inline-block', 'size-8', 'rounded-sm', 'border-default border', 'shadow-sm'],
+    base: ['inline-block', 'size-8', 'rounded-sm', 'border-lo-contrast border', 'shadow-sm'],
 })

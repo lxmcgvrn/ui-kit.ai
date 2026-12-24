@@ -6,7 +6,7 @@ export default function CardLinked() {
             className='w-full max-w-sm'
             data-example-layout
         >
-            <Card className='hover:border-field transition-colors'>
+            <Card className='hover:border-md-contrast transition-colors'>
                 <CardHeader>
                     <CardTitle>
                         {/* A link's name is all of the text in it, so link only the title. */}

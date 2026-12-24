@@ -5,9 +5,9 @@ export enum Color {
     BG_PRIMARY_HOVER = 'bg-primary-hover',
     BG_TINT_HI_CONTRAST = 'bg-tint-hi-contrast',
     BG_TINT_LO_CONTRAST = 'bg-tint-lo-contrast',
-    BORDER_DEFAULT = 'border-default',
-    BORDER_FIELD = 'border-field',
-    BORDER_FIELD_HOVER = 'border-field-hover',
+    BORDER_HI_CONTRAST = 'border-hi-contrast',
+    BORDER_LO_CONTRAST = 'border-lo-contrast',
+    BORDER_MD_CONTRAST = 'border-md-contrast',
     OUTLINE_FOCUS = 'outline-focus',
     TEXT_ACCENT = 'text-accent',
     TEXT_HI_CONTRAST = 'text-hi-contrast',
@@ -24,9 +24,9 @@ export enum Intent {
 }
 
 export enum TwBorderUtility {
-    DEFAULT = 'border-default',
-    FIELD = 'border-field',
-    FIELD_HOVER = 'border-field-hover',
+    HI_CONTRAST = 'border-hi-contrast',
+    LO_CONTRAST = 'border-lo-contrast',
+    MD_CONTRAST = 'border-md-contrast',
 }
 
 export interface ColorPaletteInput {

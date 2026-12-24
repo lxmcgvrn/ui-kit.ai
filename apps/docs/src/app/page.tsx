@@ -169,7 +169,7 @@ function HomepageCard({
         <section>
             <div
                 className={twMerge(
-                    'border-default',
+                    'border-lo-contrast',
                     'flex items-center justify-center ',
                     'rounded-xl size-16',
                     'mb-4',

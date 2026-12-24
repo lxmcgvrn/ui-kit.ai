@@ -40,7 +40,11 @@ export function ColorTableBorder() {
         >
             <ColorTableHeader />
             <TableBody>
-                {Object.values(Color).map((color) => RowRenderBorder(color as Color))}
+                {[
+                    Color.BORDER_LO_CONTRAST,
+                    Color.BORDER_MD_CONTRAST,
+                    Color.BORDER_HI_CONTRAST,
+                ].map((color) => RowRenderBorder(color))}
             </TableBody>
         </Table>
     )
@@ -91,7 +95,7 @@ function CellBorder({
             <TooltipTrigger>
                 <RACButton
                     className={twMerge(
-                        'border-default focus-ring mx-auto flex size-10 items-center justify-center rounded-sm border sm:size-13',
+                        'border-lo-contrast focus-ring mx-auto flex size-10 items-center justify-center rounded-sm border sm:size-13',
                         className
                     )}
                 >
@@ -214,9 +218,9 @@ function RowBg(color: Color) {
                     color={color}
                 />
             )
-        case Color.BORDER_DEFAULT:
-        case Color.BORDER_FIELD:
-        case Color.BORDER_FIELD_HOVER:
+        case Color.BORDER_HI_CONTRAST:
+        case Color.BORDER_LO_CONTRAST:
+        case Color.BORDER_MD_CONTRAST:
         case Color.OUTLINE_FOCUS:
         case Color.TEXT_ACCENT:
         case Color.TEXT_HI_CONTRAST:
@@ -283,24 +287,24 @@ function RowRenderBorder(color: Color) {
         case Color.TEXT_LO_CONTRAST:
         case Color.TEXT_PLACEHOLDER:
             return null
-        case Color.BORDER_DEFAULT:
+        case Color.BORDER_HI_CONTRAST:
             return (
                 <RowBorder
-                    className='text-(--theme-default-border-default)'
+                    className='border-hi-contrast text-(--theme-default-border-hi-contrast)'
                     color={color}
                 />
             )
-        case Color.BORDER_FIELD:
+        case Color.BORDER_LO_CONTRAST:
             return (
                 <RowBorder
-                    className='text-(--theme-default-border-field)'
+                    className='border-lo-contrast text-(--theme-default-border-lo-contrast)'
                     color={color}
                 />
             )
-        case Color.BORDER_FIELD_HOVER:
+        case Color.BORDER_MD_CONTRAST:
             return (
                 <RowBorder
-                    className='text-(--theme-default-border-field-hover)'
+                    className='border-md-contrast text-(--theme-default-border-md-contrast)'
                     color={color}
                 />
             )
@@ -318,9 +322,9 @@ function RowRenderOutline(color: Color) {
         case Color.BG_PRIMARY_HOVER:
         case Color.BG_TINT_HI_CONTRAST:
         case Color.BG_TINT_LO_CONTRAST:
-        case Color.BORDER_DEFAULT:
-        case Color.BORDER_FIELD:
-        case Color.BORDER_FIELD_HOVER:
+        case Color.BORDER_HI_CONTRAST:
+        case Color.BORDER_LO_CONTRAST:
+        case Color.BORDER_MD_CONTRAST:
         case Color.TEXT_ACCENT:
         case Color.TEXT_HI_CONTRAST:
         case Color.TEXT_LO_CONTRAST:
@@ -346,36 +350,36 @@ function RowRenderText(color: Color) {
         case Color.BG_PRIMARY_HOVER:
         case Color.BG_TINT_HI_CONTRAST:
         case Color.BG_TINT_LO_CONTRAST:
-        case Color.BORDER_DEFAULT:
-        case Color.BORDER_FIELD:
-        case Color.BORDER_FIELD_HOVER:
+        case Color.BORDER_HI_CONTRAST:
+        case Color.BORDER_LO_CONTRAST:
+        case Color.BORDER_MD_CONTRAST:
         case Color.OUTLINE_FOCUS:
             return null
         case Color.TEXT_ACCENT:
             return (
                 <RowColor
-                    className='border-default bg-primary text-accent border'
+                    className='border-lo-contrast bg-primary text-accent border'
                     color={color}
                 />
             )
         case Color.TEXT_HI_CONTRAST:
             return (
                 <RowColor
-                    className='border-default text-hi-contrast border'
+                    className='border-lo-contrast text-hi-contrast border'
                     color={color}
                 />
             )
         case Color.TEXT_LO_CONTRAST:
             return (
                 <RowColor
-                    className='border-default text-lo-contrast border'
+                    className='border-lo-contrast text-lo-contrast border'
                     color={color}
                 />
             )
         case Color.TEXT_PLACEHOLDER:
             return (
                 <RowColor
-                    className='border-default text-placeholder border'
+                    className='border-lo-contrast text-placeholder border'
                     color={color}
                 />
             )

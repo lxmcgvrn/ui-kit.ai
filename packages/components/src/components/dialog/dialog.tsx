@@ -66,7 +66,7 @@ const dialogStyles = tv({
         // border
         'rounded-none md:rounded-lg',
         'max-md:border-0',
-        'border-default border',
+        'border-lo-contrast border',
         '[[data-placement]>&]:p-4',
     ],
     variants: {

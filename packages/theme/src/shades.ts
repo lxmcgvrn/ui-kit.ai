@@ -299,7 +299,37 @@ export const SHADES: Shades = {
             }),
         },
     },
-    [Color.BORDER_DEFAULT]: {
+    [Color.BORDER_HI_CONTRAST]: {
+        dark: {
+            muted: (hsl) => ({
+                ...hsl,
+                alpha: 0.19,
+                l: 0.92,
+                s: 0.91,
+            }),
+            vibrant: (hsl) => ({
+                ...hsl,
+                alpha: 0.49,
+                l: 0.65,
+                s: 0.98,
+            }),
+        },
+        light: {
+            muted: (hsl) => ({
+                ...hsl,
+                alpha: 0.15,
+                l: 0.09,
+                s: 1,
+            }),
+            vibrant: (hsl) => ({
+                ...hsl,
+                alpha: 0.24,
+                l: 0.5,
+                s: 1,
+            }),
+        },
+    },
+    [Color.BORDER_LO_CONTRAST]: {
         dark: {
             muted: (hsl) => ({
                 ...hsl,
@@ -329,7 +359,7 @@ export const SHADES: Shades = {
             }),
         },
     },
-    [Color.BORDER_FIELD]: {
+    [Color.BORDER_MD_CONTRAST]: {
         dark: {
             muted: (hsl) => ({
                 ...hsl,
@@ -354,36 +384,6 @@ export const SHADES: Shades = {
             vibrant: (hsl) => ({
                 ...hsl,
                 alpha: 0.18,
-                l: 0.5,
-                s: 1,
-            }),
-        },
-    },
-    [Color.BORDER_FIELD_HOVER]: {
-        dark: {
-            muted: (hsl) => ({
-                ...hsl,
-                alpha: 0.19,
-                l: 0.92,
-                s: 0.91,
-            }),
-            vibrant: (hsl) => ({
-                ...hsl,
-                alpha: 0.49,
-                l: 0.65,
-                s: 0.98,
-            }),
-        },
-        light: {
-            muted: (hsl) => ({
-                ...hsl,
-                alpha: 0.15,
-                l: 0.09,
-                s: 1,
-            }),
-            vibrant: (hsl) => ({
-                ...hsl,
-                alpha: 0.24,
                 l: 0.5,
                 s: 1,
             }),

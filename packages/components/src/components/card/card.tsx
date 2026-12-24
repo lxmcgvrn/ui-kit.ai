@@ -18,7 +18,7 @@ export function Card(props: CardProps) {
         <section
             {...props}
             className={twMerge(
-                'border-default bg-base-raised relative overflow-hidden rounded-lg border shadow-xs',
+                'border-lo-contrast bg-base-raised relative overflow-hidden rounded-lg border shadow-xs',
                 props.className
             )}
         />
@@ -59,7 +59,7 @@ const cardHeaderStyles = tv({
     },
     variants: {
         variant: {
-            bordered: 'border-default min-h-12 border-b py-2',
+            bordered: 'border-lo-contrast min-h-12 border-b py-2',
             default: 'my-4',
         },
     },

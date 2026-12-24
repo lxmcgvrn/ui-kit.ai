@@ -21,7 +21,7 @@ export function HomepageHero({ className }: { className?: string }) {
             className={twMerge(
                 'relative w-[360px] h-[180px]', // dots overlay
                 'after:absolute after:inset-[-75%] after:-z-10',
-                'after:bg-[radial-gradient(var(--theme-info-border-field-hover)_1px,transparent_1px)]',
+                'after:bg-[radial-gradient(var(--theme-info-border-hi-contrast)_1px,transparent_1px)]',
                 'after:bg-size-[16px_16px]',
                 'after:mask-[radial-gradient(ellipse_50%_50%_at_50%_50%,#000_30%,transparent_150%)]',
                 className
