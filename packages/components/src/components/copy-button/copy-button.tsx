@@ -32,7 +32,6 @@ export interface CopyButtonProps extends Omit<
  */
 export function CopyButton({ children, value, ...props }: CopyButtonProps) {
   const [hasCopied, setHasCopied] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
   const timeout = useRef<number>(undefined);
   // With no children, it's its own copy icon, named for what it does.
   const isIcon = children === undefined;
@@ -58,7 +57,7 @@ export function CopyButton({ children, value, ...props }: CopyButtonProps) {
 
   return (
     <>
-      <TooltipTrigger isOpen={isOpen || hasCopied} onOpenChange={setIsOpen}>
+      <TooltipTrigger shouldCloseOnPress={false}>
         <Button
           aria-label={isIcon ? "Copy" : undefined}
           variant="tertiary"
