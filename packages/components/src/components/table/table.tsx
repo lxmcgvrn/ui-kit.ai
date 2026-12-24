@@ -29,6 +29,7 @@ import {
 } from 'react-aria-components'
 import { tv, twMerge } from 'tailwind-variants'
 
+import { mergeClassName } from '../../lib/merge-class-name'
 import { CheckboxButton, CheckboxField } from '../checkbox-field/checkbox-field'
 import { Skeleton } from '../skeleton/skeleton'
 
@@ -56,12 +57,10 @@ export function Table({ className, isCompact, ...props }: TableProps) {
     return (
         <RACTable
             {...props}
-            className={(renderProps) =>
-                twMerge(
-                    'group/table w-full border-separate border-spacing-0 focus:outline-0',
-                    typeof className === 'function' ? className(renderProps) : className
-                )
-            }
+            className={mergeClassName(
+                'group/table w-full border-separate border-spacing-0 focus:outline-0',
+                className
+            )}
             data-compact={isCompact === true || undefined}
         />
     )
@@ -94,12 +93,7 @@ export function Cell({ alignment, children, className, showSkeleton, ...props }:
     return (
         <RACCell
             {...props}
-            className={(renderProps) =>
-                twMerge(
-                    cellStyles({ alignment }),
-                    typeof className === 'function' ? className(renderProps) : className
-                )
-            }
+            className={mergeClassName(cellStyles({ alignment }), className)}
         >
             {showSkeleton === true ? (
                 <Skeleton
@@ -321,12 +315,7 @@ export function Row<TColumn extends object>({
         <RACRow
             id={id}
             {...props}
-            className={(renderProps) =>
-                twMerge(
-                    rowStyles(),
-                    typeof className === 'function' ? className(renderProps) : className
-                )
-            }
+            className={mergeClassName(rowStyles(), className)}
         >
             {allowsDragging && (
                 <Cell

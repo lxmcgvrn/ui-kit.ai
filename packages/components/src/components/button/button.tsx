@@ -7,10 +7,11 @@ import type {
 } from 'react-aria-components'
 
 import { Button as RACButton, Link as RACLink } from 'react-aria-components'
-import { tv, twMerge } from 'tailwind-variants'
+import { tv } from 'tailwind-variants'
 
 import type { Intent } from '../../types/intent'
 
+import { mergeClassName } from '../../lib/merge-class-name'
 import { renderSlot, type SlotNode } from '../../types/slotted-node'
 import { Loader } from '../loader/loader'
 
@@ -43,19 +44,16 @@ export function Button({
     return (
         <RACButton
             {...props}
-            className={(renderProps) =>
-                twMerge(
+            className={mergeClassName(
+                [
                     buttonStyle({
-                        ...renderProps,
                         isIcon,
                         variant,
                     }),
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className,
-                    intent
-                )
-            }
+                    intent,
+                ],
+                props.className
+            )}
             isPending={isPending}
             ref={ref}
         >
@@ -124,19 +122,16 @@ export const LinkButton = ({
     return (
         <RACLink
             {...props}
-            className={(renderProps) =>
-                twMerge(
+            className={mergeClassName(
+                [
                     buttonStyle({
-                        ...renderProps,
                         isIcon,
                         variant,
                     }),
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className,
-                    intent
-                )
-            }
+                    intent,
+                ],
+                props.className
+            )}
             ref={ref}
         >
             {(renderProps) => (

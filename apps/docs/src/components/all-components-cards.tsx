@@ -1,5 +1,6 @@
 import { CardTitle, Link, Markdown } from '@ui-kit.ai/components'
 import Image, { type StaticImageData } from 'next/image'
+import { tv } from 'tailwind-variants'
 
 import { getComponentPages, type Page } from '../lib/pages'
 
@@ -15,7 +16,7 @@ export function AllComponentsCards() {
                     className='group relative'
                     key={page.slug}
                 >
-                    <div className='overflow-hidden rounded-lg border border-lo-contrast group-hover:border-md-contrast transition-colors'>
+                    <div className={frameStyles()}>
                         <Screenshot page={page} />
                     </div>
                     <CardTitle className='mt-4 mb-2'>
@@ -37,6 +38,14 @@ export function AllComponentsCards() {
     )
 }
 
+const frameStyles = tv({
+    base: [
+        'overflow-hidden rounded-lg',
+        'border-lo-contrast group-hover:border-md-contrast border',
+        'transition-colors',
+    ],
+})
+
 async function getImages(slug: string) {
     try {
         const [dark, light] = (await Promise.all([
@@ -54,19 +63,19 @@ async function getImages(slug: string) {
 async function Screenshot({ page }: { page: Page }) {
     const images = await getImages(page.slug)
     if (!images) {
-        return <div className='aspect-video bg-base-raised' />
+        return <div className='bg-base-raised aspect-video' />
     }
 
     return (
         <>
             <Image
                 alt=''
-                className='not-dark:hidden ease-out'
+                className='ease-out not-dark:hidden'
                 src={images.dark}
             />
             <Image
                 alt=''
-                className='dark:hidden ease-in-out'
+                className='ease-in-out dark:hidden'
                 src={images.light}
             />
         </>

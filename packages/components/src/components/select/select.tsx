@@ -19,6 +19,7 @@ import { tv, twMerge } from 'tailwind-variants'
 
 import type { OptionsSchema } from '../../types/options'
 
+import { mergeClassName } from '../../lib/merge-class-name'
 import { collectionPopoverStyles } from '../../styles/collection'
 import { fieldVariants } from '../../styles/field-variants'
 import { renderSlot, type SlotNode } from '../../types/slotted-node'
@@ -62,14 +63,7 @@ export function Select<T extends OptionsSchema<'listbox'> = OptionsSchema<'listb
     return (
         <RACSelect
             {...props}
-            className={(renderProps) =>
-                twMerge(
-                    'group invalid:error relative w-full',
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className
-                )
-            }
+            className={mergeClassName('group invalid:error relative w-full', props.className)}
             ref={ref}
         >
             {(renderProps) => {
@@ -136,16 +130,12 @@ export function SelectButton({
     return (
         <RACButton
             {...props}
-            className={(renderProps) =>
-                twMerge(
-                    selectButtonStyles({
-                        isBorderless,
-                    }),
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className
-                )
-            }
+            className={mergeClassName(
+                selectButtonStyles({
+                    isBorderless,
+                }),
+                props.className
+            )}
         >
             {renderSlot(selectedItemIcon ?? slotLeft, {
                 className: 'text-placeholder svg-lh',

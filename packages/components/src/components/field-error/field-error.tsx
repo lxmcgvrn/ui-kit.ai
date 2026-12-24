@@ -4,7 +4,8 @@ import type { FieldErrorProps as RACFieldErrorProps } from 'react-aria-component
 
 import { type ForwardedRef } from 'react'
 import { FieldError as RACFieldError } from 'react-aria-components'
-import { twMerge } from 'tailwind-variants'
+
+import { mergeClassName } from '../../lib/merge-class-name'
 
 export interface FieldErrorProps extends RACFieldErrorProps {
     /**
@@ -20,15 +21,10 @@ export function FieldError({ ref, ...props }: FieldErrorProps) {
     return (
         <RACFieldError
             {...props}
-            className={(renderProps) =>
-                twMerge(
-                    'error text-lo-contrast block text-sm font-medium',
-                    'mt-1',
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className
-                )
-            }
+            className={mergeClassName(
+                ['error text-lo-contrast block text-sm font-medium', 'mt-1'],
+                props.className
+            )}
             ref={ref}
         />
     )

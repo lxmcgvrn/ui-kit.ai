@@ -10,8 +10,8 @@ import {
     TextField as RACTextField,
     useSlottedContext,
 } from 'react-aria-components'
-import { twMerge } from 'tailwind-variants'
 
+import { mergeClassName } from '../../lib/merge-class-name'
 import { FieldButton } from '../field-button/field-button'
 import { Input } from '../input/input'
 import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
@@ -86,14 +86,7 @@ export function TextField({ children = <Input />, ref, ...props }: TextFieldProp
         <RACButtonContext.Provider value={buttonContext}>
             <RACTextField
                 {...props}
-                className={(renderProps) =>
-                    twMerge(
-                        'group invalid:error relative w-full',
-                        typeof props.className === 'function'
-                            ? props.className(renderProps)
-                            : props.className
-                    )
-                }
+                className={mergeClassName('group invalid:error relative w-full', props.className)}
                 onChange={setValue}
                 ref={ref}
                 type={type}
@@ -123,14 +116,7 @@ export function TextFieldClearButton(props: TextFieldClearButtonProps) {
             <FieldButton
                 aria-label='Clear'
                 {...props}
-                className={(renderProps) =>
-                    twMerge(
-                        'transition-opacity',
-                        typeof props.className === 'function'
-                            ? props.className(renderProps)
-                            : props.className
-                    )
-                }
+                className={mergeClassName('transition-opacity', props.className)}
                 slot='clear'
             >
                 <IconX aria-hidden />

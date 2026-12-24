@@ -4,8 +4,8 @@ import type { ForwardedRef } from 'react'
 import type { ColorFieldProps as RACColorFieldProps } from 'react-aria-components'
 
 import { ColorField as RACColorField } from 'react-aria-components'
-import { twMerge } from 'tailwind-variants'
 
+import { mergeClassName } from '../../lib/merge-class-name'
 import { Input } from '../input/input'
 
 export interface ColorFieldProps extends RACColorFieldProps {
@@ -24,14 +24,7 @@ export function ColorField({ children = <Input />, ref, ...props }: ColorFieldPr
     return (
         <RACColorField
             {...props}
-            className={(renderProps) =>
-                twMerge(
-                    'group relative w-full grow',
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className
-                )
-            }
+            className={mergeClassName('group relative w-full grow', props.className)}
             ref={ref}
         >
             {(renderProps) => (typeof children === 'function' ? children(renderProps) : children)}

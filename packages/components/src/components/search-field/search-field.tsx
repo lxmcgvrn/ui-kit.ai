@@ -5,8 +5,8 @@ import type { SearchFieldProps as RACSearchFieldProps } from 'react-aria-compone
 
 import { IconX } from '@tabler/icons-react'
 import { SearchField as RACSearchField } from 'react-aria-components'
-import { twMerge } from 'tailwind-variants'
 
+import { mergeClassName } from '../../lib/merge-class-name'
 import { FieldButton } from '../field-button/field-button'
 import { Input } from '../input/input'
 import { Tooltip, TooltipTrigger } from '../tooltip/tooltip'
@@ -31,14 +31,7 @@ export function SearchField({ children = <Input />, ref, ...props }: SearchField
     return (
         <RACSearchField
             {...props}
-            className={(renderProps) =>
-                twMerge(
-                    'group relative w-full',
-                    typeof props.className === 'function'
-                        ? props.className(renderProps)
-                        : props.className
-                )
-            }
+            className={mergeClassName('group relative w-full', props.className)}
             ref={ref}
         >
             {children}
@@ -61,14 +54,7 @@ export function SearchFieldClearButton(props: SearchFieldClearButtonProps) {
         <TooltipTrigger delay={0}>
             <FieldButton
                 {...props}
-                className={(renderProps) =>
-                    twMerge(
-                        'group-empty:invisible',
-                        typeof props.className === 'function'
-                            ? props.className(renderProps)
-                            : props.className
-                    )
-                }
+                className={mergeClassName('group-empty:invisible', props.className)}
                 slot='clear'
             >
                 <IconX aria-hidden />

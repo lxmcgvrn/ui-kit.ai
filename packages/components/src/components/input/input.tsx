@@ -8,6 +8,7 @@ import { tv, twMerge } from 'tailwind-variants'
 
 import type { TextField } from '../text-field/text-field'
 
+import { mergeClassName } from '../../lib/merge-class-name'
 import { fieldVariants } from '../../styles/field-variants'
 
 export interface InputProps extends RACInputProps {
@@ -48,18 +49,13 @@ export const Input = ({ icon, isBorderless, ref, ...props }: InputProps) => {
             ) : null}
             <RACInput
                 {...props}
-                className={(renderProps) =>
-                    twMerge(
-                        inputStyles({
-                            ...renderProps,
-                            hasIcon: Boolean(icon),
-                            isBorderless,
-                        }),
-                        typeof props.className === 'function'
-                            ? props.className(renderProps)
-                            : props.className
-                    )
-                }
+                className={mergeClassName(
+                    inputStyles({
+                        hasIcon: Boolean(icon),
+                        isBorderless,
+                    }),
+                    props.className
+                )}
                 ref={ref}
             />
         </div>
