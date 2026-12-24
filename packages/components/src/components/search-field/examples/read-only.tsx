@@ -1,25 +1,20 @@
-import { IconSearch } from '@tabler/icons-react'
-import { FieldGroup, Input, SearchField, SearchFieldClearButton } from '@ui-kit.ai/components'
+import { IconSearch } from "@tabler/icons-react";
+import {
+  FieldGroup,
+  Input,
+  SearchField,
+  SearchFieldClearButton,
+} from "@ui-kit.ai/components";
 
 export default function SearchFieldReadOnly() {
-    return (
-        <div
-            className='w-full max-w-sm'
-            data-example-layout
-        >
-            <SearchField
-                aria-label='Search'
-                defaultValue='button'
-                isReadOnly
-            >
-                <FieldGroup>
-                    <Input
-                        icon={<IconSearch />}
-                        placeholder='Search...'
-                    />
-                    <SearchFieldClearButton />
-                </FieldGroup>
-            </SearchField>
-        </div>
-    )
+  return (
+    <div className="w-full max-w-sm" data-example-layout>
+      <SearchField aria-label="Search" defaultValue="button" isReadOnly>
+        <FieldGroup>
+          <Input icon={<IconSearch />} placeholder="Search..." />
+          <SearchFieldClearButton />
+        </FieldGroup>
+      </SearchField>
+    </div>
+  );
 }

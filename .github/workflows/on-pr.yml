@@ -5,30 +5,30 @@ on: pull_request
 permissions: {}
 
 concurrency:
-    group: on-pr-${{ github.ref }}
-    cancel-in-progress: true
+  group: on-pr-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-    static-checks:
-        name: Static checks
-        uses: ./.github/workflows/_static-checks.yml
-        permissions:
-            contents: read
+  static-checks:
+    name: Static checks
+    uses: ./.github/workflows/_static-checks.yml
+    permissions:
+      contents: read
 
-    test:
-        name: Test
-        uses: ./.github/workflows/_test.yml
-        permissions:
-            contents: read
+  test:
+    name: Test
+    uses: ./.github/workflows/_test.yml
+    permissions:
+      contents: read
 
-    build:
-        name: Build
-        uses: ./.github/workflows/_build.yml
-        permissions:
-            contents: read
+  build:
+    name: Build
+    uses: ./.github/workflows/_build.yml
+    permissions:
+      contents: read
 
-    visual-regression:
-        name: Visual regression
-        uses: ./.github/workflows/_visual-regression.yml
-        permissions:
-            contents: read
+  visual-regression:
+    name: Visual regression
+    uses: ./.github/workflows/_visual-regression.yml
+    permissions:
+      contents: read

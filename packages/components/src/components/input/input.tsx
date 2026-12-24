@@ -1,29 +1,29 @@
-'use client'
+"use client";
 
-import type { ForwardedRef, ReactNode } from 'react'
-import type { InputProps as RACInputProps } from 'react-aria-components'
+import type { ForwardedRef, ReactNode } from "react";
+import type { InputProps as RACInputProps } from "react-aria-components";
 
-import { Input as RACInput } from 'react-aria-components'
-import { tv, twMerge } from 'tailwind-variants'
+import { Input as RACInput } from "react-aria-components";
+import { tv, twMerge } from "tailwind-variants";
 
-import type { TextField } from '../text-field/text-field'
+import type { TextField } from "../text-field/text-field";
 
-import { mergeClassName } from '../../lib/merge-class-name'
-import { fieldVariants } from '../../styles/field-variants'
+import { mergeClassName } from "../../lib/merge-class-name";
+import { fieldVariants } from "../../styles/field-variants";
 
 export interface InputProps extends RACInputProps {
-    /**
-     * An icon shown at the start of the input.
-     */
-    icon?: ReactNode
-    /**
-     * Whether to hide the field's border, such as when it sits inside another bordered element.
-     */
-    isBorderless?: boolean
-    /**
-     * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
-     */
-    ref?: ForwardedRef<HTMLInputElement>
+  /**
+   * An icon shown at the start of the input.
+   */
+  icon?: ReactNode;
+  /**
+   * Whether to hide the field's border, such as when it sits inside another bordered element.
+   */
+  isBorderless?: boolean;
+  /**
+   * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+   */
+  ref?: ForwardedRef<HTMLInputElement>;
 }
 
 /**
@@ -31,45 +31,45 @@ export interface InputProps extends RACInputProps {
  * of it.
  */
 export const Input = ({ icon, isBorderless, ref, ...props }: InputProps) => {
-    return (
-        <div className='relative inline-flex w-full items-center'>
-            {icon != null ? (
-                <div
-                    className={twMerge(
-                        'w-8',
-                        'text-placeholder text-sm',
-                        'absolute inset-y-0 left-0',
-                        'flex items-center justify-center',
-                        'pointer-events-none',
-                        'svg-lh'
-                    )}
-                >
-                    {icon}
-                </div>
-            ) : null}
-            <RACInput
-                {...props}
-                className={mergeClassName(
-                    inputStyles({
-                        hasIcon: Boolean(icon),
-                        isBorderless,
-                    }),
-                    props.className
-                )}
-                ref={ref}
-            />
+  return (
+    <div className="relative inline-flex w-full items-center">
+      {icon != null ? (
+        <div
+          className={twMerge(
+            "w-8",
+            "text-placeholder text-sm",
+            "absolute inset-y-0 left-0",
+            "flex items-center justify-center",
+            "pointer-events-none",
+            "svg-lh",
+          )}
+        >
+          {icon}
         </div>
-    )
-}
-Input.displayName = 'Input'
+      ) : null}
+      <RACInput
+        {...props}
+        className={mergeClassName(
+          inputStyles({
+            hasIcon: Boolean(icon),
+            isBorderless,
+          }),
+          props.className,
+        )}
+        ref={ref}
+      />
+    </div>
+  );
+};
+Input.displayName = "Input";
 
 const inputStyles = tv({
-    base: ['px-3 py-1.25', 'w-full', 'text-start'],
-    extend: fieldVariants,
-    variants: {
-        hasIcon: {
-            false: '',
-            true: 'pl-8',
-        },
+  base: ["px-3 py-1.25", "w-full", "text-start"],
+  extend: fieldVariants,
+  variants: {
+    hasIcon: {
+      false: "",
+      true: "pl-8",
     },
-})
+  },
+});

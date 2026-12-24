@@ -1,18 +1,18 @@
-import FieldGroupComboBoxMenu from '@ui-kit.ai/components/field-group/examples/combo-box-menu'
-import FieldGroupDefault from '@ui-kit.ai/components/field-group/examples/default'
-import FieldGroupSearchFieldLoader from '@ui-kit.ai/components/field-group/examples/search-field-loader'
-import FieldGroupSelectSearchField from '@ui-kit.ai/components/field-group/examples/select-search-field'
-import FieldGroupSelectTextFieldButton from '@ui-kit.ai/components/field-group/examples/select-text-field-button'
-import FieldGroupTextFieldKbd from '@ui-kit.ai/components/field-group/examples/text-field-kbd'
+import FieldGroupComboBoxMenu from "@ui-kit.ai/components/field-group/examples/combo-box-menu";
+import FieldGroupDefault from "@ui-kit.ai/components/field-group/examples/default";
+import FieldGroupSearchFieldLoader from "@ui-kit.ai/components/field-group/examples/search-field-loader";
+import FieldGroupSelectSearchField from "@ui-kit.ai/components/field-group/examples/select-search-field";
+import FieldGroupSelectTextFieldButton from "@ui-kit.ai/components/field-group/examples/select-text-field-button";
+import FieldGroupTextFieldKbd from "@ui-kit.ai/components/field-group/examples/text-field-kbd";
 
-import { getComponentMetadata } from '../../../../lib/pages'
+import { getComponentMetadata } from "../../../../lib/pages";
 
-export const generateMetadata = () => getComponentMetadata('field-group')
+export const generateMetadata = () => getComponentMetadata("field-group");
 
-<ComponentHeader name='field-group' />
+<ComponentHeader name="field-group" />
 
-<ComponentPreview name='field-group/default'>
-    <FieldGroupDefault />
+<ComponentPreview name="field-group/default">
+  <FieldGroupDefault />
 </ComponentPreview>
 
 ## Usage guidelines
@@ -27,53 +27,63 @@ Either way, a `FieldGroup` is a single row, one line tall.
 ### Dos and don'ts
 
 <Guidelines>
-    <Do>Give each joined field its own `aria-label`, unless it already has a visible `Label`.</Do>
-    <Do>Put every item of a row in its own `FieldGroupSegment`, buttons included.</Do>
-    <Dont>
-        Wrap one field in a `FieldGroup`: its ring would surround the input, not its buttons.
-    </Dont>
-    <Dont>Leave an item of a row outside a segment: it would have no focus ring.</Dont>
-    <Dont>Put a `TextArea` in a `FieldGroup`, or stack its items in a column.</Dont>
+  <Do>
+    Give each joined field its own `aria-label`, unless it already has a visible
+    `Label`.
+  </Do>
+  <Do>
+    Put every item of a row in its own `FieldGroupSegment`, buttons included.
+  </Do>
+  <Dont>
+    Wrap one field in a `FieldGroup`: its ring would surround the input, not its
+    buttons.
+  </Dont>
+  <Dont>
+    Leave an item of a row outside a segment: it would have no focus ring.
+  </Dont>
+  <Dont>
+    Put a `TextArea` in a `FieldGroup`, or stack its items in a column.
+  </Dont>
 </Guidelines>
 
 ## Examples
 
 ### Select + SearchField
 
-<ComponentPreview name='field-group/select-search-field'>
-    <FieldGroupSelectSearchField />
+<ComponentPreview name="field-group/select-search-field">
+  <FieldGroupSelectSearchField />
 </ComponentPreview>
 
 ### ComboBox + Menu
 
-<ComponentPreview name='field-group/combo-box-menu'>
-    <FieldGroupComboBoxMenu />
+<ComponentPreview name="field-group/combo-box-menu">
+  <FieldGroupComboBoxMenu />
 </ComponentPreview>
 
 ### SearchField + Kbd
 
-<ComponentPreview name='field-group/text-field-kbd'>
-    <FieldGroupTextFieldKbd />
+<ComponentPreview name="field-group/text-field-kbd">
+  <FieldGroupTextFieldKbd />
 </ComponentPreview>
 
 ### Select + TextField + Button
 
-<ComponentPreview name='field-group/select-text-field-button'>
-    <FieldGroupSelectTextFieldButton />
+<ComponentPreview name="field-group/select-text-field-button">
+  <FieldGroupSelectTextFieldButton />
 </ComponentPreview>
 
 ### SearchField + Loader
 
-<ComponentPreview name='field-group/search-field-loader'>
-    <FieldGroupSearchFieldLoader />
+<ComponentPreview name="field-group/search-field-loader">
+  <FieldGroupSearchFieldLoader />
 </ComponentPreview>
 
 ## Props
 
 ### FieldGroup
 
-<Props component='FieldGroup' />
+<Props component="FieldGroup" />
 
 ### FieldGroupSegment
 
-<Props component='FieldGroupSegment' />
+<Props component="FieldGroupSegment" />

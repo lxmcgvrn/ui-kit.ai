@@ -1,5 +1,5 @@
-import { CopyButton } from '@ui-kit.ai/components'
+import { CopyButton } from "@ui-kit.ai/components";
 
 export default function CopyButtonDefault() {
-    return <CopyButton value='npm i @ui-kit.ai/components' />
+  return <CopyButton value="npm i @ui-kit.ai/components" />;
 }

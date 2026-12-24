@@ -1,17 +1,17 @@
-const githubUrl = process.env.REPOSITORY_URL
+const githubUrl = process.env.REPOSITORY_URL;
 
 export const hrefs = {
-    component: (slug: string) => `/docs/components/${slug}`,
-    docs: {
-        components: `/docs/components/alert`,
-        getting_started: {
-            installation: `/docs/getting-started/installation`,
-            introduction: `/docs/getting-started/introduction`,
-            theme: `/docs/getting-started/theme`,
-        },
+  component: (slug: string) => `/docs/components/${slug}`,
+  docs: {
+    components: `/docs/components/alert`,
+    getting_started: {
+      installation: `/docs/getting-started/installation`,
+      introduction: `/docs/getting-started/introduction`,
+      theme: `/docs/getting-started/theme`,
     },
-    githubComponentUrl: (file: string) =>
-        `${githubUrl}/blob/main/packages/components/src/components/${file}`,
-    githubUrl,
-    theme: '/theme',
-}
+  },
+  githubComponentUrl: (file: string) =>
+    `${githubUrl}/blob/main/packages/components/src/components/${file}`,
+  githubUrl,
+  theme: "/theme",
+};

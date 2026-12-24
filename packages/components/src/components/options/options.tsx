@@ -1,147 +1,154 @@
-import type { ListBoxItemProps as RACListBoxItemProps } from 'react-aria-components'
+import type { ListBoxItemProps as RACListBoxItemProps } from "react-aria-components";
 
-import { IconCheck } from '@tabler/icons-react'
+import { IconCheck } from "@tabler/icons-react";
 import {
-    Collection as RACCollection,
-    Header as RACHeader,
-    ListBoxItem as RACListBoxItem,
-    ListBoxSection as RACListBoxSection,
-    MenuItem as RACMenuItem,
-    MenuSection as RACMenuSection,
-    Text as RACText,
-} from 'react-aria-components'
-import { twMerge } from 'tailwind-variants'
+  Collection as RACCollection,
+  Header as RACHeader,
+  ListBoxItem as RACListBoxItem,
+  ListBoxSection as RACListBoxSection,
+  MenuItem as RACMenuItem,
+  MenuSection as RACMenuSection,
+  Text as RACText,
+} from "react-aria-components";
+import { twMerge } from "tailwind-variants";
 
 import type {
-    OptionsItemSchema,
-    OptionsSchema,
-    OptionsSectionSchema,
-    OptionType,
-} from '../../types/options'
-import type { ListBox } from '../list-box/list-box'
-import type { Menu } from '../menu/menu'
+  OptionsItemSchema,
+  OptionsSchema,
+  OptionsSectionSchema,
+  OptionType,
+} from "../../types/options";
+import type { ListBox } from "../list-box/list-box";
+import type { Menu } from "../menu/menu";
 
-import { mergeClassName } from '../../lib/merge-class-name'
+import { mergeClassName } from "../../lib/merge-class-name";
 import {
-    collectionHeaderStyles,
-    collectionItemStyles,
-    collectionItemTextStyles,
-    collectionSubgridStyles,
-} from '../../styles/collection'
+  collectionHeaderStyles,
+  collectionItemStyles,
+  collectionItemTextStyles,
+  collectionSubgridStyles,
+} from "../../styles/collection";
 
 /**
  * Renders an option, or a section of options, in a {@linkcode ListBox} or {@linkcode Menu}.
  */
 export function OptionRenderer<
-    TType extends OptionType,
-    TItemId extends string = string,
-    TValue extends object = object,
+  TType extends OptionType,
+  TItemId extends string = string,
+  TValue extends object = object,
 >(
-    props: OptionsSchema<TType, TItemId, TValue> & {
-        showCheckmarkOnSelected?: boolean
-        type: TType
-    }
+  props: OptionsSchema<TType, TItemId, TValue> & {
+    showCheckmarkOnSelected?: boolean;
+    type: TType;
+  },
 ) {
-    if (isItem(props)) {
-        return <OptionsItem {...props} />
-    } else if (isSection(props)) {
-        return <OptionsSection<TType> {...props} />
-    }
+  if (isItem(props)) {
+    return <OptionsItem {...props} />;
+  } else if (isSection(props)) {
+    return <OptionsSection<TType> {...props} />;
+  }
 
-    return null
+  return null;
 }
-OptionRenderer.displayName = 'OptionRenderer'
+OptionRenderer.displayName = "OptionRenderer";
 
 function isItem<TType extends OptionType>(
-    props: OptionsSchema<TType>
+  props: OptionsSchema<TType>,
 ): props is OptionsItemSchema<TType> {
-    return !('items' in props)
+  return !("items" in props);
 }
 
 function OptionsItem<TType extends OptionType>({
-    intent,
-    showCheckmarkOnSelected,
-    type,
-    ...props
+  intent,
+  showCheckmarkOnSelected,
+  type,
+  ...props
 }: OptionsItemSchema<TType> & {
-    showCheckmarkOnSelected?: boolean
-    type: TType
+  showCheckmarkOnSelected?: boolean;
+  type: TType;
 }) {
-    // They take the same props, except for `render`, which options don't have.
-    const Component = (type === 'listbox' ? RACListBoxItem : RACMenuItem) as typeof RACListBoxItem
-    const { className } = props as RACListBoxItemProps
+  // They take the same props, except for `render`, which options don't have.
+  const Component = (
+    type === "listbox" ? RACListBoxItem : RACMenuItem
+  ) as typeof RACListBoxItem;
+  const { className } = props as RACListBoxItemProps;
 
-    return (
-        <Component
-            {...props}
-            aria-label={props.textValue}
-            className={mergeClassName(
-                [collectionItemStyles(), collectionSubgridStyles(), intent],
-                className
-            )}
-        >
-            {({ isSelected, selectionMode }) => (
-                <>
-                    {props.icon}
-                    <div className={twMerge(collectionItemTextStyles(), 'col-start-2')}>
-                        <span className='block truncate'>{props.children ?? props.textValue}</span>
-                        {props.description != null ? (
-                            <RACText
-                                className='text-lo-contrast block truncate'
-                                slot='description'
-                            >
-                                {props.description}
-                            </RACText>
-                        ) : null}
-                    </div>
-                    {showCheckmarkOnSelected === true && selectionMode !== 'none' ? (
-                        // hidden until it's selected, so that selecting it moves nothing
-                        <IconCheck
-                            aria-hidden
-                            visibility={isSelected ? 'visible' : 'hidden'}
-                        />
-                    ) : null}
-                </>
-            )}
-        </Component>
-    )
+  return (
+    <Component
+      {...props}
+      aria-label={props.textValue}
+      className={mergeClassName(
+        [collectionItemStyles(), collectionSubgridStyles(), intent],
+        className,
+      )}
+    >
+      {({ isSelected, selectionMode }) => (
+        <>
+          {props.icon}
+          <div className={twMerge(collectionItemTextStyles(), "col-start-2")}>
+            <span className="block truncate">
+              {props.children ?? props.textValue}
+            </span>
+            {props.description != null ? (
+              <RACText
+                className="text-lo-contrast block truncate"
+                slot="description"
+              >
+                {props.description}
+              </RACText>
+            ) : null}
+          </div>
+          {showCheckmarkOnSelected === true && selectionMode !== "none" ? (
+            // hidden until it's selected, so that selecting it moves nothing
+            <IconCheck
+              aria-hidden
+              visibility={isSelected ? "visible" : "hidden"}
+            />
+          ) : null}
+        </>
+      )}
+    </Component>
+  );
 }
-OptionsItem.displayName = 'OptionsItem'
+OptionsItem.displayName = "OptionsItem";
 
-type OptionsSectionProps<TType extends OptionType> = OptionsSectionSchema<TType> & {
-    showCheckmarkOnSelected?: boolean
-    type: TType
-}
+type OptionsSectionProps<TType extends OptionType> =
+  OptionsSectionSchema<TType> & {
+    showCheckmarkOnSelected?: boolean;
+    type: TType;
+  };
 
 function isSection<TType extends OptionType>(
-    item: OptionsSchema<TType> & { type: TType }
+  item: OptionsSchema<TType> & { type: TType },
 ): item is OptionsSectionProps<TType> {
-    return 'items' in item === true
+  return "items" in item === true;
 }
 
 function OptionsSection<TType extends OptionType>({
-    showCheckmarkOnSelected,
-    type,
-    ...props
+  showCheckmarkOnSelected,
+  type,
+  ...props
 }: OptionsSectionProps<TType>) {
-    const Component = type === 'listbox' ? RACListBoxSection : RACMenuSection
+  const Component = type === "listbox" ? RACListBoxSection : RACMenuSection;
 
-    return (
-        <Component className={twMerge(collectionSubgridStyles(), 'not-last:mb-2')}>
-            {props.textValue != null ? (
-                <RACHeader className={collectionHeaderStyles()}>{props.textValue}</RACHeader>
-            ) : null}
+  return (
+    <Component className={twMerge(collectionSubgridStyles(), "not-last:mb-2")}>
+      {props.textValue != null ? (
+        <RACHeader className={collectionHeaderStyles()}>
+          {props.textValue}
+        </RACHeader>
+      ) : null}
 
-            <RACCollection items={props.items}>
-                {(props) => (
-                    <OptionsItem
-                        {...props}
-                        showCheckmarkOnSelected={showCheckmarkOnSelected}
-                        type={type}
-                    />
-                )}
-            </RACCollection>
-        </Component>
-    )
+      <RACCollection items={props.items}>
+        {(props) => (
+          <OptionsItem
+            {...props}
+            showCheckmarkOnSelected={showCheckmarkOnSelected}
+            type={type}
+          />
+        )}
+      </RACCollection>
+    </Component>
+  );
 }
-OptionsSection.displayName = 'OptionsSection'
+OptionsSection.displayName = "OptionsSection";

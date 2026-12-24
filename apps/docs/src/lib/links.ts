@@ -1,8 +1,8 @@
-import packageJson from '@ui-kit.ai/components/package.json'
+import packageJson from "@ui-kit.ai/components/package.json";
 
 /** Markdown as plain text, such as for a meta description or search. */
 export function toPlainText(markdown: string) {
-    return markdown.replace(/\[([^[\]]*)\]\([^()]*\)/g, '$1').replaceAll('`', '')
+  return markdown.replace(/\[([^[\]]*)\]\([^()]*\)/g, "$1").replaceAll("`", "");
 }
 
 /**
@@ -11,5 +11,5 @@ export function toPlainText(markdown: string) {
  * agents who read it there.
  */
 export function toRelativeLinks(markdown: string) {
-    return markdown.replaceAll(`](${packageJson.homepage}/`, '](/')
+  return markdown.replaceAll(`](${packageJson.homepage}/`, "](/");
 }

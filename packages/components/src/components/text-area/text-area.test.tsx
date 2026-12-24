@@ -1,200 +1,201 @@
-import { createRef } from 'react'
-import { describe, expect, test, vi } from 'vitest'
-import { render } from 'vitest-browser-react'
-import { userEvent } from 'vitest/browser'
+import { createRef } from "react";
+import { describe, expect, test, vi } from "vitest";
+import { render } from "vitest-browser-react";
+import { userEvent } from "vitest/browser";
 
-import { Label } from '../label/label'
-import { TextField } from '../text-field/text-field'
-import TextAreaWithConform from './examples/with-conform'
-import TextAreaWithFormik from './examples/with-formik'
-import TextAreaWithFormisch from './examples/with-formisch'
-import TextAreaWithReactHookForm from './examples/with-react-hook-form'
-import TextAreaWithTanStackForm from './examples/with-tanstack-form'
-import { TextArea } from './text-area'
+import { Label } from "../label/label";
+import { TextField } from "../text-field/text-field";
+import TextAreaWithConform from "./examples/with-conform";
+import TextAreaWithFormik from "./examples/with-formik";
+import TextAreaWithFormisch from "./examples/with-formisch";
+import TextAreaWithReactHookForm from "./examples/with-react-hook-form";
+import TextAreaWithTanStackForm from "./examples/with-tanstack-form";
+import { TextArea } from "./text-area";
 
-test('takes its name and value from its field, and reports what is typed', async () => {
-    const onChange = vi.fn()
-    const screen = await render(
-        <TextField
-            defaultValue='Fixes'
-            onChange={onChange}
-        >
-            <Label>Notes</Label>
-            <TextArea />
-        </TextField>
-    )
-    const textArea = screen.getByRole('textbox', { name: 'Notes' })
-    await expect.element(textArea).toHaveValue('Fixes')
+test("takes its name and value from its field, and reports what is typed", async () => {
+  const onChange = vi.fn();
+  const screen = await render(
+    <TextField defaultValue="Fixes" onChange={onChange}>
+      <Label>Notes</Label>
+      <TextArea />
+    </TextField>,
+  );
+  const textArea = screen.getByRole("textbox", { name: "Notes" });
+  await expect.element(textArea).toHaveValue("Fixes");
 
-    await textArea.fill('Fixes\nit')
+  await textArea.fill("Fixes\nit");
 
-    await expect.element(textArea).toHaveValue('Fixes\nit')
-    expect(onChange).toHaveBeenLastCalledWith('Fixes\nit')
-})
+  await expect.element(textArea).toHaveValue("Fixes\nit");
+  expect(onChange).toHaveBeenLastCalledWith("Fixes\nit");
+});
 
 test.each([{ isDisabled: true }, { isReadOnly: true }])(
-    "can't be typed in when its field has %o",
-    async (props) => {
-        const screen = await render(
-            <TextField
-                {...props}
-                aria-label='Notes'
-                defaultValue='Fixes'
-            >
-                <TextArea />
-            </TextField>
-        )
-
-        await userEvent.tab()
-        await userEvent.keyboard('s')
-
-        await expect.element(screen.getByRole('textbox')).toHaveValue('Fixes')
-    }
-)
-
-test('gives its render props to `className`', async () => {
+  "can't be typed in when its field has %o",
+  async (props) => {
     const screen = await render(
-        <TextArea
-            aria-label='Notes'
-            className={({ isFocused }) => (isFocused ? 'on' : 'off')}
-        />
-    )
-    await expect.element(screen.getByRole('textbox')).toHaveClass('off')
+      <TextField {...props} aria-label="Notes" defaultValue="Fixes">
+        <TextArea />
+      </TextField>,
+    );
 
-    await userEvent.tab()
+    await userEvent.tab();
+    await userEvent.keyboard("s");
 
-    await expect.element(screen.getByRole('textbox')).toHaveClass('on')
-})
+    await expect.element(screen.getByRole("textbox")).toHaveValue("Fixes");
+  },
+);
 
-test('allows overriding its styles with `className`', async () => {
-    const screen = await render(<TextArea aria-label='Notes' />)
-    const textArea = screen.getByRole('textbox')
-    await expect.element(textArea).toHaveClass('min-h-24')
+test("gives its render props to `className`", async () => {
+  const screen = await render(
+    <TextArea
+      aria-label="Notes"
+      className={({ isFocused }) => (isFocused ? "on" : "off")}
+    />,
+  );
+  await expect.element(screen.getByRole("textbox")).toHaveClass("off");
 
-    await screen.rerender(
-        <TextArea
-            aria-label='Notes'
-            className='min-h-48'
-        />
-    )
+  await userEvent.tab();
 
-    await expect.element(textArea).toHaveClass('min-h-48')
-    await expect.element(textArea).not.toHaveClass('min-h-24')
-})
+  await expect.element(screen.getByRole("textbox")).toHaveClass("on");
+});
 
-test('gives its ref to its root element', async () => {
-    const ref = createRef<HTMLTextAreaElement>()
+test("allows overriding its styles with `className`", async () => {
+  const screen = await render(<TextArea aria-label="Notes" />);
+  const textArea = screen.getByRole("textbox");
+  await expect.element(textArea).toHaveClass("min-h-24");
 
-    const screen = await render(
-        <TextArea
-            aria-label='Notes'
-            ref={ref}
-        />
-    )
+  await screen.rerender(<TextArea aria-label="Notes" className="min-h-48" />);
 
-    expect(ref.current).toBe(screen.getByRole('textbox').element())
-})
+  await expect.element(textArea).toHaveClass("min-h-48");
+  await expect.element(textArea).not.toHaveClass("min-h-24");
+});
 
-test('focuses its control when its label is clicked', async () => {
-    const screen = await render(
-        <TextField>
-            <Label>Name</Label>
-            <TextArea />
-        </TextField>
-    )
+test("gives its ref to its root element", async () => {
+  const ref = createRef<HTMLTextAreaElement>();
 
-    await screen.getByText('Name').click()
+  const screen = await render(<TextArea aria-label="Notes" ref={ref} />);
 
-    await expect.element(screen.getByRole('textbox', { name: 'Name' })).toHaveFocus()
-})
+  expect(ref.current).toBe(screen.getByRole("textbox").element());
+});
+
+test("focuses its control when its label is clicked", async () => {
+  const screen = await render(
+    <TextField>
+      <Label>Name</Label>
+      <TextArea />
+    </TextField>,
+  );
+
+  await screen.getByText("Name").click();
+
+  await expect
+    .element(screen.getByRole("textbox", { name: "Name" }))
+    .toHaveFocus();
+});
 
 describe.each([
-    { Example: TextAreaWithReactHookForm, library: 'React Hook Form' },
-    { Example: TextAreaWithTanStackForm, library: 'TanStack Form' },
-    { Example: TextAreaWithConform, library: 'Conform' },
-    { Example: TextAreaWithFormisch, library: 'Formisch' },
-    { Example: TextAreaWithFormik, library: 'Formik' },
-])('with $library', ({ Example }) => {
-    test("marks it required, and shows no error before it's submitted", async () => {
-        const screen = await render(<Example />)
-        const control = screen.getByRole('textbox', { name: 'Release notes' })
+  { Example: TextAreaWithReactHookForm, library: "React Hook Form" },
+  { Example: TextAreaWithTanStackForm, library: "TanStack Form" },
+  { Example: TextAreaWithConform, library: "Conform" },
+  { Example: TextAreaWithFormisch, library: "Formisch" },
+  { Example: TextAreaWithFormik, library: "Formik" },
+])("with $library", ({ Example }) => {
+  test("marks it required, and shows no error before it's submitted", async () => {
+    const screen = await render(<Example />);
+    const control = screen.getByRole("textbox", { name: "Release notes" });
 
-        await control.fill('Fixes the build.')
-        await control.fill('')
-        await userEvent.tab()
+    await control.fill("Fixes the build.");
+    await control.fill("");
+    await userEvent.tab();
 
-        await expect.element(screen.getByText('Write the release notes')).not.toBeInTheDocument()
-        await expect.element(control).toBeRequired()
-        await expect.element(control).not.toBeInvalid()
-    })
+    await expect
+      .element(screen.getByText("Write the release notes"))
+      .not.toBeInTheDocument();
+    await expect.element(control).toBeRequired();
+    await expect.element(control).not.toBeInvalid();
+  });
 
-    test("shows its error, focuses it and doesn't submit when a submit fails", async () => {
-        const onSubmit = vi.fn()
-        const screen = await render(<Example onSubmit={onSubmit} />)
-        const control = screen.getByRole('textbox', { name: 'Release notes' })
+  test("shows its error, focuses it and doesn't submit when a submit fails", async () => {
+    const onSubmit = vi.fn();
+    const screen = await render(<Example onSubmit={onSubmit} />);
+    const control = screen.getByRole("textbox", { name: "Release notes" });
 
-        await screen.getByRole('button', { name: 'Release' }).click()
+    await screen.getByRole("button", { name: "Release" }).click();
 
-        await expect.element(screen.getByText('Write the release notes')).toBeVisible()
-        await expect.element(control).toHaveAccessibleDescription('Write the release notes')
-        await expect.element(control).toBeInvalid()
-        await expect.element(control).toHaveFocus()
-        expect(onSubmit).not.toHaveBeenCalled()
-    })
+    await expect
+      .element(screen.getByText("Write the release notes"))
+      .toBeVisible();
+    await expect
+      .element(control)
+      .toHaveAccessibleDescription("Write the release notes");
+    await expect.element(control).toBeInvalid();
+    await expect.element(control).toHaveFocus();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
 
-    test('focuses it again when another submit fails', async () => {
-        const screen = await render(<Example />)
-        const control = screen.getByRole('textbox', { name: 'Release notes' })
-        await screen.getByRole('button', { name: 'Release' }).click()
-        await expect.element(control).toHaveFocus()
+  test("focuses it again when another submit fails", async () => {
+    const screen = await render(<Example />);
+    const control = screen.getByRole("textbox", { name: "Release notes" });
+    await screen.getByRole("button", { name: "Release" }).click();
+    await expect.element(control).toHaveFocus();
 
-        await screen.getByRole('button', { name: 'Release' }).click()
+    await screen.getByRole("button", { name: "Release" }).click();
 
-        await expect.element(control).toHaveFocus()
-    })
+    await expect.element(control).toHaveFocus();
+  });
 
-    test("clears its error as soon as it's fixed, and shows it again once it's broken", async () => {
-        const screen = await render(<Example />)
-        const control = screen.getByRole('textbox', { name: 'Release notes' })
-        await screen.getByRole('button', { name: 'Release' }).click()
-        await expect.element(screen.getByText('Write the release notes')).toBeVisible()
+  test("clears its error as soon as it's fixed, and shows it again once it's broken", async () => {
+    const screen = await render(<Example />);
+    const control = screen.getByRole("textbox", { name: "Release notes" });
+    await screen.getByRole("button", { name: "Release" }).click();
+    await expect
+      .element(screen.getByText("Write the release notes"))
+      .toBeVisible();
 
-        await control.fill('Fixes the build.')
+    await control.fill("Fixes the build.");
 
-        await expect.element(screen.getByText('Write the release notes')).not.toBeInTheDocument()
-        await expect.element(control).not.toBeInvalid()
+    await expect
+      .element(screen.getByText("Write the release notes"))
+      .not.toBeInTheDocument();
+    await expect.element(control).not.toBeInvalid();
 
-        await control.fill('')
+    await control.fill("");
 
-        await expect.element(screen.getByText('Write the release notes')).toBeVisible()
-    })
+    await expect
+      .element(screen.getByText("Write the release notes"))
+      .toBeVisible();
+  });
 
-    test('submits its value', async () => {
-        const onSubmit = vi.fn()
-        const screen = await render(<Example onSubmit={onSubmit} />)
-        const control = screen.getByRole('textbox', { name: 'Release notes' })
+  test("submits its value", async () => {
+    const onSubmit = vi.fn();
+    const screen = await render(<Example onSubmit={onSubmit} />);
+    const control = screen.getByRole("textbox", { name: "Release notes" });
 
-        await control.fill('Fixes the build.')
-        await screen.getByRole('button', { name: 'Release' }).click()
+    await control.fill("Fixes the build.");
+    await screen.getByRole("button", { name: "Release" }).click();
 
-        await expect
-            .poll(() => onSubmit)
-            .toHaveBeenCalledExactlyOnceWith({ notes: 'Fixes the build.' })
-        await expect.element(screen.getByText('Write the release notes')).not.toBeInTheDocument()
-    })
+    await expect
+      .poll(() => onSubmit)
+      .toHaveBeenCalledExactlyOnceWith({ notes: "Fixes the build." });
+    await expect
+      .element(screen.getByText("Write the release notes"))
+      .not.toBeInTheDocument();
+  });
 
-    test("submits its value once it's fixed after a failed submit", async () => {
-        const onSubmit = vi.fn()
-        const screen = await render(<Example onSubmit={onSubmit} />)
-        const control = screen.getByRole('textbox', { name: 'Release notes' })
-        await screen.getByRole('button', { name: 'Release' }).click()
-        await expect.element(screen.getByText('Write the release notes')).toBeVisible()
+  test("submits its value once it's fixed after a failed submit", async () => {
+    const onSubmit = vi.fn();
+    const screen = await render(<Example onSubmit={onSubmit} />);
+    const control = screen.getByRole("textbox", { name: "Release notes" });
+    await screen.getByRole("button", { name: "Release" }).click();
+    await expect
+      .element(screen.getByText("Write the release notes"))
+      .toBeVisible();
 
-        await control.fill('Fixes the build.')
-        await screen.getByRole('button', { name: 'Release' }).click()
+    await control.fill("Fixes the build.");
+    await screen.getByRole("button", { name: "Release" }).click();
 
-        await expect
-            .poll(() => onSubmit)
-            .toHaveBeenCalledExactlyOnceWith({ notes: 'Fixes the build.' })
-    })
-})
+    await expect
+      .poll(() => onSubmit)
+      .toHaveBeenCalledExactlyOnceWith({ notes: "Fixes the build." });
+  });
+});

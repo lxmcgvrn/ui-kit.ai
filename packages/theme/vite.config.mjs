@@ -1,47 +1,50 @@
-import react from '@vitejs/plugin-react'
-import path from 'node:path'
-import { defineConfig } from 'vite'
-import dts from 'vite-plugin-dts'
+import react from "@vitejs/plugin-react";
+import path from "node:path";
+import { defineConfig } from "vite";
+import dts from "vite-plugin-dts";
 
-import packageJson from './package.json' with { type: 'json' }
+import packageJson from "./package.json" with { type: "json" };
 
-const dependencies = Object.keys({ ...packageJson.dependencies, ...packageJson.devDependencies })
+const dependencies = Object.keys({
+  ...packageJson.dependencies,
+  ...packageJson.devDependencies,
+});
 
 export default defineConfig({
-    build: {
-        // `style.css` is Tailwind input, which Lightning CSS can't parse.
-        cssMinify: false,
-        emptyOutDir: true,
-        lib: {
-            cssFileName: 'style',
-            entry: [path.resolve(import.meta.dirname, 'src/index.ts')],
-            fileName: (_, name) => `${name}.js`,
-            formats: ['es'],
-            name: packageJson.name,
-        },
-        rolldownOptions: {
-            external: [
-                ...dependencies.map((name) => new RegExp(`^${name}`)),
-                'react',
-                'react-dom',
-                'react/jsx-runtime',
-            ],
-            output: {
-                banner: '"use client";',
-                globals: {
-                    react: 'React',
-                    'react-dom': 'ReactDOM',
-                    'react/jsx-runtime': 'react/jsx-runtime',
-                },
-                preserveModules: true,
-            },
-        },
+  build: {
+    // `style.css` is Tailwind input, which Lightning CSS can't parse.
+    cssMinify: false,
+    emptyOutDir: true,
+    lib: {
+      cssFileName: "style",
+      entry: [path.resolve(import.meta.dirname, "src/index.ts")],
+      fileName: (_, name) => `${name}.js`,
+      formats: ["es"],
+      name: packageJson.name,
     },
-    plugins: [
-        react(),
-        dts({
-            bundleTypes: true,
-            tsconfigPath: path.resolve(import.meta.dirname, 'tsconfig.json'),
-        }),
-    ],
-})
+    rolldownOptions: {
+      external: [
+        ...dependencies.map((name) => new RegExp(`^${name}`)),
+        "react",
+        "react-dom",
+        "react/jsx-runtime",
+      ],
+      output: {
+        banner: '"use client";',
+        globals: {
+          react: "React",
+          "react-dom": "ReactDOM",
+          "react/jsx-runtime": "react/jsx-runtime",
+        },
+        preserveModules: true,
+      },
+    },
+  },
+  plugins: [
+    react(),
+    dts({
+      bundleTypes: true,
+      tsconfigPath: path.resolve(import.meta.dirname, "tsconfig.json"),
+    }),
+  ],
+});

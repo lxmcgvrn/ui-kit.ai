@@ -1,3 +1,3 @@
-'use client'
+"use client";
 
-export { RouterProvider } from 'react-aria-components'
+export { RouterProvider } from "react-aria-components";

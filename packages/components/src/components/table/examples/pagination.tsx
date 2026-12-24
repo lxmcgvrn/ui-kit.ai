@@ -1,108 +1,86 @@
-import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react'
+import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 import {
-    Button,
-    Cell,
-    Column,
-    Label,
-    Row,
-    Select,
-    SelectButton,
-    Table,
-    TableBody,
-    TableHeader,
-} from '@ui-kit.ai/components'
+  Button,
+  Cell,
+  Column,
+  Label,
+  Row,
+  Select,
+  SelectButton,
+  Table,
+  TableBody,
+  TableHeader,
+} from "@ui-kit.ai/components";
 
 export default function TablePagination() {
-    return (
-        <div
-            className='w-full max-w-sm'
-            data-example-layout
+  return (
+    <div className="w-full max-w-sm" data-example-layout>
+      <Table aria-label="Stocks">
+        <TableHeader>
+          <Column isRowHeader>Code</Column>
+          <Column>Name</Column>
+          <Column alignment="end">Price</Column>
+        </TableHeader>
+        <TableBody>
+          <Row>
+            <Cell>TSLA</Cell>
+            <Cell>Tesla</Cell>
+            <Cell alignment="end">735.00</Cell>
+          </Row>
+          <Row>
+            <Cell>AMZN</Cell>
+            <Cell>Amazon</Cell>
+            <Cell alignment="end">3475.00</Cell>
+          </Row>
+          <Row>
+            <Cell>GOOGL</Cell>
+            <Cell>Alphabet</Cell>
+            <Cell alignment="end">2825.00</Cell>
+          </Row>
+        </TableBody>
+      </Table>
+      <div className="mt-4 flex w-full items-center justify-between">
+        <span className="text-lo-contrast block shrink-0 text-sm font-medium whitespace-nowrap">
+          7–9 of 100
+        </span>
+        <nav
+          aria-label="Pages"
+          className="flex items-center justify-center gap-1"
         >
-            <Table aria-label='Stocks'>
-                <TableHeader>
-                    <Column isRowHeader>Code</Column>
-                    <Column>Name</Column>
-                    <Column alignment='end'>Price</Column>
-                </TableHeader>
-                <TableBody>
-                    <Row>
-                        <Cell>TSLA</Cell>
-                        <Cell>Tesla</Cell>
-                        <Cell alignment='end'>735.00</Cell>
-                    </Row>
-                    <Row>
-                        <Cell>AMZN</Cell>
-                        <Cell>Amazon</Cell>
-                        <Cell alignment='end'>3475.00</Cell>
-                    </Row>
-                    <Row>
-                        <Cell>GOOGL</Cell>
-                        <Cell>Alphabet</Cell>
-                        <Cell alignment='end'>2825.00</Cell>
-                    </Row>
-                </TableBody>
-            </Table>
-            <div className='mt-4 flex w-full items-center justify-between'>
-                <span className='text-lo-contrast block shrink-0 text-sm font-medium whitespace-nowrap'>
-                    7–9 of 100
-                </span>
-                <nav
-                    aria-label='Pages'
-                    className='flex items-center justify-center gap-1'
-                >
-                    <Button
-                        aria-label='Previous page'
-                        isIcon
-                        variant='tertiary'
-                    >
-                        <IconChevronLeft />
-                    </Button>
-                    <Button
-                        aria-label='Page 2'
-                        isIcon
-                        variant='tertiary'
-                    >
-                        2
-                    </Button>
-                    <Button
-                        aria-current='page'
-                        aria-label='Page 3'
-                        isIcon
-                        variant='primary'
-                    >
-                        3
-                    </Button>
-                    <Button
-                        aria-label='Page 4'
-                        isIcon
-                        variant='tertiary'
-                    >
-                        4
-                    </Button>
-                    <Button
-                        aria-label='Next page'
-                        isIcon
-                        variant='tertiary'
-                    >
-                        <IconChevronRight />
-                    </Button>
-                </nav>
-                <Select
-                    className='flex w-auto items-center gap-2'
-                    defaultValue='3'
-                    items={[
-                        { id: '3', textValue: '3' },
-                        { id: '5', textValue: '5' },
-                        { id: '10', textValue: '10' },
-                    ]}
-                >
-                    <Label className='mb-0'>Rows</Label>
-                    <SelectButton
-                        className='w-auto'
-                        isBorderless
-                    />
-                </Select>
-            </div>
-        </div>
-    )
+          <Button aria-label="Previous page" isIcon variant="tertiary">
+            <IconChevronLeft />
+          </Button>
+          <Button aria-label="Page 2" isIcon variant="tertiary">
+            2
+          </Button>
+          <Button
+            aria-current="page"
+            aria-label="Page 3"
+            isIcon
+            variant="primary"
+          >
+            3
+          </Button>
+          <Button aria-label="Page 4" isIcon variant="tertiary">
+            4
+          </Button>
+          <Button aria-label="Next page" isIcon variant="tertiary">
+            <IconChevronRight />
+          </Button>
+        </nav>
+        <Select
+          className="flex w-auto items-center gap-2"
+          defaultValue="3"
+          items={[
+            { id: "3", textValue: "3" },
+            { id: "5", textValue: "5" },
+            { id: "10", textValue: "10" },
+          ]}
+        >
+          <Label className="mb-0">Rows</Label>
+          <SelectButton className="w-auto" isBorderless />
+        </Select>
+      </div>
+    </div>
+  );
 }

@@ -5,8 +5,8 @@
 name: On main
 
 on:
-    push:
-        branches: [main]
+  push:
+    branches: [main]
 
 permissions: {}
 
@@ -15,62 +15,62 @@ permissions: {}
 cache-mode: none
 
 jobs:
-    static-checks:
-        name: Static checks
-        uses: ./.github/workflows/_static-checks.yml
-        cache-mode: write-only
-        permissions:
-            contents: read
+  static-checks:
+    name: Static checks
+    uses: ./.github/workflows/_static-checks.yml
+    cache-mode: write-only
+    permissions:
+      contents: read
 
-    test:
-        name: Test
-        uses: ./.github/workflows/_test.yml
-        cache-mode: write-only
-        permissions:
-            contents: read
+  test:
+    name: Test
+    uses: ./.github/workflows/_test.yml
+    cache-mode: write-only
+    permissions:
+      contents: read
 
-    build:
-        name: Build
-        uses: ./.github/workflows/_build.yml
-        cache-mode: write-only
-        permissions:
-            contents: read
-        with:
-            upload: true
+  build:
+    name: Build
+    uses: ./.github/workflows/_build.yml
+    cache-mode: write-only
+    permissions:
+      contents: read
+    with:
+      upload: true
 
-    visual-regression:
-        name: Visual regression
-        uses: ./.github/workflows/_visual-regression.yml
-        cache-mode: write-only
-        permissions:
-            contents: read
+  visual-regression:
+    name: Visual regression
+    uses: ./.github/workflows/_visual-regression.yml
+    cache-mode: write-only
+    permissions:
+      contents: read
 
-    release-please:
-        name: Release please
-        needs: [static-checks, test, build, visual-regression]
-        uses: ./.github/workflows/_release-please.yml
-        permissions: {}
-        # The value comes from the environment that the called job names.
-        secrets:
-            AUTOMATION_TOKEN: ${{ secrets.AUTOMATION_TOKEN }}
+  release-please:
+    name: Release please
+    needs: [static-checks, test, build, visual-regression]
+    uses: ./.github/workflows/_release-please.yml
+    permissions: {}
+    # The value comes from the environment that the called job names.
+    secrets:
+      AUTOMATION_TOKEN: ${{ secrets.AUTOMATION_TOKEN }}
 
-    # The release pull request's title, so that a re-run still publishes.
-    publish-packages:
-        name: Publish packages
-        needs: release-please
-        if: startsWith(github.event.head_commit.message, '❖ @ui-kit.ai v')
-        uses: ./.github/workflows/_publish-packages.yml
-        permissions:
-            contents: read
-            id-token: write
+  # The release pull request's title, so that a re-run still publishes.
+  publish-packages:
+    name: Publish packages
+    needs: release-please
+    if: startsWith(github.event.head_commit.message, '❖ @ui-kit.ai v')
+    uses: ./.github/workflows/_publish-packages.yml
+    permissions:
+      contents: read
+      id-token: write
 
-    publish-docs:
-        name: Publish docs
-        needs: release-please
-        if: startsWith(github.event.head_commit.message, '❖ @ui-kit.ai v')
-        uses: ./.github/workflows/_publish-docs.yml
-        permissions:
-            contents: read
-        secrets:
-            CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-            CF_PAGES_TOKEN: ${{ secrets.CF_PAGES_TOKEN }}
+  publish-docs:
+    name: Publish docs
+    needs: release-please
+    if: startsWith(github.event.head_commit.message, '❖ @ui-kit.ai v')
+    uses: ./.github/workflows/_publish-docs.yml
+    permissions:
+      contents: read
+    secrets:
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_PAGES_TOKEN: ${{ secrets.CF_PAGES_TOKEN }}

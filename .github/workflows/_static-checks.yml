@@ -5,22 +5,22 @@ on: workflow_call
 permissions: {}
 
 jobs:
-    static-checks:
-        name: Format and types
-        runs-on: ubuntu-latest
-        timeout-minutes: 10
-        permissions:
-            contents: read
-        steps:
-            - name: Checkout
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-              with:
-                  persist-credentials: false
+  static-checks:
+    name: Format and types
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-            - name: Setup
-              uses: ./.github/actions/setup
-              with:
-                  turbo-cache: static-checks
+      - name: Setup
+        uses: ./.github/actions/setup
+        with:
+          turbo-cache: static-checks
 
-            - name: Run ESLint, Prettier and TypeScript
-              run: pnpm turbo check:eslint check:eslint-root check:prettier check:tsc
+      - name: Run ESLint, Prettier and TypeScript
+        run: pnpm turbo check:eslint check:eslint-root check:prettier check:tsc
