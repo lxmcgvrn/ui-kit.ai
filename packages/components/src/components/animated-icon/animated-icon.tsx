@@ -78,6 +78,6 @@ const iconStyles = tv({
     "motion-safe:not-only:starting:scale-50 motion-safe:not-only:starting:blur-[2px]",
     // The old icon
     "not-last:opacity-0",
-    "motion-safe:not-last:scale-95 motion-safe:not-last:blur-[1px]",
+    "motion-safe:not-last:scale-50 motion-safe:not-last:blur-[2px]",
   ],
 });
