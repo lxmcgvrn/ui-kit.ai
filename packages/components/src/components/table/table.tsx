@@ -361,13 +361,13 @@ const rowStyles = tv({
         'text-hi-contrast disabled:text-placeholder',
         'transition-colors',
         // hover styles
-        'hover:bg-tint hover:select-none',
+        'hover:bg-tint-lo-contrast hover:select-none',
         'hover:cursor-pointer hover:disabled:cursor-not-allowed',
         // pressed styles
-        'pressed:bg-tint',
+        'pressed:bg-tint-lo-contrast',
         // selected styles
         'selected:select-none',
-        'selected:bg-tint',
+        'selected:bg-tint-lo-contrast',
     ],
 })
 

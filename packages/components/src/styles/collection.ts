@@ -51,9 +51,9 @@ export const collectionItemStyles = tv({
         'text-lo-contrast svg-lh mb-px items-center rounded-sm px-1.5 text-sm outline-0',
         'cursor-default forced-color-adjust-none select-none',
         // hover, unless a keyboard is moving focus through the list
-        'group-not-has-data-focus-visible/collection:hover:bg-tint',
+        'group-not-has-data-focus-visible/collection:hover:bg-tint-lo-contrast',
         // the current page. A selected row keeps its weight, because medium text is wider.
-        'selected:bg-tint current:bg-tint current:font-medium',
+        'selected:bg-tint-lo-contrast current:bg-tint-lo-contrast current:font-medium',
         // keyboard focus: the primary color, in place of a ring
         'focus-visible:bg-primary focus-visible:on-primary',
         'disabled:opacity-50',

@@ -100,7 +100,7 @@ const messageBubbleStyles = tv({
     variants: {
         origin: {
             them: ['left-0'],
-            us: ['bg-tint right-0 justify-self-end-safe rounded-xl rounded-tr-none'],
+            us: ['bg-tint-hi-contrast right-0 justify-self-end-safe rounded-xl rounded-tr-none'],
         },
     },
 })

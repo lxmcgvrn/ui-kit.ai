@@ -63,7 +63,7 @@ export function ComponentPreviewTabs({
                     <TabPanel
                         className={twMerge(
                             'flex items-center-safe justify-center p-8 text-base',
-                            'bg-[radial-gradient(var(--theme-default-bg-tint)_1px,transparent_1px)] bg-size-[16px_16px]',
+                            'bg-[radial-gradient(var(--theme-default-bg-tint-hi-contrast)_1px,transparent_1px)] bg-size-[16px_16px]',
                             'data-inert:hidden'
                         )}
                         data-no-markdown

@@ -2,7 +2,7 @@
 
 @ui-kit.ai uses a **design token** based theming system to provide a consistent look and feel across components. The theme is customizable, allowing you to adjust colors, typography, and other design elements to match your brand or personal preferences.
 
-The the is implement in Tailwind using custom CSS variables. This enables powerful extra functionality, like the **intent API**.
+The theme is implemented in Tailwind using custom CSS variables. This enables powerful extra functionality, like the **intent API**.
 
 ## Intent API
 
@@ -10,11 +10,11 @@ The intent API allows using color to communicate semantic meaning in the UI. All
 
 ## Background color
 
-The available background colors are an intentionally limited set of colors focusing on the following use cases:
+There are six background colors, in three groups, and each of them changes with the intent.
 
--   **Backgrounds**: Page backgrounds, and raised elements.
--   **Tints**: Used primarily for communicating selection state within menus & lists.
--   **Accent**: Used for emphasis, primarily on buttons and other interactive elements.
+-   **Base**: `bg-base` is for the page and its fields, and `bg-base-raised` for cards and menus.
+-   **Primary**: `bg-primary` is for the main action, and `bg-primary-hover` for when it is hovered.
+-   **Tint**: `bg-tint-lo-contrast` is for hover and selection, and `bg-tint-hi-contrast` for tags.
 
 | Utility class | CSS variable |
 | --- | --- |
@@ -22,7 +22,8 @@ The available background colors are an intentionally limited set of colors focus
 | `bg-base-raised` | `--theme-default-bg-base-raised` |
 | `bg-primary` | `--theme-default-bg-primary` |
 | `bg-primary-hover` | `--theme-default-bg-primary-hover` |
-| `bg-tint` | `--theme-default-bg-tint` |
+| `bg-tint-hi-contrast` | `--theme-default-bg-tint-hi-contrast` |
+| `bg-tint-lo-contrast` | `--theme-default-bg-tint-lo-contrast` |
 
 ## Text
 

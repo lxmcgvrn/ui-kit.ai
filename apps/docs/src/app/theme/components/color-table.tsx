@@ -23,7 +23,7 @@ export function ColorTableBg() {
     return (
         <Table
             aria-label='Background colors'
-            className='mb-8'
+            className='my-8'
             isCompact
         >
             <ColorTableHeader />
@@ -35,7 +35,7 @@ export function ColorTableBorder() {
     return (
         <Table
             aria-label='Border colors'
-            className='mb-8'
+            className='my-8'
             isCompact
         >
             <ColorTableHeader />
@@ -63,7 +63,7 @@ export function ColorTableText() {
     return (
         <Table
             aria-label='Text colors'
-            className='mb-8'
+            className='my-8'
             isCompact
         >
             <ColorTableHeader />
@@ -85,13 +85,13 @@ function CellBorder({
 }) {
     return (
         <Cell
-            className={twMerge(intent, 'size-12 border-0 p-1')}
+            className={twMerge(intent, 'w-15 border-0 py-1 pr-0 pl-2')}
             data-no-markdown
         >
             <TooltipTrigger>
                 <RACButton
                     className={twMerge(
-                        'border-default focus-ring flex size-10 items-center justify-center rounded-sm border',
+                        'border-default focus-ring mx-auto flex size-10 items-center justify-center rounded-sm border sm:size-13',
                         className
                     )}
                 >
@@ -121,13 +121,13 @@ function CellColor({
 }) {
     return (
         <Cell
-            className={twMerge(intent, 'size-12 border-0 p-1')}
+            className={twMerge(intent, 'w-15 border-0 py-1 pr-0 pl-2')}
             data-no-markdown
         >
             <TooltipTrigger>
                 <RACButton
                     className={twMerge(
-                        'border-default focus-ring flex size-10 items-center justify-center rounded-sm border',
+                        'focus-ring mx-auto flex size-10 items-center justify-center rounded-sm sm:size-13',
                         className
                     )}
                 >
@@ -148,44 +148,24 @@ function CellColor({
 
 function ColorTableHeader() {
     return (
-        <TableHeader className='hidden'>
-            <Column isRowHeader>Utility class</Column>
-            <Column>CSS variable</Column>
+        <TableHeader className='**:border-b-0'>
             <Column
-                alignment='center'
-                className='align-bottom [writing-mode:vertical-lr]'
-                data-no-markdown
+                className='text-xs'
+                isRowHeader
             >
-                Default
+                Utility class
             </Column>
-            <Column
-                alignment='center'
-                className='align-bottom [writing-mode:vertical-lr]'
-                data-no-markdown
-            >
-                Info
-            </Column>
-            <Column
-                alignment='center'
-                className='align-bottom [writing-mode:vertical-lr]'
-                data-no-markdown
-            >
-                Success
-            </Column>
-            <Column
-                alignment='center'
-                className='align-bottom [writing-mode:vertical-lr]'
-                data-no-markdown
-            >
-                Warning
-            </Column>
-            <Column
-                alignment='center'
-                className='align-bottom [writing-mode:vertical-lr]'
-                data-no-markdown
-            >
-                Error
-            </Column>
+            <Column className='pl-0 text-xs'>CSS variable</Column>
+            {INTENTS.map((intent) => (
+                <Column
+                    alignment='center'
+                    className='pr-0 pl-2 text-xs capitalize'
+                    data-no-markdown
+                    key={intent}
+                >
+                    {intent ?? 'default'}
+                </Column>
+            ))}
         </TableHeader>
     )
 }
@@ -220,10 +200,17 @@ function RowBg(color: Color) {
                     color={color}
                 />
             )
-        case Color.BG_TINT:
+        case Color.BG_TINT_HI_CONTRAST:
             return (
                 <RowColor
-                    className='bg-tint text-hi-contrast'
+                    className='bg-tint-hi-contrast text-hi-contrast'
+                    color={color}
+                />
+            )
+        case Color.BG_TINT_LO_CONTRAST:
+            return (
+                <RowColor
+                    className='bg-tint-lo-contrast text-hi-contrast'
                     color={color}
                 />
             )
@@ -243,10 +230,10 @@ function RowBg(color: Color) {
 function RowBorder({ className, color }: { className: string; color: Color }) {
     return (
         <Row>
-            <Cell className='border-0 font-medium'>
+            <Cell className='border-0 text-xs font-medium'>
                 <CodeInline>{color}</CodeInline>
             </Cell>
-            <Cell className='border-0 pl-0 font-medium'>
+            <Cell className='border-0 pl-0 text-xs font-medium'>
                 <CodeInline>{`--theme-default-${color}`}</CodeInline>
             </Cell>
             {INTENTS.map((intent) => (
@@ -264,10 +251,10 @@ function RowBorder({ className, color }: { className: string; color: Color }) {
 function RowColor({ className, color }: { className: string; color: Color }) {
     return (
         <Row>
-            <Cell className='border-0 font-medium'>
+            <Cell className='border-0 text-xs font-medium'>
                 <CodeInline>{color}</CodeInline>
             </Cell>
-            <Cell className='border-0 pl-0 font-medium'>
+            <Cell className='border-0 pl-0 text-xs font-medium'>
                 <CodeInline>{`--theme-default-${color}`}</CodeInline>
             </Cell>
             {INTENTS.map((intent) => (
@@ -288,7 +275,8 @@ function RowRenderBorder(color: Color) {
         case Color.BG_BASE_RAISED:
         case Color.BG_PRIMARY:
         case Color.BG_PRIMARY_HOVER:
-        case Color.BG_TINT:
+        case Color.BG_TINT_HI_CONTRAST:
+        case Color.BG_TINT_LO_CONTRAST:
         case Color.OUTLINE_FOCUS:
         case Color.TEXT_ACCENT:
         case Color.TEXT_HI_CONTRAST:
@@ -328,7 +316,8 @@ function RowRenderOutline(color: Color) {
         case Color.BG_BASE_RAISED:
         case Color.BG_PRIMARY:
         case Color.BG_PRIMARY_HOVER:
-        case Color.BG_TINT:
+        case Color.BG_TINT_HI_CONTRAST:
+        case Color.BG_TINT_LO_CONTRAST:
         case Color.BORDER_DEFAULT:
         case Color.BORDER_FIELD:
         case Color.BORDER_FIELD_HOVER:
@@ -355,7 +344,8 @@ function RowRenderText(color: Color) {
         case Color.BG_BASE_RAISED:
         case Color.BG_PRIMARY:
         case Color.BG_PRIMARY_HOVER:
-        case Color.BG_TINT:
+        case Color.BG_TINT_HI_CONTRAST:
+        case Color.BG_TINT_LO_CONTRAST:
         case Color.BORDER_DEFAULT:
         case Color.BORDER_FIELD:
         case Color.BORDER_FIELD_HOVER:
@@ -364,28 +354,28 @@ function RowRenderText(color: Color) {
         case Color.TEXT_ACCENT:
             return (
                 <RowColor
-                    className='bg-primary text-accent'
+                    className='border-default bg-primary text-accent border'
                     color={color}
                 />
             )
         case Color.TEXT_HI_CONTRAST:
             return (
                 <RowColor
-                    className='text-hi-contrast bg-transparent'
+                    className='border-default text-hi-contrast border'
                     color={color}
                 />
             )
         case Color.TEXT_LO_CONTRAST:
             return (
                 <RowColor
-                    className='text-lo-contrast bg-transparent'
+                    className='border-default text-lo-contrast border'
                     color={color}
                 />
             )
         case Color.TEXT_PLACEHOLDER:
             return (
                 <RowColor
-                    className='text-placeholder bg-transparent'
+                    className='border-default text-placeholder border'
                     color={color}
                 />
             )

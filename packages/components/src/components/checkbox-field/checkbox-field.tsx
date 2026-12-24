@@ -123,7 +123,7 @@ const boxStyles = tv({
         'flex shrink-0 items-center justify-center',
         'rounded-sm',
         // hover
-        'group-hover:bg-tint',
+        'group-hover:bg-tint-lo-contrast',
         'group-hover:border-field-hover',
         // selected
         'group-selected:bg-primary',
