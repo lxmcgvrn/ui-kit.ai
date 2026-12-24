@@ -10,7 +10,7 @@ The intent API allows using color to communicate semantic meaning in the UI. All
 
 ## Background color
 
-There are six background colors, in three groups, and each of them changes with the intent. The table shows the default first, followed by the ones for info, success, warning and error.
+There are six background colors, in three groups, and each of them changes with the intent.
 
 -   **Base**: `bg-base` is for the page and its fields, and `bg-base-raised` for cards and menus.
 -   **Primary**: `bg-primary` is for the main action, and `bg-primary-hover` for when it is hovered.
