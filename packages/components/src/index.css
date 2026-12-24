@@ -1,5 +1,7 @@
 @import "@ui-kit.ai/theme/style.css";
 
+@plugin "tailwindcss-react-aria-components";
+
 @theme {
   --default-transition-duration: 50ms;
 }

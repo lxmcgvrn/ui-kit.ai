@@ -20,7 +20,5 @@ Once you have Tailwind installed, you will need to add the following to your CSS
 @import "tailwindcss";
 @import "../node_modules/@ui-kit.ai/components/dist/style.css";
 
-@plugin "tailwindcss-react-aria-components";
 @source "../node_modules/@ui-kit.ai/components/dist";
-@source "../node_modules/@ui-kit.ai/theme/dist";
 ```
