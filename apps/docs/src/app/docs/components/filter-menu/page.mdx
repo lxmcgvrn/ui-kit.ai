@@ -1,0 +1,41 @@
+import FilterMenuApplied from "@ui-kit.ai/components/filter-menu/examples/applied";
+import FilterMenuDateRange from "@ui-kit.ai/components/filter-menu/examples/date-range";
+import FilterMenuDefault from "@ui-kit.ai/components/filter-menu/examples/default";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("filter-menu");
+
+<ComponentHeader name="filter-menu" />
+
+<ComponentPreview name="filter-menu/default">
+  <FilterMenuDefault />
+</ComponentPreview>
+
+## Examples
+
+### Applied
+
+A user can pick several values of a filter, or only one with `selectionMode="single"`.
+
+<ComponentPreview name="filter-menu/applied">
+  <FilterMenuApplied />
+</ComponentPreview>
+
+### Date range
+
+An option can open a dialog instead of being picked, as a filter only changes when its `value` does.
+
+<ComponentPreview name="filter-menu/date-range">
+  <FilterMenuDateRange />
+</ComponentPreview>
+
+## Props
+
+### FilterMenu
+
+<Props component="FilterMenu" />
+
+### FilterMenuGroup
+
+<Props component="FilterMenuGroup" />
