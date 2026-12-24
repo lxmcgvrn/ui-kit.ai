@@ -10,6 +10,10 @@
       "inputs": ["*.mjs", ".github/**"],
       "outputLogs": "new-only"
     },
+    "//#check:knip": {
+      "cache": false,
+      "outputLogs": "new-only"
+    },
     "//#check:prettier": {
       "cache": false,
       "outputLogs": "new-only"
@@ -52,6 +56,7 @@
       "dependsOn": [
         "build",
         "//#check:eslint-root",
+        "//#check:knip",
         "//#check:prettier",
         "//#check:syncpack",
         "check:eslint",

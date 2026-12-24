@@ -4,26 +4,20 @@ const config: KnipConfig = {
   workspaces: {
     ".": {
       commitlint: true,
+      entry: [".github/scripts/*.mjs"],
+      // Each Vitest project resolves it from its own root.
+      ignoreUnresolved: ["src/test/setup.ts"],
     },
     "apps/docs": {
       entry: [
         "rehype-article.mjs",
         "src/app/**/page.mdx",
-        "src/**/fixtures/*.tsx",
+        "src/**/fixtures/**",
       ],
-      ignoreDependencies: [
-        "rehype-slug",
-        "remark-frontmatter",
-        "remark-mdx-frontmatter",
-      ],
-      project: "**/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx,mdx}",
     },
-    "{apps,packages,tooling}/*": {
-      entry: [
-        "src/index.{js,cjs,mjs,jsx,ts,cts,mts,tsx}",
-        "vite.config.{js,cjs,mjs,ts}",
-      ],
-      project: "**/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx}",
+    "packages/components": {
+      // A test loads it by name, through Vite.
+      ignoreDependencies: ["react-server-dom-parcel"],
     },
   },
 };

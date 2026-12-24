@@ -19,6 +19,7 @@
     "check": "turbo check",
     "check:eslint": "turbo check:eslint check:eslint-root",
     "check:eslint-root": "eslint *.mjs .github",
+    "check:knip": "knip",
     "check:prettier": "prettier . --check",
     "check:syncpack": "syncpack lint",
     "check:tsc": "turbo check:tsc",
