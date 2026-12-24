@@ -22,10 +22,8 @@ export default function NavigationTreeNested() {
                     textValue='Docs'
                 >
                     <NavigationTreeItemContent>
-                        <NavigationTreeItemLink>
-                            <IconBook />
-                            Docs
-                        </NavigationTreeItemLink>
+                        <IconBook />
+                        <NavigationTreeItemLink>Docs</NavigationTreeItemLink>
                     </NavigationTreeItemContent>
                 </NavigationTreeItem>
                 <NavigationTreeItem
@@ -34,20 +32,16 @@ export default function NavigationTreeNested() {
                     textValue='Components'
                 >
                     <NavigationTreeItemContent>
-                        <NavigationTreeItemLink>
-                            <IconComponents />
-                            Components
-                        </NavigationTreeItemLink>
+                        <IconComponents />
+                        <NavigationTreeItemLink>Components</NavigationTreeItemLink>
                     </NavigationTreeItemContent>
                     <NavigationTreeItem
                         id='fields'
                         textValue='Fields'
                     >
                         <NavigationTreeItemContent>
-                            <NavigationTreeItemLink>
-                                <IconForms />
-                                Fields
-                            </NavigationTreeItemLink>
+                            <IconForms />
+                            <NavigationTreeItemLink>Fields</NavigationTreeItemLink>
                         </NavigationTreeItemContent>
                         <NavigationTreeItem
                             href='#select'
@@ -72,10 +66,8 @@ export default function NavigationTreeNested() {
                     textValue='Theme'
                 >
                     <NavigationTreeItemContent>
-                        <NavigationTreeItemLink>
-                            <IconPalette />
-                            Theme
-                        </NavigationTreeItemLink>
+                        <IconPalette />
+                        <NavigationTreeItemLink>Theme</NavigationTreeItemLink>
                     </NavigationTreeItemContent>
                 </NavigationTreeItem>
             </NavigationTree>

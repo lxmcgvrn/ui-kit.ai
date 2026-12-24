@@ -1,5 +1,3 @@
-import type { HeaderProps as RACHeaderProps } from 'react-aria-components'
-
 import { IconCheck } from '@tabler/icons-react'
 import {
     Collection as RACCollection,
@@ -23,10 +21,8 @@ import type { Menu } from '../menu/menu'
 
 import {
     collectionHeaderStyles,
-    collectionItemContentStyles,
-    collectionItemDescriptionStyles,
-    collectionItemLabelStyles,
     collectionItemStyles,
+    collectionItemTextStyles,
     collectionSubgridStyles,
 } from '../../styles/collection'
 
@@ -78,9 +74,7 @@ function OptionsItem<TType extends OptionType>({
             className={(renderProps) =>
                 twMerge(
                     collectionItemStyles(),
-                    collectionItemContentStyles(),
                     collectionSubgridStyles(),
-                    'px-2 [&>svg]:first:mr-0.5',
                     intent,
                     typeof props.className === 'function'
                         ? props.className(renderProps)
@@ -91,13 +85,11 @@ function OptionsItem<TType extends OptionType>({
             {({ isSelected, selectionMode }) => (
                 <>
                     {props.icon}
-                    <div className='col-start-2 truncate px-1'>
-                        <span className={collectionItemLabelStyles()}>
-                            {props.children ?? props.textValue}
-                        </span>
+                    <div className={twMerge(collectionItemTextStyles(), 'col-start-2')}>
+                        <span className='block truncate'>{props.children ?? props.textValue}</span>
                         {props.description != null ? (
                             <RACText
-                                className={collectionItemDescriptionStyles()}
+                                className='text-lo-contrast block truncate'
                                 slot='description'
                             >
                                 {props.description}
@@ -137,9 +129,9 @@ function OptionsSection<TType extends OptionType>({
     const Component = type === 'listbox' ? RACListBoxSection : RACMenuSection
 
     return (
-        <Component className={twMerge(collectionSubgridStyles(), 'mb-2 last:mb-0')}>
+        <Component className={twMerge(collectionSubgridStyles(), 'not-last:mb-2')}>
             {props.textValue != null ? (
-                <OptionsSectionHeader>{props.textValue}</OptionsSectionHeader>
+                <RACHeader className={collectionHeaderStyles()}>{props.textValue}</RACHeader>
             ) : null}
 
             <RACCollection items={props.items}>
@@ -155,13 +147,3 @@ function OptionsSection<TType extends OptionType>({
     )
 }
 OptionsSection.displayName = 'OptionsSection'
-
-function OptionsSectionHeader(props: RACHeaderProps) {
-    return (
-        <RACHeader
-            className={collectionHeaderStyles()}
-            {...props}
-        />
-    )
-}
-OptionsSectionHeader.displayName = 'OptionsSectionHeader'

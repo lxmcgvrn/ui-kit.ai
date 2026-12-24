@@ -11,7 +11,13 @@ export const collectionStyles = tv({
  * A list whose rows share three columns, for an icon, text and a checkmark, so that the text lines up. A column that no row uses takes no space.
  */
 export const collectionGridStyles = tv({
-    base: 'grid grid-cols-[auto_1fr_auto] content-start empty:block',
+    base: [
+        'grid grid-cols-[auto_1fr_auto]',
+        // rows keep their height in a taller list
+        'content-start',
+        // an empty list's message isn't a row, so it needs no columns
+        'empty:block',
+    ],
     extend: collectionStyles,
 })
 
@@ -38,17 +44,16 @@ export const collectionHeaderStyles = tv({
 })
 
 /**
- * A row in a list.
+ * A row in a list. Its icons, and anything else without a color of its own, are quieter than its text.
  */
 export const collectionItemStyles = tv({
     base: [
-        'text-hi-contrast mb-px rounded-sm text-sm outline-0',
+        'text-lo-contrast svg-lh mb-px items-center rounded-sm px-1.5 text-sm outline-0',
         'cursor-default forced-color-adjust-none select-none',
         // hover, unless a keyboard is moving focus through the list
         'group-not-has-data-focus-visible/collection:hover:bg-tint',
-        // the current page
-        'current:bg-tint current:font-medium',
-        'selected:bg-tint selected:font-medium',
+        // the current page. A selected row keeps its weight, because medium text is wider.
+        'selected:bg-tint current:bg-tint current:font-medium',
         // keyboard focus: the primary color, in place of a ring
         'focus-visible:bg-primary focus-visible:on-primary',
         'disabled:opacity-50',
@@ -56,26 +61,8 @@ export const collectionItemStyles = tv({
 })
 
 /**
- * What a row shows. It goes on the row, or on the link that fills it.
+ * A row's text, in an element of its own beside any icons.
  */
-export const collectionItemContentStyles = tv({
-    base: [
-        'svg-lh items-center py-1',
-        // icons are quieter than the text, unless they have a color of their own
-        '[:where(&)>svg]:text-lo-contrast',
-    ],
-})
-
-/**
- * A row's text.
- */
-export const collectionItemLabelStyles = tv({
-    base: 'block truncate',
-})
-
-/**
- * The quieter line under a row's label.
- */
-export const collectionItemDescriptionStyles = tv({
-    base: 'text-lo-contrast font-normal',
+export const collectionItemTextStyles = tv({
+    base: 'text-hi-contrast truncate px-1.5 py-1',
 })

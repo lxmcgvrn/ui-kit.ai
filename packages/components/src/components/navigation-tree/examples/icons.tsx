@@ -21,10 +21,8 @@ export default function NavigationTreeIcons() {
                     textValue='Docs'
                 >
                     <NavigationTreeItemContent>
-                        <NavigationTreeItemLink>
-                            <IconBook />
-                            Docs
-                        </NavigationTreeItemLink>
+                        <IconBook />
+                        <NavigationTreeItemLink>Docs</NavigationTreeItemLink>
                     </NavigationTreeItemContent>
                 </NavigationTreeItem>
                 <NavigationTreeItem
@@ -32,10 +30,8 @@ export default function NavigationTreeIcons() {
                     textValue='Components'
                 >
                     <NavigationTreeItemContent>
-                        <NavigationTreeItemLink>
-                            <IconComponents />
-                            Components
-                        </NavigationTreeItemLink>
+                        <IconComponents />
+                        <NavigationTreeItemLink>Components</NavigationTreeItemLink>
                     </NavigationTreeItemContent>
                 </NavigationTreeItem>
                 <NavigationTreeItem
@@ -43,10 +39,8 @@ export default function NavigationTreeIcons() {
                     textValue='Theme'
                 >
                     <NavigationTreeItemContent>
-                        <NavigationTreeItemLink>
-                            <IconPalette />
-                            Theme
-                        </NavigationTreeItemLink>
+                        <IconPalette />
+                        <NavigationTreeItemLink>Theme</NavigationTreeItemLink>
                     </NavigationTreeItemContent>
                 </NavigationTreeItem>
             </NavigationTree>

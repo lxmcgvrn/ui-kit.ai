@@ -144,16 +144,16 @@ test("allows overriding an option's styles with `className`, and adds its `inten
         />
     )
     const option = screen.getByRole('option')
-    await expect.element(option).toHaveClass('py-1')
+    await expect.element(option).toHaveClass('px-1.5')
 
     await screen.rerender(
         <ListBox
             aria-label='Fruit'
-            items={[{ ...pear, className: 'py-4' }]}
+            items={[{ ...pear, className: 'px-4' }]}
         />
     )
 
-    await expect.element(option).toHaveClass('py-4')
-    await expect.element(option).not.toHaveClass('py-1')
+    await expect.element(option).toHaveClass('px-4')
+    await expect.element(option).not.toHaveClass('px-1.5')
     await expect.element(option).toHaveClass('error')
 })

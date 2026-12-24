@@ -28,10 +28,8 @@ export default function NavigationTreeCount() {
                     textValue='Issues'
                 >
                     <NavigationTreeItemContent>
-                        <NavigationTreeItemLink>
-                            Issues
-                            <span className='ml-auto text-xs'>12</span>
-                        </NavigationTreeItemLink>
+                        <NavigationTreeItemLink>Issues</NavigationTreeItemLink>
+                        <span className='px-1.5 text-xs'>12</span>
                     </NavigationTreeItemContent>
                 </NavigationTreeItem>
                 <NavigationTreeItem
@@ -39,10 +37,8 @@ export default function NavigationTreeCount() {
                     textValue='Pull requests'
                 >
                     <NavigationTreeItemContent>
-                        <NavigationTreeItemLink>
-                            Pull requests
-                            <span className='ml-auto text-xs'>3</span>
-                        </NavigationTreeItemLink>
+                        <NavigationTreeItemLink>Pull requests</NavigationTreeItemLink>
+                        <span className='px-1.5 text-xs'>3</span>
                     </NavigationTreeItemContent>
                 </NavigationTreeItem>
             </NavigationTree>

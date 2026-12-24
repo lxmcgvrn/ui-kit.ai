@@ -22,8 +22,8 @@ import { twMerge } from 'tailwind-variants'
 
 import {
     collectionHeaderStyles,
-    collectionItemContentStyles,
     collectionItemStyles,
+    collectionItemTextStyles,
     collectionStyles,
 } from '../../styles/collection'
 
@@ -141,9 +141,9 @@ export function NavigationTreeItem<T extends object>(props: NavigationTreeItemPr
                 twMerge(
                     collectionItemStyles(),
                     'group/navigation-tree-item',
-                    'flex items-center gap-1.5',
+                    'flex',
                     // indents each level by an icon and its gap
-                    'pl-[calc((var(--tree-item-level)-1)*(--spacing(5)))]',
+                    'pl-[calc((var(--tree-item-level)-1)*(--spacing(5))+(--spacing(1.5)))]',
                     // the folded item that hides the current page
                     'data-current-ancestor:not-expanded:font-medium',
                     typeof props.className === 'function'
@@ -162,7 +162,7 @@ NavigationTreeItem.displayName = 'NavigationTreeItem'
 
 export interface NavigationTreeItemContentProps {
     /**
-     * The row's {@linkcode NavigationTreeItemLink}, and any buttons beside it.
+     * The row's {@linkcode NavigationTreeItemLink}, and any icon, count or button beside it.
      */
     children: ReactNode
 }
@@ -178,7 +178,7 @@ export function NavigationTreeItemContent({ children }: NavigationTreeItemConten
                     {children}
                     {hasChildItems ? (
                         <RACButton
-                            className='svg-lh text-placeholder focus-ring mr-2 rounded-sm'
+                            className='svg-lh text-placeholder focus-ring rounded-sm'
                             slot='chevron'
                         >
                             <IconChevronRight
@@ -201,7 +201,7 @@ NavigationTreeItemContent.displayName = 'NavigationTreeItemContent'
 export interface NavigationTreeItemLinkProps extends ComponentProps<typeof RACLink> {}
 
 /**
- * {@linkcode NavigationTreeItemLink} links to the `href` of its {@linkcode NavigationTreeItem}, or folds it if it has none.
+ * {@linkcode NavigationTreeItemLink} is a row's text, which links to the `href` of its {@linkcode NavigationTreeItem}, or folds it if it has none.
  */
 export function NavigationTreeItemLink(props: NavigationTreeItemLinkProps) {
     return (
@@ -209,10 +209,8 @@ export function NavigationTreeItemLink(props: NavigationTreeItemLinkProps) {
             {...props}
             className={(renderProps) =>
                 twMerge(
-                    collectionItemContentStyles(),
-                    'flex min-w-0 flex-1 cursor-default gap-1.5 px-3 outline-0',
-                    // an icon at either end has less space beside it
-                    'has-[>*+svg:last-child]:pr-2 has-[>svg:first-child]:pl-2',
+                    collectionItemTextStyles(),
+                    'flex-1 cursor-default outline-0',
                     typeof props.className === 'function'
                         ? props.className(renderProps)
                         : props.className

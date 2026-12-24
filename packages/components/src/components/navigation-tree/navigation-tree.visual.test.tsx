@@ -38,11 +38,9 @@ test.each(COLOR_SCHEMES)('focus on an item that holds other components, in %s', 
                 textValue='Issues'
             >
                 <NavigationTreeItemContent>
-                    <NavigationTreeItemLink>
-                        Issues
-                        <Tag>New</Tag>
-                        <span className='text-lo-contrast ml-auto text-xs'>12</span>
-                    </NavigationTreeItemLink>
+                    <NavigationTreeItemLink>Issues</NavigationTreeItemLink>
+                    <Tag>New</Tag>
+                    <span className='px-1.5 text-xs'>12</span>
                     <Button
                         aria-label='More'
                         isIcon

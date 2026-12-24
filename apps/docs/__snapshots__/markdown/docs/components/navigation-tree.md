@@ -55,18 +55,14 @@ import { NavigationTree, NavigationTreeItem, NavigationTreeItemContent, Navigati
   </NavigationTreeItem>
   <NavigationTreeItem href="#issues" textValue="Issues">
     <NavigationTreeItemContent>
-      <NavigationTreeItemLink>
-        Issues
-        <span className="ml-auto text-xs">12</span>
-      </NavigationTreeItemLink>
+      <NavigationTreeItemLink>Issues</NavigationTreeItemLink>
+      <span className="px-1.5 text-xs">12</span>
     </NavigationTreeItemContent>
   </NavigationTreeItem>
   <NavigationTreeItem href="#pull-requests" textValue="Pull requests">
     <NavigationTreeItemContent>
-      <NavigationTreeItemLink>
-        Pull requests
-        <span className="ml-auto text-xs">3</span>
-      </NavigationTreeItemLink>
+      <NavigationTreeItemLink>Pull requests</NavigationTreeItemLink>
+      <span className="px-1.5 text-xs">3</span>
     </NavigationTreeItemContent>
   </NavigationTreeItem>
 </NavigationTree>
@@ -81,26 +77,20 @@ import { NavigationTree, NavigationTreeItem, NavigationTreeItemContent, Navigati
 <NavigationTree aria-label="Pages" selectedRoute="#docs">
   <NavigationTreeItem href="#docs" textValue="Docs">
     <NavigationTreeItemContent>
-      <NavigationTreeItemLink>
-        <IconBook />
-        Docs
-      </NavigationTreeItemLink>
+      <IconBook />
+      <NavigationTreeItemLink>Docs</NavigationTreeItemLink>
     </NavigationTreeItemContent>
   </NavigationTreeItem>
   <NavigationTreeItem href="#components" textValue="Components">
     <NavigationTreeItemContent>
-      <NavigationTreeItemLink>
-        <IconComponents />
-        Components
-      </NavigationTreeItemLink>
+      <IconComponents />
+      <NavigationTreeItemLink>Components</NavigationTreeItemLink>
     </NavigationTreeItemContent>
   </NavigationTreeItem>
   <NavigationTreeItem href="#theme" textValue="Theme">
     <NavigationTreeItemContent>
-      <NavigationTreeItemLink>
-        <IconPalette />
-        Theme
-      </NavigationTreeItemLink>
+      <IconPalette />
+      <NavigationTreeItemLink>Theme</NavigationTreeItemLink>
     </NavigationTreeItemContent>
   </NavigationTreeItem>
 </NavigationTree>
@@ -121,25 +111,19 @@ import { NavigationTree, NavigationTreeItem, NavigationTreeItemContent, Navigati
 >
   <NavigationTreeItem href="#docs" textValue="Docs">
     <NavigationTreeItemContent>
-      <NavigationTreeItemLink>
-        <IconBook />
-        Docs
-      </NavigationTreeItemLink>
+      <IconBook />
+      <NavigationTreeItemLink>Docs</NavigationTreeItemLink>
     </NavigationTreeItemContent>
   </NavigationTreeItem>
   <NavigationTreeItem href="#components" id="components" textValue="Components">
     <NavigationTreeItemContent>
-      <NavigationTreeItemLink>
-        <IconComponents />
-        Components
-      </NavigationTreeItemLink>
+      <IconComponents />
+      <NavigationTreeItemLink>Components</NavigationTreeItemLink>
     </NavigationTreeItemContent>
     <NavigationTreeItem id="fields" textValue="Fields">
       <NavigationTreeItemContent>
-        <NavigationTreeItemLink>
-          <IconForms />
-          Fields
-        </NavigationTreeItemLink>
+        <IconForms />
+        <NavigationTreeItemLink>Fields</NavigationTreeItemLink>
       </NavigationTreeItemContent>
       <NavigationTreeItem href="#select" textValue="Select">
         <NavigationTreeItemContent>
@@ -155,10 +139,8 @@ import { NavigationTree, NavigationTreeItem, NavigationTreeItemContent, Navigati
   </NavigationTreeItem>
   <NavigationTreeItem href="#theme" textValue="Theme">
     <NavigationTreeItemContent>
-      <NavigationTreeItemLink>
-        <IconPalette />
-        Theme
-      </NavigationTreeItemLink>
+      <IconPalette />
+      <NavigationTreeItemLink>Theme</NavigationTreeItemLink>
     </NavigationTreeItemContent>
   </NavigationTreeItem>
 </NavigationTree>
@@ -263,7 +245,7 @@ Also takes the standard props of its element.
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `children` (required) | `React.ReactNode` | The row's `NavigationTreeItemLink`, and any buttons beside it. |
+| `children` (required) | `React.ReactNode` | The row's `NavigationTreeItemLink`, and any icon, count or button beside it. |
 
 ### NavigationTreeItemLink
 
