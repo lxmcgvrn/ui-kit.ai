@@ -30,7 +30,7 @@ export const generateMetadata = () => getComponentMetadata("table");
 
 ### Sorting
 
-`Table` shows which column it's sorted by, and calls `onSortChange` when a header is pressed. Sort the rows yourself.
+`Table` shows which column it's sorted by, and calls `onSortChange` when a user presses a header. It doesn't sort the rows itself, so sort your data by the column and direction it gives you.
 
 <ComponentPreview name="table/sorting">
   <TableSorting />

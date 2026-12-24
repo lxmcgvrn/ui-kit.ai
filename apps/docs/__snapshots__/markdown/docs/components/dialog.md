@@ -175,7 +175,7 @@ import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogH
 | `style` | `React.CSSProperties` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. |
 | `width` | `"lg" \| "md" \| "sm"` | How wide the dialog is on larger screens. On small screens, it fills the width. Default: `"sm"` |
 
-Also takes the standard props of its element.
+Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
 
 ### DialogCloseButton
 
@@ -228,19 +228,19 @@ Also takes the standard props of its element.
 | `style` | `StyleOrFunction<ButtonRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 | `value` | `string` | The value associated with the button's name when it's submitted with the form data. |
 
-Also takes the standard props of its element.
+Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
 
 ### DialogContent
 
-Takes the standard props of its element.
+Takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
 
 ### DialogFooter
 
-Takes the standard props of its element.
+Takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
 
 ### DialogHeader
 
-Takes the standard props of its element.
+Takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
 
 ### DialogTitle
 
@@ -250,7 +250,7 @@ Takes the standard props of its element.
 | `ref` | `React.ForwardedRef<HTMLHeadingElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 | `render` | `DOMRenderFunction<"h1", undefined>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 
-Also takes the standard props of its element.
+Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
 
 ### DialogTrigger
 
@@ -286,7 +286,7 @@ Also takes the standard props of its element.
 | `UNSTABLE_overrideFocus` | `boolean` | Whether to override the `focus()` method so it does not scroll the page. This is temporary and will be removed after fully testing all overlays. |
 | `UNSTABLE_portalContainer` | `Element` | The container element in which the overlay portal will be placed. This may have unknown behavior depending on where it is portalled to. Default: `document.body` |
 
-Also takes the standard props of its element.
+Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
 
 ### DialogModalOverlay
 
@@ -312,4 +312,4 @@ Also takes the standard props of its element.
 | `UNSTABLE_overrideFocus` | `boolean` | Whether to override the `focus()` method so it does not scroll the page. This is temporary and will be removed after fully testing all overlays. |
 | `UNSTABLE_portalContainer` | `Element` | The container element in which the overlay portal will be placed. This may have unknown behavior depending on where it is portalled to. Default: `document.body` |
 
-Also takes the standard props of its element.
+Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.

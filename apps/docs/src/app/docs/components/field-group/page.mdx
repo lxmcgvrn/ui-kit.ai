@@ -17,12 +17,10 @@ export const generateMetadata = () => getComponentMetadata("field-group");
 
 ## Usage guidelines
 
-Use a `FieldGroup` in one of two ways:
+Use a `FieldGroup` in one of two ways, each of them a single row that's only one line tall:
 
-- **Inside a field**, like a `TextField`, to join its input and buttons under one focus ring.
-- **Around several fields**, each in a `FieldGroupSegment` with a focus ring of its own.
-
-Either way, a `FieldGroup` is a single row, one line tall.
+- **Inside a field**, like a `TextField`, to join its input and its buttons under one shared focus ring.
+- **Around several fields**, each in a `FieldGroupSegment`, which has a focus ring of its own.
 
 ### Dos and don'ts
 
@@ -32,17 +30,20 @@ Either way, a `FieldGroup` is a single row, one line tall.
     `Label`.
   </Do>
   <Do>
-    Put every item of a row in its own `FieldGroupSegment`, buttons included.
+    Put every item of a row in its own `FieldGroupSegment`, and that includes
+    its buttons.
   </Do>
   <Dont>
     Wrap one field in a `FieldGroup`: its ring would surround the input, not its
     buttons.
   </Dont>
   <Dont>
-    Leave an item of a row outside a segment: it would have no focus ring.
+    Leave an item of a row outside a segment, as it would have no focus ring of
+    its own.
   </Dont>
   <Dont>
-    Put a `TextArea` in a `FieldGroup`, or stack its items in a column.
+    Put a `TextArea` in a `FieldGroup`, or stack its items, as it's only ever
+    one line tall.
   </Dont>
 </Guidelines>
 

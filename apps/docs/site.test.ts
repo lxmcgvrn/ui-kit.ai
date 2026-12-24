@@ -47,10 +47,12 @@ expect.extend({
 });
 
 // Each page loads without errors, such as a hydration error, and keeps its size.
-// A component's description fills one line of its page's header, but no more.
+// A component's description fills one line of its page's header, but no more. In the
+// rest of the docs, a paragraph or list item can wrap, but its last line is nearly full.
 test.concurrent.for(PAGES)("%s", async (url, { expect }) => {
-  const { errors, files, fill } = await visit(url);
+  const { errors, files, fill, ragged } = await visit(url);
   expect.soft(errors).toEqual([]);
+  expect.soft(ragged, "the last line is too short").toEqual([]);
   if (fill != null) {
     expect
       .soft(fill, "the description is too short")
@@ -70,6 +72,19 @@ test("every page is in the sitemap", ({ expect }) => {
     PAGES.filter((page) => page !== "/404").sort(),
   );
 });
+
+/** The texts whose last line fills less than 90% of its width, and how much it does fill. */
+async function findRagged(texts: Element[]) {
+  await document.fonts.ready;
+  return texts.flatMap((text) => {
+    const content = document.createRange();
+    content.selectNodeContents(text);
+    const end = [...content.getClientRects()].at(-1)?.right ?? 0;
+    const { left, width } = text.getBoundingClientRect();
+    const fill = Math.round(((end - left) / width) * 100);
+    return fill < 90 ? `${String(fill)}%: ${text.textContent}` : [];
+  });
+}
 
 /** How much of its line a paragraph's text fills, from 0 to 1, or more when it wraps. */
 async function measureFill(paragraph: HTMLElement) {
@@ -123,8 +138,18 @@ async function visit(url: string) {
   const fill = url.startsWith("/docs/components/")
     ? await page.locator("main header p").evaluate(measureFill)
     : null;
+  const ragged = url.startsWith("/docs/")
+    ? await page
+        // The docs' own text, so not its links, examples or tables.
+        .locator(
+          "main :is(p, li):not(:has(p), nav *, table *, [data-no-markdown] *)",
+        )
+        // Short on purpose, as each only links to a form library's docs.
+        .filter({ hasNotText: /^See .+ docs for more\.$/ })
+        .evaluateAll(findRagged)
+    : [];
   await page.close();
-  return { errors, files, fill };
+  return { errors, files, fill, ragged };
 }
 
 /** The bytes of each type of file, after gzip. */

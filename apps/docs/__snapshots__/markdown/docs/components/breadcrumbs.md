@@ -80,7 +80,7 @@ import { Breadcrumb, Breadcrumbs } from "@ui-kit.ai/components";
 | `slot` | `string \| null` | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `style` | `React.CSSProperties` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. |
 
-Also takes the standard props of its element.
+Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
 
 ### Breadcrumb
 
@@ -122,4 +122,4 @@ Also takes the standard props of its element.
 | `style` | `StyleOrFunction<BreadcrumbRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 | `target` | `React.HTMLAttributeAnchorTarget` | The target window for the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#target). |
 
-Also takes the standard props of its element.
+Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.

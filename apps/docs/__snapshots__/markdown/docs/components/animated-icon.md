@@ -37,4 +37,4 @@ export default function AnimatedIconDefault() {
 | --- | --- | --- |
 | `children` (required) | `React.JSX.Element \| null` | The icon to show, or `null` for none. It animates when a different icon replaces it, or the same one with a new `key`. |
 
-Also takes the standard props of its element.
+Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.

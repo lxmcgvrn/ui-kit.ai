@@ -80,7 +80,7 @@ import { TagLink } from "@ui-kit.ai/components";
 | `slotRight` | `React.JSX.Element` | A decorative element, such as an icon, after the content, with less padding on that side. |
 | `variant` | `TagVariant` | The tag's visual style. |
 
-Also takes the standard props of its element.
+Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
 
 ### TagButton
 
@@ -137,7 +137,7 @@ Also takes the standard props of its element.
 | `value` | `string` | The value associated with the button's name when it's submitted with the form data. |
 | `variant` | `TagVariant` | The tag's visual style. |
 
-Also takes the standard props of its element.
+Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
 
 ### TagLink
 
@@ -185,4 +185,4 @@ Also takes the standard props of its element.
 | `target` | `React.HTMLAttributeAnchorTarget` | The target window for the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#target). |
 | `variant` | `TagVariant` | The tag's visual style. |
 
-Also takes the standard props of its element.
+Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.

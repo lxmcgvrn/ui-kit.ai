@@ -49,4 +49,4 @@ import { Kbd } from "@ui-kit.ai/components";
 
 ### Kbd
 
-Takes the standard props of its element.
+Takes the standard props of the element it renders, such as `lang` and any `data-` attribute.

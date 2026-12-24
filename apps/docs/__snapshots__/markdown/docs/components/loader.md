@@ -32,4 +32,4 @@ import { Loader } from "@ui-kit.ai/components";
 
 ### Loader
 
-Takes the standard props of its element.
+Takes the standard props of the element it renders, such as `lang` and any `data-` attribute.

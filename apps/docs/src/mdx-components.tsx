@@ -106,12 +106,18 @@ function CodeFence({
 function Props({ component }: { component: string }) {
   const { hasElementProps, props } = getComponent(component);
 
+  const elementProps = (
+    <>
+      the standard props of the element it renders, such as{" "}
+      <CodeInline>lang</CodeInline> and any <CodeInline>data-</CodeInline>{" "}
+      attribute.
+    </>
+  );
+
   if (props.length === 0) {
     return (
       <p className="mb-8">
-        {hasElementProps
-          ? "Takes the standard props of its element."
-          : "Takes no props."}
+        Takes {hasElementProps ? elementProps : "no props."}
       </p>
     );
   }
@@ -119,9 +125,7 @@ function Props({ component }: { component: string }) {
   return (
     <div className="mb-8">
       <PropsTable props={props} />
-      {hasElementProps && (
-        <p className="mt-4">Also takes the standard props of its element.</p>
-      )}
+      {hasElementProps && <p className="mt-4">Also takes {elementProps}</p>}
     </div>
   );
 }

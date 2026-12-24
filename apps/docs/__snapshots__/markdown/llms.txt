@@ -4,9 +4,9 @@
 
 ## Getting started
 
-- [Installation](https://ui-kit.ai/docs/getting-started/installation.md): Getting up and running is quick and easy.
+- [Installation](https://ui-kit.ai/docs/getting-started/installation.md): Getting started takes two steps: install the package, then import its styles in your CSS file.
 - [Introduction](https://ui-kit.ai/docs/getting-started/introduction.md): **@ui-kit.ai** is a comprehensive UI framework made for building rich, AI-powered applications.
-- [Theme](https://ui-kit.ai/docs/getting-started/theme.md): @ui-kit.ai uses a **design token** based theming system to provide a consistent look and feel across components. The theme is customizable, allowing you to adjust colors, typography, and other design elements to match your brand or personal preferences.
+- [Theme](https://ui-kit.ai/docs/getting-started/theme.md): The theme is a set of **design tokens**, which give every component the same look and feel. You can change its colors, typography and other design elements to match your own brand.
 
 ## Components
 

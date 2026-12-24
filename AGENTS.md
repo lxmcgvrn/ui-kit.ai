@@ -97,6 +97,11 @@ Write under a heading only what its example can't show, such as when to pick
 one variant over another, and keep it in the page's HTML, where agents can
 read it, not behind a click.
 
+Fill the lines of a page's text. At 1280px wide, the last line of every
+paragraph and list item reaches at least 90% of the way across, and `check:site`
+names any that stops short. Say something more useful to fill a line, rather
+than padding it out.
+
 ## Tests
 
 `pnpm turbo check:site` loads every page of the built docs in a browser, and

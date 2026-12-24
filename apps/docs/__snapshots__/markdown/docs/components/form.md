@@ -30,17 +30,17 @@ import { Button, FieldError, Form, Input, Label, TextField } from "@ui-kit.ai/co
 
 ## Usage guidelines
 
-A `Form` checks its fields with React Aria's validation, such as `isRequired` and `validate`, and each field shows its error in a `FieldError`. With a form library, the library checks the fields instead, and each field shows the library's error with `isInvalid` and a `FieldError`.
+A `Form` checks its fields with React Aria's validation, such as `isRequired` and `validate`, and each field shows its error in a `FieldError`. With a form library, the library checks the fields instead, and each field then shows the library's error with `isInvalid` and a `FieldError`.
 
 For reference, the examples below and on each field's page use a few form libraries, provided as is. See each library's docs to learn more. If you need another one documented, [open an issue](https://github.com/lxmcgvrn/ui-kit.ai/issues/new/choose).
 
 ### Dos and don'ts
 
--   **Do:** Give each field a `name`, so its value is submitted and server errors can find it.
+-   **Do:** Give each field a `name`, so that its value is submitted and server errors can find it.
 -   **Do:** Set `validationBehavior='aria'` on a `Form` whose fields a form library checks.
--   **Do:** Mark a required field `isRequired`, so assistive technology announces it.
--   **Don't:** Check one field with both React Aria's validation and a form library's.
--   **Don't:** Give a form library's `ref` to the field: it's a `div`, which can't take focus.
+-   **Do:** Mark every required field `isRequired`, so that assistive technology announces it.
+-   **Don't:** Check the same field with both React Aria's own validation and a form library's.
+-   **Don't:** Give a form library's `ref` to the field itself: it's a `div`, which can't take the focus.
 -   **Don't:** Add a form library to a form that React Aria's validation covers. Reach for one when its fields depend on each other, or if you want every form in your app to work the same way.
 
 ## Examples
@@ -467,4 +467,4 @@ function validate(values: { email: string; username: string }) {
 | `validationBehavior` | `"aria" \| "native"` | Whether to use native HTML form validation to prevent form submission when a field value is missing or invalid, or mark fields as required or invalid via ARIA. Default: `"native"` |
 | `validationErrors` | `ValidationErrors` | Validation errors for the form, typically returned by a server. This should be set to an object mapping from input names to errors. |
 
-Also takes the standard props of its element.
+Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
