@@ -89,9 +89,11 @@ export {
 export {
   DateField,
   type DateFieldProps,
+} from "./components/date-field/date-field";
+export {
   DateInput,
   type DateInputProps,
-} from "./components/date-field/date-field";
+} from "./components/date-input/date-input";
 export {
   DateRangePicker,
   DateRangePickerButton,

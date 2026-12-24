@@ -4,7 +4,7 @@ import { expect, test, vi } from "vitest";
 import { render } from "vitest-browser-react";
 import { userEvent } from "vitest/browser";
 
-import { DateInput } from "../date-field/date-field";
+import { DateInput } from "../date-input/date-input";
 import { Description } from "../description/description";
 import { FieldError } from "../field-error/field-error";
 import { FieldGroup } from "../field-group/field-group";
