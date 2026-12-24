@@ -247,7 +247,7 @@ export const SHADES: Shades = {
     [Color.BG_BASE_RAISED]: BG_BASE_RAISED,
     [Color.BG_PRIMARY]: BG_PRIMARY,
     [Color.BG_PRIMARY_HOVER]: BG_PRIMARY_HOVER,
-    [Color.BG_TINT]: {
+    [Color.BG_TINT_HI_CONTRAST]: {
         dark: {
             muted: (hsl) => ({
                 ...hsl,
@@ -269,6 +269,32 @@ export const SHADES: Shades = {
             vibrant: (hsl) => ({
                 ...hsl,
                 l: 0.94,
+                s: 1,
+            }),
+        },
+    },
+    [Color.BG_TINT_LO_CONTRAST]: {
+        dark: {
+            muted: (hsl) => ({
+                ...hsl,
+                l: 0.13,
+                s: 0.07,
+            }),
+            vibrant: (hsl) => ({
+                ...hsl,
+                l: 0.18,
+                s: 0.43,
+            }),
+        },
+        light: {
+            muted: (hsl) => ({
+                ...hsl,
+                l: 0.95,
+                s: 0.1,
+            }),
+            vibrant: (hsl) => ({
+                ...hsl,
+                l: 0.96,
                 s: 1,
             }),
         },

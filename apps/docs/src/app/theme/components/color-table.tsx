@@ -220,10 +220,17 @@ function RowBg(color: Color) {
                     color={color}
                 />
             )
-        case Color.BG_TINT:
+        case Color.BG_TINT_HI_CONTRAST:
             return (
                 <RowColor
-                    className='bg-tint text-hi-contrast'
+                    className='bg-tint-hi-contrast text-hi-contrast'
+                    color={color}
+                />
+            )
+        case Color.BG_TINT_LO_CONTRAST:
+            return (
+                <RowColor
+                    className='bg-tint-lo-contrast text-hi-contrast'
                     color={color}
                 />
             )
@@ -288,7 +295,8 @@ function RowRenderBorder(color: Color) {
         case Color.BG_BASE_RAISED:
         case Color.BG_PRIMARY:
         case Color.BG_PRIMARY_HOVER:
-        case Color.BG_TINT:
+        case Color.BG_TINT_HI_CONTRAST:
+        case Color.BG_TINT_LO_CONTRAST:
         case Color.OUTLINE_FOCUS:
         case Color.TEXT_ACCENT:
         case Color.TEXT_HI_CONTRAST:
@@ -328,7 +336,8 @@ function RowRenderOutline(color: Color) {
         case Color.BG_BASE_RAISED:
         case Color.BG_PRIMARY:
         case Color.BG_PRIMARY_HOVER:
-        case Color.BG_TINT:
+        case Color.BG_TINT_HI_CONTRAST:
+        case Color.BG_TINT_LO_CONTRAST:
         case Color.BORDER_DEFAULT:
         case Color.BORDER_FIELD:
         case Color.BORDER_FIELD_HOVER:
@@ -355,7 +364,8 @@ function RowRenderText(color: Color) {
         case Color.BG_BASE_RAISED:
         case Color.BG_PRIMARY:
         case Color.BG_PRIMARY_HOVER:
-        case Color.BG_TINT:
+        case Color.BG_TINT_HI_CONTRAST:
+        case Color.BG_TINT_LO_CONTRAST:
         case Color.BORDER_DEFAULT:
         case Color.BORDER_FIELD:
         case Color.BORDER_FIELD_HOVER:

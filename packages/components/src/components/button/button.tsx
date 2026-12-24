@@ -223,13 +223,13 @@ const buttonStyle = tv({
             secondary: [
                 'shadow-xs',
                 'border-field text-lo-contrast bg-transparent',
-                'hover:bg-tint',
-                'pressed:bg-tint',
+                'hover:bg-tint-lo-contrast',
+                'pressed:bg-tint-lo-contrast',
             ],
             tertiary: [
                 'text-lo-contrast border-transparent bg-transparent',
-                'hover:bg-tint',
-                'pressed:bg-tint',
+                'hover:bg-tint-lo-contrast',
+                'pressed:bg-tint-lo-contrast',
             ],
         },
     },

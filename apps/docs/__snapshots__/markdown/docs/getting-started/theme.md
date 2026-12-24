@@ -13,7 +13,7 @@ The intent API allows using color to communicate semantic meaning in the UI. All
 The available background colors are an intentionally limited set of colors focusing on the following use cases:
 
 -   **Backgrounds**: Page backgrounds, and raised elements.
--   **Tints**: Used primarily for communicating selection state within menus & lists.
+-   **Tints**: The low contrast tint shows that something is hovered, selected or the current page. The high contrast tint fills something small, such as an avatar or a tag, so that it still shows on a selected row.
 -   **Accent**: Used for emphasis, primarily on buttons and other interactive elements.
 
 | Utility class | CSS variable |
@@ -22,7 +22,8 @@ The available background colors are an intentionally limited set of colors focus
 | `bg-base-raised` | `--theme-default-bg-base-raised` |
 | `bg-primary` | `--theme-default-bg-primary` |
 | `bg-primary-hover` | `--theme-default-bg-primary-hover` |
-| `bg-tint` | `--theme-default-bg-tint` |
+| `bg-tint-hi-contrast` | `--theme-default-bg-tint-hi-contrast` |
+| `bg-tint-lo-contrast` | `--theme-default-bg-tint-lo-contrast` |
 
 ## Text
 

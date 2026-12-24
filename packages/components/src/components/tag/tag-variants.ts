@@ -24,9 +24,9 @@ export const tagVariants = tv({
         // `data-hovered` comes from React Aria, so `Tag` itself, which isn't interactive, doesn't react.
         variant: {
             default: [
-                'bg-tint/80 border-field text-lo-contrast',
-                'data-hovered:bg-tint',
-                'pressed:bg-tint',
+                'bg-tint-hi-contrast/80 border-field text-lo-contrast',
+                'data-hovered:bg-tint-hi-contrast',
+                'pressed:bg-tint-hi-contrast',
             ],
             solid: [
                 'bg-primary border-field text-accent',

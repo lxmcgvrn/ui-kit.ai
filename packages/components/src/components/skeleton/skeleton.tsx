@@ -15,7 +15,7 @@ export function Skeleton(props: SkeletonProps) {
                 'animate-pulse',
                 'h-4 max-w-full',
                 'rounded-sm',
-                'bg-tint',
+                'bg-tint-hi-contrast',
                 props.className
             )}
         />

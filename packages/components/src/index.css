@@ -60,7 +60,8 @@ readable without knowing what it's on.
     --theme-default-text-hi-contrast: var(--theme-default-text-accent);
     --theme-default-text-lo-contrast: var(--theme-default-text-accent);
     --theme-default-text-placeholder: var(--theme-default-text-accent);
-    --theme-default-bg-tint: var(--theme-default-bg-primary);
+    --theme-default-bg-tint-hi-contrast: var(--theme-default-bg-primary-hover);
+    --theme-default-bg-tint-lo-contrast: var(--theme-default-bg-primary);
 }
 
 /*
