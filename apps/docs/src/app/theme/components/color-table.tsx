@@ -127,7 +127,7 @@ function CellColor({
             <TooltipTrigger>
                 <RACButton
                     className={twMerge(
-                        'border-default focus-ring flex size-10 items-center justify-center rounded-sm border',
+                        'focus-ring flex size-10 items-center justify-center rounded-sm',
                         className
                     )}
                 >
@@ -374,28 +374,28 @@ function RowRenderText(color: Color) {
         case Color.TEXT_ACCENT:
             return (
                 <RowColor
-                    className='bg-primary text-accent'
+                    className='border-default bg-primary text-accent border'
                     color={color}
                 />
             )
         case Color.TEXT_HI_CONTRAST:
             return (
                 <RowColor
-                    className='text-hi-contrast bg-transparent'
+                    className='border-default text-hi-contrast border'
                     color={color}
                 />
             )
         case Color.TEXT_LO_CONTRAST:
             return (
                 <RowColor
-                    className='text-lo-contrast bg-transparent'
+                    className='border-default text-lo-contrast border'
                     color={color}
                 />
             )
         case Color.TEXT_PLACEHOLDER:
             return (
                 <RowColor
-                    className='text-placeholder bg-transparent'
+                    className='border-default text-placeholder border'
                     color={color}
                 />
             )
