@@ -1,0 +1,62 @@
+import DateFieldDateAndTime from "@ui-kit.ai/components/date-field/examples/date-and-time";
+import DateFieldDefault from "@ui-kit.ai/components/date-field/examples/default";
+import DateFieldIsBorderless from "@ui-kit.ai/components/date-field/examples/is-borderless";
+import DateFieldIsDisabled from "@ui-kit.ai/components/date-field/examples/is-disabled";
+import DateFieldIsInvalid from "@ui-kit.ai/components/date-field/examples/is-invalid";
+import DateFieldIsReadOnly from "@ui-kit.ai/components/date-field/examples/is-read-only";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("date-field");
+
+<ComponentHeader name="date-field" />
+
+<ComponentPreview name="date-field/default">
+  <DateFieldDefault />
+</ComponentPreview>
+
+## Usage guidelines
+
+To set a date, use [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) in a Client Component, as a Server Component can't pass its dates to another component.
+
+## Examples
+
+### Borderless
+
+<ComponentPreview name="date-field/is-borderless">
+  <DateFieldIsBorderless />
+</ComponentPreview>
+
+### Date and time
+
+<ComponentPreview name="date-field/date-and-time">
+  <DateFieldDateAndTime />
+</ComponentPreview>
+
+### Disabled
+
+<ComponentPreview name="date-field/is-disabled">
+  <DateFieldIsDisabled />
+</ComponentPreview>
+
+### Invalid
+
+<ComponentPreview name="date-field/is-invalid">
+  <DateFieldIsInvalid />
+</ComponentPreview>
+
+### Read only
+
+<ComponentPreview name="date-field/is-read-only">
+  <DateFieldIsReadOnly />
+</ComponentPreview>
+
+## Props
+
+### DateField
+
+<Props component="DateField" />
+
+### DateInput
+
+<Props component="DateInput" />

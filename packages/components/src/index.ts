@@ -87,6 +87,18 @@ export {
   type CopyButtonRenderProps,
 } from "./components/copy-button/copy-button";
 export {
+  DateField,
+  type DateFieldProps,
+  DateInput,
+  type DateInputProps,
+} from "./components/date-field/date-field";
+export {
+  DateRangePicker,
+  DateRangePickerButton,
+  type DateRangePickerButtonProps,
+  type DateRangePickerProps,
+} from "./components/date-range-picker/date-range-picker";
+export {
   Description,
   type DescriptionProps,
 } from "./components/description/description";
@@ -173,6 +185,14 @@ export {
   type PopoverDialogProps,
   type PopoverProps,
 } from "./components/popover/popover";
+export {
+  RangeCalendar,
+  RangeCalendarGrid,
+  type RangeCalendarGridProps,
+  RangeCalendarHeader,
+  type RangeCalendarHeaderProps,
+  type RangeCalendarProps,
+} from "./components/range-calendar/range-calendar";
 export { RouterProvider } from "./components/router-provider/router-provider";
 export {
   SearchField,

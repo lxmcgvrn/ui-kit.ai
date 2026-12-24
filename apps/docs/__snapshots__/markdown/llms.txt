@@ -26,6 +26,8 @@
 - [ColorSwatch](https://ui-kit.ai/docs/components/color-swatch.md): `ColorSwatch` shows a preview of a color in a small square, such as next to the field that edits it.
 - [ComboBox](https://ui-kit.ai/docs/components/combo-box.md): `ComboBox` lets a user filter a list of options by typing in its input, then select one of the matches.
 - [CopyButton](https://ui-kit.ai/docs/components/copy-button.md): `CopyButton` copies text to the clipboard when it's pressed, then shows a check to confirm that.
+- [DateField](https://ui-kit.ai/docs/components/date-field.md): `DateField` lets a user type a date, or a date and time, one part at a time, with a label and help.
+- [DateRangePicker](https://ui-kit.ai/docs/components/date-range-picker.md): `DateRangePicker` lets a user type the start and end of a range, or pick it in a [`RangeCalendar`](https://ui-kit.ai/docs/components/range-calendar).
 - [Description](https://ui-kit.ai/docs/components/description.md): `Description` gives a field a line of help text, which screen readers read out along with the field.
 - [Dialog](https://ui-kit.ai/docs/components/dialog.md): `Dialog` shows content in an overlay above the rest of the page, such as a form or a question.
 - [Disclosure](https://ui-kit.ai/docs/components/disclosure.md): `Disclosure` is a section of content that expands and collapses when a user presses its button.
@@ -45,6 +47,7 @@
 - [Menu](https://ui-kit.ai/docs/components/menu.md): `Menu` shows a list of actions or options for a user to choose from, usually opened in a [`Popover`](https://ui-kit.ai/docs/components/popover).
 - [NavigationTree](https://ui-kit.ai/docs/components/navigation-tree.md): `NavigationTree` is a sidebar's list of links, in sections or nested, with the current page marked.
 - [Popover](https://ui-kit.ai/docs/components/popover.md): `Popover` is an overlay positioned next to the element that opens it, such as a [`Button`](https://ui-kit.ai/docs/components/button) or a field.
+- [RangeCalendar](https://ui-kit.ai/docs/components/range-calendar.md): `RangeCalendar` shows one or more months, where a user picks the start and the end of a range.
 - [SearchField](https://ui-kit.ai/docs/components/search-field.md): `SearchField` lets a user type a search query, and clear it with its button or by pressing Escape.
 - [Select](https://ui-kit.ai/docs/components/select.md): `Select` lets a user choose one option from a list, which opens in a [`Popover`](https://ui-kit.ai/docs/components/popover) when they press it.
 - [Skeleton](https://ui-kit.ai/docs/components/skeleton.md): `Skeleton` is an animated placeholder in the shape of content that's still loading, such as text.

@@ -1,0 +1,44 @@
+"use client";
+
+import { parseDate } from "@internationalized/date";
+import {
+  DateInput,
+  DateRangePicker,
+  DateRangePickerButton,
+  Description,
+  FieldGroup,
+  Label,
+  Popover,
+  PopoverDialog,
+  RangeCalendar,
+} from "@ui-kit.ai/components";
+
+export default function DateRangePickerIsDisabled() {
+  return (
+    <div className="w-full max-w-sm" data-example-layout>
+      <DateRangePicker
+        defaultValue={{
+          end: parseDate("2026-06-18"),
+          start: parseDate("2026-06-09"),
+        }}
+        isDisabled
+      >
+        <Label>Release dates</Label>
+        <FieldGroup>
+          <DateInput slot="start" />
+          <span aria-hidden>–</span>
+          <DateInput slot="end" />
+          <DateRangePickerButton />
+        </FieldGroup>
+        <Description>
+          Only show changes released between these dates.
+        </Description>
+        <Popover>
+          <PopoverDialog>
+            <RangeCalendar />
+          </PopoverDialog>
+        </Popover>
+      </DateRangePicker>
+    </div>
+  );
+}

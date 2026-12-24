@@ -1,0 +1,57 @@
+import DateRangePickerDefault from "@ui-kit.ai/components/date-range-picker/examples/default";
+import DateRangePickerInlineCalendar from "@ui-kit.ai/components/date-range-picker/examples/inline-calendar";
+import DateRangePickerIsDisabled from "@ui-kit.ai/components/date-range-picker/examples/is-disabled";
+import DateRangePickerIsInvalid from "@ui-kit.ai/components/date-range-picker/examples/is-invalid";
+import DateRangePickerIsReadOnly from "@ui-kit.ai/components/date-range-picker/examples/is-read-only";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("date-range-picker");
+
+<ComponentHeader name="date-range-picker" />
+
+<ComponentPreview name="date-range-picker/default">
+  <DateRangePickerDefault />
+</ComponentPreview>
+
+## Usage guidelines
+
+To set a date, use [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) in a Client Component, as a Server Component can't pass its dates to another component.
+
+## Examples
+
+### Disabled
+
+<ComponentPreview name="date-range-picker/is-disabled">
+  <DateRangePickerIsDisabled />
+</ComponentPreview>
+
+### Inline calendar
+
+Leave out the `Popover` where there's room for the calendar, such as in a `Dialog`. It takes the focus as it appears, unless `autoFocus` is `false`.
+
+<ComponentPreview name="date-range-picker/inline-calendar">
+  <DateRangePickerInlineCalendar />
+</ComponentPreview>
+
+### Invalid
+
+<ComponentPreview name="date-range-picker/is-invalid">
+  <DateRangePickerIsInvalid />
+</ComponentPreview>
+
+### Read only
+
+<ComponentPreview name="date-range-picker/is-read-only">
+  <DateRangePickerIsReadOnly />
+</ComponentPreview>
+
+## Props
+
+### DateRangePicker
+
+<Props component="DateRangePicker" />
+
+### DateRangePickerButton
+
+<Props component="DateRangePickerButton" />

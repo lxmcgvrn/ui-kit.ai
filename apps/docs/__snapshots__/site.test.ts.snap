@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`/ 1`] = `{"document":26672,"font":173580,"stylesheet":13280,"script":292135,"image":282932}`;
+exports[`/ 1`] = `{"document":27535,"font":173580,"stylesheet":13887,"script":292815,"image":260193}`;
 
 exports[`/404 1`] = `{"document":6279,"stylesheet":12683,"script":234685,"font":48250}`;
 
@@ -35,6 +35,10 @@ exports[`/docs/components/color-swatch 1`] = `{"document":20329,"font":173580,"s
 exports[`/docs/components/combo-box 1`] = `{"document":94473,"font":173580,"stylesheet":13294,"script":362141}`;
 
 exports[`/docs/components/copy-button 1`] = `{"document":28309,"font":173580,"stylesheet":13294,"script":287737}`;
+
+exports[`/docs/components/date-field 1`] = `{"document":32922,"font":173580,"stylesheet":13879,"script":322157}`;
+
+exports[`/docs/components/date-range-picker 1`] = `{"document":51906,"font":173580,"stylesheet":13879,"script":339705}`;
 
 exports[`/docs/components/description 1`] = `{"document":15185,"font":173580,"stylesheet":13294,"script":287879}`;
 
@@ -73,6 +77,8 @@ exports[`/docs/components/menu 1`] = `{"document":30481,"font":173580,"styleshee
 exports[`/docs/components/navigation-tree 1`] = `{"document":50250,"font":173580,"stylesheet":13312,"script":288175}`;
 
 exports[`/docs/components/popover 1`] = `{"document":34319,"font":173580,"stylesheet":13294,"script":288291}`;
+
+exports[`/docs/components/range-calendar 1`] = `{"document":38643,"font":173580,"stylesheet":13879,"script":313293}`;
 
 exports[`/docs/components/search-field 1`] = `{"document":44479,"font":173580,"stylesheet":13294,"script":287992}`;
 
