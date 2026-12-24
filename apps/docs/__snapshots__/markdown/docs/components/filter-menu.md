@@ -47,7 +47,7 @@ export default function FilterMenuDefault() {
 
 ### Applied
 
-A user can pick several values of a filter, or only one with `selectionMode="single"`.
+A user can pick several values of a filter, or only one of them with `selectionMode="single"`.
 
 ```tsx
 import { FilterMenu, FilterMenuGroup, type FilterMenuGroupValue } from "@ui-kit.ai/components";
@@ -88,7 +88,7 @@ export default function FilterMenuApplied() {
 
 ### Date range
 
-An option can open a dialog instead of being picked, as a filter only changes when its `value` does.
+An option can open a dialog instead of being picked, as a filter changes only with its `value`.
 
 ```tsx
 import { DateFormatter, parseDate } from "@internationalized/date";
@@ -249,4 +249,4 @@ function parseRange(value: string) {
 | `onChange` (required) | `(value: FilterMenuGroupValue) => void` | Called with the next value when a user adds, changes or removes a filter. |
 | `value` (required) | `FilterMenuGroupValue` | The ids of the picked values, by the `id` of their filter. A filter without any is left out. |
 
-Also takes the standard props of its element.
+Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
