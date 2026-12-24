@@ -80,7 +80,8 @@ export function Breadcrumb({
         <>
           <Link
             {...props}
-            className={isCurrent ? "text-placeholder" : undefined}
+            // The current page counts as disabled, but nothing is blocked.
+            className={isCurrent ? "disabled:cursor-auto" : undefined}
           />
           {!isCurrent && (
             <IconChevronRight aria-hidden className="text-hi-contrast svg-lh" />

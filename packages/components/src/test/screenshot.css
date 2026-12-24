@@ -13,4 +13,8 @@
   body {
     font-family: "Inter Variable", sans-serif;
   }
+
+  ::selection {
+    @apply bg-primary text-accent;
+  }
 }
