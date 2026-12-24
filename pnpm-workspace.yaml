@@ -4,7 +4,6 @@ packages:
   - tooling/*
 saveExact: true
 catalogMode: prefer
-cleanupUnusedCatalogs: true
 # Minutes: 7 days
 minimumReleaseAge: 10080
 allowBuilds:
