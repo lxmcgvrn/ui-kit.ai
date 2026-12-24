@@ -23,6 +23,16 @@ import { Link } from "@ui-kit.ai/components";
 </Link>
 ```
 
+### Disabled
+
+```tsx
+import { Link } from "@ui-kit.ai/components";
+
+<Link href="#" isDisabled>
+  Read the docs
+</Link>
+```
+
 ### In text
 
 Underline a link in a sentence, as its color alone doesn't set it apart from the text around it.

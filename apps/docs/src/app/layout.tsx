@@ -54,7 +54,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      className={`${jetBrainsMono.variable} scroll-pt-14 scroll-smooth`}
+      className={`${jetBrainsMono.variable} scroll-pt-14 overscroll-none scroll-smooth`}
       data-scroll-behavior="smooth"
       lang="en"
     >

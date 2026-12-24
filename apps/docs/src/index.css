@@ -8,3 +8,13 @@
 @theme {
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
+
+@layer base {
+  :root {
+    @apply bg-base text-lo-contrast;
+  }
+
+  ::selection {
+    @apply bg-primary text-accent;
+  }
+}

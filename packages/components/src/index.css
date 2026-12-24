@@ -1,16 +1,17 @@
 @import "@ui-kit.ai/theme/style.css";
 
-/*
-████████╗██╗  ██╗███████╗███╗   ███╗███████╗
-╚══██╔══╝██║  ██║██╔════╝████╗ ████║██╔════╝
-   ██║   ███████║█████╗  ██╔████╔██║█████╗  
-   ██║   ██╔══██║██╔══╝  ██║╚██╔╝██║██╔══╝  
-   ██║   ██║  ██║███████╗██║ ╚═╝ ██║███████╗
-   ╚═╝   ╚═╝  ╚═╝╚══════╝╚═╝     ╚═╝╚══════╝
-*/
-
 @theme {
   --default-transition-duration: 50ms;
+}
+
+/*
+The theme's colors take their light or dark value from the color scheme, so
+components follow the system's unless the app sets its own.
+*/
+@layer base {
+  :root {
+    color-scheme: dark light;
+  }
 }
 
 /*
@@ -62,75 +63,4 @@ readable without knowing what it's on.
   --theme-default-text-placeholder: var(--theme-default-text-accent);
   --theme-default-bg-tint-hi-contrast: var(--theme-default-bg-primary-hover);
   --theme-default-bg-tint-lo-contrast: var(--theme-default-bg-primary);
-}
-
-/*
-██████╗  █████╗ ███████╗███████╗
-██╔══██╗██╔══██╗██╔════╝██╔════╝
-██████╔╝███████║███████╗█████╗  
-██╔══██╗██╔══██║╚════██║██╔══╝  
-██████╔╝██║  ██║███████║███████╗                                   
-/*
-
-/* Scale up hit targets on high resolution mobile devices. */
-@media (min-resolution: 200dpi) {
-  :root {
-    font-size: 18px;
-  }
-}
-
-:root {
-  @apply bg-base text-lo-contrast;
-  color-scheme: dark light;
-
-  scrollbar-color: var(--gray-400) transparent;
-  accent-color: var(--color-accent);
-  overscroll-behavior: none; /* Prevents scroll chaining */
-
-  font-size: 16px; /* Basis for REM units */
-
-  -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
-  -webkit-text-size-adjust: 100%; /* Prevents iOS from resizing text */
-  -webkit-tap-highlight-color: transparent; /* Prevents iOS from highlighting text on tap */
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased; /* Smoother fonts on webkit browsers */
-  -moz-osx-font-smoothing: grayscale; /* Smoother fonts on Firefox */
-}
-
-body {
-  font-family: "Inter", sans-serif;
-}
-
-p:not(:last-child) {
-  margin-bottom: calc(var(--spacing) * 4);
-}
-
-strong {
-  font-weight: 500;
-  color: var(--theme-default-text-hi-contrast);
-}
-
-/* Global colors for highlighted text */
-::selection {
-  background: var(--theme-default-bg-primary);
-  color: var(--theme-default-text-accent);
-}
-
-textarea {
-  resize: vertical; /* user can resize vertically, but width is fixed */
-}
-
-/* Hide the user agent default clear button on search inputs */
-[type="search"]::-webkit-search-cancel-button,
-[type="search"]::-webkit-search-decoration {
-  -webkit-appearance: none;
-  appearance: none;
-}
-
-/* Override cursor for all disabled elements */
-[disabled],
-[aria-disabled="true"] {
-  cursor: not-allowed;
 }

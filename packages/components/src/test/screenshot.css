@@ -4,6 +4,17 @@
 @plugin "tailwindcss-react-aria-components";
 @source "..";
 
-body {
-  font-family: "Inter Variable", sans-serif;
+/* The page around an example, as the docs draw it. */
+@layer base {
+  :root {
+    @apply bg-base text-lo-contrast;
+  }
+
+  body {
+    font-family: "Inter Variable", sans-serif;
+  }
+
+  ::selection {
+    @apply bg-primary text-accent;
+  }
 }

@@ -28,6 +28,7 @@ const linkStyles = tv({
   base: [
     "text-hi-contrast",
     "decoration-(--theme-default-text-lo-contrast) hover:underline",
+    "disabled:text-placeholder disabled:cursor-not-allowed",
     "focus-ring rounded-sm",
   ],
 });

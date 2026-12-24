@@ -140,7 +140,7 @@ const tabStyles = tv({
     "selected:text-hi-contrast",
     "selected:border-(--theme-default-bg-primary)",
     // disabled
-    "disabled:text-placeholder",
+    "disabled:text-placeholder disabled:cursor-not-allowed",
     "disabled:selected:text-lo-contrast forced-color-adjust-none",
     // horizontal
     "group-orientation-horizontal/tabs:border-b",

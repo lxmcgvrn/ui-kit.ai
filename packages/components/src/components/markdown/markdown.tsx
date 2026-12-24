@@ -148,7 +148,16 @@ const COMPONENTS = {
       )}
     />
   ),
+  p: ({ node: _node, ...props }) => (
+    <p {...props} className={twMerge("not-last:mb-4", props.className)} />
+  ),
   pre: MarkdownPre,
+  strong: ({ node: _node, ...props }) => (
+    <strong
+      {...props}
+      className={twMerge("text-hi-contrast font-medium", props.className)}
+    />
+  ),
   ul: ({ node: _node, ...props }) => (
     <ul
       {...props}
