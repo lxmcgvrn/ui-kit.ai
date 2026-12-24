@@ -31,9 +31,9 @@ export default function ComboBoxWithConform({
     },
     shouldRevalidate: "onInput",
   });
-  const control = useRef<HTMLInputElement>(null);
+  const controlRef = useRef<HTMLInputElement>(null);
   const { blur, change, register, value } = useControl({
-    onFocus: () => control.current?.focus(),
+    onFocus: () => controlRef.current?.focus(),
   });
 
   return (
@@ -54,7 +54,7 @@ export default function ComboBoxWithConform({
       >
         <Label>License</Label>
         <ComboBoxFieldGroup>
-          <ComboBoxInput ref={control} />
+          <ComboBoxInput ref={controlRef} />
           <ComboBoxButton />
         </ComboBoxFieldGroup>
         <FieldError>{fields.license.errors}</FieldError>

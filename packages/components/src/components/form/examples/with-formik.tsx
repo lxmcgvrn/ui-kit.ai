@@ -16,8 +16,8 @@ export default function FormWithFormik({
 }: {
   onSubmit?: (values: { email: string; username: string }) => void;
 }) {
-  const emailInput = useRef<HTMLInputElement>(null);
-  const usernameInput = useRef<HTMLInputElement>(null);
+  const emailInputRef = useRef<HTMLInputElement>(null);
+  const usernameInputRef = useRef<HTMLInputElement>(null);
   const formik = useFormik({
     initialValues: { email: "", username: "" },
     onSubmit: (values) => onSubmit?.(values),
@@ -34,9 +34,9 @@ export default function FormWithFormik({
         // Formik doesn't move focus, and sets its errors after this handler, so validate again.
         const errors = validate(formik.values);
         if (errors.email !== undefined) {
-          emailInput.current?.focus();
+          emailInputRef.current?.focus();
         } else if (errors.username !== undefined) {
-          usernameInput.current?.focus();
+          usernameInputRef.current?.focus();
         }
       }}
       validationBehavior="aria"
@@ -50,7 +50,7 @@ export default function FormWithFormik({
         value={formik.values.email}
       >
         <Label>Email address</Label>
-        <Input ref={emailInput} />
+        <Input ref={emailInputRef} />
         <FieldError>{email.error}</FieldError>
       </TextField>
       <TextField
@@ -61,7 +61,7 @@ export default function FormWithFormik({
         value={formik.values.username}
       >
         <Label>Username</Label>
-        <Input ref={usernameInput} />
+        <Input ref={usernameInputRef} />
         <FieldError>{username.error}</FieldError>
       </TextField>
       <Button type="submit" variant="primary">

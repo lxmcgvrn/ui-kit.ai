@@ -34,10 +34,10 @@ export default function CheckboxFieldWithConform({
     },
     shouldRevalidate: "onInput",
   });
-  const control = useRef<HTMLInputElement>(null);
+  const controlRef = useRef<HTMLInputElement>(null);
   const { blur, change, checked, register } = useControl({
     defaultChecked: false,
-    onFocus: () => control.current?.focus(),
+    onFocus: () => controlRef.current?.focus(),
   });
 
   return (
@@ -50,7 +50,7 @@ export default function CheckboxFieldWithConform({
         type="checkbox"
       />
       <CheckboxField
-        inputRef={control}
+        inputRef={controlRef}
         isInvalid={!fields.agreed.valid}
         isRequired
         isSelected={checked ?? false}

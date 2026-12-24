@@ -18,7 +18,7 @@ export default function ComboBoxWithFormik({
 }: {
   onSubmit?: (values: { license: null | string }) => void;
 }) {
-  const control = useRef<HTMLInputElement>(null);
+  const controlRef = useRef<HTMLInputElement>(null);
   const formik = useFormik({
     initialValues: { license: null as null | string },
     onSubmit: (values) => onSubmit?.(values),
@@ -33,7 +33,7 @@ export default function ComboBoxWithFormik({
         formik.handleSubmit(event);
         // Formik doesn't move focus, and sets its errors after this handler, so validate again.
         if (validate(formik.values).license !== undefined) {
-          control.current?.focus();
+          controlRef.current?.focus();
         }
       }}
       validationBehavior="aria"
@@ -52,7 +52,7 @@ export default function ComboBoxWithFormik({
       >
         <Label>License</Label>
         <ComboBoxFieldGroup>
-          <ComboBoxInput ref={control} />
+          <ComboBoxInput ref={controlRef} />
           <ComboBoxButton />
         </ComboBoxFieldGroup>
         <FieldError>{error}</FieldError>

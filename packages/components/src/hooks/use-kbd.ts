@@ -54,7 +54,7 @@ export function useKbd(
   map: [shortcut: string, callback: () => void][],
   { disableTextInputs = true }: UseKbdShortcutsOptions = {},
 ) {
-  const lastEvents = useRef<KeyboardEvent[]>([]);
+  const lastEventsRef = useRef<KeyboardEvent[]>([]);
 
   useEffect(() => {
     const shortcuts = map.map(([shortcut, callback]) => ({
@@ -75,17 +75,17 @@ export function useKbd(
         return;
       }
 
-      lastEvents.current = [...lastEvents.current, event].slice(-longest);
+      lastEventsRef.current = [...lastEventsRef.current, event].slice(-longest);
       const match = shortcuts.find(({ presses }) =>
         presses.every((press, index) =>
-          isPressed(press, lastEvents.current.at(index - presses.length)),
+          isPressed(press, lastEventsRef.current.at(index - presses.length)),
         ),
       );
       if (match == null) {
         return;
       }
 
-      lastEvents.current = [];
+      lastEventsRef.current = [];
       event.preventDefault();
       event.stopPropagation();
       match.callback();

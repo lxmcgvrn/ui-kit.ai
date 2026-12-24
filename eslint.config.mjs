@@ -118,6 +118,12 @@ const RESTRICTED_SYNTAX = [
       "ImportDeclaration[source.value='react-aria-components'] ImportSpecifier[imported.name=/^[A-Z]/]:not([local.name=/^RAC/])",
   },
   {
+    message:
+      "End a ref's name in `Ref`, as in `buttonRef`, so that React's lint rules can tell it's a ref.",
+    selector:
+      "VariableDeclarator[init.callee.name='useRef'][id.name!=/^ref$|Ref$/]",
+  },
+  {
     // A longer class list rarely fits on a line.
     message:
       "Move a class list of over 70 characters to `tv`, as an array with a string for each group of related classes.",

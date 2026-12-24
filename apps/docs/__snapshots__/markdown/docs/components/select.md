@@ -203,12 +203,12 @@ export default function SelectWithTanStackForm({
 }: {
   onSubmit?: (values: { license: null | string }) => void;
 }) {
-  const control = useRef<HTMLButtonElement>(null);
+  const controlRef = useRef<HTMLButtonElement>(null);
   const form = useForm({
     defaultValues: { license: null as null | string },
     onSubmit: ({ value }) => onSubmit?.(value),
     // TanStack Form doesn't move focus, so focus the control when a submit fails.
-    onSubmitInvalid: () => control.current?.focus(),
+    onSubmitInvalid: () => controlRef.current?.focus(),
     validationLogic: revalidateLogic(),
   });
 
@@ -243,7 +243,7 @@ export default function SelectWithTanStackForm({
             value={field.state.value}
           >
             <Label>License</Label>
-            <SelectButton ref={control} />
+            <SelectButton ref={controlRef} />
             <FieldError>{field.state.meta.errors[0]}</FieldError>
           </Select>
         )}
@@ -283,9 +283,9 @@ export default function SelectWithConform({
     },
     shouldRevalidate: "onInput",
   });
-  const control = useRef<HTMLButtonElement>(null);
+  const controlRef = useRef<HTMLButtonElement>(null);
   const { blur, change, register, value } = useControl({
-    onFocus: () => control.current?.focus(),
+    onFocus: () => controlRef.current?.focus(),
   });
 
   return (
@@ -305,7 +305,7 @@ export default function SelectWithConform({
         value={value ?? null}
       >
         <Label>License</Label>
-        <SelectButton ref={control} />
+        <SelectButton ref={controlRef} />
         <FieldError>{fields.license.errors}</FieldError>
       </Select>
       <Button type="submit" variant="primary">
@@ -391,7 +391,7 @@ export default function SelectWithFormik({
 }: {
   onSubmit?: (values: { license: null | string }) => void;
 }) {
-  const control = useRef<HTMLButtonElement>(null);
+  const controlRef = useRef<HTMLButtonElement>(null);
   const formik = useFormik({
     initialValues: { license: null as null | string },
     onSubmit: (values) => onSubmit?.(values),
@@ -406,7 +406,7 @@ export default function SelectWithFormik({
         formik.handleSubmit(event);
         // Formik doesn't move focus, and sets its errors after this handler, so validate again.
         if (validate(formik.values).license !== undefined) {
-          control.current?.focus();
+          controlRef.current?.focus();
         }
       }}
       validationBehavior="aria"
@@ -424,7 +424,7 @@ export default function SelectWithFormik({
         value={formik.values.license}
       >
         <Label>License</Label>
-        <SelectButton ref={control} />
+        <SelectButton ref={controlRef} />
         <FieldError>{error}</FieldError>
       </Select>
       <Button type="submit" variant="primary">

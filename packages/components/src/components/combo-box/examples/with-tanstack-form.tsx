@@ -18,12 +18,12 @@ export default function ComboBoxWithTanStackForm({
 }: {
   onSubmit?: (values: { license: null | string }) => void;
 }) {
-  const control = useRef<HTMLInputElement>(null);
+  const controlRef = useRef<HTMLInputElement>(null);
   const form = useForm({
     defaultValues: { license: null as null | string },
     onSubmit: ({ value }) => onSubmit?.(value),
     // TanStack Form doesn't move focus, so focus the control when a submit fails.
-    onSubmitInvalid: () => control.current?.focus(),
+    onSubmitInvalid: () => controlRef.current?.focus(),
     validationLogic: revalidateLogic(),
   });
 
@@ -59,7 +59,7 @@ export default function ComboBoxWithTanStackForm({
           >
             <Label>License</Label>
             <ComboBoxFieldGroup>
-              <ComboBoxInput ref={control} />
+              <ComboBoxInput ref={controlRef} />
               <ComboBoxButton />
             </ComboBoxFieldGroup>
             <FieldError>{field.state.meta.errors[0]}</FieldError>
