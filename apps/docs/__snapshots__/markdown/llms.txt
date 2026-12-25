@@ -56,6 +56,7 @@
 - [RangeCalendar](https://ui-kit.ai/docs/components/range-calendar.md): `RangeCalendar` shows one or more months, where a user picks the start and the end of a range.
 - [SearchField](https://ui-kit.ai/docs/components/search-field.md): `SearchField` lets a user type a search query, and clear it with its button or by pressing Escape.
 - [Select](https://ui-kit.ai/docs/components/select.md): `Select` lets a user choose one option from a list, which opens in a [`Popover`](https://ui-kit.ai/docs/components/popover) when they press it.
+- [Separator](https://ui-kit.ai/docs/components/separator.md): `Separator` draws a thin line between two groups of content, across a column or down a row.
 - [Skeleton](https://ui-kit.ai/docs/components/skeleton.md): `Skeleton` is an animated placeholder in the shape of content that's still loading, such as text.
 - [Slider](https://ui-kit.ai/docs/components/slider.md): `Slider` lets a user drag a thumb along a track to pick a number, or two thumbs to pick a range.
 - [SwitchField](https://ui-kit.ai/docs/components/switch-field.md): `SwitchField` turns a setting on or off at once. In a form that is submitted, use [`CheckboxField`](https://ui-kit.ai/docs/components/checkbox-field).
@@ -66,5 +67,6 @@
 - [TextField](https://ui-kit.ai/docs/components/text-field.md): `TextField` lets a user enter a single line of plain text with the keyboard, with a label and help.
 - [ToggleButton](https://ui-kit.ai/docs/components/toggle-button.md): `ToggleButton` turns something on or off, such as bold text, and stays pressed in while it is on.
 - [ToggleButtonGroup](https://ui-kit.ai/docs/components/toggle-button-group.md): `ToggleButtonGroup` joins several [`ToggleButton`](https://ui-kit.ai/docs/components/toggle-button)s, and lets a user turn on one, or any number.
+- [Toolbar](https://ui-kit.ai/docs/components/toolbar.md): `Toolbar` groups controls in a row or a column, and moves between them with the arrow keys.
 - [Tooltip](https://ui-kit.ai/docs/components/tooltip.md): `Tooltip` shows a short description of an element while a user hovers over it or has it focused.
 - [TopNav](https://ui-kit.ai/docs/components/top-nav.md): `TopNav` is a bar of navigation at the top of the page, which stays in view while the page scrolls.

@@ -32,7 +32,7 @@ exports[`/docs/components/color-slider 1`] = `{"document":24603,"font":173580,"s
 
 exports[`/docs/components/color-swatch 1`] = `{"document":20329,"font":173580,"stylesheet":13294,"script":302404}`;
 
-exports[`/docs/components/combo-box 1`] = `{"document":94473,"font":173580,"stylesheet":13294,"script":362141}`;
+exports[`/docs/components/combo-box 1`] = `{"document":97593,"font":173580,"stylesheet":14753,"script":364030}`;
 
 exports[`/docs/components/copy-button 1`] = `{"document":28309,"font":173580,"stylesheet":13294,"script":287737}`;
 
@@ -70,7 +70,7 @@ exports[`/docs/components/label 1`] = `{"document":15134,"font":173580,"styleshe
 
 exports[`/docs/components/link 1`] = `{"document":25788,"font":173580,"stylesheet":13294,"script":287737}`;
 
-exports[`/docs/components/list-box 1`] = `{"document":32947,"font":173580,"stylesheet":13294,"script":287737}`;
+exports[`/docs/components/list-box 1`] = `{"document":36037,"font":173580,"stylesheet":14753,"script":289806}`;
 
 exports[`/docs/components/loader 1`] = `{"document":13933,"font":173580,"stylesheet":13294,"script":287737}`;
 
@@ -94,7 +94,9 @@ exports[`/docs/components/range-calendar 1`] = `{"document":38643,"font":173580,
 
 exports[`/docs/components/search-field 1`] = `{"document":44479,"font":173580,"stylesheet":13294,"script":287992}`;
 
-exports[`/docs/components/select 1`] = `{"document":74103,"font":173580,"stylesheet":13294,"script":355339}`;
+exports[`/docs/components/select 1`] = `{"document":77287,"font":173580,"stylesheet":14753,"script":357223}`;
+
+exports[`/docs/components/separator 1`] = `{"document":20834,"font":173580,"stylesheet":14753,"script":289869}`;
 
 exports[`/docs/components/skeleton 1`] = `{"document":14153,"font":173580,"stylesheet":13294,"script":287737}`;
 
@@ -115,6 +117,8 @@ exports[`/docs/components/text-field 1`] = `{"document":82892,"font":173580,"sty
 exports[`/docs/components/toggle-button 1`] = `{"document":28797,"font":173580,"stylesheet":14745,"script":290912}`;
 
 exports[`/docs/components/toggle-button-group 1`] = `{"document":26161,"font":173580,"stylesheet":14745,"script":291041}`;
+
+exports[`/docs/components/toolbar 1`] = `{"document":24480,"font":173580,"stylesheet":14753,"script":291721}`;
 
 exports[`/docs/components/tooltip 1`] = `{"document":38988,"font":173580,"stylesheet":13294,"script":287737}`;
 
