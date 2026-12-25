@@ -15,6 +15,7 @@
 - [Avatar](https://ui-kit.ai/docs/components/avatar.md): `Avatar` shows a person's picture, or the initials of their name when there's no picture to show.
 - [Breadcrumbs](https://ui-kit.ai/docs/components/breadcrumbs.md): `Breadcrumbs` show where the current page sits in an application, as a trail of links leading to it.
 - [Button](https://ui-kit.ai/docs/components/button.md): `Button` performs an action when a user presses it with a mouse, by touch or with the keyboard.
+- [Calendar](https://ui-kit.ai/docs/components/calendar.md): `Calendar` shows the days of a month, for a user to pick one with a click or with the arrow keys.
 - [Card](https://ui-kit.ai/docs/components/card.md): `Card` groups related content in a framed box, with an optional header, title, body and a footer.
 - [Chat](https://ui-kit.ai/docs/components/chat.md): `Chat` shows a conversation as a list of messages, with ours on the right and theirs on the left.
 - [CheckboxField](https://ui-kit.ai/docs/components/checkbox-field.md): `CheckboxField` lets a user turn an option on or off, on its own or as one of a [`CheckboxGroup`](https://ui-kit.ai/docs/components/checkbox-group).

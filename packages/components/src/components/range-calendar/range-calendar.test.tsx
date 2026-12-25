@@ -3,11 +3,8 @@ import { createRef } from "react";
 import { expect, test, vi } from "vitest";
 import { render } from "vitest-browser-react";
 
-import {
-  RangeCalendar,
-  RangeCalendarGrid,
-  RangeCalendarHeader,
-} from "./range-calendar";
+import { CalendarGrid } from "../calendar/calendar";
+import { RangeCalendar } from "./range-calendar";
 
 const june = parseDate("2026-06-01");
 
@@ -59,8 +56,8 @@ test("shows a grid for each of several months", async () => {
       defaultFocusedValue={june}
       visibleDuration={{ months: 2 }}
     >
-      <RangeCalendarGrid />
-      <RangeCalendarGrid offset={{ months: 1 }} />
+      <CalendarGrid />
+      <CalendarGrid offset={{ months: 1 }} />
     </RangeCalendar>,
   );
 
@@ -105,50 +102,31 @@ test("gives its render props to `className` and `children`", async () => {
   await expect.element(screen.getByText("Closed")).toBeVisible();
 });
 
-test("allows overriding each part's styles with `className`", async () => {
-  const parts = (className: Record<string, string> = {}) => (
-    <RangeCalendar
-      aria-label="Release"
-      className={className.calendar}
-      data-testid="calendar"
-    >
-      <RangeCalendarHeader className={className.header} data-testid="header" />
-      <RangeCalendarGrid className={className.grid} />
-    </RangeCalendar>
+test("allows overriding its styles with `className`", async () => {
+  const screen = await render(
+    <RangeCalendar aria-label="Release" data-testid="calendar" />,
   );
-  const screen = await render(parts());
   const calendar = screen.getByTestId("calendar");
-  const header = screen.getByTestId("header");
-  const grid = screen.getByRole("grid");
   await expect.element(calendar).toHaveClass("w-fit");
-  await expect.element(header).toHaveClass("absolute");
-  await expect.element(grid).toHaveClass("border-separate");
 
   await screen.rerender(
-    parts({ calendar: "w-full", grid: "border-collapse", header: "static" }),
+    <RangeCalendar
+      aria-label="Release"
+      className="w-full"
+      data-testid="calendar"
+    />,
   );
 
   await expect.element(calendar).toHaveClass("w-full");
   await expect.element(calendar).not.toHaveClass("w-fit");
-  await expect.element(header).toHaveClass("static");
-  await expect.element(header).not.toHaveClass("absolute");
-  await expect.element(grid).toHaveClass("border-collapse");
-  await expect.element(grid).not.toHaveClass("border-separate");
 });
 
-test("gives refs to each of its parts", async () => {
-  const calendar = createRef<HTMLDivElement>();
-  const header = createRef<HTMLElement>();
-  const grid = createRef<HTMLTableElement>();
+test("gives its ref to its root element", async () => {
+  const ref = createRef<HTMLDivElement>();
 
   const screen = await render(
-    <RangeCalendar aria-label="Release" data-testid="calendar" ref={calendar}>
-      <RangeCalendarHeader data-testid="header" ref={header} />
-      <RangeCalendarGrid ref={grid} />
-    </RangeCalendar>,
+    <RangeCalendar aria-label="Release" data-testid="calendar" ref={ref} />,
   );
 
-  expect(calendar.current).toBe(screen.getByTestId("calendar").element());
-  expect(header.current).toBe(screen.getByTestId("header").element());
-  expect(grid.current).toBe(screen.getByRole("grid").element());
+  expect(ref.current).toBe(screen.getByTestId("calendar").element());
 });
