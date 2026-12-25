@@ -1,0 +1,41 @@
+import ToggleButtonGroupDefault from "@ui-kit.ai/components/toggle-button-group/examples/default";
+import ToggleButtonGroupIsDisabled from "@ui-kit.ai/components/toggle-button-group/examples/is-disabled";
+import ToggleButtonGroupSelectionModeMultiple from "@ui-kit.ai/components/toggle-button-group/examples/selection-mode-multiple";
+import ToggleButtonGroupOrientationVertical from "@ui-kit.ai/components/toggle-button-group/examples/orientation-vertical";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () =>
+  getComponentMetadata("toggle-button-group");
+
+<ComponentHeader name="toggle-button-group" />
+
+<ComponentPreview name="toggle-button-group/default">
+  <ToggleButtonGroupDefault />
+</ComponentPreview>
+
+## Examples
+
+### Disabled
+
+<ComponentPreview name="toggle-button-group/is-disabled">
+  <ToggleButtonGroupIsDisabled />
+</ComponentPreview>
+
+### Multiple selection
+
+<ComponentPreview name="toggle-button-group/selection-mode-multiple">
+  <ToggleButtonGroupSelectionModeMultiple />
+</ComponentPreview>
+
+### Vertical
+
+<ComponentPreview name="toggle-button-group/orientation-vertical">
+  <ToggleButtonGroupOrientationVertical />
+</ComponentPreview>
+
+## Props
+
+### ToggleButtonGroup
+
+<Props component="ToggleButtonGroup" />

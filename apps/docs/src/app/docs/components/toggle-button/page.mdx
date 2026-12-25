@@ -1,0 +1,40 @@
+import ToggleButtonDefault from "@ui-kit.ai/components/toggle-button/examples/default";
+import ToggleButtonIsDisabled from "@ui-kit.ai/components/toggle-button/examples/is-disabled";
+import ToggleButtonIsIcon from "@ui-kit.ai/components/toggle-button/examples/is-icon";
+import ToggleButtonVariantTertiary from "@ui-kit.ai/components/toggle-button/examples/variant-tertiary";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("toggle-button");
+
+<ComponentHeader name="toggle-button" />
+
+<ComponentPreview name="toggle-button/default">
+  <ToggleButtonDefault />
+</ComponentPreview>
+
+## Examples
+
+### Disabled
+
+<ComponentPreview name="toggle-button/is-disabled">
+  <ToggleButtonIsDisabled />
+</ComponentPreview>
+
+### Icon
+
+<ComponentPreview name="toggle-button/is-icon">
+  <ToggleButtonIsIcon />
+</ComponentPreview>
+
+### Tertiary
+
+<ComponentPreview name="toggle-button/variant-tertiary">
+  <ToggleButtonVariantTertiary />
+</ComponentPreview>
+
+## Props
+
+### ToggleButton
+
+<Props component="ToggleButton" />
