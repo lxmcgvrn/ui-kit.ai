@@ -25,6 +25,7 @@
 - [ColorField](https://ui-kit.ai/docs/components/color-field.md): `ColorField` lets a user type a color as a hex value, or edit one of its channels, such as the hue.
 - [ColorSlider](https://ui-kit.ai/docs/components/color-slider.md): `ColorSlider` lets a user drag a thumb to adjust one channel of a color, such as its hue or alpha.
 - [ColorSwatch](https://ui-kit.ai/docs/components/color-swatch.md): `ColorSwatch` shows a preview of a color in a small square, such as next to the field that edits it.
+- [ColorSwatchPicker](https://ui-kit.ai/docs/components/color-swatch-picker.md): `ColorSwatchPicker` lets a user pick one color from a short list, each shown as a [`ColorSwatch`](https://ui-kit.ai/docs/components/color-swatch).
 - [ComboBox](https://ui-kit.ai/docs/components/combo-box.md): `ComboBox` lets a user filter a list of options by typing in its input, then select one of the matches.
 - [CopyButton](https://ui-kit.ai/docs/components/copy-button.md): `CopyButton` copies text to the clipboard when it's pressed, then shows a check to confirm that.
 - [DateField](https://ui-kit.ai/docs/components/date-field.md): `DateField` lets a user type a date, or a date and time, one part at a time, with a label and help.

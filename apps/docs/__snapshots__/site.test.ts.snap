@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`/ 1`] = `{"document":33424,"font":173580,"stylesheet":15834,"script":294542,"image":269658}`;
+exports[`/ 1`] = `{"document":33913,"font":173580,"stylesheet":15880,"script":294542,"image":251247}`;
 
 exports[`/404 1`] = `{"document":6529,"stylesheet":14699,"script":238757,"font":48250}`;
 
@@ -33,6 +33,8 @@ exports[`/docs/components/color-field 1`] = `{"document":33412,"font":173580,"st
 exports[`/docs/components/color-slider 1`] = `{"document":25359,"font":173580,"stylesheet":15805,"script":318880}`;
 
 exports[`/docs/components/color-swatch 1`] = `{"document":21324,"font":173580,"stylesheet":14699,"script":304543}`;
+
+exports[`/docs/components/color-swatch-picker 1`] = `{"document":28322,"font":173580,"stylesheet":15880,"script":306456}`;
 
 exports[`/docs/components/combo-box 1`] = `{"document":97464,"font":173580,"stylesheet":14699,"script":364192}`;
 

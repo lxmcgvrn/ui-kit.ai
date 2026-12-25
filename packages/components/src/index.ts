@@ -74,6 +74,12 @@ export {
   type ColorSliderProps,
 } from "./components/color-slider/color-slider";
 export {
+  ColorSwatchPicker,
+  ColorSwatchPickerItem,
+  type ColorSwatchPickerItemProps,
+  type ColorSwatchPickerProps,
+} from "./components/color-swatch-picker/color-swatch-picker";
+export {
   ColorSwatch,
   type ColorSwatchProps,
 } from "./components/color-swatch/color-swatch";
