@@ -243,10 +243,10 @@ function parseRange(value: string) {
 
 ### FilterMenuGroup
 
+Takes any prop of [the `<div>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div), such as `role` or `onClick`, and these of its own:
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `children` (required) | `React.ReactNode` | A `FilterMenu` for each property to filter by. |
 | `onChange` (required) | `(value: FilterMenuGroupValue) => void` | Called with the next value when a user adds, changes or removes a filter. |
 | `value` (required) | `FilterMenuGroupValue` | The ids of the picked values, by the `id` of their filter. A filter without any is left out. |
-
-Also takes any other prop of [the `<div>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div), such as `role`, `tabIndex` or `onClick`.
