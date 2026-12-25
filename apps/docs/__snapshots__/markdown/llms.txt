@@ -64,5 +64,7 @@
 - [Tag](https://ui-kit.ai/docs/components/tag.md): `Tag` is a short piece of information, such as a status or a category, and is often one of a group.
 - [TextArea](https://ui-kit.ai/docs/components/text-area.md): `TextArea` lets a user enter text that spans several lines, such as a comment or a long message.
 - [TextField](https://ui-kit.ai/docs/components/text-field.md): `TextField` lets a user enter a single line of plain text with the keyboard, with a label and help.
+- [ToggleButton](https://ui-kit.ai/docs/components/toggle-button.md): `ToggleButton` turns something on or off, such as bold text, and stays pressed in while it is on.
+- [ToggleButtonGroup](https://ui-kit.ai/docs/components/toggle-button-group.md): `ToggleButtonGroup` joins several [`ToggleButton`](https://ui-kit.ai/docs/components/toggle-button)s, and lets a user turn on one, or any number.
 - [Tooltip](https://ui-kit.ai/docs/components/tooltip.md): `Tooltip` shows a short description of an element while a user hovers over it or has it focused.
 - [TopNav](https://ui-kit.ai/docs/components/top-nav.md): `TopNav` is a bar of navigation at the top of the page, which stays in view while the page scrolls.

@@ -7,11 +7,11 @@ import type {
 } from "react-aria-components";
 
 import { Button as RACButton, Link as RACLink } from "react-aria-components";
-import { tv } from "tailwind-variants";
 
 import type { Intent } from "../../types/intent";
 
 import { mergeClassName } from "../../lib/merge-class-name";
+import { buttonStyles } from "../../styles/button";
 import { renderSlot, type SlotNode } from "../../types/slotted-node";
 import { Loader } from "../loader/loader";
 
@@ -46,7 +46,7 @@ export function Button({
       {...props}
       className={mergeClassName(
         [
-          buttonStyle({
+          buttonStyles({
             isIcon,
             variant,
           }),
@@ -124,7 +124,7 @@ export const LinkButton = ({
       {...props}
       className={mergeClassName(
         [
-          buttonStyle({
+          buttonStyles({
             isIcon,
             variant,
           }),
@@ -182,50 +182,3 @@ interface ButtonCommonProps {
    */
   variant?: "primary" | "secondary" | "tertiary";
 }
-
-const buttonStyle = tv({
-  base: [
-    "focus-ring rounded-sm",
-    "in-data-field-group:focus-visible:outline-0",
-    "border in-data-field-group-segment:border-0",
-    "inline-flex shrink-0 items-center justify-center gap-1.5",
-    "text-center text-sm font-medium",
-    "cursor-pointer",
-    "transition-colors",
-    "px-4 py-1.25",
-    "has-data-[slot=slot-left]:pl-3",
-    "has-data-[slot=slot-right]:pr-3",
-    "svg-lh",
-    "disabled:cursor-not-allowed",
-    "disabled:opacity-50",
-  ],
-  defaultVariants: {
-    variant: "primary",
-  },
-  variants: {
-    isIcon: {
-      false: "in-data-field-group-segment:px-3",
-      true: "px-2",
-    },
-    variant: {
-      primary: [
-        "text-accent",
-        "shadow-xs",
-        "border-md-contrast bg-primary",
-        "hover:bg-primary-hover",
-        "pressed:bg-primary",
-      ],
-      secondary: [
-        "shadow-xs",
-        "border-md-contrast text-lo-contrast bg-transparent",
-        "hover:bg-tint-lo-contrast",
-        "pressed:bg-tint-lo-contrast",
-      ],
-      tertiary: [
-        "text-lo-contrast border-transparent bg-transparent",
-        "hover:bg-tint-lo-contrast",
-        "pressed:bg-tint-lo-contrast",
-      ],
-    },
-  },
-});
