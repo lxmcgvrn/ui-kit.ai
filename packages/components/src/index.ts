@@ -21,6 +21,14 @@ export {
   type LinkButtonProps,
 } from "./components/button/button";
 export {
+  Calendar,
+  CalendarGrid,
+  type CalendarGridProps,
+  CalendarHeader,
+  type CalendarHeaderProps,
+  type CalendarProps,
+} from "./components/calendar/calendar";
+export {
   Card,
   CardBody,
   type CardBodyProps,
@@ -223,10 +231,6 @@ export {
 } from "./components/radio-group/radio-group";
 export {
   RangeCalendar,
-  RangeCalendarGrid,
-  type RangeCalendarGridProps,
-  RangeCalendarHeader,
-  type RangeCalendarHeaderProps,
   type RangeCalendarProps,
 } from "./components/range-calendar/range-calendar";
 export { RouterProvider } from "./components/router-provider/router-provider";

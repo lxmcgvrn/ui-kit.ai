@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`/ 1`] = `{"document":32025,"font":173580,"stylesheet":15807,"script":294713,"image":275116}`;
+exports[`/ 1`] = `{"document":32659,"font":173580,"stylesheet":15826,"script":294542,"image":237627}`;
 
 exports[`/404 1`] = `{"document":6529,"stylesheet":14699,"script":238757,"font":48250}`;
 
@@ -13,6 +13,8 @@ exports[`/docs/components/avatar 1`] = `{"document":19017,"font":173580,"stylesh
 exports[`/docs/components/breadcrumbs 1`] = `{"document":31036,"font":173580,"stylesheet":14699,"script":291269}`;
 
 exports[`/docs/components/button 1`] = `{"document":47828,"font":173580,"stylesheet":14699,"script":290040}`;
+
+exports[`/docs/components/calendar 1`] = `{"document":51859,"font":173580,"stylesheet":15826,"script":320812}`;
 
 exports[`/docs/components/card 1`] = `{"document":26067,"font":173580,"stylesheet":14699,"script":291616}`;
 

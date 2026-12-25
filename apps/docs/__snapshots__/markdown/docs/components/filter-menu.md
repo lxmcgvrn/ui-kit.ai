@@ -85,7 +85,7 @@ An option can open a dialog instead of being picked, as a filter changes only wi
 
 ```tsx
 import { DateFormatter, parseDate } from "@internationalized/date";
-import { Button, DateInput, DateRangePicker, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogHeader, DialogModal, DialogModalOverlay, DialogTitle, FieldError, FilterMenu, FilterMenuGroup, type FilterMenuGroupValue, RangeCalendar, RangeCalendarGrid, RangeCalendarHeader } from "@ui-kit.ai/components";
+import { Button, CalendarGrid, CalendarHeader, DateInput, DateRangePicker, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogHeader, DialogModal, DialogModalOverlay, DialogTitle, FieldError, FilterMenu, FilterMenuGroup, type FilterMenuGroupValue, RangeCalendar } from "@ui-kit.ai/components";
 import { useState } from "react";
 import { Group as RACGroup } from "react-aria-components";
 
@@ -174,10 +174,10 @@ function DateRangeDialog({
             selectionAlignment="end"
             visibleDuration={{ months: 2 }}
           >
-            <RangeCalendarHeader />
+            <CalendarHeader />
             <div className="flex gap-8 max-md:flex-col max-md:gap-4">
-              <RangeCalendarGrid />
-              <RangeCalendarGrid offset={{ months: 1 }} />
+              <CalendarGrid />
+              <CalendarGrid offset={{ months: 1 }} />
             </div>
           </RangeCalendar>
         </DateRangePicker>

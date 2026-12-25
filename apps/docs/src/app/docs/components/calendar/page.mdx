@@ -1,0 +1,66 @@
+import CalendarDefault from "@ui-kit.ai/components/calendar/examples/default";
+import CalendarIsDisabled from "@ui-kit.ai/components/calendar/examples/is-disabled";
+import CalendarMinMax from "@ui-kit.ai/components/calendar/examples/min-max";
+import CalendarMonthAndYear from "@ui-kit.ai/components/calendar/examples/month-and-year";
+import CalendarSelectionModeMultiple from "@ui-kit.ai/components/calendar/examples/selection-mode-multiple";
+import CalendarTwoMonths from "@ui-kit.ai/components/calendar/examples/two-months";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("calendar");
+
+<ComponentHeader name="calendar" />
+
+<ComponentPreview name="calendar/default">
+  <CalendarDefault />
+</ComponentPreview>
+
+## Usage guidelines
+
+To set a date, create it with [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) in a Client Component. Its dates are class instances, which React can't pass to a Client Component from a Server Component.
+
+## Examples
+
+### Disabled
+
+<ComponentPreview name="calendar/is-disabled">
+  <CalendarIsDisabled />
+</ComponentPreview>
+
+### Earliest and latest dates
+
+<ComponentPreview name="calendar/min-max">
+  <CalendarMinMax />
+</ComponentPreview>
+
+### Month and year
+
+<ComponentPreview name="calendar/month-and-year">
+  <CalendarMonthAndYear />
+</ComponentPreview>
+
+### Several dates
+
+<ComponentPreview name="calendar/selection-mode-multiple">
+  <CalendarSelectionModeMultiple />
+</ComponentPreview>
+
+### Two months
+
+<ComponentPreview name="calendar/two-months">
+  <CalendarTwoMonths />
+</ComponentPreview>
+
+## Props
+
+### Calendar
+
+<Props component="Calendar" />
+
+### CalendarHeader
+
+<Props component="CalendarHeader" />
+
+### CalendarGrid
+
+<Props component="CalendarGrid" />
