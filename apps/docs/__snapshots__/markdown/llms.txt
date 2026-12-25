@@ -49,6 +49,7 @@
 - [Menu](https://ui-kit.ai/docs/components/menu.md): `Menu` shows a list of actions or options for a user to choose from, usually opened in a [`Popover`](https://ui-kit.ai/docs/components/popover).
 - [Meter](https://ui-kit.ai/docs/components/meter.md): `Meter` shows an amount in a known range, such as disk space. For a task, use [`ProgressBar`](https://ui-kit.ai/docs/components/progress-bar).
 - [NavigationTree](https://ui-kit.ai/docs/components/navigation-tree.md): `NavigationTree` is a sidebar's list of links, in sections or nested, with the current page marked.
+- [NumberField](https://ui-kit.ai/docs/components/number-field.md): `NumberField` lets a user type a number, or step it up and down with buttons or the arrow keys.
 - [Popover](https://ui-kit.ai/docs/components/popover.md): `Popover` is an overlay positioned next to the element that opens it, such as a [`Button`](https://ui-kit.ai/docs/components/button) or a field.
 - [ProgressBar](https://ui-kit.ai/docs/components/progress-bar.md): `ProgressBar` shows how much of a task is done, such as an upload, or just that it is under way.
 - [RadioGroup](https://ui-kit.ai/docs/components/radio-group.md): `RadioGroup` lets a user pick one option from a short list. For a longer one, use a [`Select`](https://ui-kit.ai/docs/components/select) instead.

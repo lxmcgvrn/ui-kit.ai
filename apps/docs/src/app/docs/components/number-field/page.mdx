@@ -1,0 +1,48 @@
+import NumberFieldDefault from "@ui-kit.ai/components/number-field/examples/default";
+import NumberFieldIsDisabled from "@ui-kit.ai/components/number-field/examples/is-disabled";
+import NumberFieldFormatOptions from "@ui-kit.ai/components/number-field/examples/format-options";
+import NumberFieldIsInvalid from "@ui-kit.ai/components/number-field/examples/is-invalid";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("number-field");
+
+<ComponentHeader name="number-field" />
+
+<ComponentPreview name="number-field/default">
+  <NumberFieldDefault />
+</ComponentPreview>
+
+## Examples
+
+### Disabled
+
+<ComponentPreview name="number-field/is-disabled">
+  <NumberFieldIsDisabled />
+</ComponentPreview>
+
+### Format
+
+<ComponentPreview name="number-field/format-options">
+  <NumberFieldFormatOptions />
+</ComponentPreview>
+
+### Invalid
+
+<ComponentPreview name="number-field/is-invalid">
+  <NumberFieldIsInvalid />
+</ComponentPreview>
+
+## Props
+
+### NumberField
+
+<Props component="NumberField" />
+
+### NumberFieldDecrementButton
+
+<Props component="NumberFieldDecrementButton" />
+
+### NumberFieldIncrementButton
+
+<Props component="NumberFieldIncrementButton" />
