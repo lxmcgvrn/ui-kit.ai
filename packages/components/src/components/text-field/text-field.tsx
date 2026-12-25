@@ -16,6 +16,7 @@ import {
 } from "react-aria-components";
 
 import { mergeClassName } from "../../lib/merge-class-name";
+import { fieldStyles } from "../../styles/field";
 import { AnimatedIcon } from "../animated-icon/animated-icon";
 import { FieldButton } from "../field-button/field-button";
 import { Input } from "../input/input";
@@ -102,10 +103,7 @@ export function TextField({
     <RACButtonContext.Provider value={buttonContext}>
       <RACTextField
         {...props}
-        className={mergeClassName(
-          "group invalid:error relative w-full",
-          props.className,
-        )}
+        className={mergeClassName(fieldStyles(), props.className)}
         onChange={setValue}
         ref={ref}
         type={type}

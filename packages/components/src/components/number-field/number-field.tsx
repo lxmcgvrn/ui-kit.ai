@@ -7,6 +7,7 @@ import { IconMinus, IconPlus } from "@tabler/icons-react";
 import { NumberField as RACNumberField } from "react-aria-components";
 
 import { mergeClassName } from "../../lib/merge-class-name";
+import { fieldStyles } from "../../styles/field";
 import {
   FieldButton,
   type FieldButtonProps,
@@ -37,7 +38,7 @@ export function NumberField({
     <RACNumberField
       {...props}
       className={mergeClassName(
-        "group invalid:error w-full tabular-nums",
+        [fieldStyles(), "tabular-nums"],
         props.className,
       )}
     >

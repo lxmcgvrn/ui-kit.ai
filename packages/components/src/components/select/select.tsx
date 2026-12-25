@@ -21,7 +21,7 @@ import type { OptionsSchema } from "../../types/options";
 
 import { mergeClassName } from "../../lib/merge-class-name";
 import { collectionPopoverStyles } from "../../styles/collection";
-import { fieldVariants } from "../../styles/field-variants";
+import { fieldControlStyles, fieldStyles } from "../../styles/field";
 import { renderSlot, type SlotNode } from "../../types/slotted-node";
 import { OptionRenderer } from "../options/options";
 import { Popover } from "../popover/popover";
@@ -68,10 +68,7 @@ export function Select<
   return (
     <RACSelect
       {...props}
-      className={mergeClassName(
-        "group invalid:error relative w-full",
-        props.className,
-      )}
+      className={mergeClassName(fieldStyles(), props.className)}
       ref={ref}
     >
       {(renderProps) => {
@@ -177,5 +174,5 @@ const selectButtonStyles = tv({
     "has-data-[slot=slot-right]:pr-2",
     "w-full cursor-pointer text-start",
   ],
-  extend: fieldVariants,
+  extend: fieldControlStyles,
 });

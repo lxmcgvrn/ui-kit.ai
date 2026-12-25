@@ -6,6 +6,7 @@ import type { ColorFieldProps as RACColorFieldProps } from "react-aria-component
 import { ColorField as RACColorField } from "react-aria-components";
 
 import { mergeClassName } from "../../lib/merge-class-name";
+import { fieldStyles } from "../../styles/field";
 import { Input } from "../input/input";
 
 export interface ColorFieldProps extends RACColorFieldProps {
@@ -28,7 +29,7 @@ export function ColorField({
   return (
     <RACColorField
       {...props}
-      className={mergeClassName("group relative w-full grow", props.className)}
+      className={mergeClassName(fieldStyles(), props.className)}
       ref={ref}
     >
       {(renderProps) =>
