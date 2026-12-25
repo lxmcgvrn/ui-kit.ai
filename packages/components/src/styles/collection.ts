@@ -68,6 +68,17 @@ export const collectionItemStyles = tv({
 });
 
 /**
+ * A row of a tree, which indents each level by an icon and its gap.
+ */
+export const collectionTreeItemStyles = tv({
+  base: [
+    "group/tree-item flex",
+    "pl-[calc((var(--tree-item-level)-1)*(--spacing(5))+(--spacing(1.5)))]",
+  ],
+  extend: collectionItemStyles,
+});
+
+/**
  * A row's text, in an element of its own beside any icons.
  */
 export const collectionItemTextStyles = tv({

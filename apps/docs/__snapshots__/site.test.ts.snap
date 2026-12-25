@@ -46,7 +46,7 @@ exports[`/docs/components/combo-box 1`] = `{"document":97593,"font":173580,"styl
 
 exports[`/docs/components/copy-button 1`] = `{"document":31036,"font":173580,"stylesheet":15057,"script":291536}`;
 
-exports[`/docs/components/date-field 1`] = `{"document":32922,"font":173580,"stylesheet":13879,"script":322157}`;
+exports[`/docs/components/date-field 1`] = `{"document":32135,"font":173580,"stylesheet":15060,"script":325507}`;
 
 exports[`/docs/components/date-input 1`] = `{"document":21677,"font":173580,"stylesheet":15057,"script":324850}`;
 
@@ -68,7 +68,7 @@ exports[`/docs/components/field-button 1`] = `{"document":33330,"font":173580,"s
 
 exports[`/docs/components/field-error 1`] = `{"document":21350,"font":173580,"stylesheet":15057,"script":293309}`;
 
-exports[`/docs/components/field-group 1`] = `{"document":37476,"font":173580,"stylesheet":13294,"script":304594}`;
+exports[`/docs/components/field-group 1`] = `{"document":40499,"font":173580,"stylesheet":15060,"script":307830}`;
 
 exports[`/docs/components/file-trigger 1`] = `{"document":22378,"font":173580,"stylesheet":15034,"script":290157}`;
 
@@ -145,6 +145,8 @@ exports[`/docs/components/toolbar 1`] = `{"document":24480,"font":173580,"styles
 exports[`/docs/components/tooltip 1`] = `{"document":41698,"font":173580,"stylesheet":15057,"script":291536}`;
 
 exports[`/docs/components/top-nav 1`] = `{"document":18452,"font":173580,"stylesheet":15057,"script":291536}`;
+
+exports[`/docs/components/tree 1`] = `{"document":54804,"font":173580,"stylesheet":15060,"script":292264}`;
 
 exports[`/docs/getting-started/installation 1`] = `{"document":14720,"font":173580,"stylesheet":15057,"script":291536}`;
 

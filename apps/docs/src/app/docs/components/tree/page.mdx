@@ -1,0 +1,67 @@
+import TreeDefault from "@ui-kit.ai/components/tree/examples/default";
+import TreeIcons from "@ui-kit.ai/components/tree/examples/icons";
+import TreeSelection from "@ui-kit.ai/components/tree/examples/selection";
+import TreeSections from "@ui-kit.ai/components/tree/examples/sections";
+import TreeDisabledKeys from "@ui-kit.ai/components/tree/examples/disabled-keys";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("tree");
+
+<ComponentHeader name="tree" />
+
+<ComponentPreview name="tree/default">
+  <TreeDefault />
+</ComponentPreview>
+
+## Examples
+
+### Icons
+
+<ComponentPreview name="tree/icons">
+  <TreeIcons />
+</ComponentPreview>
+
+### Selection
+
+<ComponentPreview name="tree/selection">
+  <TreeSelection />
+</ComponentPreview>
+
+### Sections
+
+<ComponentPreview name="tree/sections">
+  <TreeSections />
+</ComponentPreview>
+
+### Disabled rows
+
+<ComponentPreview name="tree/disabled-keys">
+  <TreeDisabledKeys />
+</ComponentPreview>
+
+## Props
+
+### Tree
+
+<Props component="Tree" />
+
+### TreeSection
+
+<Props component="TreeSection" />
+
+### TreeHeader
+
+<Props component="TreeHeader" />
+
+### TreeItem
+
+<Props component="TreeItem" />
+
+### TreeItemContent
+
+<Props component="TreeItemContent" />
+
+### TreeItemText
+
+<Props component="TreeItemText" />
