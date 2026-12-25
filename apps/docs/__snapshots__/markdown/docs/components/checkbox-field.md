@@ -345,8 +345,6 @@ function validate(values: { agreed: boolean }) {
 
 ### CheckboxField
 
-Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
-
 | Prop | Type | Description |
 | --- | --- | --- |
 | `aria-controls` | `string` | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
@@ -391,8 +389,6 @@ Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`,
 | `value` | `string` | The value of the input element, used when submitting an HTML form. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefvalue). |
 
 ### CheckboxButton
-
-Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
 
 | Prop | Type | Description |
 | --- | --- | --- |

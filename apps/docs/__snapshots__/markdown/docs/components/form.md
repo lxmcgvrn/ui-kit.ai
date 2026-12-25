@@ -442,8 +442,6 @@ function validate(values: { email: string; username: string }) {
 
 ### Form
 
-Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
-
 | Prop | Type | Description |
 | --- | --- | --- |
 | `action` | `string \| ((formData: FormData) => void \| Promise<void>)` | Where to send the form-data when the form is submitted. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form#action). |

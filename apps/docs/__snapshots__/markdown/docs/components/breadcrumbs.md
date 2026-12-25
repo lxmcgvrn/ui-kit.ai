@@ -62,8 +62,6 @@ import { Breadcrumb, Breadcrumbs } from "@ui-kit.ai/components";
 
 ### Breadcrumbs
 
-Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
-
 | Prop | Type | Description |
 | --- | --- | --- |
 | `aria-describedby` | `string` | Identifies the element (or elements) that describes the object. |
@@ -83,8 +81,6 @@ Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`,
 | `style` | `React.CSSProperties` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. |
 
 ### Breadcrumb
-
-Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
 
 | Prop | Type | Description |
 | --- | --- | --- |

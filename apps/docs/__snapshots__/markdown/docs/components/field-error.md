@@ -35,8 +35,6 @@ import { FieldError, Input, Label, TextField } from "@ui-kit.ai/components";
 
 ### FieldError
 
-Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
-
 | Prop | Type | Description |
 | --- | --- | --- |
 | `children` | `ChildrenOrFunction<FieldErrorRenderProps>` | The children of the component. A function may be provided to alter the children based on component state. |

@@ -117,8 +117,6 @@ import { Button, Menu, MenuTrigger, Popover } from "@ui-kit.ai/components";
 
 ### Menu
 
-Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
-
 | Prop | Type | Description |
 | --- | --- | --- |
 | `aria-describedby` | `string` | Identifies the element (or elements) that describes the object. |

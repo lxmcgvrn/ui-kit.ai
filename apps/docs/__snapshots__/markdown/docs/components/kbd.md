@@ -49,4 +49,7 @@ import { Kbd } from "@ui-kit.ai/components";
 
 ### Kbd
 
-Takes any prop of [the `<div>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div), such as `className`, `role`, `tabIndex` or `onClick`.
+| Prop | Type | Description |
+| --- | --- | --- |
+| `children` | `React.ReactNode` | The keys to show, such as `⌘K`. |
+| `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |

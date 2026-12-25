@@ -15,6 +15,10 @@ export interface CodeBlockProps extends Omit<
    */
   children: string;
   /**
+   * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
+   */
+  className?: string;
+  /**
    * The language to highlight, such as `tsx`. The code is plain without one.
    */
   language?: string;

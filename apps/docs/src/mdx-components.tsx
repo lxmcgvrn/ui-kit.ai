@@ -14,7 +14,6 @@ import {
 import { Article } from "./components/article";
 import { ComponentHeader } from "./components/component-header";
 import { ComponentPreview } from "./components/component-preview/component-preview";
-import { ElementProps } from "./components/element-props";
 import { Do, Dont, Guidelines } from "./components/guidelines";
 import { Paragraph } from "./components/paragraph";
 import { PropsTable } from "./components/props-table/props-table";
@@ -103,29 +102,17 @@ function CodeFence({
   );
 }
 
-/** A component's props table, or what it takes instead. */
+/** A component's props table. */
 function Props({ component }: { component: string }) {
-  const { elementProps, props } = getComponent(component);
-
+  const { props } = getComponent(component);
   if (props.length === 0) {
-    return (
-      <p className="mb-8">
-        {elementProps == null ? (
-          "Takes no props."
-        ) : (
-          <ElementProps element={elementProps} hasTable={false} />
-        )}
-      </p>
+    throw new Error(
+      `${component} has no documented props: declare those it takes, such as \`children\` and \`className\``,
     );
   }
 
   return (
     <div className="mb-8">
-      {elementProps != null && (
-        <p className="mb-4">
-          <ElementProps element={elementProps} hasTable />
-        </p>
-      )}
       <PropsTable props={props} />
     </div>
   );

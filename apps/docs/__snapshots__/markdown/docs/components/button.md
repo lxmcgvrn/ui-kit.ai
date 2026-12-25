@@ -161,8 +161,6 @@ import { Button } from "@ui-kit.ai/components";
 
 ### Button
 
-Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
-
 | Prop | Type | Description |
 | --- | --- | --- |
 | `aria-controls` | `string` | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
@@ -217,8 +215,6 @@ Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`,
 | `variant` | `"primary" \| "secondary" \| "tertiary"` | How prominent the button is: `primary` for a page's main action, `secondary` for others, such as Cancel, and `tertiary` for the least important, such as Learn more. Default: `"primary"` |
 
 ### LinkButton
-
-Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
 
 | Prop | Type | Description |
 | --- | --- | --- |

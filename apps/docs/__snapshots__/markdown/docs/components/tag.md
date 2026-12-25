@@ -71,10 +71,10 @@ import { TagLink } from "@ui-kit.ai/components";
 
 ### Tag
 
-Takes any prop of [the `<div>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div), such as `role` or `onClick`, and these of its own:
-
 | Prop | Type | Description |
 | --- | --- | --- |
+| `children` | `React.ReactNode` | The tag's content, usually text. |
+| `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
 | `intent` | `Intent` | The [intent](https://ui-kit.ai/docs/getting-started/theme#intent-api) to express, which restyles the element in its semantic color. |
 | `isDashed` | `boolean` | Whether the tag has a dashed border. |
 | `ref` | `React.ForwardedRef<HTMLDivElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
@@ -83,8 +83,6 @@ Takes any prop of [the `<div>` element](https://developer.mozilla.org/en-US/docs
 | `variant` | `TagVariant` | The tag's visual style. |
 
 ### TagButton
-
-Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
 
 | Prop | Type | Description |
 | --- | --- | --- |
@@ -140,8 +138,6 @@ Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`,
 | `variant` | `TagVariant` | The tag's visual style. |
 
 ### TagLink
-
-Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
 
 | Prop | Type | Description |
 | --- | --- | --- |

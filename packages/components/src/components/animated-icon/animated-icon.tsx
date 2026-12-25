@@ -11,6 +11,10 @@ export interface AnimatedIconProps extends Omit<
    * The icon to show, or `null` for none. It animates when a different icon replaces it, or the same one with a new `key`.
    */
   children: JSX.Element | null;
+  /**
+   * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
+   */
+  className?: string;
 }
 
 /**

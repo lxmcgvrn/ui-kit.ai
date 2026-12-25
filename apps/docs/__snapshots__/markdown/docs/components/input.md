@@ -49,8 +49,6 @@ import { Input } from "@ui-kit.ai/components";
 
 ### Input
 
-Takes any prop of [the `<input>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input), such as `role` or `onClick`, and these of its own:
-
 | Prop | Type | Description |
 | --- | --- | --- |
 | `className` | `ClassNameOrFunction<InputRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |

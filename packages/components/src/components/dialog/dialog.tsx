@@ -116,7 +116,16 @@ DialogCloseButton.displayName = "DialogCloseButton";
  * DialogContent
  * ---------------------------------------------------------------------------*/
 
-export interface DialogContentProps extends HTMLProps<HTMLDivElement> {}
+export interface DialogContentProps extends HTMLProps<HTMLDivElement> {
+  /**
+   * The dialog's main content, which scrolls when it's too tall to fit.
+   */
+  children?: ReactNode;
+  /**
+   * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
+   */
+  className?: string;
+}
 
 /**
  * {@linkcode DialogContent} is the scrollable content of a {@linkcode Dialog}.
@@ -146,7 +155,16 @@ DialogContent.displayName = "DialogContent";
  * DialogFooter
  * ---------------------------------------------------------------------------*/
 
-export interface DialogFooterProps extends HTMLProps<HTMLElement> {}
+export interface DialogFooterProps extends HTMLProps<HTMLElement> {
+  /**
+   * The footer's content, such as buttons.
+   */
+  children?: ReactNode;
+  /**
+   * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
+   */
+  className?: string;
+}
 
 /**
  * {@linkcode DialogFooter} is the bottom of a {@linkcode Dialog}, below its content, usually for actions.
@@ -175,7 +193,16 @@ DialogFooter.displayName = "DialogFooter";
  * DialogHeader
  * ---------------------------------------------------------------------------*/
 
-export interface DialogHeaderProps extends HTMLProps<HTMLElement> {}
+export interface DialogHeaderProps extends HTMLProps<HTMLElement> {
+  /**
+   * The header's content, such as a {@linkcode DialogTitle} and a {@linkcode DialogCloseButton}.
+   */
+  children?: ReactNode;
+  /**
+   * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
+   */
+  className?: string;
+}
 
 /**
  * {@linkcode DialogHeader} is the top of a {@linkcode Dialog}, which holds its title.

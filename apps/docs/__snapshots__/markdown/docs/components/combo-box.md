@@ -479,8 +479,6 @@ function validate(values: { license: null | string }) {
 
 ### ComboBox
 
-Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
-
 | Prop | Type | Description |
 | --- | --- | --- |
 | `allowsCustomValue` | `boolean` | Whether the ComboBox allows a non-item matching input value to be set. |
@@ -529,8 +527,6 @@ Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`,
 | `value` | `Key \| null` | The current value (controlled). |
 
 ### ComboBoxButton
-
-Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
 
 | Prop | Type | Description |
 | --- | --- | --- |
@@ -581,8 +577,6 @@ Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`,
 
 ### ComboBoxClearButton
 
-Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
-
 | Prop | Type | Description |
 | --- | --- | --- |
 | `aria-controls` | `string` | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
@@ -631,8 +625,6 @@ Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`,
 
 ### ComboBoxFieldGroup
 
-Takes any prop of [the `<div>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div), such as `role` or `onClick`, and these of its own:
-
 | Prop | Type | Description |
 | --- | --- | --- |
 | `aria-describedby` | `string` | Identifies the element (or elements) that describes the object. |
@@ -655,8 +647,6 @@ Takes any prop of [the `<div>` element](https://developer.mozilla.org/en-US/docs
 | `style` | `StyleOrFunction<GroupRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 
 ### ComboBoxInput
-
-Takes any prop of [the `<input>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input), such as `role` or `onClick`, and these of its own:
 
 | Prop | Type | Description |
 | --- | --- | --- |

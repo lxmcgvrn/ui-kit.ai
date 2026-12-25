@@ -47,8 +47,6 @@ import { ColorSlider } from "@ui-kit.ai/components";
 
 ### ColorSlider
 
-Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
-
 | Prop | Type | Description |
 | --- | --- | --- |
 | `channel` (required) | `ColorChannel` | The color channel that the slider manipulates. |

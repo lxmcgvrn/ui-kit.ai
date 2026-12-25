@@ -24,8 +24,6 @@ import { CopyButton } from "@ui-kit.ai/components";
 
 ### CopyButton
 
-Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
-
 | Prop | Type | Description |
 | --- | --- | --- |
 | `value` (required) | `string` | The text to copy. |

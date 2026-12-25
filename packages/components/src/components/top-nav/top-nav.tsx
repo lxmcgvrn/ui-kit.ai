@@ -1,8 +1,16 @@
-import type { HTMLProps } from "react";
+import type { HTMLProps, ReactNode } from "react";
 
 import { twMerge } from "tailwind-variants";
 
 export interface TopNavProps extends HTMLProps<HTMLElement> {
+  /**
+   * The bar's content, such as a logo and links.
+   */
+  children?: ReactNode;
+  /**
+   * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
+   */
+  className?: string;
   /**
    * Whether the nav stays at the top of the page as it scrolls.
    */

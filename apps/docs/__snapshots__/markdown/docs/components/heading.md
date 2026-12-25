@@ -31,10 +31,9 @@ import { Heading } from "@ui-kit.ai/components";
 
 ### Heading
 
-Takes any prop of [any heading element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements), such as `role` or `onClick`, and these of its own:
-
 | Prop | Type | Description |
 | --- | --- | --- |
+| `children` | `React.ReactNode` | The heading's text. |
 | `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | The heading's level, from `h1` to `h6`. Default: `3` |
 | `ref` | `React.ForwardedRef<HTMLHeadingElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |

@@ -45,6 +45,9 @@ the props table.
   alike.
 - Add a second sentence only for what the type can't say, such as when to use
   it.
+- Declare `children` and `className` in the props of a component that takes
+  them. The props table leaves out what comes from React's own types, which
+  have no comments.
 - Name other components with `{@linkcode Button}`: it's go-to-definition in the
   editor, and a link to the component's page in the docs.
 - If the component wraps a React Aria component, end its comment with `@see`

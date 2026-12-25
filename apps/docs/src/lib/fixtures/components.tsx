@@ -1,10 +1,4 @@
-import type {
-  ComponentProps,
-  HTMLAttributes,
-  HTMLProps,
-  RefAttributes,
-  SVGProps,
-} from "react";
+import type { ComponentProps, HTMLAttributes } from "react";
 import type { SeparatorProps as RACSeparatorProps } from "react-aria-components";
 
 type Size = "lg" | "sm";
@@ -33,12 +27,6 @@ export function FunctionDeclaration({ size = "sm" }: { size?: Size }) {
   return <i>{size}</i>;
 }
 
-export const Heading = (props: HTMLProps<HTMLHeadingElement>) => (
-  <h1 {...props} />
-);
-
-export const Italic = (props: HTMLProps<HTMLElement>) => <i {...props} />;
-
 export const MappedProps = (props: Record<"end" | "start", string>) => (
   <i>{props.end}</i>
 );
@@ -54,12 +42,6 @@ export const ReactAttributes = (
 export const ReactAria = (props: RACSeparatorProps) => (
   <i className={props.className} />
 );
-
-export const ReactRef = (
-  props: RefAttributes<HTMLElement> & { own?: string },
-) => <i {...props} />;
-
-export const Section = (props: HTMLProps<HTMLDivElement>) => <div {...props} />;
 
 export const Small = (props: { size: "small" }) => <i>{props.size}</i>;
 
@@ -90,5 +72,3 @@ export const TypesAndDefaults = ({
     {other}
   </i>
 );
-
-export const Vector = (props: SVGProps<SVGSVGElement>) => <svg {...props} />;

@@ -443,8 +443,6 @@ function validate(values: { license: null | string }) {
 
 ### Select
 
-Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
-
 | Prop | Type | Description |
 | --- | --- | --- |
 | `allowsEmptyCollection` | `boolean` | Whether the select should be allowed to be open when the collection is empty. |
@@ -487,8 +485,6 @@ Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`,
 | `value` | `Key \| null` | The current value (controlled). |
 
 ### SelectButton
-
-Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
 
 | Prop | Type | Description |
 | --- | --- | --- |

@@ -87,23 +87,6 @@ describe("ways to write a component", () => {
   });
 });
 
-test.each([
-  ["Arrow", null],
-  ["Heading", "heading"],
-  // Its `ref` is to an `HTMLElement`, which many tags share.
-  ["Italic", "any"],
-  ["NoProps", null],
-  ["ReactAria", "react-aria"],
-  // Has no `ref`.
-  ["ReactAttributes", "any"],
-  // Only has React's own `key` and `ref`.
-  ["ReactRef", null],
-  ["Section", "div"],
-  ["Vector", "svg"],
-])("reads whose props %s also takes: %s", (name, elementProps) => {
-  expect(getFixture(name)).toMatchObject({ elementProps });
-});
-
 test.each(["ReactAria", "ReactAttributes"])(
   "leaves %s's element props out of its own",
   (name) => {

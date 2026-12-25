@@ -10,11 +10,6 @@ import { toRelativeLinks } from "./links";
 export interface Component {
   /** Its comment, on one line. */
   description: string;
-  /**
-   * Whose props it also takes, which `props` leaves out: those of a tag such as
-   * `div`, of a `heading` or of `any` element, or the few that `react-aria` allows.
-   */
-  elementProps: null | string;
   props: Prop[];
   /** The pages its `@see` tags link to. */
   see: string[];
@@ -70,15 +65,6 @@ const NO_FILE = ts.createSourceFile("", "", ts.ScriptTarget.ESNext);
 const REACT_ARIA_ELEMENT_PROPS = new Set([
   "GlobalDOMAttributes",
   "GlobalDOMEvents",
-]);
-
-/** The props React handles itself, which aren't an element's. */
-const REACT_PROPS = new Set(["key", "ref"]);
-
-/** TypeScript's interfaces of each tag's element. */
-const TAG_NAME_MAPS = new Set([
-  "HTMLElementTagNameMap",
-  "SVGElementTagNameMap",
 ]);
 
 /** A component exported by the library. */
@@ -155,27 +141,18 @@ function createService(entry: string) {
 function isElementProp({ declarations }: ts.Symbol) {
   return (
     declarations?.every(
-      (declaration) =>
-        isFromReact(declaration) || isFromReactAriaElement(declaration),
+      ({ parent }) =>
+        parent
+          .getSourceFile()
+          .fileName.includes("/node_modules/@types/react/") ||
+        (ts.isInterfaceDeclaration(parent) &&
+          REACT_ARIA_ELEMENT_PROPS.has(parent.name.text)),
     ) === true
   );
 }
 
 function isFromPackage(declaration: ts.Declaration) {
   return declaration.getSourceFile().fileName.includes("/node_modules/");
-}
-
-function isFromReact(declaration: ts.Declaration) {
-  return declaration
-    .getSourceFile()
-    .fileName.includes("/node_modules/@types/react/");
-}
-
-function isFromReactAriaElement({ parent }: ts.Declaration) {
-  return (
-    ts.isInterfaceDeclaration(parent) &&
-    REACT_ARIA_ELEMENT_PROPS.has(parent.name.text)
-  );
 }
 
 /** Whether a type is a string or number, such as `'sm'`. */
@@ -189,7 +166,6 @@ function isLiteral(type: ts.TypeNode): type is LiteralNode {
  */
 function readComponent(
   checker: ts.TypeChecker,
-  source: ts.Node,
   component: ts.Symbol,
   linkable: Set<string>,
 ) {
@@ -205,12 +181,15 @@ function readComponent(
   );
   const [signature] = checker.getTypeOfSymbol(component).getCallSignatures();
   const [props] = signature?.getParameters() ?? [];
-  const all = props ? checker.getTypeOfSymbol(props).getProperties() : [];
-  const documented = all.filter((prop) => !isElementProp(prop));
+  const documented = props
+    ? checker
+        .getTypeOfSymbol(props)
+        .getProperties()
+        .filter((prop) => !isElementProp(prop))
+    : [];
 
   return {
     description: description.replace(/\s+/g, " ").trim(),
-    elementProps: readElementProps(checker, source, all),
     props: readProps(checker, props, documented, links),
     see: readTags(checker, component, "see"),
   };
@@ -221,19 +200,14 @@ function readComponents(program: ts.Program, entry: string, pages: string) {
   const checker = program.getTypeChecker();
   const source = program.getSourceFile(entry);
   const module = source && checker.getSymbolAtLocation(source);
-  if (source == null || module == null) {
-    return new Map<string, Component>();
-  }
-
+  const exports = module ? checker.getExportsOfModule(module) : [];
   const linkable = new Set(readdirSync(pages));
 
   return new Map(
-    checker
-      .getExportsOfModule(module)
-      .map((exported) => [
-        exported.name,
-        readComponent(checker, source, resolve(checker, exported), linkable),
-      ]),
+    exports.map((exported) => [
+      exported.name,
+      readComponent(checker, resolve(checker, exported), linkable),
+    ]),
   );
 }
 
@@ -256,34 +230,6 @@ function readDefaultTag(checker: ts.TypeChecker, prop: ts.Symbol) {
   return readTags(checker, prop, "default").find(
     (text) => !text.includes("react-aria-"),
   );
-}
-
-/** Whose props a component takes, from those that aren't its own and the element its `ref` is to. */
-function readElementProps(
-  checker: ts.TypeChecker,
-  source: ts.Node,
-  props: ts.Symbol[],
-) {
-  const elementProps = props.filter(
-    (prop) => isElementProp(prop) && !REACT_PROPS.has(prop.name),
-  );
-  if (elementProps.length === 0) {
-    return null;
-  }
-  if (
-    !elementProps.some((prop) => prop.declarations?.some(isFromReact) === true)
-  ) {
-    return "react-aria";
-  }
-
-  const ref = props.find((prop) => prop.name === "ref");
-  const type = ref && /(HTML|SVG)\w*Element/.exec(readType(checker, ref))?.[0];
-  const [tag = "any", ...others] = readTagNames(checker, source, type);
-  if (others.length === 0) {
-    return tag;
-  }
-
-  return tag === "h1" ? "heading" : "any";
 }
 
 /**
@@ -357,20 +303,6 @@ function readProps(
 function readQualifiedName(checker: ts.TypeChecker, symbol: ts.Symbol) {
   const qualified = checker.getFullyQualifiedName(symbol);
   return qualified.startsWith('"') ? symbol.name : qualified;
-}
-
-/** The tags of the elements with a type, such as `h1` to `h6` for `HTMLHeadingElement`. */
-function readTagNames(
-  checker: ts.TypeChecker,
-  source: ts.Node,
-  type: string | undefined,
-) {
-  return checker
-    .getSymbolsInScope(source, ts.SymbolFlags.Interface)
-    .filter(({ name }) => TAG_NAME_MAPS.has(name))
-    .flatMap((map) => checker.getDeclaredTypeOfSymbol(map).getProperties())
-    .filter((tag) => readType(checker, tag) === type)
-    .map((tag) => tag.name);
 }
 
 /** The text of each of a symbol's tags called `name`, such as `@default`. */

@@ -131,10 +131,9 @@ import { CodeBlock } from "@ui-kit.ai/components";
 
 ### CodeBlock
 
-Takes any prop of [the `<pre>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/pre), such as `role` or `onClick`, and these of its own:
-
 | Prop | Type | Description |
 | --- | --- | --- |
 | `children` (required) | `string` | The code to show. |
+| `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
 | `language` | `string` | The language to highlight, such as `tsx`. The code is plain without one. |
 | `showLineNumbers` | `boolean` | Whether to number each line. Copied code leaves the numbers out. Default: `false` |

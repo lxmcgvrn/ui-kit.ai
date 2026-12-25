@@ -179,8 +179,6 @@ import { FieldGroup, Input, Loader, SearchField } from "@ui-kit.ai/components";
 
 ### FieldGroup
 
-Takes any prop of [the `<div>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div), such as `role` or `onClick`, and these of its own:
-
 | Prop | Type | Description |
 | --- | --- | --- |
 | `aria-describedby` | `string` | Identifies the element (or elements) that describes the object. |
@@ -203,8 +201,6 @@ Takes any prop of [the `<div>` element](https://developer.mozilla.org/en-US/docs
 | `style` | `StyleOrFunction<GroupRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 
 ### FieldGroupSegment
-
-Takes any prop of [the `<div>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div), such as `role` or `onClick`, and these of its own:
 
 | Prop | Type | Description |
 | --- | --- | --- |
