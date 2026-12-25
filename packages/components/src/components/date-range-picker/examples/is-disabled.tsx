@@ -35,7 +35,7 @@ export default function DateRangePickerIsDisabled() {
           Only show changes released between these dates.
         </Description>
         <Popover>
-          <PopoverDialog>
+          <PopoverDialog className="p-2">
             <RangeCalendar />
           </PopoverDialog>
         </Popover>

@@ -75,7 +75,7 @@ export default function DateRangePickerWithFormisch({
             </FieldGroup>
             <FieldError>{field.errors?.[0]}</FieldError>
             <Popover>
-              <PopoverDialog>
+              <PopoverDialog className="p-2">
                 <RangeCalendar />
               </PopoverDialog>
             </Popover>

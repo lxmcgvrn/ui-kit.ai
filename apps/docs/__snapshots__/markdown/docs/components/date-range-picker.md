@@ -24,7 +24,7 @@ import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSepar
   </FieldGroup>
   <Description>Only show changes released between these dates.</Description>
   <Popover>
-    <PopoverDialog>
+    <PopoverDialog className="p-2">
       <RangeCalendar />
     </PopoverDialog>
   </Popover>
@@ -59,7 +59,7 @@ import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSepar
   </FieldGroup>
   <Description>Only show changes released between these dates.</Description>
   <Popover>
-    <PopoverDialog>
+    <PopoverDialog className="p-2">
       <RangeCalendar />
     </PopoverDialog>
   </Popover>
@@ -113,7 +113,7 @@ import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSepar
   </FieldGroup>
   <FieldError>Choose an end date after the start date.</FieldError>
   <Popover>
-    <PopoverDialog>
+    <PopoverDialog className="p-2">
       <RangeCalendar />
     </PopoverDialog>
   </Popover>
@@ -142,7 +142,7 @@ import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSepar
   </FieldGroup>
   <Description>Only show changes released between these dates.</Description>
   <Popover>
-    <PopoverDialog>
+    <PopoverDialog className="p-2">
       <RangeCalendar />
     </PopoverDialog>
   </Popover>
@@ -200,7 +200,7 @@ export default function DateRangePickerWithReactHookForm({
             </FieldGroup>
             <FieldError>{fieldState.error?.message}</FieldError>
             <Popover>
-              <PopoverDialog>
+              <PopoverDialog className="p-2">
                 <RangeCalendar />
               </PopoverDialog>
             </Popover>
@@ -282,7 +282,7 @@ export default function DateRangePickerWithTanStackForm({
             </FieldGroup>
             <FieldError>{field.state.meta.errors[0]}</FieldError>
             <Popover>
-              <PopoverDialog>
+              <PopoverDialog className="p-2">
                 <RangeCalendar />
               </PopoverDialog>
             </Popover>
@@ -376,7 +376,7 @@ export default function DateRangePickerWithConform({
         </FieldGroup>
         <FieldError>{fields.dates.errors}</FieldError>
         <Popover>
-          <PopoverDialog>
+          <PopoverDialog className="p-2">
             <RangeCalendar />
           </PopoverDialog>
         </Popover>
@@ -462,7 +462,7 @@ export default function DateRangePickerWithFormisch({
             </FieldGroup>
             <FieldError>{field.errors?.[0]}</FieldError>
             <Popover>
-              <PopoverDialog>
+              <PopoverDialog className="p-2">
                 <RangeCalendar />
               </PopoverDialog>
             </Popover>
@@ -533,7 +533,7 @@ export default function DateRangePickerWithFormik({
         </FieldGroup>
         <FieldError>{error}</FieldError>
         <Popover>
-          <PopoverDialog>
+          <PopoverDialog className="p-2">
             <RangeCalendar />
           </PopoverDialog>
         </Popover>

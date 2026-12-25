@@ -110,8 +110,7 @@ function DateRangeDialog({
             visibleDuration={{ months: 2 }}
           >
             <RangeCalendarHeader />
-            {/* As tall as six weeks, so that the dialog keeps its height. */}
-            <div className="flex min-h-79 gap-8 max-md:flex-col max-md:gap-4">
+            <div className="flex gap-8 max-md:flex-col max-md:gap-4">
               <RangeCalendarGrid />
               <RangeCalendarGrid offset={{ months: 1 }} />
             </div>

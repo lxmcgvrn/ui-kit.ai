@@ -59,7 +59,7 @@ export default function DateRangePickerWithReactHookForm({
             </FieldGroup>
             <FieldError>{fieldState.error?.message}</FieldError>
             <Popover>
-              <PopoverDialog>
+              <PopoverDialog className="p-2">
                 <RangeCalendar />
               </PopoverDialog>
             </Popover>

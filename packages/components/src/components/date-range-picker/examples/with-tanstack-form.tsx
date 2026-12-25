@@ -68,7 +68,7 @@ export default function DateRangePickerWithTanStackForm({
             </FieldGroup>
             <FieldError>{field.state.meta.errors[0]}</FieldError>
             <Popover>
-              <PopoverDialog>
+              <PopoverDialog className="p-2">
                 <RangeCalendar />
               </PopoverDialog>
             </Popover>

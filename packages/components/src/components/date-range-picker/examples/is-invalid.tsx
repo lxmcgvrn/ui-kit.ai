@@ -33,7 +33,7 @@ export default function DateRangePickerIsInvalid() {
         </FieldGroup>
         <FieldError>Choose an end date after the start date.</FieldError>
         <Popover>
-          <PopoverDialog>
+          <PopoverDialog className="p-2">
             <RangeCalendar />
           </PopoverDialog>
         </Popover>
