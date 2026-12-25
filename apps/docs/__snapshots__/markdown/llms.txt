@@ -36,6 +36,7 @@
 - [FieldButton](https://ui-kit.ai/docs/components/field-button.md): `FieldButton` is a small button inside a field, such as one that clears, copies or reveals its value.
 - [FieldError](https://ui-kit.ai/docs/components/field-error.md): `FieldError` shows why a field's value is invalid, and screen readers read it out with the field.
 - [FieldGroup](https://ui-kit.ai/docs/components/field-group.md): `FieldGroup` styles a row of controls as a single field, such as an input together with its buttons.
+- [FilterMenu](https://ui-kit.ai/docs/components/filter-menu.md): `FilterMenu` filters a list by one property, with a menu of its values. Put it in a `FilterMenuGroup`.
 - [Form](https://ui-kit.ai/docs/components/form.md): `Form` stacks fields, checks them with React Aria's validation, and focuses the first invalid one.
 - [Heading](https://ui-kit.ai/docs/components/heading.md): `Heading` titles a section of a page, as an `h1` to an `h6`, in the library's title font and type scale.
 - [Input](https://ui-kit.ai/docs/components/input.md): `Input` is the text box inside a field, such as a [`TextField`](https://ui-kit.ai/docs/components/text-field), with an optional icon at the start of it.
