@@ -108,6 +108,10 @@ export {
   type ComboBoxProps,
 } from "./components/combo-box/combo-box";
 export {
+  ComboBoxValue,
+  type ComboBoxValueProps,
+} from "./components/combo-box/combo-box";
+export {
   CopyButton,
   type CopyButtonProps,
   type CopyButtonRenderProps,

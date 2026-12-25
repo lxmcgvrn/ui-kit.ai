@@ -13,7 +13,9 @@ import {
   ComboBoxClearButton,
   ComboBoxFieldGroup,
   ComboBoxInput,
+  ComboBoxValue,
 } from "./combo-box";
+import ComboBoxMultipleWithTags from "./examples/multiple-with-tags";
 import ComboBoxWithConform from "./examples/with-conform";
 import ComboBoxWithFormik from "./examples/with-formik";
 import ComboBoxWithFormisch from "./examples/with-formisch";
@@ -121,6 +123,46 @@ test("clears its value", async () => {
   expect(onChange).toHaveBeenCalledExactlyOnceWith(null);
 });
 
+test("selects several options with `selectionMode`, and lists them", async () => {
+  const onChange = vi.fn();
+  const screen = await render(
+    <ComboBox items={items} onChange={onChange} selectionMode="multiple">
+      <Label>Fruit</Label>
+      <ComboBoxFieldGroup>
+        <ComboBoxInput />
+        <ComboBoxClearButton />
+      </ComboBoxFieldGroup>
+      <ComboBoxValue data-testid="value" placeholder="None" />
+    </ComboBox>,
+  );
+  const value = screen.getByTestId("value");
+  await expect.element(value).toHaveTextContent("None");
+
+  await screen.getByRole("combobox").click();
+  await screen.getByRole("option", { name: "Apple" }).click();
+  await screen.getByRole("option", { name: "Pear" }).click();
+
+  expect(onChange).toHaveBeenLastCalledWith(["apple", "pear"]);
+  await expect.element(value).toHaveTextContent("Apple and Pear");
+
+  await userEvent.keyboard("Ap");
+  await screen
+    .getByRole("button", { includeHidden: true, name: "Clear" })
+    .click();
+
+  await expect.element(screen.getByRole("combobox")).toHaveValue("");
+  await expect.element(value).toHaveTextContent("Apple and Pear");
+});
+
+test("removes a selected option by its tag in the example with tags", async () => {
+  const screen = await render(<ComboBoxMultipleWithTags />);
+  const tags = screen.getByRole("grid", { name: "Selected labels" });
+
+  await tags.getByRole("row", { name: "Bug" }).getByRole("button").click();
+
+  await expect.element(tags.getByRole("row")).toHaveTextContent("Docs");
+});
+
 test.each([{ isDisabled: true }, { isReadOnly: true }])(
   "can't be opened, typed in or cleared with %o",
   async (props) => {
@@ -193,6 +235,11 @@ test("gives each part's render props to `className` and `children`", async () =>
             <ComboBoxClearButton className={state} />
             <ComboBoxButton aria-label="Open" className={state} />
           </ComboBoxFieldGroup>
+          <ComboBoxValue
+            className={({ isPlaceholder }) => (isPlaceholder ? "none" : "some")}
+          >
+            {({ selectedText }) => `Chose ${selectedText}`}
+          </ComboBoxValue>
         </>
       )}
     </ComboBox>,
@@ -209,6 +256,7 @@ test("gives each part's render props to `className` and `children`", async () =>
   await expect
     .element(screen.getByRole("button", { name: /Open/ }))
     .toHaveClass("on");
+  await expect.element(screen.getByText("Chose Apple")).toHaveClass("some");
 });
 
 test("allows overriding each part's styles with `className`", async () => {
@@ -225,6 +273,7 @@ test("allows overriding each part's styles with `className`", async () => {
         <ComboBoxClearButton className={className.clearButton} />
         <ComboBoxButton aria-label="Open" className={className.button} />
       </ComboBoxFieldGroup>
+      <ComboBoxValue className={className.value} data-testid="value" />
     </ComboBox>
   );
   const screen = await render(parts());
@@ -233,11 +282,13 @@ test("allows overriding each part's styles with `className`", async () => {
   const input = screen.getByRole("combobox");
   const clearButton = screen.getByRole("button", { name: "Clear" });
   const button = screen.getByRole("button", { name: "Open" });
+  const value = screen.getByTestId("value");
   await expect.element(comboBox).toHaveClass("w-full");
   await expect.element(group).toHaveClass("items-center");
   await expect.element(input).toHaveClass("px-3");
   await expect.element(clearButton).toHaveClass("transition-opacity");
   await expect.element(button).toHaveClass("px-1");
+  await expect.element(value).toHaveClass("mt-2");
 
   await screen.rerender(
     parts({
@@ -246,6 +297,7 @@ test("allows overriding each part's styles with `className`", async () => {
       comboBox: "w-64",
       group: "items-end",
       input: "px-2",
+      value: "mt-4",
     }),
   );
 
@@ -259,6 +311,8 @@ test("allows overriding each part's styles with `className`", async () => {
   await expect.element(clearButton).not.toHaveClass("transition-opacity");
   await expect.element(button).toHaveClass("px-2");
   await expect.element(button).not.toHaveClass("px-1");
+  await expect.element(value).toHaveClass("mt-4");
+  await expect.element(value).not.toHaveClass("mt-2");
 });
 
 test("gives refs to each of its parts", async () => {
@@ -267,6 +321,7 @@ test("gives refs to each of its parts", async () => {
   const input = createRef<HTMLInputElement>();
   const clearButton = createRef<HTMLButtonElement>();
   const button = createRef<HTMLButtonElement>();
+  const value = createRef<HTMLDivElement>();
 
   const screen = await render(
     <ComboBox
@@ -281,6 +336,7 @@ test("gives refs to each of its parts", async () => {
         <ComboBoxClearButton ref={clearButton} />
         <ComboBoxButton aria-label="Open" ref={button} />
       </ComboBoxFieldGroup>
+      <ComboBoxValue data-testid="value" ref={value} />
     </ComboBox>,
   );
 
@@ -293,6 +349,7 @@ test("gives refs to each of its parts", async () => {
   expect(button.current).toBe(
     screen.getByRole("button", { name: "Open" }).element(),
   );
+  expect(value.current).toBe(screen.getByTestId("value").element());
 });
 
 test("focuses its control when its label is clicked", async () => {

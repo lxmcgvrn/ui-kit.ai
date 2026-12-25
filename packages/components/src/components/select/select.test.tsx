@@ -107,6 +107,33 @@ test("picks an option with the keyboard, skipping disabled ones", async () => {
   await expect.element(screen.getByRole("button")).toHaveTextContent("Pear");
 });
 
+test("picks several options with `selectionMode`, and shows them without an icon", async () => {
+  const onChange = vi.fn();
+  const screen = await render(
+    <Select
+      items={[
+        { icon: <svg data-testid="icon" />, id: "apple", textValue: "Apple" },
+        { id: "pear", textValue: "Pear" },
+      ]}
+      onChange={onChange}
+      selectionMode="multiple"
+    >
+      <Label>Fruit</Label>
+      <SelectButton />
+    </Select>,
+  );
+  const button = screen.getByRole("button", { name: /Fruit/ });
+
+  await button.click();
+  await screen.getByRole("option", { name: "Apple" }).click();
+  await screen.getByRole("option", { name: "Pear" }).click();
+  await userEvent.keyboard("{Escape}");
+
+  expect(onChange).toHaveBeenLastCalledWith(["apple", "pear"]);
+  await expect.element(button).toMatchTextContent("Apple and Pear");
+  await expect.element(button.getByTestId("icon")).not.toBeInTheDocument();
+});
+
 test("can't be opened when disabled", async () => {
   const screen = await render(
     <Select isDisabled items={items}>
