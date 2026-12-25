@@ -1,0 +1,50 @@
+import SheetDefault from "@ui-kit.ai/components/sheet/examples/default";
+import SheetPosition from "@ui-kit.ai/components/sheet/examples/position";
+import SheetSnapPoints from "@ui-kit.ai/components/sheet/examples/snap-points";
+import SheetPreventDismissal from "@ui-kit.ai/components/sheet/examples/prevent-dismissal";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("sheet");
+
+<ComponentHeader name="sheet" />
+
+<ComponentPreview name="sheet/default">
+  <SheetDefault />
+</ComponentPreview>
+
+## Examples
+
+### Position
+
+<ComponentPreview name="sheet/position">
+  <SheetPosition />
+</ComponentPreview>
+
+### Snap points
+
+The sheet opens at its first snap point. A user swipes it up to its full height, or down to close it.
+
+<ComponentPreview name="sheet/snap-points">
+  <SheetSnapPoints />
+</ComponentPreview>
+
+### Prevent dismissal
+
+<ComponentPreview name="sheet/prevent-dismissal">
+  <SheetPreventDismissal />
+</ComponentPreview>
+
+## Props
+
+### Sheet
+
+<Props component="Sheet" />
+
+### SheetDialog
+
+<Props component="SheetDialog" />
+
+### SheetTrigger
+
+<Props component="SheetTrigger" />

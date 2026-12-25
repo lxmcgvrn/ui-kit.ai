@@ -122,6 +122,8 @@ exports[`/docs/components/select 1`] = `{"document":77287,"font":173580,"stylesh
 
 exports[`/docs/components/separator 1`] = `{"document":20834,"font":173580,"stylesheet":14753,"script":289869}`;
 
+exports[`/docs/components/sheet 1`] = `{"document":37892,"font":173580,"stylesheet":15383,"script":297030}`;
+
 exports[`/docs/components/skeleton 1`] = `{"document":16938,"font":173580,"stylesheet":15057,"script":291536}`;
 
 exports[`/docs/components/slider 1`] = `{"document":36299,"font":173580,"stylesheet":15267,"script":307558}`;

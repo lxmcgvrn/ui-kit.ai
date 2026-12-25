@@ -69,6 +69,7 @@
 - [SearchField](https://ui-kit.ai/docs/components/search-field.md): `SearchField` lets a user type a search query, and clear it with its button or by pressing Escape.
 - [Select](https://ui-kit.ai/docs/components/select.md): `Select` lets a user choose one option from a list, which opens in a [`Popover`](https://ui-kit.ai/docs/components/popover) when they press it.
 - [Separator](https://ui-kit.ai/docs/components/separator.md): `Separator` draws a thin line between two groups of content, across a column or down a row.
+- [Sheet](https://ui-kit.ai/docs/components/sheet.md): `Sheet` slides over the page from an edge of the screen, and closes when a user swipes it away.
 - [Skeleton](https://ui-kit.ai/docs/components/skeleton.md): `Skeleton` is an animated placeholder in the shape of content that's still loading, such as text.
 - [Slider](https://ui-kit.ai/docs/components/slider.md): `Slider` lets a user drag a thumb along a track to pick a number, or two thumbs to pick a range.
 - [SwitchField](https://ui-kit.ai/docs/components/switch-field.md): `SwitchField` turns a setting on or off at once. In a form that is submitted, use [`CheckboxField`](https://ui-kit.ai/docs/components/checkbox-field).
