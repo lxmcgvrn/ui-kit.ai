@@ -1,0 +1,47 @@
+import FileTriggerAcceptDirectory from "@ui-kit.ai/components/file-trigger/examples/accept-directory";
+import FileTriggerAcceptedFileTypes from "@ui-kit.ai/components/file-trigger/examples/accepted-file-types";
+import FileTriggerAllowsMultiple from "@ui-kit.ai/components/file-trigger/examples/allows-multiple";
+import FileTriggerDefault from "@ui-kit.ai/components/file-trigger/examples/default";
+import FileTriggerOnSelect from "@ui-kit.ai/components/file-trigger/examples/on-select";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("file-trigger");
+
+<ComponentHeader name="file-trigger" />
+
+<ComponentPreview name="file-trigger/default">
+  <FileTriggerDefault />
+</ComponentPreview>
+
+## Examples
+
+### Chosen file
+
+<ComponentPreview name="file-trigger/on-select">
+  <FileTriggerOnSelect />
+</ComponentPreview>
+
+### Accepted files
+
+<ComponentPreview name="file-trigger/accepted-file-types">
+  <FileTriggerAcceptedFileTypes />
+</ComponentPreview>
+
+### Multiple files
+
+<ComponentPreview name="file-trigger/allows-multiple">
+  <FileTriggerAllowsMultiple />
+</ComponentPreview>
+
+### Folder
+
+<ComponentPreview name="file-trigger/accept-directory">
+  <FileTriggerAcceptDirectory />
+</ComponentPreview>
+
+## Props
+
+### FileTrigger
+
+<Props component="FileTrigger" />
