@@ -37,6 +37,13 @@ export const collectionPopoverStyles = tv({
 });
 
 /**
+ * A section of rows, apart from the one above it.
+ */
+export const collectionSectionStyles = tv({
+  base: "not-first:mt-4",
+});
+
+/**
  * The heading of a section of rows.
  */
 export const collectionHeaderStyles = tv({
