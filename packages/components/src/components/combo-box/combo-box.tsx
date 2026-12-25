@@ -1,7 +1,10 @@
 "use client";
 
 import type { ComponentProps, ForwardedRef } from "react";
-import type { ComboBoxProps as RACComboBoxProps } from "react-aria-components";
+import type {
+  ComboBoxProps as RACComboBoxProps,
+  ComboBoxValueProps as RACComboBoxValueProps,
+} from "react-aria-components";
 
 import { IconSelector, IconX } from "@tabler/icons-react";
 import React, { useContext } from "react";
@@ -9,6 +12,7 @@ import {
   ButtonContext as RACButtonContext,
   ComboBox as RACComboBox,
   ComboBoxStateContext as RACComboBoxStateContext,
+  ComboBoxValue as RACComboBoxValue,
   ListBox as RACListBox,
   useSlottedContext,
 } from "react-aria-components";
@@ -30,10 +34,11 @@ import { Popover } from "../popover/popover";
 
 export interface ComboBoxProps<
   T extends OptionsSchema<"listbox"> = OptionsSchema<"listbox">,
+  M extends "multiple" | "single" = "single",
 >
   extends
     Omit<
-      RACComboBoxProps<T>,
+      RACComboBoxProps<T, M>,
       "defaultSelectedKey" | "onSelectionChange" | "selectedKey"
     >,
     Pick<ComponentProps<typeof RACListBox>, "renderEmptyState"> {
@@ -54,6 +59,7 @@ export interface ComboBoxProps<
  */
 export function ComboBox<
   T extends OptionsSchema<"listbox"> = OptionsSchema<"listbox">,
+  M extends "multiple" | "single" = "single",
 >({
   children,
   items,
@@ -61,9 +67,9 @@ export function ComboBox<
   renderEmptyState,
   showCheckmarkOnSelected = true,
   ...props
-}: ComboBoxProps<T>) {
+}: ComboBoxProps<T, M>) {
   return (
-    <RACComboBox<T>
+    <RACComboBox<T, M>
       {...props}
       className={mergeClassName(fieldStyles(), props.className)}
       ref={ref}
@@ -152,6 +158,10 @@ export function ComboBoxClearButton(props: ComboBoxClearButtonProps) {
       isDisabled={isEmpty || openButton?.isDisabled}
       onPress={() => {
         state?.setInputValue("");
+        // With several selected, clear only what is typed.
+        if (Array.isArray(state?.value)) {
+          return;
+        }
         state?.setValue(null);
       }}
       slot={null} // Don't inherit default Button behavior from ComboBox.
@@ -195,7 +205,10 @@ export interface ComboBoxInputProps extends ComponentProps<typeof Input> {
 export const ComboBoxInput = ({ ref, ...props }: ComboBoxInputProps) => {
   const state = useContext(RACComboBoxStateContext);
 
-  const selectedItem = state?.selectedItems[0];
+  // With several selected, ComboBoxValue shows them instead.
+  const selectedItem = Array.isArray(state?.value)
+    ? undefined
+    : state?.selectedItems[0];
   const { value } = selectedItem ?? {};
   const { icon } = value ?? {};
 
@@ -217,3 +230,32 @@ export const ComboBoxInput = ({ ref, ...props }: ComboBoxInputProps) => {
   );
 };
 ComboBoxInput.displayName = "ComboBoxInput";
+
+/* -----------------------------------------------------------------------------
+ * ComboBoxValue
+ * ---------------------------------------------------------------------------*/
+
+export interface ComboBoxValueProps<
+  T extends object,
+> extends RACComboBoxValueProps<T> {
+  /**
+   * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+   */
+  ref?: ForwardedRef<HTMLDivElement>;
+}
+
+/**
+ * {@linkcode ComboBoxValue} lists what is selected in a {@linkcode ComboBox} that takes several options.
+ */
+export function ComboBoxValue<T extends object>(props: ComboBoxValueProps<T>) {
+  return (
+    <RACComboBoxValue
+      {...props}
+      className={mergeClassName(
+        "text-lo-contrast mt-2 text-sm",
+        props.className,
+      )}
+    />
+  );
+}
+ComboBoxValue.displayName = "ComboBoxValue";

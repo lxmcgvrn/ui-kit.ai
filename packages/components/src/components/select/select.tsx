@@ -32,8 +32,9 @@ import { Popover } from "../popover/popover";
 
 export interface SelectProps<
   T extends OptionsSchema<"listbox"> = OptionsSchema<"listbox">,
+  M extends "multiple" | "single" = "single",
 > extends Omit<
-  RACSelectProps<T>,
+  RACSelectProps<T, M>,
   "defaultSelectedKey" | "onSelectionChange" | "selectedKey"
 > {
   /**
@@ -58,13 +59,14 @@ export interface SelectProps<
  */
 export function Select<
   T extends OptionsSchema<"listbox"> = OptionsSchema<"listbox">,
+  M extends "multiple" | "single" = "single",
 >({
   children = SelectButton,
   items,
   ref,
   showCheckmarkOnSelected = true,
   ...props
-}: SelectProps<T>) {
+}: SelectProps<T, M>) {
   return (
     <RACSelect
       {...props}
@@ -121,7 +123,7 @@ export interface SelectButtonProps extends RACButtonProps {
 }
 
 /**
- * {@linkcode SelectButton} opens a {@linkcode Select}, and shows the selected option.
+ * {@linkcode SelectButton} opens a {@linkcode Select}, and shows what is selected.
  */
 export function SelectButton({
   isBorderless,
@@ -130,7 +132,10 @@ export function SelectButton({
   ...props
 }: SelectButtonProps) {
   const state = useContext(RACSelectStateContext);
-  const selectedItemIcon: null | SlotNode = state?.selectedItems[0]?.props.icon;
+  const selectedItemIcon: null | SlotNode =
+    state?.selectedItems.length === 1
+      ? state.selectedItems[0]?.props.icon
+      : null;
 
   return (
     <RACButton

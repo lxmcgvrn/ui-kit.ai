@@ -9,6 +9,8 @@ import ComboBoxWithTanStackForm from "@ui-kit.ai/components/combo-box/examples/w
 import ComboBoxWithConform from "@ui-kit.ai/components/combo-box/examples/with-conform";
 import ComboBoxWithFormisch from "@ui-kit.ai/components/combo-box/examples/with-formisch";
 import ComboBoxWithFormik from "@ui-kit.ai/components/combo-box/examples/with-formik";
+import ComboBoxMultiple from "@ui-kit.ai/components/combo-box/examples/multiple";
+import ComboBoxMultipleWithTags from "@ui-kit.ai/components/combo-box/examples/multiple-with-tags";
 
 import { getComponentMetadata } from "../../../../lib/pages";
 
@@ -50,6 +52,18 @@ export const generateMetadata = () => getComponentMetadata("combo-box");
 
 <ComponentPreview name="combo-box/with-sections">
   <ComboBoxWithSections />
+</ComponentPreview>
+
+### Several options
+
+<ComponentPreview name="combo-box/multiple">
+  <ComboBoxMultiple />
+</ComponentPreview>
+
+### Several options, with tags
+
+<ComponentPreview name="combo-box/multiple-with-tags">
+  <ComboBoxMultipleWithTags />
 </ComponentPreview>
 
 ### With React Hook Form
@@ -113,3 +127,7 @@ See [Formik's docs](https://formik.org/docs/api/useFormik) for more.
 ### ComboBoxInput
 
 <Props component="ComboBoxInput" />
+
+### ComboBoxValue
+
+<Props component="ComboBoxValue" />

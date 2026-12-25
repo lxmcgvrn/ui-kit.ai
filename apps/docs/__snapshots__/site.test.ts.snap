@@ -42,7 +42,7 @@ exports[`/docs/components/color-swatch-picker 1`] = `{"document":29977,"font":17
 
 exports[`/docs/components/color-wheel 1`] = `{"document":24642,"font":173580,"stylesheet":15267,"script":307790}`;
 
-exports[`/docs/components/combo-box 1`] = `{"document":99849,"font":173580,"stylesheet":15433,"script":367044}`;
+exports[`/docs/components/combo-box 1`] = `{"document":106200,"font":173580,"stylesheet":15507,"script":373331}`;
 
 exports[`/docs/components/copy-button 1`] = `{"document":32134,"font":173580,"stylesheet":15507,"script":294617}`;
 
