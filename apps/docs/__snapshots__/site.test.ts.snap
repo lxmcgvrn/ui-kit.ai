@@ -112,7 +112,7 @@ exports[`/docs/components/progress-bar 1`] = `{"document":28581,"font":173580,"s
 
 exports[`/docs/components/progress-list 1`] = `{"document":26946,"font":173580,"stylesheet":15196,"script":293119}`;
 
-exports[`/docs/components/radio-group 1`] = `{"document":39341,"font":173580,"stylesheet":15433,"script":295383}`;
+exports[`/docs/components/radio-group 1`] = `{"document":72466,"font":173580,"stylesheet":15433,"script":358529}`;
 
 exports[`/docs/components/range-calendar 1`] = `{"document":41384,"font":173580,"stylesheet":15057,"script":316839}`;
 

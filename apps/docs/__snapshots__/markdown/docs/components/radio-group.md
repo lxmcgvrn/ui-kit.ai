@@ -85,6 +85,329 @@ import { FieldError, Label, RadioButton, RadioField, RadioGroup } from "@ui-kit.
 </RadioGroup>
 ```
 
+### With React Hook Form
+
+See [React Hook Form's docs](https://react-hook-form.com/get-started#IntegratingwithUIlibraries) for more.
+
+```tsx
+import { Button, FieldError, Form, Label, RadioButton, RadioField, RadioGroup } from "@ui-kit.ai/components";
+import { Controller, useForm } from "react-hook-form";
+
+export default function RadioGroupWithReactHookForm({
+  onSubmit,
+}: {
+  onSubmit?: (values: { release: null | string }) => void;
+}) {
+  const { control, handleSubmit } = useForm({
+    defaultValues: { release: null as null | string },
+  });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={handleSubmit((values) => onSubmit?.(values))}
+      validationBehavior="aria"
+    >
+      <Controller
+        control={control}
+        name="release"
+        render={({
+          field: { name, onBlur, onChange, ref, value },
+          fieldState,
+        }) => (
+          <RadioGroup
+            isInvalid={fieldState.invalid}
+            isRequired
+            name={name}
+            onBlur={onBlur}
+            onChange={onChange}
+            value={value}
+          >
+            <Label>Release type</Label>
+            {/* React Hook Form focuses the element in its ref, so give it the first radio, not the group. */}
+            <RadioField inputRef={ref} value="patch">
+              <RadioButton>Patch</RadioButton>
+            </RadioField>
+            <RadioField value="minor">
+              <RadioButton>Minor</RadioButton>
+            </RadioField>
+            <RadioField value="major">
+              <RadioButton>Major</RadioButton>
+            </RadioField>
+            <FieldError>{fieldState.error?.message}</FieldError>
+          </RadioGroup>
+        )}
+        rules={{ required: "Choose a release type" }}
+      />
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With TanStack Form
+
+See [TanStack Form's docs](https://tanstack.com/form/latest/docs/framework/react/guides/ui-libraries) for more.
+
+```tsx
+import { revalidateLogic, useForm } from "@tanstack/react-form";
+import { Button, FieldError, Form, Label, RadioButton, RadioField, RadioGroup } from "@ui-kit.ai/components";
+import { useRef } from "react";
+
+export default function RadioGroupWithTanStackForm({
+  onSubmit,
+}: {
+  onSubmit?: (values: { release: null | string }) => void;
+}) {
+  const control = useRef<HTMLInputElement>(null);
+  const form = useForm({
+    defaultValues: { release: null as null | string },
+    onSubmit: ({ value }) => onSubmit?.(value),
+    // TanStack Form doesn't move focus, so focus the control when a submit fails.
+    onSubmitInvalid: () => control.current?.focus(),
+    validationLogic: revalidateLogic(),
+  });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void form.handleSubmit();
+      }}
+      validationBehavior="aria"
+    >
+      <form.Field
+        name="release"
+        validators={{
+          onDynamic: ({ value }) =>
+            value !== null ? undefined : "Choose a release type",
+        }}
+      >
+        {(field) => (
+          <RadioGroup
+            isInvalid={!field.state.meta.isValid}
+            isRequired
+            name={field.name}
+            onBlur={field.handleBlur}
+            onChange={field.handleChange}
+            value={field.state.value}
+          >
+            <Label>Release type</Label>
+            <RadioField inputRef={control} value="patch">
+              <RadioButton>Patch</RadioButton>
+            </RadioField>
+            <RadioField value="minor">
+              <RadioButton>Minor</RadioButton>
+            </RadioField>
+            <RadioField value="major">
+              <RadioButton>Major</RadioButton>
+            </RadioField>
+            <FieldError>{field.state.meta.errors[0]}</FieldError>
+          </RadioGroup>
+        )}
+      </form.Field>
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Conform
+
+See [Conform's docs](https://conform.guide/integration/ui-libraries) for more.
+
+```tsx
+import { BaseControl, useControl, useForm } from "@conform-to/react/future";
+import { coerceFormValue } from "@conform-to/valibot/future";
+import { Button, FieldError, Form, Label, RadioButton, RadioField, RadioGroup } from "@ui-kit.ai/components";
+import { useRef } from "react";
+import * as v from "valibot";
+
+const schema = coerceFormValue(
+  v.object({ release: v.string("Choose a release type") }),
+);
+
+export default function RadioGroupWithConform({
+  onSubmit,
+}: {
+  onSubmit?: (values: { release: string }) => void;
+}) {
+  const { fields, form } = useForm(schema, {
+    onSubmit: (event, { value }) => {
+      event.preventDefault();
+      onSubmit?.(value);
+    },
+    shouldRevalidate: "onInput",
+  });
+  const control = useRef<HTMLInputElement>(null);
+  const { blur, change, register, value } = useControl({
+    onFocus: () => control.current?.focus(),
+  });
+
+  return (
+    <Form {...form.props} className="w-full max-w-sm" validationBehavior="aria">
+      {/* React Aria sets this value without an input event, so Conform reads a named base control in its place. */}
+      <BaseControl defaultValue="" name={fields.release.name} ref={register} />
+      <RadioGroup
+        isInvalid={!fields.release.valid}
+        isRequired
+        onBlur={blur}
+        onChange={change}
+        // With "" as its value, no radio could be reached with Tab.
+        value={value === undefined || value === "" ? null : value}
+      >
+        <Label>Release type</Label>
+        <RadioField inputRef={control} value="patch">
+          <RadioButton>Patch</RadioButton>
+        </RadioField>
+        <RadioField value="minor">
+          <RadioButton>Minor</RadioButton>
+        </RadioField>
+        <RadioField value="major">
+          <RadioButton>Major</RadioButton>
+        </RadioField>
+        <FieldError>{fields.release.errors}</FieldError>
+      </RadioGroup>
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Formisch
+
+See [Formisch's docs](https://formisch.dev/react/guides/react-aria/) for more.
+
+```tsx
+import { Field, handleSubmit, useForm } from "@formisch/react";
+import { Button, FieldError, Form, Label, RadioButton, RadioField, RadioGroup } from "@ui-kit.ai/components";
+import * as v from "valibot";
+
+// Formisch starts a string field at '', which v.string() accepts, so check that it isn't empty.
+const schema = v.object({
+  release: v.pipe(v.string(), v.nonEmpty("Choose a release type")),
+});
+
+export default function RadioGroupWithFormisch({
+  onSubmit,
+}: {
+  onSubmit?: (values: { release: string }) => void;
+}) {
+  const form = useForm({ schema });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={handleSubmit(form, (output) => onSubmit?.(output))}
+      validationBehavior="aria"
+    >
+      <Field of={form} path={["release"]}>
+        {(field) => (
+          <RadioGroup
+            isInvalid={field.errors !== null}
+            isRequired
+            name={field.props.name}
+            onBlur={field.props.onBlur}
+            onChange={field.onChange}
+            onFocus={field.props.onFocus}
+            // With "" as its value, no radio could be reached with Tab.
+            value={field.input === "" ? null : field.input}
+          >
+            <Label>Release type</Label>
+            {/* Formisch focuses the element in its ref, so give it the first radio, not the group. */}
+            <RadioField inputRef={field.props.ref} value="patch">
+              <RadioButton>Patch</RadioButton>
+            </RadioField>
+            <RadioField value="minor">
+              <RadioButton>Minor</RadioButton>
+            </RadioField>
+            <RadioField value="major">
+              <RadioButton>Major</RadioButton>
+            </RadioField>
+            <FieldError>{field.errors?.[0]}</FieldError>
+          </RadioGroup>
+        )}
+      </Field>
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Formik
+
+See [Formik's docs](https://formik.org/docs/api/useFormik) for more.
+
+```tsx
+import { Button, FieldError, Form, Label, RadioButton, RadioField, RadioGroup } from "@ui-kit.ai/components";
+import { useFormik } from "formik";
+import { useRef } from "react";
+
+export default function RadioGroupWithFormik({
+  onSubmit,
+}: {
+  onSubmit?: (values: { release: null | string }) => void;
+}) {
+  const control = useRef<HTMLInputElement>(null);
+  const formik = useFormik({
+    initialValues: { release: null as null | string },
+    onSubmit: (values) => onSubmit?.(values),
+    validate,
+  });
+  const { error, touched } = formik.getFieldMeta("release");
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={(event) => {
+        formik.handleSubmit(event);
+        // Formik doesn't move focus, and sets its errors after this handler, so validate again.
+        if (validate(formik.values).release !== undefined) {
+          control.current?.focus();
+        }
+      }}
+      validationBehavior="aria"
+    >
+      <RadioGroup
+        isInvalid={touched && error !== undefined}
+        isRequired
+        name="release"
+        onChange={(value) => formik.setFieldValue("release", value)}
+        value={formik.values.release}
+      >
+        <Label>Release type</Label>
+        <RadioField inputRef={control} value="patch">
+          <RadioButton>Patch</RadioButton>
+        </RadioField>
+        <RadioField value="minor">
+          <RadioButton>Minor</RadioButton>
+        </RadioField>
+        <RadioField value="major">
+          <RadioButton>Major</RadioButton>
+        </RadioField>
+        <FieldError>{error}</FieldError>
+      </RadioGroup>
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+
+function validate(values: { release: null | string }) {
+  return values.release !== null ? {} : { release: "Choose a release type" };
+}
+```
+
 ## Props
 
 ### RadioGroup
