@@ -60,7 +60,7 @@ exports[`/docs/components/field-error 1`] = `{"document":19499,"font":173580,"st
 
 exports[`/docs/components/field-group 1`] = `{"document":38696,"font":173580,"stylesheet":14699,"script":305825}`;
 
-exports[`/docs/components/filter-menu 1`] = `{"document":33813,"font":173580,"stylesheet":14699,"script":343274}`;
+exports[`/docs/components/filter-menu 1`] = `{"document":34928,"font":173580,"stylesheet":15834,"script":346627}`;
 
 exports[`/docs/components/form 1`] = `{"document":60745,"font":173580,"stylesheet":14699,"script":355010}`;
 
@@ -119,6 +119,8 @@ exports[`/docs/components/tag-group 1`] = `{"document":40104,"font":173580,"styl
 exports[`/docs/components/text-area 1`] = `{"document":40081,"font":173580,"stylesheet":14699,"script":354762}`;
 
 exports[`/docs/components/text-field 1`] = `{"document":85064,"font":173580,"stylesheet":14699,"script":354911}`;
+
+exports[`/docs/components/time-field 1`] = `{"document":62860,"font":173580,"stylesheet":15834,"script":387902}`;
 
 exports[`/docs/components/toggle-button 1`] = `{"document":29185,"font":173580,"stylesheet":15802,"script":292136}`;
 

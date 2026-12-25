@@ -320,6 +320,10 @@ export {
   type TextFieldVisibilityButtonProps,
 } from "./components/text-field/text-field";
 export {
+  TimeField,
+  type TimeFieldProps,
+} from "./components/time-field/time-field";
+export {
   ToggleButtonGroup,
   type ToggleButtonGroupProps,
 } from "./components/toggle-button-group/toggle-button-group";
