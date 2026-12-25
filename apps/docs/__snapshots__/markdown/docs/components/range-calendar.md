@@ -76,6 +76,8 @@ import { RangeCalendar, RangeCalendarGrid, RangeCalendarHeader } from "@ui-kit.a
 
 ### RangeCalendar
 
+Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `allowsNonContiguousRanges` | `boolean` | When combined with `isDateUnavailable`, determines whether non-contiguous ranges, i.e. ranges containing unavailable dates, may be selected. |
@@ -111,13 +113,13 @@ import { RangeCalendar, RangeCalendarGrid, RangeCalendarHeader } from "@ui-kit.a
 | `visibleDuration` | `DateDuration` | The amount of days that will be displayed at once. This affects how pagination works. Default: `{ months: 1 }` |
 | `weeksInMonth` | `number` | The number of weeks in a month. This overrides the default set by the locale. |
 
-Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
-
 ### RangeCalendarHeader
 
 Takes any prop common to [all elements](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes), such as `className`, `role`, `tabIndex` or `onClick`.
 
 ### RangeCalendarGrid
+
+Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
 
 | Prop | Type | Description |
 | --- | --- | --- |
@@ -127,5 +129,3 @@ Takes any prop common to [all elements](https://developer.mozilla.org/en-US/docs
 | `render` | `DOMRenderFunction<"table", undefined>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `style` | `React.CSSProperties` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. |
 | `weekdayStyle` | `"long" \| "narrow" \| "short"` | The style of weekday names to display in the calendar grid header, e.g. single letter, abbreviation, or full day name. Default: `"narrow"` |
-
-Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.

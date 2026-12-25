@@ -153,6 +153,8 @@ import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSepar
 
 ### DateRangePicker
 
+Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `allowsNonContiguousRanges` | `boolean` | When combined with `isDateUnavailable`, determines whether non-contiguous ranges, i.e. ranges containing unavailable dates, may be selected. |
@@ -200,9 +202,9 @@ import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSepar
 | `validationBehavior` | `"aria" \| "native"` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. Default: `"native"` |
 | `value` | `RangeValue<T> \| null` | The current value (controlled). |
 
-Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
-
 ### DateRangePickerButton
+
+Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
 
 | Prop | Type | Description |
 | --- | --- | --- |
@@ -254,12 +256,10 @@ Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events su
 | `type` | `"button" \| "reset" \| "submit"` | The behavior of the button when used in an HTML form. Default: `"button"` |
 | `value` | `string` | The value associated with the button's name when it's submitted with the form data. |
 
-Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
-
 ### DateRangePickerSeparator
+
+Takes any prop of [the `<span>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span), such as `role` or `onClick`, and these of its own:
 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `ref` | `React.ForwardedRef<HTMLSpanElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
-
-Also takes any other prop of [the `<span>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span), such as `role`, `tabIndex` or `onClick`.
