@@ -6,6 +6,7 @@ import { tv, twMerge } from "tailwind-variants";
 import type { ActionNodes } from "../../types/action-nodes";
 import type { Intent } from "../../types/intent";
 
+import { noticeStyles } from "../../styles/notice";
 import { renderActionNodes } from "../../types/action-nodes";
 import { renderSlot } from "../../types/slotted-node";
 
@@ -75,17 +76,8 @@ export function Alert({
 Alert.displayName = "Alert";
 
 const alertStyles = tv({
-  base: [
-    "w-full",
-    "rounded-lg",
-    "shadow-xs",
-    "border-lo-contrast border",
-    "bg-tint-hi-contrast",
-    "text-lo-contrast",
-    "p-2 pl-3",
-    "flex items-center gap-3",
-    "text-sm",
-  ],
+  base: "bg-tint-hi-contrast shadow-xs",
+  extend: noticeStyles,
 });
 
 const titleStyles = tv({

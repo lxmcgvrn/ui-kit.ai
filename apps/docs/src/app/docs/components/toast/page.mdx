@@ -1,0 +1,59 @@
+import ToastDefault from "@ui-kit.ai/components/toast/examples/default";
+import ToastIntent from "@ui-kit.ai/components/toast/examples/intent";
+import ToastWithAction from "@ui-kit.ai/components/toast/examples/with-action";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("toast");
+
+<ComponentHeader name="toast" />
+
+<ComponentPreview name="toast/default">
+  <ToastDefault />
+</ComponentPreview>
+
+## Usage guidelines
+
+Put one `ToastRegion` at the root of your app, and share its `ToastQueue` with all of your code.
+
+## Examples
+
+### Intent
+
+<ComponentPreview name="toast/intent">
+  <ToastIntent />
+</ComponentPreview>
+
+### With an action
+
+Leave out the `timeout` when a toast has an action, so that nobody has to hurry to reach it.
+
+<ComponentPreview name="toast/with-action">
+  <ToastWithAction />
+</ComponentPreview>
+
+## Props
+
+### Toast
+
+<Props component="Toast" />
+
+### ToastRegion
+
+<Props component="ToastRegion" />
+
+### ToastContent
+
+<Props component="ToastContent" />
+
+### ToastTitle
+
+<Props component="ToastTitle" />
+
+### ToastDescription
+
+<Props component="ToastDescription" />
+
+### ToastCloseButton
+
+<Props component="ToastCloseButton" />

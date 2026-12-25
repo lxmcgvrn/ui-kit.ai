@@ -79,6 +79,7 @@
 - [TextArea](https://ui-kit.ai/docs/components/text-area.md): `TextArea` lets a user enter text that spans several lines, such as a comment or a long message.
 - [TextField](https://ui-kit.ai/docs/components/text-field.md): `TextField` lets a user enter a single line of plain text with the keyboard, with a label and help.
 - [TimeField](https://ui-kit.ai/docs/components/time-field.md): `TimeField` lets a user type a time one part at a time, or change each part with the arrow keys.
+- [Toast](https://ui-kit.ai/docs/components/toast.md): `Toast` shows a brief message above the page, such as the result of something a user just did.
 - [ToggleButton](https://ui-kit.ai/docs/components/toggle-button.md): `ToggleButton` turns something on or off, such as bold text, and stays pressed in while it is on.
 - [ToggleButtonGroup](https://ui-kit.ai/docs/components/toggle-button-group.md): `ToggleButtonGroup` joins several [`ToggleButton`](https://ui-kit.ai/docs/components/toggle-button)s, and lets a user turn on one, or any number.
 - [Toolbar](https://ui-kit.ai/docs/components/toolbar.md): `Toolbar` groups controls in a row or a column, and moves between them with the arrow keys.

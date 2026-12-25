@@ -142,6 +142,8 @@ exports[`/docs/components/text-field 1`] = `{"document":85894,"font":173580,"sty
 
 exports[`/docs/components/time-field 1`] = `{"document":31321,"font":173580,"stylesheet":14898,"script":323394}`;
 
+exports[`/docs/components/toast 1`] = `{"document":45844,"font":173580,"stylesheet":15315,"script":298212}`;
+
 exports[`/docs/components/toggle-button 1`] = `{"document":30553,"font":173580,"stylesheet":15267,"script":294122}`;
 
 exports[`/docs/components/toggle-button-group 1`] = `{"document":27817,"font":173580,"stylesheet":15267,"script":294247}`;
