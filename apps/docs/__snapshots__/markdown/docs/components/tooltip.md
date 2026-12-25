@@ -58,6 +58,8 @@ import { Button, Tooltip, TooltipTrigger } from "@ui-kit.ai/components";
 
 ### Tooltip
 
+Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `children` (required) | `React.ReactNode` | The tooltip's content. |
@@ -83,9 +85,9 @@ import { Button, Tooltip, TooltipTrigger } from "@ui-kit.ai/components";
 | `triggerRef` | `RefObject<Element \| null>` | The ref for the element which the tooltip positions itself with respect to. When used within a TooltipTrigger this is set automatically. It is only required when used standalone. |
 | `UNSTABLE_portalContainer` | `Element` | The container element in which the overlay portal will be placed. This may have unknown behavior depending on where it is portalled to. Default: `document.body` |
 
-Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
-
 ### TooltipInfoButton
+
+Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
 
 | Prop | Type | Description |
 | --- | --- | --- |
@@ -136,8 +138,6 @@ Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events su
 | `style` | `StyleOrFunction<ButtonRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 | `type` | `"button" \| "reset" \| "submit"` | The behavior of the button when used in an HTML form. Default: `"button"` |
 | `value` | `string` | The value associated with the button's name when it's submitted with the form data. |
-
-Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
 
 ### TooltipTrigger
 

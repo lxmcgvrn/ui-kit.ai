@@ -121,12 +121,12 @@ function Props({ component }: { component: string }) {
 
   return (
     <div className="mb-8">
-      <PropsTable props={props} />
       {elementProps != null && (
-        <p className="mt-4">
+        <p className="mb-4">
           <ElementProps element={elementProps} hasTable />
         </p>
       )}
+      <PropsTable props={props} />
     </div>
   );
 }

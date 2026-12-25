@@ -234,6 +234,8 @@ import { Card, Cell, Column, Row, Table, TableBody, TableHeader } from "@ui-kit.
 
 ### Table
 
+Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `aria-describedby` | `string` | Identifies the element (or elements) that describes the object. |
@@ -267,9 +269,9 @@ import { Card, Cell, Column, Row, Table, TableBody, TableHeader } from "@ui-kit.
 | `style` | `StyleOrFunction<TableRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 | `treeColumn` | `Key` | The id of the column that displays hierarchical data. |
 
-Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
-
 ### Cell
+
+Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
 
 | Prop | Type | Description |
 | --- | --- | --- |
@@ -286,9 +288,9 @@ Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events su
 | `style` | `StyleOrFunction<CellRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 | `textValue` | `string` | A string representation of the cell's contents, used for features like typeahead. |
 
-Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
-
 ### Column
+
+Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
 
 | Prop | Type | Description |
 | --- | --- | --- |
@@ -309,9 +311,9 @@ Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events su
 | `textValue` | `string` | A string representation of the column's contents, used for accessibility announcements. |
 | `width` | `ColumnSize \| null` | The width of the column. This prop only applies when the `<Table>` is wrapped in a `<ResizableTableContainer>`. |
 
-Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
-
 ### ResizableTableContainer
+
+Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
 
 | Prop | Type | Description |
 | --- | --- | --- |
@@ -325,9 +327,9 @@ Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events su
 | `render` | `DOMRenderFunction<"div", undefined>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `style` | `React.CSSProperties` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. |
 
-Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
-
 ### Row
+
+Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
 
 | Prop | Type | Description |
 | --- | --- | --- |
@@ -366,9 +368,9 @@ Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events su
 | `textValue` | `string` | A string representation of the row's contents, used for features like typeahead. |
 | `value` | `TColumn` | The object value that this row represents. When using dynamic collections, this is set automatically. |
 
-Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
-
 ### TableBody
+
+Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
 
 | Prop | Type | Description |
 | --- | --- | --- |
@@ -381,9 +383,9 @@ Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events su
 | `renderEmptyState` | `(props: TableBodyRenderProps) => React.ReactNode` | Provides content to display when there are no rows in the table. |
 | `style` | `StyleOrFunction<TableBodyRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 
-Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
-
 ### TableHeader
+
+Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
 
 | Prop | Type | Description |
 | --- | --- | --- |
@@ -397,5 +399,3 @@ Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events su
 | `ref` | `React.ForwardedRef<HTMLTableSectionElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 | `render` | `DOMRenderFunction<"div" \| "thead", TableHeaderRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `style` | `StyleOrFunction<TableHeaderRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
-
-Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.

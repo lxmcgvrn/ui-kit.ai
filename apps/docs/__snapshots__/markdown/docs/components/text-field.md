@@ -346,6 +346,8 @@ function validate(values: { name: string }) {
 
 ### TextField
 
+Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `aria-activedescendant` | `string` | Identifies the currently active element when DOM focus is on a composite widget, textbox, group, or application. |
@@ -401,9 +403,9 @@ function validate(values: { name: string }) {
 | `validationBehavior` | `"aria" \| "native"` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. Default: `"native"` |
 | `value` | `string` | The current value (controlled). |
 
-Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
-
 ### TextFieldClearButton
+
+Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
 
 | Prop | Type | Description |
 | --- | --- | --- |
@@ -454,11 +456,11 @@ Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events su
 | `style` | `StyleOrFunction<ButtonRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 | `type` | `"button" \| "reset" \| "submit"` | The behavior of the button when used in an HTML form. Default: `"button"` |
 | `value` | `string` | The value associated with the button's name when it's submitted with the form data. |
-
-Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
 
 ### TextFieldCopyButton
 
+Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `aria-controls` | `string` | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
@@ -508,11 +510,11 @@ Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events su
 | `style` | `StyleOrFunction<ButtonRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 | `type` | `"button" \| "reset" \| "submit"` | The behavior of the button when used in an HTML form. Default: `"button"` |
 | `value` | `string` | The value associated with the button's name when it's submitted with the form data. |
-
-Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
 
 ### TextFieldVisibilityButton
 
+Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `aria-controls` | `string` | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
@@ -562,5 +564,3 @@ Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events su
 | `style` | `StyleOrFunction<ButtonRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 | `type` | `"button" \| "reset" \| "submit"` | The behavior of the button when used in an HTML form. Default: `"button"` |
 | `value` | `string` | The value associated with the button's name when it's submitted with the form data. |
-
-Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.

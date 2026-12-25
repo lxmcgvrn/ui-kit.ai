@@ -98,21 +98,21 @@ Takes any prop common to [all elements](https://developer.mozilla.org/en-US/docs
 
 ### CardHeader
 
+Takes any prop common to [all elements](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes), such as `role` or `onClick`, and these of its own:
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `variant` | `"bordered" \| "default"` | The header's style. `bordered` is more compact, with a line below it. Default: `"default"` |
 
-Also takes any other prop common to [all elements](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes), such as `role`, `tabIndex` or `onClick`.
-
 ### CardTitle
+
+Takes any prop of [any heading element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements), such as `role` or `onClick`, and these of its own:
 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
 | `ref` | `React.ForwardedRef<HTMLHeadingElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 | `render` | `DOMRenderFunction<"h1", undefined>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
-
-Also takes any other prop of [any heading element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements), such as `role`, `tabIndex` or `onClick`.
 
 ### CardBody
 

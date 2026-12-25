@@ -2,23 +2,27 @@ import { CodeInline, Link } from "@ui-kit.ai/components";
 
 const MDN = "https://developer.mozilla.org/en-US/docs/Web";
 
-/** Says which of its element's props a component takes, as `getComponent` reads them. */
+/**
+ * Says which props a component takes besides its own, as `getComponent` reads
+ * them, and so whether its table lists them all.
+ */
 export function ElementProps({
   element,
   hasTable,
 }: {
   element: string;
-  /** Whether the component has props of its own, in a table above. */
+  /** Whether the component has props of its own, in a table below. */
   hasTable: boolean;
 }) {
   if (element === "react-aria") {
     return (
       <>
-        {hasTable ? "Also takes" : "Takes"} <CodeInline>dir</CodeInline>,{" "}
+        Takes only {hasTable && "these props, "}
+        <CodeInline>data-*</CodeInline>, <CodeInline>dir</CodeInline>,{" "}
         <CodeInline>hidden</CodeInline>, <CodeInline>inert</CodeInline>,{" "}
-        <CodeInline>lang</CodeInline>, <CodeInline>translate</CodeInline>,{" "}
-        <CodeInline>data-*</CodeInline> and events such as{" "}
-        <CodeInline>onScroll</CodeInline>.
+        <CodeInline>lang</CodeInline>, <CodeInline>translate</CodeInline>, and
+        pointer, touch, scroll and animation events. TypeScript rejects any
+        other attribute of its element, such as <CodeInline>title</CodeInline>.
       </>
     );
   }
@@ -27,19 +31,22 @@ export function ElementProps({
 
   return (
     <>
-      {hasTable ? "Also takes any other prop" : "Takes any prop"}{" "}
-      {element === "any" ? "common to" : "of"}{" "}
+      Takes any prop {element === "any" ? "common to" : "of"}{" "}
       <Link className="underline" href={href} target="_blank">
         {name}
       </Link>
       , such as{" "}
-      {!hasTable && (
+      {hasTable ? (
         <>
-          <CodeInline>className</CodeInline>,{" "}
+          <CodeInline>role</CodeInline> or <CodeInline>onClick</CodeInline>, and
+          these of its own:
+        </>
+      ) : (
+        <>
+          <CodeInline>className</CodeInline>, <CodeInline>role</CodeInline>,{" "}
+          <CodeInline>tabIndex</CodeInline> or <CodeInline>onClick</CodeInline>.
         </>
       )}
-      <CodeInline>role</CodeInline>, <CodeInline>tabIndex</CodeInline> or{" "}
-      <CodeInline>onClick</CodeInline>.
     </>
   );
 }

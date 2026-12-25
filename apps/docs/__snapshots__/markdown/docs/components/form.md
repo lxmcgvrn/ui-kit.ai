@@ -442,6 +442,8 @@ function validate(values: { email: string; username: string }) {
 
 ### Form
 
+Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
+
 | Prop | Type | Description |
 | --- | --- | --- |
 | `action` | `string \| ((formData: FormData) => void \| Promise<void>)` | Where to send the form-data when the form is submitted. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form#action). |
@@ -466,5 +468,3 @@ function validate(values: { email: string; username: string }) {
 | `target` | `"_blank" \| "_parent" \| "_self" \| "_top"` | The target attribute specifies a name or a keyword that indicates where to display the response that is received after submitting the form. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form#target). |
 | `validationBehavior` | `"aria" \| "native"` | Whether to use native HTML form validation to prevent form submission when a field value is missing or invalid, or mark fields as required or invalid via ARIA. Default: `"native"` |
 | `validationErrors` | `ValidationErrors` | Validation errors for the form, typically returned by a server. This should be set to an object mapping from input names to errors. |
-
-Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
