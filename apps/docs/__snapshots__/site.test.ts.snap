@@ -130,7 +130,7 @@ exports[`/docs/components/slider 1`] = `{"document":36299,"font":173580,"stylesh
 
 exports[`/docs/components/switch-field 1`] = `{"document":31116,"font":173580,"stylesheet":14210,"script":290835}`;
 
-exports[`/docs/components/table 1`] = `{"document":73059,"font":173580,"stylesheet":14971,"script":294581}`;
+exports[`/docs/components/table 1`] = `{"document":74805,"font":173580,"stylesheet":15433,"script":297586}`;
 
 exports[`/docs/components/tabs 1`] = `{"document":42968,"font":173580,"stylesheet":15057,"script":291536}`;
 
@@ -159,6 +159,8 @@ exports[`/docs/components/tooltip 1`] = `{"document":41698,"font":173580,"styles
 exports[`/docs/components/top-nav 1`] = `{"document":18452,"font":173580,"stylesheet":15057,"script":291536}`;
 
 exports[`/docs/components/tree 1`] = `{"document":54804,"font":173580,"stylesheet":15060,"script":292264}`;
+
+exports[`/docs/components/virtualizer 1`] = `{"document":26534,"font":173580,"stylesheet":15433,"script":307221}`;
 
 exports[`/docs/components/wizard 1`] = `{"document":51847,"font":173580,"stylesheet":15267,"script":296615}`;
 

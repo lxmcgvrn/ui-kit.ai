@@ -50,6 +50,8 @@ const project = (root, name, config) => ({
 });
 
 export default defineConfig({
+  // In tests, React Aria renders every row of a virtualized list, unless this is set.
+  define: { "process.env.VIRT_ON": "true" },
   plugins: [react(), tailwindcss()],
   test: {
     globals: true,
