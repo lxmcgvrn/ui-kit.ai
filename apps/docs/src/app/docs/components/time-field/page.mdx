@@ -1,0 +1,58 @@
+import TimeFieldDefault from "@ui-kit.ai/components/time-field/examples/default";
+import TimeFieldHourCycle from "@ui-kit.ai/components/time-field/examples/hour-cycle";
+import TimeFieldIsDisabled from "@ui-kit.ai/components/time-field/examples/is-disabled";
+import TimeFieldIsInvalid from "@ui-kit.ai/components/time-field/examples/is-invalid";
+import TimeFieldIsReadOnly from "@ui-kit.ai/components/time-field/examples/is-read-only";
+import TimeFieldGranularity from "@ui-kit.ai/components/time-field/examples/granularity";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("time-field");
+
+<ComponentHeader name="time-field" />
+
+<ComponentPreview name="time-field/default">
+  <TimeFieldDefault />
+</ComponentPreview>
+
+## Usage guidelines
+
+To set a time, create it with [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) in a Client Component. Its times are class instances, which React can't pass as props to a Client Component from a Server Component.
+
+## Examples
+
+### 24 hours
+
+<ComponentPreview name="time-field/hour-cycle">
+  <TimeFieldHourCycle />
+</ComponentPreview>
+
+### Disabled
+
+<ComponentPreview name="time-field/is-disabled">
+  <TimeFieldIsDisabled />
+</ComponentPreview>
+
+### Invalid
+
+<ComponentPreview name="time-field/is-invalid">
+  <TimeFieldIsInvalid />
+</ComponentPreview>
+
+### Read only
+
+<ComponentPreview name="time-field/is-read-only">
+  <TimeFieldIsReadOnly />
+</ComponentPreview>
+
+### Seconds
+
+<ComponentPreview name="time-field/granularity">
+  <TimeFieldGranularity />
+</ComponentPreview>
+
+## Props
+
+### TimeField
+
+<Props component="TimeField" />

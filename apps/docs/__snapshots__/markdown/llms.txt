@@ -28,7 +28,7 @@
 - [ComboBox](https://ui-kit.ai/docs/components/combo-box.md): `ComboBox` lets a user filter a list of options by typing in its input, then select one of the matches.
 - [CopyButton](https://ui-kit.ai/docs/components/copy-button.md): `CopyButton` copies text to the clipboard when it's pressed, then shows a check to confirm that.
 - [DateField](https://ui-kit.ai/docs/components/date-field.md): `DateField` lets a user type a date, or a date and time, one part at a time, with a label and help.
-- [DateInput](https://ui-kit.ai/docs/components/date-input.md): `DateInput` is the date a user types in a [`DateField`](https://ui-kit.ai/docs/components/date-field), or one of the two in a [`DateRangePicker`](https://ui-kit.ai/docs/components/date-range-picker).
+- [DateInput](https://ui-kit.ai/docs/components/date-input.md): `DateInput` is the date or time in a [`DateField`](https://ui-kit.ai/docs/components/date-field), [`DatePicker`](https://ui-kit.ai/docs/components/date-picker) or [`TimeField`](https://ui-kit.ai/docs/components/time-field), one part at a time.
 - [DatePicker](https://ui-kit.ai/docs/components/date-picker.md): `DatePicker` lets a user type a date one part at a time, or open a [`Calendar`](https://ui-kit.ai/docs/components/calendar) and pick it there.
 - [DateRangePicker](https://ui-kit.ai/docs/components/date-range-picker.md): `DateRangePicker` lets a user type the start and end of a range, or pick it in a [`RangeCalendar`](https://ui-kit.ai/docs/components/range-calendar).
 - [Description](https://ui-kit.ai/docs/components/description.md): `Description` gives a field a line of help text, which screen readers read out along with the field.
@@ -68,6 +68,7 @@
 - [TagGroup](https://ui-kit.ai/docs/components/tag-group.md): `TagGroup` is a list of [`Tag`](https://ui-kit.ai/docs/components/tag)s that a user can select, or remove one by one, with a label and help.
 - [TextArea](https://ui-kit.ai/docs/components/text-area.md): `TextArea` lets a user enter text that spans several lines, such as a comment or a long message.
 - [TextField](https://ui-kit.ai/docs/components/text-field.md): `TextField` lets a user enter a single line of plain text with the keyboard, with a label and help.
+- [TimeField](https://ui-kit.ai/docs/components/time-field.md): `TimeField` lets a user type a time one part at a time, or change each part with the arrow keys.
 - [ToggleButton](https://ui-kit.ai/docs/components/toggle-button.md): `ToggleButton` turns something on or off, such as bold text, and stays pressed in while it is on.
 - [ToggleButtonGroup](https://ui-kit.ai/docs/components/toggle-button-group.md): `ToggleButtonGroup` joins several [`ToggleButton`](https://ui-kit.ai/docs/components/toggle-button)s, and lets a user turn on one, or any number.
 - [Toolbar](https://ui-kit.ai/docs/components/toolbar.md): `Toolbar` groups controls in a row or a column, and moves between them with the arrow keys.
