@@ -1,0 +1,44 @@
+import ProgressBarDefault from "@ui-kit.ai/components/progress-bar/examples/default";
+import ProgressBarCircle from "@ui-kit.ai/components/progress-bar/examples/circle";
+import ProgressBarIsIndeterminate from "@ui-kit.ai/components/progress-bar/examples/is-indeterminate";
+import ProgressBarIntent from "@ui-kit.ai/components/progress-bar/examples/intent";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("progress-bar");
+
+<ComponentHeader name="progress-bar" />
+
+<ComponentPreview name="progress-bar/default">
+  <ProgressBarDefault />
+</ComponentPreview>
+
+## Examples
+
+### Circle
+
+<ComponentPreview name="progress-bar/circle">
+  <ProgressBarCircle />
+</ComponentPreview>
+
+### Indeterminate
+
+<ComponentPreview name="progress-bar/is-indeterminate">
+  <ProgressBarIsIndeterminate />
+</ComponentPreview>
+
+### Intent
+
+<ComponentPreview name="progress-bar/intent">
+  <ProgressBarIntent />
+</ComponentPreview>
+
+## Props
+
+### ProgressBar
+
+<Props component="ProgressBar" />
+
+### ProgressCircle
+
+<Props component="ProgressCircle" />

@@ -176,6 +176,7 @@ export {
   MenuTrigger,
   type MenuTriggerProps,
 } from "./components/menu/menu";
+export { Meter, type MeterProps } from "./components/meter/meter";
 export {
   NavigationTree,
   NavigationTreeHeader,
@@ -196,6 +197,12 @@ export {
   type PopoverDialogProps,
   type PopoverProps,
 } from "./components/popover/popover";
+export {
+  ProgressBar,
+  type ProgressBarProps,
+  ProgressCircle,
+  type ProgressCircleProps,
+} from "./components/progress-bar/progress-bar";
 export {
   RangeCalendar,
   RangeCalendarGrid,
