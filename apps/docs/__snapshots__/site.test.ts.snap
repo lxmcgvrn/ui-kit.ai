@@ -56,6 +56,8 @@ exports[`/docs/components/field-error 1`] = `{"document":18461,"font":173580,"st
 
 exports[`/docs/components/field-group 1`] = `{"document":37476,"font":173580,"stylesheet":13294,"script":304594}`;
 
+exports[`/docs/components/filter-menu 1`] = `{"document":32047,"font":173580,"stylesheet":13887,"script":341849}`;
+
 exports[`/docs/components/form 1`] = `{"document":57867,"font":173580,"stylesheet":13294,"script":352836}`;
 
 exports[`/docs/components/heading 1`] = `{"document":17057,"font":173580,"stylesheet":13294,"script":287737}`;

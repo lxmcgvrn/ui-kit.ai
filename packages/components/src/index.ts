@@ -152,6 +152,13 @@ export {
   FieldGroupSegment,
   type FieldGroupSegmentProps,
 } from "./components/field-group/field-group";
+export {
+  FilterMenu,
+  FilterMenuGroup,
+  type FilterMenuGroupProps,
+  type FilterMenuGroupValue,
+  type FilterMenuProps,
+} from "./components/filter-menu/filter-menu";
 export { Form, type FormProps } from "./components/form/form";
 export { Heading, type HeadingProps } from "./components/heading/heading";
 export { Input, type InputProps } from "./components/input/input";
