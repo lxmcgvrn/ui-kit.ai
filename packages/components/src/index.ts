@@ -66,6 +66,10 @@ export {
   type CodeInlineProps,
 } from "./components/code-inline/code-inline";
 export {
+  ColorArea,
+  type ColorAreaProps,
+} from "./components/color-area/color-area";
+export {
   ColorField,
   type ColorFieldProps,
 } from "./components/color-field/color-field";
@@ -83,6 +87,10 @@ export {
   ColorSwatch,
   type ColorSwatchProps,
 } from "./components/color-swatch/color-swatch";
+export {
+  ColorWheel,
+  type ColorWheelProps,
+} from "./components/color-wheel/color-wheel";
 export {
   ComboBox,
   ComboBoxButton,

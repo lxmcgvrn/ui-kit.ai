@@ -1,0 +1,33 @@
+import ColorWheelDefault from "@ui-kit.ai/components/color-wheel/examples/default";
+import ColorWheelIsDisabled from "@ui-kit.ai/components/color-wheel/examples/is-disabled";
+import ColorWheelRadius from "@ui-kit.ai/components/color-wheel/examples/radius";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("color-wheel");
+
+<ComponentHeader name="color-wheel" />
+
+<ComponentPreview name="color-wheel/default">
+  <ColorWheelDefault />
+</ComponentPreview>
+
+## Examples
+
+### Disabled
+
+<ComponentPreview name="color-wheel/is-disabled">
+  <ColorWheelIsDisabled />
+</ComponentPreview>
+
+### Size
+
+<ComponentPreview name="color-wheel/radius">
+  <ColorWheelRadius />
+</ComponentPreview>
+
+## Props
+
+### ColorWheel
+
+<Props component="ColorWheel" />
