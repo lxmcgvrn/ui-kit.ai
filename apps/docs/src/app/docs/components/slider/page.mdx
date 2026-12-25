@@ -1,0 +1,59 @@
+import SliderDefault from "@ui-kit.ai/components/slider/examples/default";
+import SliderIsDisabled from "@ui-kit.ai/components/slider/examples/is-disabled";
+import SliderFormatOptions from "@ui-kit.ai/components/slider/examples/format-options";
+import SliderRange from "@ui-kit.ai/components/slider/examples/range";
+import SliderOrientation from "@ui-kit.ai/components/slider/examples/orientation";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("slider");
+
+<ComponentHeader name="slider" />
+
+<ComponentPreview name="slider/default">
+  <SliderDefault />
+</ComponentPreview>
+
+## Examples
+
+### Disabled
+
+<ComponentPreview name="slider/is-disabled">
+  <SliderIsDisabled />
+</ComponentPreview>
+
+### Format
+
+<ComponentPreview name="slider/format-options">
+  <SliderFormatOptions />
+</ComponentPreview>
+
+### Range
+
+<ComponentPreview name="slider/range">
+  <SliderRange />
+</ComponentPreview>
+
+### Vertical
+
+<ComponentPreview name="slider/orientation">
+  <SliderOrientation />
+</ComponentPreview>
+
+## Props
+
+### Slider
+
+<Props component="Slider" />
+
+### SliderOutput
+
+<Props component="SliderOutput" />
+
+### SliderTrack
+
+<Props component="SliderTrack" />
+
+### SliderThumb
+
+<Props component="SliderThumb" />

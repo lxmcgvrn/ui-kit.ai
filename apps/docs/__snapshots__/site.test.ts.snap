@@ -26,9 +26,9 @@ exports[`/docs/components/code-block 1`] = `{"document":22257,"font":173580,"sty
 
 exports[`/docs/components/code-inline 1`] = `{"document":16582,"font":173580,"stylesheet":13294,"script":287737}`;
 
-exports[`/docs/components/color-field 1`] = `{"document":31242,"font":173580,"stylesheet":13294,"script":319070}`;
+exports[`/docs/components/color-field 1`] = `{"document":32644,"font":173580,"stylesheet":14547,"script":324149}`;
 
-exports[`/docs/components/color-slider 1`] = `{"document":23356,"font":173580,"stylesheet":13294,"script":312981}`;
+exports[`/docs/components/color-slider 1`] = `{"document":24603,"font":173580,"stylesheet":14547,"script":317740}`;
 
 exports[`/docs/components/color-swatch 1`] = `{"document":20329,"font":173580,"stylesheet":13294,"script":302404}`;
 
@@ -96,6 +96,8 @@ exports[`/docs/components/select 1`] = `{"document":74103,"font":173580,"stylesh
 
 exports[`/docs/components/skeleton 1`] = `{"document":14153,"font":173580,"stylesheet":13294,"script":287737}`;
 
+exports[`/docs/components/slider 1`] = `{"document":34213,"font":173580,"stylesheet":14547,"script":304284}`;
+
 exports[`/docs/components/switch-field 1`] = `{"document":31116,"font":173580,"stylesheet":14210,"script":290835}`;
 
 exports[`/docs/components/table 1`] = `{"document":69950,"font":173580,"stylesheet":13291,"script":293231}`;
@@ -118,4 +120,4 @@ exports[`/docs/getting-started/introduction 1`] = `{"document":11593,"font":1735
 
 exports[`/docs/getting-started/theme 1`] = `{"document":17454,"font":173580,"stylesheet":13294,"script":306189}`;
 
-exports[`/theme 1`] = `{"document":14709,"font":173580,"stylesheet":13294,"script":340429}`;
+exports[`/theme 1`] = `{"document":15511,"font":173580,"stylesheet":14547,"script":344941}`;
