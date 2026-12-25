@@ -5,6 +5,7 @@ import { render } from "vitest-browser-react";
 import { userEvent } from "vitest/browser";
 
 import { DateInput } from "../date-input/date-input";
+import { DatePickerButton } from "../date-picker/date-picker";
 import { Description } from "../description/description";
 import { FieldError } from "../field-error/field-error";
 import { FieldGroup } from "../field-group/field-group";
@@ -13,7 +14,6 @@ import { Popover, PopoverDialog } from "../popover/popover";
 import { RangeCalendar } from "../range-calendar/range-calendar";
 import {
   DateRangePicker,
-  DateRangePickerButton,
   type DateRangePickerProps,
   DateRangePickerSeparator,
 } from "./date-range-picker";
@@ -30,7 +30,7 @@ const picker = (props?: DateRangePickerProps) => (
       <DateInput slot="start" />
       <DateRangePickerSeparator />
       <DateInput slot="end" />
-      <DateRangePickerButton />
+      <DatePickerButton />
     </FieldGroup>
     <Popover>
       <PopoverDialog>
@@ -133,27 +133,19 @@ test("is described by its description and its error", async () => {
     .toHaveAccessibleDescription("In your time zone Enter two dates");
 });
 
-test("gives each part's render props to `className` and `children`", async () => {
-  const state = ({ isDisabled }: { isDisabled: boolean }) =>
-    isDisabled ? "on" : "off";
+test("gives its render props to `className` and `children`", async () => {
   const screen = await render(
     <DateRangePicker
       aria-label="Release"
-      className={state}
+      className={({ isDisabled }) => (isDisabled ? "on" : "off")}
       data-testid="picker"
       isDisabled
     >
-      {({ isDisabled }) => (
-        <>
-          <DateRangePickerButton className={state} />
-          <p>{isDisabled ? "Closed" : "Open"}</p>
-        </>
-      )}
+      {({ isDisabled }) => <p>{isDisabled ? "Closed" : "Open"}</p>}
     </DateRangePicker>,
   );
 
   await expect.element(screen.getByTestId("picker")).toHaveClass("on");
-  await expect.element(screen.getByRole("button")).toHaveClass("on");
   await expect.element(screen.getByText("Closed")).toBeVisible();
 });
 
@@ -164,44 +156,34 @@ test("allows overriding each part's styles with `className`", async () => {
       className={className.picker}
       data-testid="picker"
     >
-      <DateRangePickerButton className={className.button} />
       <DateRangePickerSeparator className={className.separator} />
     </DateRangePicker>
   );
   const screen = await render(parts());
   const root = screen.getByTestId("picker");
-  const button = screen.getByRole("button");
   const separator = screen.getByText("–");
   await expect.element(root).toHaveClass("w-full");
-  await expect.element(button).toHaveClass("px-1");
   await expect.element(separator).toHaveClass("-mx-2");
 
-  await screen.rerender(
-    parts({ button: "px-2", picker: "w-64", separator: "mx-0" }),
-  );
+  await screen.rerender(parts({ picker: "w-64", separator: "mx-0" }));
 
   await expect.element(root).toHaveClass("w-64");
   await expect.element(root).not.toHaveClass("w-full");
-  await expect.element(button).toHaveClass("px-2");
-  await expect.element(button).not.toHaveClass("px-1");
   await expect.element(separator).toHaveClass("mx-0");
   await expect.element(separator).not.toHaveClass("-mx-2");
 });
 
 test("gives refs to each of its parts", async () => {
   const root = createRef<HTMLDivElement>();
-  const button = createRef<HTMLButtonElement>();
   const separator = createRef<HTMLSpanElement>();
 
   const screen = await render(
     <DateRangePicker aria-label="Release" data-testid="picker" ref={root}>
-      <DateRangePickerButton ref={button} />
       <DateRangePickerSeparator ref={separator} />
     </DateRangePicker>,
   );
 
   expect(root.current).toBe(screen.getByTestId("picker").element());
-  expect(button.current).toBe(screen.getByRole("button").element());
   expect(separator.current).toBe(screen.getByText("–").element());
 });
 

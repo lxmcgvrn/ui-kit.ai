@@ -6,19 +6,13 @@ import type {
   DateValue as RACDateValue,
 } from "react-aria-components";
 
-import { IconCalendar } from "@tabler/icons-react";
 import { DateRangePicker as RACDateRangePicker } from "react-aria-components";
 import { twMerge } from "tailwind-variants";
 
 import type { DateInput } from "../date-input/date-input";
-import type { Popover } from "../popover/popover";
 import type { RangeCalendar } from "../range-calendar/range-calendar";
 
 import { mergeClassName } from "../../lib/merge-class-name";
-import {
-  FieldButton,
-  type FieldButtonProps,
-} from "../field-button/field-button";
 
 /* -----------------------------------------------------------------------------
  * DateRangePicker
@@ -54,30 +48,6 @@ export function DateRangePicker<T extends RACDateValue = RACDateValue>({
   );
 }
 DateRangePicker.displayName = "DateRangePicker";
-
-/* -----------------------------------------------------------------------------
- * DateRangePickerButton
- * ---------------------------------------------------------------------------*/
-
-export interface DateRangePickerButtonProps extends FieldButtonProps {}
-
-/**
- * {@linkcode DateRangePickerButton} opens the {@linkcode Popover} of a {@linkcode DateRangePicker}.
- */
-export function DateRangePickerButton({
-  children = <IconCalendar aria-hidden />,
-  ...props
-}: DateRangePickerButtonProps) {
-  return (
-    <FieldButton
-      {...props}
-      className={mergeClassName("ml-auto", props.className)}
-    >
-      {children}
-    </FieldButton>
-  );
-}
-DateRangePickerButton.displayName = "DateRangePickerButton";
 
 /* -----------------------------------------------------------------------------
  * DateRangePickerSeparator

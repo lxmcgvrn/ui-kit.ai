@@ -7,7 +7,7 @@
 
 ```tsx
 import { parseDate } from "@internationalized/date";
-import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSeparator, Description, FieldGroup, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
+import { DateInput, DatePickerButton, DateRangePicker, DateRangePickerSeparator, Description, FieldGroup, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
 
 <DateRangePicker
   defaultValue={{
@@ -20,7 +20,7 @@ import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSepar
     <DateInput slot="start" />
     <DateRangePickerSeparator />
     <DateInput slot="end" />
-    <DateRangePickerButton />
+    <DatePickerButton />
   </FieldGroup>
   <Description>Only show changes released between these dates.</Description>
   <Popover>
@@ -41,7 +41,7 @@ To set a date, create it with [`@internationalized/date`](https://react-aria.ado
 
 ```tsx
 import { parseDate } from "@internationalized/date";
-import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSeparator, Description, FieldGroup, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
+import { DateInput, DatePickerButton, DateRangePicker, DateRangePickerSeparator, Description, FieldGroup, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
 
 <DateRangePicker
   defaultValue={{
@@ -55,7 +55,7 @@ import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSepar
     <DateInput slot="start" />
     <DateRangePickerSeparator />
     <DateInput slot="end" />
-    <DateRangePickerButton />
+    <DatePickerButton />
   </FieldGroup>
   <Description>Only show changes released between these dates.</Description>
   <Popover>
@@ -95,7 +95,7 @@ import { DateInput, DateRangePicker, DateRangePickerSeparator, FieldGroup, Label
 
 ```tsx
 import { parseDate } from "@internationalized/date";
-import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSeparator, FieldError, FieldGroup, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
+import { DateInput, DatePickerButton, DateRangePicker, DateRangePickerSeparator, FieldError, FieldGroup, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
 
 <DateRangePicker
   defaultValue={{
@@ -109,7 +109,7 @@ import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSepar
     <DateInput slot="start" />
     <DateRangePickerSeparator />
     <DateInput slot="end" />
-    <DateRangePickerButton />
+    <DatePickerButton />
   </FieldGroup>
   <FieldError>Choose an end date after the start date.</FieldError>
   <Popover>
@@ -124,7 +124,7 @@ import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSepar
 
 ```tsx
 import { parseDate } from "@internationalized/date";
-import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSeparator, Description, FieldGroup, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
+import { DateInput, DatePickerButton, DateRangePicker, DateRangePickerSeparator, Description, FieldGroup, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
 
 <DateRangePicker
   defaultValue={{
@@ -138,7 +138,7 @@ import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSepar
     <DateInput slot="start" />
     <DateRangePickerSeparator />
     <DateInput slot="end" />
-    <DateRangePickerButton />
+    <DatePickerButton />
   </FieldGroup>
   <Description>Only show changes released between these dates.</Description>
   <Popover>
@@ -202,7 +202,7 @@ Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`,
 | `validationBehavior` | `"aria" \| "native"` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. Default: `"native"` |
 | `value` | `RangeValue<T> \| null` | The current value (controlled). |
 
-### DateRangePickerButton
+### DatePickerButton
 
 Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
 

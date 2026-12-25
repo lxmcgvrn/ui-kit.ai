@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`/ 1`] = `{"document":29737,"font":173580,"stylesheet":14898,"script":293290,"image":195198}`;
+exports[`/ 1`] = `{"document":29875,"font":173580,"stylesheet":14898,"script":293290,"image":187089}`;
 
 exports[`/404 1`] = `{"document":6616,"stylesheet":14102,"script":238131,"font":48250}`;
 
@@ -22,7 +22,7 @@ exports[`/docs/components/chat 1`] = `{"document":16419,"font":173580,"styleshee
 
 exports[`/docs/components/checkbox-field 1`] = `{"document":53138,"font":173580,"stylesheet":13294,"script":351013}`;
 
-exports[`/docs/components/checkbox-group 1`] = `{"document":54953,"font":173580,"stylesheet":13294,"script":351292}`;
+exports[`/docs/components/checkbox-group 1`] = `{"document":58018,"font":173580,"stylesheet":14898,"script":353281}`;
 
 exports[`/docs/components/code-block 1`] = `{"document":22257,"font":173580,"stylesheet":13294,"script":287737}`;
 
@@ -42,11 +42,13 @@ exports[`/docs/components/date-field 1`] = `{"document":32922,"font":173580,"sty
 
 exports[`/docs/components/date-input 1`] = `{"document":19273,"font":173580,"stylesheet":13928,"script":321467}`;
 
-exports[`/docs/components/date-range-picker 1`] = `{"document":51906,"font":173580,"stylesheet":13879,"script":339705}`;
+exports[`/docs/components/date-picker 1`] = `{"document":47309,"font":173580,"stylesheet":14898,"script":342670}`;
+
+exports[`/docs/components/date-range-picker 1`] = `{"document":54359,"font":173580,"stylesheet":14898,"script":343110}`;
 
 exports[`/docs/components/description 1`] = `{"document":15185,"font":173580,"stylesheet":13294,"script":287879}`;
 
-exports[`/docs/components/dialog 1`] = `{"document":51915,"font":173580,"stylesheet":13294,"script":287737}`;
+exports[`/docs/components/dialog 1`] = `{"document":55107,"font":173580,"stylesheet":14898,"script":289801}`;
 
 exports[`/docs/components/disclosure 1`] = `{"document":44374,"font":173580,"stylesheet":14789,"script":291245}`;
 

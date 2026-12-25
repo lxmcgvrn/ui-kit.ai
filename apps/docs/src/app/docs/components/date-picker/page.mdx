@@ -1,0 +1,55 @@
+import DatePickerDefault from "@ui-kit.ai/components/date-picker/examples/default";
+import DatePickerDateAndTime from "@ui-kit.ai/components/date-picker/examples/date-and-time";
+import DatePickerIsDisabled from "@ui-kit.ai/components/date-picker/examples/is-disabled";
+import DatePickerIsInvalid from "@ui-kit.ai/components/date-picker/examples/is-invalid";
+import DatePickerIsReadOnly from "@ui-kit.ai/components/date-picker/examples/is-read-only";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("date-picker");
+
+<ComponentHeader name="date-picker" />
+
+<ComponentPreview name="date-picker/default">
+  <DatePickerDefault />
+</ComponentPreview>
+
+## Usage guidelines
+
+To set a date, create it with [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) in a Client Component. Its dates are class instances, which React can't pass to a Client Component from a Server Component.
+
+## Examples
+
+### Date and time
+
+<ComponentPreview name="date-picker/date-and-time">
+  <DatePickerDateAndTime />
+</ComponentPreview>
+
+### Disabled
+
+<ComponentPreview name="date-picker/is-disabled">
+  <DatePickerIsDisabled />
+</ComponentPreview>
+
+### Invalid
+
+<ComponentPreview name="date-picker/is-invalid">
+  <DatePickerIsInvalid />
+</ComponentPreview>
+
+### Read only
+
+<ComponentPreview name="date-picker/is-read-only">
+  <DatePickerIsReadOnly />
+</ComponentPreview>
+
+## Props
+
+### DatePicker
+
+<Props component="DatePicker" />
+
+### DatePickerButton
+
+<Props component="DatePickerButton" />
