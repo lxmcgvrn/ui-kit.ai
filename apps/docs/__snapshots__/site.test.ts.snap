@@ -68,7 +68,7 @@ exports[`/docs/components/kbd 1`] = `{"document":15371,"font":173580,"stylesheet
 
 exports[`/docs/components/label 1`] = `{"document":15134,"font":173580,"stylesheet":13294,"script":287834}`;
 
-exports[`/docs/components/link 1`] = `{"document":25788,"font":173580,"stylesheet":13294,"script":287737}`;
+exports[`/docs/components/link 1`] = `{"document":28793,"font":173580,"stylesheet":14815,"script":289801}`;
 
 exports[`/docs/components/list-box 1`] = `{"document":36037,"font":173580,"stylesheet":14753,"script":289806}`;
 
@@ -109,6 +109,8 @@ exports[`/docs/components/table 1`] = `{"document":69950,"font":173580,"styleshe
 exports[`/docs/components/tabs 1`] = `{"document":39915,"font":173580,"stylesheet":13294,"script":287737}`;
 
 exports[`/docs/components/tag 1`] = `{"document":42424,"font":173580,"stylesheet":13294,"script":288203}`;
+
+exports[`/docs/components/tag-group 1`] = `{"document":39825,"font":173580,"stylesheet":14815,"script":294250}`;
 
 exports[`/docs/components/text-area 1`] = `{"document":38110,"font":173580,"stylesheet":13294,"script":352612}`;
 

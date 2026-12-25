@@ -289,6 +289,14 @@ export {
   Tabs,
   type TabsProps,
 } from "./components/tabs/tabs";
+export {
+  TagGroup,
+  type TagGroupProps,
+  TagList,
+  TagListItem,
+  type TagListItemProps,
+  type TagListProps,
+} from "./components/tag-group/tag-group";
 export { Tag, type TagProps, type TagVariant } from "./components/tag/tag";
 export { TagButton, type TagButtonProps } from "./components/tag/tag-button";
 export { TagLink, type TagLinkProps } from "./components/tag/tag-link";

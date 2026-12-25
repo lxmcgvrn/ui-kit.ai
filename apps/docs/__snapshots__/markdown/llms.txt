@@ -63,6 +63,7 @@
 - [Table](https://ui-kit.ai/docs/components/table.md): `Table` shows data in rows and columns, which a user can select and navigate with arrow keys.
 - [Tabs](https://ui-kit.ai/docs/components/tabs.md): `Tabs` organize content into panels, showing one at a time, which a user picks from a list of tabs.
 - [Tag](https://ui-kit.ai/docs/components/tag.md): `Tag` is a short piece of information, such as a status or a category, and is often one of a group.
+- [TagGroup](https://ui-kit.ai/docs/components/tag-group.md): `TagGroup` is a list of [`Tag`](https://ui-kit.ai/docs/components/tag)s that a user can select, or remove one by one, with a label and help.
 - [TextArea](https://ui-kit.ai/docs/components/text-area.md): `TextArea` lets a user enter text that spans several lines, such as a comment or a long message.
 - [TextField](https://ui-kit.ai/docs/components/text-field.md): `TextField` lets a user enter a single line of plain text with the keyboard, with a label and help.
 - [ToggleButton](https://ui-kit.ai/docs/components/toggle-button.md): `ToggleButton` turns something on or off, such as bold text, and stays pressed in while it is on.
