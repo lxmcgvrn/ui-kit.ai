@@ -30,7 +30,9 @@ exports[`/docs/components/code-inline 1`] = `{"document":16582,"font":173580,"st
 
 exports[`/docs/components/color-area 1`] = `{"document":24259,"font":173580,"stylesheet":14971,"script":307712}`;
 
-exports[`/docs/components/color-field 1`] = `{"document":32644,"font":173580,"stylesheet":14547,"script":324149}`;
+exports[`/docs/components/color-field 1`] = `{"document":32358,"font":173580,"stylesheet":14971,"script":329757}`;
+
+exports[`/docs/components/color-picker 1`] = `{"document":23891,"font":173580,"stylesheet":14971,"script":329421}`;
 
 exports[`/docs/components/color-slider 1`] = `{"document":24603,"font":173580,"stylesheet":14547,"script":317740}`;
 
@@ -90,7 +92,7 @@ exports[`/docs/components/menu 1`] = `{"document":30481,"font":173580,"styleshee
 
 exports[`/docs/components/meter 1`] = `{"document":22478,"font":173580,"stylesheet":14102,"script":290244}`;
 
-exports[`/docs/components/navigation-tree 1`] = `{"document":50250,"font":173580,"stylesheet":13312,"script":288175}`;
+exports[`/docs/components/navigation-tree 1`] = `{"document":53265,"font":173580,"stylesheet":14971,"script":289702}`;
 
 exports[`/docs/components/number-field 1`] = `{"document":52427,"font":173580,"stylesheet":14547,"script":299299}`;
 
@@ -142,6 +144,6 @@ exports[`/docs/getting-started/installation 1`] = `{"document":12353,"font":1735
 
 exports[`/docs/getting-started/introduction 1`] = `{"document":11593,"font":173580,"stylesheet":13294,"script":287737}`;
 
-exports[`/docs/getting-started/theme 1`] = `{"document":17454,"font":173580,"stylesheet":13294,"script":306189}`;
+exports[`/docs/getting-started/theme 1`] = `{"document":20483,"font":173580,"stylesheet":14971,"script":308302}`;
 
 exports[`/theme 1`] = `{"document":15511,"font":173580,"stylesheet":14547,"script":344941}`;

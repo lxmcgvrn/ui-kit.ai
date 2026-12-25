@@ -74,6 +74,10 @@ export {
   type ColorFieldProps,
 } from "./components/color-field/color-field";
 export {
+  ColorPicker,
+  type ColorPickerProps,
+} from "./components/color-picker/color-picker";
+export {
   ColorSlider,
   type ColorSliderProps,
 } from "./components/color-slider/color-slider";

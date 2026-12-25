@@ -1,0 +1,33 @@
+import ColorPickerDefault from "@ui-kit.ai/components/color-picker/examples/default";
+import ColorPickerChannels from "@ui-kit.ai/components/color-picker/examples/channels";
+import ColorPickerColorSwatchPicker from "@ui-kit.ai/components/color-picker/examples/color-swatch-picker";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("color-picker");
+
+<ComponentHeader name="color-picker" />
+
+<ComponentPreview name="color-picker/default">
+  <ColorPickerDefault />
+</ComponentPreview>
+
+## Examples
+
+### Channels
+
+<ComponentPreview name="color-picker/channels">
+  <ColorPickerChannels />
+</ComponentPreview>
+
+### Suggested colors
+
+<ComponentPreview name="color-picker/color-swatch-picker">
+  <ColorPickerColorSwatchPicker />
+</ComponentPreview>
+
+## Props
+
+### ColorPicker
+
+<Props component="ColorPicker" />

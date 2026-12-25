@@ -24,6 +24,7 @@
 - [CodeInline](https://ui-kit.ai/docs/components/code-inline.md): `CodeInline` shows a short piece of code within a line of text, with syntax highlighting by Shiki.
 - [ColorArea](https://ui-kit.ai/docs/components/color-area.md): `ColorArea` lets a user drag a thumb across a square, to adjust two channels of a color at once.
 - [ColorField](https://ui-kit.ai/docs/components/color-field.md): `ColorField` lets a user type a color as a hex value, or edit one of its channels, such as the hue.
+- [ColorPicker](https://ui-kit.ai/docs/components/color-picker.md): `ColorPicker` shares a color between the color components inside it, which all show and edit it.
 - [ColorSlider](https://ui-kit.ai/docs/components/color-slider.md): `ColorSlider` lets a user drag a thumb to adjust one channel of a color, such as its hue or alpha.
 - [ColorSwatch](https://ui-kit.ai/docs/components/color-swatch.md): `ColorSwatch` shows a preview of a color in a small square, such as next to the field that edits it.
 - [ColorSwatchPicker](https://ui-kit.ai/docs/components/color-swatch-picker.md): `ColorSwatchPicker` lets a user pick one color from a short list, each shown as a [`ColorSwatch`](https://ui-kit.ai/docs/components/color-swatch).
