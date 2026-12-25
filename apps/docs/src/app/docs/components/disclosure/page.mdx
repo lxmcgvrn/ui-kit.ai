@@ -1,4 +1,6 @@
 import DisclosureDefault from "@ui-kit.ai/components/disclosure/examples/default";
+import DisclosureDisclosureGroup from "@ui-kit.ai/components/disclosure/examples/disclosure-group";
+import DisclosureDisclosureGroupMultiple from "@ui-kit.ai/components/disclosure/examples/disclosure-group-multiple";
 
 import { getComponentMetadata } from "../../../../lib/pages";
 
@@ -8,6 +10,20 @@ export const generateMetadata = () => getComponentMetadata("disclosure");
 
 <ComponentPreview name="disclosure/default">
   <DisclosureDefault />
+</ComponentPreview>
+
+## Examples
+
+### DisclosureGroup
+
+<ComponentPreview name="disclosure/disclosure-group">
+  <DisclosureDisclosureGroup />
+</ComponentPreview>
+
+### Several open at once
+
+<ComponentPreview name="disclosure/disclosure-group-multiple">
+  <DisclosureDisclosureGroupMultiple />
 </ComponentPreview>
 
 ## Props
@@ -23,3 +39,7 @@ export const generateMetadata = () => getComponentMetadata("disclosure");
 ### DisclosureButton
 
 <Props component="DisclosureButton" />
+
+### DisclosureGroup
+
+<Props component="DisclosureGroup" />

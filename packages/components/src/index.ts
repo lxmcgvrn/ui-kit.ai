@@ -130,6 +130,8 @@ export {
   Disclosure,
   DisclosureButton,
   type DisclosureButtonProps,
+  DisclosureGroup,
+  type DisclosureGroupProps,
   DisclosurePanel,
   type DisclosurePanelProps,
   type DisclosureProps,
