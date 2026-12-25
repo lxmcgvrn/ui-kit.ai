@@ -2,7 +2,7 @@
 
 exports[`/ 1`] = `{"document":27481,"font":173580,"stylesheet":13928,"script":292447,"image":232757}`;
 
-exports[`/404 1`] = `{"document":6279,"stylesheet":12683,"script":234685,"font":48250}`;
+exports[`/404 1`] = `{"document":6616,"stylesheet":14102,"script":238131,"font":48250}`;
 
 exports[`/docs/components/alert 1`] = `{"document":19429,"font":173580,"stylesheet":13294,"script":287737}`;
 
@@ -78,9 +78,13 @@ exports[`/docs/components/markdown 1`] = `{"document":16043,"font":173580,"style
 
 exports[`/docs/components/menu 1`] = `{"document":30481,"font":173580,"stylesheet":13294,"script":288291}`;
 
+exports[`/docs/components/meter 1`] = `{"document":22478,"font":173580,"stylesheet":14102,"script":290244}`;
+
 exports[`/docs/components/navigation-tree 1`] = `{"document":50250,"font":173580,"stylesheet":13312,"script":288175}`;
 
 exports[`/docs/components/popover 1`] = `{"document":34319,"font":173580,"stylesheet":13294,"script":288291}`;
+
+exports[`/docs/components/progress-bar 1`] = `{"document":26298,"font":173580,"stylesheet":14102,"script":290200}`;
 
 exports[`/docs/components/range-calendar 1`] = `{"document":38643,"font":173580,"stylesheet":13879,"script":313293}`;
 
