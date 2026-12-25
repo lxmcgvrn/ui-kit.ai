@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`/ 1`] = `{"document":28088,"font":173580,"stylesheet":14158,"script":292443,"image":257084}`;
+exports[`/ 1`] = `{"document":28242,"font":173580,"stylesheet":14158,"script":292443,"image":275576}`;
 
 exports[`/404 1`] = `{"document":6279,"stylesheet":12683,"script":234685,"font":48250}`;
 
