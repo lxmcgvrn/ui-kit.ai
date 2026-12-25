@@ -46,7 +46,7 @@ exports[`/docs/components/description 1`] = `{"document":16468,"font":173580,"st
 
 exports[`/docs/components/dialog 1`] = `{"document":54790,"font":173580,"stylesheet":14699,"script":289874}`;
 
-exports[`/docs/components/disclosure 1`] = `{"document":36128,"font":173580,"stylesheet":14699,"script":291096}`;
+exports[`/docs/components/disclosure 1`] = `{"document":44347,"font":173580,"stylesheet":15823,"script":292493}`;
 
 exports[`/docs/components/empty-state 1`] = `{"document":17946,"font":173580,"stylesheet":14699,"script":289874}`;
 

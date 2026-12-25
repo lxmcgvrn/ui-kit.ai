@@ -2,6 +2,7 @@
 
 import type { ForwardedRef } from "react";
 import type {
+  DisclosureGroupProps as RACDisclosureGroupProps,
   DisclosurePanelProps as RACDisclosurePanelProps,
   DisclosureProps as RACDisclosureProps,
 } from "react-aria-components";
@@ -9,6 +10,7 @@ import type {
 import { IconChevronRight } from "@tabler/icons-react";
 import {
   Disclosure as RACDisclosure,
+  DisclosureGroup as RACDisclosureGroup,
   DisclosurePanel as RACDisclosurePanel,
 } from "react-aria-components";
 
@@ -35,7 +37,7 @@ export function Disclosure({ children, className, ...props }: DisclosureProps) {
   return (
     <RACDisclosure
       {...props}
-      className={mergeClassName("group flex w-full flex-col gap-2", className)}
+      className={mergeClassName("group flex w-full flex-col", className)}
     >
       {children}
     </RACDisclosure>
@@ -65,7 +67,11 @@ export function DisclosurePanel({
   return (
     <RACDisclosurePanel
       {...props}
-      className={mergeClassName("text-sm", className)}
+      className={mergeClassName(
+        // lines its text up with the button's, which comes after a chevron
+        "group-expanded:py-2 ps-8.25 pe-4 text-sm",
+        className,
+      )}
     >
       {children}
     </RACDisclosurePanel>
@@ -106,3 +112,29 @@ export function DisclosureButton({
   );
 }
 DisclosureButton.displayName = "DisclosureButton";
+
+/* -----------------------------------------------------------------------------
+ * DisclosureGroup
+ * ---------------------------------------------------------------------------*/
+
+export interface DisclosureGroupProps extends RACDisclosureGroupProps {
+  /**
+   * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+   */
+  ref?: ForwardedRef<HTMLDivElement>;
+}
+
+/**
+ * {@linkcode DisclosureGroup} stacks several {@linkcode Disclosure}s, and keeps only one open at a time by default.
+ *
+ * @see https://react-aria.adobe.com/DisclosureGroup
+ */
+export function DisclosureGroup(props: DisclosureGroupProps) {
+  return (
+    <RACDisclosureGroup
+      {...props}
+      className={mergeClassName("flex w-full flex-col gap-1", props.className)}
+    />
+  );
+}
+DisclosureGroup.displayName = "DisclosureGroup";
