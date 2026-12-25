@@ -1,0 +1,57 @@
+import TokenFieldDefault from "@ui-kit.ai/components/token-field/examples/default";
+import TokenFieldMentions from "@ui-kit.ai/components/token-field/examples/mentions";
+import TokenFieldTags from "@ui-kit.ai/components/token-field/examples/tags";
+import TokenFieldAllowsNewlines from "@ui-kit.ai/components/token-field/examples/allows-newlines";
+import TokenFieldIsDisabled from "@ui-kit.ai/components/token-field/examples/is-disabled";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("token-field");
+
+<ComponentHeader name="token-field" />
+
+<ComponentPreview name="token-field/default">
+  <TokenFieldDefault />
+</ComponentPreview>
+
+## Examples
+
+### Mentions
+
+<ComponentPreview name="token-field/mentions">
+  <TokenFieldMentions />
+</ComponentPreview>
+
+### Tags
+
+Override `tokenize` to choose which text becomes a token, such as each word before a comma.
+
+<ComponentPreview name="token-field/tags">
+  <TokenFieldTags />
+</ComponentPreview>
+
+### Multiple lines
+
+<ComponentPreview name="token-field/allows-newlines">
+  <TokenFieldAllowsNewlines />
+</ComponentPreview>
+
+### Disabled
+
+<ComponentPreview name="token-field/is-disabled">
+  <TokenFieldIsDisabled />
+</ComponentPreview>
+
+## Props
+
+### TokenField
+
+<Props component="TokenField" />
+
+### TokenInput
+
+<Props component="TokenInput" />
+
+### Token
+
+<Props component="Token" />

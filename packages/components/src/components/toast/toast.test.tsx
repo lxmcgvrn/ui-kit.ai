@@ -5,7 +5,7 @@ import { expect, onTestFinished, test, vi } from "vitest";
 import { render } from "vitest-browser-react";
 import { userEvent } from "vitest/browser";
 
-import { ToastQueue } from "../../lib/toast-queue";
+import { ToastQueue } from "../../lib/react-aria";
 import ToastWithAction from "./examples/with-action";
 import {
   Toast,
