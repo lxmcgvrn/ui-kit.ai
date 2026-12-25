@@ -8,9 +8,7 @@ import type {
   NavigationTreeSectionProps as RACNavigationTreeSectionProps,
 } from "react-aria-components";
 
-import { IconChevronRight } from "@tabler/icons-react";
 import {
-  Button as RACButton,
   Link as RACLink,
   NavigationTree as RACNavigationTree,
   NavigationTreeHeader as RACNavigationTreeHeader,
@@ -18,15 +16,16 @@ import {
   NavigationTreeItemContent as RACNavigationTreeItemContent,
   NavigationTreeSection as RACNavigationTreeSection,
 } from "react-aria-components";
-import { tv, twMerge } from "tailwind-variants";
+import { twMerge } from "tailwind-variants";
 
 import { mergeClassName } from "../../lib/merge-class-name";
+import { TreeChevron } from "../../lib/tree-chevron";
 import {
   collectionHeaderStyles,
-  collectionItemStyles,
   collectionItemTextStyles,
   collectionSectionStyles,
   collectionStyles,
+  collectionTreeItemStyles,
 } from "../../styles/collection";
 
 /* -----------------------------------------------------------------------------
@@ -146,11 +145,7 @@ export function NavigationTreeItem<T extends object>(
       {...props}
       className={mergeClassName(
         [
-          collectionItemStyles(),
-          "group/navigation-tree-item",
-          "flex",
-          // indents each level by an icon and its gap
-          "pl-[calc((var(--tree-item-level)-1)*(--spacing(5))+(--spacing(1.5)))]",
+          collectionTreeItemStyles(),
           // the folded item that hides the current page
           "data-current-ancestor:not-expanded:font-medium",
         ],
@@ -183,27 +178,13 @@ export function NavigationTreeItemContent({
       {({ hasChildItems }) => (
         <>
           {children}
-          {hasChildItems ? (
-            <RACButton
-              className="svg-lh text-placeholder focus-ring rounded-sm"
-              slot="chevron"
-            >
-              <IconChevronRight aria-hidden className={chevronStyles()} />
-            </RACButton>
-          ) : null}
+          {hasChildItems ? <TreeChevron /> : null}
         </>
       )}
     </RACNavigationTreeItemContent>
   );
 }
 NavigationTreeItemContent.displayName = "NavigationTreeItemContent";
-
-const chevronStyles = tv({
-  base: [
-    "transition-transform ease-out",
-    "group-expanded/navigation-tree-item:rotate-90",
-  ],
-});
 
 /* -----------------------------------------------------------------------------
  * NavigationTreeItemLink

@@ -19,6 +19,7 @@ import { twMerge } from "tailwind-variants";
 import type { ListBox } from "../list-box/list-box";
 
 import { mergeClassName } from "../../lib/merge-class-name";
+import { SelectionCheckbox } from "../../lib/selection-checkbox";
 import {
   collectionHeaderStyles,
   collectionItemStyles,
@@ -26,10 +27,6 @@ import {
   collectionSectionStyles,
   collectionStyles,
 } from "../../styles/collection";
-import {
-  CheckboxButton,
-  CheckboxField,
-} from "../checkbox-field/checkbox-field";
 
 /* -----------------------------------------------------------------------------
  * GridList
@@ -138,11 +135,10 @@ export function GridListItem<T extends object>(props: GridListItemProps<T>) {
         props.children,
         (children, { selectionBehavior, selectionMode }) => (
           <>
-            {selectionBehavior === "toggle" && selectionMode !== "none" ? (
-              <CheckboxField className="px-1.5" slot="selection">
-                <CheckboxButton />
-              </CheckboxField>
-            ) : null}
+            <SelectionCheckbox
+              selectionBehavior={selectionBehavior}
+              selectionMode={selectionMode}
+            />
             {children}
           </>
         ),
