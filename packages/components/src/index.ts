@@ -407,6 +407,14 @@ export {
   ToggleButton,
   type ToggleButtonProps,
 } from "./components/toggle-button/toggle-button";
+export {
+  Token,
+  TokenField,
+  type TokenFieldProps,
+  TokenInput,
+  type TokenInputProps,
+  type TokenProps,
+} from "./components/token-field/token-field";
 export { Toolbar, type ToolbarProps } from "./components/toolbar/toolbar";
 export {
   Tooltip,
@@ -444,7 +452,7 @@ export {
   type WizardStepProps,
 } from "./components/wizard/wizard";
 export { useKbd } from "./hooks/use-kbd";
-export { ToastQueue } from "./lib/toast-queue";
+export { ToastQueue, TokenFieldValue } from "./lib/react-aria";
 export { type ActionNodes } from "./types/action-nodes";
 export { type Intent } from "./types/intent";
 export {

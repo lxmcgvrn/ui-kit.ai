@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`/ 1`] = `{"document":29875,"font":173580,"stylesheet":14898,"script":293290,"image":187089}`;
+exports[`/ 1`] = `{"document":32959,"font":173580,"stylesheet":15428,"script":293359,"image":187089}`;
 
 exports[`/404 1`] = `{"document":6616,"stylesheet":14102,"script":238131,"font":48250}`;
 
@@ -149,6 +149,8 @@ exports[`/docs/components/toast 1`] = `{"document":45844,"font":173580,"styleshe
 exports[`/docs/components/toggle-button 1`] = `{"document":30553,"font":173580,"stylesheet":15267,"script":294122}`;
 
 exports[`/docs/components/toggle-button-group 1`] = `{"document":27817,"font":173580,"stylesheet":15267,"script":294247}`;
+
+exports[`/docs/components/token-field 1`] = `{"document":43901,"font":173580,"stylesheet":15428,"script":300690}`;
 
 exports[`/docs/components/toolbar 1`] = `{"document":24480,"font":173580,"stylesheet":14753,"script":291721}`;
 
