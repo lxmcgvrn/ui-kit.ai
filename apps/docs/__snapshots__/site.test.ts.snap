@@ -106,6 +106,8 @@ exports[`/docs/components/number-field 1`] = `{"document":52427,"font":173580,"s
 
 exports[`/docs/components/popover 1`] = `{"document":36938,"font":173580,"stylesheet":15057,"script":292045}`;
 
+exports[`/docs/components/preview-trigger 1`] = `{"document":21100,"font":173580,"stylesheet":15269,"script":296462}`;
+
 exports[`/docs/components/progress-bar 1`] = `{"document":28581,"font":173580,"stylesheet":15267,"script":293234}`;
 
 exports[`/docs/components/progress-list 1`] = `{"document":26946,"font":173580,"stylesheet":15196,"script":293119}`;

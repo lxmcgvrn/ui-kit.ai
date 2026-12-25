@@ -264,6 +264,10 @@ export {
   type PopoverProps,
 } from "./components/popover/popover";
 export {
+  PreviewTrigger,
+  type PreviewTriggerProps,
+} from "./components/preview-trigger/preview-trigger";
+export {
   ProgressBar,
   type ProgressBarProps,
   ProgressCircle,
