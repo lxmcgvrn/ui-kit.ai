@@ -1,0 +1,30 @@
+import ProgressListDefault from "@ui-kit.ai/components/progress-list/examples/default";
+import ProgressListWithDescriptions from "@ui-kit.ai/components/progress-list/examples/with-descriptions";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("progress-list");
+
+<ComponentHeader name="progress-list" />
+
+<ComponentPreview name="progress-list/default">
+  <ProgressListDefault />
+</ComponentPreview>
+
+## Examples
+
+### With descriptions
+
+<ComponentPreview name="progress-list/with-descriptions">
+  <ProgressListWithDescriptions />
+</ComponentPreview>
+
+## Props
+
+### ProgressList
+
+<Props component="ProgressList" />
+
+### ProgressListItem
+
+<Props component="ProgressListItem" />

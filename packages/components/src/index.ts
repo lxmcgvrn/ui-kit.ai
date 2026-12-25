@@ -270,6 +270,12 @@ export {
   type ProgressCircleProps,
 } from "./components/progress-bar/progress-bar";
 export {
+  ProgressList,
+  ProgressListItem,
+  type ProgressListItemProps,
+  type ProgressListProps,
+} from "./components/progress-list/progress-list";
+export {
   RadioButton,
   type RadioButtonProps,
   RadioField,
