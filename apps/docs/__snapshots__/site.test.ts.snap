@@ -42,7 +42,7 @@ exports[`/docs/components/color-swatch-picker 1`] = `{"document":28236,"font":17
 
 exports[`/docs/components/color-wheel 1`] = `{"document":24642,"font":173580,"stylesheet":15267,"script":307790}`;
 
-exports[`/docs/components/combo-box 1`] = `{"document":97593,"font":173580,"stylesheet":14753,"script":364030}`;
+exports[`/docs/components/combo-box 1`] = `{"document":99849,"font":173580,"stylesheet":15433,"script":367044}`;
 
 exports[`/docs/components/copy-button 1`] = `{"document":31036,"font":173580,"stylesheet":15057,"script":291536}`;
 
@@ -102,7 +102,7 @@ exports[`/docs/components/meter 1`] = `{"document":24731,"font":173580,"styleshe
 
 exports[`/docs/components/navigation-tree 1`] = `{"document":54823,"font":173580,"stylesheet":15433,"script":292794}`;
 
-exports[`/docs/components/number-field 1`] = `{"document":54920,"font":173580,"stylesheet":15433,"script":302344}`;
+exports[`/docs/components/number-field 1`] = `{"document":84187,"font":173580,"stylesheet":15433,"script":365511}`;
 
 exports[`/docs/components/popover 1`] = `{"document":36938,"font":173580,"stylesheet":15057,"script":292045}`;
 

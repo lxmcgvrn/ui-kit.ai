@@ -1,5 +1,5 @@
 import { createRef } from "react";
-import { expect, test, vi } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { render } from "vitest-browser-react";
 import { userEvent } from "vitest/browser";
 
@@ -10,6 +10,11 @@ import { FieldError } from "../field-error/field-error";
 import { FieldGroup } from "../field-group/field-group";
 import { Input } from "../input/input";
 import { Label } from "../label/label";
+import NumberFieldWithConform from "./examples/with-conform";
+import NumberFieldWithFormik from "./examples/with-formik";
+import NumberFieldWithFormisch from "./examples/with-formisch";
+import NumberFieldWithReactHookForm from "./examples/with-react-hook-form";
+import NumberFieldWithTanStackForm from "./examples/with-tanstack-form";
 import {
   NumberField,
   NumberFieldDecrementButton,
@@ -215,4 +220,136 @@ test("focuses its control when its label is clicked", async () => {
   await expect
     .element(screen.getByRole("textbox", { name: "Copies" }))
     .toHaveFocus();
+});
+
+describe.each([
+  { Example: NumberFieldWithReactHookForm, library: "React Hook Form" },
+  { Example: NumberFieldWithTanStackForm, library: "TanStack Form" },
+  { Example: NumberFieldWithConform, library: "Conform" },
+  { Example: NumberFieldWithFormisch, library: "Formisch" },
+  { Example: NumberFieldWithFormik, library: "Formik" },
+])("with $library", ({ Example }) => {
+  test("marks it required, and shows no error before it's submitted", async () => {
+    const screen = await render(<Example />);
+    const control = screen.getByRole("textbox", { name: "Copies" });
+
+    await control.fill("3");
+    await userEvent.tab();
+    await control.fill("");
+    await userEvent.tab();
+
+    await expect
+      .element(screen.getByText("Enter how many copies"))
+      .not.toBeInTheDocument();
+    await expect.element(control).toBeRequired();
+    await expect.element(control).not.toBeInvalid();
+  });
+
+  test("shows its error, focuses it and doesn't submit when a submit fails", async () => {
+    const onSubmit = vi.fn();
+    const screen = await render(<Example onSubmit={onSubmit} />);
+    const control = screen.getByRole("textbox", { name: "Copies" });
+
+    await screen.getByRole("button", { name: "Print" }).click();
+
+    await expect
+      .element(screen.getByText("Enter how many copies"))
+      .toBeVisible();
+    await expect
+      .element(control)
+      .toHaveAccessibleDescription("Enter how many copies");
+    await expect.element(control).toBeInvalid();
+    await expect.element(control).toHaveFocus();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  test("focuses it again when another submit fails", async () => {
+    const screen = await render(<Example />);
+    const control = screen.getByRole("textbox", { name: "Copies" });
+    await screen.getByRole("button", { name: "Print" }).click();
+    await expect.element(control).toHaveFocus();
+
+    await screen.getByRole("button", { name: "Print" }).click();
+
+    await expect.element(control).toHaveFocus();
+  });
+
+  test("clears its error once a user leaves it fixed, and shows it again once it's broken", async () => {
+    const screen = await render(<Example />);
+    const control = screen.getByRole("textbox", { name: "Copies" });
+    await screen.getByRole("button", { name: "Print" }).click();
+    await expect
+      .element(screen.getByText("Enter how many copies"))
+      .toBeVisible();
+
+    await control.fill("3");
+    await userEvent.tab();
+
+    await expect
+      .element(screen.getByText("Enter how many copies"))
+      .not.toBeInTheDocument();
+    await expect.element(control).not.toBeInvalid();
+
+    await control.fill("");
+    await userEvent.tab();
+
+    await expect
+      .element(screen.getByText("Enter how many copies"))
+      .toBeVisible();
+  });
+
+  test("submits its value", async () => {
+    const onSubmit = vi.fn();
+    const screen = await render(<Example onSubmit={onSubmit} />);
+    const control = screen.getByRole("textbox", { name: "Copies" });
+
+    await control.fill("3");
+    await screen.getByRole("button", { name: "Print" }).click();
+
+    await expect
+      .poll(() => onSubmit)
+      .toHaveBeenCalledExactlyOnceWith({ copies: 3 });
+    await expect
+      .element(screen.getByText("Enter how many copies"))
+      .not.toBeInTheDocument();
+  });
+
+  test("submits its value once it's fixed after a failed submit", async () => {
+    const onSubmit = vi.fn();
+    const screen = await render(<Example onSubmit={onSubmit} />);
+    const control = screen.getByRole("textbox", { name: "Copies" });
+    await screen.getByRole("button", { name: "Print" }).click();
+    await expect
+      .element(screen.getByText("Enter how many copies"))
+      .toBeVisible();
+
+    await control.fill("3");
+    // Leaving the field removes its error, which moves the button.
+    await userEvent.tab();
+    await screen.getByRole("button", { name: "Print" }).click();
+
+    await expect
+      .poll(() => onSubmit)
+      .toHaveBeenCalledExactlyOnceWith({ copies: 3 });
+  });
+
+  test("submits with Enter, as its button does", async () => {
+    const onSubmit = vi.fn();
+    const screen = await render(<Example onSubmit={onSubmit} />);
+    const control = screen.getByRole("textbox", { name: "Copies" });
+
+    await control.click();
+    await userEvent.keyboard("{Enter}");
+    await expect
+      .element(screen.getByText("Enter how many copies"))
+      .toBeVisible();
+    await expect.element(control).toHaveFocus();
+
+    await control.fill("3");
+    await userEvent.keyboard("{Enter}");
+
+    await expect
+      .poll(() => onSubmit)
+      .toHaveBeenCalledExactlyOnceWith({ copies: 3 });
+  });
 });
