@@ -5,11 +5,11 @@ import type { ColorSliderProps as RACColorSliderProps } from "react-aria-compone
 
 import {
   ColorSlider as RACColorSlider,
-  ColorThumb as RACColorThumb,
   SliderTrack as RACSliderTrack,
 } from "react-aria-components";
 import { tv } from "tailwind-variants";
 
+import { ColorThumb } from "../../lib/color-thumb";
 import { mergeClassName } from "../../lib/merge-class-name";
 
 export interface ColorSliderProps extends RACColorSliderProps {
@@ -42,7 +42,7 @@ export function ColorSlider(props: ColorSliderProps) {
       repeating-conic-gradient(var(--theme-default-bg-tint-hi-contrast) 0% 25%, var(--theme-default-bg-base) 0% 50%) 50% / 16px 16px`,
             })}
           >
-            <RACColorThumb className={thumbStyles()} />
+            <ColorThumb />
           </RACSliderTrack>
         </>
       )}
@@ -57,15 +57,4 @@ const sliderStyles = tv({
 
 const trackStyles = tv({
   base: ["relative", "w-full", "h-6", "rounded-sm"],
-});
-
-const thumbStyles = tv({
-  base: [
-    "size-6",
-    "inset-y-1/2",
-    "rounded-full",
-    "focus-ring",
-    "border-3 border-[#ffffff]",
-    "shadow-lg",
-  ],
 });

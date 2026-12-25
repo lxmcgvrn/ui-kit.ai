@@ -20,13 +20,15 @@ exports[`/docs/components/card 1`] = `{"document":25708,"font":173580,"styleshee
 
 exports[`/docs/components/chat 1`] = `{"document":16419,"font":173580,"stylesheet":13294,"script":287737}`;
 
-exports[`/docs/components/checkbox-field 1`] = `{"document":53138,"font":173580,"stylesheet":13294,"script":351013}`;
+exports[`/docs/components/checkbox-field 1`] = `{"document":56212,"font":173580,"stylesheet":14971,"script":352913}`;
 
 exports[`/docs/components/checkbox-group 1`] = `{"document":58018,"font":173580,"stylesheet":14898,"script":353281}`;
 
-exports[`/docs/components/code-block 1`] = `{"document":22257,"font":173580,"stylesheet":13294,"script":287737}`;
+exports[`/docs/components/code-block 1`] = `{"document":25326,"font":173580,"stylesheet":14971,"script":289702}`;
 
 exports[`/docs/components/code-inline 1`] = `{"document":16582,"font":173580,"stylesheet":13294,"script":287737}`;
+
+exports[`/docs/components/color-area 1`] = `{"document":24259,"font":173580,"stylesheet":14971,"script":307712}`;
 
 exports[`/docs/components/color-field 1`] = `{"document":32644,"font":173580,"stylesheet":14547,"script":324149}`;
 
@@ -35,6 +37,8 @@ exports[`/docs/components/color-slider 1`] = `{"document":24603,"font":173580,"s
 exports[`/docs/components/color-swatch 1`] = `{"document":20329,"font":173580,"stylesheet":13294,"script":302404}`;
 
 exports[`/docs/components/color-swatch-picker 1`] = `{"document":28236,"font":173580,"stylesheet":14954,"script":305751}`;
+
+exports[`/docs/components/color-wheel 1`] = `{"document":23590,"font":173580,"stylesheet":14971,"script":304683}`;
 
 exports[`/docs/components/combo-box 1`] = `{"document":97593,"font":173580,"stylesheet":14753,"script":364030}`;
 
@@ -110,7 +114,7 @@ exports[`/docs/components/slider 1`] = `{"document":34213,"font":173580,"stylesh
 
 exports[`/docs/components/switch-field 1`] = `{"document":31116,"font":173580,"stylesheet":14210,"script":290835}`;
 
-exports[`/docs/components/table 1`] = `{"document":69950,"font":173580,"stylesheet":13291,"script":293231}`;
+exports[`/docs/components/table 1`] = `{"document":73059,"font":173580,"stylesheet":14971,"script":294581}`;
 
 exports[`/docs/components/tabs 1`] = `{"document":39915,"font":173580,"stylesheet":13294,"script":287737}`;
 

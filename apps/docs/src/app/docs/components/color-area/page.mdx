@@ -1,0 +1,33 @@
+import ColorAreaDefault from "@ui-kit.ai/components/color-area/examples/default";
+import ColorAreaChannels from "@ui-kit.ai/components/color-area/examples/channels";
+import ColorAreaIsDisabled from "@ui-kit.ai/components/color-area/examples/is-disabled";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("color-area");
+
+<ComponentHeader name="color-area" />
+
+<ComponentPreview name="color-area/default">
+  <ColorAreaDefault />
+</ComponentPreview>
+
+## Examples
+
+### Channels
+
+<ComponentPreview name="color-area/channels">
+  <ColorAreaChannels />
+</ComponentPreview>
+
+### Disabled
+
+<ComponentPreview name="color-area/is-disabled">
+  <ColorAreaIsDisabled />
+</ComponentPreview>
+
+## Props
+
+### ColorArea
+
+<Props component="ColorArea" />
