@@ -144,14 +144,36 @@ test("selects several options with `selectionMode`, and lists them", async () =>
 
   expect(onChange).toHaveBeenLastCalledWith(["apple", "pear"]);
   await expect.element(value).toHaveTextContent("Apple and Pear");
+});
 
-  await userEvent.keyboard("Ap");
-  await screen
-    .getByRole("button", { includeHidden: true, name: "Clear" })
-    .click();
+test("clears only its text when several options can be selected", async () => {
+  const screen = await render(
+    <ComboBox
+      aria-label="Fruit"
+      defaultValue={["apple"]}
+      items={items}
+      selectionMode="multiple"
+    >
+      <ComboBoxFieldGroup>
+        <ComboBoxInput />
+        <ComboBoxClearButton data-testid="clear" />
+      </ComboBoxFieldGroup>
+      <ComboBoxValue data-testid="value" />
+    </ComboBox>,
+  );
+  const input = screen.getByRole("combobox");
+  await input.click();
+  await userEvent.keyboard("Pe");
+  await expect.element(input).toHaveValue("Pe");
 
-  await expect.element(screen.getByRole("combobox")).toHaveValue("");
-  await expect.element(value).toHaveTextContent("Apple and Pear");
+  // A screen reader presses a button without moving focus to it, as this event does.
+  screen
+    .getByTestId("clear")
+    .element()
+    .dispatchEvent(new MouseEvent("click", { bubbles: true }));
+
+  await expect.element(input).toHaveValue("");
+  await expect.element(screen.getByTestId("value")).toHaveTextContent("Apple");
 });
 
 test("removes a selected option by its tag in the example with tags", async () => {
