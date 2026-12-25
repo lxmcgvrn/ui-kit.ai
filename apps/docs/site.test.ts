@@ -47,18 +47,14 @@ expect.extend({
 });
 
 // Each page loads without errors, such as a hydration error, and keeps its size.
-// A component's description fills one line of its page's header, but no more. In the
-// rest of the docs, a paragraph or list item can wrap, but its last line is nearly full.
+// Its text fills its last line, and a component's description is a single line.
 test.concurrent.for(PAGES)("%s", async (url, { expect }) => {
-  const { errors, files, fill, ragged } = await visit(url);
+  const { descriptions, errors, files, texts } = await visit(url);
   expect.soft(errors).toEqual([]);
-  expect.soft(ragged, "the last line is too short").toEqual([]);
-  if (fill != null) {
-    expect
-      .soft(fill, "the description is too short")
-      .toBeGreaterThanOrEqual(0.95);
-    expect.soft(fill, "the description wraps").toBeLessThanOrEqual(1);
-  }
+  expect
+    .soft(descriptions.filter(({ fill, lines }) => fill < 95 || lines > 1))
+    .toEqual([]);
+  expect.soft(texts.filter(({ fill }) => fill < 90)).toEqual([]);
   expect(files).toMatchSizes();
 });
 
@@ -73,28 +69,20 @@ test("every page is in the sitemap", ({ expect }) => {
   );
 });
 
-/** The texts whose last line fills less than 90% of its width, and how much it does fill. */
-async function findRagged(texts: Element[]) {
+/** How many lines each text has, and how much of the last one it fills, as a percentage. */
+async function measure(texts: Element[]) {
   await document.fonts.ready;
-  return texts.flatMap((text) => {
+  return texts.map((text) => {
     const content = document.createRange();
     content.selectNodeContents(text);
     const end = [...content.getClientRects()].at(-1)?.right ?? 0;
-    const { left, width } = text.getBoundingClientRect();
-    const fill = Math.round(((end - left) / width) * 100);
-    return fill < 90 ? `${String(fill)}%: ${text.textContent}` : [];
+    const { height, left, width } = text.getBoundingClientRect();
+    return {
+      fill: Math.round(((end - left) / width) * 100),
+      lines: Math.round(height / parseFloat(getComputedStyle(text).lineHeight)),
+      text: text.textContent,
+    };
   });
-}
-
-/** How much of its line a paragraph's text fills, from 0 to 1, or more when it wraps. */
-async function measureFill(paragraph: HTMLElement) {
-  await document.fonts.ready;
-  paragraph.style.whiteSpace = "nowrap";
-  const text = document.createRange();
-  text.selectNodeContents(paragraph);
-  return (
-    text.getBoundingClientRect().width / paragraph.getBoundingClientRect().width
-  );
 }
 
 async function visit(url: string) {
@@ -135,21 +123,14 @@ async function visit(url: string) {
   await page.evaluate(
     () => new Promise((resolve) => requestIdleCallback(resolve)),
   );
-  const fill = url.startsWith("/docs/components/")
-    ? await page.locator("main header p").evaluate(measureFill)
-    : null;
-  const ragged = url.startsWith("/docs/")
-    ? await page
-        // The docs' own text, so not its links, examples or tables.
-        .locator(
-          "main :is(p, li):not(:has(p), nav *, table *, [data-no-markdown] *)",
-        )
-        // Short on purpose, as each only links to a form library's docs.
-        .filter({ hasNotText: /^See .+ docs for more\.$/ })
-        .evaluateAll(findRagged)
-    : [];
+  const descriptions = await page
+    .locator("main > header p")
+    .evaluateAll(measure);
+  const texts = await page
+    .locator("main > p, main > :is(ul, ol) > li")
+    .evaluateAll(measure);
   await page.close();
-  return { errors, files, fill, ragged };
+  return { descriptions, errors, files, texts };
 }
 
 /** The bytes of each type of file, after gzip. */
