@@ -1,0 +1,96 @@
+import DateFieldDateAndTime from "@ui-kit.ai/components/date-field/examples/date-and-time";
+import DateFieldDefault from "@ui-kit.ai/components/date-field/examples/default";
+import DateFieldIsDisabled from "@ui-kit.ai/components/date-field/examples/is-disabled";
+import DateFieldIsInvalid from "@ui-kit.ai/components/date-field/examples/is-invalid";
+import DateFieldIsReadOnly from "@ui-kit.ai/components/date-field/examples/is-read-only";
+import DateFieldWithReactHookForm from "@ui-kit.ai/components/date-field/examples/with-react-hook-form";
+import DateFieldWithTanStackForm from "@ui-kit.ai/components/date-field/examples/with-tanstack-form";
+import DateFieldWithConform from "@ui-kit.ai/components/date-field/examples/with-conform";
+import DateFieldWithFormisch from "@ui-kit.ai/components/date-field/examples/with-formisch";
+import DateFieldWithFormik from "@ui-kit.ai/components/date-field/examples/with-formik";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("date-field");
+
+<ComponentHeader name="date-field" />
+
+<ComponentPreview name="date-field/default">
+  <DateFieldDefault />
+</ComponentPreview>
+
+## Usage guidelines
+
+To set a date, create it with [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) in a Client Component. Its dates are class instances, which React can't pass to a Client Component from a Server Component.
+
+## Examples
+
+### Date and time
+
+<ComponentPreview name="date-field/date-and-time">
+  <DateFieldDateAndTime />
+</ComponentPreview>
+
+### Disabled
+
+<ComponentPreview name="date-field/is-disabled">
+  <DateFieldIsDisabled />
+</ComponentPreview>
+
+### Invalid
+
+<ComponentPreview name="date-field/is-invalid">
+  <DateFieldIsInvalid />
+</ComponentPreview>
+
+### Read only
+
+<ComponentPreview name="date-field/is-read-only">
+  <DateFieldIsReadOnly />
+</ComponentPreview>
+
+### With React Hook Form
+
+Wrap each field in `Controller` to get its value and error. See [React Hook Form's docs](https://react-hook-form.com/get-started#IntegratingwithUIlibraries) for more.
+
+<ComponentPreview name="date-field/with-react-hook-form">
+  <DateFieldWithReactHookForm />
+</ComponentPreview>
+
+### With TanStack Form
+
+Wrap each field in `form.Field` to get its value and errors. See [TanStack Form's docs](https://tanstack.com/form/latest/docs/framework/react/guides/ui-libraries) for more.
+
+<ComponentPreview name="date-field/with-tanstack-form">
+  <DateFieldWithTanStackForm />
+</ComponentPreview>
+
+### With Conform
+
+Call the `useForm` hook to get the name and errors of each field. See [Conform's docs](https://conform.guide/integration/ui-libraries) for more.
+
+<ComponentPreview name="date-field/with-conform">
+  <DateFieldWithConform />
+</ComponentPreview>
+
+### With Formisch
+
+Wrap each field in `Field` to get its value and validation errors. See [Formisch's docs](https://formisch.dev/react/guides/react-aria/) for more.
+
+<ComponentPreview name="date-field/with-formisch">
+  <DateFieldWithFormisch />
+</ComponentPreview>
+
+### With Formik
+
+Call the `useFormik` hook to get the value and error of each field. See [Formik's docs](https://formik.org/docs/api/useFormik) for more.
+
+<ComponentPreview name="date-field/with-formik">
+  <DateFieldWithFormik />
+</ComponentPreview>
+
+## Props
+
+### DateField
+
+<Props component="DateField" />

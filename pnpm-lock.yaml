@@ -475,6 +475,9 @@ importers:
       '@formisch/react':
         specifier: 1.2.0
         version: 1.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)(valibot@1.6.0(typescript@6.0.3))
+      '@internationalized/date':
+        specifier: 3.12.4
+        version: 3.12.4
       '@microsoft/api-extractor':
         specifier: 'catalog:'
         version: 7.61.1(@types/node@26.6.12)

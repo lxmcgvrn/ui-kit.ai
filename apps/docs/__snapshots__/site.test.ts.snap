@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`/ 1`] = `{"document":26672,"font":173580,"stylesheet":13280,"script":292135,"image":282932}`;
+exports[`/ 1`] = `{"document":27401,"font":173580,"stylesheet":13507,"script":292443,"image":284520}`;
 
 exports[`/404 1`] = `{"document":6279,"stylesheet":12683,"script":234685,"font":48250}`;
 
@@ -35,6 +35,10 @@ exports[`/docs/components/color-swatch 1`] = `{"document":20329,"font":173580,"s
 exports[`/docs/components/combo-box 1`] = `{"document":94473,"font":173580,"stylesheet":13294,"script":362141}`;
 
 exports[`/docs/components/copy-button 1`] = `{"document":28309,"font":173580,"stylesheet":13294,"script":287737}`;
+
+exports[`/docs/components/date-field 1`] = `{"document":61061,"font":173580,"stylesheet":13507,"script":382927}`;
+
+exports[`/docs/components/date-input 1`] = `{"document":18910,"font":173580,"stylesheet":13507,"script":319681}`;
 
 exports[`/docs/components/description 1`] = `{"document":15185,"font":173580,"stylesheet":13294,"script":287879}`;
 
