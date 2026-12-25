@@ -7,8 +7,8 @@ import { Field, handleSubmit, useForm } from "@formisch/react";
 import {
   Button,
   DateInput,
+  DatePickerButton,
   DateRangePicker,
-  DateRangePickerButton,
   DateRangePickerSeparator,
   FieldError,
   FieldGroup,
@@ -71,7 +71,7 @@ export default function DateRangePickerWithFormisch({
               />
               <DateRangePickerSeparator />
               <DateInput slot="end" />
-              <DateRangePickerButton />
+              <DatePickerButton />
             </FieldGroup>
             <FieldError>{field.errors?.[0]}</FieldError>
             <Popover>

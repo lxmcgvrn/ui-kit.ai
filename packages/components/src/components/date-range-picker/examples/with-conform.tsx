@@ -6,8 +6,8 @@ import { type CalendarDate, parseDate } from "@internationalized/date";
 import {
   Button,
   DateInput,
+  DatePickerButton,
   DateRangePicker,
-  DateRangePickerButton,
   DateRangePickerSeparator,
   FieldError,
   FieldGroup,
@@ -73,7 +73,7 @@ export default function DateRangePickerWithConform({
           <DateInput ref={control} slot="start" />
           <DateRangePickerSeparator />
           <DateInput slot="end" />
-          <DateRangePickerButton />
+          <DatePickerButton />
         </FieldGroup>
         <FieldError>{fields.dates.errors}</FieldError>
         <Popover>

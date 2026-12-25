@@ -13,8 +13,8 @@ import {
 import {
   Button,
   DateInput,
+  DatePickerButton,
   DateRangePicker,
-  DateRangePickerButton,
   DateRangePickerSeparator,
   FieldGroup,
   Label,
@@ -45,7 +45,7 @@ export default function DateRangePickerPresets() {
           <DateInput slot="start" />
           <DateRangePickerSeparator />
           <DateInput slot="end" />
-          <DateRangePickerButton />
+          <DatePickerButton />
         </FieldGroup>
         <Popover>
           <PopoverDialog className="flex flex-col p-0">

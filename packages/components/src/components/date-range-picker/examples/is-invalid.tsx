@@ -3,8 +3,8 @@
 import { parseDate } from "@internationalized/date";
 import {
   DateInput,
+  DatePickerButton,
   DateRangePicker,
-  DateRangePickerButton,
   DateRangePickerSeparator,
   FieldError,
   FieldGroup,
@@ -29,7 +29,7 @@ export default function DateRangePickerIsInvalid() {
           <DateInput slot="start" />
           <DateRangePickerSeparator />
           <DateInput slot="end" />
-          <DateRangePickerButton />
+          <DatePickerButton />
         </FieldGroup>
         <FieldError>Choose an end date after the start date.</FieldError>
         <Popover>

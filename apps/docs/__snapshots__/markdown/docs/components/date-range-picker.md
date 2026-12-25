@@ -7,7 +7,7 @@
 
 ```tsx
 import { parseDate } from "@internationalized/date";
-import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSeparator, Description, FieldGroup, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
+import { DateInput, DatePickerButton, DateRangePicker, DateRangePickerSeparator, Description, FieldGroup, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
 
 <DateRangePicker
   defaultValue={{
@@ -20,7 +20,7 @@ import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSepar
     <DateInput slot="start" />
     <DateRangePickerSeparator />
     <DateInput slot="end" />
-    <DateRangePickerButton />
+    <DatePickerButton />
   </FieldGroup>
   <Description>Only show changes released between these dates.</Description>
   <Popover>
@@ -41,7 +41,7 @@ To set a date, create it with [`@internationalized/date`](https://react-aria.ado
 
 ```tsx
 import { parseDate } from "@internationalized/date";
-import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSeparator, Description, FieldGroup, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
+import { DateInput, DatePickerButton, DateRangePicker, DateRangePickerSeparator, Description, FieldGroup, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
 
 <DateRangePicker
   defaultValue={{
@@ -55,7 +55,7 @@ import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSepar
     <DateInput slot="start" />
     <DateRangePickerSeparator />
     <DateInput slot="end" />
-    <DateRangePickerButton />
+    <DatePickerButton />
   </FieldGroup>
   <Description>Only show changes released between these dates.</Description>
   <Popover>
@@ -95,7 +95,7 @@ import { DateInput, DateRangePicker, DateRangePickerSeparator, FieldGroup, Label
 
 ```tsx
 import { parseDate } from "@internationalized/date";
-import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSeparator, FieldError, FieldGroup, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
+import { DateInput, DatePickerButton, DateRangePicker, DateRangePickerSeparator, FieldError, FieldGroup, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
 
 <DateRangePicker
   defaultValue={{
@@ -109,7 +109,7 @@ import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSepar
     <DateInput slot="start" />
     <DateRangePickerSeparator />
     <DateInput slot="end" />
-    <DateRangePickerButton />
+    <DatePickerButton />
   </FieldGroup>
   <FieldError>Choose an end date after the start date.</FieldError>
   <Popover>
@@ -126,7 +126,7 @@ Work out the dates of each preset as the popover opens, so that they're never ou
 
 ```tsx
 import { type CalendarDate, DateFormatter, endOfMonth, getLocalTimeZone, parseDate, startOfMonth, startOfYear, today } from "@internationalized/date";
-import { Button, DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSeparator, FieldGroup, Label, ListBox, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
+import { Button, DateInput, DatePickerButton, DateRangePicker, DateRangePickerSeparator, FieldGroup, Label, ListBox, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
 import { useState } from "react";
 import { useLocale } from "react-aria-components";
 
@@ -148,7 +148,7 @@ export default function DateRangePickerPresets() {
         <DateInput slot="start" />
         <DateRangePickerSeparator />
         <DateInput slot="end" />
-        <DateRangePickerButton />
+        <DatePickerButton />
       </FieldGroup>
       <Popover>
         <PopoverDialog className="flex flex-col p-0">
@@ -283,7 +283,7 @@ function RangeText({ range }: { range: null | Range }) {
 
 ```tsx
 import { parseDate } from "@internationalized/date";
-import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSeparator, Description, FieldGroup, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
+import { DateInput, DatePickerButton, DateRangePicker, DateRangePickerSeparator, Description, FieldGroup, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
 
 <DateRangePicker
   defaultValue={{
@@ -297,7 +297,7 @@ import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSepar
     <DateInput slot="start" />
     <DateRangePickerSeparator />
     <DateInput slot="end" />
-    <DateRangePickerButton />
+    <DatePickerButton />
   </FieldGroup>
   <Description>Only show changes released between these dates.</Description>
   <Popover>
@@ -315,7 +315,7 @@ Wrap each field in `Controller` to get its value and error. See [React Hook Form
 ```tsx
 import type { CalendarDate } from "@internationalized/date";
 
-import { Button, DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSeparator, FieldError, FieldGroup, Form, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
+import { Button, DateInput, DatePickerButton, DateRangePicker, DateRangePickerSeparator, FieldError, FieldGroup, Form, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
 import { Controller, useForm } from "react-hook-form";
 
 interface ReleaseDates {
@@ -355,7 +355,7 @@ export default function DateRangePickerWithReactHookForm({
               <DateInput ref={ref} slot="start" />
               <DateRangePickerSeparator />
               <DateInput slot="end" />
-              <DateRangePickerButton />
+              <DatePickerButton />
             </FieldGroup>
             <FieldError>{fieldState.error?.message}</FieldError>
             <Popover>
@@ -389,7 +389,7 @@ Wrap each field in `form.Field` to get its value and errors. See [TanStack Form'
 import type { CalendarDate } from "@internationalized/date";
 
 import { revalidateLogic, useForm } from "@tanstack/react-form";
-import { Button, DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSeparator, FieldError, FieldGroup, Form, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
+import { Button, DateInput, DatePickerButton, DateRangePicker, DateRangePickerSeparator, FieldError, FieldGroup, Form, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
 import { useRef } from "react";
 
 interface ReleaseDates {
@@ -437,7 +437,7 @@ export default function DateRangePickerWithTanStackForm({
               <DateInput ref={control} slot="start" />
               <DateRangePickerSeparator />
               <DateInput slot="end" />
-              <DateRangePickerButton />
+              <DatePickerButton />
             </FieldGroup>
             <FieldError>{field.state.meta.errors[0]}</FieldError>
             <Popover>
@@ -474,7 +474,7 @@ Call the `useForm` hook to get the name and errors of each field. See [Conform's
 import { BaseControl, useControl, useForm } from "@conform-to/react/future";
 import { coerceFormValue } from "@conform-to/valibot/future";
 import { type CalendarDate, parseDate } from "@internationalized/date";
-import { Button, DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSeparator, FieldError, FieldGroup, Form, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
+import { Button, DateInput, DatePickerButton, DateRangePicker, DateRangePickerSeparator, FieldError, FieldGroup, Form, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
 import { useRef } from "react";
 import * as v from "valibot";
 
@@ -531,7 +531,7 @@ export default function DateRangePickerWithConform({
           <DateInput ref={control} slot="start" />
           <DateRangePickerSeparator />
           <DateInput slot="end" />
-          <DateRangePickerButton />
+          <DatePickerButton />
         </FieldGroup>
         <FieldError>{fields.dates.errors}</FieldError>
         <Popover>
@@ -563,7 +563,7 @@ import type { CalendarDate } from "@internationalized/date";
 import type { Ref } from "react";
 
 import { Field, handleSubmit, useForm } from "@formisch/react";
-import { Button, DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSeparator, FieldError, FieldGroup, Form, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
+import { Button, DateInput, DatePickerButton, DateRangePicker, DateRangePickerSeparator, FieldError, FieldGroup, Form, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
 import * as v from "valibot";
 
 interface ReleaseDates {
@@ -617,7 +617,7 @@ export default function DateRangePickerWithFormisch({
               />
               <DateRangePickerSeparator />
               <DateInput slot="end" />
-              <DateRangePickerButton />
+              <DatePickerButton />
             </FieldGroup>
             <FieldError>{field.errors?.[0]}</FieldError>
             <Popover>
@@ -643,7 +643,7 @@ Call the `useFormik` hook to get the value and error of each field. See [Formik'
 ```tsx
 import type { CalendarDate } from "@internationalized/date";
 
-import { Button, DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSeparator, FieldError, FieldGroup, Form, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
+import { Button, DateInput, DatePickerButton, DateRangePicker, DateRangePickerSeparator, FieldError, FieldGroup, Form, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
 import { useFormik } from "formik";
 import { useRef } from "react";
 
@@ -688,7 +688,7 @@ export default function DateRangePickerWithFormik({
           <DateInput ref={control} slot="start" />
           <DateRangePickerSeparator />
           <DateInput slot="end" />
-          <DateRangePickerButton />
+          <DatePickerButton />
         </FieldGroup>
         <FieldError>{error}</FieldError>
         <Popover>
@@ -766,7 +766,7 @@ function validate({ dates }: { dates: null | ReleaseDates }) {
 | `validationBehavior` | `"aria" \| "native"` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. Default: `"native"` |
 | `value` | `RangeValue<T> \| null` | The current value (controlled). |
 
-### DateRangePickerButton
+### DatePickerButton
 
 | Prop | Type | Description |
 | --- | --- | --- |

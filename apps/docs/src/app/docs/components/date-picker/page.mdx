@@ -1,0 +1,109 @@
+import DatePickerDefault from "@ui-kit.ai/components/date-picker/examples/default";
+import DatePickerDateAndTime from "@ui-kit.ai/components/date-picker/examples/date-and-time";
+import DatePickerInlineCalendar from "@ui-kit.ai/components/date-picker/examples/inline-calendar";
+import DatePickerIsDisabled from "@ui-kit.ai/components/date-picker/examples/is-disabled";
+import DatePickerIsInvalid from "@ui-kit.ai/components/date-picker/examples/is-invalid";
+import DatePickerIsReadOnly from "@ui-kit.ai/components/date-picker/examples/is-read-only";
+import DatePickerWithConform from "@ui-kit.ai/components/date-picker/examples/with-conform";
+import DatePickerWithFormik from "@ui-kit.ai/components/date-picker/examples/with-formik";
+import DatePickerWithFormisch from "@ui-kit.ai/components/date-picker/examples/with-formisch";
+import DatePickerWithReactHookForm from "@ui-kit.ai/components/date-picker/examples/with-react-hook-form";
+import DatePickerWithTanStackForm from "@ui-kit.ai/components/date-picker/examples/with-tanstack-form";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("date-picker");
+
+<ComponentHeader name="date-picker" />
+
+<ComponentPreview name="date-picker/default">
+  <DatePickerDefault />
+</ComponentPreview>
+
+## Usage guidelines
+
+To set a date, create it with [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) in a Client Component. Its dates are class instances, which React can't pass to a Client Component from a Server Component.
+
+## Examples
+
+### Date and time
+
+<ComponentPreview name="date-picker/date-and-time">
+  <DatePickerDateAndTime />
+</ComponentPreview>
+
+### Disabled
+
+<ComponentPreview name="date-picker/is-disabled">
+  <DatePickerIsDisabled />
+</ComponentPreview>
+
+### Inline calendar
+
+Leave out the `Popover` where there's room for the calendar, such as in a `Dialog`. The calendar takes the focus as soon as it appears, unless you set the calendar's `autoFocus` to `false`.
+
+<ComponentPreview name="date-picker/inline-calendar">
+  <DatePickerInlineCalendar />
+</ComponentPreview>
+
+### Invalid
+
+<ComponentPreview name="date-picker/is-invalid">
+  <DatePickerIsInvalid />
+</ComponentPreview>
+
+### Read only
+
+<ComponentPreview name="date-picker/is-read-only">
+  <DatePickerIsReadOnly />
+</ComponentPreview>
+
+### With React Hook Form
+
+Wrap each field in `Controller` to get its value and error. See [React Hook Form's docs](https://react-hook-form.com/get-started#IntegratingwithUIlibraries) for more.
+
+<ComponentPreview name="date-picker/with-react-hook-form">
+  <DatePickerWithReactHookForm />
+</ComponentPreview>
+
+### With TanStack Form
+
+Wrap each field in `form.Field` to get its value and errors. See [TanStack Form's docs](https://tanstack.com/form/latest/docs/framework/react/guides/ui-libraries) for more.
+
+<ComponentPreview name="date-picker/with-tanstack-form">
+  <DatePickerWithTanStackForm />
+</ComponentPreview>
+
+### With Conform
+
+Call the `useForm` hook to get the name and errors of each field. See [Conform's docs](https://conform.guide/integration/ui-libraries) for more.
+
+<ComponentPreview name="date-picker/with-conform">
+  <DatePickerWithConform />
+</ComponentPreview>
+
+### With Formisch
+
+Wrap each field in `Field` to get its value and validation errors. See [Formisch's docs](https://formisch.dev/react/guides/react-aria/) for more.
+
+<ComponentPreview name="date-picker/with-formisch">
+  <DatePickerWithFormisch />
+</ComponentPreview>
+
+### With Formik
+
+Call the `useFormik` hook to get the value and error of each field. See [Formik's docs](https://formik.org/docs/api/useFormik) for more.
+
+<ComponentPreview name="date-picker/with-formik">
+  <DatePickerWithFormik />
+</ComponentPreview>
+
+## Props
+
+### DatePicker
+
+<Props component="DatePicker" />
+
+### DatePickerButton
+
+<Props component="DatePickerButton" />

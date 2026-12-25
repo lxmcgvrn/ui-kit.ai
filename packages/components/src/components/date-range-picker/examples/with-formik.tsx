@@ -5,8 +5,8 @@ import type { CalendarDate } from "@internationalized/date";
 import {
   Button,
   DateInput,
+  DatePickerButton,
   DateRangePicker,
-  DateRangePickerButton,
   DateRangePickerSeparator,
   FieldError,
   FieldGroup,
@@ -60,7 +60,7 @@ export default function DateRangePickerWithFormik({
           <DateInput ref={control} slot="start" />
           <DateRangePickerSeparator />
           <DateInput slot="end" />
-          <DateRangePickerButton />
+          <DatePickerButton />
         </FieldGroup>
         <FieldError>{error}</FieldError>
         <Popover>
