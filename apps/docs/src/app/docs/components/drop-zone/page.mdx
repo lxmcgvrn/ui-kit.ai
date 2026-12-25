@@ -1,0 +1,44 @@
+import DropZoneDefault from "@ui-kit.ai/components/drop-zone/examples/default";
+import DropZoneOnDrop from "@ui-kit.ai/components/drop-zone/examples/on-drop";
+import DropZoneGetDropOperation from "@ui-kit.ai/components/drop-zone/examples/get-drop-operation";
+import DropZoneIsDisabled from "@ui-kit.ai/components/drop-zone/examples/is-disabled";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("drop-zone");
+
+<ComponentHeader name="drop-zone" />
+
+<ComponentPreview name="drop-zone/default">
+  <DropZoneDefault />
+</ComponentPreview>
+
+## Examples
+
+### Dropped files
+
+<ComponentPreview name="drop-zone/on-drop">
+  <DropZoneOnDrop />
+</ComponentPreview>
+
+### Accepted files
+
+<ComponentPreview name="drop-zone/get-drop-operation">
+  <DropZoneGetDropOperation />
+</ComponentPreview>
+
+### Disabled
+
+<ComponentPreview name="drop-zone/is-disabled">
+  <DropZoneIsDisabled />
+</ComponentPreview>
+
+## Props
+
+### DropZone
+
+<Props component="DropZone" />
+
+### DropZoneLabel
+
+<Props component="DropZoneLabel" />

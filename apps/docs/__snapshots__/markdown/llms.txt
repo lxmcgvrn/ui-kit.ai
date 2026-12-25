@@ -38,10 +38,12 @@
 - [Description](https://ui-kit.ai/docs/components/description.md): `Description` gives a field a line of help text, which screen readers read out along with the field.
 - [Dialog](https://ui-kit.ai/docs/components/dialog.md): `Dialog` shows content in an overlay above the rest of the page, such as a form or a question.
 - [Disclosure](https://ui-kit.ai/docs/components/disclosure.md): `Disclosure` is a section of content that expands and collapses when a user presses its button.
+- [DropZone](https://ui-kit.ai/docs/components/drop-zone.md): `DropZone` takes the files a user drops or pastes into it, or chooses with a [`FileTrigger`](https://ui-kit.ai/docs/components/file-trigger) inside it.
 - [EmptyState](https://ui-kit.ai/docs/components/empty-state.md): `EmptyState` stands in for missing data, such as a search with no results, and says what to do.
 - [FieldButton](https://ui-kit.ai/docs/components/field-button.md): `FieldButton` is a small button inside a field, such as one that clears, copies or reveals its value.
 - [FieldError](https://ui-kit.ai/docs/components/field-error.md): `FieldError` shows why a field's value is invalid, and screen readers read it out with the field.
 - [FieldGroup](https://ui-kit.ai/docs/components/field-group.md): `FieldGroup` styles a row of controls as a single field, such as an input together with its buttons.
+- [FileTrigger](https://ui-kit.ai/docs/components/file-trigger.md): `FileTrigger` opens the browser's file picker when a user presses the [`Button`](https://ui-kit.ai/docs/components/button) or [`Link`](https://ui-kit.ai/docs/components/link) inside it.
 - [FilterMenu](https://ui-kit.ai/docs/components/filter-menu.md): `FilterMenu` filters a list by one property, with a menu of its values. Put it in a `FilterMenuGroup`.
 - [Form](https://ui-kit.ai/docs/components/form.md): `Form` stacks fields, checks them with React Aria's validation, and focuses the first invalid one.
 - [Heading](https://ui-kit.ai/docs/components/heading.md): `Heading` titles a section of a page, as an `h1` to an `h6`, in the library's title font and type scale.

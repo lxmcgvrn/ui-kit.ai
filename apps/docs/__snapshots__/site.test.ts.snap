@@ -60,6 +60,8 @@ exports[`/docs/components/dialog 1`] = `{"document":55107,"font":173580,"stylesh
 
 exports[`/docs/components/disclosure 1`] = `{"document":44374,"font":173580,"stylesheet":14789,"script":291245}`;
 
+exports[`/docs/components/drop-zone 1`] = `{"document":28729,"font":173580,"stylesheet":15034,"script":309701}`;
+
 exports[`/docs/components/empty-state 1`] = `{"document":16854,"font":173580,"stylesheet":13294,"script":287737}`;
 
 exports[`/docs/components/field-button 1`] = `{"document":30500,"font":173580,"stylesheet":13294,"script":287737}`;
@@ -67,6 +69,8 @@ exports[`/docs/components/field-button 1`] = `{"document":30500,"font":173580,"s
 exports[`/docs/components/field-error 1`] = `{"document":18461,"font":173580,"stylesheet":13294,"script":289530}`;
 
 exports[`/docs/components/field-group 1`] = `{"document":37476,"font":173580,"stylesheet":13294,"script":304594}`;
+
+exports[`/docs/components/file-trigger 1`] = `{"document":22378,"font":173580,"stylesheet":15034,"script":290157}`;
 
 exports[`/docs/components/filter-menu 1`] = `{"document":34740,"font":173580,"stylesheet":14898,"script":345321}`;
 
