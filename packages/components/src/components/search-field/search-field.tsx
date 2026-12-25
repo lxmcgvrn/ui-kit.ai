@@ -7,6 +7,7 @@ import { IconX } from "@tabler/icons-react";
 import { SearchField as RACSearchField } from "react-aria-components";
 
 import { mergeClassName } from "../../lib/merge-class-name";
+import { fieldStyles } from "../../styles/field";
 import { FieldButton } from "../field-button/field-button";
 import { Input } from "../input/input";
 import { Tooltip, TooltipTrigger } from "../tooltip/tooltip";
@@ -35,7 +36,7 @@ export function SearchField({
   return (
     <RACSearchField
       {...props}
-      className={mergeClassName("group relative w-full", props.className)}
+      className={mergeClassName(fieldStyles(), props.className)}
       ref={ref}
     >
       {children}

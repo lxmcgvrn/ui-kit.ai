@@ -14,7 +14,7 @@ import type { DatePicker } from "../date-picker/date-picker";
 import type { TimeField } from "../time-field/time-field";
 
 import { mergeClassName } from "../../lib/merge-class-name";
-import { fieldVariants } from "../../styles/field-variants";
+import { fieldControlStyles } from "../../styles/field";
 
 export interface DateInputProps extends Omit<RACDateInputProps, "children"> {
   /**
@@ -53,7 +53,7 @@ DateInput.displayName = "DateInput";
 
 const dateInputStyles = tv({
   base: "whitespace-nowrap",
-  extend: fieldVariants,
+  extend: fieldControlStyles,
 });
 
 const segmentStyles = tv({

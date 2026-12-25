@@ -14,6 +14,7 @@ import type { DateRangePicker } from "../date-range-picker/date-range-picker";
 import type { Popover } from "../popover/popover";
 
 import { mergeClassName } from "../../lib/merge-class-name";
+import { fieldStyles } from "../../styles/field";
 import {
   FieldButton,
   type FieldButtonProps,
@@ -43,10 +44,7 @@ export function DatePicker<T extends RACDateValue = RACDateValue>(
   return (
     <RACDatePicker
       {...props}
-      className={mergeClassName(
-        "group invalid:error relative w-full",
-        props.className,
-      )}
+      className={mergeClassName(fieldStyles(), props.className)}
     />
   );
 }

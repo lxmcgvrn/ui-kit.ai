@@ -9,6 +9,7 @@ import type {
 import { DateField as RACDateField } from "react-aria-components";
 
 import { mergeClassName } from "../../lib/merge-class-name";
+import { fieldStyles } from "../../styles/field";
 import { DateInput } from "../date-input/date-input";
 
 export interface DateFieldProps<
@@ -33,10 +34,7 @@ export function DateField<T extends RACDateValue = RACDateValue>({
   return (
     <RACDateField
       {...props}
-      className={mergeClassName(
-        "group invalid:error relative w-full",
-        props.className,
-      )}
+      className={mergeClassName(fieldStyles(), props.className)}
       ref={ref}
     >
       {children}

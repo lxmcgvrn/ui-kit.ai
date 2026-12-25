@@ -1,6 +1,16 @@
 import { tv } from "tailwind-variants";
 
-export const fieldVariants = tv({
+/**
+ * A field, such as a `TextField`, which holds a label, a control and an error.
+ */
+export const fieldStyles = tv({
+  base: "group invalid:error relative w-full",
+});
+
+/**
+ * What a user types in or picks from, such as an `Input` or a `SelectButton`.
+ */
+export const fieldControlStyles = tv({
   base: [
     "text-hi-contrast text-sm",
     "px-3 py-1.25",

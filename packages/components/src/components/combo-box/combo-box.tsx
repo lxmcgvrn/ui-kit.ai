@@ -17,6 +17,7 @@ import type { OptionsSchema } from "../../types/options";
 
 import { mergeClassName } from "../../lib/merge-class-name";
 import { collectionPopoverStyles } from "../../styles/collection";
+import { fieldStyles } from "../../styles/field";
 import { FieldButton } from "../field-button/field-button";
 import { FieldGroup } from "../field-group/field-group";
 import { Input } from "../input/input";
@@ -64,7 +65,7 @@ export function ComboBox<
   return (
     <RACComboBox<T>
       {...props}
-      className={mergeClassName("group relative w-full grow", props.className)}
+      className={mergeClassName(fieldStyles(), props.className)}
       ref={ref}
     >
       {(renderProps) => (

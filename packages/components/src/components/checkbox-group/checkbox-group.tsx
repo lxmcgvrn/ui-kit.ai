@@ -23,10 +23,7 @@ export const CheckboxGroup = ({ ref, ...props }: CheckboxGroupProps) => {
   return (
     <RACCheckboxGroup
       {...props}
-      className={mergeClassName(
-        ["group", props.isInvalid === true ? "error" : ""],
-        props.className,
-      )}
+      className={mergeClassName("group invalid:error", props.className)}
       ref={ref}
     >
       {props.children}

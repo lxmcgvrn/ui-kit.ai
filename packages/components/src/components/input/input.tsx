@@ -9,7 +9,7 @@ import { tv, twMerge } from "tailwind-variants";
 import type { TextField } from "../text-field/text-field";
 
 import { mergeClassName } from "../../lib/merge-class-name";
-import { fieldVariants } from "../../styles/field-variants";
+import { fieldControlStyles } from "../../styles/field";
 
 export interface InputProps extends RACInputProps {
   /**
@@ -70,7 +70,7 @@ const inputStyles = tv({
     "[&::-webkit-search-cancel-button]:appearance-none",
     "[&::-webkit-search-decoration]:appearance-none",
   ],
-  extend: fieldVariants,
+  extend: fieldControlStyles,
   variants: {
     hasIcon: {
       false: "",

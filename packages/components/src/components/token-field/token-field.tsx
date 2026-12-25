@@ -16,7 +16,7 @@ import {
 import { tv } from "tailwind-variants";
 
 import { mergeClassName } from "../../lib/merge-class-name";
-import { fieldVariants } from "../../styles/field-variants";
+import { fieldControlStyles, fieldStyles } from "../../styles/field";
 
 /* -----------------------------------------------------------------------------
  * TokenField
@@ -42,7 +42,7 @@ export function TokenField<T extends RACTokenFieldValue = RACTokenFieldValue>(
   return (
     <RACTokenField
       {...props}
-      className={mergeClassName("group w-full", props.className)}
+      className={mergeClassName(fieldStyles(), props.className)}
     />
   );
 }
@@ -87,7 +87,7 @@ TokenInput.displayName = "TokenInput";
 
 const tokenInputStyles = tv({
   base: "w-full aria-multiline:min-h-24",
-  extend: fieldVariants,
+  extend: fieldControlStyles,
 });
 
 /* -----------------------------------------------------------------------------

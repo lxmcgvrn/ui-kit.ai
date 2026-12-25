@@ -13,6 +13,7 @@ import type { DateInput } from "../date-input/date-input";
 import type { RangeCalendar } from "../range-calendar/range-calendar";
 
 import { mergeClassName } from "../../lib/merge-class-name";
+import { fieldStyles } from "../../styles/field";
 
 /* -----------------------------------------------------------------------------
  * DateRangePicker
@@ -39,10 +40,7 @@ export function DateRangePicker<T extends RACDateValue = RACDateValue>({
   return (
     <RACDateRangePicker
       {...props}
-      className={mergeClassName(
-        "group invalid:error relative w-full",
-        props.className,
-      )}
+      className={mergeClassName(fieldStyles(), props.className)}
       ref={ref}
     />
   );
