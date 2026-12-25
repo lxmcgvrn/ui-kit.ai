@@ -126,6 +126,341 @@ import { Calendar, DateInput, DatePicker, DatePickerButton, FieldGroup, Label, P
 </DatePicker>
 ```
 
+### With React Hook Form
+
+See [React Hook Form's docs](https://react-hook-form.com/get-started#IntegratingwithUIlibraries) for more.
+
+```tsx
+import type { CalendarDate } from "@internationalized/date";
+
+import { Button, Calendar, DateInput, DatePicker, DatePickerButton, FieldError, FieldGroup, Form, Label, Popover, PopoverDialog } from "@ui-kit.ai/components";
+import { Controller, useForm } from "react-hook-form";
+
+export default function DatePickerWithReactHookForm({
+  onSubmit,
+}: {
+  onSubmit?: (values: { date: CalendarDate | null }) => void;
+}) {
+  const { control, handleSubmit } = useForm({
+    defaultValues: { date: null as CalendarDate | null },
+  });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={handleSubmit((values) => onSubmit?.(values))}
+      validationBehavior="aria"
+    >
+      <Controller
+        control={control}
+        name="date"
+        render={({
+          field: { name, onBlur, onChange, ref, value },
+          fieldState,
+        }) => (
+          <DatePicker
+            isInvalid={fieldState.invalid}
+            isRequired
+            name={name}
+            onBlur={onBlur}
+            onChange={onChange}
+            value={value}
+          >
+            <Label>Release date</Label>
+            <FieldGroup>
+              <DateInput />
+              {/* React Hook Form focuses the element in its ref, so give it the button, not the field. */}
+              <DatePickerButton ref={ref} />
+            </FieldGroup>
+            <FieldError>{fieldState.error?.message}</FieldError>
+            <Popover>
+              <PopoverDialog>
+                <Calendar />
+              </PopoverDialog>
+            </Popover>
+          </DatePicker>
+        )}
+        rules={{ required: "Choose a release date" }}
+      />
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With TanStack Form
+
+See [TanStack Form's docs](https://tanstack.com/form/latest/docs/framework/react/guides/ui-libraries) for more.
+
+```tsx
+import type { CalendarDate } from "@internationalized/date";
+
+import { revalidateLogic, useForm } from "@tanstack/react-form";
+import { Button, Calendar, DateInput, DatePicker, DatePickerButton, FieldError, FieldGroup, Form, Label, Popover, PopoverDialog } from "@ui-kit.ai/components";
+import { useRef } from "react";
+
+export default function DatePickerWithTanStackForm({
+  onSubmit,
+}: {
+  onSubmit?: (values: { date: CalendarDate | null }) => void;
+}) {
+  const control = useRef<HTMLButtonElement>(null);
+  const form = useForm({
+    defaultValues: { date: null as CalendarDate | null },
+    onSubmit: ({ value }) => onSubmit?.(value),
+    // TanStack Form doesn't move focus, so focus the control when a submit fails.
+    onSubmitInvalid: () => control.current?.focus(),
+    validationLogic: revalidateLogic(),
+  });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void form.handleSubmit();
+      }}
+      validationBehavior="aria"
+    >
+      <form.Field
+        name="date"
+        validators={{
+          onDynamic: ({ value }) =>
+            value !== null ? undefined : "Choose a release date",
+        }}
+      >
+        {(field) => (
+          <DatePicker
+            isInvalid={!field.state.meta.isValid}
+            isRequired
+            name={field.name}
+            onBlur={field.handleBlur}
+            onChange={field.handleChange}
+            value={field.state.value}
+          >
+            <Label>Release date</Label>
+            <FieldGroup>
+              <DateInput />
+              <DatePickerButton ref={control} />
+            </FieldGroup>
+            <FieldError>{field.state.meta.errors[0]}</FieldError>
+            <Popover>
+              <PopoverDialog>
+                <Calendar />
+              </PopoverDialog>
+            </Popover>
+          </DatePicker>
+        )}
+      </form.Field>
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Conform
+
+See [Conform's docs](https://conform.guide/integration/ui-libraries) for more.
+
+```tsx
+import { BaseControl, useControl, useForm } from "@conform-to/react/future";
+import { coerceFormValue } from "@conform-to/valibot/future";
+import { type CalendarDate, parseDate } from "@internationalized/date";
+import { Button, Calendar, DateInput, DatePicker, DatePickerButton, FieldError, FieldGroup, Form, Label, Popover, PopoverDialog } from "@ui-kit.ai/components";
+import { useRef } from "react";
+import * as v from "valibot";
+
+const schema = coerceFormValue(
+  v.object({
+    date: v.pipe(v.string("Choose a release date"), v.transform(parseDate)),
+  }),
+);
+
+export default function DatePickerWithConform({
+  onSubmit,
+}: {
+  onSubmit?: (values: { date: CalendarDate }) => void;
+}) {
+  const { fields, form } = useForm(schema, {
+    onSubmit: (event, { value }) => {
+      event.preventDefault();
+      onSubmit?.(value);
+    },
+    shouldRevalidate: "onInput",
+  });
+  const control = useRef<HTMLButtonElement>(null);
+  const { blur, change, register, value } = useControl({
+    onFocus: () => control.current?.focus(),
+  });
+
+  return (
+    <Form {...form.props} className="w-full max-w-sm" validationBehavior="aria">
+      {/* React Aria sets this value without an input event, so Conform reads a named base control in its place. */}
+      <BaseControl defaultValue="" name={fields.date.name} ref={register} />
+      <DatePicker
+        isInvalid={!fields.date.valid}
+        isRequired
+        onBlur={blur}
+        onChange={(date) => change(date?.toString() ?? null)}
+        value={value === undefined || value === "" ? null : parseDate(value)}
+      >
+        <Label>Release date</Label>
+        <FieldGroup>
+          <DateInput />
+          <DatePickerButton ref={control} />
+        </FieldGroup>
+        <FieldError>{fields.date.errors}</FieldError>
+        <Popover>
+          <PopoverDialog>
+            <Calendar />
+          </PopoverDialog>
+        </Popover>
+      </DatePicker>
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Formisch
+
+See [Formisch's docs](https://formisch.dev/react/guides/react-aria/) for more.
+
+```tsx
+import type { Ref } from "react";
+
+import { Field, handleSubmit, useForm } from "@formisch/react";
+import { CalendarDate } from "@internationalized/date";
+import { Button, Calendar, DateInput, DatePicker, DatePickerButton, FieldError, FieldGroup, Form, Label, Popover, PopoverDialog } from "@ui-kit.ai/components";
+import * as v from "valibot";
+
+const schema = v.object({
+  date: v.instance(CalendarDate, "Choose a release date"),
+});
+
+export default function DatePickerWithFormisch({
+  onSubmit,
+}: {
+  onSubmit?: (values: { date: CalendarDate }) => void;
+}) {
+  const form = useForm({ schema });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={handleSubmit(form, (output) => onSubmit?.(output))}
+      validationBehavior="aria"
+    >
+      <Field of={form} path={["date"]}>
+        {(field) => (
+          <DatePicker
+            isInvalid={field.errors !== null}
+            isRequired
+            name={field.props.name}
+            onBlur={field.props.onBlur}
+            onChange={(date) => field.onChange(date ?? undefined)}
+            onFocus={field.props.onFocus}
+            value={field.input ?? null}
+          >
+            <Label>Release date</Label>
+            <FieldGroup>
+              <DateInput />
+              {/* Formisch focuses the element in its ref, so give it the button, not the field. */}
+              {/* Its type expects a form control, but Formisch only focuses it, so a button works. */}
+              <DatePickerButton
+                ref={field.props.ref as Ref<HTMLButtonElement>}
+              />
+            </FieldGroup>
+            <FieldError>{field.errors?.[0]}</FieldError>
+            <Popover>
+              <PopoverDialog>
+                <Calendar />
+              </PopoverDialog>
+            </Popover>
+          </DatePicker>
+        )}
+      </Field>
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Formik
+
+See [Formik's docs](https://formik.org/docs/api/useFormik) for more.
+
+```tsx
+import type { CalendarDate } from "@internationalized/date";
+
+import { Button, Calendar, DateInput, DatePicker, DatePickerButton, FieldError, FieldGroup, Form, Label, Popover, PopoverDialog } from "@ui-kit.ai/components";
+import { useFormik } from "formik";
+import { useRef } from "react";
+
+export default function DatePickerWithFormik({
+  onSubmit,
+}: {
+  onSubmit?: (values: { date: CalendarDate | null }) => void;
+}) {
+  const control = useRef<HTMLButtonElement>(null);
+  const formik = useFormik({
+    initialValues: { date: null as CalendarDate | null },
+    onSubmit: (values) => onSubmit?.(values),
+    validate,
+  });
+  const { error, touched } = formik.getFieldMeta("date");
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={(event) => {
+        formik.handleSubmit(event);
+        // Formik doesn't move focus, and sets its errors after this handler, so validate again.
+        if (validate(formik.values).date !== undefined) {
+          control.current?.focus();
+        }
+      }}
+      validationBehavior="aria"
+    >
+      <DatePicker
+        isInvalid={touched && error !== undefined}
+        isRequired
+        name="date"
+        onChange={(value) => formik.setFieldValue("date", value)}
+        value={formik.values.date}
+      >
+        <Label>Release date</Label>
+        <FieldGroup>
+          <DateInput />
+          <DatePickerButton ref={control} />
+        </FieldGroup>
+        <FieldError>{error}</FieldError>
+        <Popover>
+          <PopoverDialog>
+            <Calendar />
+          </PopoverDialog>
+        </Popover>
+      </DatePicker>
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+
+function validate(values: { date: CalendarDate | null }) {
+  return values.date !== null ? {} : { date: "Choose a release date" };
+}
+```
+
 ## Props
 
 ### DatePicker

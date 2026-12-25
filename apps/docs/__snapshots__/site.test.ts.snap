@@ -50,7 +50,7 @@ exports[`/docs/components/date-field 1`] = `{"document":32135,"font":173580,"sty
 
 exports[`/docs/components/date-input 1`] = `{"document":21677,"font":173580,"stylesheet":15057,"script":324850}`;
 
-exports[`/docs/components/date-picker 1`] = `{"document":48749,"font":173580,"stylesheet":15267,"script":345980}`;
+exports[`/docs/components/date-picker 1`] = `{"document":84220,"font":173580,"stylesheet":15433,"script":409327}`;
 
 exports[`/docs/components/date-range-picker 1`] = `{"document":55684,"font":173580,"stylesheet":15267,"script":346417}`;
 
@@ -76,7 +76,7 @@ exports[`/docs/components/file-trigger 1`] = `{"document":23604,"font":173580,"s
 
 exports[`/docs/components/filter-menu 1`] = `{"document":34740,"font":173580,"stylesheet":14898,"script":345321}`;
 
-exports[`/docs/components/form 1`] = `{"document":60938,"font":173580,"stylesheet":14898,"script":354865}`;
+exports[`/docs/components/form 1`] = `{"document":62642,"font":173580,"stylesheet":15433,"script":357882}`;
 
 exports[`/docs/components/grid-list 1`] = `{"document":60066,"font":173580,"stylesheet":15433,"script":293442}`;
 

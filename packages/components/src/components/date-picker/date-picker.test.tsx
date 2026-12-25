@@ -1,6 +1,6 @@
 import { parseDate } from "@internationalized/date";
 import { createRef } from "react";
-import { expect, test, vi } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { render } from "vitest-browser-react";
 import { userEvent } from "vitest/browser";
 
@@ -16,6 +16,11 @@ import {
   DatePickerButton,
   type DatePickerProps,
 } from "./date-picker";
+import DatePickerWithConform from "./examples/with-conform";
+import DatePickerWithFormik from "./examples/with-formik";
+import DatePickerWithFormisch from "./examples/with-formisch";
+import DatePickerWithReactHookForm from "./examples/with-react-hook-form";
+import DatePickerWithTanStackForm from "./examples/with-tanstack-form";
 
 const june = parseDate("2026-06-09");
 
@@ -156,4 +161,104 @@ test("focuses its date when its label is clicked", async () => {
   await expect
     .element(screen.getByRole("spinbutton", { name: /^month/ }))
     .toHaveFocus();
+});
+
+describe.each([
+  { Example: DatePickerWithReactHookForm, library: "React Hook Form" },
+  { Example: DatePickerWithTanStackForm, library: "TanStack Form" },
+  { Example: DatePickerWithConform, library: "Conform" },
+  { Example: DatePickerWithFormisch, library: "Formisch" },
+  { Example: DatePickerWithFormik, library: "Formik" },
+])("with $library", ({ Example }) => {
+  test("shows no error before it's submitted", async () => {
+    const screen = await render(<Example />);
+    const control = screen.getByRole("button", { name: /Release date/ });
+
+    await control.click();
+    await userEvent.keyboard("{Escape}");
+    await userEvent.tab();
+
+    await expect
+      .element(screen.getByText("Choose a release date"))
+      .not.toBeInTheDocument();
+  });
+
+  test("shows its error, focuses it and doesn't submit when a submit fails", async () => {
+    const onSubmit = vi.fn();
+    const screen = await render(<Example onSubmit={onSubmit} />);
+    const control = screen.getByRole("button", { name: /Release date/ });
+
+    await screen.getByRole("button", { name: "Publish" }).click();
+
+    await expect
+      .element(screen.getByText("Choose a release date"))
+      .toBeVisible();
+    await expect
+      .element(control)
+      .toHaveAccessibleDescription("Choose a release date");
+    await expect
+      .element(screen.getByRole("spinbutton", { name: /month/ }))
+      .toBeInvalid();
+    await expect.element(control).toHaveFocus();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  test("focuses it again when another submit fails", async () => {
+    const screen = await render(<Example />);
+    const control = screen.getByRole("button", { name: /Release date/ });
+    await screen.getByRole("button", { name: "Publish" }).click();
+    await expect.element(control).toHaveFocus();
+
+    await screen.getByRole("button", { name: "Publish" }).click();
+
+    await expect.element(control).toHaveFocus();
+  });
+
+  test("clears its error as soon as it's fixed", async () => {
+    const screen = await render(<Example />);
+    await screen.getByRole("button", { name: "Publish" }).click();
+    await expect
+      .element(screen.getByText("Choose a release date"))
+      .toBeVisible();
+
+    await screen.getByRole("spinbutton", { name: /month/ }).click();
+    await userEvent.keyboard("06182026");
+
+    await expect
+      .element(screen.getByText("Choose a release date"))
+      .not.toBeInTheDocument();
+  });
+
+  test("submits its value", async () => {
+    const onSubmit = vi.fn();
+    const screen = await render(<Example onSubmit={onSubmit} />);
+
+    await screen.getByRole("spinbutton", { name: /month/ }).click();
+    await userEvent.keyboard("06182026");
+    await screen.getByRole("button", { name: "Publish" }).click();
+
+    await expect
+      .poll(() => onSubmit)
+      .toHaveBeenCalledExactlyOnceWith({ date: parseDate("2026-06-18") });
+    await expect
+      .element(screen.getByText("Choose a release date"))
+      .not.toBeInTheDocument();
+  });
+
+  test("submits its value once it's fixed after a failed submit", async () => {
+    const onSubmit = vi.fn();
+    const screen = await render(<Example onSubmit={onSubmit} />);
+    await screen.getByRole("button", { name: "Publish" }).click();
+    await expect
+      .element(screen.getByText("Choose a release date"))
+      .toBeVisible();
+
+    await screen.getByRole("spinbutton", { name: /month/ }).click();
+    await userEvent.keyboard("06182026");
+    await screen.getByRole("button", { name: "Publish" }).click();
+
+    await expect
+      .poll(() => onSubmit)
+      .toHaveBeenCalledExactlyOnceWith({ date: parseDate("2026-06-18") });
+  });
 });
