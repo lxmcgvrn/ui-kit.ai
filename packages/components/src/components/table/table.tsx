@@ -8,6 +8,7 @@ import type {
   RowProps as RACRowProps,
   SortDirection as RACSortDirection,
   TableBodyProps as RACTableBodyProps,
+  TableFooterProps as RACTableFooterProps,
   TableHeaderProps as RACTableHeaderProps,
   TableLoadMoreItemProps as RACTableLoadMoreItemProps,
   TableProps as RACTableProps,
@@ -22,12 +23,13 @@ import {
   Cell as RACCell,
   Collection as RACCollection,
   Column as RACColumn,
-  // ColumnResizer,
+  ColumnResizer as RACColumnResizer,
   Group as RACGroup,
   ResizableTableContainer as RACResizableTableContainer,
   Row as RACRow,
   Table as RACTable,
   TableBody as RACTableBody,
+  TableFooter as RACTableFooter,
   TableHeader as RACTableHeader,
   TableLoadMoreItem as RACTableLoadMoreItem,
   useTableOptions,
@@ -140,7 +142,7 @@ const cellStyles = tv({
     "focus-ring-inset",
     "group-data-compact/table:first:pl-0 group-data-compact/table:last:pr-0",
     // border styles
-    "border-lo-contrast border-b group-last/row:border-b-0",
+    "border-lo-contrast border-b group-last/row:border-b-0 in-[tfoot]:border-t",
   ],
   defaultVariants: {
     alignment: "start",
@@ -182,6 +184,10 @@ export interface ColumnProps extends RACColumnProps {
    */
   alignment?: "center" | "end" | "start";
   /**
+   * Whether a user can drag the column's edge to resize it, in a table inside a {@linkcode ResizableTableContainer}.
+   */
+  allowsResizing?: boolean;
+  /**
    * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
    */
   ref?: ForwardedRef<HTMLTableCellElement>;
@@ -192,6 +198,7 @@ export interface ColumnProps extends RACColumnProps {
  */
 export function Column({
   alignment,
+  allowsResizing,
   children,
   className,
   textValue,
@@ -228,7 +235,9 @@ export function Column({
             ) : null}
           </RACGroup>
 
-          {/* {props.width != null && <ColumnResizer className={resizerStyles()} />} */}
+          {allowsResizing === true ? (
+            <RACColumnResizer className={resizerStyles()} />
+          ) : null}
         </div>
       )}
     </RACColumn>
@@ -238,7 +247,7 @@ Column.displayName = "Column";
 
 const columnWrapperStyles = tv({
   base: [
-    "group/column",
+    "group/column relative",
     "border-lo-contrast border-b",
     "[&:focus-within]:z-20 [&:hover]:z-20",
     "text-lo-contrast hover:text-hi-contrast",
@@ -298,6 +307,16 @@ const SORT_ICONS = {
   ascending: <IconArrowUp aria-hidden />,
   descending: <IconArrowDown aria-hidden />,
 };
+
+const resizerStyles = tv({
+  base: [
+    "absolute inset-y-2 inset-e-0 w-4 cursor-col-resize touch-none outline-0",
+    "border-md-contrast hover:border-hi-contrast border-e",
+    // the line takes the color of a focus ring, which would look odd around so narrow an element
+    "focus-visible:border-e-2 focus-visible:border-(--theme-default-outline-focus)",
+    "resizing:border-e-2 resizing:border-(--theme-default-outline-focus)",
+  ],
+});
 
 /* -----------------------------------------------------------------------------
  * ResizableTableContainer
@@ -414,6 +433,32 @@ export function TableBody<T extends object>(props: TableBodyProps<T>) {
   return <RACTableBody<T> {...props} />;
 }
 TableBody.displayName = "TableBody";
+
+/* -----------------------------------------------------------------------------
+ * TableFooter
+ * ---------------------------------------------------------------------------*/
+
+export interface TableFooterProps<
+  T extends object,
+> extends RACTableFooterProps<T> {
+  /**
+   * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+   */
+  ref?: ForwardedRef<HTMLTableSectionElement>;
+}
+
+/**
+ * {@linkcode TableFooter} is the footer of a {@linkcode Table}, which holds a row of its totals.
+ */
+export function TableFooter<T extends object>(props: TableFooterProps<T>) {
+  return (
+    <RACTableFooter
+      {...props}
+      className={twMerge("font-medium", props.className)}
+    />
+  );
+}
+TableFooter.displayName = "TableFooter";
 
 /* -----------------------------------------------------------------------------
  * TableHeader

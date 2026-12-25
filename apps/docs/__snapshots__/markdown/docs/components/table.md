@@ -230,6 +230,74 @@ import { Card, Cell, Column, Row, Table, TableBody, TableHeader } from "@ui-kit.
 </Card>
 ```
 
+### Resizing
+
+Put the table in a `ResizableTableContainer`, and set `allowsResizing` on any column to resize.
+
+```tsx
+import { Cell, Column, ResizableTableContainer, Row, Table, TableBody, TableHeader } from "@ui-kit.ai/components";
+
+<ResizableTableContainer className="max-w-sm">
+  <Table aria-label="Releases">
+    <TableHeader>
+      <Column allowsResizing isRowHeader minWidth={96}>
+        Version
+      </Column>
+      <Column allowsResizing minWidth={96}>
+        Date
+      </Column>
+      <Column minWidth={96}>Status</Column>
+    </TableHeader>
+    <TableBody>
+      <Row>
+        <Cell>0.0.16</Cell>
+        <Cell>June 18, 2026</Cell>
+        <Cell>Draft</Cell>
+      </Row>
+      <Row>
+        <Cell>0.0.15</Cell>
+        <Cell>May 2, 2026</Cell>
+        <Cell>Published</Cell>
+      </Row>
+      <Row>
+        <Cell>0.0.14</Cell>
+        <Cell>April 9, 2026</Cell>
+        <Cell>Published</Cell>
+      </Row>
+    </TableBody>
+  </Table>
+</ResizableTableContainer>
+```
+
+### Footer
+
+```tsx
+import { Cell, Column, Row, Table, TableBody, TableFooter, TableHeader } from "@ui-kit.ai/components";
+
+<Table aria-label="Package size">
+  <TableHeader>
+    <Column isRowHeader>File</Column>
+    <Column alignment="end">Size</Column>
+  </TableHeader>
+  <TableBody>
+    <Row>
+      <Cell>index.js</Cell>
+      <Cell alignment="end">48 kB</Cell>
+    </Row>
+    <Row>
+      <Cell>style.css</Cell>
+      <Cell alignment="end">21 kB</Cell>
+    </Row>
+  </TableBody>
+  <TableFooter>
+    <Row>
+      <Cell>Total</Cell>
+      <Cell alignment="end">69 kB</Cell>
+    </Row>
+  </TableFooter>
+</Table>
+```
+
 ### Loading more
 
 `onLoadMore` can run again before more rows arrive, so return early while they are still loading.
@@ -353,6 +421,7 @@ Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`,
 | --- | --- | --- |
 | `alignment` | `"center" \| "end" \| "start"` | How the content is aligned horizontally. |
 | `allowsArrowNavigation` | `boolean` | Whether the column should support arrow key navigation even when the containing table uses tab keyboard navigation. Allows users to navigate between columns and rows with arrow keys while focus is on an interactive child element within the column header. |
+| `allowsResizing` | `boolean` | Whether a user can drag the column's edge to resize it, in a table inside a `ResizableTableContainer`. |
 | `allowsSorting` | `boolean` | Whether the column allows sorting. |
 | `children` | `ChildrenOrFunction<ColumnRenderProps>` | The children of the component. A function may be provided to alter the children based on component state. |
 | `className` | `ClassNameOrFunction<ColumnRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
@@ -439,6 +508,19 @@ Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`,
 | `render` | `DOMRenderFunction<"div" \| "tbody", TableBodyRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `renderEmptyState` | `(props: TableBodyRenderProps) => React.ReactNode` | Provides content to display when there are no rows in the table. |
 | `style` | `StyleOrFunction<TableBodyRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
+
+### TableFooter
+
+Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`, and pointer, touch, scroll and animation events. TypeScript rejects any other attribute of its element, such as `title`.
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `children` | `React.ReactNode \| ((item: T) => React.ReactNode)` | The contents of the collection. |
+| `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
+| `dependencies` | `readonly any[]` | Values that should invalidate the item cache when using dynamic collections. |
+| `items` | `Iterable<T>` | Item objects in the collection. |
+| `ref` | `React.ForwardedRef<HTMLTableSectionElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
+| `style` | `React.CSSProperties` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. |
 
 ### TableHeader
 
