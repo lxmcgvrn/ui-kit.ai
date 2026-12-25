@@ -9,6 +9,7 @@ import type {
   SortDirection as RACSortDirection,
   TableBodyProps as RACTableBodyProps,
   TableHeaderProps as RACTableHeaderProps,
+  TableLoadMoreItemProps as RACTableLoadMoreItemProps,
   TableProps as RACTableProps,
 } from "react-aria-components";
 
@@ -28,12 +29,17 @@ import {
   Table as RACTable,
   TableBody as RACTableBody,
   TableHeader as RACTableHeader,
+  TableLoadMoreItem as RACTableLoadMoreItem,
   useTableOptions,
 } from "react-aria-components";
 import { tv, twMerge } from "tailwind-variants";
 
 import { DragHandle } from "../../lib/drag-handle";
 import { mergeClassName } from "../../lib/merge-class-name";
+import {
+  collectionLoadMoreContentStyles,
+  collectionLoadMoreStyles,
+} from "../../styles/collection";
 import { AnimatedIcon } from "../animated-icon/animated-icon";
 import {
   CheckboxButton,
@@ -458,3 +464,29 @@ export function TableHeader<TColumn extends object>({
   );
 }
 TableHeader.displayName = "TableHeader";
+
+/* -----------------------------------------------------------------------------
+ * TableLoadMoreItem
+ * ---------------------------------------------------------------------------*/
+
+export interface TableLoadMoreItemProps extends RACTableLoadMoreItemProps {
+  /**
+   * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+   */
+  ref?: ForwardedRef<HTMLTableRowElement>;
+}
+
+/**
+ * {@linkcode TableLoadMoreItem} loads more rows as a user scrolls near the end of a {@linkcode Table}, and shows its children until they arrive.
+ */
+export function TableLoadMoreItem(props: TableLoadMoreItemProps) {
+  return (
+    <RACTableLoadMoreItem
+      {...props}
+      className={twMerge(collectionLoadMoreStyles(), props.className)}
+    >
+      <div className={collectionLoadMoreContentStyles()}>{props.children}</div>
+    </RACTableLoadMoreItem>
+  );
+}
+TableLoadMoreItem.displayName = "TableLoadMoreItem";

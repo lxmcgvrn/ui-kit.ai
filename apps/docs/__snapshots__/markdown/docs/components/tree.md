@@ -213,6 +213,66 @@ import { Tree, TreeItem, TreeItemContent, TreeItemText } from "@ui-kit.ai/compon
 </Tree>
 ```
 
+### Loading more
+
+`onLoadMore` can run again before more rows arrive, so return early while they are still loading.
+
+```tsx
+import { Loader, Tree, TreeItem, TreeItemContent, TreeItemText, TreeLoadMoreItem } from "@ui-kit.ai/components";
+import { useState, useTransition } from "react";
+import { Collection as RACCollection } from "react-aria-components";
+
+const loadNextPage = () =>
+  new Promise((resolve) => {
+    setTimeout(resolve, 1000);
+  });
+
+export default function TreeLoadMore() {
+  const [count, setCount] = useState(20);
+  const [isLoading, startLoading] = useTransition();
+  const issues = Array.from({ length: count }, (_, index) => ({
+    id: index + 1,
+    title: `Issue ${index + 1}`,
+  }));
+
+  const onLoadMore = () => {
+    if (isLoading) {
+      return;
+    }
+    startLoading(async () => {
+      await loadNextPage();
+      setCount((count) => count + 20);
+    });
+  };
+
+  return (
+    <Tree
+      aria-label="Projects"
+      className="h-52 overflow-auto"
+      defaultExpandedKeys={["issues"]}
+    >
+      <TreeItem id="issues" textValue="Issues">
+        <TreeItemContent>
+          <TreeItemText>Issues</TreeItemText>
+        </TreeItemContent>
+        <RACCollection items={issues}>
+          {({ title }) => (
+            <TreeItem textValue={title}>
+              <TreeItemContent>
+                <TreeItemText>{title}</TreeItemText>
+              </TreeItemContent>
+            </TreeItem>
+          )}
+        </RACCollection>
+        <TreeLoadMoreItem isLoading={isLoading} onLoadMore={onLoadMore}>
+          <Loader /> Loading more…
+        </TreeLoadMoreItem>
+      </TreeItem>
+    </Tree>
+  );
+}
+```
+
 ## Props
 
 ### Tree
@@ -333,3 +393,16 @@ Takes only these props, `data-*`, `dir`, `hidden`, `inert`, `lang`, `translate`,
 ### TreeItemText
 
 Takes any prop of [the `<span>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span), such as `className`, `role`, `tabIndex` or `onClick`.
+
+### TreeLoadMoreItem
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `children` | `ChildrenOrFunction<TreeLoadMoreItemRenderProps>` | The load more spinner to render when loading additional items. |
+| `className` | `ClassNameOrFunction<TreeLoadMoreItemRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
+| `isLoading` | `boolean` | Whether or not the loading spinner should be rendered or not. |
+| `onLoadMore` | `() => any` | Handler that is called when more items should be loaded, e.g. while scrolling near the bottom. |
+| `ref` | `React.ForwardedRef<HTMLDivElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
+| `render` | `DOMRenderFunction<"div", TreeLoadMoreItemRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
+| `scrollOffset` | `number` | The amount of offset from the bottom of your scrollable region that should trigger load more. Uses a percentage value relative to the scroll body's client height. Load more is then triggered when your current scroll position's distance from the bottom of the currently loaded list of items is less than or equal to the provided value. (e.g. 1 = 100% of the scroll region's height). Default: `1` |
+| `style` | `StyleOrFunction<TreeLoadMoreItemRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |

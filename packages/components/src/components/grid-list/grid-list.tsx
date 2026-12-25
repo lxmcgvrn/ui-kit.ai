@@ -3,6 +3,7 @@
 import type { ComponentProps, ForwardedRef } from "react";
 import type {
   GridListItemProps as RACGridListItemProps,
+  GridListLoadMoreItemProps as RACGridListLoadMoreItemProps,
   GridListProps as RACGridListProps,
   GridListSectionProps as RACGridListSectionProps,
 } from "react-aria-components";
@@ -12,6 +13,7 @@ import {
   GridList as RACGridList,
   GridListHeader as RACGridListHeader,
   GridListItem as RACGridListItem,
+  GridListLoadMoreItem as RACGridListLoadMoreItem,
   GridListSection as RACGridListSection,
 } from "react-aria-components";
 import { twMerge } from "tailwind-variants";
@@ -25,6 +27,8 @@ import {
   collectionHeaderStyles,
   collectionItemStyles,
   collectionItemTextStyles,
+  collectionLoadMoreContentStyles,
+  collectionLoadMoreStyles,
   collectionSectionStyles,
   collectionStyles,
 } from "../../styles/collection";
@@ -168,3 +172,29 @@ export function GridListItemText(props: GridListItemTextProps) {
   );
 }
 GridListItemText.displayName = "GridListItemText";
+
+/* -----------------------------------------------------------------------------
+ * GridListLoadMoreItem
+ * ---------------------------------------------------------------------------*/
+
+export interface GridListLoadMoreItemProps extends RACGridListLoadMoreItemProps {
+  /**
+   * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+   */
+  ref?: ForwardedRef<HTMLDivElement>;
+}
+
+/**
+ * {@linkcode GridListLoadMoreItem} loads more rows as a user scrolls near the end of a {@linkcode GridList}, and shows its children until they arrive.
+ */
+export function GridListLoadMoreItem(props: GridListLoadMoreItemProps) {
+  return (
+    <RACGridListLoadMoreItem
+      {...props}
+      className={twMerge(collectionLoadMoreStyles(), props.className)}
+    >
+      <div className={collectionLoadMoreContentStyles()}>{props.children}</div>
+    </RACGridListLoadMoreItem>
+  );
+}
+GridListLoadMoreItem.displayName = "GridListLoadMoreItem";

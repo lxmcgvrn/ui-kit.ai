@@ -5,14 +5,17 @@ import type {
   GridListHeaderProps as RACGridListHeaderProps,
   GridListSectionProps as RACGridListSectionProps,
   TreeItemProps as RACTreeItemProps,
+  TreeLoadMoreItemProps as RACTreeLoadMoreItemProps,
   TreeProps as RACTreeProps,
 } from "react-aria-components";
 
 import {
+  composeRenderProps,
   Tree as RACTree,
   TreeHeader as RACTreeHeader,
   TreeItem as RACTreeItem,
   TreeItemContent as RACTreeItemContent,
+  TreeLoadMoreItem as RACTreeLoadMoreItem,
   TreeSection as RACTreeSection,
 } from "react-aria-components";
 import { twMerge } from "tailwind-variants";
@@ -24,6 +27,8 @@ import { TreeChevron } from "../../lib/tree-chevron";
 import {
   collectionHeaderStyles,
   collectionItemTextStyles,
+  collectionLoadMoreContentStyles,
+  collectionLoadMoreStyles,
   collectionSectionStyles,
   collectionStyles,
   collectionTreeItemStyles,
@@ -192,3 +197,31 @@ export function TreeItemText(props: TreeItemTextProps) {
   );
 }
 TreeItemText.displayName = "TreeItemText";
+
+/* -----------------------------------------------------------------------------
+ * TreeLoadMoreItem
+ * ---------------------------------------------------------------------------*/
+
+export interface TreeLoadMoreItemProps extends RACTreeLoadMoreItemProps {
+  /**
+   * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+   */
+  ref?: ForwardedRef<HTMLDivElement>;
+}
+
+/**
+ * {@linkcode TreeLoadMoreItem} loads more rows as a user scrolls near the end of a {@linkcode Tree}, and shows its children until they arrive.
+ */
+export function TreeLoadMoreItem(props: TreeLoadMoreItemProps) {
+  return (
+    <RACTreeLoadMoreItem
+      {...props}
+      className={mergeClassName(collectionLoadMoreStyles(), props.className)}
+    >
+      {composeRenderProps(props.children, (children) => (
+        <div className={collectionLoadMoreContentStyles()}>{children}</div>
+      ))}
+    </RACTreeLoadMoreItem>
+  );
+}
+TreeLoadMoreItem.displayName = "TreeLoadMoreItem";

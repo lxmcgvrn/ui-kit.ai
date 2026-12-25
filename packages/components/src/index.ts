@@ -218,6 +218,10 @@ export {
   GridListSection,
   type GridListSectionProps,
 } from "./components/grid-list/grid-list";
+export {
+  GridListLoadMoreItem,
+  type GridListLoadMoreItemProps,
+} from "./components/grid-list/grid-list";
 export { Heading, type HeadingProps } from "./components/heading/heading";
 export { Input, type InputProps } from "./components/input/input";
 export { Kbd, type KbdProps } from "./components/kbd/kbd";
@@ -350,6 +354,10 @@ export {
   type TableProps,
 } from "./components/table/table";
 export {
+  TableLoadMoreItem,
+  type TableLoadMoreItemProps,
+} from "./components/table/table";
+export {
   Tab,
   TabList,
   type TabListProps,
@@ -438,6 +446,10 @@ export {
   type TreeProps,
   TreeSection,
   type TreeSectionProps,
+} from "./components/tree/tree";
+export {
+  TreeLoadMoreItem,
+  type TreeLoadMoreItemProps,
 } from "./components/tree/tree";
 export {
   Virtualizer,

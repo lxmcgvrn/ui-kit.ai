@@ -2,8 +2,18 @@ import { test } from "vitest";
 import { userEvent } from "vitest/browser";
 
 import { COLOR_SCHEMES, renderCard } from "../../test/screenshot";
+import { Loader } from "../loader/loader";
 import TableCompact from "./examples/compact";
 import TableDefault from "./examples/default";
+import {
+  Cell,
+  Column,
+  Row,
+  Table,
+  TableBody,
+  TableHeader,
+  TableLoadMoreItem,
+} from "./table";
 
 test.each(COLOR_SCHEMES)("focus ring on a row, in %s", async (scheme) => {
   const card = await renderCard(<TableDefault />, scheme);
@@ -33,3 +43,25 @@ test.each(COLOR_SCHEMES)(
     await card.toMatchScreenshot(`table/compact/focus-row-${scheme}`);
   },
 );
+
+test.each(COLOR_SCHEMES)("loading more rows, in %s", async (scheme) => {
+  const card = await renderCard(
+    <Table aria-label="Issues" className="max-w-sm">
+      <TableHeader>
+        <Column isRowHeader>Title</Column>
+        <Column>Status</Column>
+      </TableHeader>
+      <TableBody>
+        <Row>
+          <Cell>Issue 1</Cell>
+          <Cell>Open</Cell>
+        </Row>
+        <TableLoadMoreItem isLoading>
+          <Loader /> Loading more…
+        </TableLoadMoreItem>
+      </TableBody>
+    </Table>,
+    scheme,
+  );
+  await card.toMatchScreenshot(`table/load-more/loading-row-${scheme}`);
+});

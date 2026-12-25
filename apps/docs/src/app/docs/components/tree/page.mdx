@@ -3,6 +3,7 @@ import TreeIcons from "@ui-kit.ai/components/tree/examples/icons";
 import TreeSelection from "@ui-kit.ai/components/tree/examples/selection";
 import TreeSections from "@ui-kit.ai/components/tree/examples/sections";
 import TreeDisabledKeys from "@ui-kit.ai/components/tree/examples/disabled-keys";
+import TreeLoadMore from "@ui-kit.ai/components/tree/examples/load-more";
 
 import { getComponentMetadata } from "../../../../lib/pages";
 
@@ -40,6 +41,14 @@ export const generateMetadata = () => getComponentMetadata("tree");
   <TreeDisabledKeys />
 </ComponentPreview>
 
+### Loading more
+
+`onLoadMore` can run again before more rows arrive, so return early while they are still loading.
+
+<ComponentPreview name="tree/load-more">
+  <TreeLoadMore />
+</ComponentPreview>
+
 ## Props
 
 ### Tree
@@ -65,3 +74,7 @@ export const generateMetadata = () => getComponentMetadata("tree");
 ### TreeItemText
 
 <Props component="TreeItemText" />
+
+### TreeLoadMoreItem
+
+<Props component="TreeLoadMoreItem" />

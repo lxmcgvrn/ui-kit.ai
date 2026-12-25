@@ -3,6 +3,7 @@ import TableDefault from "@ui-kit.ai/components/table/examples/default";
 import TablePagination from "@ui-kit.ai/components/table/examples/pagination";
 import TableSorting from "@ui-kit.ai/components/table/examples/sorting";
 import TableWithCard from "@ui-kit.ai/components/table/examples/with-card";
+import TableLoadMore from "@ui-kit.ai/components/table/examples/load-more";
 
 import { getComponentMetadata } from "../../../../lib/pages";
 
@@ -42,6 +43,14 @@ export const generateMetadata = () => getComponentMetadata("table");
   <TableWithCard />
 </ComponentPreview>
 
+### Loading more
+
+`onLoadMore` can run again before more rows arrive, so return early while they are still loading.
+
+<ComponentPreview name="table/load-more">
+  <TableLoadMore />
+</ComponentPreview>
+
 ## Props
 
 ### Table
@@ -71,3 +80,7 @@ export const generateMetadata = () => getComponentMetadata("table");
 ### TableHeader
 
 <Props component="TableHeader" />
+
+### TableLoadMoreItem
+
+<Props component="TableLoadMoreItem" />

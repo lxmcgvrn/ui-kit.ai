@@ -1,8 +1,10 @@
 import type { Selection as RACSelection } from "react-aria-components";
 
 import { createRef } from "react";
+import { Collection as RACCollection } from "react-aria-components";
 import { expect, test, vi } from "vitest";
 import { render } from "vitest-browser-react";
+import { userEvent } from "vitest/browser";
 
 import {
   Cell,
@@ -12,6 +14,7 @@ import {
   Table,
   TableBody,
   TableHeader,
+  TableLoadMoreItem,
 } from "./table";
 
 const children = (
@@ -175,6 +178,47 @@ test("has a cell for each of its `columns`", async () => {
   await expect.element(screen.getByRole("gridcell")).toHaveTextContent("Red");
 });
 
+test("loads more rows as a user nears its end, and says so until they arrive", async () => {
+  const onLoadMore = vi.fn();
+  const files = Array.from({ length: 50 }, (_, id) => ({
+    id,
+    name: `File ${id}`,
+  }));
+  const list = (isLoading: boolean) => (
+    <div style={{ height: 100, overflow: "auto" }}>
+      <Table aria-label="Files">
+        <TableHeader>
+          <Column isRowHeader>Name</Column>
+        </TableHeader>
+        <TableBody>
+          <RACCollection items={files}>
+            {({ name }) => (
+              <Row>
+                <Cell>{name}</Cell>
+              </Row>
+            )}
+          </RACCollection>
+          <TableLoadMoreItem isLoading={isLoading} onLoadMore={onLoadMore}>
+            Loading more
+          </TableLoadMoreItem>
+        </TableBody>
+      </Table>
+    </div>
+  );
+  const screen = await render(list(false));
+  const loadMore = screen.getByRole("row", { name: "Loading more" });
+
+  await userEvent.tab();
+  await userEvent.keyboard("{End}");
+  await vi.waitFor(() => {
+    expect(onLoadMore).toHaveBeenCalled();
+  });
+  await expect.element(loadMore).not.toBeInTheDocument();
+
+  await screen.rerender(list(true));
+  await expect.element(loadMore).toBeVisible();
+});
+
 test("gives each part's render props to `className`", async () => {
   const screen = await render(
     <Table
@@ -235,6 +279,9 @@ test("allows overriding each part's styles with `className`", async () => {
           <Row className={className.row}>
             <Cell className={className.cell}>Apple</Cell>
           </Row>
+          <TableLoadMoreItem className={className.loadMore} isLoading>
+            Loading more
+          </TableLoadMoreItem>
         </TableBody>
       </Table>
     </ResizableTableContainer>
@@ -244,19 +291,22 @@ test("allows overriding each part's styles with `className`", async () => {
   const table = screen.getByRole("grid");
   const column = screen.getByRole("columnheader");
   const row = screen.getByRole("row", { name: "Apple" });
-  const cell = screen.getByRole("rowheader");
+  const cell = screen.getByRole("rowheader", { name: "Apple" });
+  const loadMore = screen.getByRole("row", { name: "Loading more" });
   await expect.element(container).toHaveClass("w-full");
   await expect.element(table).toHaveClass("w-full");
   // The element inside the column that takes its `className` has no role.
   expect(column.element().querySelector(".px-4")).toBeInTheDocument();
   await expect.element(row).toHaveClass("w-full");
   await expect.element(cell).toHaveClass("px-4");
+  await expect.element(loadMore).toHaveClass("text-sm");
 
   await screen.rerender(
     parts({
       cell: "px-2",
       column: "px-2",
       container: "w-64",
+      loadMore: "text-xs",
       row: "w-fit",
       table: "w-fit",
     }),
@@ -272,6 +322,8 @@ test("allows overriding each part's styles with `className`", async () => {
   await expect.element(row).not.toHaveClass("w-full");
   await expect.element(cell).toHaveClass("px-2");
   await expect.element(cell).not.toHaveClass("px-4");
+  await expect.element(loadMore).toHaveClass("text-xs");
+  await expect.element(loadMore).not.toHaveClass("text-sm");
 });
 
 test("gives refs to each of its parts", async () => {
@@ -282,6 +334,7 @@ test("gives refs to each of its parts", async () => {
   const body = createRef<HTMLTableSectionElement>();
   const row = createRef<HTMLTableRowElement>();
   const cell = createRef<HTMLTableCellElement>();
+  const loadMore = createRef<HTMLTableRowElement>();
 
   const screen = await render(
     <ResizableTableContainer data-testid="container" ref={container}>
@@ -295,6 +348,9 @@ test("gives refs to each of its parts", async () => {
             <Cell ref={cell}>Red</Cell>
             <Cell>Apple</Cell>
           </Row>
+          <TableLoadMoreItem isLoading ref={loadMore}>
+            Loading more
+          </TableLoadMoreItem>
         </TableBody>
       </Table>
     </ResizableTableContainer>,
@@ -310,5 +366,10 @@ test("gives refs to each of its parts", async () => {
   expect(row.current).toBe(
     screen.getByRole("row", { name: "Apple" }).element(),
   );
-  expect(cell.current).toBe(screen.getByRole("gridcell").element());
+  expect(cell.current).toBe(
+    screen.getByRole("gridcell", { name: "Red" }).element(),
+  );
+  expect(loadMore.current).toBe(
+    screen.getByRole("row", { name: "Loading more" }).element(),
+  );
 });
