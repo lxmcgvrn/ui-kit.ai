@@ -9,6 +9,7 @@ import type {
 } from "react-aria-components";
 
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
+import { useContext, useEffect, useRef } from "react";
 import {
   CalendarCell as RACCalendarCell,
   CalendarGrid as RACCalendarGrid,
@@ -17,6 +18,7 @@ import {
   CalendarHeaderCell as RACCalendarHeaderCell,
   CalendarHeading as RACCalendarHeading,
   RangeCalendar as RACRangeCalendar,
+  RangeCalendarStateContext as RACRangeCalendarStateContext,
 } from "react-aria-components";
 import { tv, twMerge } from "tailwind-variants";
 
@@ -57,11 +59,42 @@ export function RangeCalendar<T extends RACDateValue = RACDateValue>({
       className={mergeClassName("relative w-fit", props.className)}
       ref={ref}
     >
-      {children}
+      {(renderProps) => (
+        <>
+          {typeof children === "function" ? children(renderProps) : children}
+          <TypedDateMonth />
+        </>
+      )}
     </RACRangeCalendar>
   );
 }
 RangeCalendar.displayName = "RangeCalendar";
+
+/**
+ * Shows the month of a date typed in a `DateRangePicker`. React Aria only does so as a calendar opens, and one that
+ * isn't in a popover is always open.
+ */
+function TypedDateMonth() {
+  const state = useContext(RACRangeCalendarStateContext);
+  const range = state?.anchorDate == null ? state?.highlightedRange : null;
+  const previousRef = useRef(range);
+
+  useEffect(() => {
+    const previous = previousRef.current;
+    previousRef.current = range;
+    if (state == null || range == null || state.isFocused) {
+      return;
+    }
+    if (previous == null || range.start.compare(previous.start) !== 0) {
+      state.setFocusedDate(range.start);
+    } else if (range.end.compare(previous.end) !== 0) {
+      state.setFocusedDate(range.end);
+    }
+  }, [range, state]);
+
+  return null;
+}
+TypedDateMonth.displayName = "TypedDateMonth";
 
 /* -----------------------------------------------------------------------------
  * RangeCalendarHeader
