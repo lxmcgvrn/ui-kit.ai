@@ -308,6 +308,14 @@ export {
   Separator,
   type SeparatorProps,
 } from "./components/separator/separator";
+export {
+  Sheet,
+  SheetDialog,
+  type SheetDialogProps,
+  type SheetProps,
+  SheetTrigger,
+  type SheetTriggerProps,
+} from "./components/sheet/sheet";
 export { Skeleton, type SkeletonProps } from "./components/skeleton/skeleton";
 export {
   Slider,
