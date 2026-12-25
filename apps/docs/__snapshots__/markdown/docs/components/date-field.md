@@ -78,6 +78,299 @@ import { DateField, DateInput, Description, Label } from "@ui-kit.ai/components"
 </DateField>
 ```
 
+### With React Hook Form
+
+Wrap each field in `Controller` to get its value and error. See [React Hook Form's docs](https://react-hook-form.com/get-started#IntegratingwithUIlibraries) for more.
+
+```tsx
+import type { CalendarDate } from "@internationalized/date";
+
+import { Button, DateField, DateInput, FieldError, Form, Label } from "@ui-kit.ai/components";
+import { Controller, useForm } from "react-hook-form";
+
+export default function DateFieldWithReactHookForm({
+  onSubmit,
+}: {
+  onSubmit?: (values: { date: CalendarDate | null }) => void;
+}) {
+  const { control, handleSubmit } = useForm({
+    defaultValues: { date: null as CalendarDate | null },
+  });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={handleSubmit((values) => onSubmit?.(values))}
+      validationBehavior="aria"
+    >
+      <Controller
+        control={control}
+        name="date"
+        render={({
+          field: { name, onBlur, onChange, ref, value },
+          fieldState,
+        }) => (
+          <DateField
+            isInvalid={fieldState.invalid}
+            isRequired
+            name={name}
+            onBlur={onBlur}
+            onChange={onChange}
+            value={value}
+          >
+            <Label>Release date</Label>
+            {/* React Hook Form focuses the element in its ref, so give it the control, not the field. */}
+            <DateInput ref={ref} />
+            <FieldError>{fieldState.error?.message}</FieldError>
+          </DateField>
+        )}
+        rules={{ required: "Enter a release date" }}
+      />
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With TanStack Form
+
+Wrap each field in `form.Field` to get its value and errors. See [TanStack Form's docs](https://tanstack.com/form/latest/docs/framework/react/guides/ui-libraries) for more.
+
+```tsx
+import type { CalendarDate } from "@internationalized/date";
+
+import { revalidateLogic, useForm } from "@tanstack/react-form";
+import { Button, DateField, DateInput, FieldError, Form, Label } from "@ui-kit.ai/components";
+import { useRef } from "react";
+
+export default function DateFieldWithTanStackForm({
+  onSubmit,
+}: {
+  onSubmit?: (values: { date: CalendarDate | null }) => void;
+}) {
+  const control = useRef<HTMLDivElement>(null);
+  const form = useForm({
+    defaultValues: { date: null as CalendarDate | null },
+    onSubmit: ({ value }) => onSubmit?.(value),
+    // TanStack Form doesn't move focus, so focus the control when a submit fails.
+    onSubmitInvalid: () => control.current?.focus(),
+    validationLogic: revalidateLogic(),
+  });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void form.handleSubmit();
+      }}
+      validationBehavior="aria"
+    >
+      <form.Field
+        name="date"
+        validators={{
+          onDynamic: ({ value }) =>
+            value !== null ? undefined : "Enter a release date",
+        }}
+      >
+        {(field) => (
+          <DateField
+            isInvalid={!field.state.meta.isValid}
+            isRequired
+            name={field.name}
+            onBlur={field.handleBlur}
+            onChange={field.handleChange}
+            value={field.state.value}
+          >
+            <Label>Release date</Label>
+            <DateInput ref={control} />
+            <FieldError>{field.state.meta.errors[0]}</FieldError>
+          </DateField>
+        )}
+      </form.Field>
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Conform
+
+Call the `useForm` hook to get the name and errors of each field. See [Conform's docs](https://conform.guide/integration/ui-libraries) for more.
+
+```tsx
+import { BaseControl, useControl, useForm } from "@conform-to/react/future";
+import { coerceFormValue } from "@conform-to/valibot/future";
+import { type CalendarDate, parseDate } from "@internationalized/date";
+import { Button, DateField, DateInput, FieldError, Form, Label } from "@ui-kit.ai/components";
+import { useRef } from "react";
+import * as v from "valibot";
+
+const schema = coerceFormValue(
+  v.object({
+    date: v.pipe(v.string("Enter a release date"), v.transform(parseDate)),
+  }),
+);
+
+export default function DateFieldWithConform({
+  onSubmit,
+}: {
+  onSubmit?: (values: { date: CalendarDate }) => void;
+}) {
+  const { fields, form } = useForm(schema, {
+    onSubmit: (event, { value }) => {
+      event.preventDefault();
+      onSubmit?.(value);
+    },
+    shouldRevalidate: "onInput",
+  });
+  const control = useRef<HTMLDivElement>(null);
+  const { blur, change, register, value } = useControl({
+    onFocus: () => control.current?.focus(),
+  });
+
+  return (
+    <Form {...form.props} className="w-full max-w-sm" validationBehavior="aria">
+      {/* React Aria sets this value without an input event, so Conform reads a named base control in its place. */}
+      <BaseControl defaultValue="" name={fields.date.name} ref={register} />
+      <DateField
+        isInvalid={!fields.date.valid}
+        isRequired
+        onBlur={blur}
+        onChange={(date) => change(date?.toString() ?? null)}
+        value={value === undefined || value === "" ? null : parseDate(value)}
+      >
+        <Label>Release date</Label>
+        <DateInput ref={control} />
+        <FieldError>{fields.date.errors}</FieldError>
+      </DateField>
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Formisch
+
+Wrap each field in `Field` to get its value and validation errors. See [Formisch's docs](https://formisch.dev/react/guides/react-aria/) for more.
+
+```tsx
+import type { Ref } from "react";
+
+import { Field, handleSubmit, useForm } from "@formisch/react";
+import { CalendarDate } from "@internationalized/date";
+import { Button, DateField, DateInput, FieldError, Form, Label } from "@ui-kit.ai/components";
+import * as v from "valibot";
+
+const schema = v.object({
+  date: v.instance(CalendarDate, "Enter a release date"),
+});
+
+export default function DateFieldWithFormisch({
+  onSubmit,
+}: {
+  onSubmit?: (values: { date: CalendarDate }) => void;
+}) {
+  const form = useForm({ schema });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={handleSubmit(form, (output) => onSubmit?.(output))}
+      validationBehavior="aria"
+    >
+      <Field of={form} path={["date"]}>
+        {(field) => (
+          <DateField
+            isInvalid={field.errors !== null}
+            isRequired
+            name={field.props.name}
+            onBlur={field.props.onBlur}
+            onChange={(date) => field.onChange(date ?? undefined)}
+            onFocus={field.props.onFocus}
+            value={field.input ?? null}
+          >
+            <Label>Release date</Label>
+            {/* Formisch focuses the element in its ref, so give it the control, not the field. */}
+            {/* Its type expects a form control, but Formisch only focuses it, so `DateInput` works. */}
+            <DateInput ref={field.props.ref as Ref<HTMLDivElement>} />
+            <FieldError>{field.errors?.[0]}</FieldError>
+          </DateField>
+        )}
+      </Field>
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Formik
+
+Call the `useFormik` hook to get the value and error of each field. See [Formik's docs](https://formik.org/docs/api/useFormik) for more.
+
+```tsx
+import type { CalendarDate } from "@internationalized/date";
+
+import { Button, DateField, DateInput, FieldError, Form, Label } from "@ui-kit.ai/components";
+import { useFormik } from "formik";
+import { useRef } from "react";
+
+export default function DateFieldWithFormik({
+  onSubmit,
+}: {
+  onSubmit?: (values: { date: CalendarDate | null }) => void;
+}) {
+  const control = useRef<HTMLDivElement>(null);
+  const formik = useFormik({
+    initialValues: { date: null as CalendarDate | null },
+    onSubmit: (values) => onSubmit?.(values),
+    validate,
+  });
+  const { error, touched } = formik.getFieldMeta("date");
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={(event) => {
+        formik.handleSubmit(event);
+        // Formik doesn't move focus, and sets its errors after this handler, so validate again.
+        if (validate(formik.values).date !== undefined) {
+          control.current?.focus();
+        }
+      }}
+      validationBehavior="aria"
+    >
+      <DateField
+        isInvalid={touched && error !== undefined}
+        isRequired
+        name="date"
+        onChange={(value) => formik.setFieldValue("date", value)}
+        value={formik.values.date}
+      >
+        <Label>Release date</Label>
+        <DateInput ref={control} />
+        <FieldError>{error}</FieldError>
+      </DateField>
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+
+function validate(values: { date: CalendarDate | null }) {
+  return values.date !== null ? {} : { date: "Enter a release date" };
+}
+```
+
 ## Props
 
 ### DateField

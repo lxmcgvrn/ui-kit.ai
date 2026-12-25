@@ -40,6 +40,21 @@ test("can't be typed in when its field is disabled", async () => {
     .toHaveAttribute("aria-disabled", "true");
 });
 
+test("focuses its first part when its ref is focused", async () => {
+  const ref = createRef<HTMLDivElement>();
+  const screen = await render(
+    <DateField aria-label="Release">
+      <DateInput ref={ref} />
+    </DateField>,
+  );
+
+  ref.current?.focus();
+
+  await expect
+    .element(screen.getByRole("spinbutton", { name: /month/ }))
+    .toHaveFocus();
+});
+
 test("gives its render props to `className`", async () => {
   const screen = await render(
     <DateField aria-label="Release">

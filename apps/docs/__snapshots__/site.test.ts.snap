@@ -36,7 +36,7 @@ exports[`/docs/components/combo-box 1`] = `{"document":94473,"font":173580,"styl
 
 exports[`/docs/components/copy-button 1`] = `{"document":28309,"font":173580,"stylesheet":13294,"script":287737}`;
 
-exports[`/docs/components/date-field 1`] = `{"document":29713,"font":173580,"stylesheet":13507,"script":319729}`;
+exports[`/docs/components/date-field 1`] = `{"document":61061,"font":173580,"stylesheet":13507,"script":382927}`;
 
 exports[`/docs/components/date-input 1`] = `{"document":18910,"font":173580,"stylesheet":13507,"script":319681}`;
 

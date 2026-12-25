@@ -3,6 +3,7 @@
 import type { ForwardedRef } from "react";
 import type { DateInputProps as RACDateInputProps } from "react-aria-components";
 
+import { useImperativeHandle, useRef } from "react";
 import {
   DateInput as RACDateInput,
   DateSegment as RACDateSegment,
@@ -31,6 +32,17 @@ export interface DateInputProps extends Omit<RACDateInputProps, "children"> {
  * @see https://react-aria.adobe.com/DateField
  */
 export function DateInput({ isBorderless, ref, ...props }: DateInputProps) {
+  const inputRef = useRef<HTMLDivElement>(null);
+
+  // A date has no single control to focus, so without this a form library can't focus it when a submit fails.
+  useImperativeHandle(ref, () => {
+    const input = inputRef.current as HTMLDivElement;
+    input.focus = (options) => {
+      input.querySelector<HTMLElement>("[role=spinbutton]")?.focus(options);
+    };
+    return input;
+  }, []);
+
   return (
     <RACDateInput
       {...props}
@@ -38,7 +50,7 @@ export function DateInput({ isBorderless, ref, ...props }: DateInputProps) {
         dateInputStyles({ isBorderless }),
         props.className,
       )}
-      ref={ref}
+      ref={inputRef}
     >
       {(segment) => (
         <RACDateSegment className={segmentStyles()} segment={segment} />
