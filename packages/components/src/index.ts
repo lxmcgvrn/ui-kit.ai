@@ -226,6 +226,12 @@ export {
 } from "./components/select/select";
 export { Skeleton, type SkeletonProps } from "./components/skeleton/skeleton";
 export {
+  SwitchButton,
+  type SwitchButtonProps,
+  SwitchField,
+  type SwitchFieldProps,
+} from "./components/switch-field/switch-field";
+export {
   Cell,
   type CellProps,
   Column,

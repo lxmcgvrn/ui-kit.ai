@@ -16,6 +16,13 @@ import { tv } from "tailwind-variants";
 
 import type { CheckboxGroup } from "../checkbox-group/checkbox-group";
 
+import { mergeClassName } from "../../lib/merge-class-name";
+import {
+  choiceBoxStyles,
+  choiceButtonStyles,
+  choiceFieldStyles,
+} from "../../styles/choice";
+
 /* -----------------------------------------------------------------------------
  * CheckboxField
  * ---------------------------------------------------------------------------*/
@@ -36,24 +43,11 @@ export function CheckboxField(props: CheckboxFieldProps) {
   return (
     <RACCheckboxField
       {...props}
-      className={composeRenderProps(props.className, (className) =>
-        fieldStyles({ className }),
-      )}
+      className={mergeClassName(choiceFieldStyles(), props.className)}
     />
   );
 }
 CheckboxField.displayName = "CheckboxField";
-
-const fieldStyles = tv({
-  base: [
-    "group flex flex-col",
-    "in-[[role=group]]:mb-1",
-    "in-[[role=group]]:last-of-type:mb-2",
-    // Line the description and error up with the label.
-    "*:[[slot]]:ms-7",
-    "*:[[slot=description]]:mt-0!",
-  ],
-});
 
 /* -----------------------------------------------------------------------------
  * CheckboxButton
@@ -73,9 +67,7 @@ export function CheckboxButton(props: CheckboxButtonProps) {
   return (
     <RACCheckboxButton
       {...props}
-      className={composeRenderProps(props.className, (className) =>
-        buttonStyles({ className }),
-      )}
+      className={mergeClassName(choiceButtonStyles(), props.className)}
     >
       {composeRenderProps(props.children, (children, { isIndeterminate }) => (
         <>
@@ -94,38 +86,13 @@ export function CheckboxButton(props: CheckboxButtonProps) {
 }
 CheckboxButton.displayName = "CheckboxButton";
 
-const buttonStyles = tv({
-  base: [
-    "flex gap-3",
-    "items-center",
-    "-mx-1 px-1",
-    "focus-ring rounded-sm transition",
-    "group",
-    "text-hi-contrast text-sm font-medium",
-    "hover:cursor-pointer",
-    "disabled:cursor-not-allowed disabled:opacity-50",
-    "invalid:error",
-  ],
-});
-
 const boxStyles = tv({
   base: [
-    "bg-base",
-    "border-md-contrast border",
-    "size-4",
-    "transition-colors",
-    "flex shrink-0 items-center justify-center",
     "rounded-sm",
-    // hover
-    "group-hover:bg-tint-lo-contrast",
-    "group-hover:border-hi-contrast",
-    // selected
-    "group-selected:bg-primary",
-    "group-selected:group-hover:bg-primary",
-    // indeterminate
     "group-indeterminate:bg-primary",
     "group-indeterminate:group-hover:bg-primary",
   ],
+  extend: choiceBoxStyles,
 });
 
 const iconStyles = tv({
