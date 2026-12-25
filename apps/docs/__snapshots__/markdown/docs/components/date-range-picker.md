@@ -149,6 +149,413 @@ import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSepar
 </DateRangePicker>
 ```
 
+### With React Hook Form
+
+Wrap each field in `Controller` to get its value and error. See [React Hook Form's docs](https://react-hook-form.com/get-started#IntegratingwithUIlibraries) for more.
+
+```tsx
+import type { CalendarDate } from "@internationalized/date";
+
+import { Button, DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSeparator, FieldError, FieldGroup, Form, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
+import { Controller, useForm } from "react-hook-form";
+
+interface ReleaseDates {
+  end: CalendarDate;
+  start: CalendarDate;
+}
+
+export default function DateRangePickerWithReactHookForm({
+  onSubmit,
+}: {
+  onSubmit?: (values: { dates: null | ReleaseDates }) => void;
+}) {
+  const { control, handleSubmit } = useForm({
+    defaultValues: { dates: null as null | ReleaseDates },
+  });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={handleSubmit((values) => onSubmit?.(values))}
+      validationBehavior="aria"
+    >
+      <Controller
+        control={control}
+        name="dates"
+        render={({ field: { onBlur, onChange, ref, value }, fieldState }) => (
+          <DateRangePicker
+            isInvalid={fieldState.invalid}
+            isRequired
+            onBlur={onBlur}
+            onChange={onChange}
+            value={value}
+          >
+            <Label>Release dates</Label>
+            <FieldGroup>
+              {/* React Hook Form focuses the element in its ref, so give it a control, not the field. */}
+              <DateInput ref={ref} slot="start" />
+              <DateRangePickerSeparator />
+              <DateInput slot="end" />
+              <DateRangePickerButton />
+            </FieldGroup>
+            <FieldError>{fieldState.error?.message}</FieldError>
+            <Popover>
+              <PopoverDialog>
+                <RangeCalendar />
+              </PopoverDialog>
+            </Popover>
+          </DateRangePicker>
+        )}
+        rules={{
+          required: "Enter a start and an end date",
+          validate: (dates) =>
+            dates === null ||
+            dates.end.compare(dates.start) >= 0 ||
+            "Choose an end date after the start date",
+        }}
+      />
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With TanStack Form
+
+Wrap each field in `form.Field` to get its value and errors. See [TanStack Form's docs](https://tanstack.com/form/latest/docs/framework/react/guides/ui-libraries) for more.
+
+```tsx
+import type { CalendarDate } from "@internationalized/date";
+
+import { revalidateLogic, useForm } from "@tanstack/react-form";
+import { Button, DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSeparator, FieldError, FieldGroup, Form, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
+import { useRef } from "react";
+
+interface ReleaseDates {
+  end: CalendarDate;
+  start: CalendarDate;
+}
+
+export default function DateRangePickerWithTanStackForm({
+  onSubmit,
+}: {
+  onSubmit?: (values: { dates: null | ReleaseDates }) => void;
+}) {
+  const control = useRef<HTMLDivElement>(null);
+  const form = useForm({
+    defaultValues: { dates: null as null | ReleaseDates },
+    onSubmit: ({ value }) => onSubmit?.(value),
+    // TanStack Form doesn't move focus, so focus the control when a submit fails.
+    onSubmitInvalid: () => control.current?.focus(),
+    validationLogic: revalidateLogic(),
+  });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void form.handleSubmit();
+      }}
+      validationBehavior="aria"
+    >
+      <form.Field
+        name="dates"
+        validators={{ onDynamic: ({ value }) => validateDates(value) }}
+      >
+        {(field) => (
+          <DateRangePicker
+            isInvalid={!field.state.meta.isValid}
+            isRequired
+            onBlur={field.handleBlur}
+            onChange={field.handleChange}
+            value={field.state.value}
+          >
+            <Label>Release dates</Label>
+            <FieldGroup>
+              <DateInput ref={control} slot="start" />
+              <DateRangePickerSeparator />
+              <DateInput slot="end" />
+              <DateRangePickerButton />
+            </FieldGroup>
+            <FieldError>{field.state.meta.errors[0]}</FieldError>
+            <Popover>
+              <PopoverDialog>
+                <RangeCalendar />
+              </PopoverDialog>
+            </Popover>
+          </DateRangePicker>
+        )}
+      </form.Field>
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+
+function validateDates(dates: null | ReleaseDates) {
+  if (dates === null) {
+    return "Enter a start and an end date";
+  }
+  if (dates.end.compare(dates.start) < 0) {
+    return "Choose an end date after the start date";
+  }
+  return undefined;
+}
+```
+
+### With Conform
+
+Call the `useForm` hook to get the name and errors of each field. See [Conform's docs](https://conform.guide/integration/ui-libraries) for more.
+
+```tsx
+import { BaseControl, useControl, useForm } from "@conform-to/react/future";
+import { coerceFormValue } from "@conform-to/valibot/future";
+import { type CalendarDate, parseDate } from "@internationalized/date";
+import { Button, DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSeparator, FieldError, FieldGroup, Form, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
+import { useRef } from "react";
+import * as v from "valibot";
+
+interface ReleaseDates {
+  end: CalendarDate;
+  start: CalendarDate;
+}
+
+const schema = coerceFormValue(
+  v.object({
+    dates: v.pipe(
+      v.string("Enter a start and an end date"),
+      v.transform(parseDates),
+      v.check(
+        ({ end, start }) => end.compare(start) >= 0,
+        "Choose an end date after the start date",
+      ),
+    ),
+  }),
+);
+
+export default function DateRangePickerWithConform({
+  onSubmit,
+}: {
+  onSubmit?: (values: { dates: ReleaseDates }) => void;
+}) {
+  const { fields, form } = useForm(schema, {
+    onSubmit: (event, { value }) => {
+      event.preventDefault();
+      onSubmit?.(value);
+    },
+    shouldRevalidate: "onInput",
+  });
+  const control = useRef<HTMLDivElement>(null);
+  const { blur, change, register, value } = useControl({
+    onFocus: () => control.current?.focus(),
+  });
+
+  return (
+    <Form {...form.props} className="w-full max-w-sm" validationBehavior="aria">
+      {/* React Aria sets these dates without an input event, so Conform reads a named base control in their place. */}
+      <BaseControl defaultValue="" name={fields.dates.name} ref={register} />
+      <DateRangePicker
+        isInvalid={!fields.dates.valid}
+        isRequired
+        onBlur={blur}
+        onChange={(dates) =>
+          change(dates === null ? null : `${dates.start}/${dates.end}`)
+        }
+        value={value === undefined || value === "" ? null : parseDates(value)}
+      >
+        <Label>Release dates</Label>
+        <FieldGroup>
+          <DateInput ref={control} slot="start" />
+          <DateRangePickerSeparator />
+          <DateInput slot="end" />
+          <DateRangePickerButton />
+        </FieldGroup>
+        <FieldError>{fields.dates.errors}</FieldError>
+        <Popover>
+          <PopoverDialog>
+            <RangeCalendar />
+          </PopoverDialog>
+        </Popover>
+      </DateRangePicker>
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+
+// Conform reads a form's text, so both dates are kept as one string, such as "2026-06-09/2026-06-18".
+function parseDates(dates: string): ReleaseDates {
+  const [start = "", end = ""] = dates.split("/");
+  return { end: parseDate(end), start: parseDate(start) };
+}
+```
+
+### With Formisch
+
+Wrap each field in `Field` to get its value and validation errors. See [Formisch's docs](https://formisch.dev/react/guides/react-aria/) for more.
+
+```tsx
+import type { CalendarDate } from "@internationalized/date";
+import type { Ref } from "react";
+
+import { Field, handleSubmit, useForm } from "@formisch/react";
+import { Button, DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSeparator, FieldError, FieldGroup, Form, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
+import * as v from "valibot";
+
+interface ReleaseDates {
+  end: CalendarDate;
+  start: CalendarDate;
+}
+
+const schema = v.object({
+  dates: v.pipe(
+    v.custom<ReleaseDates>(
+      (dates) => dates !== undefined,
+      "Enter a start and an end date",
+    ),
+    v.check(
+      ({ end, start }) => end.compare(start) >= 0,
+      "Choose an end date after the start date",
+    ),
+  ),
+});
+
+export default function DateRangePickerWithFormisch({
+  onSubmit,
+}: {
+  onSubmit?: (values: { dates: ReleaseDates }) => void;
+}) {
+  const form = useForm({ schema });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={handleSubmit(form, (output) => onSubmit?.(output))}
+      validationBehavior="aria"
+    >
+      <Field of={form} path={["dates"]}>
+        {(field) => (
+          <DateRangePicker
+            isInvalid={field.errors !== null}
+            isRequired
+            onBlur={field.props.onBlur}
+            onChange={(dates) => field.onChange(dates ?? undefined)}
+            onFocus={field.props.onFocus}
+            value={field.input ?? null}
+          >
+            <Label>Release dates</Label>
+            <FieldGroup>
+              {/* Formisch focuses the element in its ref, so give it a control, not the field. */}
+              {/* Its type expects a form control, but Formisch only focuses it, so `DateInput` works. */}
+              <DateInput
+                ref={field.props.ref as Ref<HTMLDivElement>}
+                slot="start"
+              />
+              <DateRangePickerSeparator />
+              <DateInput slot="end" />
+              <DateRangePickerButton />
+            </FieldGroup>
+            <FieldError>{field.errors?.[0]}</FieldError>
+            <Popover>
+              <PopoverDialog>
+                <RangeCalendar />
+              </PopoverDialog>
+            </Popover>
+          </DateRangePicker>
+        )}
+      </Field>
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Formik
+
+Call the `useFormik` hook to get the value and error of each field. See [Formik's docs](https://formik.org/docs/api/useFormik) for more.
+
+```tsx
+import type { CalendarDate } from "@internationalized/date";
+
+import { Button, DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSeparator, FieldError, FieldGroup, Form, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
+import { useFormik } from "formik";
+import { useRef } from "react";
+
+interface ReleaseDates {
+  end: CalendarDate;
+  start: CalendarDate;
+}
+
+export default function DateRangePickerWithFormik({
+  onSubmit,
+}: {
+  onSubmit?: (values: { dates: null | ReleaseDates }) => void;
+}) {
+  const control = useRef<HTMLDivElement>(null);
+  const formik = useFormik({
+    initialValues: { dates: null as null | ReleaseDates },
+    onSubmit: (values) => onSubmit?.(values),
+    validate,
+  });
+  const { error, touched } = formik.getFieldMeta("dates");
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={(event) => {
+        formik.handleSubmit(event);
+        // Formik doesn't move focus, and sets its errors after this handler, so validate again.
+        if (validate(formik.values).dates !== undefined) {
+          control.current?.focus();
+        }
+      }}
+      validationBehavior="aria"
+    >
+      <DateRangePicker
+        isInvalid={touched && error !== undefined}
+        isRequired
+        onChange={(value) => formik.setFieldValue("dates", value)}
+        value={formik.values.dates}
+      >
+        <Label>Release dates</Label>
+        <FieldGroup>
+          <DateInput ref={control} slot="start" />
+          <DateRangePickerSeparator />
+          <DateInput slot="end" />
+          <DateRangePickerButton />
+        </FieldGroup>
+        <FieldError>{error}</FieldError>
+        <Popover>
+          <PopoverDialog>
+            <RangeCalendar />
+          </PopoverDialog>
+        </Popover>
+      </DateRangePicker>
+      <Button type="submit" variant="primary">
+        Publish
+      </Button>
+    </Form>
+  );
+}
+
+function validate({ dates }: { dates: null | ReleaseDates }) {
+  if (dates === null) {
+    return { dates: "Enter a start and an end date" };
+  }
+  if (dates.end.compare(dates.start) < 0) {
+    return { dates: "Choose an end date after the start date" };
+  }
+  return {};
+}
+```
+
 ## Props
 
 ### DateRangePicker

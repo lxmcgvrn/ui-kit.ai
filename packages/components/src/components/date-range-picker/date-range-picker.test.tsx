@@ -1,6 +1,6 @@
 import { parseDate } from "@internationalized/date";
 import { createRef } from "react";
-import { expect, test, vi } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { render } from "vitest-browser-react";
 import { userEvent } from "vitest/browser";
 
@@ -17,6 +17,11 @@ import {
   type DateRangePickerProps,
   DateRangePickerSeparator,
 } from "./date-range-picker";
+import DateRangePickerWithConform from "./examples/with-conform";
+import DateRangePickerWithFormik from "./examples/with-formik";
+import DateRangePickerWithFormisch from "./examples/with-formisch";
+import DateRangePickerWithReactHookForm from "./examples/with-react-hook-form";
+import DateRangePickerWithTanStackForm from "./examples/with-tanstack-form";
 
 const june = {
   end: parseDate("2026-06-18"),
@@ -213,4 +218,104 @@ test("focuses its first date when its label is clicked", async () => {
   await expect
     .element(screen.getByRole("spinbutton", { name: /month, Start Date/ }))
     .toHaveFocus();
+});
+
+describe.each([
+  { Example: DateRangePickerWithReactHookForm, library: "React Hook Form" },
+  { Example: DateRangePickerWithTanStackForm, library: "TanStack Form" },
+  { Example: DateRangePickerWithConform, library: "Conform" },
+  { Example: DateRangePickerWithFormisch, library: "Formisch" },
+  { Example: DateRangePickerWithFormik, library: "Formik" },
+])("with $library", ({ Example }) => {
+  const required = "Enter a start and an end date";
+  const reversed = "Choose an end date after the start date";
+
+  test("marks it required, and shows no error before it's submitted", async () => {
+    const screen = await render(<Example />);
+    const month = screen.getByRole("spinbutton", { name: /month, Start Date/ });
+
+    await month.click();
+    await userEvent.keyboard("0618202606092026");
+    await userEvent.keyboard("{Backspace>20/}");
+    await userEvent.tab();
+
+    await expect.element(screen.getByText(required)).not.toBeInTheDocument();
+    await expect.element(month).toBeRequired();
+    await expect.element(month).not.toBeInvalid();
+  });
+
+  test("shows its error, focuses it and doesn't submit when a submit fails", async () => {
+    const onSubmit = vi.fn();
+    const screen = await render(<Example onSubmit={onSubmit} />);
+    const month = screen.getByRole("spinbutton", { name: /month, Start Date/ });
+
+    await screen.getByRole("button", { name: "Publish" }).click();
+
+    await expect
+      .element(screen.getByRole("group", { name: "Release dates" }))
+      .toHaveAccessibleDescription(required);
+    await expect.element(month).toBeInvalid();
+    await expect.element(month).toHaveFocus();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  test("focuses it again when another submit fails", async () => {
+    const screen = await render(<Example />);
+    const month = screen.getByRole("spinbutton", { name: /month, Start Date/ });
+    await screen.getByRole("button", { name: "Publish" }).click();
+    await expect.element(month).toHaveFocus();
+
+    await screen.getByRole("button", { name: "Publish" }).click();
+
+    await expect.element(month).toHaveFocus();
+  });
+
+  test("clears its error once both dates are typed, and shows it again once one is deleted", async () => {
+    const screen = await render(<Example />);
+    await screen.getByRole("button", { name: "Publish" }).click();
+
+    await userEvent.keyboard("06092026");
+    await expect.element(screen.getByText(required)).toBeVisible();
+    await userEvent.keyboard("06182026");
+    await expect.element(screen.getByText(required)).not.toBeInTheDocument();
+    await userEvent.keyboard("{Backspace>12/}");
+
+    await expect.element(screen.getByText(required)).toBeVisible();
+  });
+
+  test("doesn't submit a range that ends before it starts, until it's fixed in the calendar", async () => {
+    const onSubmit = vi.fn();
+    const screen = await render(<Example onSubmit={onSubmit} />);
+    await screen.getByRole("spinbutton", { name: /month, Start/ }).click();
+    await userEvent.keyboard("0618202606092026");
+    await screen.getByRole("button", { name: "Publish" }).click();
+    await expect.element(screen.getByText(reversed)).toBeVisible();
+    expect(onSubmit).not.toHaveBeenCalled();
+
+    await screen.getByRole("button", { name: /Calendar/ }).click();
+    await screen.getByRole("button", { name: /June 22, 2026/ }).click();
+    await screen.getByRole("button", { name: /June 24, 2026/ }).click();
+    await expect.element(screen.getByText(reversed)).not.toBeInTheDocument();
+    await screen.getByRole("button", { name: "Publish" }).click();
+
+    await expect
+      .poll(() => onSubmit)
+      .toHaveBeenCalledExactlyOnceWith({
+        dates: { end: parseDate("2026-06-24"), start: parseDate("2026-06-22") },
+      });
+  });
+
+  test("submits its value", async () => {
+    const onSubmit = vi.fn();
+    const screen = await render(<Example onSubmit={onSubmit} />);
+
+    await screen.getByRole("spinbutton", { name: /month, Start/ }).click();
+    await userEvent.keyboard("0609202606182026");
+    await screen.getByRole("button", { name: "Publish" }).click();
+
+    await expect
+      .poll(() => onSubmit)
+      .toHaveBeenCalledExactlyOnceWith({ dates: june });
+    await expect.element(screen.getByText(required)).not.toBeInTheDocument();
+  });
 });
