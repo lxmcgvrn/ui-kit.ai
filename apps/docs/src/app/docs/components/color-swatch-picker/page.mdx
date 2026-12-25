@@ -1,0 +1,38 @@
+import ColorSwatchPickerDefault from "@ui-kit.ai/components/color-swatch-picker/examples/default";
+import ColorSwatchPickerIsDisabled from "@ui-kit.ai/components/color-swatch-picker/examples/is-disabled";
+import ColorSwatchPickerLayoutStack from "@ui-kit.ai/components/color-swatch-picker/examples/layout-stack";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () =>
+  getComponentMetadata("color-swatch-picker");
+
+<ComponentHeader name="color-swatch-picker" />
+
+<ComponentPreview name="color-swatch-picker/default">
+  <ColorSwatchPickerDefault />
+</ComponentPreview>
+
+## Examples
+
+### Disabled
+
+<ComponentPreview name="color-swatch-picker/is-disabled">
+  <ColorSwatchPickerIsDisabled />
+</ComponentPreview>
+
+### Stacked
+
+<ComponentPreview name="color-swatch-picker/layout-stack">
+  <ColorSwatchPickerLayoutStack />
+</ComponentPreview>
+
+## Props
+
+### ColorSwatchPicker
+
+<Props component="ColorSwatchPicker" />
+
+### ColorSwatchPickerItem
+
+<Props component="ColorSwatchPickerItem" />

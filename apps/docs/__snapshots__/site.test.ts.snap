@@ -34,6 +34,8 @@ exports[`/docs/components/color-slider 1`] = `{"document":24603,"font":173580,"s
 
 exports[`/docs/components/color-swatch 1`] = `{"document":20329,"font":173580,"stylesheet":13294,"script":302404}`;
 
+exports[`/docs/components/color-swatch-picker 1`] = `{"document":28236,"font":173580,"stylesheet":14954,"script":305751}`;
+
 exports[`/docs/components/combo-box 1`] = `{"document":97593,"font":173580,"stylesheet":14753,"script":364030}`;
 
 exports[`/docs/components/copy-button 1`] = `{"document":28309,"font":173580,"stylesheet":13294,"script":287737}`;
@@ -118,7 +120,7 @@ exports[`/docs/components/tag-group 1`] = `{"document":39825,"font":173580,"styl
 
 exports[`/docs/components/text-area 1`] = `{"document":38110,"font":173580,"stylesheet":13294,"script":352612}`;
 
-exports[`/docs/components/text-field 1`] = `{"document":82892,"font":173580,"stylesheet":13294,"script":352763}`;
+exports[`/docs/components/text-field 1`] = `{"document":85894,"font":173580,"stylesheet":14954,"script":354758}`;
 
 exports[`/docs/components/time-field 1`] = `{"document":31321,"font":173580,"stylesheet":14898,"script":323394}`;
 
