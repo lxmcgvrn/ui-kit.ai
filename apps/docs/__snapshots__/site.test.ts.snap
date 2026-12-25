@@ -82,6 +82,8 @@ exports[`/docs/components/meter 1`] = `{"document":22719,"font":173580,"styleshe
 
 exports[`/docs/components/navigation-tree 1`] = `{"document":51382,"font":173580,"stylesheet":14699,"script":289874}`;
 
+exports[`/docs/components/number-field 1`] = `{"document":52847,"font":173580,"stylesheet":15598,"script":300180}`;
+
 exports[`/docs/components/popover 1`] = `{"document":35199,"font":173580,"stylesheet":14699,"script":290402}`;
 
 exports[`/docs/components/progress-bar 1`] = `{"document":26410,"font":173580,"stylesheet":15107,"script":291109}`;

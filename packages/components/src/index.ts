@@ -192,6 +192,14 @@ export {
   type NavigationTreeSectionProps,
 } from "./components/navigation-tree/navigation-tree";
 export {
+  NumberField,
+  NumberFieldDecrementButton,
+  type NumberFieldDecrementButtonProps,
+  NumberFieldIncrementButton,
+  type NumberFieldIncrementButtonProps,
+  type NumberFieldProps,
+} from "./components/number-field/number-field";
+export {
   Popover,
   PopoverDialog,
   type PopoverDialogProps,
