@@ -7,19 +7,16 @@ import type {
   ModalOverlayProps as RACModalOverlayProps,
 } from "react-aria-components";
 
-import { IconX } from "@tabler/icons-react";
-import { useContext } from "react";
 import {
   Dialog as RACDialog,
   DialogTrigger as RACDialogTrigger,
   Modal as RACModal,
   ModalOverlay as RACModalOverlay,
-  OverlayTriggerStateContext as RACOverlayTriggerStateContext,
 } from "react-aria-components";
 import { tv, twMerge } from "tailwind-variants";
 
+import { CloseButton, type CloseButtonProps } from "../../lib/close-button";
 import { mergeClassName } from "../../lib/merge-class-name";
-import { Button, type ButtonProps } from "../button/button";
 import { Heading, type HeadingProps } from "../heading/heading";
 
 /* -----------------------------------------------------------------------------
@@ -84,31 +81,15 @@ const dialogStyles = tv({
  * ---------------------------------------------------------------------------*/
 
 export interface DialogCloseButtonProps extends Omit<
-  ButtonProps,
-  "aria-label" | "name" | "type" | "variant"
+  CloseButtonProps,
+  "aria-label"
 > {}
 
 /**
  * {@linkcode DialogCloseButton} closes its {@linkcode Dialog}.
  */
 export function DialogCloseButton(props: DialogCloseButtonProps) {
-  const { close } = useContext(RACOverlayTriggerStateContext) ?? {};
-  return (
-    <Button
-      {...props}
-      aria-label="Close"
-      isIcon
-      name="close"
-      onPress={(e) => {
-        props.onPress?.(e);
-        close?.();
-      }}
-      type="button"
-      variant="tertiary"
-    >
-      <IconX aria-hidden />
-    </Button>
-  );
+  return <CloseButton {...props} aria-label="Close" />;
 }
 DialogCloseButton.displayName = "DialogCloseButton";
 
