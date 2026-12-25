@@ -65,7 +65,7 @@ import { RangeCalendar, RangeCalendarGrid, RangeCalendarHeader } from "@ui-kit.a
   visibleDuration={{ months: 2 }}
 >
   <RangeCalendarHeader />
-  <div className="flex gap-4 max-md:flex-col">
+  <div className="flex gap-8 max-md:flex-col">
     <RangeCalendarGrid />
     <RangeCalendarGrid offset={{ months: 1 }} />
   </div>

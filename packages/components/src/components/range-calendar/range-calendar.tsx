@@ -123,7 +123,7 @@ export function RangeCalendarGrid({ ref, ...props }: RangeCalendarGridProps) {
     <RACCalendarGrid
       {...props}
       className={twMerge(
-        "size-fit border-separate border-spacing-x-0 border-spacing-y-0.5",
+        "size-fit border-separate border-spacing-x-0 border-spacing-y-1",
         props.className,
       )}
       ref={ref}
@@ -136,7 +136,7 @@ export function RangeCalendarGrid({ ref, ...props }: RangeCalendarGridProps) {
       </caption>
       <RACCalendarGridHeader>
         {(day) => (
-          <RACCalendarHeaderCell className="text-lo-contrast size-8 text-center text-xs font-normal">
+          <RACCalendarHeaderCell className="text-lo-contrast size-9 text-center text-xs font-normal">
             {day}
           </RACCalendarHeaderCell>
         )}
@@ -150,22 +150,45 @@ export function RangeCalendarGrid({ ref, ...props }: RangeCalendarGridProps) {
 RangeCalendarGrid.displayName = "RangeCalendarGrid";
 
 function RangeCalendarCell(props: RACCalendarCellProps) {
-  return <RACCalendarCell {...props} className={cellStyles()} />;
+  return (
+    <RACCalendarCell {...props} className={cellStyles()}>
+      {({ formattedDate, isToday }) => (
+        <span className={dayStyles()}>
+          {formattedDate}
+          {isToday && (
+            <span className="absolute bottom-1 size-1 rounded-full bg-current" />
+          )}
+        </span>
+      )}
+    </RACCalendarCell>
+  );
 }
 RangeCalendarCell.displayName = "RangeCalendarCell";
 
+// A day's part of the band behind the range. It's round where the range, a week or the month starts and ends.
 const cellStyles = tv({
   base: [
-    "flex size-8 items-center justify-center",
-    "text-hi-contrast text-sm tabular-nums",
-    "focus-ring cursor-pointer",
-    "not-selected:rounded-sm",
-    "hover:bg-tint-lo-contrast selected:bg-tint-lo-contrast",
-    "selection-start:bg-primary selection-start:text-accent selection-start:rounded-s-sm",
-    "selection-end:bg-primary selection-end:text-accent selection-end:rounded-e-sm",
-    "decoration-2 underline-offset-4 data-today:underline",
-    "unavailable:line-through",
-    "disabled:text-placeholder disabled:cursor-not-allowed",
+    "group/day cursor-pointer outline-0",
+    "selected:bg-primary/20",
+    "selection-start:rounded-s-full selection-end:rounded-e-full",
+    "in-[td:first-child,td:has([data-outside-month])+td]:rounded-s-full",
+    "in-[td:last-child,td:has(+td_[data-outside-month])]:rounded-e-full",
+    "disabled:cursor-not-allowed",
     "outside-month:invisible",
+  ],
+});
+
+// The circle around a day's number.
+const dayStyles = tv({
+  base: [
+    "relative flex size-9 items-center justify-center rounded-full",
+    "text-hi-contrast text-sm tabular-nums",
+    "group-data-today/day:font-semibold",
+    "group-hover/day:bg-primary/20",
+    "group-selection-start/day:bg-primary group-selection-start/day:text-accent",
+    "group-selection-end/day:bg-primary group-selection-end/day:text-accent",
+    "group-unavailable/day:line-through",
+    "group-disabled/day:text-placeholder",
+    "outline-focus group-focus-visible/day:outline-2 group-focus-visible/day:outline-offset-2",
   ],
 });
