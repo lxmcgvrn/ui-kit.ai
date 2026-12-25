@@ -1,0 +1,106 @@
+import DateRangePickerDefault from "@ui-kit.ai/components/date-range-picker/examples/default";
+import DateRangePickerInlineCalendar from "@ui-kit.ai/components/date-range-picker/examples/inline-calendar";
+import DateRangePickerIsDisabled from "@ui-kit.ai/components/date-range-picker/examples/is-disabled";
+import DateRangePickerIsInvalid from "@ui-kit.ai/components/date-range-picker/examples/is-invalid";
+import DateRangePickerIsReadOnly from "@ui-kit.ai/components/date-range-picker/examples/is-read-only";
+import DateRangePickerWithConform from "@ui-kit.ai/components/date-range-picker/examples/with-conform";
+import DateRangePickerWithFormik from "@ui-kit.ai/components/date-range-picker/examples/with-formik";
+import DateRangePickerWithFormisch from "@ui-kit.ai/components/date-range-picker/examples/with-formisch";
+import DateRangePickerWithReactHookForm from "@ui-kit.ai/components/date-range-picker/examples/with-react-hook-form";
+import DateRangePickerWithTanStackForm from "@ui-kit.ai/components/date-range-picker/examples/with-tanstack-form";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("date-range-picker");
+
+<ComponentHeader name="date-range-picker" />
+
+<ComponentPreview name="date-range-picker/default">
+  <DateRangePickerDefault />
+</ComponentPreview>
+
+## Usage guidelines
+
+To set a date, create it with [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) in a Client Component. Its dates are class instances, which React can't pass to a Client Component from a Server Component.
+
+## Examples
+
+### Disabled
+
+<ComponentPreview name="date-range-picker/is-disabled">
+  <DateRangePickerIsDisabled />
+</ComponentPreview>
+
+### Inline calendar
+
+Leave out the `Popover` where there's room for the calendar, such as in a `Dialog`. The calendar takes the focus as soon as it appears, unless you set the calendar's `autoFocus` to `false`.
+
+<ComponentPreview name="date-range-picker/inline-calendar">
+  <DateRangePickerInlineCalendar />
+</ComponentPreview>
+
+### Invalid
+
+<ComponentPreview name="date-range-picker/is-invalid">
+  <DateRangePickerIsInvalid />
+</ComponentPreview>
+
+### Read only
+
+<ComponentPreview name="date-range-picker/is-read-only">
+  <DateRangePickerIsReadOnly />
+</ComponentPreview>
+
+### With React Hook Form
+
+Wrap each field in `Controller` to get its value and error. See [React Hook Form's docs](https://react-hook-form.com/get-started#IntegratingwithUIlibraries) for more.
+
+<ComponentPreview name="date-range-picker/with-react-hook-form">
+  <DateRangePickerWithReactHookForm />
+</ComponentPreview>
+
+### With TanStack Form
+
+Wrap each field in `form.Field` to get its value and errors. See [TanStack Form's docs](https://tanstack.com/form/latest/docs/framework/react/guides/ui-libraries) for more.
+
+<ComponentPreview name="date-range-picker/with-tanstack-form">
+  <DateRangePickerWithTanStackForm />
+</ComponentPreview>
+
+### With Conform
+
+Call the `useForm` hook to get the name and errors of each field. See [Conform's docs](https://conform.guide/integration/ui-libraries) for more.
+
+<ComponentPreview name="date-range-picker/with-conform">
+  <DateRangePickerWithConform />
+</ComponentPreview>
+
+### With Formisch
+
+Wrap each field in `Field` to get its value and validation errors. See [Formisch's docs](https://formisch.dev/react/guides/react-aria/) for more.
+
+<ComponentPreview name="date-range-picker/with-formisch">
+  <DateRangePickerWithFormisch />
+</ComponentPreview>
+
+### With Formik
+
+Call the `useFormik` hook to get the value and error of each field. See [Formik's docs](https://formik.org/docs/api/useFormik) for more.
+
+<ComponentPreview name="date-range-picker/with-formik">
+  <DateRangePickerWithFormik />
+</ComponentPreview>
+
+## Props
+
+### DateRangePicker
+
+<Props component="DateRangePicker" />
+
+### DateRangePickerButton
+
+<Props component="DateRangePickerButton" />
+
+### DateRangePickerSeparator
+
+<Props component="DateRangePickerSeparator" />

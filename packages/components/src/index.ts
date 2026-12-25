@@ -95,6 +95,14 @@ export {
   type DateInputProps,
 } from "./components/date-input/date-input";
 export {
+  DateRangePicker,
+  DateRangePickerButton,
+  type DateRangePickerButtonProps,
+  type DateRangePickerProps,
+  DateRangePickerSeparator,
+  type DateRangePickerSeparatorProps,
+} from "./components/date-range-picker/date-range-picker";
+export {
   Description,
   type DescriptionProps,
 } from "./components/description/description";

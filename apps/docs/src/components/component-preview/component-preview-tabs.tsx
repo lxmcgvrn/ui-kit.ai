@@ -76,7 +76,7 @@ export function ComponentPreviewTabs({
 
 const previewStyles = tv({
   base: [
-    "p-8 text-base",
+    "p-8 text-base max-sm:px-4",
     "flex items-center-safe justify-center",
     // dots
     "bg-[radial-gradient(var(--theme-default-bg-tint-hi-contrast)_1px,transparent_1px)]",
