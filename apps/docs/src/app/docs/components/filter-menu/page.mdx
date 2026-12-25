@@ -1,6 +1,6 @@
-import FilterMenuApplied from "@ui-kit.ai/components/filter-menu/examples/applied";
 import FilterMenuDateRange from "@ui-kit.ai/components/filter-menu/examples/date-range";
 import FilterMenuDefault from "@ui-kit.ai/components/filter-menu/examples/default";
+import FilterMenuSingleValue from "@ui-kit.ai/components/filter-menu/examples/single-value";
 
 import { getComponentMetadata } from "../../../../lib/pages";
 
@@ -14,12 +14,12 @@ export const generateMetadata = () => getComponentMetadata("filter-menu");
 
 ## Examples
 
-### Applied
+### Single value
 
 A user can pick several values of a filter, or only one of them with `selectionMode="single"`.
 
-<ComponentPreview name="filter-menu/applied">
-  <FilterMenuApplied />
+<ComponentPreview name="filter-menu/single-value">
+  <FilterMenuSingleValue />
 </ComponentPreview>
 
 ### Date range

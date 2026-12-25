@@ -13,7 +13,10 @@ import {
 import { useState } from "react";
 
 export default function FilterMenuDefault() {
-  const [filters, setFilters] = useState<FilterMenuGroupValue>({});
+  const [filters, setFilters] = useState<FilterMenuGroupValue>({
+    label: ["feature"],
+    status: ["open"],
+  });
 
   return (
     <div className="w-full max-w-sm" data-example-layout>
@@ -33,14 +36,14 @@ export default function FilterMenuDefault() {
           Status
         </FilterMenu>
         <FilterMenu
-          id="package"
+          id="label"
           items={[
-            { id: "components", textValue: "components" },
-            { id: "docs", textValue: "docs" },
-            { id: "theme", textValue: "theme" },
+            { id: "bug", textValue: "Bug" },
+            { id: "docs", textValue: "Docs" },
+            { id: "feature", textValue: "Feature" },
           ]}
         >
-          Package
+          Label
         </FilterMenu>
       </FilterMenuGroup>
     </div>

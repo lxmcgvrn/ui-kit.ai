@@ -7,24 +7,14 @@ import {
 } from "@ui-kit.ai/components";
 import { useState } from "react";
 
-export default function FilterMenuApplied() {
+export default function FilterMenuSingleValue() {
   const [filters, setFilters] = useState<FilterMenuGroupValue>({
-    package: ["components", "docs"],
+    updated: ["week"],
   });
 
   return (
     <div className="w-full max-w-sm" data-example-layout>
       <FilterMenuGroup onChange={setFilters} value={filters}>
-        <FilterMenu
-          id="package"
-          items={[
-            { id: "components", textValue: "components" },
-            { id: "docs", textValue: "docs" },
-            { id: "theme", textValue: "theme" },
-          ]}
-        >
-          Package
-        </FilterMenu>
         <FilterMenu
           id="updated"
           items={[

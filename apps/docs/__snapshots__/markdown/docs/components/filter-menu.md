@@ -10,7 +10,10 @@ import { FilterMenu, FilterMenuGroup, type FilterMenuGroupValue } from "@ui-kit.
 import { useState } from "react";
 
 export default function FilterMenuDefault() {
-  const [filters, setFilters] = useState<FilterMenuGroupValue>({});
+  const [filters, setFilters] = useState<FilterMenuGroupValue>({
+    label: ["feature"],
+    status: ["open"],
+  });
 
   return (
     <FilterMenuGroup onChange={setFilters} value={filters}>
@@ -29,14 +32,14 @@ export default function FilterMenuDefault() {
         Status
       </FilterMenu>
       <FilterMenu
-        id="package"
+        id="label"
         items={[
-          { id: "components", textValue: "components" },
-          { id: "docs", textValue: "docs" },
-          { id: "theme", textValue: "theme" },
+          { id: "bug", textValue: "Bug" },
+          { id: "docs", textValue: "Docs" },
+          { id: "feature", textValue: "Feature" },
         ]}
       >
-        Package
+        Label
       </FilterMenu>
     </FilterMenuGroup>
   );
@@ -45,7 +48,7 @@ export default function FilterMenuDefault() {
 
 ## Examples
 
-### Applied
+### Single value
 
 A user can pick several values of a filter, or only one of them with `selectionMode="single"`.
 
@@ -53,23 +56,13 @@ A user can pick several values of a filter, or only one of them with `selectionM
 import { FilterMenu, FilterMenuGroup, type FilterMenuGroupValue } from "@ui-kit.ai/components";
 import { useState } from "react";
 
-export default function FilterMenuApplied() {
+export default function FilterMenuSingleValue() {
   const [filters, setFilters] = useState<FilterMenuGroupValue>({
-    package: ["components", "docs"],
+    updated: ["week"],
   });
 
   return (
     <FilterMenuGroup onChange={setFilters} value={filters}>
-      <FilterMenu
-        id="package"
-        items={[
-          { id: "components", textValue: "components" },
-          { id: "docs", textValue: "docs" },
-          { id: "theme", textValue: "theme" },
-        ]}
-      >
-        Package
-      </FilterMenu>
       <FilterMenu
         id="updated"
         items={[
