@@ -93,3 +93,17 @@ export const collectionItemButtonStyles = tv({
 export const collectionItemTextStyles = tv({
   base: "text-hi-contrast truncate px-1.5 py-1",
 });
+
+/**
+ * The row at the end of a list that shows more rows are loading.
+ */
+export const collectionLoadMoreStyles = tv({
+  base: "text-lo-contrast svg-lh text-sm",
+});
+
+/**
+ * What the row that loads more shows, such as a `Loader` and some text, in its middle.
+ */
+export const collectionLoadMoreContentStyles = tv({
+  base: "flex items-center justify-center gap-1.5 py-1.5",
+});
