@@ -4,21 +4,21 @@ exports[`/ 1`] = `{"document":32959,"font":173580,"stylesheet":15428,"script":29
 
 exports[`/404 1`] = `{"document":6616,"stylesheet":14102,"script":238131,"font":48250}`;
 
-exports[`/docs/components/alert 1`] = `{"document":22121,"font":173580,"stylesheet":15057,"script":291536}`;
+exports[`/docs/components/alert 1`] = `{"document":23144,"font":173580,"stylesheet":15507,"script":294617}`;
 
-exports[`/docs/components/animated-icon 1`] = `{"document":18620,"font":173580,"stylesheet":15057,"script":291711}`;
+exports[`/docs/components/animated-icon 1`] = `{"document":19745,"font":173580,"stylesheet":15507,"script":294799}`;
 
-exports[`/docs/components/avatar 1`] = `{"document":20431,"font":173580,"stylesheet":15057,"image":31244,"script":291821}`;
+exports[`/docs/components/avatar 1`] = `{"document":21539,"font":173580,"image":31244,"stylesheet":15507,"script":294906}`;
 
-exports[`/docs/components/breadcrumbs 1`] = `{"document":32905,"font":173580,"stylesheet":15057,"script":292933}`;
+exports[`/docs/components/breadcrumbs 1`] = `{"document":34005,"font":173580,"stylesheet":15507,"script":296016}`;
 
-exports[`/docs/components/button 1`] = `{"document":49268,"font":173580,"stylesheet":15057,"script":291698}`;
+exports[`/docs/components/button 1`] = `{"document":50454,"font":173580,"stylesheet":15507,"script":294786}`;
 
 exports[`/docs/components/calendar 1`] = `{"document":46727,"font":173580,"stylesheet":15433,"script":322502}`;
 
 exports[`/docs/components/card 1`] = `{"document":27540,"font":173580,"stylesheet":15374,"script":294601}`;
 
-exports[`/docs/components/chat 1`] = `{"document":19018,"font":173580,"stylesheet":15057,"script":291536}`;
+exports[`/docs/components/chat 1`] = `{"document":20155,"font":173580,"stylesheet":15507,"script":294617}`;
 
 exports[`/docs/components/checkbox-field 1`] = `{"document":57707,"font":173580,"stylesheet":15433,"script":356023}`;
 
@@ -26,7 +26,7 @@ exports[`/docs/components/checkbox-group 1`] = `{"document":59841,"font":173580,
 
 exports[`/docs/components/code-block 1`] = `{"document":26841,"font":173580,"stylesheet":15433,"script":292794}`;
 
-exports[`/docs/components/code-inline 1`] = `{"document":19134,"font":173580,"stylesheet":15057,"script":291536}`;
+exports[`/docs/components/code-inline 1`] = `{"document":20228,"font":173580,"stylesheet":15507,"script":294617}`;
 
 exports[`/docs/components/color-area 1`] = `{"document":25356,"font":173580,"stylesheet":15267,"script":310853}`;
 
@@ -36,25 +36,25 @@ exports[`/docs/components/color-picker 1`] = `{"document":25329,"font":173580,"s
 
 exports[`/docs/components/color-slider 1`] = `{"document":26532,"font":173580,"stylesheet":15267,"script":321125}`;
 
-exports[`/docs/components/color-swatch 1`] = `{"document":23051,"font":173580,"stylesheet":15057,"script":306278}`;
+exports[`/docs/components/color-swatch 1`] = `{"document":24140,"font":173580,"stylesheet":15507,"script":309328}`;
 
-exports[`/docs/components/color-swatch-picker 1`] = `{"document":28236,"font":173580,"stylesheet":14954,"script":305751}`;
+exports[`/docs/components/color-swatch-picker 1`] = `{"document":29977,"font":173580,"stylesheet":15507,"script":310376}`;
 
 exports[`/docs/components/color-wheel 1`] = `{"document":24642,"font":173580,"stylesheet":15267,"script":307790}`;
 
 exports[`/docs/components/combo-box 1`] = `{"document":99849,"font":173580,"stylesheet":15433,"script":367044}`;
 
-exports[`/docs/components/copy-button 1`] = `{"document":31036,"font":173580,"stylesheet":15057,"script":291536}`;
+exports[`/docs/components/copy-button 1`] = `{"document":32134,"font":173580,"stylesheet":15507,"script":294617}`;
 
 exports[`/docs/components/date-field 1`] = `{"document":32135,"font":173580,"stylesheet":15060,"script":325507}`;
 
-exports[`/docs/components/date-input 1`] = `{"document":21677,"font":173580,"stylesheet":15057,"script":324850}`;
+exports[`/docs/components/date-input 1`] = `{"document":22771,"font":173580,"stylesheet":15507,"script":327906}`;
 
 exports[`/docs/components/date-picker 1`] = `{"document":84220,"font":173580,"stylesheet":15433,"script":409327}`;
 
 exports[`/docs/components/date-range-picker 1`] = `{"document":55684,"font":173580,"stylesheet":15267,"script":346417}`;
 
-exports[`/docs/components/description 1`] = `{"document":18101,"font":173580,"stylesheet":15057,"script":291638}`;
+exports[`/docs/components/description 1`] = `{"document":19167,"font":173580,"stylesheet":15507,"script":294718}`;
 
 exports[`/docs/components/dialog 1`] = `{"document":56273,"font":173580,"stylesheet":15374,"script":292907}`;
 
@@ -64,37 +64,37 @@ exports[`/docs/components/drop-indicator 1`] = `{"document":33461,"font":173580,
 
 exports[`/docs/components/drop-zone 1`] = `{"document":29258,"font":173580,"stylesheet":15143,"script":314528}`;
 
-exports[`/docs/components/empty-state 1`] = `{"document":19451,"font":173580,"stylesheet":15057,"script":291536}`;
+exports[`/docs/components/empty-state 1`] = `{"document":20537,"font":173580,"stylesheet":15507,"script":294617}`;
 
-exports[`/docs/components/field-button 1`] = `{"document":33330,"font":173580,"stylesheet":15057,"script":291536}`;
+exports[`/docs/components/field-button 1`] = `{"document":34475,"font":173580,"stylesheet":15507,"script":294617}`;
 
-exports[`/docs/components/field-error 1`] = `{"document":21350,"font":173580,"stylesheet":15057,"script":293309}`;
+exports[`/docs/components/field-error 1`] = `{"document":22445,"font":173580,"stylesheet":15507,"script":296350}`;
 
 exports[`/docs/components/field-group 1`] = `{"document":40499,"font":173580,"stylesheet":15060,"script":307830}`;
 
 exports[`/docs/components/file-trigger 1`] = `{"document":23604,"font":173580,"stylesheet":15433,"script":293217}`;
 
-exports[`/docs/components/filter-menu 1`] = `{"document":34740,"font":173580,"stylesheet":14898,"script":345321}`;
+exports[`/docs/components/filter-menu 1`] = `{"document":36614,"font":173580,"stylesheet":15507,"script":349901}`;
 
 exports[`/docs/components/form 1`] = `{"document":62642,"font":173580,"stylesheet":15433,"script":357882}`;
 
 exports[`/docs/components/grid-list 1`] = `{"document":60066,"font":173580,"stylesheet":15433,"script":293442}`;
 
-exports[`/docs/components/heading 1`] = `{"document":19982,"font":173580,"stylesheet":15057,"script":291536}`;
+exports[`/docs/components/heading 1`] = `{"document":21069,"font":173580,"stylesheet":15507,"script":294617}`;
 
-exports[`/docs/components/input 1`] = `{"document":22428,"font":173580,"stylesheet":15057,"script":291536}`;
+exports[`/docs/components/input 1`] = `{"document":23609,"font":173580,"stylesheet":15507,"script":294617}`;
 
-exports[`/docs/components/kbd 1`] = `{"document":18460,"font":173580,"stylesheet":15057,"script":291536}`;
+exports[`/docs/components/kbd 1`] = `{"document":19544,"font":173580,"stylesheet":15507,"script":294617}`;
 
-exports[`/docs/components/label 1`] = `{"document":18033,"font":173580,"stylesheet":15057,"script":291621}`;
+exports[`/docs/components/label 1`] = `{"document":19100,"font":173580,"stylesheet":15507,"script":294702}`;
 
 exports[`/docs/components/link 1`] = `{"document":30776,"font":173580,"stylesheet":15374,"script":292907}`;
 
 exports[`/docs/components/list-box 1`] = `{"document":38146,"font":173580,"stylesheet":15374,"script":292907}`;
 
-exports[`/docs/components/loader 1`] = `{"document":16780,"font":173580,"stylesheet":15057,"script":291536}`;
+exports[`/docs/components/loader 1`] = `{"document":17886,"font":173580,"stylesheet":15507,"script":294617}`;
 
-exports[`/docs/components/markdown 1`] = `{"document":18511,"font":173580,"stylesheet":15057,"script":291536}`;
+exports[`/docs/components/markdown 1`] = `{"document":19630,"font":173580,"stylesheet":15507,"script":294617}`;
 
 exports[`/docs/components/menu 1`] = `{"document":33088,"font":173580,"stylesheet":15057,"script":292045}`;
 
@@ -114,9 +114,9 @@ exports[`/docs/components/progress-list 1`] = `{"document":26946,"font":173580,"
 
 exports[`/docs/components/radio-group 1`] = `{"document":72466,"font":173580,"stylesheet":15433,"script":358529}`;
 
-exports[`/docs/components/range-calendar 1`] = `{"document":41384,"font":173580,"stylesheet":15057,"script":316839}`;
+exports[`/docs/components/range-calendar 1`] = `{"document":42555,"font":173580,"stylesheet":15507,"script":319922}`;
 
-exports[`/docs/components/search-field 1`] = `{"document":47230,"font":173580,"stylesheet":15057,"script":291781}`;
+exports[`/docs/components/search-field 1`] = `{"document":48454,"font":173580,"stylesheet":15507,"script":294849}`;
 
 exports[`/docs/components/select 1`] = `{"document":79455,"font":173580,"stylesheet":15433,"script":360269}`;
 
@@ -124,21 +124,21 @@ exports[`/docs/components/separator 1`] = `{"document":22877,"font":173580,"styl
 
 exports[`/docs/components/sheet 1`] = `{"document":37892,"font":173580,"stylesheet":15383,"script":297030}`;
 
-exports[`/docs/components/skeleton 1`] = `{"document":16938,"font":173580,"stylesheet":15057,"script":291536}`;
+exports[`/docs/components/skeleton 1`] = `{"document":17997,"font":173580,"stylesheet":15507,"script":294617}`;
 
 exports[`/docs/components/slider 1`] = `{"document":36299,"font":173580,"stylesheet":15267,"script":307558}`;
 
 exports[`/docs/components/switch-field 1`] = `{"document":33773,"font":173580,"stylesheet":15433,"script":293929}`;
 
-exports[`/docs/components/table 1`] = `{"document":84353,"font":173580,"stylesheet":15433,"script":298017}`;
+exports[`/docs/components/table 1`] = `{"document":91524,"font":173580,"stylesheet":15507,"script":299660}`;
 
-exports[`/docs/components/tabs 1`] = `{"document":42968,"font":173580,"stylesheet":15057,"script":291536}`;
+exports[`/docs/components/tabs 1`] = `{"document":44208,"font":173580,"stylesheet":15507,"script":294617}`;
 
-exports[`/docs/components/tag 1`] = `{"document":45276,"font":173580,"stylesheet":15057,"script":291977}`;
+exports[`/docs/components/tag 1`] = `{"document":46481,"font":173580,"stylesheet":15507,"script":295055}`;
 
 exports[`/docs/components/tag-group 1`] = `{"document":41816,"font":173580,"stylesheet":15374,"script":297359}`;
 
-exports[`/docs/components/text-area 1`] = `{"document":41165,"font":173580,"stylesheet":15057,"script":356347}`;
+exports[`/docs/components/text-area 1`] = `{"document":41972,"font":173580,"stylesheet":15507,"script":359435}`;
 
 exports[`/docs/components/text-field 1`] = `{"document":87608,"font":173580,"stylesheet":15374,"script":357867}`;
 
@@ -154,9 +154,9 @@ exports[`/docs/components/token-field 1`] = `{"document":43901,"font":173580,"st
 
 exports[`/docs/components/toolbar 1`] = `{"document":26534,"font":173580,"stylesheet":15374,"script":294797}`;
 
-exports[`/docs/components/tooltip 1`] = `{"document":41698,"font":173580,"stylesheet":15057,"script":291536}`;
+exports[`/docs/components/tooltip 1`] = `{"document":42874,"font":173580,"stylesheet":15507,"script":294617}`;
 
-exports[`/docs/components/top-nav 1`] = `{"document":18452,"font":173580,"stylesheet":15057,"script":291536}`;
+exports[`/docs/components/top-nav 1`] = `{"document":19562,"font":173580,"stylesheet":15507,"script":294617}`;
 
 exports[`/docs/components/tree 1`] = `{"document":63844,"font":173580,"stylesheet":15433,"script":293544}`;
 
@@ -164,9 +164,9 @@ exports[`/docs/components/virtualizer 1`] = `{"document":26534,"font":173580,"st
 
 exports[`/docs/components/wizard 1`] = `{"document":51847,"font":173580,"stylesheet":15267,"script":296615}`;
 
-exports[`/docs/getting-started/installation 1`] = `{"document":14720,"font":173580,"stylesheet":15057,"script":291536}`;
+exports[`/docs/getting-started/installation 1`] = `{"document":15901,"font":173580,"stylesheet":15507,"script":294617}`;
 
-exports[`/docs/getting-started/introduction 1`] = `{"document":13889,"font":173580,"stylesheet":15057,"script":291536}`;
+exports[`/docs/getting-started/introduction 1`] = `{"document":14931,"font":173580,"stylesheet":15507,"script":294617}`;
 
 exports[`/docs/getting-started/theme 1`] = `{"document":21456,"font":173580,"stylesheet":15267,"script":311346}`;
 

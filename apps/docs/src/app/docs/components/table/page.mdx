@@ -4,6 +4,8 @@ import TablePagination from "@ui-kit.ai/components/table/examples/pagination";
 import TableSorting from "@ui-kit.ai/components/table/examples/sorting";
 import TableWithCard from "@ui-kit.ai/components/table/examples/with-card";
 import TableLoadMore from "@ui-kit.ai/components/table/examples/load-more";
+import TableFooterExample from "@ui-kit.ai/components/table/examples/footer";
+import TableResizing from "@ui-kit.ai/components/table/examples/resizing";
 
 import { getComponentMetadata } from "../../../../lib/pages";
 
@@ -43,6 +45,20 @@ export const generateMetadata = () => getComponentMetadata("table");
   <TableWithCard />
 </ComponentPreview>
 
+### Resizing
+
+Put the table in a `ResizableTableContainer`, and set `allowsResizing` on any column to resize.
+
+<ComponentPreview name="table/resizing">
+  <TableResizing />
+</ComponentPreview>
+
+### Footer
+
+<ComponentPreview name="table/footer">
+  <TableFooterExample />
+</ComponentPreview>
+
 ### Loading more
 
 `onLoadMore` can run again before more rows arrive, so return early while they are still loading.
@@ -76,6 +92,10 @@ export const generateMetadata = () => getComponentMetadata("table");
 ### TableBody
 
 <Props component="TableBody" />
+
+### TableFooter
+
+<Props component="TableFooter" />
 
 ### TableHeader
 

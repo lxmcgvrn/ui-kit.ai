@@ -13,6 +13,7 @@ import {
   Row,
   Table,
   TableBody,
+  TableFooter,
   TableHeader,
   TableLoadMoreItem,
 } from "./table";
@@ -101,7 +102,7 @@ test("sorts by a column when its header is pressed", async () => {
       </TableBody>
     </Table>,
   );
-  const name = screen.getByRole("columnheader", { name: "Name" });
+  const name = screen.getByRole("columnheader", { name: /^Name/ });
   await expect.element(name).toHaveAttribute("aria-sort", "ascending");
   await expect
     .element(screen.getByRole("columnheader", { name: "Color" }))
@@ -113,6 +114,37 @@ test("sorts by a column when its header is pressed", async () => {
     column: "name",
     direction: "descending",
   });
+});
+
+test("resizes a column with `allowsResizing` by its edge", async () => {
+  const onResizeEnd = vi.fn();
+  const screen = await render(
+    <ResizableTableContainer onResizeEnd={onResizeEnd} style={{ width: 400 }}>
+      <Table aria-label="Fruit">
+        <TableHeader>
+          <Column allowsResizing id="name" isRowHeader>
+            Name
+          </Column>
+          <Column id="color">Color</Column>
+        </TableHeader>
+        <TableBody>
+          <Row>
+            <Cell>Apple</Cell>
+            <Cell>Red</Cell>
+          </Row>
+        </TableBody>
+      </Table>
+    </ResizableTableContainer>,
+  );
+  const column = screen.getByRole("columnheader", { name: /^Name/ });
+  await expect.element(column).toHaveStyle({ width: "200px" });
+  expect(screen.getByRole("slider").elements()).toHaveLength(1);
+
+  await userEvent.tab();
+  await userEvent.keyboard("{ArrowUp}{ArrowRight}{Enter}{ArrowRight}{Enter}");
+
+  await expect.element(column).toHaveStyle({ width: "210px" });
+  expect(onResizeEnd).toHaveBeenCalledOnce();
 });
 
 test("shows a placeholder in place of the content of a cell with `showSkeleton`", async () => {
@@ -283,6 +315,11 @@ test("allows overriding each part's styles with `className`", async () => {
             Loading more
           </TableLoadMoreItem>
         </TableBody>
+        <TableFooter className={className.footer} data-testid="footer">
+          <Row>
+            <Cell>Total</Cell>
+          </Row>
+        </TableFooter>
       </Table>
     </ResizableTableContainer>
   );
@@ -290,6 +327,7 @@ test("allows overriding each part's styles with `className`", async () => {
   const container = screen.getByTestId("container");
   const table = screen.getByRole("grid");
   const column = screen.getByRole("columnheader");
+  const footer = screen.getByTestId("footer");
   const row = screen.getByRole("row", { name: "Apple" });
   const cell = screen.getByRole("rowheader", { name: "Apple" });
   const loadMore = screen.getByRole("row", { name: "Loading more" });
@@ -300,12 +338,14 @@ test("allows overriding each part's styles with `className`", async () => {
   await expect.element(row).toHaveClass("w-full");
   await expect.element(cell).toHaveClass("px-4");
   await expect.element(loadMore).toHaveClass("text-sm");
+  await expect.element(footer).toHaveClass("font-medium");
 
   await screen.rerender(
     parts({
       cell: "px-2",
       column: "px-2",
       container: "w-64",
+      footer: "font-bold",
       loadMore: "text-xs",
       row: "w-fit",
       table: "w-fit",
@@ -324,6 +364,8 @@ test("allows overriding each part's styles with `className`", async () => {
   await expect.element(cell).not.toHaveClass("px-4");
   await expect.element(loadMore).toHaveClass("text-xs");
   await expect.element(loadMore).not.toHaveClass("text-sm");
+  await expect.element(footer).toHaveClass("font-bold");
+  await expect.element(footer).not.toHaveClass("font-medium");
 });
 
 test("gives refs to each of its parts", async () => {
@@ -332,6 +374,7 @@ test("gives refs to each of its parts", async () => {
   const header = createRef<HTMLTableSectionElement>();
   const column = createRef<HTMLTableCellElement>();
   const body = createRef<HTMLTableSectionElement>();
+  const footer = createRef<HTMLTableSectionElement>();
   const row = createRef<HTMLTableRowElement>();
   const cell = createRef<HTMLTableCellElement>();
   const loadMore = createRef<HTMLTableRowElement>();
@@ -352,6 +395,12 @@ test("gives refs to each of its parts", async () => {
             Loading more
           </TableLoadMoreItem>
         </TableBody>
+        <TableFooter ref={footer}>
+          <Row>
+            <Cell>Total</Cell>
+            <Cell />
+          </Row>
+        </TableFooter>
       </Table>
     </ResizableTableContainer>,
   );
@@ -372,4 +421,5 @@ test("gives refs to each of its parts", async () => {
   expect(loadMore.current).toBe(
     screen.getByRole("row", { name: "Loading more" }).element(),
   );
+  expect(footer.current).toBe(screen.getByRole("rowgroup").nth(2).element());
 });

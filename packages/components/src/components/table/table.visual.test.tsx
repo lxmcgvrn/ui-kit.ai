@@ -5,6 +5,7 @@ import { COLOR_SCHEMES, renderCard } from "../../test/screenshot";
 import { Loader } from "../loader/loader";
 import TableCompact from "./examples/compact";
 import TableDefault from "./examples/default";
+import TableResizing from "./examples/resizing";
 import {
   Cell,
   Column,
@@ -64,4 +65,11 @@ test.each(COLOR_SCHEMES)("loading more rows, in %s", async (scheme) => {
     scheme,
   );
   await card.toMatchScreenshot(`table/load-more/loading-row-${scheme}`);
+});
+
+test.each(COLOR_SCHEMES)("focus ring on a resizer, in %s", async (scheme) => {
+  const card = await renderCard(<TableResizing />, scheme);
+  await userEvent.tab();
+  await userEvent.keyboard("{ArrowUp}{ArrowRight}");
+  await card.toMatchScreenshot(`table/resizing/focus-resizer-${scheme}`);
 });

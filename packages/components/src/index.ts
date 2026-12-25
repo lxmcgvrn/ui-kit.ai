@@ -357,6 +357,7 @@ export {
   TableLoadMoreItem,
   type TableLoadMoreItemProps,
 } from "./components/table/table";
+export { TableFooter, type TableFooterProps } from "./components/table/table";
 export {
   Tab,
   TabList,
