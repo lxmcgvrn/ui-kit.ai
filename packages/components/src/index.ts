@@ -440,6 +440,10 @@ export {
   type TreeSectionProps,
 } from "./components/tree/tree";
 export {
+  Virtualizer,
+  type VirtualizerProps,
+} from "./components/virtualizer/virtualizer";
+export {
   Wizard,
   WizardPanel,
   type WizardPanelProps,
@@ -452,7 +456,13 @@ export {
   type WizardStepProps,
 } from "./components/wizard/wizard";
 export { useKbd } from "./hooks/use-kbd";
-export { ToastQueue, TokenFieldValue } from "./lib/react-aria";
+export {
+  GridLayout,
+  ListLayout,
+  TableLayout,
+  ToastQueue,
+  TokenFieldValue,
+} from "./lib/react-aria";
 export { type ActionNodes } from "./types/action-nodes";
 export { type Intent } from "./types/intent";
 export {

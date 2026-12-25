@@ -1,0 +1,39 @@
+import VirtualizerDefault from "@ui-kit.ai/components/virtualizer/examples/default";
+import VirtualizerGrid from "@ui-kit.ai/components/virtualizer/examples/grid";
+import VirtualizerTable from "@ui-kit.ai/components/virtualizer/examples/table";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("virtualizer");
+
+<ComponentHeader name="virtualizer" />
+
+<ComponentPreview name="virtualizer/default">
+  <VirtualizerDefault />
+</ComponentPreview>
+
+## Usage guidelines
+
+Give the list a height and let it scroll. The layout places its rows, so tell it how tall they are.
+
+## Examples
+
+### Grid
+
+<ComponentPreview name="virtualizer/grid">
+  <VirtualizerGrid />
+</ComponentPreview>
+
+### Table
+
+The header stays in view as the rows scroll, so give it a background to hide the ones under it.
+
+<ComponentPreview name="virtualizer/table">
+  <VirtualizerTable />
+</ComponentPreview>
+
+## Props
+
+### Virtualizer
+
+<Props component="Virtualizer" />
