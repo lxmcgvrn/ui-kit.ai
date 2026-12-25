@@ -108,6 +108,8 @@ exports[`/docs/components/popover 1`] = `{"document":36938,"font":173580,"styles
 
 exports[`/docs/components/progress-bar 1`] = `{"document":26298,"font":173580,"stylesheet":14102,"script":290200}`;
 
+exports[`/docs/components/progress-list 1`] = `{"document":26946,"font":173580,"stylesheet":15196,"script":293119}`;
+
 exports[`/docs/components/radio-group 1`] = `{"document":36795,"font":173580,"stylesheet":14264,"script":292266}`;
 
 exports[`/docs/components/range-calendar 1`] = `{"document":41384,"font":173580,"stylesheet":15057,"script":316839}`;
