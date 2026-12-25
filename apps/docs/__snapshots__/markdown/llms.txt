@@ -84,3 +84,4 @@
 - [Tooltip](https://ui-kit.ai/docs/components/tooltip.md): `Tooltip` shows a short description of an element while a user hovers over it or has it focused.
 - [TopNav](https://ui-kit.ai/docs/components/top-nav.md): `TopNav` is a bar of navigation at the top of the page, which stays in view while the page scrolls.
 - [Tree](https://ui-kit.ai/docs/components/tree.md): `Tree` is a list of rows that can nest inside one another, such as the files and folders of a project.
+- [Wizard](https://ui-kit.ai/docs/components/wizard.md): `Wizard` leads a user through a process one step at a time, and lets them go back to earlier ones.

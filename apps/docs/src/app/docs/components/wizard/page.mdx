@@ -1,0 +1,56 @@
+import WizardDefault from "@ui-kit.ai/components/wizard/examples/default";
+import WizardForms from "@ui-kit.ai/components/wizard/examples/forms";
+import WizardOrientationVertical from "@ui-kit.ai/components/wizard/examples/orientation-vertical";
+import WizardAllowsSelectingIncompleteSteps from "@ui-kit.ai/components/wizard/examples/allows-selecting-incomplete-steps";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("wizard");
+
+<ComponentHeader name="wizard" />
+
+<ComponentPreview name="wizard/default">
+  <WizardDefault />
+</ComponentPreview>
+
+## Examples
+
+### Forms
+
+<ComponentPreview name="wizard/forms">
+  <WizardForms />
+</ComponentPreview>
+
+### Vertical
+
+<ComponentPreview name="wizard/orientation-vertical">
+  <WizardOrientationVertical />
+</ComponentPreview>
+
+### Steps in any order
+
+<ComponentPreview name="wizard/allows-selecting-incomplete-steps">
+  <WizardAllowsSelectingIncompleteSteps />
+</ComponentPreview>
+
+## Props
+
+### Wizard
+
+<Props component="Wizard" />
+
+### WizardStepList
+
+<Props component="WizardStepList" />
+
+### WizardStep
+
+<Props component="WizardStep" />
+
+### WizardPanels
+
+<Props component="WizardPanels" />
+
+### WizardPanel
+
+<Props component="WizardPanel" />

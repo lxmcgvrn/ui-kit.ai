@@ -405,6 +405,18 @@ export {
   TreeSection,
   type TreeSectionProps,
 } from "./components/tree/tree";
+export {
+  Wizard,
+  WizardPanel,
+  type WizardPanelProps,
+  WizardPanels,
+  type WizardPanelsProps,
+  type WizardProps,
+  WizardStep,
+  WizardStepList,
+  type WizardStepListProps,
+  type WizardStepProps,
+} from "./components/wizard/wizard";
 export { useKbd } from "./hooks/use-kbd";
 export { type ActionNodes } from "./types/action-nodes";
 export { type Intent } from "./types/intent";
