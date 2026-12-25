@@ -40,7 +40,7 @@ exports[`/docs/components/date-field 1`] = `{"document":62553,"font":173580,"sty
 
 exports[`/docs/components/date-input 1`] = `{"document":19810,"font":173580,"stylesheet":14699,"script":322753}`;
 
-exports[`/docs/components/date-range-picker 1`] = `{"document":94272,"font":173580,"stylesheet":14699,"script":404422}`;
+exports[`/docs/components/date-range-picker 1`] = `{"document":109018,"font":173580,"stylesheet":15063,"script":405343}`;
 
 exports[`/docs/components/description 1`] = `{"document":16468,"font":173580,"stylesheet":14699,"script":289981}`;
 
