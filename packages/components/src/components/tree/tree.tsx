@@ -17,6 +17,7 @@ import {
 } from "react-aria-components";
 import { twMerge } from "tailwind-variants";
 
+import { DragHandle } from "../../lib/drag-handle";
 import { mergeClassName } from "../../lib/merge-class-name";
 import { SelectionCheckbox } from "../../lib/selection-checkbox";
 import { TreeChevron } from "../../lib/tree-chevron";
@@ -152,8 +153,14 @@ export interface TreeItemContentProps {
 export function TreeItemContent({ children }: TreeItemContentProps) {
   return (
     <RACTreeItemContent>
-      {({ hasChildItems, selectionBehavior, selectionMode }) => (
+      {({
+        allowsDragging,
+        hasChildItems,
+        selectionBehavior,
+        selectionMode,
+      }) => (
         <>
+          {allowsDragging === true ? <DragHandle /> : null}
           {hasChildItems ? <TreeChevron /> : <span className="w-[1em]" />}
           <SelectionCheckbox
             selectionBehavior={selectionBehavior}
