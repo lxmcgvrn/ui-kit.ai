@@ -75,7 +75,7 @@ import { Description, FieldGroup, Input, Label, TextField, TextFieldClearButton,
 
 ### With React Hook Form
 
-See [React Hook Form's docs](https://react-hook-form.com/get-started#IntegratingwithUIlibraries) for more.
+Wrap each field in `Controller` to get its value and error. See [React Hook Form's docs](https://react-hook-form.com/get-started#IntegratingwithUIlibraries) for more.
 
 ```tsx
 import { Button, FieldError, Form, Input, Label, TextField } from "@ui-kit.ai/components";
@@ -127,7 +127,7 @@ export default function TextFieldWithReactHookForm({
 
 ### With TanStack Form
 
-See [TanStack Form's docs](https://tanstack.com/form/latest/docs/framework/react/guides/ui-libraries) for more.
+Wrap each field in `form.Field` to get its value and errors. See [TanStack Form's docs](https://tanstack.com/form/latest/docs/framework/react/guides/ui-libraries) for more.
 
 ```tsx
 import { revalidateLogic, useForm } from "@tanstack/react-form";
@@ -189,7 +189,7 @@ export default function TextFieldWithTanStackForm({
 
 ### With Conform
 
-See [Conform's docs](https://conform.guide/integration/ui-libraries) for more.
+Call the `useForm` hook to get the name and errors of each field. See [Conform's docs](https://conform.guide/integration/ui-libraries) for more.
 
 ```tsx
 import { useForm } from "@conform-to/react/future";
@@ -235,7 +235,7 @@ export default function TextFieldWithConform({
 
 ### With Formisch
 
-See [Formisch's docs](https://formisch.dev/react/guides/react-aria/) for more.
+Wrap each field in `Field` to get its value and validation errors. See [Formisch's docs](https://formisch.dev/react/guides/react-aria/) for more.
 
 ```tsx
 import { Field, handleSubmit, useForm } from "@formisch/react";
@@ -287,7 +287,7 @@ export default function TextFieldWithFormisch({
 
 ### With Formik
 
-See [Formik's docs](https://formik.org/docs/api/useFormik) for more.
+Call the `useFormik` hook to get the value and error of each field. See [Formik's docs](https://formik.org/docs/api/useFormik) for more.
 
 ```tsx
 import { Button, FieldError, Form, Input, Label, TextField } from "@ui-kit.ai/components";
