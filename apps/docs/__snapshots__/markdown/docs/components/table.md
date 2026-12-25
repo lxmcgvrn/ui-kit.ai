@@ -267,7 +267,7 @@ import { Card, Cell, Column, Row, Table, TableBody, TableHeader } from "@ui-kit.
 | `style` | `StyleOrFunction<TableRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 | `treeColumn` | `Key` | The id of the column that displays hierarchical data. |
 
-Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
 
 ### Cell
 
@@ -286,7 +286,7 @@ Also takes the standard props of the element it renders, such as `lang` and any 
 | `style` | `StyleOrFunction<CellRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 | `textValue` | `string` | A string representation of the cell's contents, used for features like typeahead. |
 
-Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
 
 ### Column
 
@@ -309,7 +309,7 @@ Also takes the standard props of the element it renders, such as `lang` and any 
 | `textValue` | `string` | A string representation of the column's contents, used for accessibility announcements. |
 | `width` | `ColumnSize \| null` | The width of the column. This prop only applies when the `<Table>` is wrapped in a `<ResizableTableContainer>`. |
 
-Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
 
 ### ResizableTableContainer
 
@@ -325,7 +325,7 @@ Also takes the standard props of the element it renders, such as `lang` and any 
 | `render` | `DOMRenderFunction<"div", undefined>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `style` | `React.CSSProperties` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. |
 
-Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
 
 ### Row
 
@@ -366,7 +366,7 @@ Also takes the standard props of the element it renders, such as `lang` and any 
 | `textValue` | `string` | A string representation of the row's contents, used for features like typeahead. |
 | `value` | `TColumn` | The object value that this row represents. When using dynamic collections, this is set automatically. |
 
-Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
 
 ### TableBody
 
@@ -381,7 +381,7 @@ Also takes the standard props of the element it renders, such as `lang` and any 
 | `renderEmptyState` | `(props: TableBodyRenderProps) => React.ReactNode` | Provides content to display when there are no rows in the table. |
 | `style` | `StyleOrFunction<TableBodyRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 
-Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
 
 ### TableHeader
 
@@ -398,4 +398,4 @@ Also takes the standard props of the element it renders, such as `lang` and any 
 | `render` | `DOMRenderFunction<"div" \| "thead", TableHeaderRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `style` | `StyleOrFunction<TableHeaderRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 
-Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.

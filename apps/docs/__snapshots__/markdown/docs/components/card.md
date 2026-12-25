@@ -94,7 +94,7 @@ import { Button, Card, CardBody, CardFooter, CardHeader, CardTitle, Form, Input,
 
 ### Card
 
-Takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Takes any prop common to [all elements](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes), such as `className`, `role`, `tabIndex` or `onClick`.
 
 ### CardHeader
 
@@ -102,7 +102,7 @@ Takes the standard props of the element it renders, such as `lang` and any `data
 | --- | --- | --- |
 | `variant` | `"bordered" \| "default"` | The header's style. `bordered` is more compact, with a line below it. Default: `"default"` |
 
-Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Also takes any other prop common to [all elements](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes), such as `role`, `tabIndex` or `onClick`.
 
 ### CardTitle
 
@@ -112,12 +112,12 @@ Also takes the standard props of the element it renders, such as `lang` and any 
 | `ref` | `React.ForwardedRef<HTMLHeadingElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 | `render` | `DOMRenderFunction<"h1", undefined>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 
-Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Also takes any other prop of [any heading element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements), such as `role`, `tabIndex` or `onClick`.
 
 ### CardBody
 
-Takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Takes any prop of [the `<div>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div), such as `className`, `role`, `tabIndex` or `onClick`.
 
 ### CardFooter
 
-Takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Takes any prop common to [all elements](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes), such as `className`, `role`, `tabIndex` or `onClick`.

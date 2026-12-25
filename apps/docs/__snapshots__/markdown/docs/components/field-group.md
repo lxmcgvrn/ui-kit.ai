@@ -200,7 +200,7 @@ import { FieldGroup, Input, Loader, SearchField } from "@ui-kit.ai/components";
 | `slot` | `string \| null` | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `style` | `StyleOrFunction<GroupRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 
-Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Also takes any other prop of [the `<div>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div), such as `role`, `tabIndex` or `onClick`.
 
 ### FieldGroupSegment
 
@@ -223,4 +223,4 @@ Also takes the standard props of the element it renders, such as `lang` and any 
 | `slot` | `string \| null` | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `style` | `StyleOrFunction<GroupRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 
-Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Also takes any other prop of [the `<div>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div), such as `role`, `tabIndex` or `onClick`.

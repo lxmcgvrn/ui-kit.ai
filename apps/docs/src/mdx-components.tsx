@@ -14,6 +14,7 @@ import {
 import { Article } from "./components/article";
 import { ComponentHeader } from "./components/component-header";
 import { ComponentPreview } from "./components/component-preview/component-preview";
+import { ElementProps } from "./components/element-props";
 import { Do, Dont, Guidelines } from "./components/guidelines";
 import { Paragraph } from "./components/paragraph";
 import { PropsTable } from "./components/props-table/props-table";
@@ -104,20 +105,16 @@ function CodeFence({
 
 /** A component's props table, or what it takes instead. */
 function Props({ component }: { component: string }) {
-  const { hasElementProps, props } = getComponent(component);
-
-  const elementProps = (
-    <>
-      the standard props of the element it renders, such as{" "}
-      <CodeInline>lang</CodeInline> and any <CodeInline>data-</CodeInline>{" "}
-      attribute.
-    </>
-  );
+  const { elementProps, props } = getComponent(component);
 
   if (props.length === 0) {
     return (
       <p className="mb-8">
-        Takes {hasElementProps ? elementProps : "no props."}
+        {elementProps == null ? (
+          "Takes no props."
+        ) : (
+          <ElementProps element={elementProps} hasTable={false} />
+        )}
       </p>
     );
   }
@@ -125,7 +122,11 @@ function Props({ component }: { component: string }) {
   return (
     <div className="mb-8">
       <PropsTable props={props} />
-      {hasElementProps && <p className="mt-4">Also takes {elementProps}</p>}
+      {elementProps != null && (
+        <p className="mt-4">
+          <ElementProps element={elementProps} hasTable />
+        </p>
+      )}
     </div>
   );
 }

@@ -83,7 +83,7 @@ import { Button, Tooltip, TooltipTrigger } from "@ui-kit.ai/components";
 | `triggerRef` | `RefObject<Element \| null>` | The ref for the element which the tooltip positions itself with respect to. When used within a TooltipTrigger this is set automatically. It is only required when used standalone. |
 | `UNSTABLE_portalContainer` | `Element` | The container element in which the overlay portal will be placed. This may have unknown behavior depending on where it is portalled to. Default: `document.body` |
 
-Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
 
 ### TooltipInfoButton
 
@@ -137,7 +137,7 @@ Also takes the standard props of the element it renders, such as `lang` and any 
 | `type` | `"button" \| "reset" \| "submit"` | The behavior of the button when used in an HTML form. Default: `"button"` |
 | `value` | `string` | The value associated with the button's name when it's submitted with the form data. |
 
-Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
 
 ### TooltipTrigger
 

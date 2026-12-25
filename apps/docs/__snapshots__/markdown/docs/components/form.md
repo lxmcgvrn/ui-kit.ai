@@ -467,4 +467,4 @@ function validate(values: { email: string; username: string }) {
 | `validationBehavior` | `"aria" \| "native"` | Whether to use native HTML form validation to prevent form submission when a field value is missing or invalid, or mark fields as required or invalid via ARIA. Default: `"native"` |
 | `validationErrors` | `ValidationErrors` | Validation errors for the form, typically returned by a server. This should be set to an object mapping from input names to errors. |
 
-Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.

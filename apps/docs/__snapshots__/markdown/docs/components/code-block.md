@@ -137,4 +137,4 @@ import { CodeBlock } from "@ui-kit.ai/components";
 | `language` | `string` | The language to highlight, such as `tsx`. The code is plain without one. |
 | `showLineNumbers` | `boolean` | Whether to number each line. Copied code leaves the numbers out. Default: `false` |
 
-Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Also takes any other prop of [the `<pre>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/pre), such as `role`, `tabIndex` or `onClick`.

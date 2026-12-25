@@ -113,4 +113,4 @@ import { FieldButton } from "@ui-kit.ai/components";
 | `type` | `"button" \| "reset" \| "submit"` | The behavior of the button when used in an HTML form. Default: `"button"` |
 | `value` | `string` | The value associated with the button's name when it's submitted with the form data. |
 
-Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.

@@ -80,7 +80,7 @@ import { TagLink } from "@ui-kit.ai/components";
 | `slotRight` | `React.JSX.Element` | A decorative element, such as an icon, after the content, with less padding on that side. |
 | `variant` | `TagVariant` | The tag's visual style. |
 
-Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Also takes any other prop of [the `<div>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div), such as `role`, `tabIndex` or `onClick`.
 
 ### TagButton
 
@@ -137,7 +137,7 @@ Also takes the standard props of the element it renders, such as `lang` and any 
 | `value` | `string` | The value associated with the button's name when it's submitted with the form data. |
 | `variant` | `TagVariant` | The tag's visual style. |
 
-Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
 
 ### TagLink
 
@@ -185,4 +185,4 @@ Also takes the standard props of the element it renders, such as `lang` and any 
 | `target` | `React.HTMLAttributeAnchorTarget` | The target window for the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#target). |
 | `variant` | `TagVariant` | The tag's visual style. |
 
-Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.

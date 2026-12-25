@@ -24,4 +24,4 @@ import { Card, CardBody, CardHeader, Skeleton } from "@ui-kit.ai/components";
 
 ### Skeleton
 
-Takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Takes any prop of [the `<div>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div), such as `className`, `role`, `tabIndex` or `onClick`.

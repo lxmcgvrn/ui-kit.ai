@@ -32,4 +32,4 @@ import { Loader } from "@ui-kit.ai/components";
 
 ### Loader
 
-Takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Takes any prop of [the `<svg>` element](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/svg), such as `className`, `role`, `tabIndex` or `onClick`.
