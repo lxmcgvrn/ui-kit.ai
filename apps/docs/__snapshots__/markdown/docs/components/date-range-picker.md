@@ -200,7 +200,7 @@ import { DateInput, DateRangePicker, DateRangePickerButton, DateRangePickerSepar
 | `validationBehavior` | `"aria" \| "native"` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. Default: `"native"` |
 | `value` | `RangeValue<T> \| null` | The current value (controlled). |
 
-Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
 
 ### DateRangePickerButton
 
@@ -254,7 +254,7 @@ Also takes the standard props of the element it renders, such as `lang` and any 
 | `type` | `"button" \| "reset" \| "submit"` | The behavior of the button when used in an HTML form. Default: `"button"` |
 | `value` | `string` | The value associated with the button's name when it's submitted with the form data. |
 
-Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
 
 ### DateRangePickerSeparator
 
@@ -262,4 +262,4 @@ Also takes the standard props of the element it renders, such as `lang` and any 
 | --- | --- | --- |
 | `ref` | `React.ForwardedRef<HTMLSpanElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 
-Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Also takes any other prop of [the `<span>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span), such as `role`, `tabIndex` or `onClick`.

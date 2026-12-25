@@ -111,11 +111,11 @@ import { RangeCalendar, RangeCalendarGrid, RangeCalendarHeader } from "@ui-kit.a
 | `visibleDuration` | `DateDuration` | The amount of days that will be displayed at once. This affects how pagination works. Default: `{ months: 1 }` |
 | `weeksInMonth` | `number` | The number of weeks in a month. This overrides the default set by the locale. |
 
-Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
 
 ### RangeCalendarHeader
 
-Takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Takes any prop common to [all elements](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes), such as `className`, `role`, `tabIndex` or `onClick`.
 
 ### RangeCalendarGrid
 
@@ -128,4 +128,4 @@ Takes the standard props of the element it renders, such as `lang` and any `data
 | `style` | `React.CSSProperties` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. |
 | `weekdayStyle` | `"long" \| "narrow" \| "short"` | The style of weekday names to display in the calendar grid header, e.g. single letter, abbreviation, or full day name. Default: `"narrow"` |
 
-Also takes the standard props of the element it renders, such as `lang` and any `data-` attribute.
+Also takes `dir`, `hidden`, `inert`, `lang`, `translate`, `data-*` and events such as `onScroll`.
