@@ -38,8 +38,6 @@ import { Disclosure, DisclosureButton, DisclosurePanel } from "@ui-kit.ai/compon
 | `slot` | `string \| null` | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `style` | `StyleOrFunction<DisclosureRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 
-Also takes the standard props of its element.
-
 ### DisclosurePanel
 
 | Prop | Type | Description |
@@ -57,8 +55,6 @@ Also takes the standard props of its element.
 | `render` | `DOMRenderFunction<"div", DisclosurePanelRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `role` | `"group" \| "region"` | The accessibility role for the disclosure's panel. Default: `"group"` |
 | `style` | `StyleOrFunction<DisclosurePanelRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
-
-Also takes the standard props of its element.
 
 ### DisclosureButton
 
@@ -114,5 +110,3 @@ Also takes the standard props of its element.
 | `type` | `"button" \| "reset" \| "submit"` | The behavior of the button when used in an HTML form. Default: `"button"` |
 | `value` | `string` | The value associated with the button's name when it's submitted with the form data. |
 | `variant` | `"primary" \| "secondary" \| "tertiary"` | How prominent the button is: `primary` for a page's main action, `secondary` for others, such as Cancel, and `tertiary` for the least important, such as Learn more. Default: `"tertiary"` |
-
-Also takes the standard props of its element.

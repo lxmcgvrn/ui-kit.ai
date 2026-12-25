@@ -1,12 +1,20 @@
 "use client";
 
-import type { ForwardedRef } from "react";
+import type { ForwardedRef, ReactNode } from "react";
 import type { LabelProps as RACLabelProps } from "react-aria-components";
 
 import { Label as RACLabel } from "react-aria-components";
 import { twMerge } from "tailwind-variants";
 
 export interface LabelProps extends RACLabelProps {
+  /**
+   * The label's text.
+   */
+  children?: ReactNode;
+  /**
+   * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
+   */
+  className?: string;
   /**
    * The HTML element to render.
    */

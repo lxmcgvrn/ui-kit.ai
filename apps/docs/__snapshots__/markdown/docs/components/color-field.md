@@ -125,5 +125,3 @@ export default function ColorFieldThemePicker() {
 | `validate` | `(value: Color \| null) => true \| ValidationError \| null \| undefined` | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead. |
 | `validationBehavior` | `"aria" \| "native"` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA. Default: `"native"` |
 | `value` | `string \| Color \| null` | The current value (controlled). |
-
-Also takes the standard props of its element.

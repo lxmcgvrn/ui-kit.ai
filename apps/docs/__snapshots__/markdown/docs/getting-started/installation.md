@@ -1,10 +1,10 @@
 # Installation
 
-Getting up and running is quick and easy.
+Getting started takes two steps: install the package, then import its styles in your CSS file.
 
 ## Install the package
 
-Install the package from your command line:
+Install the package from your command line, with npm or the package manager you use:
 
 ```shell
 npm i @ui-kit.ai/components
@@ -12,9 +12,9 @@ npm i @ui-kit.ai/components
 
 ## Configure Tailwind CSS
 
-This library depends on Tailwind V4.3.0 or later. If you don't have Tailwind CSS installed, you can set it up by following the [Tailwind CSS installation guide](https://tailwindcss.com/docs/installation).
+The library needs Tailwind CSS 4.3.0 or later. If you don't have it installed yet, follow the [Tailwind CSS installation guide](https://tailwindcss.com/docs/installation) first, then come back to this page to add the library's own styles.
 
-Once you have Tailwind installed, you will need to add the following to your CSS file that imports tailwind:
+Then add these lines to the CSS file that imports Tailwind. The first may already be there:
 
 ```css
 @import "tailwindcss";

@@ -1,12 +1,12 @@
 # Theme
 
-@ui-kit.ai uses a **design token** based theming system to provide a consistent look and feel across components. The theme is customizable, allowing you to adjust colors, typography, and other design elements to match your brand or personal preferences.
+The theme is a set of **design tokens**, which give every component the same look and feel. You can change its colors, typography and other design elements to match your own brand.
 
-The theme is implemented in Tailwind using custom CSS variables. This enables powerful extra functionality, like the **intent API**.
+The tokens are CSS variables in Tailwind's theme, which is what makes the **intent API** possible.
 
 ## Intent API
 
-The intent API allows using color to communicate semantic meaning in the UI. All colors may be overridden using the intent API, though it is recommended to use this feature sparingly to preserve meaning.
+The intent API uses color to communicate meaning in the UI. An intent can change any of the colors below, but use it sparingly, so that a color such as red keeps its meaning for users.
 
 ## Background color
 
@@ -27,12 +27,12 @@ There are six background colors, in three groups, and each of them changes with 
 
 ## Text
 
-The available text colors are also quite limited:
+There are four text colors, each for a different kind of text, and they change with the intent.
 
--   **Accent**: Engineered to have a suitable contrast ratio against the accent background color.
--   **Light**: Suitable for placeholders in form fields.
--   **Mid**: Used for secondary text, such as descriptions and labels.
--   **Dark**: Used for primary text, such as headings and body text.
+-   **High**: `text-hi-contrast` is for primary text, such as headings, and what a user types.
+-   **Low**: `text-lo-contrast` is for secondary text, such as descriptions, labels and body text.
+-   **Placeholder**: `text-placeholder` is for a field's placeholder, and for text that's disabled.
+-   **Accent**: `text-accent` is for text on `bg-primary`, such as the label of a primary button.
 
 | Utility class | CSS variable |
 | --- | --- |
@@ -45,9 +45,9 @@ The available text colors are also quite limited:
 
 There are three border colors, from low to high contrast, and each changes with the intent.
 
--   **Low**: `border-lo-contrast` is for cards, dialogs, menus and tables.
--   **Medium**: `border-md-contrast` is for fields, buttons and tags.
--   **High**: `border-hi-contrast` is for fields that are hovered or focused.
+-   **Low**: `border-lo-contrast` is for the edges of cards, dialogs and menus, and for tables.
+-   **Medium**: `border-md-contrast` is for fields, buttons and tags, which need to stand out more.
+-   **High**: `border-hi-contrast` is for a field while a user hovers over it, or while it has the focus.
 
 | Utility class | CSS variable |
 | --- | --- |
@@ -59,10 +59,10 @@ There are three border colors, from low to high contrast, and each changes with 
 
 Anything that can take keyboard focus shows a ring around it, in the `outline-focus` color.
 
--   **Intent**: The ring takes the color of its intent, so a field with an error has a red one.
--   **Contrast**: The theme darkens or lightens the color until it has a contrast of at least 3:1 with the page and raised surfaces, as WCAG asks of a focus indicator.
+-   **Intent**: The ring takes the color of its intent, so a field that has an error gets a red ring.
+-   **Contrast**: The color has a contrast of at least 3:1 with the page and its cards, as WCAG asks.
 
-To give your own elements the same ring, add the `focus-ring` class, or `focus-ring-inset` to draw it inside them, as table cells do. It shows only during keyboard focus.
+To give your own elements the same ring, add the `focus-ring` class, or `focus-ring-inset` to draw it inside them, as table cells do. It shows only during keyboard focus, not after a click.
 
 | Utility class | CSS variable |
 | --- | --- |

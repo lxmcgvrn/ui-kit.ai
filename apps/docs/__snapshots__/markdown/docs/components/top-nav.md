@@ -26,6 +26,6 @@ import { Link, LinkButton, TopNav } from "@ui-kit.ai/components";
 
 | Prop | Type | Description |
 | --- | --- | --- |
+| `children` | `React.ReactNode` | The bar's content, such as a logo and links. |
+| `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
 | `sticky` | `boolean` | Whether the nav stays at the top of the page as it scrolls. Default: `true` |
-
-Also takes the standard props of its element.

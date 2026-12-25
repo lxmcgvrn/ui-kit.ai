@@ -83,8 +83,6 @@ import { Button, Tooltip, TooltipTrigger } from "@ui-kit.ai/components";
 | `triggerRef` | `RefObject<Element \| null>` | The ref for the element which the tooltip positions itself with respect to. When used within a TooltipTrigger this is set automatically. It is only required when used standalone. |
 | `UNSTABLE_portalContainer` | `Element` | The container element in which the overlay portal will be placed. This may have unknown behavior depending on where it is portalled to. Default: `document.body` |
 
-Also takes the standard props of its element.
-
 ### TooltipInfoButton
 
 | Prop | Type | Description |
@@ -136,8 +134,6 @@ Also takes the standard props of its element.
 | `style` | `StyleOrFunction<ButtonRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 | `type` | `"button" \| "reset" \| "submit"` | The behavior of the button when used in an HTML form. Default: `"button"` |
 | `value` | `string` | The value associated with the button's name when it's submitted with the form data. |
-
-Also takes the standard props of its element.
 
 ### TooltipTrigger
 

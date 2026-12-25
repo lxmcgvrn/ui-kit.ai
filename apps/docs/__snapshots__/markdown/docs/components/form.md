@@ -30,17 +30,17 @@ import { Button, FieldError, Form, Input, Label, TextField } from "@ui-kit.ai/co
 
 ## Usage guidelines
 
-A `Form` checks its fields with React Aria's validation, such as `isRequired` and `validate`, and each field shows its error in a `FieldError`. With a form library, the library checks the fields instead, and each field shows the library's error with `isInvalid` and a `FieldError`.
+A `Form` checks its fields with React Aria's validation, such as `isRequired` and `validate`, and each field shows its error in a `FieldError`. With a form library, the library checks the fields instead, and each field then shows the library's error with `isInvalid` and a `FieldError`.
 
 For reference, the examples below and on each field's page use a few form libraries, provided as is. See each library's docs to learn more. If you need another one documented, [open an issue](https://github.com/lxmcgvrn/ui-kit.ai/issues/new/choose).
 
 ### Dos and don'ts
 
--   **Do:** Give each field a `name`, so its value is submitted and server errors can find it.
+-   **Do:** Give each field a `name`, so that its value is submitted and server errors can find it.
 -   **Do:** Set `validationBehavior='aria'` on a `Form` whose fields a form library checks.
--   **Do:** Mark a required field `isRequired`, so assistive technology announces it.
--   **Don't:** Check one field with both React Aria's validation and a form library's.
--   **Don't:** Give a form library's `ref` to the field: it's a `div`, which can't take focus.
+-   **Do:** Mark every required field `isRequired`, so that assistive technology announces it.
+-   **Don't:** Check the same field with both React Aria's own validation and a form library's.
+-   **Don't:** Give a form library's `ref` to the field itself: it's a `div`, which can't take the focus.
 -   **Don't:** Add a form library to a form that React Aria's validation covers. Reach for one when its fields depend on each other, or if you want every form in your app to work the same way.
 
 ## Examples
@@ -64,7 +64,7 @@ import { FieldError, Form, Input, Label, TextField } from "@ui-kit.ai/components
 
 ### With React Hook Form
 
-See [React Hook Form's docs](https://react-hook-form.com/get-started#IntegratingwithUIlibraries) for more.
+Wrap each field in `Controller` to get its value and error. See [React Hook Form's docs](https://react-hook-form.com/get-started#IntegratingwithUIlibraries) for more.
 
 ```tsx
 import { Button, FieldError, Form, Input, Label, TextField } from "@ui-kit.ai/components";
@@ -141,7 +141,7 @@ export default function FormWithReactHookForm({
 
 ### With TanStack Form
 
-See [TanStack Form's docs](https://tanstack.com/form/latest/docs/framework/react/guides/ui-libraries) for more.
+Wrap each field in `form.Field` to get its value and errors. See [TanStack Form's docs](https://tanstack.com/form/latest/docs/framework/react/guides/ui-libraries) for more.
 
 ```tsx
 import { revalidateLogic, useForm } from "@tanstack/react-form";
@@ -233,7 +233,7 @@ export default function FormWithTanStackForm({
 
 ### With Conform
 
-See [Conform's docs](https://conform.guide/integration/ui-libraries) for more.
+Call the `useForm` hook to get the name and errors of each field. See [Conform's docs](https://conform.guide/integration/ui-libraries) for more.
 
 ```tsx
 import { useForm } from "@conform-to/react/future";
@@ -292,7 +292,7 @@ export default function FormWithConform({
 
 ### With Formisch
 
-See [Formisch's docs](https://formisch.dev/react/guides/react-aria/) for more.
+Wrap each field in `Field` to get its value and validation errors. See [Formisch's docs](https://formisch.dev/react/guides/react-aria/) for more.
 
 ```tsx
 import { Field, handleSubmit, useForm } from "@formisch/react";
@@ -363,7 +363,7 @@ export default function FormWithFormisch({
 
 ### With Formik
 
-See [Formik's docs](https://formik.org/docs/api/useFormik) for more.
+Call the `useFormik` hook to get the value and error of each field. See [Formik's docs](https://formik.org/docs/api/useFormik) for more.
 
 ```tsx
 import { Button, FieldError, Form, Input, Label, TextField } from "@ui-kit.ai/components";
@@ -466,5 +466,3 @@ function validate(values: { email: string; username: string }) {
 | `target` | `"_blank" \| "_parent" \| "_self" \| "_top"` | The target attribute specifies a name or a keyword that indicates where to display the response that is received after submitting the form. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form#target). |
 | `validationBehavior` | `"aria" \| "native"` | Whether to use native HTML form validation to prevent form submission when a field value is missing or invalid, or mark fields as required or invalid via ARIA. Default: `"native"` |
 | `validationErrors` | `ValidationErrors` | Validation errors for the form, typically returned by a server. This should be set to an object mapping from input names to errors. |
-
-Also takes the standard props of its element.

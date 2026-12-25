@@ -45,6 +45,9 @@ the props table.
   alike.
 - Add a second sentence only for what the type can't say, such as when to use
   it.
+- Declare `children` and `className` in the props of a component that takes
+  them. The props table leaves out what comes from React's own types, which
+  have no comments.
 - Name other components with `{@linkcode Button}`: it's go-to-definition in the
   editor, and a link to the component's page in the docs.
 - If the component wraps a React Aria component, end its comment with `@see`
@@ -96,6 +99,11 @@ cover. List the dos first, then the don'ts, and keep every item to a line at
 Write under a heading only what its example can't show, such as when to pick
 one variant over another, and keep it in the page's HTML, where agents can
 read it, not behind a click.
+
+Fill the lines of a page's text. At 1280px wide, the last line of every
+paragraph and list item reaches at least 90% of the way across, and `check:site`
+names any that stops short. Say something more useful to fill a line, rather
+than padding it out.
 
 ## Tests
 

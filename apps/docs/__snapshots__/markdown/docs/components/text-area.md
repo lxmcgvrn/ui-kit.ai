@@ -39,7 +39,7 @@ import { TextArea } from "@ui-kit.ai/components";
 
 ### With React Hook Form
 
-See [React Hook Form's docs](https://react-hook-form.com/get-started#IntegratingwithUIlibraries) for more.
+Wrap each field in `Controller` to get its value and error. See [React Hook Form's docs](https://react-hook-form.com/get-started#IntegratingwithUIlibraries) for more.
 
 ```tsx
 import { Button, FieldError, Form, Label, TextArea, TextField } from "@ui-kit.ai/components";
@@ -91,7 +91,7 @@ export default function TextAreaWithReactHookForm({
 
 ### With TanStack Form
 
-See [TanStack Form's docs](https://tanstack.com/form/latest/docs/framework/react/guides/ui-libraries) for more.
+Wrap each field in `form.Field` to get its value and errors. See [TanStack Form's docs](https://tanstack.com/form/latest/docs/framework/react/guides/ui-libraries) for more.
 
 ```tsx
 import { revalidateLogic, useForm } from "@tanstack/react-form";
@@ -153,7 +153,7 @@ export default function TextAreaWithTanStackForm({
 
 ### With Conform
 
-See [Conform's docs](https://conform.guide/integration/ui-libraries) for more.
+Call the `useForm` hook to get the name and errors of each field. See [Conform's docs](https://conform.guide/integration/ui-libraries) for more.
 
 ```tsx
 import { useForm } from "@conform-to/react/future";
@@ -199,7 +199,7 @@ export default function TextAreaWithConform({
 
 ### With Formisch
 
-See [Formisch's docs](https://formisch.dev/react/guides/react-aria/) for more.
+Wrap each field in `Field` to get its value and validation errors. See [Formisch's docs](https://formisch.dev/react/guides/react-aria/) for more.
 
 ```tsx
 import { Field, handleSubmit, useForm } from "@formisch/react";
@@ -251,7 +251,7 @@ export default function TextAreaWithFormisch({
 
 ### With Formik
 
-See [Formik's docs](https://formik.org/docs/api/useFormik) for more.
+Call the `useFormik` hook to get the value and error of each field. See [Formik's docs](https://formik.org/docs/api/useFormik) for more.
 
 ```tsx
 import { Button, FieldError, Form, Label, TextArea, TextField } from "@ui-kit.ai/components";
@@ -320,5 +320,3 @@ function validate(values: { notes: string }) {
 | `ref` | `React.ForwardedRef<HTMLTextAreaElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 | `render` | `DOMRenderFunction<"textarea", InputRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `style` | `StyleOrFunction<InputRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
-
-Also takes the standard props of its element.

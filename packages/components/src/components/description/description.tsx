@@ -1,6 +1,6 @@
 "use client";
 
-import type { ForwardedRef } from "react";
+import type { ForwardedRef, ReactNode } from "react";
 
 import { Text as RACText } from "react-aria-components";
 import { twMerge } from "tailwind-variants";
@@ -8,6 +8,14 @@ import { twMerge } from "tailwind-variants";
 import type { LabelProps } from "../label/label";
 
 export interface DescriptionProps extends Omit<LabelProps, "ref"> {
+  /**
+   * The help text.
+   */
+  children?: ReactNode;
+  /**
+   * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
+   */
+  className?: string;
   /**
    * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
    */

@@ -22,20 +22,18 @@ import { FieldGroup, Input, TextField, TextFieldClearButton, TextFieldCopyButton
 
 ## Usage guidelines
 
-Use a `FieldGroup` in one of two ways:
+Use a `FieldGroup` in one of two ways, each of them a single row that's only one line tall:
 
--   **Inside a field**, like a `TextField`, to join its input and buttons under one focus ring.
--   **Around several fields**, each in a `FieldGroupSegment` with a focus ring of its own.
-
-Either way, a `FieldGroup` is a single row, one line tall.
+-   **Inside a field**, like a `TextField`, to join its input and its buttons under one shared focus ring.
+-   **Around several fields**, each in a `FieldGroupSegment`, which has a focus ring of its own.
 
 ### Dos and don'ts
 
 -   **Do:** Give each joined field its own `aria-label`, unless it already has a visible `Label`.
--   **Do:** Put every item of a row in its own `FieldGroupSegment`, buttons included.
+-   **Do:** Put every item of a row in its own `FieldGroupSegment`, and that includes its buttons.
 -   **Don't:** Wrap one field in a `FieldGroup`: its ring would surround the input, not its buttons.
--   **Don't:** Leave an item of a row outside a segment: it would have no focus ring.
--   **Don't:** Put a `TextArea` in a `FieldGroup`, or stack its items in a column.
+-   **Don't:** Leave an item of a row outside a segment, as it would have no focus ring of its own.
+-   **Don't:** Put a `TextArea` in a `FieldGroup`, or stack its items, as it's only ever one line tall.
 
 ## Examples
 
@@ -202,8 +200,6 @@ import { FieldGroup, Input, Loader, SearchField } from "@ui-kit.ai/components";
 | `slot` | `string \| null` | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `style` | `StyleOrFunction<GroupRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 
-Also takes the standard props of its element.
-
 ### FieldGroupSegment
 
 | Prop | Type | Description |
@@ -224,5 +220,3 @@ Also takes the standard props of its element.
 | `render` | `DOMRenderFunction<"div", GroupRenderProps>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 | `slot` | `string \| null` | A slot name for the component. Slots allow the component to receive props from a parent component. An explicit `null` value indicates that the local props completely override all props received from a parent. |
 | `style` | `StyleOrFunction<GroupRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
-
-Also takes the standard props of its element.

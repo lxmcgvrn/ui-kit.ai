@@ -175,8 +175,6 @@ import { Button, Dialog, DialogCloseButton, DialogContent, DialogFooter, DialogH
 | `style` | `React.CSSProperties` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. |
 | `width` | `"lg" \| "md" \| "sm"` | How wide the dialog is on larger screens. On small screens, it fills the width. Default: `"sm"` |
 
-Also takes the standard props of its element.
-
 ### DialogCloseButton
 
 | Prop | Type | Description |
@@ -228,29 +226,35 @@ Also takes the standard props of its element.
 | `style` | `StyleOrFunction<ButtonRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 | `value` | `string` | The value associated with the button's name when it's submitted with the form data. |
 
-Also takes the standard props of its element.
-
 ### DialogContent
 
-Takes the standard props of its element.
+| Prop | Type | Description |
+| --- | --- | --- |
+| `children` | `React.ReactNode` | The dialog's main content, which scrolls when it's too tall to fit. |
+| `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
 
 ### DialogFooter
 
-Takes the standard props of its element.
+| Prop | Type | Description |
+| --- | --- | --- |
+| `children` | `React.ReactNode` | The footer's content, such as buttons. |
+| `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
 
 ### DialogHeader
 
-Takes the standard props of its element.
+| Prop | Type | Description |
+| --- | --- | --- |
+| `children` | `React.ReactNode` | The header's content, such as a `DialogTitle` and a `DialogCloseButton`. |
+| `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
 
 ### DialogTitle
 
 | Prop | Type | Description |
 | --- | --- | --- |
+| `children` | `React.ReactNode` | The heading's text. |
 | `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
 | `ref` | `React.ForwardedRef<HTMLHeadingElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 | `render` | `DOMRenderFunction<"h1", undefined>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
-
-Also takes the standard props of its element.
 
 ### DialogTrigger
 
@@ -286,8 +290,6 @@ Also takes the standard props of its element.
 | `UNSTABLE_overrideFocus` | `boolean` | Whether to override the `focus()` method so it does not scroll the page. This is temporary and will be removed after fully testing all overlays. |
 | `UNSTABLE_portalContainer` | `Element` | The container element in which the overlay portal will be placed. This may have unknown behavior depending on where it is portalled to. Default: `document.body` |
 
-Also takes the standard props of its element.
-
 ### DialogModalOverlay
 
 | Prop | Type | Description |
@@ -311,5 +313,3 @@ Also takes the standard props of its element.
 | `UNSTABLE_deferUntilEntered` | `boolean` | Whether to wait until the entry animation completes before hiding content outside the modal and moving focus into it. |
 | `UNSTABLE_overrideFocus` | `boolean` | Whether to override the `focus()` method so it does not scroll the page. This is temporary and will be removed after fully testing all overlays. |
 | `UNSTABLE_portalContainer` | `Element` | The container element in which the overlay portal will be placed. This may have unknown behavior depending on where it is portalled to. Default: `document.body` |
-
-Also takes the standard props of its element.

@@ -102,26 +102,18 @@ function CodeFence({
   );
 }
 
-/** A component's props table, or what it takes instead. */
+/** A component's props table. */
 function Props({ component }: { component: string }) {
-  const { hasElementProps, props } = getComponent(component);
-
+  const { props } = getComponent(component);
   if (props.length === 0) {
-    return (
-      <p className="mb-8">
-        {hasElementProps
-          ? "Takes the standard props of its element."
-          : "Takes no props."}
-      </p>
+    throw new Error(
+      `${component} has no documented props: declare those it takes, such as \`children\` and \`className\``,
     );
   }
 
   return (
     <div className="mb-8">
       <PropsTable props={props} />
-      {hasElementProps && (
-        <p className="mt-4">Also takes the standard props of its element.</p>
-      )}
     </div>
   );
 }

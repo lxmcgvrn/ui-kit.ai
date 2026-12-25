@@ -10,8 +10,6 @@ import { toRelativeLinks } from "./links";
 export interface Component {
   /** Its comment, on one line. */
   description: string;
-  /** Whether it also takes its element's props, which `props` leaves out. */
-  hasElementProps: boolean;
   props: Prop[];
   /** The pages its `@see` tags link to. */
   see: string[];
@@ -68,9 +66,6 @@ const REACT_ARIA_ELEMENT_PROPS = new Set([
   "GlobalDOMAttributes",
   "GlobalDOMEvents",
 ]);
-
-/** The props React handles itself, which aren't an element's. */
-const REACT_PROPS = new Set(["key", "ref"]);
 
 /** A component exported by the library. */
 export const getComponent = createComponentReader(
@@ -186,14 +181,15 @@ function readComponent(
   );
   const [signature] = checker.getTypeOfSymbol(component).getCallSignatures();
   const [props] = signature?.getParameters() ?? [];
-  const all = props ? checker.getTypeOfSymbol(props).getProperties() : [];
-  const documented = all.filter((prop) => !isElementProp(prop));
+  const documented = props
+    ? checker
+        .getTypeOfSymbol(props)
+        .getProperties()
+        .filter((prop) => !isElementProp(prop))
+    : [];
 
   return {
     description: description.replace(/\s+/g, " ").trim(),
-    hasElementProps: all.some(
-      (prop) => isElementProp(prop) && !REACT_PROPS.has(prop.name),
-    ),
     props: readProps(checker, props, documented, links),
     see: readTags(checker, component, "see"),
   };

@@ -24,4 +24,6 @@ import { Card, CardBody, CardHeader, Skeleton } from "@ui-kit.ai/components";
 
 ### Skeleton
 
-Takes the standard props of its element.
+| Prop | Type | Description |
+| --- | --- | --- |
+| `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |

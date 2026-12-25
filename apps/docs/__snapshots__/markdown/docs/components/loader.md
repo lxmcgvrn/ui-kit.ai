@@ -32,4 +32,6 @@ import { Loader } from "@ui-kit.ai/components";
 
 ### Loader
 
-Takes the standard props of its element.
+| Prop | Type | Description |
+| --- | --- | --- |
+| `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |

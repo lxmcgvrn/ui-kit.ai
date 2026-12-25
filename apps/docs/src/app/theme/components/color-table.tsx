@@ -24,7 +24,9 @@ export function ColorTableBg() {
     <Table aria-label="Background colors" className="my-8" isCompact>
       <ColorTableHeader />
       <TableBody>
-        {Object.values(Color).map((color) => RowBg(color as Color))}
+        {Object.values(Color).map((color) => (
+          <RowBg color={color as Color} key={color} />
+        ))}
       </TableBody>
     </Table>
   );
@@ -38,7 +40,9 @@ export function ColorTableBorder() {
           Color.BORDER_LO_CONTRAST,
           Color.BORDER_MD_CONTRAST,
           Color.BORDER_HI_CONTRAST,
-        ].map((color) => RowRenderBorder(color))}
+        ].map((color) => (
+          <RowRenderBorder color={color} key={color} />
+        ))}
       </TableBody>
     </Table>
   );
@@ -48,7 +52,9 @@ export function ColorTableOutline() {
     <Table aria-label="Outline colors" className="my-8" isCompact>
       <ColorTableHeader />
       <TableBody>
-        {Object.values(Color).map((color) => RowRenderOutline(color as Color))}
+        {Object.values(Color).map((color) => (
+          <RowRenderOutline color={color as Color} key={color} />
+        ))}
       </TableBody>
     </Table>
   );
@@ -58,7 +64,9 @@ export function ColorTableText() {
     <Table aria-label="Text colors" className="my-8" isCompact>
       <ColorTableHeader />
       <TableBody>
-        {Object.values(Color).map((color) => RowRenderText(color as Color))}
+        {Object.values(Color).map((color) => (
+          <RowRenderText color={color as Color} key={color} />
+        ))}
       </TableBody>
     </Table>
   );
@@ -165,7 +173,7 @@ function ColorTableHeader() {
   );
 }
 
-function RowBg(color: Color) {
+function RowBg({ color }: { color: Color }) {
   switch (color) {
     case Color.BG_BASE:
       return <RowColor className="bg-base text-hi-contrast" color={color} />;
@@ -220,7 +228,7 @@ function RowBorder({ className, color }: { className: string; color: Color }) {
           className={className}
           colorName={color}
           intent={intent}
-          key={color}
+          key={intent}
         />
       ))}
     </Row>
@@ -241,14 +249,14 @@ function RowColor({ className, color }: { className: string; color: Color }) {
           className={className}
           colorName={color}
           intent={intent}
-          key={color}
+          key={intent}
         />
       ))}
     </Row>
   );
 }
 
-function RowRenderBorder(color: Color) {
+function RowRenderBorder({ color }: { color: Color }) {
   switch (color) {
     case Color.BG_BASE:
     case Color.BG_BASE_RAISED:
@@ -296,7 +304,7 @@ const focusRingStyles = tv({
   ],
 });
 
-function RowRenderOutline(color: Color) {
+function RowRenderOutline({ color }: { color: Color }) {
   switch (color) {
     case Color.BG_BASE:
     case Color.BG_BASE_RAISED:
@@ -319,7 +327,7 @@ function RowRenderOutline(color: Color) {
   }
 }
 
-function RowRenderText(color: Color) {
+function RowRenderText({ color }: { color: Color }) {
   switch (color) {
     case Color.BG_BASE:
     case Color.BG_BASE_RAISED:

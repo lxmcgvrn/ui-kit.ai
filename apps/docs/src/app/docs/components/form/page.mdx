@@ -19,8 +19,8 @@ export const generateMetadata = () => getComponentMetadata("form");
 ## Usage guidelines
 
 A `Form` checks its fields with React Aria's validation, such as `isRequired` and `validate`, and each field shows its
-error in a `FieldError`. With a form library, the library checks the fields instead, and each field shows the library's error
-with `isInvalid` and a `FieldError`.
+error in a `FieldError`. With a form library, the library checks the fields instead, and each field then shows the library's
+error with `isInvalid` and a `FieldError`.
 
 For reference, the examples below and on each field's page use a few form libraries, provided as is. See each
 library's docs to learn more. If you need another one documented,
@@ -30,22 +30,24 @@ library's docs to learn more. If you need another one documented,
 
 <Guidelines>
   <Do>
-    Give each field a `name`, so its value is submitted and server errors can
-    find it.
+    Give each field a `name`, so that its value is submitted and server errors
+    can find it.
   </Do>
   <Do>
     Set `validationBehavior='aria'` on a `Form` whose fields a form library
     checks.
   </Do>
   <Do>
-    Mark a required field `isRequired`, so assistive technology announces it.
+    Mark every required field `isRequired`, so that assistive technology
+    announces it.
   </Do>
   <Dont>
-    Check one field with both React Aria's validation and a form library's.
+    Check the same field with both React Aria's own validation and a form
+    library's.
   </Dont>
   <Dont>
-    Give a form library's `ref` to the field: it's a `div`, which can't take
-    focus.
+    Give a form library's `ref` to the field itself: it's a `div`, which can't
+    take the focus.
   </Dont>
   <Dont>
     Add a form library to a form that React Aria's validation covers. Reach for
@@ -64,7 +66,7 @@ library's docs to learn more. If you need another one documented,
 
 ### With React Hook Form
 
-See [React Hook Form's docs](https://react-hook-form.com/get-started#IntegratingwithUIlibraries) for more.
+Wrap each field in `Controller` to get its value and error. See [React Hook Form's docs](https://react-hook-form.com/get-started#IntegratingwithUIlibraries) for more.
 
 <ComponentPreview name="form/with-react-hook-form">
   <FormWithReactHookForm />
@@ -72,7 +74,7 @@ See [React Hook Form's docs](https://react-hook-form.com/get-started#Integrating
 
 ### With TanStack Form
 
-See [TanStack Form's docs](https://tanstack.com/form/latest/docs/framework/react/guides/ui-libraries) for more.
+Wrap each field in `form.Field` to get its value and errors. See [TanStack Form's docs](https://tanstack.com/form/latest/docs/framework/react/guides/ui-libraries) for more.
 
 <ComponentPreview name="form/with-tanstack-form">
   <FormWithTanStackForm />
@@ -80,7 +82,7 @@ See [TanStack Form's docs](https://tanstack.com/form/latest/docs/framework/react
 
 ### With Conform
 
-See [Conform's docs](https://conform.guide/integration/ui-libraries) for more.
+Call the `useForm` hook to get the name and errors of each field. See [Conform's docs](https://conform.guide/integration/ui-libraries) for more.
 
 <ComponentPreview name="form/with-conform">
   <FormWithConform />
@@ -88,7 +90,7 @@ See [Conform's docs](https://conform.guide/integration/ui-libraries) for more.
 
 ### With Formisch
 
-See [Formisch's docs](https://formisch.dev/react/guides/react-aria/) for more.
+Wrap each field in `Field` to get its value and validation errors. See [Formisch's docs](https://formisch.dev/react/guides/react-aria/) for more.
 
 <ComponentPreview name="form/with-formisch">
   <FormWithFormisch />
@@ -96,7 +98,7 @@ See [Formisch's docs](https://formisch.dev/react/guides/react-aria/) for more.
 
 ### With Formik
 
-See [Formik's docs](https://formik.org/docs/api/useFormik) for more.
+Call the `useFormik` hook to get the value and error of each field. See [Formik's docs](https://formik.org/docs/api/useFormik) for more.
 
 <ComponentPreview name="form/with-formik">
   <FormWithFormik />

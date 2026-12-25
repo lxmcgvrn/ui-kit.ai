@@ -94,30 +94,38 @@ import { Button, Card, CardBody, CardFooter, CardHeader, CardTitle, Form, Input,
 
 ### Card
 
-Takes the standard props of its element.
+| Prop | Type | Description |
+| --- | --- | --- |
+| `children` | `React.ReactNode` | The card's content, such as a `CardHeader`, `CardBody` and `CardFooter`. |
+| `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
 
 ### CardHeader
 
 | Prop | Type | Description |
 | --- | --- | --- |
+| `children` | `React.ReactNode` | The header's content, such as a `CardTitle` and a button. |
+| `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
 | `variant` | `"bordered" \| "default"` | The header's style. `bordered` is more compact, with a line below it. Default: `"default"` |
-
-Also takes the standard props of its element.
 
 ### CardTitle
 
 | Prop | Type | Description |
 | --- | --- | --- |
+| `children` | `React.ReactNode` | The heading's text. |
 | `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
 | `ref` | `React.ForwardedRef<HTMLHeadingElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 | `render` | `DOMRenderFunction<"h1", undefined>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |
 
-Also takes the standard props of its element.
-
 ### CardBody
 
-Takes the standard props of its element.
+| Prop | Type | Description |
+| --- | --- | --- |
+| `children` | `React.ReactNode` | The card's main content. |
+| `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
 
 ### CardFooter
 
-Takes the standard props of its element.
+| Prop | Type | Description |
+| --- | --- | --- |
+| `children` | `React.ReactNode` | The footer's content, such as buttons. |
+| `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |

@@ -73,14 +73,14 @@ import { TagLink } from "@ui-kit.ai/components";
 
 | Prop | Type | Description |
 | --- | --- | --- |
+| `children` | `React.ReactNode` | The tag's content, usually text. |
+| `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
 | `intent` | `Intent` | The [intent](https://ui-kit.ai/docs/getting-started/theme#intent-api) to express, which restyles the element in its semantic color. |
 | `isDashed` | `boolean` | Whether the tag has a dashed border. |
 | `ref` | `React.ForwardedRef<HTMLDivElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 | `slotLeft` | `React.JSX.Element` | A decorative element, such as an icon, before the content, with less padding on that side. |
 | `slotRight` | `React.JSX.Element` | A decorative element, such as an icon, after the content, with less padding on that side. |
 | `variant` | `TagVariant` | The tag's visual style. |
-
-Also takes the standard props of its element.
 
 ### TagButton
 
@@ -137,8 +137,6 @@ Also takes the standard props of its element.
 | `value` | `string` | The value associated with the button's name when it's submitted with the form data. |
 | `variant` | `TagVariant` | The tag's visual style. |
 
-Also takes the standard props of its element.
-
 ### TagLink
 
 | Prop | Type | Description |
@@ -184,5 +182,3 @@ Also takes the standard props of its element.
 | `style` | `StyleOrFunction<LinkRenderProps>` | The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state. |
 | `target` | `React.HTMLAttributeAnchorTarget` | The target window for the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#target). |
 | `variant` | `TagVariant` | The tag's visual style. |
-
-Also takes the standard props of its element.

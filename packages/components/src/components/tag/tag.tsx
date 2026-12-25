@@ -1,4 +1,4 @@
-import type { ForwardedRef, HTMLProps } from "react";
+import type { ForwardedRef, HTMLProps, ReactNode } from "react";
 
 import { twMerge } from "tailwind-variants";
 
@@ -8,6 +8,14 @@ import { renderSlot, Slot, type SlotNode } from "../../types/slotted-node";
 import { tagVariants } from "./tag-variants";
 
 export interface TagProps extends HTMLProps<HTMLDivElement>, TagCommonProps {
+  /**
+   * The tag's content, usually text.
+   */
+  children?: ReactNode;
+  /**
+   * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
+   */
+  className?: string;
   /**
    * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
    */

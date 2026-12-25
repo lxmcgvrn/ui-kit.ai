@@ -1,12 +1,20 @@
 "use client";
 
-import type { ForwardedRef } from "react";
+import type { ForwardedRef, ReactNode } from "react";
 import type { HeadingProps as RACHeadingProps } from "react-aria-components";
 
 import { Heading as RACHeading } from "react-aria-components";
 import { tv, twMerge } from "tailwind-variants";
 
 export interface HeadingProps extends Omit<RACHeadingProps, "level"> {
+  /**
+   * The heading's text.
+   */
+  children?: ReactNode;
+  /**
+   * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element.
+   */
+  className?: string;
   /**
    * The heading's level, from `h1` to `h6`.
    */
