@@ -158,10 +158,6 @@ export function ComboBoxClearButton(props: ComboBoxClearButtonProps) {
       isDisabled={isEmpty || openButton?.isDisabled}
       onPress={() => {
         state?.setInputValue("");
-        // With several selected, clear only what is typed.
-        if (Array.isArray(state?.value)) {
-          return;
-        }
         state?.setValue(null);
       }}
       slot={null} // Don't inherit default Button behavior from ComboBox.
