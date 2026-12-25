@@ -18,6 +18,7 @@ import { twMerge } from "tailwind-variants";
 
 import type { ListBox } from "../list-box/list-box";
 
+import { DragHandle } from "../../lib/drag-handle";
 import { mergeClassName } from "../../lib/merge-class-name";
 import { SelectionCheckbox } from "../../lib/selection-checkbox";
 import {
@@ -133,8 +134,9 @@ export function GridListItem<T extends object>(props: GridListItemProps<T>) {
     >
       {composeRenderProps(
         props.children,
-        (children, { selectionBehavior, selectionMode }) => (
+        (children, { allowsDragging, selectionBehavior, selectionMode }) => (
           <>
+            {allowsDragging === true ? <DragHandle /> : null}
             <SelectionCheckbox
               selectionBehavior={selectionBehavior}
               selectionMode={selectionMode}

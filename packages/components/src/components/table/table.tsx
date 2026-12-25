@@ -18,7 +18,6 @@ import {
   IconArrowUp,
 } from "@tabler/icons-react";
 import {
-  Button as RACButton,
   Cell as RACCell,
   Collection as RACCollection,
   Column as RACColumn,
@@ -33,6 +32,7 @@ import {
 } from "react-aria-components";
 import { tv, twMerge } from "tailwind-variants";
 
+import { DragHandle } from "../../lib/drag-handle";
 import { mergeClassName } from "../../lib/merge-class-name";
 import { AnimatedIcon } from "../animated-icon/animated-icon";
 import {
@@ -353,7 +353,7 @@ export function Row<TColumn extends object>({
     >
       {allowsDragging && (
         <Cell alignment="center" className="px-2">
-          <RACButton slot="drag">≡</RACButton>
+          <DragHandle />
         </Cell>
       )}
 
@@ -385,6 +385,8 @@ const rowStyles = tv({
     // selected styles
     "selected:select-none",
     "selected:bg-tint-lo-contrast",
+    // drag styles
+    "dragging:opacity-50 drop-target:bg-tint-hi-contrast",
   ],
 });
 

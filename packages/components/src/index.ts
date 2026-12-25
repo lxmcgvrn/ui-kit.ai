@@ -167,6 +167,10 @@ export {
   type DisclosureProps,
 } from "./components/disclosure/disclosure";
 export {
+  DropIndicator,
+  type DropIndicatorProps,
+} from "./components/drop-indicator/drop-indicator";
+export {
   DropZone,
   DropZoneLabel,
   type DropZoneLabelProps,

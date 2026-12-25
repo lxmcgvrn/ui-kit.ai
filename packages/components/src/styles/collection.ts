@@ -63,6 +63,8 @@ export const collectionItemStyles = tv({
     "selected:bg-tint-lo-contrast current:bg-tint-lo-contrast current:font-medium",
     // keyboard focus: the primary color, in place of a ring
     "focus-visible:bg-primary focus-visible:on-primary",
+    // dragging a row, and holding it over another that can take it
+    "dragging:opacity-50 drop-target:bg-tint-hi-contrast",
     "disabled:cursor-not-allowed disabled:opacity-50",
   ],
 });
@@ -76,6 +78,13 @@ export const collectionTreeItemStyles = tv({
     "pl-[calc((var(--tree-item-level)-1)*(--spacing(5))+(--spacing(1.5)))]",
   ],
   extend: collectionItemStyles,
+});
+
+/**
+ * A small button that belongs to a row itself, such as the chevron that folds it.
+ */
+export const collectionItemButtonStyles = tv({
+  base: "svg-lh text-placeholder focus-ring rounded-sm align-middle",
 });
 
 /**
