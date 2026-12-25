@@ -1,0 +1,70 @@
+import GridListDefault from "@ui-kit.ai/components/grid-list/examples/default";
+import GridListSelection from "@ui-kit.ai/components/grid-list/examples/selection";
+import GridListLinks from "@ui-kit.ai/components/grid-list/examples/links";
+import GridListSections from "@ui-kit.ai/components/grid-list/examples/sections";
+import GridListLayoutGrid from "@ui-kit.ai/components/grid-list/examples/layout-grid";
+import GridListDisabledKeys from "@ui-kit.ai/components/grid-list/examples/disabled-keys";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("grid-list");
+
+<ComponentHeader name="grid-list" />
+
+<ComponentPreview name="grid-list/default">
+  <GridListDefault />
+</ComponentPreview>
+
+## Examples
+
+### Selection
+
+<ComponentPreview name="grid-list/selection">
+  <GridListSelection />
+</ComponentPreview>
+
+### Links
+
+<ComponentPreview name="grid-list/links">
+  <GridListLinks />
+</ComponentPreview>
+
+### Sections
+
+<ComponentPreview name="grid-list/sections">
+  <GridListSections />
+</ComponentPreview>
+
+### Grid
+
+<ComponentPreview name="grid-list/layout-grid">
+  <GridListLayoutGrid />
+</ComponentPreview>
+
+### Disabled rows
+
+<ComponentPreview name="grid-list/disabled-keys">
+  <GridListDisabledKeys />
+</ComponentPreview>
+
+## Props
+
+### GridList
+
+<Props component="GridList" />
+
+### GridListSection
+
+<Props component="GridListSection" />
+
+### GridListHeader
+
+<Props component="GridListHeader" />
+
+### GridListItem
+
+<Props component="GridListItem" />
+
+### GridListItemText
+
+<Props component="GridListItemText" />
