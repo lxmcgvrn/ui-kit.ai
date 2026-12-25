@@ -213,13 +213,13 @@ test("allows overriding each part's styles with `className`", async () => {
   const link = screen.getByRole("link");
   await expect.element(tree).toHaveClass("w-full");
   await expect.element(section).toHaveClass("not-first:mt-4");
-  await expect.element(header).toHaveClass("text-xs");
+  await expect.element(header).toHaveClass("text-sm");
   await expect.element(item).toHaveClass("rounded-sm");
   await expect.element(link).toHaveClass("px-1.5");
 
   await screen.rerender(
     parts({
-      header: "text-sm",
+      header: "text-base",
       item: "rounded-lg",
       link: "px-4",
       section: "not-first:mt-8",
@@ -231,8 +231,8 @@ test("allows overriding each part's styles with `className`", async () => {
   await expect.element(tree).not.toHaveClass("w-full");
   await expect.element(section).toHaveClass("not-first:mt-8");
   await expect.element(section).not.toHaveClass("not-first:mt-4");
-  await expect.element(header).toHaveClass("text-sm");
-  await expect.element(header).not.toHaveClass("text-xs");
+  await expect.element(header).toHaveClass("text-base");
+  await expect.element(header).not.toHaveClass("text-sm");
   await expect.element(item).toHaveClass("rounded-lg");
   await expect.element(item).not.toHaveClass("rounded-sm");
   await expect.element(link).toHaveClass("px-4");
