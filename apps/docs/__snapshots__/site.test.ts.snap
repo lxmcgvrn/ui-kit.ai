@@ -96,6 +96,8 @@ exports[`/docs/components/select 1`] = `{"document":76956,"font":173580,"stylesh
 
 exports[`/docs/components/skeleton 1`] = `{"document":16136,"font":173580,"stylesheet":14699,"script":289874}`;
 
+exports[`/docs/components/slider 1`] = `{"document":34506,"font":173580,"stylesheet":15598,"script":304816}`;
+
 exports[`/docs/components/switch-field 1`] = `{"document":31395,"font":173580,"stylesheet":15215,"script":291704}`;
 
 exports[`/docs/components/table 1`] = `{"document":71243,"font":173580,"stylesheet":14699,"script":294787}`;

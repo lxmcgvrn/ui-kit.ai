@@ -234,6 +234,16 @@ export {
 } from "./components/select/select";
 export { Skeleton, type SkeletonProps } from "./components/skeleton/skeleton";
 export {
+  Slider,
+  SliderOutput,
+  type SliderOutputProps,
+  type SliderProps,
+  SliderThumb,
+  type SliderThumbProps,
+  SliderTrack,
+  type SliderTrackProps,
+} from "./components/slider/slider";
+export {
   SwitchButton,
   type SwitchButtonProps,
   SwitchField,
