@@ -1,0 +1,52 @@
+import RangeCalendarDefault from "@ui-kit.ai/components/range-calendar/examples/default";
+import RangeCalendarIsDisabled from "@ui-kit.ai/components/range-calendar/examples/is-disabled";
+import RangeCalendarMinMax from "@ui-kit.ai/components/range-calendar/examples/min-max";
+import RangeCalendarTwoMonths from "@ui-kit.ai/components/range-calendar/examples/two-months";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("range-calendar");
+
+<ComponentHeader name="range-calendar" />
+
+<ComponentPreview name="range-calendar/default">
+  <RangeCalendarDefault />
+</ComponentPreview>
+
+## Usage guidelines
+
+To set a date, create it with [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) in a Client Component. Its dates are class instances, which React can't pass to a Client Component from a Server Component.
+
+## Examples
+
+### Disabled
+
+<ComponentPreview name="range-calendar/is-disabled">
+  <RangeCalendarIsDisabled />
+</ComponentPreview>
+
+### Earliest and latest dates
+
+<ComponentPreview name="range-calendar/min-max">
+  <RangeCalendarMinMax />
+</ComponentPreview>
+
+### Two months
+
+<ComponentPreview name="range-calendar/two-months">
+  <RangeCalendarTwoMonths />
+</ComponentPreview>
+
+## Props
+
+### RangeCalendar
+
+<Props component="RangeCalendar" />
+
+### RangeCalendarHeader
+
+<Props component="RangeCalendarHeader" />
+
+### RangeCalendarGrid
+
+<Props component="RangeCalendarGrid" />
