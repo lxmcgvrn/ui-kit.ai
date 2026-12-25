@@ -47,6 +47,7 @@
 - [Menu](https://ui-kit.ai/docs/components/menu.md): `Menu` shows a list of actions or options for a user to choose from, usually opened in a [`Popover`](https://ui-kit.ai/docs/components/popover).
 - [NavigationTree](https://ui-kit.ai/docs/components/navigation-tree.md): `NavigationTree` is a sidebar's list of links, in sections or nested, with the current page marked.
 - [Popover](https://ui-kit.ai/docs/components/popover.md): `Popover` is an overlay positioned next to the element that opens it, such as a [`Button`](https://ui-kit.ai/docs/components/button) or a field.
+- [RangeCalendar](https://ui-kit.ai/docs/components/range-calendar.md): `RangeCalendar` shows one or more months, where a user picks the start and the end of a range.
 - [SearchField](https://ui-kit.ai/docs/components/search-field.md): `SearchField` lets a user type a search query, and clear it with its button or by pressing Escape.
 - [Select](https://ui-kit.ai/docs/components/select.md): `Select` lets a user choose one option from a list, which opens in a [`Popover`](https://ui-kit.ai/docs/components/popover) when they press it.
 - [Skeleton](https://ui-kit.ai/docs/components/skeleton.md): `Skeleton` is an animated placeholder in the shape of content that's still loading, such as text.

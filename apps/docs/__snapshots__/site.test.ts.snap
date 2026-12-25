@@ -78,6 +78,8 @@ exports[`/docs/components/navigation-tree 1`] = `{"document":50250,"font":173580
 
 exports[`/docs/components/popover 1`] = `{"document":34319,"font":173580,"stylesheet":13294,"script":288291}`;
 
+exports[`/docs/components/range-calendar 1`] = `{"document":38926,"font":173580,"stylesheet":13866,"script":312895}`;
+
 exports[`/docs/components/search-field 1`] = `{"document":44479,"font":173580,"stylesheet":13294,"script":287992}`;
 
 exports[`/docs/components/select 1`] = `{"document":74103,"font":173580,"stylesheet":13294,"script":355339}`;

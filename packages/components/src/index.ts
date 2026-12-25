@@ -181,6 +181,14 @@ export {
   type PopoverDialogProps,
   type PopoverProps,
 } from "./components/popover/popover";
+export {
+  RangeCalendar,
+  RangeCalendarGrid,
+  type RangeCalendarGridProps,
+  RangeCalendarHeader,
+  type RangeCalendarHeaderProps,
+  type RangeCalendarProps,
+} from "./components/range-calendar/range-calendar";
 export { RouterProvider } from "./components/router-provider/router-provider";
 export {
   SearchField,
