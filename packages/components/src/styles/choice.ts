@@ -6,8 +6,8 @@ import { tv } from "tailwind-variants";
 export const choiceFieldStyles = tv({
   base: [
     "group flex flex-col",
-    "in-[[role=group]]:mb-1",
-    "in-[[role=group]]:last-of-type:mb-2",
+    "in-[[role=group],[role=radiogroup]]:mb-1",
+    "in-[[role=group],[role=radiogroup]]:last-of-type:mb-2",
     "*:[[slot]]:ms-7",
     "*:[[slot=description]]:mt-0!",
   ],

@@ -51,6 +51,7 @@
 - [NavigationTree](https://ui-kit.ai/docs/components/navigation-tree.md): `NavigationTree` is a sidebar's list of links, in sections or nested, with the current page marked.
 - [Popover](https://ui-kit.ai/docs/components/popover.md): `Popover` is an overlay positioned next to the element that opens it, such as a [`Button`](https://ui-kit.ai/docs/components/button) or a field.
 - [ProgressBar](https://ui-kit.ai/docs/components/progress-bar.md): `ProgressBar` shows how much of a task is done, such as an upload, or just that it is under way.
+- [RadioGroup](https://ui-kit.ai/docs/components/radio-group.md): `RadioGroup` lets a user pick one option from a short list. For a longer one, use a [`Select`](https://ui-kit.ai/docs/components/select) instead.
 - [RangeCalendar](https://ui-kit.ai/docs/components/range-calendar.md): `RangeCalendar` shows one or more months, where a user picks the start and the end of a range.
 - [SearchField](https://ui-kit.ai/docs/components/search-field.md): `SearchField` lets a user type a search query, and clear it with its button or by pressing Escape.
 - [Select](https://ui-kit.ai/docs/components/select.md): `Select` lets a user choose one option from a list, which opens in a [`Popover`](https://ui-kit.ai/docs/components/popover) when they press it.
