@@ -375,7 +375,7 @@ function RowRenderText({ color }: { color: Color }) {
     case Color.TEXT_ON_ACCENT:
       return (
         <RowColor
-          className="border-lo-contrast bg-accent-md-contrast text-on-accent border"
+          className="border-lo-contrast bg-accent-lo-contrast text-on-accent border"
           color={color}
         />
       );

@@ -22,12 +22,12 @@ const accents = Object.entries(PRESETS).flatMap(([preset, colors]) => {
 });
 
 test.each(accents)(
-  "text has more contrast with each step of $preset's $name, in $mode mode",
+  "each step of $preset's $name has more contrast with the page, in $mode mode",
   ({ hsl, mode }) => {
     const contrast = (color: Color) =>
       wcagContrast(
         SHADES[color][mode].vibrant(hsl),
-        SHADES[Color.TEXT_ON_ACCENT][mode].vibrant(hsl),
+        SHADES[Color.BG_BASE][mode].muted(hsl),
       );
     const md = contrast(Color.BG_ACCENT_MD_CONTRAST);
 

@@ -67,6 +67,6 @@ stays readable without knowing what it's on.
     --theme-default-bg-accent-hi-contrast
   );
   --theme-default-bg-tint-lo-contrast: var(
-    --theme-default-bg-accent-md-contrast
+    --theme-default-bg-accent-lo-contrast
   );
 }

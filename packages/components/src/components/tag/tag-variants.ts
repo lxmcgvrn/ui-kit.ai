@@ -30,8 +30,8 @@ export const tagVariants = tv({
         "pressed:border-hi-contrast pressed:bg-tint-hi-contrast",
       ],
       solid: [
-        "bg-accent-md-contrast border-md-contrast text-on-accent",
-        "data-hovered:bg-accent-lo-contrast",
+        "bg-accent-lo-contrast border-md-contrast text-on-accent",
+        "data-hovered:bg-accent-md-contrast",
         "pressed:bg-accent-hi-contrast",
       ],
     },

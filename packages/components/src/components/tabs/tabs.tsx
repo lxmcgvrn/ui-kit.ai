@@ -125,8 +125,10 @@ Tab.displayName = "Tab";
 const tabStyles = tv({
   base: [
     "px-5 py-2.5",
-    // outlines the text, so that the tab's own corners, and its line, stay straight
-    "relative outline-0 before:absolute before:inset-x-3 before:inset-y-1.5 before:rounded-sm",
+    // outlines and tints the text, so that the tab's own corners, and its line, stay straight
+    "relative isolate outline-0",
+    "before:absolute before:inset-x-3 before:inset-y-1.5 before:-z-10 before:rounded-sm",
+    "before:transition-colors before:ease-out",
     "before:outline-focus focus-visible:before:outline-2",
     "text-lo-contrast text-sm whitespace-nowrap",
     "font-medium",
@@ -134,12 +136,12 @@ const tabStyles = tv({
     "cursor-pointer",
     "transition-colors ease-out",
     // pressed
-    "pressed:border-hi-contrast pressed:text-hi-contrast",
+    "pressed:text-hi-contrast pressed:before:bg-tint-hi-contrast",
     // hover
-    "hover:text-hi-contrast",
+    "hover:text-hi-contrast hover:before:bg-tint-lo-contrast",
     // selected
     "selected:text-hi-contrast",
-    "selected:border-(--theme-default-bg-accent-md-contrast)",
+    "selected:border-(--theme-default-bg-accent-lo-contrast)",
     // disabled
     "disabled:text-placeholder disabled:cursor-not-allowed",
     "disabled:selected:text-lo-contrast forced-color-adjust-none",

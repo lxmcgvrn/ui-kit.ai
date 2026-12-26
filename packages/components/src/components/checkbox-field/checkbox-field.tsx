@@ -132,12 +132,12 @@ const boxStyles = tv({
     "group-pressed:bg-tint-hi-contrast",
     "group-pressed:border-hi-contrast",
     // selected
-    "group-selected:bg-accent-md-contrast",
-    "group-selected:group-hover:bg-accent-lo-contrast",
+    "group-selected:bg-accent-lo-contrast",
+    "group-selected:group-hover:bg-accent-md-contrast",
     "group-selected:group-pressed:bg-accent-hi-contrast",
     // indeterminate
-    "group-indeterminate:bg-accent-md-contrast",
-    "group-indeterminate:group-hover:bg-accent-lo-contrast",
+    "group-indeterminate:bg-accent-lo-contrast",
+    "group-indeterminate:group-hover:bg-accent-md-contrast",
     "group-indeterminate:group-pressed:bg-accent-hi-contrast",
   ],
 });

@@ -194,9 +194,9 @@ const cardIconStyles = tv({
     "mb-4 size-16",
     "border-lo-contrast rounded-xl shadow-xl",
     "bg-linear-to-tr",
-    "from-(--theme-info-bg-accent-md-contrast)",
-    "via-(--theme-info-bg-accent-lo-contrast)",
-    "to-(--theme-error-bg-accent-md-contrast)",
+    "from-(--theme-info-bg-accent-lo-contrast)",
+    "via-(--theme-info-bg-accent-md-contrast)",
+    "to-(--theme-error-bg-accent-lo-contrast)",
   ],
 });
 

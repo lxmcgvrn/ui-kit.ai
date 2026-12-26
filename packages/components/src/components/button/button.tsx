@@ -211,8 +211,8 @@ const buttonStyle = tv({
       primary: [
         "text-on-accent",
         "shadow-xs",
-        "border-md-contrast bg-accent-md-contrast",
-        "hover:bg-accent-lo-contrast",
+        "border-md-contrast bg-accent-lo-contrast",
+        "hover:bg-accent-md-contrast",
         "pressed:bg-accent-hi-contrast",
       ],
       secondary: [

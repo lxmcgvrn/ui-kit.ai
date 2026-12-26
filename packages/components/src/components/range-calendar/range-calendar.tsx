@@ -202,7 +202,7 @@ RangeCalendarCell.displayName = "RangeCalendarCell";
 const cellStyles = tv({
   base: [
     "group/day cursor-pointer outline-0",
-    "selected:bg-accent-md-contrast/20",
+    "selected:bg-accent-lo-contrast/20",
     "selection-start:rounded-s-full selection-end:rounded-e-full",
     "in-[td:first-child,td:has([data-outside-month])+td]:rounded-s-full",
     "in-[td:last-child,td:has(+td_[data-outside-month])]:rounded-e-full",
@@ -217,10 +217,10 @@ const dayStyles = tv({
     "relative flex size-9 items-center justify-center rounded-full",
     "text-hi-contrast text-sm tabular-nums",
     "group-data-today/day:font-semibold",
-    "group-hover/day:bg-accent-md-contrast/20",
+    "group-hover/day:bg-accent-lo-contrast/20",
     "group-pressed/day:bg-tint-hi-contrast",
-    "group-selection-start/day:bg-accent-md-contrast group-selection-start/day:text-on-accent",
-    "group-selection-end/day:bg-accent-md-contrast group-selection-end/day:text-on-accent",
+    "group-selection-start/day:bg-accent-lo-contrast group-selection-start/day:text-on-accent",
+    "group-selection-end/day:bg-accent-lo-contrast group-selection-end/day:text-on-accent",
     "group-unavailable/day:line-through",
     "group-disabled/day:text-placeholder",
     "outline-focus group-focus-visible/day:outline-2 group-focus-visible/day:outline-offset-2",

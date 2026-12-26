@@ -90,7 +90,7 @@ const BG_BASE_RAISED: ShadeLightDark = {
   },
 };
 
-const BG_ACCENT_MD_CONTRAST: ShadeLightDark = {
+const BG_ACCENT_LO_CONTRAST: ShadeLightDark = {
   dark: {
     muted: (hsl) => {
       const contrastRatio = wcagContrast(hsl, BG_BASE.dark.muted(hsl));
@@ -133,7 +133,7 @@ const TEXT_ON_ACCENT: ShadeLightDark = {
   dark: {
     muted: (hsl) => {
       const contrastRatio = wcagContrast(
-        BG_ACCENT_MD_CONTRAST.dark.muted(hsl),
+        BG_ACCENT_LO_CONTRAST.dark.muted(hsl),
         TEXT_HI_CONTRAST.dark.muted(hsl),
       );
 
@@ -145,7 +145,7 @@ const TEXT_ON_ACCENT: ShadeLightDark = {
     },
     vibrant: (hsl) => {
       const contrastRatio = wcagContrast(
-        BG_ACCENT_MD_CONTRAST.dark.vibrant(hsl),
+        BG_ACCENT_LO_CONTRAST.dark.vibrant(hsl),
         TEXT_HI_CONTRAST.dark.vibrant(hsl),
       );
 
@@ -159,7 +159,7 @@ const TEXT_ON_ACCENT: ShadeLightDark = {
   light: {
     muted: (hsl) => {
       const contrastRatio = wcagContrast(
-        BG_ACCENT_MD_CONTRAST.light.muted(hsl),
+        BG_ACCENT_LO_CONTRAST.light.muted(hsl),
         TEXT_HI_CONTRAST.dark.muted(hsl),
       );
 
@@ -171,7 +171,7 @@ const TEXT_ON_ACCENT: ShadeLightDark = {
     },
     vibrant: (hsl) => {
       const contrastRatio = wcagContrast(
-        BG_ACCENT_MD_CONTRAST.light.vibrant(hsl),
+        BG_ACCENT_LO_CONTRAST.light.vibrant(hsl),
         TEXT_HI_CONTRAST.dark.vibrant(hsl),
       );
 
@@ -188,16 +188,15 @@ const toHsl = converter("hsl");
 const toOklch = converter("oklch");
 
 /**
- * Lightens or darkens the accent color, whichever gives the text on it more contrast, or less if
- * the step is negative. OKLCH makes a step look the same size in every color.
+ * Moves the accent color away from the page: lighter in dark mode, and darker in light mode. OKLCH
+ * makes a step look the same size in every color.
  */
 function stepAccent(step: number): ShadeLightDark {
   const shade =
     (mode: "dark" | "light", tone: "muted" | "vibrant"): ShadeFn =>
     (hsl) => {
-      const accent = toOklch(BG_ACCENT_MD_CONTRAST[mode][tone](hsl));
-      const text = toOklch(TEXT_ON_ACCENT[mode][tone](hsl));
-      const l = accent.l + (text.l > accent.l ? -step : step);
+      const accent = toOklch(BG_ACCENT_LO_CONTRAST[mode][tone](hsl));
+      const l = accent.l + (mode === "dark" ? step : -step);
 
       return toHsl(clampChroma({ ...accent, l }, "oklch"));
     };
@@ -211,8 +210,8 @@ function stepAccent(step: number): ShadeLightDark {
   };
 }
 
-const BG_ACCENT_HI_CONTRAST = stepAccent(0.025);
-const BG_ACCENT_LO_CONTRAST = stepAccent(-0.025);
+const BG_ACCENT_MD_CONTRAST = stepAccent(0.025);
+const BG_ACCENT_HI_CONTRAST = stepAccent(0.05);
 
 /**
  * A button's hover color, darkened in light mode and lightened in dark mode until it has a
@@ -228,7 +227,7 @@ function outlineFocus(mode: "dark" | "light"): ShadeFn {
     const isFaint = (color: Hsl) =>
       backgrounds.some((background) => wcagContrast(color, background) < 3);
 
-    let color = BG_ACCENT_LO_CONTRAST[mode].vibrant(hsl);
+    let color = BG_ACCENT_MD_CONTRAST[mode].vibrant(hsl);
     while (isFaint(color) && color.l > 0 && color.l < 1) {
       color = { ...color, l: Math.min(1, Math.max(0, color.l + step)) };
     }
