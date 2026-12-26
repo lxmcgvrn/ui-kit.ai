@@ -73,6 +73,301 @@ import { Description, SwitchButton, SwitchField } from "@ui-kit.ai/components";
 </SwitchField>
 ```
 
+### With React Hook Form
+
+Wrap each field in `Controller` to get its value and error. See [React Hook Form's docs](https://react-hook-form.com/get-started#IntegratingwithUIlibraries) for more.
+
+```tsx
+import { Button, FieldError, Form, SwitchButton, SwitchField } from "@ui-kit.ai/components";
+import { Controller, useForm } from "react-hook-form";
+
+export default function SwitchFieldWithReactHookForm({
+  onSubmit,
+}: {
+  onSubmit?: (values: { automaticUpdates: boolean }) => void;
+}) {
+  const { control, handleSubmit } = useForm({
+    defaultValues: { automaticUpdates: false },
+  });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={handleSubmit((values) => onSubmit?.(values))}
+      validationBehavior="aria"
+    >
+      <Controller
+        control={control}
+        name="automaticUpdates"
+        render={({
+          field: { name, onBlur, onChange, ref, value },
+          fieldState,
+        }) => (
+          <SwitchField
+            inputRef={ref}
+            isInvalid={fieldState.invalid}
+            isRequired
+            isSelected={value}
+            name={name}
+            onBlur={onBlur}
+            onChange={onChange}
+          >
+            <SwitchButton>Automatic updates</SwitchButton>
+            <FieldError>{fieldState.error?.message}</FieldError>
+          </SwitchField>
+        )}
+        rules={{ required: "Your team requires automatic updates" }}
+      />
+      <Button type="submit" variant="primary">
+        Save
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With TanStack Form
+
+Wrap each field in `form.Field` to get its value and errors. See [TanStack Form's docs](https://tanstack.com/form/latest/docs/framework/react/guides/ui-libraries) for more.
+
+```tsx
+import { revalidateLogic, useForm } from "@tanstack/react-form";
+import { Button, FieldError, Form, SwitchButton, SwitchField } from "@ui-kit.ai/components";
+import { useRef } from "react";
+
+export default function SwitchFieldWithTanStackForm({
+  onSubmit,
+}: {
+  onSubmit?: (values: { automaticUpdates: boolean }) => void;
+}) {
+  const control = useRef<HTMLInputElement>(null);
+  const form = useForm({
+    defaultValues: { automaticUpdates: false },
+    onSubmit: ({ value }) => onSubmit?.(value),
+    // TanStack Form doesn't move focus, so focus the control when a submit fails.
+    onSubmitInvalid: () => control.current?.focus(),
+    validationLogic: revalidateLogic(),
+  });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void form.handleSubmit();
+      }}
+      validationBehavior="aria"
+    >
+      <form.Field
+        name="automaticUpdates"
+        validators={{
+          onDynamic: ({ value }) =>
+            value ? undefined : "Your team requires automatic updates",
+        }}
+      >
+        {(field) => (
+          <SwitchField
+            inputRef={control}
+            isInvalid={!field.state.meta.isValid}
+            isRequired
+            isSelected={field.state.value}
+            name={field.name}
+            onBlur={field.handleBlur}
+            onChange={field.handleChange}
+          >
+            <SwitchButton>Automatic updates</SwitchButton>
+            <FieldError>{field.state.meta.errors[0]}</FieldError>
+          </SwitchField>
+        )}
+      </form.Field>
+      <Button type="submit" variant="primary">
+        Save
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Conform
+
+Call the `useForm` hook to get the name and errors of each field. See [Conform's docs](https://conform.guide/integration/ui-libraries) for more.
+
+```tsx
+import { BaseControl, useControl, useForm } from "@conform-to/react/future";
+import { coerceFormValue } from "@conform-to/valibot/future";
+import { Button, FieldError, Form, SwitchButton, SwitchField } from "@ui-kit.ai/components";
+import { useRef } from "react";
+import * as v from "valibot";
+
+// A switch that is off sends nothing, so count it as false.
+const schema = coerceFormValue(
+  v.object({
+    automaticUpdates: v.pipe(
+      v.optional(v.boolean(), false),
+      v.value(true, "Your team requires automatic updates"),
+    ),
+  }),
+);
+
+export default function SwitchFieldWithConform({
+  onSubmit,
+}: {
+  onSubmit?: (values: { automaticUpdates: boolean }) => void;
+}) {
+  const { fields, form } = useForm(schema, {
+    onSubmit: (event, { value }) => {
+      event.preventDefault();
+      onSubmit?.(value);
+    },
+    shouldRevalidate: "onInput",
+  });
+  const control = useRef<HTMLInputElement>(null);
+  const { blur, change, checked, register } = useControl({
+    defaultChecked: false,
+    onFocus: () => control.current?.focus(),
+  });
+
+  return (
+    <Form {...form.props} className="w-full max-w-sm" validationBehavior="aria">
+      {/* React Aria sets this value without an input event, so Conform reads a named base control in its place. */}
+      <BaseControl
+        defaultChecked={false}
+        name={fields.automaticUpdates.name}
+        ref={register}
+        type="checkbox"
+      />
+      <SwitchField
+        inputRef={control}
+        isInvalid={!fields.automaticUpdates.valid}
+        isRequired
+        isSelected={checked ?? false}
+        onBlur={blur}
+        onChange={change}
+      >
+        <SwitchButton>Automatic updates</SwitchButton>
+        <FieldError>{fields.automaticUpdates.errors}</FieldError>
+      </SwitchField>
+      <Button type="submit" variant="primary">
+        Save
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Formisch
+
+Wrap each field in `Field` to get its value and validation errors. See [Formisch's docs](https://formisch.dev/react/guides/react-aria/) for more.
+
+```tsx
+import { Field, handleSubmit, useForm } from "@formisch/react";
+import { Button, FieldError, Form, SwitchButton, SwitchField } from "@ui-kit.ai/components";
+import * as v from "valibot";
+
+const schema = v.object({
+  automaticUpdates: v.pipe(
+    v.boolean(),
+    v.value(true, "Your team requires automatic updates"),
+  ),
+});
+
+export default function SwitchFieldWithFormisch({
+  onSubmit,
+}: {
+  onSubmit?: (values: { automaticUpdates: boolean }) => void;
+}) {
+  const form = useForm({ initialInput: { automaticUpdates: false }, schema });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={handleSubmit(form, (output) => onSubmit?.(output))}
+      validationBehavior="aria"
+    >
+      <Field of={form} path={["automaticUpdates"]}>
+        {(field) => (
+          <SwitchField
+            inputRef={field.props.ref}
+            isInvalid={field.errors !== null}
+            isRequired
+            isSelected={field.input}
+            name={field.props.name}
+            onBlur={field.props.onBlur}
+            onChange={field.onChange}
+            onFocus={field.props.onFocus}
+          >
+            <SwitchButton>Automatic updates</SwitchButton>
+            <FieldError>{field.errors?.[0]}</FieldError>
+          </SwitchField>
+        )}
+      </Field>
+      <Button type="submit" variant="primary">
+        Save
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Formik
+
+Call the `useFormik` hook to get the value and error of each field. See [Formik's docs](https://formik.org/docs/api/useFormik) for more.
+
+```tsx
+import { Button, FieldError, Form, SwitchButton, SwitchField } from "@ui-kit.ai/components";
+import { useFormik } from "formik";
+import { useRef } from "react";
+
+export default function SwitchFieldWithFormik({
+  onSubmit,
+}: {
+  onSubmit?: (values: { automaticUpdates: boolean }) => void;
+}) {
+  const control = useRef<HTMLInputElement>(null);
+  const formik = useFormik({
+    initialValues: { automaticUpdates: false },
+    onSubmit: (values) => onSubmit?.(values),
+    validate,
+  });
+  const { error, touched } = formik.getFieldMeta("automaticUpdates");
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={(event) => {
+        formik.handleSubmit(event);
+        // Formik doesn't move focus, and sets its errors after this handler, so validate again.
+        if (validate(formik.values).automaticUpdates !== undefined) {
+          control.current?.focus();
+        }
+      }}
+      validationBehavior="aria"
+    >
+      <SwitchField
+        inputRef={control}
+        isInvalid={touched && error !== undefined}
+        isRequired
+        isSelected={formik.values.automaticUpdates}
+        name="automaticUpdates"
+        onChange={(value) => formik.setFieldValue("automaticUpdates", value)}
+      >
+        <SwitchButton>Automatic updates</SwitchButton>
+        <FieldError>{error}</FieldError>
+      </SwitchField>
+      <Button type="submit" variant="primary">
+        Save
+      </Button>
+    </Form>
+  );
+}
+
+function validate(values: { automaticUpdates: boolean }) {
+  return values.automaticUpdates
+    ? {}
+    : { automaticUpdates: "Your team requires automatic updates" };
+}
+```
+
 ## Props
 
 ### SwitchField

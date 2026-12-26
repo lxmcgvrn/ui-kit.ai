@@ -1,5 +1,5 @@
 import { createRef } from "react";
-import { expect, test, vi } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { render } from "vitest-browser-react";
 import { userEvent } from "vitest/browser";
 
@@ -7,6 +7,11 @@ import { Button } from "../button/button";
 import { Description } from "../description/description";
 import { FieldError } from "../field-error/field-error";
 import { Label } from "../label/label";
+import RadioGroupWithConform from "./examples/with-conform";
+import RadioGroupWithFormik from "./examples/with-formik";
+import RadioGroupWithFormisch from "./examples/with-formisch";
+import RadioGroupWithReactHookForm from "./examples/with-react-hook-form";
+import RadioGroupWithTanStackForm from "./examples/with-tanstack-form";
 import { RadioButton, RadioField, RadioGroup } from "./radio-group";
 
 const children = (
@@ -210,4 +215,99 @@ test("gives refs to each of its parts", async () => {
   expect(refs.field.current).toBe(screen.getByTestId("field").element());
   expect(refs.button.current).toBe(screen.getByText("Light").element());
   expect(refs.input.current).toBe(screen.getByRole("radio").element());
+});
+
+describe.each([
+  { Example: RadioGroupWithReactHookForm, library: "React Hook Form" },
+  { Example: RadioGroupWithTanStackForm, library: "TanStack Form" },
+  { Example: RadioGroupWithConform, library: "Conform" },
+  { Example: RadioGroupWithFormisch, library: "Formisch" },
+  { Example: RadioGroupWithFormik, library: "Formik" },
+])("with $library", ({ Example }) => {
+  test("shows no error before it's submitted", async () => {
+    const screen = await render(<Example />);
+    const control = screen.getByRole("radio", { name: "Patch" });
+
+    await userEvent.tab();
+    await expect.element(control).toHaveFocus();
+    await userEvent.tab();
+
+    await expect
+      .element(screen.getByText("Choose a release type"))
+      .not.toBeInTheDocument();
+  });
+
+  test("shows its error, focuses it and doesn't submit when a submit fails", async () => {
+    const onSubmit = vi.fn();
+    const screen = await render(<Example onSubmit={onSubmit} />);
+    const control = screen.getByRole("radio", { name: "Patch" });
+
+    await screen.getByRole("button", { name: "Publish" }).click();
+
+    await expect
+      .element(screen.getByText("Choose a release type"))
+      .toBeVisible();
+    await expect
+      .element(control)
+      .toHaveAccessibleDescription("Choose a release type");
+    await expect.element(screen.getByRole("radiogroup")).toBeInvalid();
+    await expect.element(control).toHaveFocus();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  test("focuses it again when another submit fails", async () => {
+    const screen = await render(<Example />);
+    const control = screen.getByRole("radio", { name: "Patch" });
+    await screen.getByRole("button", { name: "Publish" }).click();
+    await expect.element(control).toHaveFocus();
+
+    await screen.getByRole("button", { name: "Publish" }).click();
+
+    await expect.element(control).toHaveFocus();
+  });
+
+  test("clears its error as soon as it's fixed", async () => {
+    const screen = await render(<Example />);
+    await screen.getByRole("button", { name: "Publish" }).click();
+    await expect
+      .element(screen.getByText("Choose a release type"))
+      .toBeVisible();
+
+    await screen.getByText("Minor").click();
+
+    await expect
+      .element(screen.getByText("Choose a release type"))
+      .not.toBeInTheDocument();
+  });
+
+  test("submits its value", async () => {
+    const onSubmit = vi.fn();
+    const screen = await render(<Example onSubmit={onSubmit} />);
+
+    await screen.getByText("Minor").click();
+    await screen.getByRole("button", { name: "Publish" }).click();
+
+    await expect
+      .poll(() => onSubmit)
+      .toHaveBeenCalledExactlyOnceWith({ release: "minor" });
+    await expect
+      .element(screen.getByText("Choose a release type"))
+      .not.toBeInTheDocument();
+  });
+
+  test("submits its value once it's fixed after a failed submit", async () => {
+    const onSubmit = vi.fn();
+    const screen = await render(<Example onSubmit={onSubmit} />);
+    await screen.getByRole("button", { name: "Publish" }).click();
+    await expect
+      .element(screen.getByText("Choose a release type"))
+      .toBeVisible();
+
+    await screen.getByText("Minor").click();
+    await screen.getByRole("button", { name: "Publish" }).click();
+
+    await expect
+      .poll(() => onSubmit)
+      .toHaveBeenCalledExactlyOnceWith({ release: "minor" });
+  });
 });

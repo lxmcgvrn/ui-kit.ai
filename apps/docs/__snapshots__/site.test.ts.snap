@@ -82,11 +82,13 @@ exports[`/docs/components/meter 1`] = `{"document":22719,"font":173580,"styleshe
 
 exports[`/docs/components/navigation-tree 1`] = `{"document":51382,"font":173580,"stylesheet":14699,"script":289874}`;
 
+exports[`/docs/components/number-field 1`] = `{"document":82821,"font":173580,"stylesheet":15598,"script":363418}`;
+
 exports[`/docs/components/popover 1`] = `{"document":35199,"font":173580,"stylesheet":14699,"script":290402}`;
 
 exports[`/docs/components/progress-bar 1`] = `{"document":26410,"font":173580,"stylesheet":15107,"script":291109}`;
 
-exports[`/docs/components/radio-group 1`] = `{"document":37000,"font":173580,"stylesheet":15294,"script":293164}`;
+exports[`/docs/components/radio-group 1`] = `{"document":70538,"font":173580,"stylesheet":15598,"script":356390}`;
 
 exports[`/docs/components/range-calendar 1`] = `{"document":42375,"font":173580,"stylesheet":14699,"script":314581}`;
 
@@ -98,7 +100,7 @@ exports[`/docs/components/skeleton 1`] = `{"document":16136,"font":173580,"style
 
 exports[`/docs/components/slider 1`] = `{"document":34506,"font":173580,"stylesheet":15598,"script":304816}`;
 
-exports[`/docs/components/switch-field 1`] = `{"document":31395,"font":173580,"stylesheet":15215,"script":291704}`;
+exports[`/docs/components/switch-field 1`] = `{"document":57523,"font":173580,"stylesheet":15598,"script":354860}`;
 
 exports[`/docs/components/table 1`] = `{"document":71243,"font":173580,"stylesheet":14699,"script":294787}`;
 

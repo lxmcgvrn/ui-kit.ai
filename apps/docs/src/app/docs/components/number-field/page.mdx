@@ -1,0 +1,93 @@
+import NumberFieldDefault from "@ui-kit.ai/components/number-field/examples/default";
+import NumberFieldIsDisabled from "@ui-kit.ai/components/number-field/examples/is-disabled";
+import NumberFieldFormatOptions from "@ui-kit.ai/components/number-field/examples/format-options";
+import NumberFieldIsInvalid from "@ui-kit.ai/components/number-field/examples/is-invalid";
+import NumberFieldWithReactHookForm from "@ui-kit.ai/components/number-field/examples/with-react-hook-form";
+import NumberFieldWithTanStackForm from "@ui-kit.ai/components/number-field/examples/with-tanstack-form";
+import NumberFieldWithConform from "@ui-kit.ai/components/number-field/examples/with-conform";
+import NumberFieldWithFormisch from "@ui-kit.ai/components/number-field/examples/with-formisch";
+import NumberFieldWithFormik from "@ui-kit.ai/components/number-field/examples/with-formik";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("number-field");
+
+<ComponentHeader name="number-field" />
+
+<ComponentPreview name="number-field/default">
+  <NumberFieldDefault />
+</ComponentPreview>
+
+## Examples
+
+### Disabled
+
+<ComponentPreview name="number-field/is-disabled">
+  <NumberFieldIsDisabled />
+</ComponentPreview>
+
+### Format
+
+<ComponentPreview name="number-field/format-options">
+  <NumberFieldFormatOptions />
+</ComponentPreview>
+
+### Invalid
+
+<ComponentPreview name="number-field/is-invalid">
+  <NumberFieldIsInvalid />
+</ComponentPreview>
+
+### With React Hook Form
+
+Wrap each field in `Controller` to get its value and error. See [React Hook Form's docs](https://react-hook-form.com/get-started#IntegratingwithUIlibraries) for more.
+
+<ComponentPreview name="number-field/with-react-hook-form">
+  <NumberFieldWithReactHookForm />
+</ComponentPreview>
+
+### With TanStack Form
+
+Wrap each field in `form.Field` to get its value and errors. See [TanStack Form's docs](https://tanstack.com/form/latest/docs/framework/react/guides/ui-libraries) for more.
+
+<ComponentPreview name="number-field/with-tanstack-form">
+  <NumberFieldWithTanStackForm />
+</ComponentPreview>
+
+### With Conform
+
+Call the `useForm` hook to get the name and errors of each field. See [Conform's docs](https://conform.guide/integration/ui-libraries) for more.
+
+<ComponentPreview name="number-field/with-conform">
+  <NumberFieldWithConform />
+</ComponentPreview>
+
+### With Formisch
+
+Wrap each field in `Field` to get its value and validation errors. See [Formisch's docs](https://formisch.dev/react/guides/react-aria/) for more.
+
+<ComponentPreview name="number-field/with-formisch">
+  <NumberFieldWithFormisch />
+</ComponentPreview>
+
+### With Formik
+
+Call the `useFormik` hook to get the value and error of each field. See [Formik's docs](https://formik.org/docs/api/useFormik) for more.
+
+<ComponentPreview name="number-field/with-formik">
+  <NumberFieldWithFormik />
+</ComponentPreview>
+
+## Props
+
+### NumberField
+
+<Props component="NumberField" />
+
+### NumberFieldDecrementButton
+
+<Props component="NumberFieldDecrementButton" />
+
+### NumberFieldIncrementButton
+
+<Props component="NumberFieldIncrementButton" />

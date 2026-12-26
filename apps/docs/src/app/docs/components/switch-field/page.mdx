@@ -3,6 +3,11 @@ import SwitchFieldDescription from "@ui-kit.ai/components/switch-field/examples/
 import SwitchFieldIsDisabled from "@ui-kit.ai/components/switch-field/examples/is-disabled";
 import SwitchFieldIsInvalid from "@ui-kit.ai/components/switch-field/examples/is-invalid";
 import SwitchFieldOnTheRight from "@ui-kit.ai/components/switch-field/examples/on-the-right";
+import SwitchFieldWithReactHookForm from "@ui-kit.ai/components/switch-field/examples/with-react-hook-form";
+import SwitchFieldWithTanStackForm from "@ui-kit.ai/components/switch-field/examples/with-tanstack-form";
+import SwitchFieldWithConform from "@ui-kit.ai/components/switch-field/examples/with-conform";
+import SwitchFieldWithFormisch from "@ui-kit.ai/components/switch-field/examples/with-formisch";
+import SwitchFieldWithFormik from "@ui-kit.ai/components/switch-field/examples/with-formik";
 
 import { getComponentMetadata } from "../../../../lib/pages";
 
@@ -38,6 +43,46 @@ export const generateMetadata = () => getComponentMetadata("switch-field");
 
 <ComponentPreview name="switch-field/on-the-right">
   <SwitchFieldOnTheRight />
+</ComponentPreview>
+
+### With React Hook Form
+
+Wrap each field in `Controller` to get its value and error. See [React Hook Form's docs](https://react-hook-form.com/get-started#IntegratingwithUIlibraries) for more.
+
+<ComponentPreview name="switch-field/with-react-hook-form">
+  <SwitchFieldWithReactHookForm />
+</ComponentPreview>
+
+### With TanStack Form
+
+Wrap each field in `form.Field` to get its value and errors. See [TanStack Form's docs](https://tanstack.com/form/latest/docs/framework/react/guides/ui-libraries) for more.
+
+<ComponentPreview name="switch-field/with-tanstack-form">
+  <SwitchFieldWithTanStackForm />
+</ComponentPreview>
+
+### With Conform
+
+Call the `useForm` hook to get the name and errors of each field. See [Conform's docs](https://conform.guide/integration/ui-libraries) for more.
+
+<ComponentPreview name="switch-field/with-conform">
+  <SwitchFieldWithConform />
+</ComponentPreview>
+
+### With Formisch
+
+Wrap each field in `Field` to get its value and validation errors. See [Formisch's docs](https://formisch.dev/react/guides/react-aria/) for more.
+
+<ComponentPreview name="switch-field/with-formisch">
+  <SwitchFieldWithFormisch />
+</ComponentPreview>
+
+### With Formik
+
+Call the `useFormik` hook to get the value and error of each field. See [Formik's docs](https://formik.org/docs/api/useFormik) for more.
+
+<ComponentPreview name="switch-field/with-formik">
+  <SwitchFieldWithFormik />
 </ComponentPreview>
 
 ## Props

@@ -1,10 +1,16 @@
 import { createRef } from "react";
-import { expect, test, vi } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { render } from "vitest-browser-react";
+import { userEvent } from "vitest/browser";
 
 import { Button } from "../button/button";
 import { Description } from "../description/description";
 import { FieldError } from "../field-error/field-error";
+import SwitchFieldWithConform from "./examples/with-conform";
+import SwitchFieldWithFormik from "./examples/with-formik";
+import SwitchFieldWithFormisch from "./examples/with-formisch";
+import SwitchFieldWithReactHookForm from "./examples/with-react-hook-form";
+import SwitchFieldWithTanStackForm from "./examples/with-tanstack-form";
 import { SwitchButton, SwitchField } from "./switch-field";
 
 test("turns on and off when its label is clicked", async () => {
@@ -185,4 +191,117 @@ test("focuses its control when its label is clicked", async () => {
   await expect
     .element(screen.getByRole("switch", { name: "Name" }))
     .toHaveFocus();
+});
+
+describe.each([
+  { Example: SwitchFieldWithReactHookForm, library: "React Hook Form" },
+  { Example: SwitchFieldWithTanStackForm, library: "TanStack Form" },
+  { Example: SwitchFieldWithConform, library: "Conform" },
+  { Example: SwitchFieldWithFormisch, library: "Formisch" },
+  { Example: SwitchFieldWithFormik, library: "Formik" },
+])("with $library", ({ Example }) => {
+  test("marks it required, and shows no error before it's submitted", async () => {
+    const screen = await render(<Example />);
+    const control = screen.getByRole("switch", {
+      name: "Automatic updates",
+    });
+
+    await screen.getByText("Automatic updates", { exact: true }).click();
+    await screen.getByText("Automatic updates", { exact: true }).click();
+    await userEvent.tab();
+
+    await expect
+      .element(screen.getByText("Your team requires automatic updates"))
+      .not.toBeInTheDocument();
+    await expect.element(control).toBeRequired();
+    await expect.element(control).not.toBeInvalid();
+  });
+
+  test("shows its error, focuses it and doesn't submit when a submit fails", async () => {
+    const onSubmit = vi.fn();
+    const screen = await render(<Example onSubmit={onSubmit} />);
+    const control = screen.getByRole("switch", {
+      name: "Automatic updates",
+    });
+
+    await screen.getByRole("button", { name: "Save" }).click();
+
+    await expect
+      .element(screen.getByText("Your team requires automatic updates"))
+      .toBeVisible();
+    await expect
+      .element(control)
+      .toHaveAccessibleDescription("Your team requires automatic updates");
+    await expect.element(control).toBeInvalid();
+    await expect.element(control).toHaveFocus();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  test("focuses it again when another submit fails", async () => {
+    const screen = await render(<Example />);
+    const control = screen.getByRole("switch", {
+      name: "Automatic updates",
+    });
+    await screen.getByRole("button", { name: "Save" }).click();
+    await expect.element(control).toHaveFocus();
+
+    await screen.getByRole("button", { name: "Save" }).click();
+
+    await expect.element(control).toHaveFocus();
+  });
+
+  test("clears its error as soon as it's fixed, and shows it again once it's broken", async () => {
+    const screen = await render(<Example />);
+    const control = screen.getByRole("switch", {
+      name: "Automatic updates",
+    });
+    await screen.getByRole("button", { name: "Save" }).click();
+    await expect
+      .element(screen.getByText("Your team requires automatic updates"))
+      .toBeVisible();
+
+    await screen.getByText("Automatic updates", { exact: true }).click();
+
+    await expect
+      .element(screen.getByText("Your team requires automatic updates"))
+      .not.toBeInTheDocument();
+    await expect.element(control).not.toBeInvalid();
+
+    await screen.getByText("Automatic updates", { exact: true }).click();
+
+    await expect
+      .element(screen.getByText("Your team requires automatic updates"))
+      .toBeVisible();
+  });
+
+  test("submits its value", async () => {
+    const onSubmit = vi.fn();
+    const screen = await render(<Example onSubmit={onSubmit} />);
+
+    await screen.getByText("Automatic updates", { exact: true }).click();
+    await screen.getByRole("button", { name: "Save" }).click();
+
+    await expect
+      .poll(() => onSubmit)
+      .toHaveBeenCalledExactlyOnceWith({ automaticUpdates: true });
+    await expect
+      .element(screen.getByText("Your team requires automatic updates"))
+      .not.toBeInTheDocument();
+  });
+
+  test("submits its value once it's fixed after a failed submit", async () => {
+    const onSubmit = vi.fn();
+    const screen = await render(<Example onSubmit={onSubmit} />);
+    await screen.getByRole("button", { name: "Save" }).click();
+    await expect
+      .element(screen.getByText("Your team requires automatic updates"))
+      .toBeVisible();
+
+    await screen.getByText("Automatic updates", { exact: true }).click();
+    await screen.getByRole("button", { name: "Save" }).click();
+
+    await expect
+      .poll(() => onSubmit)
+      .toHaveBeenCalledExactlyOnceWith({ automaticUpdates: true });
+  });
 });
