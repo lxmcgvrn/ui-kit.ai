@@ -25,6 +25,7 @@ import {
   collectionHeaderStyles,
   collectionItemStyles,
   collectionItemTextStyles,
+  collectionSectionStyles,
   collectionStyles,
 } from "../../styles/collection";
 
@@ -87,7 +88,7 @@ export function NavigationTreeSection<T extends object>(
   return (
     <RACNavigationTreeSection
       {...props}
-      className={twMerge("not-first:mt-4", props.className)}
+      className={twMerge(collectionSectionStyles(), props.className)}
     />
   );
 }
