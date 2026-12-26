@@ -9,7 +9,7 @@ import type {
 } from "react-aria-components";
 
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
-import { useContext } from "react";
+import { useContext, useEffect, useRef } from "react";
 import {
   Calendar as RACCalendar,
   CalendarCell as RACCalendarCell,
@@ -18,6 +18,7 @@ import {
   CalendarGridHeader as RACCalendarGridHeader,
   CalendarHeaderCell as RACCalendarHeaderCell,
   CalendarHeading as RACCalendarHeading,
+  CalendarStateContext as RACCalendarStateContext,
   RangeCalendarStateContext as RACRangeCalendarStateContext,
 } from "react-aria-components";
 import { tv, twMerge } from "tailwind-variants";
@@ -25,6 +26,7 @@ import { tv, twMerge } from "tailwind-variants";
 import type { RangeCalendar } from "../range-calendar/range-calendar";
 
 import { mergeClassName } from "../../lib/merge-class-name";
+import { calendarStyles } from "../../styles/calendar";
 import { Button } from "../button/button";
 
 /* -----------------------------------------------------------------------------
@@ -61,17 +63,45 @@ export function Calendar<
   return (
     <RACCalendar
       {...props}
-      className={mergeClassName(
-        // as tall as six weeks, so that nothing around it moves as the month changes
-        "relative min-h-63 w-fit",
-        props.className,
-      )}
+      className={mergeClassName(calendarStyles(), props.className)}
     >
-      {children}
+      {(renderProps) => (
+        <>
+          {typeof children === "function" ? children(renderProps) : children}
+          <SelectedMonth />
+        </>
+      )}
     </RACCalendar>
   );
 }
 Calendar.displayName = "Calendar";
+
+/**
+ * Shows the month of a date set outside the calendar, such as one typed in a field beside it. React Aria only does so
+ * as a calendar opens.
+ */
+function SelectedMonth() {
+  const state = useContext(RACCalendarStateContext);
+  const value = state?.value;
+  // Several dates have no one month to show.
+  const date = value != null && "compare" in value ? value : null;
+  const previousRef = useRef(date);
+
+  useEffect(() => {
+    const previous = previousRef.current;
+    previousRef.current = date;
+    if (state == null || date == null) {
+      return;
+    }
+    // A date picked in the calendar already has the focus, so this only moves for one set outside it.
+    if (previous == null || date.compare(previous) !== 0) {
+      state.setFocusedDate(date);
+    }
+  }, [date, state]);
+
+  return null;
+}
+SelectedMonth.displayName = "SelectedMonth";
 
 /* -----------------------------------------------------------------------------
  * CalendarHeader

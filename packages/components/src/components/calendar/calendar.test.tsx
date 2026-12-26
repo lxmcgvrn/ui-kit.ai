@@ -79,6 +79,24 @@ test("names the month it shows, and changes it with its buttons", async () => {
   await expect.element(screen.getByText("June 2026")).toBeVisible();
 });
 
+test("shows the month of a date set from outside, and stays on the month a user moves to", async () => {
+  const calendar = (date: string) => (
+    <Calendar aria-label="Release" value={parseDate(date)} />
+  );
+  const screen = await render(calendar("2026-06-18"));
+
+  await screen.rerender(calendar("2026-09-18"));
+  await expect
+    .element(screen.getByRole("grid", { name: /September 2026/ }))
+    .toBeVisible();
+
+  await screen.getByRole("button", { name: "Next" }).first().click();
+  await screen.rerender(calendar("2026-09-18"));
+  await expect
+    .element(screen.getByRole("grid", { name: /October 2026/ }))
+    .toBeVisible();
+});
+
 test("shows a grid for each of several months", async () => {
   const screen = await render(
     <Calendar

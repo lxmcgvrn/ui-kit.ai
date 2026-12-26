@@ -13,6 +13,7 @@ import {
 } from "react-aria-components";
 
 import { mergeClassName } from "../../lib/merge-class-name";
+import { calendarStyles } from "../../styles/calendar";
 import { CalendarGrid, CalendarHeader } from "../calendar/calendar";
 
 export interface RangeCalendarProps<
@@ -42,11 +43,7 @@ export function RangeCalendar<T extends RACDateValue = RACDateValue>({
   return (
     <RACRangeCalendar
       {...props}
-      className={mergeClassName(
-        // as tall as six weeks, so that nothing around it moves as the month changes
-        "relative min-h-63 w-fit",
-        props.className,
-      )}
+      className={mergeClassName(calendarStyles(), props.className)}
       ref={ref}
     >
       {(renderProps) => (
