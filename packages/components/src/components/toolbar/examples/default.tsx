@@ -1,11 +1,17 @@
+"use client";
+
 import {
   IconArrowBackUp,
   IconArrowForwardUp,
-  IconBold,
-  IconItalic,
-  IconUnderline,
+  IconLayoutAlignCenter,
+  IconLayoutAlignCenterFilled,
+  IconLayoutAlignLeft,
+  IconLayoutAlignLeftFilled,
+  IconLayoutAlignRight,
+  IconLayoutAlignRightFilled,
 } from "@tabler/icons-react";
 import {
+  AnimatedIcon,
   Button,
   Separator,
   ToggleButton,
@@ -15,20 +21,40 @@ import {
 
 export default function ToolbarDefault() {
   return (
-    <Toolbar aria-label="Formatting">
-      <ToggleButtonGroup
-        aria-label="Text style"
-        defaultSelectedKeys={["bold"]}
-        selectionMode="multiple"
-      >
-        <ToggleButton aria-label="Bold" id="bold" isIcon>
-          <IconBold aria-hidden />
+    <Toolbar aria-label="Drawing">
+      <ToggleButtonGroup aria-label="Alignment" defaultSelectedKeys={["left"]}>
+        <ToggleButton aria-label="Left" id="left" isIcon>
+          {({ isSelected }) => (
+            <AnimatedIcon aria-hidden>
+              {isSelected ? (
+                <IconLayoutAlignLeftFilled />
+              ) : (
+                <IconLayoutAlignLeft />
+              )}
+            </AnimatedIcon>
+          )}
         </ToggleButton>
-        <ToggleButton aria-label="Italic" id="italic" isIcon>
-          <IconItalic aria-hidden />
+        <ToggleButton aria-label="Center" id="center" isIcon>
+          {({ isSelected }) => (
+            <AnimatedIcon aria-hidden>
+              {isSelected ? (
+                <IconLayoutAlignCenterFilled />
+              ) : (
+                <IconLayoutAlignCenter />
+              )}
+            </AnimatedIcon>
+          )}
         </ToggleButton>
-        <ToggleButton aria-label="Underline" id="underline" isIcon>
-          <IconUnderline aria-hidden />
+        <ToggleButton aria-label="Right" id="right" isIcon>
+          {({ isSelected }) => (
+            <AnimatedIcon aria-hidden>
+              {isSelected ? (
+                <IconLayoutAlignRightFilled />
+              ) : (
+                <IconLayoutAlignRight />
+              )}
+            </AnimatedIcon>
+          )}
         </ToggleButton>
       </ToggleButtonGroup>
       <Separator />

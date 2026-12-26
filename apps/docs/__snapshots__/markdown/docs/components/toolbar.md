@@ -6,23 +6,39 @@
 -   [React Aria](https://react-aria.adobe.com/Toolbar)
 
 ```tsx
-import { IconArrowBackUp, IconArrowForwardUp, IconBold, IconItalic, IconUnderline } from "@tabler/icons-react";
-import { Button, Separator, ToggleButton, ToggleButtonGroup, Toolbar } from "@ui-kit.ai/components";
+import { IconArrowBackUp, IconArrowForwardUp, IconLayoutAlignCenter, IconLayoutAlignCenterFilled, IconLayoutAlignLeft, IconLayoutAlignLeftFilled, IconLayoutAlignRight, IconLayoutAlignRightFilled } from "@tabler/icons-react";
+import { AnimatedIcon, Button, Separator, ToggleButton, ToggleButtonGroup, Toolbar } from "@ui-kit.ai/components";
 
-<Toolbar aria-label="Formatting">
-  <ToggleButtonGroup
-    aria-label="Text style"
-    defaultSelectedKeys={["bold"]}
-    selectionMode="multiple"
-  >
-    <ToggleButton aria-label="Bold" id="bold" isIcon>
-      <IconBold aria-hidden />
+<Toolbar aria-label="Drawing">
+  <ToggleButtonGroup aria-label="Alignment" defaultSelectedKeys={["left"]}>
+    <ToggleButton aria-label="Left" id="left" isIcon>
+      {({ isSelected }) => (
+        <AnimatedIcon aria-hidden>
+          {isSelected ? <IconLayoutAlignLeftFilled /> : <IconLayoutAlignLeft />}
+        </AnimatedIcon>
+      )}
     </ToggleButton>
-    <ToggleButton aria-label="Italic" id="italic" isIcon>
-      <IconItalic aria-hidden />
+    <ToggleButton aria-label="Center" id="center" isIcon>
+      {({ isSelected }) => (
+        <AnimatedIcon aria-hidden>
+          {isSelected ? (
+            <IconLayoutAlignCenterFilled />
+          ) : (
+            <IconLayoutAlignCenter />
+          )}
+        </AnimatedIcon>
+      )}
     </ToggleButton>
-    <ToggleButton aria-label="Underline" id="underline" isIcon>
-      <IconUnderline aria-hidden />
+    <ToggleButton aria-label="Right" id="right" isIcon>
+      {({ isSelected }) => (
+        <AnimatedIcon aria-hidden>
+          {isSelected ? (
+            <IconLayoutAlignRightFilled />
+          ) : (
+            <IconLayoutAlignRight />
+          )}
+        </AnimatedIcon>
+      )}
     </ToggleButton>
   </ToggleButtonGroup>
   <Separator />
@@ -40,23 +56,39 @@ import { Button, Separator, ToggleButton, ToggleButtonGroup, Toolbar } from "@ui
 ### Vertical
 
 ```tsx
-import { IconArrowBackUp, IconArrowForwardUp, IconBold, IconItalic, IconUnderline } from "@tabler/icons-react";
-import { Button, Separator, ToggleButton, ToggleButtonGroup, Toolbar } from "@ui-kit.ai/components";
+import { IconArrowBackUp, IconArrowForwardUp, IconLayoutAlignCenter, IconLayoutAlignCenterFilled, IconLayoutAlignLeft, IconLayoutAlignLeftFilled, IconLayoutAlignRight, IconLayoutAlignRightFilled } from "@tabler/icons-react";
+import { AnimatedIcon, Button, Separator, ToggleButton, ToggleButtonGroup, Toolbar } from "@ui-kit.ai/components";
 
-<Toolbar aria-label="Formatting" orientation="vertical">
-  <ToggleButtonGroup
-    aria-label="Text style"
-    defaultSelectedKeys={["bold"]}
-    selectionMode="multiple"
-  >
-    <ToggleButton aria-label="Bold" id="bold" isIcon>
-      <IconBold aria-hidden />
+<Toolbar aria-label="Drawing" orientation="vertical">
+  <ToggleButtonGroup aria-label="Alignment" defaultSelectedKeys={["left"]}>
+    <ToggleButton aria-label="Left" id="left" isIcon>
+      {({ isSelected }) => (
+        <AnimatedIcon aria-hidden>
+          {isSelected ? <IconLayoutAlignLeftFilled /> : <IconLayoutAlignLeft />}
+        </AnimatedIcon>
+      )}
     </ToggleButton>
-    <ToggleButton aria-label="Italic" id="italic" isIcon>
-      <IconItalic aria-hidden />
+    <ToggleButton aria-label="Center" id="center" isIcon>
+      {({ isSelected }) => (
+        <AnimatedIcon aria-hidden>
+          {isSelected ? (
+            <IconLayoutAlignCenterFilled />
+          ) : (
+            <IconLayoutAlignCenter />
+          )}
+        </AnimatedIcon>
+      )}
     </ToggleButton>
-    <ToggleButton aria-label="Underline" id="underline" isIcon>
-      <IconUnderline aria-hidden />
+    <ToggleButton aria-label="Right" id="right" isIcon>
+      {({ isSelected }) => (
+        <AnimatedIcon aria-hidden>
+          {isSelected ? (
+            <IconLayoutAlignRightFilled />
+          ) : (
+            <IconLayoutAlignRight />
+          )}
+        </AnimatedIcon>
+      )}
     </ToggleButton>
   </ToggleButtonGroup>
   <Separator />
