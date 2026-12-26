@@ -36,8 +36,9 @@ export const Input = ({ icon, isBorderless, ref, ...props }: InputProps) => {
       {icon != null ? (
         <div
           className={twMerge(
-            "w-8",
             "text-placeholder text-sm",
+            // as wide as the field is tall, so that any icon is as far from the start as from the top
+            "w-8 in-data-field-group:w-7.5",
             "absolute inset-y-0 left-0",
             "flex items-center justify-center",
             "pointer-events-none",
@@ -74,7 +75,7 @@ const inputStyles = tv({
   variants: {
     hasIcon: {
       false: "",
-      true: "pl-8",
+      true: "pl-7.5",
     },
   },
 });

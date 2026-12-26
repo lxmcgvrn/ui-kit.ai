@@ -147,9 +147,9 @@ export function NavigationTreeItem<T extends object>(
         [
           collectionItemStyles(),
           "group/navigation-tree-item",
-          "flex",
+          "flex gap-2",
           // indents each level by an icon and its gap
-          "pl-[calc((var(--tree-item-level)-1)*(--spacing(5))+(--spacing(1.5)))]",
+          "pl-[calc((var(--tree-item-level)-1)*(--spacing(5.5))+(--spacing(2)))]",
           // the link, rather than the row, is what's pressed
           "has-pressed:bg-tint-md-contrast!",
           // the folded item that hides the current page

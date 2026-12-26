@@ -143,7 +143,7 @@ test("allows overriding each part's styles with `className`", async () => {
   const panel = screen.getByRole("tabpanel");
   await expect.element(tabs).toHaveClass("flex");
   await expect.element(list).toHaveClass("max-w-full");
-  await expect.element(tab).toHaveClass("px-4.5");
+  await expect.element(tab).toHaveClass("px-5");
   await expect.element(panel).toHaveClass("rounded-sm");
 
   await screen.rerender(
@@ -155,7 +155,7 @@ test("allows overriding each part's styles with `className`", async () => {
   await expect.element(list).toHaveClass("max-w-sm");
   await expect.element(list).not.toHaveClass("max-w-full");
   await expect.element(tab).toHaveClass("px-8");
-  await expect.element(tab).not.toHaveClass("px-4.5");
+  await expect.element(tab).not.toHaveClass("px-5");
   await expect.element(panel).toHaveClass("rounded-lg");
   await expect.element(panel).not.toHaveClass("rounded-sm");
 });

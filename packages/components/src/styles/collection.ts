@@ -40,15 +40,15 @@ export const collectionPopoverStyles = tv({
  * The heading of a section of rows.
  */
 export const collectionHeaderStyles = tv({
-  base: "text-lo-contrast col-span-full px-3 py-1 text-xs font-medium tracking-wide uppercase",
+  base: "text-lo-contrast col-span-full mb-1.25 px-2 py-1.25 text-sm font-medium",
 });
 
 /**
- * A row in a list. Its icons, and anything else without a color of its own, are quieter than its text.
+ * A row in a list, as tall as a week in a calendar, so that they line up side by side. Its icons, and anything else without a color of its own, are quieter than its text.
  */
 export const collectionItemStyles = tv({
   base: [
-    "text-lo-contrast svg-lh mb-px items-center rounded-sm px-1.5 text-sm outline-0",
+    "text-lo-contrast svg-lh mb-px items-center rounded-sm px-2 text-sm outline-0",
     "cursor-default forced-color-adjust-none select-none",
     // hover, unless a keyboard is moving focus through the list
     "group-not-has-data-focus-visible/collection:hover:bg-tint-lo-contrast",
@@ -64,8 +64,16 @@ export const collectionItemStyles = tv({
 });
 
 /**
+ * A row of a grid. The space between its parts is their margin, because a gap would also indent rows without an icon.
+ */
+export const collectionGridItemStyles = tv({
+  base: [collectionSubgridStyles(), "space-x-2"],
+  extend: collectionItemStyles,
+});
+
+/**
  * A row's text, in an element of its own beside any icons.
  */
 export const collectionItemTextStyles = tv({
-  base: "text-hi-contrast truncate px-1.5 py-1",
+  base: "text-hi-contrast truncate py-1.25",
 });
