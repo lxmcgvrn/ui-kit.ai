@@ -81,11 +81,11 @@ export function DocsSearchDialog() {
                 </SearchField>
                 <Kbd>Esc</Kbd>
               </DialogHeader>
-              <DialogContent className="p-1!">
+              <DialogContent className="grid p-1!">
                 <Menu
                   items={items}
                   renderEmptyState={() => (
-                    <div className="flex h-[calc(100dvh-4.5rem)] items-center md:h-[calc(50vh-4.5rem)]">
+                    <div className="flex h-full items-center">
                       <EmptyState
                         body="Try searching for something else."
                         className=""
