@@ -3,8 +3,8 @@
 import { parseDate } from "@internationalized/date";
 import {
   DateInput,
+  DatePickerButton,
   DateRangePicker,
-  DateRangePickerButton,
   DateRangePickerSeparator,
   Description,
   FieldGroup,
@@ -28,7 +28,7 @@ export default function DateRangePickerDefault() {
           <DateInput slot="start" />
           <DateRangePickerSeparator />
           <DateInput slot="end" />
-          <DateRangePickerButton />
+          <DatePickerButton />
         </FieldGroup>
         <Description>
           Only show changes released between these dates.

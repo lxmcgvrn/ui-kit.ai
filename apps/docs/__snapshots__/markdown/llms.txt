@@ -28,7 +28,8 @@
 - [ComboBox](https://ui-kit.ai/docs/components/combo-box.md): `ComboBox` lets a user filter a list of options by typing in its input, then select one of the matches.
 - [CopyButton](https://ui-kit.ai/docs/components/copy-button.md): `CopyButton` copies text to the clipboard when it's pressed, then shows a check to confirm that.
 - [DateField](https://ui-kit.ai/docs/components/date-field.md): `DateField` lets a user type a date, or a date and time, one part at a time, with a label and help.
-- [DateInput](https://ui-kit.ai/docs/components/date-input.md): `DateInput` is the date a user types in a [`DateField`](https://ui-kit.ai/docs/components/date-field), or one of the two in a [`DateRangePicker`](https://ui-kit.ai/docs/components/date-range-picker).
+- [DateInput](https://ui-kit.ai/docs/components/date-input.md): `DateInput` is a date that a user can type in a [`DateField`](https://ui-kit.ai/docs/components/date-field), [`DatePicker`](https://ui-kit.ai/docs/components/date-picker) or [`DateRangePicker`](https://ui-kit.ai/docs/components/date-range-picker).
+- [DatePicker](https://ui-kit.ai/docs/components/date-picker.md): `DatePicker` lets a user type a date one part at a time, or open a [`Calendar`](https://ui-kit.ai/docs/components/calendar) and pick it there.
 - [DateRangePicker](https://ui-kit.ai/docs/components/date-range-picker.md): `DateRangePicker` lets a user type the start and end of a range, or pick it in a [`RangeCalendar`](https://ui-kit.ai/docs/components/range-calendar).
 - [Description](https://ui-kit.ai/docs/components/description.md): `Description` gives a field a line of help text, which screen readers read out along with the field.
 - [Dialog](https://ui-kit.ai/docs/components/dialog.md): `Dialog` shows content in an overlay above the rest of the page, such as a form or a question.

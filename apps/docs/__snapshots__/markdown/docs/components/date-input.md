@@ -1,6 +1,6 @@
 # DateInput
 
-`DateInput` is the date a user types in a [`DateField`](https://ui-kit.ai/docs/components/date-field), or one of the two in a [`DateRangePicker`](https://ui-kit.ai/docs/components/date-range-picker).
+`DateInput` is a date that a user can type in a [`DateField`](https://ui-kit.ai/docs/components/date-field), [`DatePicker`](https://ui-kit.ai/docs/components/date-picker) or [`DateRangePicker`](https://ui-kit.ai/docs/components/date-range-picker).
 
 -   [Source](https://github.com/lxmcgvrn/ui-kit.ai/blob/main/packages/components/src/components/date-input)
 -   [React Aria](https://react-aria.adobe.com/DateField)

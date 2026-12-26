@@ -18,6 +18,8 @@ import { DateField, DateInput, Description, Label } from "@ui-kit.ai/components"
 
 ## Usage guidelines
 
+Use it for a date people know, such as a birthday. To show them a calendar too, use [DatePicker](https://ui-kit.ai/docs/components/date-picker).
+
 To set a date, create it with [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) in a Client Component. Its dates are class instances, which React can't pass to a Client Component from a Server Component.
 
 ## Examples

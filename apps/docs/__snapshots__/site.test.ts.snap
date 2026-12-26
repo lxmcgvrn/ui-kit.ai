@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`/ 1`] = `{"document":33050,"font":173580,"stylesheet":15826,"script":294542,"image":261555}`;
+exports[`/ 1`] = `{"document":33424,"font":173580,"stylesheet":15834,"script":294542,"image":269658}`;
 
 exports[`/404 1`] = `{"document":6529,"stylesheet":14699,"script":238757,"font":48250}`;
 
@@ -42,7 +42,9 @@ exports[`/docs/components/date-field 1`] = `{"document":62553,"font":173580,"sty
 
 exports[`/docs/components/date-input 1`] = `{"document":19810,"font":173580,"stylesheet":14699,"script":322753}`;
 
-exports[`/docs/components/date-range-picker 1`] = `{"document":109018,"font":173580,"stylesheet":15063,"script":405343}`;
+exports[`/docs/components/date-picker 1`] = `{"document":98499,"font":173580,"stylesheet":15834,"script":409649}`;
+
+exports[`/docs/components/date-range-picker 1`] = `{"document":110335,"font":173580,"stylesheet":15826,"script":408737}`;
 
 exports[`/docs/components/description 1`] = `{"document":16468,"font":173580,"stylesheet":14699,"script":289981}`;
 

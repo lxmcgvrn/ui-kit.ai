@@ -11,6 +11,7 @@ import {
 import { tv } from "tailwind-variants";
 
 import type { DateField } from "../date-field/date-field";
+import type { DatePicker } from "../date-picker/date-picker";
 import type { DateRangePicker } from "../date-range-picker/date-range-picker";
 
 import { mergeClassName } from "../../lib/merge-class-name";
@@ -28,7 +29,7 @@ export interface DateInputProps extends Omit<RACDateInputProps, "children"> {
 }
 
 /**
- * {@linkcode DateInput} is the date a user types in a {@linkcode DateField}, or one of the two in a
+ * {@linkcode DateInput} is a date that a user can type in a {@linkcode DateField}, {@linkcode DatePicker} or
  * {@linkcode DateRangePicker}.
  *
  * @see https://react-aria.adobe.com/DateField

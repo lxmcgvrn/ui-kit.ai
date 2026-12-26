@@ -6,8 +6,8 @@ import { revalidateLogic, useForm } from "@tanstack/react-form";
 import {
   Button,
   DateInput,
+  DatePickerButton,
   DateRangePicker,
-  DateRangePickerButton,
   DateRangePickerSeparator,
   FieldError,
   FieldGroup,
@@ -64,7 +64,7 @@ export default function DateRangePickerWithTanStackForm({
               <DateInput ref={control} slot="start" />
               <DateRangePickerSeparator />
               <DateInput slot="end" />
-              <DateRangePickerButton />
+              <DatePickerButton />
             </FieldGroup>
             <FieldError>{field.state.meta.errors[0]}</FieldError>
             <Popover>
