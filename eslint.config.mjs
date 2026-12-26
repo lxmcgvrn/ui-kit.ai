@@ -173,6 +173,18 @@ const tailwind = {
     "better-tailwindcss/no-conflicting-classes": "error",
     "better-tailwindcss/no-deprecated-classes": "error",
     "better-tailwindcss/no-duplicate-classes": "error",
+    "better-tailwindcss/no-restricted-classes": [
+      "error",
+      {
+        restrict: [
+          {
+            message: "Use one of the theme's colors as it is, without opacity.",
+            // Such as `bg-current/10`. The theme's own colors don't take an opacity, so `no-unknown-classes` reports those.
+            pattern: String.raw`-(?:current|\(--[^)]+\)|\[#[^\]]+\])\/`,
+          },
+        ],
+      },
+    ],
     "better-tailwindcss/no-unknown-classes": "error",
   },
   settings: {
