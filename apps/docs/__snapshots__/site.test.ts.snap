@@ -112,6 +112,10 @@ exports[`/docs/components/text-area 1`] = `{"document":40081,"font":173580,"styl
 
 exports[`/docs/components/text-field 1`] = `{"document":85064,"font":173580,"stylesheet":14699,"script":354911}`;
 
+exports[`/docs/components/toggle-button 1`] = `{"document":29185,"font":173580,"stylesheet":15802,"script":292136}`;
+
+exports[`/docs/components/toggle-button-group 1`] = `{"document":26489,"font":173580,"stylesheet":15802,"script":292264}`;
+
 exports[`/docs/components/tooltip 1`] = `{"document":47250,"font":173580,"stylesheet":14967,"script":291605}`;
 
 exports[`/docs/components/top-nav 1`] = `{"document":17193,"font":173580,"stylesheet":14699,"script":289874}`;
