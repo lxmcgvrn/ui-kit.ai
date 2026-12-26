@@ -15,12 +15,12 @@ export default function CheckboxFieldWithTanStackForm({
 }: {
   onSubmit?: (values: { agreed: boolean }) => void;
 }) {
-  const control = useRef<HTMLInputElement>(null);
+  const controlRef = useRef<HTMLInputElement>(null);
   const form = useForm({
     defaultValues: { agreed: false },
     onSubmit: ({ value }) => onSubmit?.(value),
     // TanStack Form doesn't move focus, so focus the control when a submit fails.
-    onSubmitInvalid: () => control.current?.focus(),
+    onSubmitInvalid: () => controlRef.current?.focus(),
     validationLogic: revalidateLogic(),
   });
 
@@ -42,7 +42,7 @@ export default function CheckboxFieldWithTanStackForm({
       >
         {(field) => (
           <CheckboxField
-            inputRef={control}
+            inputRef={controlRef}
             isInvalid={!field.state.meta.isValid}
             isRequired
             isSelected={field.state.value}

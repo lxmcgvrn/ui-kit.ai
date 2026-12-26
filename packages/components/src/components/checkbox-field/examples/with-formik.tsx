@@ -15,7 +15,7 @@ export default function CheckboxFieldWithFormik({
 }: {
   onSubmit?: (values: { agreed: boolean }) => void;
 }) {
-  const control = useRef<HTMLInputElement>(null);
+  const controlRef = useRef<HTMLInputElement>(null);
   const formik = useFormik({
     initialValues: { agreed: false },
     onSubmit: (values) => onSubmit?.(values),
@@ -30,13 +30,13 @@ export default function CheckboxFieldWithFormik({
         formik.handleSubmit(event);
         // Formik doesn't move focus, and sets its errors after this handler, so validate again.
         if (validate(formik.values).agreed !== undefined) {
-          control.current?.focus();
+          controlRef.current?.focus();
         }
       }}
       validationBehavior="aria"
     >
       <CheckboxField
-        inputRef={control}
+        inputRef={controlRef}
         isInvalid={touched && error !== undefined}
         isRequired
         isSelected={formik.values.agreed}

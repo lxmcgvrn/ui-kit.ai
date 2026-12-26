@@ -32,7 +32,7 @@ export interface CopyButtonProps extends Omit<
  */
 export function CopyButton({ children, value, ...props }: CopyButtonProps) {
   const [hasCopied, setHasCopied] = useState(false);
-  const timeout = useRef<number>(undefined);
+  const timeoutRef = useRef<number>(undefined);
   // With no children, it's its own copy icon, named for what it does.
   const isIcon = children === undefined;
   const defaultChildren = (
@@ -49,8 +49,8 @@ export function CopyButton({ children, value, ...props }: CopyButtonProps) {
     }
 
     setHasCopied(true);
-    window.clearTimeout(timeout.current);
-    timeout.current = window.setTimeout(() => {
+    window.clearTimeout(timeoutRef.current);
+    timeoutRef.current = window.setTimeout(() => {
       setHasCopied(false);
     }, 1500);
   };

@@ -29,9 +29,9 @@ export default function SelectWithConform({
     },
     shouldRevalidate: "onInput",
   });
-  const control = useRef<HTMLButtonElement>(null);
+  const controlRef = useRef<HTMLButtonElement>(null);
   const { blur, change, register, value } = useControl({
-    onFocus: () => control.current?.focus(),
+    onFocus: () => controlRef.current?.focus(),
   });
 
   return (
@@ -51,7 +51,7 @@ export default function SelectWithConform({
         value={value ?? null}
       >
         <Label>License</Label>
-        <SelectButton ref={control} />
+        <SelectButton ref={controlRef} />
         <FieldError>{fields.license.errors}</FieldError>
       </Select>
       <Button type="submit" variant="primary">

@@ -135,12 +135,12 @@ export default function CheckboxGroupWithTanStackForm({
 }: {
   onSubmit?: (values: { events: string[] }) => void;
 }) {
-  const control = useRef<HTMLInputElement>(null);
+  const controlRef = useRef<HTMLInputElement>(null);
   const form = useForm({
     defaultValues: { events: [] as string[] },
     onSubmit: ({ value }) => onSubmit?.(value),
     // TanStack Form doesn't move focus, so focus the control when a submit fails.
-    onSubmitInvalid: () => control.current?.focus(),
+    onSubmitInvalid: () => controlRef.current?.focus(),
     validationLogic: revalidateLogic(),
   });
 
@@ -170,7 +170,7 @@ export default function CheckboxGroupWithTanStackForm({
             value={field.state.value}
           >
             <Label>Notify me about</Label>
-            <CheckboxField inputRef={control} value="releases">
+            <CheckboxField inputRef={controlRef} value="releases">
               <CheckboxButton>Releases</CheckboxButton>
             </CheckboxField>
             <CheckboxField value="discussions">
@@ -217,9 +217,9 @@ export default function CheckboxGroupWithConform({
     },
     shouldRevalidate: "onInput",
   });
-  const control = useRef<HTMLInputElement>(null);
+  const controlRef = useRef<HTMLInputElement>(null);
   const { blur, change, options, register } = useControl({
-    onFocus: () => control.current?.focus(),
+    onFocus: () => controlRef.current?.focus(),
   });
 
   return (
@@ -240,7 +240,7 @@ export default function CheckboxGroupWithConform({
         value={options ?? []}
       >
         <Label>Notify me about</Label>
-        <CheckboxField inputRef={control} value="releases">
+        <CheckboxField inputRef={controlRef} value="releases">
           <CheckboxButton>Releases</CheckboxButton>
         </CheckboxField>
         <CheckboxField value="discussions">
@@ -327,7 +327,7 @@ export default function CheckboxGroupWithFormik({
 }: {
   onSubmit?: (values: { events: string[] }) => void;
 }) {
-  const control = useRef<HTMLInputElement>(null);
+  const controlRef = useRef<HTMLInputElement>(null);
   const formik = useFormik({
     initialValues: { events: [] as string[] },
     onSubmit: (values) => onSubmit?.(values),
@@ -342,7 +342,7 @@ export default function CheckboxGroupWithFormik({
         formik.handleSubmit(event);
         // Formik doesn't move focus, and sets its errors after this handler, so validate again.
         if (validate(formik.values).events !== undefined) {
-          control.current?.focus();
+          controlRef.current?.focus();
         }
       }}
       validationBehavior="aria"
@@ -355,7 +355,7 @@ export default function CheckboxGroupWithFormik({
         value={formik.values.events}
       >
         <Label>Notify me about</Label>
-        <CheckboxField inputRef={control} value="releases">
+        <CheckboxField inputRef={controlRef} value="releases">
           <CheckboxButton>Releases</CheckboxButton>
         </CheckboxField>
         <CheckboxField value="discussions">

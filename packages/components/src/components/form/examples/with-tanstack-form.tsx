@@ -16,17 +16,17 @@ export default function FormWithTanStackForm({
 }: {
   onSubmit?: (values: { email: string; username: string }) => void;
 }) {
-  const emailInput = useRef<HTMLInputElement>(null);
-  const usernameInput = useRef<HTMLInputElement>(null);
+  const emailInputRef = useRef<HTMLInputElement>(null);
+  const usernameInputRef = useRef<HTMLInputElement>(null);
   const form = useForm({
     defaultValues: { email: "", username: "" },
     onSubmit: ({ value }) => onSubmit?.(value),
     // TanStack Form doesn't move focus, so focus the first invalid control when a submit fails.
     onSubmitInvalid: ({ formApi }) => {
       if (formApi.getFieldMeta("email")?.isValid === false) {
-        emailInput.current?.focus();
+        emailInputRef.current?.focus();
       } else {
-        usernameInput.current?.focus();
+        usernameInputRef.current?.focus();
       }
     },
     validationLogic: revalidateLogic(),
@@ -59,7 +59,7 @@ export default function FormWithTanStackForm({
             value={field.state.value}
           >
             <Label>Email address</Label>
-            <Input ref={emailInput} />
+            <Input ref={emailInputRef} />
             <FieldError>{field.state.meta.errors[0]}</FieldError>
           </TextField>
         )}
@@ -81,7 +81,7 @@ export default function FormWithTanStackForm({
             value={field.state.value}
           >
             <Label>Username</Label>
-            <Input ref={usernameInput} />
+            <Input ref={usernameInputRef} />
             <FieldError>{field.state.meta.errors[0]}</FieldError>
           </TextField>
         )}

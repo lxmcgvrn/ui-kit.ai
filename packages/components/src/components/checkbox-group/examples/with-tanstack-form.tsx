@@ -17,12 +17,12 @@ export default function CheckboxGroupWithTanStackForm({
 }: {
   onSubmit?: (values: { events: string[] }) => void;
 }) {
-  const control = useRef<HTMLInputElement>(null);
+  const controlRef = useRef<HTMLInputElement>(null);
   const form = useForm({
     defaultValues: { events: [] as string[] },
     onSubmit: ({ value }) => onSubmit?.(value),
     // TanStack Form doesn't move focus, so focus the control when a submit fails.
-    onSubmitInvalid: () => control.current?.focus(),
+    onSubmitInvalid: () => controlRef.current?.focus(),
     validationLogic: revalidateLogic(),
   });
 
@@ -52,7 +52,7 @@ export default function CheckboxGroupWithTanStackForm({
             value={field.state.value}
           >
             <Label>Notify me about</Label>
-            <CheckboxField inputRef={control} value="releases">
+            <CheckboxField inputRef={controlRef} value="releases">
               <CheckboxButton>Releases</CheckboxButton>
             </CheckboxField>
             <CheckboxField value="discussions">

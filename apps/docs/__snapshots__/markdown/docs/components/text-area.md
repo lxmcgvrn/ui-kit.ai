@@ -103,12 +103,12 @@ export default function TextAreaWithTanStackForm({
 }: {
   onSubmit?: (values: { notes: string }) => void;
 }) {
-  const control = useRef<HTMLTextAreaElement>(null);
+  const controlRef = useRef<HTMLTextAreaElement>(null);
   const form = useForm({
     defaultValues: { notes: "" },
     onSubmit: ({ value }) => onSubmit?.(value),
     // TanStack Form doesn't move focus, so focus the control when a submit fails.
-    onSubmitInvalid: () => control.current?.focus(),
+    onSubmitInvalid: () => controlRef.current?.focus(),
     validationLogic: revalidateLogic(),
   });
 
@@ -138,7 +138,7 @@ export default function TextAreaWithTanStackForm({
             value={field.state.value}
           >
             <Label>Release notes</Label>
-            <TextArea ref={control} />
+            <TextArea ref={controlRef} />
             <FieldError>{field.state.meta.errors[0]}</FieldError>
           </TextField>
         )}
@@ -263,7 +263,7 @@ export default function TextAreaWithFormik({
 }: {
   onSubmit?: (values: { notes: string }) => void;
 }) {
-  const control = useRef<HTMLTextAreaElement>(null);
+  const controlRef = useRef<HTMLTextAreaElement>(null);
   const formik = useFormik({
     initialValues: { notes: "" },
     onSubmit: (values) => onSubmit?.(values),
@@ -278,7 +278,7 @@ export default function TextAreaWithFormik({
         formik.handleSubmit(event);
         // Formik doesn't move focus, and sets its errors after this handler, so validate again.
         if (validate(formik.values).notes !== undefined) {
-          control.current?.focus();
+          controlRef.current?.focus();
         }
       }}
       validationBehavior="aria"
@@ -291,7 +291,7 @@ export default function TextAreaWithFormik({
         value={formik.values.notes}
       >
         <Label>Release notes</Label>
-        <TextArea ref={control} />
+        <TextArea ref={controlRef} />
         <FieldError>{error}</FieldError>
       </TextField>
       <Button type="submit" variant="primary">

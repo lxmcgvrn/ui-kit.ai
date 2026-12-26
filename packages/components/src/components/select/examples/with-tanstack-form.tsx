@@ -16,12 +16,12 @@ export default function SelectWithTanStackForm({
 }: {
   onSubmit?: (values: { license: null | string }) => void;
 }) {
-  const control = useRef<HTMLButtonElement>(null);
+  const controlRef = useRef<HTMLButtonElement>(null);
   const form = useForm({
     defaultValues: { license: null as null | string },
     onSubmit: ({ value }) => onSubmit?.(value),
     // TanStack Form doesn't move focus, so focus the control when a submit fails.
-    onSubmitInvalid: () => control.current?.focus(),
+    onSubmitInvalid: () => controlRef.current?.focus(),
     validationLogic: revalidateLogic(),
   });
 
@@ -56,7 +56,7 @@ export default function SelectWithTanStackForm({
             value={field.state.value}
           >
             <Label>License</Label>
-            <SelectButton ref={control} />
+            <SelectButton ref={controlRef} />
             <FieldError>{field.state.meta.errors[0]}</FieldError>
           </Select>
         )}

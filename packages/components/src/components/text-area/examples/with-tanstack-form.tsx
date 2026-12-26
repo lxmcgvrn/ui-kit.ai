@@ -16,12 +16,12 @@ export default function TextAreaWithTanStackForm({
 }: {
   onSubmit?: (values: { notes: string }) => void;
 }) {
-  const control = useRef<HTMLTextAreaElement>(null);
+  const controlRef = useRef<HTMLTextAreaElement>(null);
   const form = useForm({
     defaultValues: { notes: "" },
     onSubmit: ({ value }) => onSubmit?.(value),
     // TanStack Form doesn't move focus, so focus the control when a submit fails.
-    onSubmitInvalid: () => control.current?.focus(),
+    onSubmitInvalid: () => controlRef.current?.focus(),
     validationLogic: revalidateLogic(),
   });
 
@@ -51,7 +51,7 @@ export default function TextAreaWithTanStackForm({
             value={field.state.value}
           >
             <Label>Release notes</Label>
-            <TextArea ref={control} />
+            <TextArea ref={controlRef} />
             <FieldError>{field.state.meta.errors[0]}</FieldError>
           </TextField>
         )}

@@ -16,7 +16,7 @@ export default function TextFieldWithFormik({
 }: {
   onSubmit?: (values: { name: string }) => void;
 }) {
-  const control = useRef<HTMLInputElement>(null);
+  const controlRef = useRef<HTMLInputElement>(null);
   const formik = useFormik({
     initialValues: { name: "" },
     onSubmit: (values) => onSubmit?.(values),
@@ -31,7 +31,7 @@ export default function TextFieldWithFormik({
         formik.handleSubmit(event);
         // Formik doesn't move focus, and sets its errors after this handler, so validate again.
         if (validate(formik.values).name !== undefined) {
-          control.current?.focus();
+          controlRef.current?.focus();
         }
       }}
       validationBehavior="aria"
@@ -44,7 +44,7 @@ export default function TextFieldWithFormik({
         value={formik.values.name}
       >
         <Label>Package name</Label>
-        <Input ref={control} />
+        <Input ref={controlRef} />
         <FieldError>{error}</FieldError>
       </TextField>
       <Button type="submit" variant="primary">

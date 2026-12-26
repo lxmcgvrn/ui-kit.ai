@@ -16,7 +16,7 @@ export default function SelectWithFormik({
 }: {
   onSubmit?: (values: { license: null | string }) => void;
 }) {
-  const control = useRef<HTMLButtonElement>(null);
+  const controlRef = useRef<HTMLButtonElement>(null);
   const formik = useFormik({
     initialValues: { license: null as null | string },
     onSubmit: (values) => onSubmit?.(values),
@@ -31,7 +31,7 @@ export default function SelectWithFormik({
         formik.handleSubmit(event);
         // Formik doesn't move focus, and sets its errors after this handler, so validate again.
         if (validate(formik.values).license !== undefined) {
-          control.current?.focus();
+          controlRef.current?.focus();
         }
       }}
       validationBehavior="aria"
@@ -49,7 +49,7 @@ export default function SelectWithFormik({
         value={formik.values.license}
       >
         <Label>License</Label>
-        <SelectButton ref={control} />
+        <SelectButton ref={controlRef} />
         <FieldError>{error}</FieldError>
       </Select>
       <Button type="submit" variant="primary">

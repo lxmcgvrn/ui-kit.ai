@@ -6,12 +6,12 @@ import { useRef, useState } from "react";
 
 export default function ButtonPending() {
   const [isPending, setIsPending] = useState(false);
-  const timeout = useRef<number>(undefined);
+  const timeoutRef = useRef<number>(undefined);
 
   const favorite = () => {
     setIsPending(true);
-    window.clearTimeout(timeout.current);
-    timeout.current = window.setTimeout(() => {
+    window.clearTimeout(timeoutRef.current);
+    timeoutRef.current = window.setTimeout(() => {
       setIsPending(false);
     }, 1500);
   };

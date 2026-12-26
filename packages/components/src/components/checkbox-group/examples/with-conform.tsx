@@ -32,9 +32,9 @@ export default function CheckboxGroupWithConform({
     },
     shouldRevalidate: "onInput",
   });
-  const control = useRef<HTMLInputElement>(null);
+  const controlRef = useRef<HTMLInputElement>(null);
   const { blur, change, options, register } = useControl({
-    onFocus: () => control.current?.focus(),
+    onFocus: () => controlRef.current?.focus(),
   });
 
   return (
@@ -55,7 +55,7 @@ export default function CheckboxGroupWithConform({
         value={options ?? []}
       >
         <Label>Notify me about</Label>
-        <CheckboxField inputRef={control} value="releases">
+        <CheckboxField inputRef={controlRef} value="releases">
           <CheckboxButton>Releases</CheckboxButton>
         </CheckboxField>
         <CheckboxField value="discussions">

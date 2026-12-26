@@ -16,12 +16,12 @@ export default function TextFieldWithTanStackForm({
 }: {
   onSubmit?: (values: { name: string }) => void;
 }) {
-  const control = useRef<HTMLInputElement>(null);
+  const controlRef = useRef<HTMLInputElement>(null);
   const form = useForm({
     defaultValues: { name: "" },
     onSubmit: ({ value }) => onSubmit?.(value),
     // TanStack Form doesn't move focus, so focus the control when a submit fails.
-    onSubmitInvalid: () => control.current?.focus(),
+    onSubmitInvalid: () => controlRef.current?.focus(),
     validationLogic: revalidateLogic(),
   });
 
@@ -51,7 +51,7 @@ export default function TextFieldWithTanStackForm({
             value={field.state.value}
           >
             <Label>Package name</Label>
-            <Input ref={control} />
+            <Input ref={controlRef} />
             <FieldError>{field.state.meta.errors[0]}</FieldError>
           </TextField>
         )}
