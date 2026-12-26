@@ -258,7 +258,7 @@ const bandStyles = tv({
 const dayStyles = tv({
   base: [
     "relative flex size-7.25 items-center justify-center rounded-full",
-    "text-hi-contrast text-sm tabular-nums",
+    "text-hi-contrast text-xs tabular-nums",
     "group-data-today/day:font-semibold",
     "outline-focus -outline-offset-2",
     "group-hover/day:bg-tint-lo-contrast",
