@@ -46,9 +46,9 @@ exports[`/docs/components/combo-box 1`] = `{"document":97464,"font":173580,"styl
 
 exports[`/docs/components/copy-button 1`] = `{"document":29352,"font":173580,"stylesheet":14699,"script":289874}`;
 
-exports[`/docs/components/date-field 1`] = `{"document":62553,"font":173580,"stylesheet":14699,"script":385831}`;
+exports[`/docs/components/date-field 1`] = `{"document":64406,"font":173580,"stylesheet":15950,"script":389628}`;
 
-exports[`/docs/components/date-input 1`] = `{"document":19810,"font":173580,"stylesheet":14699,"script":322753}`;
+exports[`/docs/components/date-input 1`] = `{"document":21966,"font":173580,"stylesheet":15950,"script":326165}`;
 
 exports[`/docs/components/date-picker 1`] = `{"document":98499,"font":173580,"stylesheet":15834,"script":409649}`;
 
@@ -75,6 +75,8 @@ exports[`/docs/components/file-trigger 1`] = `{"document":22610,"font":173580,"s
 exports[`/docs/components/filter-menu 1`] = `{"document":34928,"font":173580,"stylesheet":15834,"script":346627}`;
 
 exports[`/docs/components/form 1`] = `{"document":60745,"font":173580,"stylesheet":14699,"script":355010}`;
+
+exports[`/docs/components/grid-list 1`] = `{"document":51909,"font":173580,"stylesheet":15950,"script":293044}`;
 
 exports[`/docs/components/heading 1`] = `{"document":18188,"font":173580,"stylesheet":14699,"script":289874}`;
 
@@ -106,7 +108,7 @@ exports[`/docs/components/progress-bar 1`] = `{"document":26410,"font":173580,"s
 
 exports[`/docs/components/radio-group 1`] = `{"document":70538,"font":173580,"stylesheet":15598,"script":356390}`;
 
-exports[`/docs/components/range-calendar 1`] = `{"document":42375,"font":173580,"stylesheet":14699,"script":314581}`;
+exports[`/docs/components/range-calendar 1`] = `{"document":44888,"font":173580,"stylesheet":15950,"script":318594}`;
 
 exports[`/docs/components/search-field 1`] = `{"document":45734,"font":173580,"stylesheet":14699,"script":290122}`;
 
@@ -136,7 +138,7 @@ exports[`/docs/components/time-field 1`] = `{"document":62860,"font":173580,"sty
 
 exports[`/docs/components/toggle-button 1`] = `{"document":29185,"font":173580,"stylesheet":15802,"script":292136}`;
 
-exports[`/docs/components/toggle-button-group 1`] = `{"document":26489,"font":173580,"stylesheet":15802,"script":292264}`;
+exports[`/docs/components/toggle-button-group 1`] = `{"document":29582,"font":173580,"stylesheet":15950,"script":295945}`;
 
 exports[`/docs/components/toolbar 1`] = `{"document":27656,"font":173580,"stylesheet":15807,"script":293750}`;
 

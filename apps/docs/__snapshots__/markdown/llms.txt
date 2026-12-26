@@ -46,6 +46,7 @@
 - [FileTrigger](https://ui-kit.ai/docs/components/file-trigger.md): `FileTrigger` opens the browser's file picker when a user presses the [`Button`](https://ui-kit.ai/docs/components/button) or [`Link`](https://ui-kit.ai/docs/components/link) inside it.
 - [FilterMenu](https://ui-kit.ai/docs/components/filter-menu.md): `FilterMenu` filters a list by one property, with a menu of its values. Put it in a `FilterMenuGroup`.
 - [Form](https://ui-kit.ai/docs/components/form.md): `Form` stacks fields, checks them with React Aria's validation, and focuses the first invalid one.
+- [GridList](https://ui-kit.ai/docs/components/grid-list.md): `GridList` is a list of rows like a [`ListBox`](https://ui-kit.ai/docs/components/list-box), but each row can also hold buttons and other controls.
 - [Heading](https://ui-kit.ai/docs/components/heading.md): `Heading` titles a section of a page, as an `h1` to an `h6`, in the library's title font and type scale.
 - [Input](https://ui-kit.ai/docs/components/input.md): `Input` is the text box inside a field, such as a [`TextField`](https://ui-kit.ai/docs/components/text-field), with an optional icon at the start of it.
 - [Kbd](https://ui-kit.ai/docs/components/kbd.md): `Kbd` shows a keyboard shortcut as a row of keys, such as the one that opens a search dialog.

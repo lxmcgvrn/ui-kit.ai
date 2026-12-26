@@ -202,6 +202,18 @@ export {
   type FilterMenuProps,
 } from "./components/filter-menu/filter-menu";
 export { Form, type FormProps } from "./components/form/form";
+export {
+  GridList,
+  GridListHeader,
+  type GridListHeaderProps,
+  GridListItem,
+  type GridListItemProps,
+  GridListItemText,
+  type GridListItemTextProps,
+  type GridListProps,
+  GridListSection,
+  type GridListSectionProps,
+} from "./components/grid-list/grid-list";
 export { Heading, type HeadingProps } from "./components/heading/heading";
 export { Input, type InputProps } from "./components/input/input";
 export { Kbd, type KbdProps } from "./components/kbd/kbd";
