@@ -3,6 +3,7 @@ import type { Selection as RACSelection } from "react-aria-components";
 import { createRef } from "react";
 import { expect, test, vi } from "vitest";
 import { render } from "vitest-browser-react";
+import { userEvent } from "vitest/browser";
 
 import {
   Cell,
@@ -45,8 +46,8 @@ test("selects a row with its checkbox, and every row with the header's", async (
   const pear = screen.getByRole("checkbox", { name: "Select Pear" });
   const apple = screen.getByRole("checkbox", { name: "Select Apple" });
 
-  // Each checkbox is under its own icon, so pressing one has to be forced.
-  await pear.click({ force: true });
+  pear.element().focus();
+  await userEvent.keyboard(" ");
   await expect.element(pear).toBeChecked();
   await expect.element(apple).not.toBeChecked();
   await expect.element(all).toBePartiallyChecked();
@@ -54,7 +55,8 @@ test("selects a row with its checkbox, and every row with the header's", async (
     new Set(["pear"]),
   );
 
-  await all.click({ force: true });
+  all.element().focus();
+  await userEvent.keyboard(" ");
   await expect.element(apple).toBeChecked();
   await expect.element(all).toBeChecked();
   expect(onSelectionChange).toHaveBeenLastCalledWith("all");

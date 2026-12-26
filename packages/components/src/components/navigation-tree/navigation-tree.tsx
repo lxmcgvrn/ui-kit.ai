@@ -150,6 +150,8 @@ export function NavigationTreeItem<T extends object>(
           "flex",
           // indents each level by an icon and its gap
           "pl-[calc((var(--tree-item-level)-1)*(--spacing(5))+(--spacing(1.5)))]",
+          // the link, rather than the row, is what's pressed
+          "has-pressed:bg-tint-hi-contrast!",
           // the folded item that hides the current page
           "data-current-ancestor:not-expanded:font-medium",
         ],

@@ -6,6 +6,8 @@ export const tagVariants = tv({
     // 'shadow-xs',
     "inline-flex shrink-0 items-center justify-center gap-1.5",
     "focus-ring rounded-full border",
+    "transition-colors ease-out",
+    "pressed:duration-0 focus:duration-500",
     "svg-lh",
     // padding
     "px-3 py-px",
@@ -26,7 +28,7 @@ export const tagVariants = tv({
       default: [
         "bg-tint-hi-contrast/80 border-md-contrast text-lo-contrast",
         "data-hovered:bg-tint-hi-contrast",
-        "pressed:bg-tint-hi-contrast",
+        "pressed:border-hi-contrast pressed:bg-tint-hi-contrast",
       ],
       solid: [
         "bg-primary border-md-contrast text-accent",

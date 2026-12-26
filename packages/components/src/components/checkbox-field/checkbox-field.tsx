@@ -16,6 +16,8 @@ import { tv } from "tailwind-variants";
 
 import type { CheckboxGroup } from "../checkbox-group/checkbox-group";
 
+import { AnimatedIcon } from "../animated-icon/animated-icon";
+
 /* -----------------------------------------------------------------------------
  * CheckboxField
  * ---------------------------------------------------------------------------*/
@@ -77,18 +79,25 @@ export function CheckboxButton(props: CheckboxButtonProps) {
         buttonStyles({ className }),
       )}
     >
-      {composeRenderProps(props.children, (children, { isIndeterminate }) => (
-        <>
-          <div className={boxStyles()}>
-            {isIndeterminate ? (
-              <IconMinus aria-hidden className={iconStyles()} />
-            ) : (
-              <IconCheck aria-hidden className={iconStyles()} />
-            )}
-          </div>
-          {children}
-        </>
-      ))}
+      {composeRenderProps(
+        props.children,
+        (children, { isIndeterminate, isSelected }) => {
+          const Icon = isIndeterminate ? IconMinus : IconCheck;
+
+          return (
+            <>
+              <div className={boxStyles()}>
+                <AnimatedIcon className="text-accent">
+                  {isIndeterminate || isSelected ? (
+                    <Icon aria-hidden className="size-3" />
+                  ) : null}
+                </AnimatedIcon>
+              </div>
+              {children}
+            </>
+          );
+        },
+      )}
     </RACCheckboxButton>
   );
 }
@@ -113,30 +122,21 @@ const boxStyles = tv({
     "bg-base",
     "border-md-contrast border",
     "size-4",
-    "transition-colors",
+    "transition-colors ease-out",
     "flex shrink-0 items-center justify-center",
     "rounded-sm",
     // hover
     "group-hover:bg-tint-lo-contrast",
     "group-hover:border-hi-contrast",
+    // pressed
+    "group-pressed:bg-tint-hi-contrast group-pressed:duration-0 group-focus:duration-500",
     // selected
     "group-selected:bg-primary",
-    "group-selected:group-hover:bg-primary",
+    "group-selected:group-hover:bg-primary-hover",
+    "group-selected:group-pressed:bg-primary",
     // indeterminate
     "group-indeterminate:bg-primary",
-    "group-indeterminate:group-hover:bg-primary",
-  ],
-});
-
-const iconStyles = tv({
-  base: [
-    "size-3",
-    "transition-colors",
-    "stroke-transparent",
-    // hover
-    "group-hover:stroke-(--theme-default-text-lo-contrast)",
-    "group-hover/row:stroke-(--theme-default-text-lo-contrast)",
-    "group-selected:stroke-(--theme-default-text-accent)",
-    "group-indeterminate:stroke-(--theme-default-text-accent)",
+    "group-indeterminate:group-hover:bg-primary-hover",
+    "group-indeterminate:group-pressed:bg-primary",
   ],
 });
