@@ -131,7 +131,7 @@ export function TooltipInfoButton({ ref, ...props }: TooltipInfoButtonProps) {
       aria-label="More information"
       slot={null} // Don't inherit default Button behavior from a field.
       {...props}
-      className={mergeClassName("px-1 py-px", props.className)}
+      className={mergeClassName("px-1 py-px align-middle", props.className)}
       isIcon
       ref={ref}
       variant="tertiary"
