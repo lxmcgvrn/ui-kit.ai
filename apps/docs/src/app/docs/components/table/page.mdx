@@ -1,5 +1,7 @@
 import TableCompact from "@ui-kit.ai/components/table/examples/compact";
 import TableDefault from "@ui-kit.ai/components/table/examples/default";
+import TableLinks from "@ui-kit.ai/components/table/examples/links";
+import TableOnAction from "@ui-kit.ai/components/table/examples/on-action";
 import TablePagination from "@ui-kit.ai/components/table/examples/pagination";
 import TableSorting from "@ui-kit.ai/components/table/examples/sorting";
 import TableWithCard from "@ui-kit.ai/components/table/examples/with-card";
@@ -20,6 +22,22 @@ export const generateMetadata = () => getComponentMetadata("table");
 
 <ComponentPreview name="table/compact">
   <TableCompact />
+</ComponentPreview>
+
+### Links
+
+Give a `Row` an `href` to make it a link. Inside a `RouterProvider`, it opens with your app's router.
+
+<ComponentPreview name="table/links">
+  <TableLinks />
+</ComponentPreview>
+
+### Row actions
+
+Give a `Row` an `onAction` for what pressing it does. If rows can also be selected, that's what a press does until one of them is selected, and from then on a press selects or deselects a row.
+
+<ComponentPreview name="table/on-action">
+  <TableOnAction />
 </ComponentPreview>
 
 ### Pagination
