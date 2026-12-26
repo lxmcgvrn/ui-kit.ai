@@ -65,7 +65,7 @@ const heroStyles = tv({
 
 function ChatMessages() {
   return (
-    <Card className="bg-base-raised/50 h-[180px] w-[360px] p-4 shadow-xl backdrop-blur-3xl">
+    <Card className="bg-base-raised h-[180px] w-[360px] p-4 shadow-xl">
       <ChatDefault />
     </Card>
   );
@@ -91,7 +91,7 @@ const reactionControlsStyles = tv({
   base: [
     "flex w-min gap-2 p-1",
     "rounded-lg shadow-2xl",
-    "bg-tint-hi-contrast/50 backdrop-blur-3xl",
+    "bg-tint-lo-contrast",
   ],
 });
 
@@ -106,10 +106,10 @@ function ChatTextArea() {
         />
       </TextField>
       <div className="flex gap-2">
-        <TagButton className="bg-base-raised/20 w-6 px-1.5" excludeFromTabOrder>
+        <TagButton className="w-6 px-1.5" excludeFromTabOrder>
           <IconPlus />
         </TagButton>
-        <TagButton className="bg-base-raised/20 w-6 px-1.5" excludeFromTabOrder>
+        <TagButton className="w-6 px-1.5" excludeFromTabOrder>
           <IconPaperclip />
         </TagButton>
         <Button
@@ -128,7 +128,7 @@ const textAreaStyles = tv({
   base: [
     "w-full max-w-64 px-3 py-2",
     "rounded-2xl shadow-2xl",
-    "bg-tint-hi-contrast/50 backdrop-blur-sm",
+    "bg-tint-lo-contrast",
   ],
 });
 
