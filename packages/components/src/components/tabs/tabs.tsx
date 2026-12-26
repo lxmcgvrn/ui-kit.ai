@@ -124,10 +124,10 @@ Tab.displayName = "Tab";
 
 const tabStyles = tv({
   base: [
-    "px-5 py-2.5",
+    "px-4.5 py-2.5",
     // outlines and tints the text, so that the tab's own corners, and its line, stay straight
     "relative isolate outline-0",
-    "before:absolute before:inset-x-3 before:inset-y-1.5 before:-z-10 before:rounded-sm",
+    "before:absolute before:inset-1.5 before:-z-10 before:rounded-sm",
     "before:transition-colors before:ease-out",
     "before:outline-focus",
     "text-lo-contrast text-sm whitespace-nowrap",
