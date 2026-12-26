@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`/ 1`] = `{"document":34065,"font":173580,"stylesheet":15880,"script":294542,"image":257178}`;
+exports[`/ 1`] = `{"document":35028,"font":173580,"stylesheet":15896,"script":294443,"image":337949}`;
 
 exports[`/404 1`] = `{"document":6529,"stylesheet":14699,"script":238757,"font":48250}`;
 
@@ -28,6 +28,8 @@ exports[`/docs/components/code-block 1`] = `{"document":23672,"font":173580,"sty
 
 exports[`/docs/components/code-inline 1`] = `{"document":17640,"font":173580,"stylesheet":14699,"script":289874}`;
 
+exports[`/docs/components/color-area 1`] = `{"document":24540,"font":173580,"stylesheet":15896,"script":308934}`;
+
 exports[`/docs/components/color-field 1`] = `{"document":33412,"font":173580,"stylesheet":15805,"script":325355}`;
 
 exports[`/docs/components/color-slider 1`] = `{"document":25359,"font":173580,"stylesheet":15805,"script":318880}`;
@@ -35,6 +37,8 @@ exports[`/docs/components/color-slider 1`] = `{"document":25359,"font":173580,"s
 exports[`/docs/components/color-swatch 1`] = `{"document":21324,"font":173580,"stylesheet":14699,"script":304543}`;
 
 exports[`/docs/components/color-swatch-picker 1`] = `{"document":28322,"font":173580,"stylesheet":15880,"script":306456}`;
+
+exports[`/docs/components/color-wheel 1`] = `{"document":23950,"font":173580,"stylesheet":15896,"script":305900}`;
 
 exports[`/docs/components/combo-box 1`] = `{"document":97464,"font":173580,"stylesheet":14699,"script":364192}`;
 

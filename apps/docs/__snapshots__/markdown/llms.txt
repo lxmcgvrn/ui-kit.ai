@@ -22,10 +22,12 @@
 - [CheckboxGroup](https://ui-kit.ai/docs/components/checkbox-group.md): `CheckboxGroup` lets a user select any number of options from a list, under a single shared label.
 - [CodeBlock](https://ui-kit.ai/docs/components/code-block.md): `CodeBlock` shows code, highlighted by Shiki. It has no frame of its own, so put it inside a [`Card`](https://ui-kit.ai/docs/components/card).
 - [CodeInline](https://ui-kit.ai/docs/components/code-inline.md): `CodeInline` shows a short piece of code within a line of text, with syntax highlighting by Shiki.
+- [ColorArea](https://ui-kit.ai/docs/components/color-area.md): `ColorArea` lets a user drag a thumb across a square, to adjust two channels of a color at once.
 - [ColorField](https://ui-kit.ai/docs/components/color-field.md): `ColorField` lets a user type a color as a hex value, or edit one of its channels, such as the hue.
 - [ColorSlider](https://ui-kit.ai/docs/components/color-slider.md): `ColorSlider` lets a user drag a thumb to adjust one channel of a color, such as its hue or alpha.
 - [ColorSwatch](https://ui-kit.ai/docs/components/color-swatch.md): `ColorSwatch` shows a preview of a color in a small square, such as next to the field that edits it.
 - [ColorSwatchPicker](https://ui-kit.ai/docs/components/color-swatch-picker.md): `ColorSwatchPicker` lets a user pick one color from a short list, each shown as a [`ColorSwatch`](https://ui-kit.ai/docs/components/color-swatch).
+- [ColorWheel](https://ui-kit.ai/docs/components/color-wheel.md): `ColorWheel` lets a user drag a thumb around a ring of every hue, to adjust the hue of a color.
 - [ComboBox](https://ui-kit.ai/docs/components/combo-box.md): `ComboBox` lets a user filter a list of options by typing in its input, then select one of the matches.
 - [CopyButton](https://ui-kit.ai/docs/components/copy-button.md): `CopyButton` copies text to the clipboard when it's pressed, then shows a check to confirm that.
 - [DateField](https://ui-kit.ai/docs/components/date-field.md): `DateField` lets a user type a date, or a date and time, one part at a time, with a label and help.
