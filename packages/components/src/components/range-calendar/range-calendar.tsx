@@ -80,23 +80,17 @@ RangeCalendar.displayName = "RangeCalendar";
  */
 function RangeMonth() {
   const state = useContext(RACRangeCalendarStateContext);
-  const range = state?.anchorDate == null ? state?.highlightedRange : null;
+  const range = state?.highlightedRange;
   const previousRef = useRef(range);
 
   useEffect(() => {
     const previous = previousRef.current;
     previousRef.current = range;
-    if (state == null || range == null) {
+    const isPicking = state?.anchorDate != null;
+    if (state == null || range == null || isPicking) {
       return;
     }
-    const isPickedInCalendar =
-      state.isFocused &&
-      [range.start, range.end].some(
-        (date) => date.compare(state.focusedDate) === 0,
-      );
-    if (isPickedInCalendar) {
-      return;
-    }
+    // A range picked in the calendar ends on the focused day, so this only moves for one set outside it.
     if (previous == null || range.start.compare(previous.start) !== 0) {
       state.setFocusedDate(range.start);
     } else if (range.end.compare(previous.end) !== 0) {
