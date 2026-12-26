@@ -6,12 +6,14 @@ import {
   Button,
   Dialog,
   DialogContent,
+  DialogFooter,
   DialogHeader,
   DialogModal,
   DialogModalOverlay,
   DialogTrigger,
   EmptyState,
   Input,
+  Kbd,
   Menu,
   SearchField,
   useKbd,
@@ -39,7 +41,6 @@ export function DocsSearchDialog() {
       title,
     })),
   ].map(({ description, href, icon, title }) => ({
-    className: "mb-2",
     description,
     href,
     icon: <div className={iconFrameStyles()}>{icon}</div>,
@@ -69,20 +70,22 @@ export function DocsSearchDialog() {
         <DialogModal>
           <Dialog className="w-full md:h-[50vh]!" width="md">
             <Autocomplete>
-              <DialogHeader className="border-lo-contrast border-b p-2">
+              <DialogHeader className="border-lo-contrast border-b py-2 pr-4 pl-2">
                 <SearchField aria-label="Search..." autoFocus>
                   <Input
+                    className="focus-visible:outline-0"
                     icon={<IconSearch />}
                     isBorderless
                     placeholder="Search..."
                   />
                 </SearchField>
+                <Kbd>Esc</Kbd>
               </DialogHeader>
-              <DialogContent className="p-2">
+              <DialogContent className="p-1!">
                 <Menu
                   items={items}
                   renderEmptyState={() => (
-                    <div className="flex h-dvh items-center justify-between md:h-[calc(50vh-4rem)]">
+                    <div className="flex h-[calc(100dvh-4.5rem)] items-center md:h-[calc(50vh-4.5rem)]">
                       <EmptyState
                         body="Try searching for something else."
                         className=""
@@ -93,6 +96,19 @@ export function DocsSearchDialog() {
                   )}
                 />
               </DialogContent>
+              <DialogFooter className="justify-start">
+                <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1">
+                    <Kbd>↑</Kbd>
+                    <Kbd>↓</Kbd>
+                  </div>
+                  <span className="text-xs">Navigate</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Kbd>↵</Kbd>
+                  <span className="text-xs">Open</span>
+                </div>
+              </DialogFooter>
             </Autocomplete>
           </Dialog>
         </DialogModal>
