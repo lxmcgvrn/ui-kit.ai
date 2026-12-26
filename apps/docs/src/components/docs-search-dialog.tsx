@@ -17,16 +17,34 @@ import {
   useKbd,
 } from "@ui-kit.ai/components";
 import { useState } from "react";
+import { tv } from "tailwind-variants";
 
+import { GUIDES } from "../lib/guides";
 import { usePages } from "./providers/pages-provider";
 
+const iconFrameStyles = tv({
+  base: [
+    "bg-tint-hi-contrast mr-1 size-8 rounded-sm text-base",
+    "flex items-center justify-center",
+  ],
+});
+
 export function DocsSearchDialog() {
-  const items: OptionsSchema<"listbox">[] = usePages().map((page) => ({
+  const items: OptionsSchema<"listbox">[] = [
+    ...GUIDES,
+    ...usePages().map(({ descriptionText, href, title }) => ({
+      description: descriptionText,
+      href,
+      icon: "❖",
+      title,
+    })),
+  ].map(({ description, href, icon, title }) => ({
     className: "mb-2",
-    description: page.descriptionText,
-    href: page.href,
-    id: page.title,
-    textValue: page.title,
+    description,
+    href,
+    icon: <div className={iconFrameStyles()}>{icon}</div>,
+    id: title,
+    textValue: title,
   }));
   const [isOpen, setIsOpen] = useState(false);
   const handleOpenChange = (open: boolean) => {

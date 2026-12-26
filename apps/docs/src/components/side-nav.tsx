@@ -1,5 +1,7 @@
 "use client";
 
+import type { ReactNode } from "react";
+
 import {
   NavigationTree,
   NavigationTreeHeader,
@@ -10,15 +12,9 @@ import {
 } from "@ui-kit.ai/components";
 import { usePathname } from "next/navigation";
 
-import { hrefs } from "../lib/hrefs";
+import { GUIDES } from "../lib/guides";
 import { usePages } from "./providers/pages-provider";
 import { Sidebar } from "./sidebar";
-
-const GETTING_STARTED = [
-  { href: hrefs.docs.getting_started.introduction, title: "Introduction" },
-  { href: hrefs.docs.getting_started.installation, title: "Installation" },
-  { href: hrefs.docs.getting_started.theme, title: "Theme" },
-];
 
 /** Links to every page of the docs. */
 export function SideNav() {
@@ -27,7 +23,7 @@ export function SideNav() {
       <NavigationTree aria-label="Pages" selectedRoute={usePathname()}>
         <NavigationTreeSection>
           <NavigationTreeHeader>Getting started</NavigationTreeHeader>
-          {GETTING_STARTED.map(renderPage)}
+          {GUIDES.map(renderPage)}
         </NavigationTreeSection>
         <NavigationTreeSection>
           <NavigationTreeHeader>Components</NavigationTreeHeader>
@@ -38,10 +34,19 @@ export function SideNav() {
   );
 }
 
-function renderPage({ href, title }: { href: string; title: string }) {
+function renderPage({
+  href,
+  icon,
+  title,
+}: {
+  href: string;
+  icon?: ReactNode;
+  title: string;
+}) {
   return (
     <NavigationTreeItem href={href} key={href} textValue={title}>
       <NavigationTreeItemContent>
+        {icon}
         <NavigationTreeItemLink>{title}</NavigationTreeItemLink>
       </NavigationTreeItemContent>
     </NavigationTreeItem>
