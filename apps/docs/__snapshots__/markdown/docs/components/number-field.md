@@ -72,6 +72,310 @@ import { FieldError, FieldGroup, Input, Label, NumberField, NumberFieldDecrement
 </NumberField>
 ```
 
+### With React Hook Form
+
+Wrap each field in `Controller` to get its value and error. See [React Hook Form's docs](https://react-hook-form.com/get-started#IntegratingwithUIlibraries) for more.
+
+```tsx
+import { Button, FieldError, FieldGroup, Form, Input, Label, NumberField, NumberFieldDecrementButton, NumberFieldIncrementButton } from "@ui-kit.ai/components";
+import { Controller, useForm } from "react-hook-form";
+
+export default function NumberFieldWithReactHookForm({
+  onSubmit,
+}: {
+  onSubmit?: (values: { copies: number }) => void;
+}) {
+  const { control, handleSubmit } = useForm({
+    defaultValues: { copies: Number.NaN },
+  });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={handleSubmit((values) => onSubmit?.(values))}
+      validationBehavior="aria"
+    >
+      <Controller
+        control={control}
+        name="copies"
+        render={({
+          field: { name, onBlur, onChange, ref, value },
+          fieldState,
+        }) => (
+          <NumberField
+            isInvalid={fieldState.invalid}
+            isRequired
+            name={name}
+            onBlur={onBlur}
+            onChange={onChange}
+            value={value}
+          >
+            <Label>Copies</Label>
+            <FieldGroup>
+              {/* React Hook Form focuses the element in its ref, so give it the control, not the field. */}
+              <Input ref={ref} />
+              <NumberFieldDecrementButton />
+              <NumberFieldIncrementButton />
+            </FieldGroup>
+            <FieldError>{fieldState.error?.message}</FieldError>
+          </NumberField>
+        )}
+        rules={{
+          validate: (value) => !Number.isNaN(value) || "Enter how many copies",
+        }}
+      />
+      <Button type="submit" variant="primary">
+        Print
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With TanStack Form
+
+Wrap each field in `form.Field` to get its value and errors. See [TanStack Form's docs](https://tanstack.com/form/latest/docs/framework/react/guides/ui-libraries) for more.
+
+```tsx
+import { revalidateLogic, useForm } from "@tanstack/react-form";
+import { Button, FieldError, FieldGroup, Form, Input, Label, NumberField, NumberFieldDecrementButton, NumberFieldIncrementButton } from "@ui-kit.ai/components";
+import { useRef } from "react";
+
+export default function NumberFieldWithTanStackForm({
+  onSubmit,
+}: {
+  onSubmit?: (values: { copies: number }) => void;
+}) {
+  const control = useRef<HTMLInputElement>(null);
+  const form = useForm({
+    defaultValues: { copies: Number.NaN },
+    onSubmit: ({ value }) => onSubmit?.(value),
+    // TanStack Form doesn't move focus, so focus the control when a submit fails.
+    onSubmitInvalid: () => control.current?.focus(),
+    validationLogic: revalidateLogic(),
+  });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void form.handleSubmit();
+      }}
+      validationBehavior="aria"
+    >
+      <form.Field
+        name="copies"
+        validators={{
+          onDynamic: ({ value }) =>
+            Number.isNaN(value) ? "Enter how many copies" : undefined,
+        }}
+      >
+        {(field) => (
+          <NumberField
+            isInvalid={!field.state.meta.isValid}
+            isRequired
+            name={field.name}
+            onBlur={field.handleBlur}
+            onChange={field.handleChange}
+            value={field.state.value}
+          >
+            <Label>Copies</Label>
+            <FieldGroup>
+              <Input ref={control} />
+              <NumberFieldDecrementButton />
+              <NumberFieldIncrementButton />
+            </FieldGroup>
+            <FieldError>{field.state.meta.errors[0]}</FieldError>
+          </NumberField>
+        )}
+      </form.Field>
+      <Button type="submit" variant="primary">
+        Print
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Conform
+
+Call the `useForm` hook to get the name and errors of each field. See [Conform's docs](https://conform.guide/integration/ui-libraries) for more.
+
+```tsx
+import { BaseControl, useControl, useForm } from "@conform-to/react/future";
+import { coerceFormValue } from "@conform-to/valibot/future";
+import { Button, FieldError, FieldGroup, Form, Input, Label, NumberField, NumberFieldDecrementButton, NumberFieldIncrementButton } from "@ui-kit.ai/components";
+import { useRef } from "react";
+import * as v from "valibot";
+
+const schema = coerceFormValue(
+  v.object({ copies: v.number("Enter how many copies") }),
+);
+
+export default function NumberFieldWithConform({
+  onSubmit,
+}: {
+  onSubmit?: (values: { copies: number }) => void;
+}) {
+  const { fields, form } = useForm(schema, {
+    onSubmit: (event, { value }) => {
+      event.preventDefault();
+      onSubmit?.(value);
+    },
+    shouldRevalidate: "onInput",
+  });
+  const control = useRef<HTMLInputElement>(null);
+  const { blur, change, register, value } = useControl({
+    onFocus: () => control.current?.focus(),
+  });
+
+  return (
+    <Form {...form.props} className="w-full max-w-sm" validationBehavior="aria">
+      {/* React Aria sets this value without an input event, so Conform reads a named base control in its place. */}
+      <BaseControl defaultValue="" name={fields.copies.name} ref={register} />
+      <NumberField
+        isInvalid={!fields.copies.valid}
+        isRequired
+        onBlur={blur}
+        onChange={(copies) =>
+          change(Number.isNaN(copies) ? "" : copies.toString())
+        }
+        value={Number.parseFloat(value ?? "")}
+      >
+        <Label>Copies</Label>
+        <FieldGroup>
+          <Input ref={control} />
+          <NumberFieldDecrementButton />
+          <NumberFieldIncrementButton />
+        </FieldGroup>
+        <FieldError>{fields.copies.errors}</FieldError>
+      </NumberField>
+      <Button type="submit" variant="primary">
+        Print
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Formisch
+
+Wrap each field in `Field` to get its value and validation errors. See [Formisch's docs](https://formisch.dev/react/guides/react-aria/) for more.
+
+```tsx
+import { Field, handleSubmit, useForm } from "@formisch/react";
+import { Button, FieldError, FieldGroup, Form, Input, Label, NumberField, NumberFieldDecrementButton, NumberFieldIncrementButton } from "@ui-kit.ai/components";
+import * as v from "valibot";
+
+const schema = v.object({
+  copies: v.number("Enter how many copies"),
+});
+
+export default function NumberFieldWithFormisch({
+  onSubmit,
+}: {
+  onSubmit?: (values: { copies: number }) => void;
+}) {
+  const form = useForm({ initialInput: { copies: Number.NaN }, schema });
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={handleSubmit(form, (output) => onSubmit?.(output))}
+      validationBehavior="aria"
+    >
+      <Field of={form} path={["copies"]}>
+        {(field) => (
+          <NumberField
+            isInvalid={field.errors !== null}
+            isRequired
+            name={field.props.name}
+            onBlur={field.props.onBlur}
+            onChange={field.onChange}
+            onFocus={field.props.onFocus}
+            value={field.input}
+          >
+            <Label>Copies</Label>
+            <FieldGroup>
+              {/* Formisch focuses the element in its ref, so give it the control, not the field. */}
+              <Input ref={field.props.ref} />
+              <NumberFieldDecrementButton />
+              <NumberFieldIncrementButton />
+            </FieldGroup>
+            <FieldError>{field.errors?.[0]}</FieldError>
+          </NumberField>
+        )}
+      </Field>
+      <Button type="submit" variant="primary">
+        Print
+      </Button>
+    </Form>
+  );
+}
+```
+
+### With Formik
+
+Call the `useFormik` hook to get the value and error of each field. See [Formik's docs](https://formik.org/docs/api/useFormik) for more.
+
+```tsx
+import { Button, FieldError, FieldGroup, Form, Input, Label, NumberField, NumberFieldDecrementButton, NumberFieldIncrementButton } from "@ui-kit.ai/components";
+import { useFormik } from "formik";
+import { useRef } from "react";
+
+export default function NumberFieldWithFormik({
+  onSubmit,
+}: {
+  onSubmit?: (values: { copies: number }) => void;
+}) {
+  const control = useRef<HTMLInputElement>(null);
+  const formik = useFormik({
+    initialValues: { copies: Number.NaN },
+    onSubmit: (values) => onSubmit?.(values),
+    validate,
+  });
+  const { error, touched } = formik.getFieldMeta("copies");
+
+  return (
+    <Form
+      className="w-full max-w-sm"
+      onSubmit={(event) => {
+        formik.handleSubmit(event);
+        // Formik doesn't move focus, and sets its errors after this handler, so validate again.
+        if (validate(formik.values).copies !== undefined) {
+          control.current?.focus();
+        }
+      }}
+      validationBehavior="aria"
+    >
+      <NumberField
+        isInvalid={touched && error !== undefined}
+        isRequired
+        name="copies"
+        onChange={(value) => formik.setFieldValue("copies", value)}
+        value={formik.values.copies}
+      >
+        <Label>Copies</Label>
+        <FieldGroup>
+          <Input ref={control} />
+          <NumberFieldDecrementButton />
+          <NumberFieldIncrementButton />
+        </FieldGroup>
+        <FieldError>{error}</FieldError>
+      </NumberField>
+      <Button type="submit" variant="primary">
+        Print
+      </Button>
+    </Form>
+  );
+}
+
+function validate(values: { copies: number }) {
+  return Number.isNaN(values.copies) ? { copies: "Enter how many copies" } : {};
+}
+```
+
 ## Props
 
 ### NumberField
