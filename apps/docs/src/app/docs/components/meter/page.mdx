@@ -1,0 +1,33 @@
+import MeterDefault from "@ui-kit.ai/components/meter/examples/default";
+import MeterIntent from "@ui-kit.ai/components/meter/examples/intent";
+import MeterValueLabel from "@ui-kit.ai/components/meter/examples/value-label";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("meter");
+
+<ComponentHeader name="meter" />
+
+<ComponentPreview name="meter/default">
+  <MeterDefault />
+</ComponentPreview>
+
+## Examples
+
+### Intent
+
+<ComponentPreview name="meter/intent">
+  <MeterIntent />
+</ComponentPreview>
+
+### Value label
+
+<ComponentPreview name="meter/value-label">
+  <MeterValueLabel />
+</ComponentPreview>
+
+## Props
+
+### Meter
+
+<Props component="Meter" />

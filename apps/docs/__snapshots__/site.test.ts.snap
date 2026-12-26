@@ -78,9 +78,13 @@ exports[`/docs/components/markdown 1`] = `{"document":17066,"font":173580,"style
 
 exports[`/docs/components/menu 1`] = `{"document":31577,"font":173580,"stylesheet":14699,"script":290402}`;
 
+exports[`/docs/components/meter 1`] = `{"document":22719,"font":173580,"stylesheet":15107,"script":291153}`;
+
 exports[`/docs/components/navigation-tree 1`] = `{"document":51382,"font":173580,"stylesheet":14699,"script":289874}`;
 
 exports[`/docs/components/popover 1`] = `{"document":35199,"font":173580,"stylesheet":14699,"script":290402}`;
+
+exports[`/docs/components/progress-bar 1`] = `{"document":26410,"font":173580,"stylesheet":15107,"script":291109}`;
 
 exports[`/docs/components/range-calendar 1`] = `{"document":42375,"font":173580,"stylesheet":14699,"script":314581}`;
 
