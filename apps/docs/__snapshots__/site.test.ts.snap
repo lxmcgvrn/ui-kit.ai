@@ -52,13 +52,15 @@ exports[`/docs/components/date-input 1`] = `{"document":21966,"font":173580,"sty
 
 exports[`/docs/components/date-picker 1`] = `{"document":98499,"font":173580,"stylesheet":15834,"script":409649}`;
 
-exports[`/docs/components/date-range-picker 1`] = `{"document":110335,"font":173580,"stylesheet":15826,"script":408737}`;
+exports[`/docs/components/date-range-picker 1`] = `{"document":113378,"font":173580,"stylesheet":15911,"script":411660}`;
 
 exports[`/docs/components/description 1`] = `{"document":18811,"font":173580,"stylesheet":15906,"script":293406}`;
 
 exports[`/docs/components/dialog 1`] = `{"document":56718,"font":173580,"stylesheet":15906,"script":293299}`;
 
-exports[`/docs/components/disclosure 1`] = `{"document":48421,"font":173580,"stylesheet":15906,"script":295380}`;
+exports[`/docs/components/disclosure 1`] = `{"document":41786,"font":173580,"stylesheet":15911,"script":295376}`;
+
+exports[`/docs/components/disclosure-group 1`] = `{"document":24812,"font":173580,"stylesheet":15911,"script":294938}`;
 
 exports[`/docs/components/drop-zone 1`] = `{"document":37124,"font":173580,"stylesheet":15937,"script":316257}`;
 

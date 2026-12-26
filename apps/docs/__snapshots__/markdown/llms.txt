@@ -37,7 +37,8 @@
 - [DateRangePicker](https://ui-kit.ai/docs/components/date-range-picker.md): `DateRangePicker` lets a user type the start and end of a range, or pick it in a [`RangeCalendar`](https://ui-kit.ai/docs/components/range-calendar).
 - [Description](https://ui-kit.ai/docs/components/description.md): `Description` gives a field a line of help text, which screen readers read out along with the field.
 - [Dialog](https://ui-kit.ai/docs/components/dialog.md): `Dialog` shows content in an overlay above the rest of the page, such as a form or a question.
-- [Disclosure](https://ui-kit.ai/docs/components/disclosure.md): `Disclosure` is a section of content that expands and collapses when a user presses its button.
+- [Disclosure](https://ui-kit.ai/docs/components/disclosure.md): `Disclosure` is a section a user can expand and collapse. Stack several in a [`DisclosureGroup`](https://ui-kit.ai/docs/components/disclosure-group).
+- [DisclosureGroup](https://ui-kit.ai/docs/components/disclosure-group.md): `DisclosureGroup` is an accordion: a stack of [`Disclosure`](https://ui-kit.ai/docs/components/disclosure)s that keeps only one open by default.
 - [DropZone](https://ui-kit.ai/docs/components/drop-zone.md): `DropZone` takes the files a user drops or pastes into it, or chooses with a [`FileTrigger`](https://ui-kit.ai/docs/components/file-trigger) inside it.
 - [EmptyState](https://ui-kit.ai/docs/components/empty-state.md): `EmptyState` stands in for missing data, such as a search with no results, and says what to do.
 - [FieldButton](https://ui-kit.ai/docs/components/field-button.md): `FieldButton` is a small button inside a field, such as one that clears, copies or reveals its value.

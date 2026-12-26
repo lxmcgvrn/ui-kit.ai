@@ -157,11 +157,13 @@ export {
   type DialogTriggerProps,
 } from "./components/dialog/dialog";
 export {
+  DisclosureGroup,
+  type DisclosureGroupProps,
+} from "./components/disclosure-group/disclosure-group";
+export {
   Disclosure,
   DisclosureButton,
   type DisclosureButtonProps,
-  DisclosureGroup,
-  type DisclosureGroupProps,
   DisclosurePanel,
   type DisclosurePanelProps,
   type DisclosureProps,

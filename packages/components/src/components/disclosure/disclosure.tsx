@@ -3,7 +3,6 @@
 import type { ForwardedRef } from "react";
 import type {
   ButtonProps as RACButtonProps,
-  DisclosureGroupProps as RACDisclosureGroupProps,
   DisclosurePanelProps as RACDisclosurePanelProps,
   DisclosureProps as RACDisclosureProps,
 } from "react-aria-components";
@@ -14,11 +13,12 @@ import {
   composeRenderProps,
   Button as RACButton,
   Disclosure as RACDisclosure,
-  DisclosureGroup as RACDisclosureGroup,
   DisclosurePanel as RACDisclosurePanel,
   DisclosureStateContext as RACDisclosureStateContext,
 } from "react-aria-components";
 import { tv } from "tailwind-variants";
+
+import type { DisclosureGroup } from "../disclosure-group/disclosure-group";
 
 import { mergeClassName } from "../../lib/merge-class-name";
 import {
@@ -39,7 +39,7 @@ export interface DisclosureProps extends RACDisclosureProps {
 }
 
 /**
- * {@linkcode Disclosure} is a section of content that expands and collapses when a user presses its button.
+ * {@linkcode Disclosure} is a section a user can expand and collapse. Stack several in a {@linkcode DisclosureGroup}.
  *
  * @see https://react-aria.adobe.com/Disclosure
  */
@@ -141,29 +141,3 @@ export function DisclosureButton({
   );
 }
 DisclosureButton.displayName = "DisclosureButton";
-
-/* -----------------------------------------------------------------------------
- * DisclosureGroup
- * ---------------------------------------------------------------------------*/
-
-export interface DisclosureGroupProps extends RACDisclosureGroupProps {
-  /**
-   * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
-   */
-  ref?: ForwardedRef<HTMLDivElement>;
-}
-
-/**
- * {@linkcode DisclosureGroup} stacks several {@linkcode Disclosure}s, and keeps only one open at a time by default.
- *
- * @see https://react-aria.adobe.com/DisclosureGroup
- */
-export function DisclosureGroup(props: DisclosureGroupProps) {
-  return (
-    <RACDisclosureGroup
-      {...props}
-      className={mergeClassName("w-full", props.className)}
-    />
-  );
-}
-DisclosureGroup.displayName = "DisclosureGroup";

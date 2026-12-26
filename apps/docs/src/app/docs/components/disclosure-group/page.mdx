@@ -1,0 +1,26 @@
+import DisclosureGroupAllowsMultipleExpanded from "@ui-kit.ai/components/disclosure-group/examples/allows-multiple-expanded";
+import DisclosureGroupDefault from "@ui-kit.ai/components/disclosure-group/examples/default";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("disclosure-group");
+
+<ComponentHeader name="disclosure-group" />
+
+<ComponentPreview name="disclosure-group/default">
+  <DisclosureGroupDefault />
+</ComponentPreview>
+
+## Examples
+
+### Several open at once
+
+<ComponentPreview name="disclosure-group/allows-multiple-expanded">
+  <DisclosureGroupAllowsMultipleExpanded />
+</ComponentPreview>
+
+## Props
+
+### DisclosureGroup
+
+<Props component="DisclosureGroup" />
