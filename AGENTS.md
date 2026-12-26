@@ -33,6 +33,7 @@ more, so every control answers in the same way:
 |                                            | Rest                    | Hover                   | Pressed                 |
 | ------------------------------------------ | ----------------------- | ----------------------- | ----------------------- |
 | Quiet, such as a secondary button or a row | none                    | `bg-tint-lo-contrast`   | `bg-tint-md-contrast`   |
+| Tinted, such as a tag                      | `bg-tint-lo-contrast`   | `bg-tint-md-contrast`   | `bg-tint-hi-contrast`   |
 | Solid, such as a primary button            | `bg-accent-lo-contrast` | `bg-accent-md-contrast` | `bg-accent-hi-contrast` |
 
 Write one string per state, next to the component's other styles, in this order:
