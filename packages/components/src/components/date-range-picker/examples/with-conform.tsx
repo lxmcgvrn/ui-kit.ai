@@ -77,7 +77,7 @@ export default function DateRangePickerWithConform({
         </FieldGroup>
         <FieldError>{fields.dates.errors}</FieldError>
         <Popover>
-          <PopoverDialog>
+          <PopoverDialog className="p-2">
             <RangeCalendar />
           </PopoverDialog>
         </Popover>

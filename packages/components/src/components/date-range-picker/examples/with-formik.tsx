@@ -64,7 +64,7 @@ export default function DateRangePickerWithFormik({
         </FieldGroup>
         <FieldError>{error}</FieldError>
         <Popover>
-          <PopoverDialog>
+          <PopoverDialog className="p-2">
             <RangeCalendar />
           </PopoverDialog>
         </Popover>

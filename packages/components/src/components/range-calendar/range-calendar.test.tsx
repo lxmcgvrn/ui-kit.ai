@@ -38,6 +38,19 @@ test("picks the first and last day of a range", async () => {
   });
 });
 
+test("keeps the focus under the pointer while a range is picked", async () => {
+  const screen = await render(
+    <RangeCalendar aria-label="Release" defaultFocusedValue={june} />,
+  );
+  const lastDay = screen.getByRole("button", { name: /June 25, 2026/ });
+
+  await screen.getByRole("button", { name: /June 18, 2026/ }).click();
+  await screen.getByRole("button", { name: /June 9, 2026/ }).hover();
+  await lastDay.hover();
+
+  await expect.element(lastDay).toHaveFocus();
+});
+
 test("names the month it shows, and changes it with its buttons", async () => {
   const screen = await render(
     <RangeCalendar aria-label="Release" defaultFocusedValue={june} />,

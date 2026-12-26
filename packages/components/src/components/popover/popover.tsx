@@ -141,7 +141,10 @@ export function PopoverDialog(props: PopoverDialogProps) {
   return (
     <RACDialog
       {...props}
-      className={twMerge("p-4 outline-0", props.className)}
+      className={twMerge(
+        "max-h-[inherit] overflow-auto p-4 outline-0",
+        props.className,
+      )}
     />
   );
 }

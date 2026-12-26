@@ -1,6 +1,6 @@
 import { parseDate } from "@internationalized/date";
 import { createRef } from "react";
-import { describe, expect, test, vi } from "vitest";
+import { describe, expect, onTestFinished, test, vi } from "vitest";
 import { render } from "vitest-browser-react";
 import { userEvent } from "vitest/browser";
 
@@ -17,6 +17,7 @@ import {
   type DateRangePickerProps,
   DateRangePickerSeparator,
 } from "./date-range-picker";
+import DateRangePickerPresets from "./examples/presets";
 import DateRangePickerWithConform from "./examples/with-conform";
 import DateRangePickerWithFormik from "./examples/with-formik";
 import DateRangePickerWithFormisch from "./examples/with-formisch";
@@ -99,6 +100,36 @@ test("shows the month of a typed date in a calendar without a popover, and keeps
     .element(screen.getByRole("grid", { name: /May 2026/ }))
     .toBeVisible();
   await expect.element(startMonth).toHaveFocus();
+});
+
+test("shows the month of a preset, and changes its dates only once they're applied", async () => {
+  vi.useFakeTimers({ now: new Date(2026, 5, 22), toFake: ["Date"] });
+  onTestFinished(() => {
+    vi.useRealTimers();
+  });
+  const screen = await render(<DateRangePickerPresets />);
+  const button = screen.getByRole("button", { name: /Calendar/ });
+  const dialog = screen.getByRole("dialog");
+  const dates = screen.getByRole("group", { name: "Release dates" });
+  const preset = screen.getByRole("option", { name: "Last month" });
+
+  await button.click();
+  await preset.click();
+  await expect.element(dialog.getByText("May 2026")).toBeVisible();
+  await screen.getByRole("button", { name: /May 4, 2026/ }).click();
+  await screen.getByRole("button", { name: /May 8, 2026/ }).click();
+  await screen.getByRole("button", { name: "Cancel" }).click();
+  await expect.element(dialog).not.toBeInTheDocument();
+  await expect.element(dates).toHaveTextContent("6/9/2026–6/18/2026");
+
+  await button.click();
+  await preset.click();
+  await screen.getByRole("button", { name: "Apply" }).click();
+  await expect.element(dialog).not.toBeInTheDocument();
+  await expect.element(dates).toHaveTextContent("5/1/2026–5/31/2026");
+
+  await button.click();
+  await expect.element(preset).toHaveAttribute("aria-selected", "true");
 });
 
 test("hides its separator from screen readers", async () => {
