@@ -1,6 +1,6 @@
 import type { Hsl } from "culori";
 
-import { wcagContrast } from "culori";
+import { clampChroma, converter, wcagContrast } from "culori";
 
 import { Color } from "./types";
 
@@ -184,28 +184,35 @@ const TEXT_ON_ACCENT: ShadeLightDark = {
   },
 };
 
-const BG_ACCENT_LO_CONTRAST: ShadeLightDark = {
-  dark: {
-    muted: (hsl) => {
-      const accent = BG_ACCENT_MD_CONTRAST.dark.muted(hsl);
-      return { ...accent, l: accent.l + 0.05 };
+const toHsl = converter("hsl");
+const toOklch = converter("oklch");
+
+/**
+ * Lightens or darkens the accent color, whichever gives the text on it more contrast, or less if
+ * the step is negative. OKLCH makes a step look the same size in every color.
+ */
+function stepAccent(step: number): ShadeLightDark {
+  const shade =
+    (mode: "dark" | "light", tone: "muted" | "vibrant"): ShadeFn =>
+    (hsl) => {
+      const accent = toOklch(BG_ACCENT_MD_CONTRAST[mode][tone](hsl));
+      const text = toOklch(TEXT_ON_ACCENT[mode][tone](hsl));
+      const l = accent.l + (text.l > accent.l ? -step : step);
+
+      return toHsl(clampChroma({ ...accent, l }, "oklch"));
+    };
+
+  return {
+    dark: { muted: shade("dark", "muted"), vibrant: shade("dark", "vibrant") },
+    light: {
+      muted: shade("light", "muted"),
+      vibrant: shade("light", "vibrant"),
     },
-    vibrant: (hsl) => {
-      const accent = BG_ACCENT_MD_CONTRAST.dark.vibrant(hsl);
-      return { ...accent, l: accent.l + 0.05 };
-    },
-  },
-  light: {
-    muted: (hsl) => {
-      const accent = BG_ACCENT_MD_CONTRAST.light.muted(hsl);
-      return { ...accent, l: accent.l + 0.05 };
-    },
-    vibrant: (hsl) => {
-      const accent = BG_ACCENT_MD_CONTRAST.light.vibrant(hsl);
-      return { ...accent, l: accent.l + 0.05 };
-    },
-  },
-};
+  };
+}
+
+const BG_ACCENT_HI_CONTRAST = stepAccent(0.025);
+const BG_ACCENT_LO_CONTRAST = stepAccent(-0.025);
 
 /**
  * A button's hover color, darkened in light mode and lightened in dark mode until it has a
@@ -245,6 +252,7 @@ const OUTLINE_FOCUS: ShadeLightDark = {
 // }
 
 export const SHADES: Shades = {
+  [Color.BG_ACCENT_HI_CONTRAST]: BG_ACCENT_HI_CONTRAST,
   [Color.BG_ACCENT_LO_CONTRAST]: BG_ACCENT_LO_CONTRAST,
   [Color.BG_ACCENT_MD_CONTRAST]: BG_ACCENT_MD_CONTRAST,
   [Color.BG_BASE]: BG_BASE,

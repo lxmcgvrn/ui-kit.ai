@@ -134,7 +134,7 @@ const tabStyles = tv({
     "cursor-pointer",
     "transition-colors ease-out",
     // pressed
-    "pressed:text-lo-contrast pressed:duration-0",
+    "pressed:border-hi-contrast pressed:text-hi-contrast",
     // hover
     "hover:text-hi-contrast",
     // selected

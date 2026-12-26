@@ -29,7 +29,7 @@ const linkStyles = tv({
     "text-hi-contrast",
     "decoration-(--theme-default-text-lo-contrast) hover:underline",
     "transition-colors ease-out",
-    "pressed:text-lo-contrast pressed:duration-0 focus:duration-500",
+    "pressed:text-lo-contrast pressed:underline",
     "disabled:text-placeholder disabled:cursor-not-allowed",
     "focus-ring rounded-sm",
   ],

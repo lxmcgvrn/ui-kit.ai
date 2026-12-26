@@ -8,6 +8,11 @@ type Tone = "muted" | "vibrant";
 /** Each color of a palette, in light and dark mode. The accent colors are vibrant in every palette. */
 export function generatePalette(hsl: Hsl, tone: Tone) {
   return {
+    [Color.BG_ACCENT_HI_CONTRAST]: getLightDark(
+      hsl,
+      Color.BG_ACCENT_HI_CONTRAST,
+      "vibrant",
+    ),
     [Color.BG_ACCENT_LO_CONTRAST]: getLightDark(
       hsl,
       Color.BG_ACCENT_LO_CONTRAST,

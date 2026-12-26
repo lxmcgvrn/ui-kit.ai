@@ -13,7 +13,7 @@ export function TopNav() {
     <UIKitTopNav>
       <div className="flex items-center gap-6">
         <Link
-          className="flex items-center gap-1 font-semibold hover:no-underline"
+          className="flex items-center gap-1 font-semibold no-underline!"
           href="/"
         >
           ❖ ui-kit.ai

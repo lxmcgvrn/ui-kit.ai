@@ -4,6 +4,7 @@ import { genIntentUtils } from "../intent";
 
 const EXPECTED = `
 @utility default {
+	--theme-default-bg-accent-hi-contrast: var(--theme-default-bg-accent-hi-contrast);
 	--theme-default-bg-accent-lo-contrast: var(--theme-default-bg-accent-lo-contrast);
 	--theme-default-bg-accent-md-contrast: var(--theme-default-bg-accent-md-contrast);
 	--theme-default-bg-base: var(--theme-default-bg-base);
@@ -20,6 +21,7 @@ const EXPECTED = `
 	--theme-default-text-placeholder: var(--theme-default-text-placeholder);
 }
 @utility error {
+	--theme-default-bg-accent-hi-contrast: var(--theme-error-bg-accent-hi-contrast);
 	--theme-default-bg-accent-lo-contrast: var(--theme-error-bg-accent-lo-contrast);
 	--theme-default-bg-accent-md-contrast: var(--theme-error-bg-accent-md-contrast);
 	--theme-default-bg-base: var(--theme-error-bg-base);
@@ -36,6 +38,7 @@ const EXPECTED = `
 	--theme-default-text-placeholder: var(--theme-error-text-placeholder);
 }
 @utility info {
+	--theme-default-bg-accent-hi-contrast: var(--theme-info-bg-accent-hi-contrast);
 	--theme-default-bg-accent-lo-contrast: var(--theme-info-bg-accent-lo-contrast);
 	--theme-default-bg-accent-md-contrast: var(--theme-info-bg-accent-md-contrast);
 	--theme-default-bg-base: var(--theme-info-bg-base);
@@ -52,6 +55,7 @@ const EXPECTED = `
 	--theme-default-text-placeholder: var(--theme-info-text-placeholder);
 }
 @utility success {
+	--theme-default-bg-accent-hi-contrast: var(--theme-success-bg-accent-hi-contrast);
 	--theme-default-bg-accent-lo-contrast: var(--theme-success-bg-accent-lo-contrast);
 	--theme-default-bg-accent-md-contrast: var(--theme-success-bg-accent-md-contrast);
 	--theme-default-bg-base: var(--theme-success-bg-base);
@@ -68,6 +72,7 @@ const EXPECTED = `
 	--theme-default-text-placeholder: var(--theme-success-text-placeholder);
 }
 @utility warning {
+	--theme-default-bg-accent-hi-contrast: var(--theme-warning-bg-accent-hi-contrast);
 	--theme-default-bg-accent-lo-contrast: var(--theme-warning-bg-accent-lo-contrast);
 	--theme-default-bg-accent-md-contrast: var(--theme-warning-bg-accent-md-contrast);
 	--theme-default-bg-base: var(--theme-warning-bg-base);

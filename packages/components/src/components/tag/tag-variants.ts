@@ -7,7 +7,6 @@ export const tagVariants = tv({
     "inline-flex shrink-0 items-center justify-center gap-1.5",
     "focus-ring rounded-full border",
     "transition-colors ease-out",
-    "pressed:duration-0 focus:duration-500",
     "svg-lh",
     // padding
     "px-3 py-px",
@@ -26,14 +25,14 @@ export const tagVariants = tv({
     // `data-hovered` comes from React Aria, so `Tag` itself, which isn't interactive, doesn't react.
     variant: {
       default: [
-        "bg-tint-hi-contrast/80 border-md-contrast text-lo-contrast",
-        "data-hovered:bg-tint-hi-contrast",
+        "bg-tint-lo-contrast border-md-contrast text-lo-contrast",
+        "data-hovered:border-hi-contrast",
         "pressed:border-hi-contrast pressed:bg-tint-hi-contrast",
       ],
       solid: [
         "bg-accent-md-contrast border-md-contrast text-on-accent",
         "data-hovered:bg-accent-lo-contrast",
-        "pressed:bg-accent-md-contrast",
+        "pressed:bg-accent-hi-contrast",
       ],
     },
   },

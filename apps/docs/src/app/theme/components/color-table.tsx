@@ -175,6 +175,13 @@ function ColorTableHeader() {
 
 function RowBg({ color }: { color: Color }) {
   switch (color) {
+    case Color.BG_ACCENT_HI_CONTRAST:
+      return (
+        <RowColor
+          className="bg-accent-hi-contrast text-on-accent"
+          color={color}
+        />
+      );
     case Color.BG_ACCENT_LO_CONTRAST:
       return (
         <RowColor
@@ -266,6 +273,7 @@ function RowColor({ className, color }: { className: string; color: Color }) {
 
 function RowRenderBorder({ color }: { color: Color }) {
   switch (color) {
+    case Color.BG_ACCENT_HI_CONTRAST:
     case Color.BG_ACCENT_LO_CONTRAST:
     case Color.BG_ACCENT_MD_CONTRAST:
     case Color.BG_BASE:
@@ -314,6 +322,7 @@ const focusRingStyles = tv({
 
 function RowRenderOutline({ color }: { color: Color }) {
   switch (color) {
+    case Color.BG_ACCENT_HI_CONTRAST:
     case Color.BG_ACCENT_LO_CONTRAST:
     case Color.BG_ACCENT_MD_CONTRAST:
     case Color.BG_BASE:
@@ -337,6 +346,7 @@ function RowRenderOutline({ color }: { color: Color }) {
 
 function RowRenderText({ color }: { color: Color }) {
   switch (color) {
+    case Color.BG_ACCENT_HI_CONTRAST:
     case Color.BG_ACCENT_LO_CONTRAST:
     case Color.BG_ACCENT_MD_CONTRAST:
     case Color.BG_BASE:

@@ -218,6 +218,7 @@ const dayStyles = tv({
     "text-hi-contrast text-sm tabular-nums",
     "group-data-today/day:font-semibold",
     "group-hover/day:bg-accent-md-contrast/20",
+    "group-pressed/day:bg-tint-hi-contrast",
     "group-selection-start/day:bg-accent-md-contrast group-selection-start/day:text-on-accent",
     "group-selection-end/day:bg-accent-md-contrast group-selection-end/day:text-on-accent",
     "group-unavailable/day:line-through",
