@@ -23,8 +23,8 @@ import type { Menu } from "../menu/menu";
 
 import { mergeClassName } from "../../lib/merge-class-name";
 import {
+  collectionGridItemStyles,
   collectionHeaderStyles,
-  collectionItemStyles,
   collectionItemTextStyles,
   collectionSubgridStyles,
 } from "../../styles/collection";
@@ -79,7 +79,7 @@ function OptionsItem<TType extends OptionType>({
       {...props}
       aria-label={props.textValue}
       className={mergeClassName(
-        [collectionItemStyles(), collectionSubgridStyles(), intent],
+        [collectionGridItemStyles(), intent],
         className,
       )}
     >

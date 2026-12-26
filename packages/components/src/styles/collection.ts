@@ -40,7 +40,7 @@ export const collectionPopoverStyles = tv({
  * The heading of a section of rows.
  */
 export const collectionHeaderStyles = tv({
-  base: "text-lo-contrast col-span-full mb-1.25 px-3.5 py-1.25 text-sm font-medium",
+  base: "text-lo-contrast col-span-full mb-1.25 px-2 py-1.25 text-sm font-medium",
 });
 
 /**
@@ -64,8 +64,16 @@ export const collectionItemStyles = tv({
 });
 
 /**
+ * A row of a grid. The space between its parts is their margin, because a gap would also indent rows without an icon.
+ */
+export const collectionGridItemStyles = tv({
+  base: [collectionSubgridStyles(), "space-x-2"],
+  extend: collectionItemStyles,
+});
+
+/**
  * A row's text, in an element of its own beside any icons.
  */
 export const collectionItemTextStyles = tv({
-  base: "text-hi-contrast truncate px-1.5 py-1.25",
+  base: "text-hi-contrast truncate py-1.25",
 });

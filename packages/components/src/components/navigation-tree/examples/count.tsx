@@ -17,13 +17,13 @@ export default function NavigationTreeCount() {
         <NavigationTreeItem href="#issues" textValue="Issues">
           <NavigationTreeItemContent>
             <NavigationTreeItemLink>Issues</NavigationTreeItemLink>
-            <span className="px-1.5 text-xs">12</span>
+            <span className="text-xs">12</span>
           </NavigationTreeItemContent>
         </NavigationTreeItem>
         <NavigationTreeItem href="#pull-requests" textValue="Pull requests">
           <NavigationTreeItemContent>
             <NavigationTreeItemLink>Pull requests</NavigationTreeItemLink>
-            <span className="px-1.5 text-xs">3</span>
+            <span className="text-xs">3</span>
           </NavigationTreeItemContent>
         </NavigationTreeItem>
       </NavigationTree>

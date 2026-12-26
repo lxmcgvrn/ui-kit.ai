@@ -19,7 +19,7 @@ import { Sidebar } from "./sidebar";
 /** Links to every page of the docs. */
 export function SideNav() {
   return (
-    <Sidebar aria-label="Docs" className="hidden px-2.5 md:block">
+    <Sidebar aria-label="Docs" className="hidden px-4 md:block">
       <NavigationTree aria-label="Pages" selectedRoute={usePathname()}>
         <NavigationTreeSection>
           <NavigationTreeHeader>Getting started</NavigationTreeHeader>

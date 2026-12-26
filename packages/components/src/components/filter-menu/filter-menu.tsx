@@ -28,10 +28,9 @@ import { twMerge } from "tailwind-variants";
 import type { OptionsSchema } from "../../types/options";
 
 import {
-  collectionItemStyles,
+  collectionGridItemStyles,
   collectionItemTextStyles,
   collectionPopoverStyles,
-  collectionSubgridStyles,
 } from "../../styles/collection";
 import { Button } from "../button/button";
 import { FieldGroup, FieldGroupSegment } from "../field-group/field-group";
@@ -135,8 +134,7 @@ function FilterMenuSubmenu({ children, name }: FilterMenuPartProps) {
     <RACSubmenuTrigger>
       <RACMenuItem
         className={twMerge(
-          collectionItemStyles(),
-          collectionSubgridStyles(),
+          collectionGridItemStyles(),
           "open:bg-tint-lo-contrast",
         )}
         textValue={name}

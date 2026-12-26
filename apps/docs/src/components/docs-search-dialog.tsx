@@ -24,7 +24,7 @@ import { usePages } from "./providers/pages-provider";
 
 const iconFrameStyles = tv({
   base: [
-    "bg-tint-hi-contrast mr-1 size-8 rounded-sm text-base",
+    "bg-tint-hi-contrast size-8 rounded-sm text-base",
     "flex items-center justify-center",
   ],
 });

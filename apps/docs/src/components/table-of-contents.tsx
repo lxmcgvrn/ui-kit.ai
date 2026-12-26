@@ -13,7 +13,7 @@ export function TableOfContents({ headings }: { headings: DocsHeading[] }) {
 
   return (
     <section className="mb-4">
-      <Heading className="text-lo-contrast mb-2 ml-3.5 text-sm" level={3}>
+      <Heading className="text-lo-contrast mb-2 ml-2 text-sm" level={3}>
         On this page
       </Heading>
       <ListBox
