@@ -52,13 +52,14 @@ export const collectionItemStyles = tv({
     "cursor-default forced-color-adjust-none select-none",
     // hover, unless a keyboard is moving focus through the list
     "group-not-has-data-focus-visible/collection:hover:bg-tint-lo-contrast",
-    // the current page. A selected row keeps its weight, because medium text is wider.
-    "selected:bg-tint-lo-contrast current:bg-tint-lo-contrast current:font-medium",
-    // pressed, over the row's other colors: a mouse hovers over it, and may select it, as it presses
-    "pressed:bg-tint-md-contrast!",
-    // keyboard focus: the accent color, in place of a ring
+    // the accent color, in place of a ring
     "focus-visible:bg-accent-lo-contrast focus-visible:on-accent",
+    // important, because the hover above is stronger than a plain `pressed:`
+    "pressed:bg-tint-md-contrast!",
     "disabled:cursor-not-allowed disabled:opacity-50",
+    // a selected row keeps its weight, unlike the current page, because medium text is wider
+    "selected:bg-tint-lo-contrast",
+    "current:bg-tint-lo-contrast current:font-medium",
   ],
 });
 

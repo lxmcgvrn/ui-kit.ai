@@ -82,15 +82,14 @@ export function CheckboxButton(props: CheckboxButtonProps) {
       {composeRenderProps(
         props.children,
         (children, { isIndeterminate, isSelected }) => {
+          const isChecked = isIndeterminate || isSelected;
           const Icon = isIndeterminate ? IconMinus : IconCheck;
 
           return (
             <>
-              <div className={boxStyles()}>
+              <div className={boxStyles({ isChecked })}>
                 <AnimatedIcon className="text-on-accent">
-                  {isIndeterminate || isSelected ? (
-                    <Icon aria-hidden className="size-3" />
-                  ) : null}
+                  {isChecked ? <Icon aria-hidden className="size-3" /> : null}
                 </AnimatedIcon>
               </div>
               {children}
@@ -111,7 +110,7 @@ const buttonStyles = tv({
     "focus-ring rounded-sm transition",
     "group",
     "text-hi-contrast text-sm font-medium",
-    "hover:cursor-pointer",
+    "cursor-pointer",
     "disabled:cursor-not-allowed disabled:opacity-50",
     "invalid:error",
   ],
@@ -119,25 +118,24 @@ const buttonStyles = tv({
 
 const boxStyles = tv({
   base: [
-    "bg-base",
     "border-md-contrast border",
     "size-4",
     "transition-colors ease-out",
     "flex shrink-0 items-center justify-center",
     "rounded-sm",
-    // hover
-    "group-hover:bg-tint-lo-contrast",
-    "group-hover:border-hi-contrast",
-    // pressed
-    "group-pressed:bg-tint-md-contrast",
-    "group-pressed:border-hi-contrast",
-    // selected
-    "group-selected:bg-accent-lo-contrast",
-    "group-selected:group-hover:bg-accent-md-contrast",
-    "group-selected:group-pressed:bg-accent-hi-contrast",
-    // indeterminate
-    "group-indeterminate:bg-accent-lo-contrast",
-    "group-indeterminate:group-hover:bg-accent-md-contrast",
-    "group-indeterminate:group-pressed:bg-accent-hi-contrast",
   ],
+  variants: {
+    isChecked: {
+      false: [
+        "bg-base",
+        "group-hover:border-hi-contrast group-hover:bg-tint-lo-contrast",
+        "group-pressed:border-hi-contrast group-pressed:bg-tint-md-contrast",
+      ],
+      true: [
+        "bg-accent-lo-contrast",
+        "group-hover:bg-accent-md-contrast",
+        "group-pressed:bg-accent-hi-contrast",
+      ],
+    },
+  },
 });
