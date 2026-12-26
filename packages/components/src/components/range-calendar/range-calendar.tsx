@@ -66,7 +66,7 @@ export function RangeCalendar<T extends RACDateValue = RACDateValue>({
       {(renderProps) => (
         <>
           {typeof children === "function" ? children(renderProps) : children}
-          <TypedDateMonth />
+          <RangeMonth />
         </>
       )}
     </RACRangeCalendar>
@@ -75,10 +75,10 @@ export function RangeCalendar<T extends RACDateValue = RACDateValue>({
 RangeCalendar.displayName = "RangeCalendar";
 
 /**
- * Shows the month of a date typed in a `DateRangePicker`. React Aria only does so as a calendar opens, and one that
- * isn't in a popover is always open.
+ * Shows the month of a range set outside the calendar, such as one typed in a `DateRangePicker`. React Aria only does
+ * so as a calendar opens.
  */
-function TypedDateMonth() {
+function RangeMonth() {
   const state = useContext(RACRangeCalendarStateContext);
   const range = state?.anchorDate == null ? state?.highlightedRange : null;
   const previousRef = useRef(range);
@@ -86,7 +86,15 @@ function TypedDateMonth() {
   useEffect(() => {
     const previous = previousRef.current;
     previousRef.current = range;
-    if (state == null || range == null || state.isFocused) {
+    if (state == null || range == null) {
+      return;
+    }
+    const isPickedInCalendar =
+      state.isFocused &&
+      [range.start, range.end].some(
+        (date) => date.compare(state.focusedDate) === 0,
+      );
+    if (isPickedInCalendar) {
       return;
     }
     if (previous == null || range.start.compare(previous.start) !== 0) {
@@ -98,7 +106,7 @@ function TypedDateMonth() {
 
   return null;
 }
-TypedDateMonth.displayName = "TypedDateMonth";
+RangeMonth.displayName = "RangeMonth";
 
 /* -----------------------------------------------------------------------------
  * RangeCalendarHeader
