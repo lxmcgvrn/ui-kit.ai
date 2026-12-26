@@ -94,7 +94,7 @@ function DraftRange({
         <RangeCalendar
           aria-label="Release dates"
           autoFocus
-          className="my-3 mr-4 ml-5"
+          className="mx-4 my-3 md:ml-3"
           onChange={setRange}
           slot={null}
           value={range}
@@ -167,7 +167,7 @@ function RangeText({ range }: { range: null | Range }) {
   });
 
   return (
-    <p className="text-lo-contrast mr-auto ml-1.5 self-center text-sm max-md:hidden">
+    <p className="text-lo-contrast mr-auto self-center text-sm max-md:hidden">
       {formatter.formatRange(
         range.start.toDate("UTC"),
         range.end.toDate("UTC"),
