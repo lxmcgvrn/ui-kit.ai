@@ -20,6 +20,8 @@ import { RangeCalendar } from "@ui-kit.ai/components";
 
 ## Usage guidelines
 
+Use it to show a calendar on the page. To let people type dates as well, use [DateRangePicker](https://ui-kit.ai/docs/components/date-range-picker).
+
 To set a date, create it with [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) in a Client Component. Its dates are class instances, which React can't pass to a Client Component from a Server Component.
 
 ## Examples

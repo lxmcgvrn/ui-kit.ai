@@ -4,6 +4,8 @@ import DatePickerInlineCalendar from "@ui-kit.ai/components/date-picker/examples
 import DatePickerIsDisabled from "@ui-kit.ai/components/date-picker/examples/is-disabled";
 import DatePickerIsInvalid from "@ui-kit.ai/components/date-picker/examples/is-invalid";
 import DatePickerIsReadOnly from "@ui-kit.ai/components/date-picker/examples/is-read-only";
+import DatePickerMinMax from "@ui-kit.ai/components/date-picker/examples/min-max";
+import DatePickerPresets from "@ui-kit.ai/components/date-picker/examples/presets";
 import DatePickerWithConform from "@ui-kit.ai/components/date-picker/examples/with-conform";
 import DatePickerWithFormik from "@ui-kit.ai/components/date-picker/examples/with-formik";
 import DatePickerWithFormisch from "@ui-kit.ai/components/date-picker/examples/with-formisch";
@@ -22,6 +24,8 @@ export const generateMetadata = () => getComponentMetadata("date-picker");
 
 ## Usage guidelines
 
+Use it when the weekday matters. For a date people know, such as a birthday, use [DateField](/docs/components/date-field).
+
 To set a date, create it with [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) in a Client Component. Its dates are class instances, which React can't pass to a Client Component from a Server Component.
 
 ## Examples
@@ -38,6 +42,14 @@ To set a date, create it with [`@internationalized/date`](https://react-aria.ado
   <DatePickerIsDisabled />
 </ComponentPreview>
 
+### Earliest and latest dates
+
+The calendar disables days outside `minValue` and `maxValue`, and typing one shows an error.
+
+<ComponentPreview name="date-picker/min-max">
+  <DatePickerMinMax />
+</ComponentPreview>
+
 ### Inline calendar
 
 Leave out the `Popover` where there's room for the calendar, such as in a `Dialog`. The calendar takes the focus as soon as it appears, unless you set the calendar's `autoFocus` to `false`.
@@ -50,6 +62,14 @@ Leave out the `Popover` where there's room for the calendar, such as in a `Dialo
 
 <ComponentPreview name="date-picker/is-invalid">
   <DatePickerIsInvalid />
+</ComponentPreview>
+
+### Presets
+
+Work out the date of each preset as the popover opens, so that none of them is out of date.
+
+<ComponentPreview name="date-picker/presets">
+  <DatePickerPresets />
 </ComponentPreview>
 
 ### Read only

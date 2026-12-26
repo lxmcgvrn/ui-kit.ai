@@ -33,6 +33,8 @@ import { DateInput, DatePickerButton, DateRangePicker, DateRangePickerSeparator,
 
 ## Usage guidelines
 
+Use it for a start and an end, such as to filter a list by date. For a single date, use [DatePicker](https://ui-kit.ai/docs/components/date-picker).
+
 To set a date, create it with [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) in a Client Component. Its dates are class instances, which React can't pass to a Client Component from a Server Component.
 
 ## Examples
@@ -58,6 +60,39 @@ import { DateInput, DatePickerButton, DateRangePicker, DateRangePickerSeparator,
     <DatePickerButton />
   </FieldGroup>
   <Description>Only show changes released between these dates.</Description>
+  <Popover>
+    <PopoverDialog className="p-2">
+      <RangeCalendar />
+    </PopoverDialog>
+  </Popover>
+</DateRangePicker>
+```
+
+### Earliest and latest dates
+
+The calendar disables days outside `minValue` and `maxValue`, and typing one shows an error.
+
+```tsx
+import { parseDate } from "@internationalized/date";
+import { DateInput, DatePickerButton, DateRangePicker, DateRangePickerSeparator, Description, FieldError, FieldGroup, Label, Popover, PopoverDialog, RangeCalendar } from "@ui-kit.ai/components";
+
+<DateRangePicker
+  defaultValue={{
+    end: parseDate("2026-06-18"),
+    start: parseDate("2026-06-09"),
+  }}
+  maxValue={parseDate("2026-06-26")}
+  minValue={parseDate("2026-06-08")}
+>
+  <Label>Release dates</Label>
+  <FieldGroup>
+    <DateInput slot="start" />
+    <DateRangePickerSeparator />
+    <DateInput slot="end" />
+    <DatePickerButton />
+  </FieldGroup>
+  <Description>Between June 8 and June 26, 2026.</Description>
+  <FieldError />
   <Popover>
     <PopoverDialog className="p-2">
       <RangeCalendar />

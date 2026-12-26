@@ -1,4 +1,4 @@
-import { parseDate } from "@internationalized/date";
+import { getLocalTimeZone, parseDate, today } from "@internationalized/date";
 import { createRef } from "react";
 import { describe, expect, test, vi } from "vitest";
 import { render } from "vitest-browser-react";
@@ -16,6 +16,8 @@ import {
   DatePickerButton,
   type DatePickerProps,
 } from "./date-picker";
+import DatePickerMinMax from "./examples/min-max";
+import DatePickerPresets from "./examples/presets";
 import DatePickerWithConform from "./examples/with-conform";
 import DatePickerWithFormik from "./examples/with-formik";
 import DatePickerWithFormisch from "./examples/with-formisch";
@@ -79,6 +81,42 @@ test("shows the month of a typed date in a calendar without a popover, and keeps
     .element(screen.getByRole("grid", { name: /August 2026/ }))
     .toBeVisible();
   await expect.element(month).toHaveFocus();
+});
+
+test("picks a preset, keeps its time, and shows which one matches its date", async () => {
+  const screen = await render(<DatePickerPresets />);
+  const date = today(getLocalTimeZone()).add({ days: 1 });
+  const preset = screen.getByRole("radio", { name: "+1 day" });
+  const hour = screen.getByRole("spinbutton", { name: /^hour/ });
+
+  await hour.click();
+  await userEvent.keyboard("9");
+  await screen.getByRole("button", { name: /Calendar/ }).click();
+  await expect.element(preset).not.toBeChecked();
+  await preset.click();
+
+  await expect.element(preset).toBeChecked();
+  await expect.element(preset).toHaveFocus();
+  await userEvent.keyboard("{Escape}");
+  await expect
+    .element(screen.getByRole("spinbutton", { name: /^month/ }))
+    .toHaveAttribute("aria-valuenow", String(date.month));
+  await expect
+    .element(screen.getByRole("spinbutton", { name: /^day/ }))
+    .toHaveAttribute("aria-valuenow", String(date.day));
+  await expect.element(hour).toHaveTextContent("9");
+});
+
+test("shows an error for a typed date outside `minValue` and `maxValue`", async () => {
+  const screen = await render(<DatePickerMinMax />);
+
+  await screen.getByRole("spinbutton", { name: /^month/ }).click();
+  await userEvent.keyboard("06272026");
+  await userEvent.tab();
+
+  await expect
+    .element(screen.getByRole("group", { name: "Release date" }))
+    .toHaveAccessibleDescription(/Value must be 6\/26\/2026 or earlier/);
 });
 
 test("can't be typed in or opened with `isDisabled`", async () => {

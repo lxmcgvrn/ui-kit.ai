@@ -42,7 +42,7 @@ exports[`/docs/components/date-field 1`] = `{"document":62553,"font":173580,"sty
 
 exports[`/docs/components/date-input 1`] = `{"document":19810,"font":173580,"stylesheet":14699,"script":322753}`;
 
-exports[`/docs/components/date-picker 1`] = `{"document":88396,"font":173580,"stylesheet":15826,"script":407436}`;
+exports[`/docs/components/date-picker 1`] = `{"document":98499,"font":173580,"stylesheet":15834,"script":409649}`;
 
 exports[`/docs/components/date-range-picker 1`] = `{"document":110335,"font":173580,"stylesheet":15826,"script":408737}`;
 

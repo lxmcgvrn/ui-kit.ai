@@ -3,6 +3,7 @@ import DateRangePickerInlineCalendar from "@ui-kit.ai/components/date-range-pick
 import DateRangePickerIsDisabled from "@ui-kit.ai/components/date-range-picker/examples/is-disabled";
 import DateRangePickerIsInvalid from "@ui-kit.ai/components/date-range-picker/examples/is-invalid";
 import DateRangePickerIsReadOnly from "@ui-kit.ai/components/date-range-picker/examples/is-read-only";
+import DateRangePickerMinMax from "@ui-kit.ai/components/date-range-picker/examples/min-max";
 import DateRangePickerPresets from "@ui-kit.ai/components/date-range-picker/examples/presets";
 import DateRangePickerWithConform from "@ui-kit.ai/components/date-range-picker/examples/with-conform";
 import DateRangePickerWithFormik from "@ui-kit.ai/components/date-range-picker/examples/with-formik";
@@ -22,6 +23,8 @@ export const generateMetadata = () => getComponentMetadata("date-range-picker");
 
 ## Usage guidelines
 
+Use it for a start and an end, such as to filter a list by date. For a single date, use [DatePicker](/docs/components/date-picker).
+
 To set a date, create it with [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) in a Client Component. Its dates are class instances, which React can't pass to a Client Component from a Server Component.
 
 ## Examples
@@ -30,6 +33,14 @@ To set a date, create it with [`@internationalized/date`](https://react-aria.ado
 
 <ComponentPreview name="date-range-picker/is-disabled">
   <DateRangePickerIsDisabled />
+</ComponentPreview>
+
+### Earliest and latest dates
+
+The calendar disables days outside `minValue` and `maxValue`, and typing one shows an error.
+
+<ComponentPreview name="date-range-picker/min-max">
+  <DateRangePickerMinMax />
 </ComponentPreview>
 
 ### Inline calendar
