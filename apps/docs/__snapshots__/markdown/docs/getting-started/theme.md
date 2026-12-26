@@ -14,7 +14,7 @@ There are six background colors, in three groups, and each of them changes with 
 
 -   **Base**: `bg-base` is for the page and its fields, and `bg-base-raised` for cards and menus.
 -   **Primary**: `bg-primary` is for the main action, and `bg-primary-hover` for when it is hovered.
--   **Tint**: `bg-tint-lo-contrast` is for hover and selection, and `bg-tint-hi-contrast` for tags.
+-   **Tint**: `bg-tint-lo-contrast` is for hover or selection, `bg-tint-hi-contrast` for press or tags.
 
 | Utility class | CSS variable |
 | --- | --- |

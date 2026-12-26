@@ -1,4 +1,4 @@
-import { test } from "vitest";
+import { onTestFinished, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
 import { COLOR_SCHEMES, renderCard } from "../../test/screenshot";
@@ -16,5 +16,17 @@ test.each(COLOR_SCHEMES)(
     const card = await renderCard(<ButtonDefault />, scheme);
     await userEvent.hover(page.getByRole("button", { name: "Secondary" }));
     await card.toMatchScreenshot(`button/default/hover-secondary-${scheme}`);
+  },
+);
+
+test.each(COLOR_SCHEMES)(
+  "background of a pressed secondary button, in %s",
+  async (scheme) => {
+    const card = await renderCard(<ButtonDefault />, scheme);
+    await userEvent.tab();
+    await userEvent.tab();
+    await userEvent.keyboard("[Space>]");
+    onTestFinished(() => userEvent.keyboard("[/Space]"));
+    await card.toMatchScreenshot(`button/default/pressed-secondary-${scheme}`);
   },
 );
