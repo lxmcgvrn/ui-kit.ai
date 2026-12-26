@@ -218,7 +218,8 @@ const buttonStyle = tv({
       secondary: [
         "shadow-xs",
         "border-md-contrast text-lo-contrast bg-transparent",
-        "hover:bg-tint-lo-contrast",
+        "hover:border-hi-contrast hover:bg-tint-lo-contrast",
+        "focus-visible:border-hi-contrast",
         "pressed:bg-tint-lo-contrast",
       ],
       tertiary: [
