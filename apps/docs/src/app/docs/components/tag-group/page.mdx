@@ -1,0 +1,48 @@
+import TagGroupDefault from "@ui-kit.ai/components/tag-group/examples/default";
+import TagGroupDescription from "@ui-kit.ai/components/tag-group/examples/description";
+import TagGroupIsDisabled from "@ui-kit.ai/components/tag-group/examples/is-disabled";
+import TagGroupOnRemove from "@ui-kit.ai/components/tag-group/examples/on-remove";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("tag-group");
+
+<ComponentHeader name="tag-group" />
+
+<ComponentPreview name="tag-group/default">
+  <TagGroupDefault />
+</ComponentPreview>
+
+## Examples
+
+### Description
+
+<ComponentPreview name="tag-group/description">
+  <TagGroupDescription />
+</ComponentPreview>
+
+### Disabled
+
+<ComponentPreview name="tag-group/is-disabled">
+  <TagGroupIsDisabled />
+</ComponentPreview>
+
+### Removable
+
+<ComponentPreview name="tag-group/on-remove">
+  <TagGroupOnRemove />
+</ComponentPreview>
+
+## Props
+
+### TagGroup
+
+<Props component="TagGroup" />
+
+### TagList
+
+<Props component="TagList" />
+
+### TagListItem
+
+<Props component="TagListItem" />

@@ -110,6 +110,8 @@ exports[`/docs/components/tabs 1`] = `{"document":41143,"font":173580,"styleshee
 
 exports[`/docs/components/tag 1`] = `{"document":43945,"font":173580,"stylesheet":14699,"script":290353}`;
 
+exports[`/docs/components/tag-group 1`] = `{"document":40104,"font":173580,"stylesheet":15870,"script":295522}`;
+
 exports[`/docs/components/text-area 1`] = `{"document":40081,"font":173580,"stylesheet":14699,"script":354762}`;
 
 exports[`/docs/components/text-field 1`] = `{"document":85064,"font":173580,"stylesheet":14699,"script":354911}`;
