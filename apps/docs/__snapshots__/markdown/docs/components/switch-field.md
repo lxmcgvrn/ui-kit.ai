@@ -50,6 +50,29 @@ import { FieldError, SwitchButton, SwitchField } from "@ui-kit.ai/components";
 </SwitchField>
 ```
 
+### On the right
+
+```tsx
+import { Description, SwitchButton, SwitchField } from "@ui-kit.ai/components";
+
+<SwitchField defaultSelected>
+  <SwitchButton className="flex-row-reverse justify-between">
+    Automatic updates
+  </SwitchButton>
+  <Description className="ms-0">
+    Installs each new version overnight
+  </Description>
+</SwitchField>
+<SwitchField>
+  <SwitchButton className="flex-row-reverse justify-between">
+    Early access
+  </SwitchButton>
+  <Description className="ms-0">
+    Shows new features before their release
+  </Description>
+</SwitchField>
+```
+
 ## Props
 
 ### SwitchField

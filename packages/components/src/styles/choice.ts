@@ -8,8 +8,9 @@ export const choiceFieldStyles = tv({
     "group flex flex-col",
     "in-[[role=group]]:mb-1",
     "in-[[role=group]]:last-of-type:mb-2",
-    // Line the description and error up with the label.
-    "*:[[slot]]:ms-7",
+    // Line the description and error up with the label. `:where` lets a class of
+    // their own, such as `ms-0`, move them.
+    "[:where(&>[slot])]:ms-7",
     "*:[[slot=description]]:mt-0!",
   ],
 });
