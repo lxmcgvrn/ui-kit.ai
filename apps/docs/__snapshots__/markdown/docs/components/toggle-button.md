@@ -6,12 +6,18 @@
 -   [React Aria](https://react-aria.adobe.com/ToggleButton)
 
 ```tsx
-import { IconPin } from "@tabler/icons-react";
-import { ToggleButton } from "@ui-kit.ai/components";
+import { IconPin, IconPinFilled } from "@tabler/icons-react";
+import { AnimatedIcon, ToggleButton } from "@ui-kit.ai/components";
 
 <ToggleButton defaultSelected>
-  <IconPin aria-hidden />
-  Pin
+  {({ isSelected }) => (
+    <>
+      <AnimatedIcon aria-hidden>
+        {isSelected ? <IconPinFilled /> : <IconPin />}
+      </AnimatedIcon>
+      Pin
+    </>
+  )}
 </ToggleButton>
 ```
 
@@ -31,23 +37,33 @@ import { ToggleButton } from "@ui-kit.ai/components";
 ### Icon
 
 ```tsx
-import { IconPin } from "@tabler/icons-react";
-import { ToggleButton } from "@ui-kit.ai/components";
+import { IconPin, IconPinFilled } from "@tabler/icons-react";
+import { AnimatedIcon, ToggleButton } from "@ui-kit.ai/components";
 
 <ToggleButton aria-label="Pin" defaultSelected isIcon>
-  <IconPin aria-hidden />
+  {({ isSelected }) => (
+    <AnimatedIcon aria-hidden>
+      {isSelected ? <IconPinFilled /> : <IconPin />}
+    </AnimatedIcon>
+  )}
 </ToggleButton>
 ```
 
 ### Tertiary
 
 ```tsx
-import { IconPin } from "@tabler/icons-react";
-import { ToggleButton } from "@ui-kit.ai/components";
+import { IconPin, IconPinFilled } from "@tabler/icons-react";
+import { AnimatedIcon, ToggleButton } from "@ui-kit.ai/components";
 
 <ToggleButton defaultSelected variant="tertiary">
-  <IconPin aria-hidden />
-  Pin
+  {({ isSelected }) => (
+    <>
+      <AnimatedIcon aria-hidden>
+        {isSelected ? <IconPinFilled /> : <IconPin />}
+      </AnimatedIcon>
+      Pin
+    </>
+  )}
 </ToggleButton>
 ```
 

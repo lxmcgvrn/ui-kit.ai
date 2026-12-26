@@ -1,11 +1,19 @@
-import { IconPin } from "@tabler/icons-react";
-import { ToggleButton } from "@ui-kit.ai/components";
+"use client";
+
+import { IconPin, IconPinFilled } from "@tabler/icons-react";
+import { AnimatedIcon, ToggleButton } from "@ui-kit.ai/components";
 
 export default function ToggleButtonDefault() {
   return (
     <ToggleButton defaultSelected>
-      <IconPin aria-hidden />
-      Pin
+      {({ isSelected }) => (
+        <>
+          <AnimatedIcon aria-hidden>
+            {isSelected ? <IconPinFilled /> : <IconPin />}
+          </AnimatedIcon>
+          Pin
+        </>
+      )}
     </ToggleButton>
   );
 }

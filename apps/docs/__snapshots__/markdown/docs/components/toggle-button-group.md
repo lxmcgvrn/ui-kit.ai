@@ -36,22 +36,34 @@ import { ToggleButton, ToggleButtonGroup } from "@ui-kit.ai/components";
 ### Multiple selection
 
 ```tsx
-import { IconBold, IconItalic, IconUnderline } from "@tabler/icons-react";
-import { ToggleButton, ToggleButtonGroup } from "@ui-kit.ai/components";
+import { IconBell, IconBellFilled, IconMail, IconMailFilled, IconMessage, IconMessageFilled } from "@tabler/icons-react";
+import { AnimatedIcon, ToggleButton, ToggleButtonGroup } from "@ui-kit.ai/components";
 
 <ToggleButtonGroup
-  aria-label="Text style"
-  defaultSelectedKeys={["bold", "italic"]}
+  aria-label="Notify me by"
+  defaultSelectedKeys={["email", "push"]}
   selectionMode="multiple"
 >
-  <ToggleButton aria-label="Bold" id="bold" isIcon>
-    <IconBold aria-hidden />
+  <ToggleButton aria-label="Email" id="email" isIcon>
+    {({ isSelected }) => (
+      <AnimatedIcon aria-hidden>
+        {isSelected ? <IconMailFilled /> : <IconMail />}
+      </AnimatedIcon>
+    )}
   </ToggleButton>
-  <ToggleButton aria-label="Italic" id="italic" isIcon>
-    <IconItalic aria-hidden />
+  <ToggleButton aria-label="Push notification" id="push" isIcon>
+    {({ isSelected }) => (
+      <AnimatedIcon aria-hidden>
+        {isSelected ? <IconBellFilled /> : <IconBell />}
+      </AnimatedIcon>
+    )}
   </ToggleButton>
-  <ToggleButton aria-label="Underline" id="underline" isIcon>
-    <IconUnderline aria-hidden />
+  <ToggleButton aria-label="Message" id="message" isIcon>
+    {({ isSelected }) => (
+      <AnimatedIcon aria-hidden>
+        {isSelected ? <IconMessageFilled /> : <IconMessage />}
+      </AnimatedIcon>
+    )}
   </ToggleButton>
 </ToggleButtonGroup>
 ```
@@ -59,8 +71,8 @@ import { ToggleButton, ToggleButtonGroup } from "@ui-kit.ai/components";
 ### Vertical
 
 ```tsx
-import { IconAlignCenter, IconAlignLeft, IconAlignRight } from "@tabler/icons-react";
-import { ToggleButton, ToggleButtonGroup } from "@ui-kit.ai/components";
+import { IconLayoutAlignCenter, IconLayoutAlignCenterFilled, IconLayoutAlignLeft, IconLayoutAlignLeftFilled, IconLayoutAlignRight, IconLayoutAlignRightFilled } from "@tabler/icons-react";
+import { AnimatedIcon, ToggleButton, ToggleButtonGroup } from "@ui-kit.ai/components";
 
 <ToggleButtonGroup
   aria-label="Alignment"
@@ -68,13 +80,29 @@ import { ToggleButton, ToggleButtonGroup } from "@ui-kit.ai/components";
   orientation="vertical"
 >
   <ToggleButton aria-label="Left" id="left" isIcon>
-    <IconAlignLeft aria-hidden />
+    {({ isSelected }) => (
+      <AnimatedIcon aria-hidden>
+        {isSelected ? <IconLayoutAlignLeftFilled /> : <IconLayoutAlignLeft />}
+      </AnimatedIcon>
+    )}
   </ToggleButton>
   <ToggleButton aria-label="Center" id="center" isIcon>
-    <IconAlignCenter aria-hidden />
+    {({ isSelected }) => (
+      <AnimatedIcon aria-hidden>
+        {isSelected ? (
+          <IconLayoutAlignCenterFilled />
+        ) : (
+          <IconLayoutAlignCenter />
+        )}
+      </AnimatedIcon>
+    )}
   </ToggleButton>
   <ToggleButton aria-label="Right" id="right" isIcon>
-    <IconAlignRight aria-hidden />
+    {({ isSelected }) => (
+      <AnimatedIcon aria-hidden>
+        {isSelected ? <IconLayoutAlignRightFilled /> : <IconLayoutAlignRight />}
+      </AnimatedIcon>
+    )}
   </ToggleButton>
 </ToggleButtonGroup>
 ```

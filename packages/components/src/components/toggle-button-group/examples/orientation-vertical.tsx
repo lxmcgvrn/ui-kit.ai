@@ -1,9 +1,18 @@
+"use client";
+
 import {
-  IconAlignCenter,
-  IconAlignLeft,
-  IconAlignRight,
+  IconLayoutAlignCenter,
+  IconLayoutAlignCenterFilled,
+  IconLayoutAlignLeft,
+  IconLayoutAlignLeftFilled,
+  IconLayoutAlignRight,
+  IconLayoutAlignRightFilled,
 } from "@tabler/icons-react";
-import { ToggleButton, ToggleButtonGroup } from "@ui-kit.ai/components";
+import {
+  AnimatedIcon,
+  ToggleButton,
+  ToggleButtonGroup,
+} from "@ui-kit.ai/components";
 
 export default function ToggleButtonGroupOrientationVertical() {
   return (
@@ -13,13 +22,37 @@ export default function ToggleButtonGroupOrientationVertical() {
       orientation="vertical"
     >
       <ToggleButton aria-label="Left" id="left" isIcon>
-        <IconAlignLeft aria-hidden />
+        {({ isSelected }) => (
+          <AnimatedIcon aria-hidden>
+            {isSelected ? (
+              <IconLayoutAlignLeftFilled />
+            ) : (
+              <IconLayoutAlignLeft />
+            )}
+          </AnimatedIcon>
+        )}
       </ToggleButton>
       <ToggleButton aria-label="Center" id="center" isIcon>
-        <IconAlignCenter aria-hidden />
+        {({ isSelected }) => (
+          <AnimatedIcon aria-hidden>
+            {isSelected ? (
+              <IconLayoutAlignCenterFilled />
+            ) : (
+              <IconLayoutAlignCenter />
+            )}
+          </AnimatedIcon>
+        )}
       </ToggleButton>
       <ToggleButton aria-label="Right" id="right" isIcon>
-        <IconAlignRight aria-hidden />
+        {({ isSelected }) => (
+          <AnimatedIcon aria-hidden>
+            {isSelected ? (
+              <IconLayoutAlignRightFilled />
+            ) : (
+              <IconLayoutAlignRight />
+            )}
+          </AnimatedIcon>
+        )}
       </ToggleButton>
     </ToggleButtonGroup>
   );

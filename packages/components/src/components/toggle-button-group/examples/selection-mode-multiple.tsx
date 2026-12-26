@@ -1,21 +1,46 @@
-import { IconBold, IconItalic, IconUnderline } from "@tabler/icons-react";
-import { ToggleButton, ToggleButtonGroup } from "@ui-kit.ai/components";
+"use client";
+
+import {
+  IconBell,
+  IconBellFilled,
+  IconMail,
+  IconMailFilled,
+  IconMessage,
+  IconMessageFilled,
+} from "@tabler/icons-react";
+import {
+  AnimatedIcon,
+  ToggleButton,
+  ToggleButtonGroup,
+} from "@ui-kit.ai/components";
 
 export default function ToggleButtonGroupSelectionModeMultiple() {
   return (
     <ToggleButtonGroup
-      aria-label="Text style"
-      defaultSelectedKeys={["bold", "italic"]}
+      aria-label="Notify me by"
+      defaultSelectedKeys={["email", "push"]}
       selectionMode="multiple"
     >
-      <ToggleButton aria-label="Bold" id="bold" isIcon>
-        <IconBold aria-hidden />
+      <ToggleButton aria-label="Email" id="email" isIcon>
+        {({ isSelected }) => (
+          <AnimatedIcon aria-hidden>
+            {isSelected ? <IconMailFilled /> : <IconMail />}
+          </AnimatedIcon>
+        )}
       </ToggleButton>
-      <ToggleButton aria-label="Italic" id="italic" isIcon>
-        <IconItalic aria-hidden />
+      <ToggleButton aria-label="Push notification" id="push" isIcon>
+        {({ isSelected }) => (
+          <AnimatedIcon aria-hidden>
+            {isSelected ? <IconBellFilled /> : <IconBell />}
+          </AnimatedIcon>
+        )}
       </ToggleButton>
-      <ToggleButton aria-label="Underline" id="underline" isIcon>
-        <IconUnderline aria-hidden />
+      <ToggleButton aria-label="Message" id="message" isIcon>
+        {({ isSelected }) => (
+          <AnimatedIcon aria-hidden>
+            {isSelected ? <IconMessageFilled /> : <IconMessage />}
+          </AnimatedIcon>
+        )}
       </ToggleButton>
     </ToggleButtonGroup>
   );
