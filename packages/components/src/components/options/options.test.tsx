@@ -66,7 +66,7 @@ test("names a section by its `textValue`", async () => {
     .toBeVisible();
 });
 
-test("shows a checkmark on a selected option, and leaves space for one on the others", async () => {
+test("shows a checkmark only on a selected option", async () => {
   const screen = await render(
     <ListBox
       aria-label="Fruit"
@@ -81,8 +81,7 @@ test("shows a checkmark on a selected option, and leaves space for one on the ot
       .getByRole("img", { includeHidden: true });
 
   await expect.element(checkmark("Pear")).toBeVisible();
-  await expect.element(checkmark("Apple")).toBeInTheDocument();
-  await expect.element(checkmark("Apple")).not.toBeVisible();
+  await expect.element(checkmark("Apple")).not.toBeInTheDocument();
 });
 
 test("shows no checkmark if `showCheckmarkOnSelected` is false", async () => {

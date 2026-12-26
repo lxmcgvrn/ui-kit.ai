@@ -28,6 +28,7 @@ import {
   collectionItemTextStyles,
   collectionSubgridStyles,
 } from "../../styles/collection";
+import { AnimatedIcon } from "../animated-icon/animated-icon";
 
 /**
  * Renders an option, or a section of options, in a {@linkcode ListBox} or {@linkcode Menu}.
@@ -99,11 +100,10 @@ function OptionsItem<TType extends OptionType>({
             ) : null}
           </div>
           {showCheckmarkOnSelected === true && selectionMode !== "none" ? (
-            // hidden until it's selected, so that selecting it moves nothing
-            <IconCheck
-              aria-hidden
-              visibility={isSelected ? "visible" : "hidden"}
-            />
+            // as wide as its icon, so that selecting it moves nothing
+            <AnimatedIcon className="w-3.5">
+              {isSelected ? <IconCheck aria-hidden /> : null}
+            </AnimatedIcon>
           ) : null}
         </>
       )}
