@@ -196,7 +196,7 @@ function DraftRange({
         <RangeCalendar
           aria-label="Release dates"
           autoFocus
-          className="mx-4 my-3 md:ml-3"
+          className="mx-3.5 my-3 md:ml-2.5"
           onChange={setRange}
           slot={null}
           value={range}

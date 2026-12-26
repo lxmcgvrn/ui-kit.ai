@@ -162,12 +162,12 @@ export function RangeCalendarGrid({ ref, ...props }: RangeCalendarGridProps) {
     <RACCalendarGrid
       {...props}
       className={twMerge(
-        "size-fit border-separate border-spacing-x-0 border-spacing-y-px",
+        "size-fit border-separate border-spacing-x-0 border-spacing-y-0.5",
         props.className,
       )}
       ref={ref}
     >
-      <caption className="pt-1.25 pb-2.25">
+      <caption className="pt-1.25 pb-2">
         <RACCalendarHeading
           className="text-hi-contrast text-sm font-medium"
           offset={props.offset}
@@ -175,7 +175,7 @@ export function RangeCalendarGrid({ ref, ...props }: RangeCalendarGridProps) {
       </caption>
       <RACCalendarGridHeader>
         {(day) => (
-          <RACCalendarHeaderCell className="text-lo-contrast h-7.5 w-8.5 text-center text-xs font-normal">
+          <RACCalendarHeaderCell className="text-lo-contrast h-7.25 w-8.25 text-center text-xs font-normal">
             {day}
           </RACCalendarHeaderCell>
         )}
@@ -192,51 +192,64 @@ function RangeCalendarCell(props: RACCalendarCellProps) {
   const { date } = props;
 
   return (
-    <RACCalendarCell
-      {...props}
-      className={({ isSelectionEnd, isSelectionStart }) =>
-        cellStyles({
-          endsLater:
-            date.day === date.calendar.getDaysInMonth(date) && !isSelectionEnd,
-          startsEarlier: date.day === 1 && !isSelectionStart,
-        })
-      }
-    >
-      {({ formattedDate, isToday }) => (
-        <span className={dayStyles()}>
-          {formattedDate}
-          {isToday && (
-            <span className="absolute bottom-0.5 size-1 rounded-full bg-current" />
-          )}
-        </span>
+    <RACCalendarCell {...props} className={cellStyles()}>
+      {({ formattedDate, isSelectionEnd, isSelectionStart, isToday }) => (
+        <>
+          <span
+            className={bandStyles({
+              endsLater:
+                date.day === date.calendar.getDaysInMonth(date) &&
+                !isSelectionEnd,
+              startsEarlier: date.day === 1 && !isSelectionStart,
+            })}
+          />
+          <span className={dayStyles()}>
+            {formattedDate}
+            {isToday && (
+              <span className="absolute bottom-0.5 size-1 rounded-full bg-current" />
+            )}
+          </span>
+        </>
       )}
     </RACCalendarCell>
   );
 }
 RangeCalendarCell.displayName = "RangeCalendarCell";
 
-// A day's part of the band behind the range. It's round where the range or a week starts and ends, and fades out where
-// the range goes on in another month.
 const cellStyles = tv({
   base: [
-    "group/day cursor-pointer outline-0",
-    // slimmer than a day, to keep the weeks apart
-    "bg-clip-content py-0.5",
-    "selected:bg-accent-lo-contrast/20 from-(--theme-default-bg-accent-lo-contrast)/20",
-    "selection-start:rounded-s-full selection-end:rounded-e-full",
-    // starts and ends at the edge of the day's circle
-    "selection-start:ps-0.5 selection-end:pe-0.5",
-    "in-[td:first-child,td:has([data-outside-month])+td]:rounded-s-full",
-    "in-[td:last-child,td:has(+td_[data-outside-month])]:rounded-e-full",
+    "group/day relative flex cursor-pointer justify-center outline-0",
+    // keeps its ring above the days around it
+    "focus-visible:z-1",
     "disabled:cursor-not-allowed",
     "outside-month:invisible",
   ],
+});
+
+// A day's part of the band behind the range. It ends at the edge of the day's circle where the range or a week starts
+// and ends, and fades out where the range goes on in another month.
+const bandStyles = tv({
+  base: [
+    "absolute inset-0",
+    "from-(--theme-default-bg-tint-md-contrast)",
+    "group-selected/day:bg-tint-md-contrast",
+    "group-selection-start/day:inset-s-0.5 group-selection-start/day:rounded-s-full",
+    "group-selection-end/day:inset-e-0.5 group-selection-end/day:rounded-e-full",
+    "in-[td:first-child]:inset-s-0.5 in-[td:first-child]:rounded-s-full",
+    "in-[td:last-child]:inset-e-0.5 in-[td:last-child]:rounded-e-full",
+  ],
   variants: {
     endsLater: {
-      true: "selected:bg-transparent selected:bg-linear-to-r selected:rtl:bg-linear-to-l",
+      true: [
+        "group-selected/day:bg-transparent",
+        "group-selected/day:bg-linear-to-r group-selected/day:rtl:bg-linear-to-l",
+      ],
     },
     startsEarlier: {
-      true: "selected:bg-transparent selected:bg-linear-to-l selected:rtl:bg-linear-to-r",
+      true: [
+        "group-selected/day:bg-transparent",
+        "group-selected/day:bg-linear-to-l group-selected/day:rtl:bg-linear-to-r",
+      ],
     },
   },
 });
@@ -244,9 +257,8 @@ const cellStyles = tv({
 // The circle around a day's number.
 const dayStyles = tv({
   base: [
-    "relative mx-0.5 -my-0.5 flex size-7.5 items-center justify-center rounded-full",
+    "relative flex size-7.25 items-center justify-center rounded-full",
     "text-hi-contrast text-sm tabular-nums",
-    "group-selection-start/day:ms-0 group-selection-end/day:me-0",
     "group-data-today/day:font-semibold",
     "outline-focus -outline-offset-2",
     "group-hover/day:bg-tint-lo-contrast",
@@ -254,9 +266,8 @@ const dayStyles = tv({
     "group-pressed/day:bg-tint-md-contrast",
     "group-unavailable/day:line-through",
     "group-disabled/day:text-placeholder",
-    // on top of the band, which is the same blue
-    "group-selected/day:group-hover/day:bg-accent-lo-contrast/20",
-    "group-selected/day:group-pressed/day:bg-accent-lo-contrast/40",
+    "group-selected/day:group-hover/day:bg-tint-hi-contrast",
+    "group-selected/day:group-pressed/day:bg-tint-hi-contrast",
     "group-selection-start/day:bg-accent-lo-contrast group-selection-start/day:text-on-accent",
     "group-selection-start/day:group-hover/day:bg-accent-md-contrast",
     "group-selection-start/day:group-pressed/day:bg-accent-hi-contrast",
