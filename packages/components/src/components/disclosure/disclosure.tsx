@@ -2,18 +2,27 @@
 
 import type { ForwardedRef } from "react";
 import type {
+  ButtonProps as RACButtonProps,
+  DisclosureGroupProps as RACDisclosureGroupProps,
   DisclosurePanelProps as RACDisclosurePanelProps,
   DisclosureProps as RACDisclosureProps,
 } from "react-aria-components";
 
 import { IconChevronRight } from "@tabler/icons-react";
 import {
+  composeRenderProps,
+  Button as RACButton,
   Disclosure as RACDisclosure,
+  DisclosureGroup as RACDisclosureGroup,
   DisclosurePanel as RACDisclosurePanel,
 } from "react-aria-components";
+import { tv } from "tailwind-variants";
 
 import { mergeClassName } from "../../lib/merge-class-name";
-import { Button, type ButtonProps } from "../button/button";
+import {
+  collectionItemStyles,
+  collectionStyles,
+} from "../../styles/collection";
 
 /* -----------------------------------------------------------------------------
  * Disclosure
@@ -35,7 +44,7 @@ export function Disclosure({ children, className, ...props }: DisclosureProps) {
   return (
     <RACDisclosure
       {...props}
-      className={mergeClassName("group flex w-full flex-col gap-2", className)}
+      className={mergeClassName([collectionStyles(), "w-full"], className)}
     >
       {children}
     </RACDisclosure>
@@ -65,7 +74,7 @@ export function DisclosurePanel({
   return (
     <RACDisclosurePanel
       {...props}
-      className={mergeClassName("text-sm", className)}
+      className={mergeClassName(disclosurePanelStyles(), className)}
     >
       {children}
     </RACDisclosurePanel>
@@ -73,11 +82,26 @@ export function DisclosurePanel({
 }
 DisclosurePanel.displayName = "DisclosurePanel";
 
+const disclosurePanelStyles = tv({
+  base: [
+    "text-lo-contrast text-sm",
+    // lines its text up with the button's, which comes after a chevron
+    "ps-7.5 pe-2",
+    // a closed panel takes no space
+    "not-aria-hidden:pt-1 not-aria-hidden:pb-2",
+  ],
+});
+
 /* -----------------------------------------------------------------------------
  * DisclosureButton
  * ---------------------------------------------------------------------------*/
 
-export interface DisclosureButtonProps extends ButtonProps {}
+export interface DisclosureButtonProps extends RACButtonProps {
+  /**
+   * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+   */
+  ref?: ForwardedRef<HTMLButtonElement>;
+}
 
 /**
  * {@linkcode DisclosureButton} expands and collapses a {@linkcode Disclosure}, with a chevron that turns with it.
@@ -85,24 +109,53 @@ export interface DisclosureButtonProps extends ButtonProps {}
 export function DisclosureButton({
   children,
   className,
-  variant = "tertiary",
   ...props
 }: DisclosureButtonProps) {
   return (
-    <Button
+    <RACButton
       {...props}
-      className={mergeClassName("w-full justify-start", className)}
+      className={mergeClassName(
+        [collectionItemStyles(), "flex w-full gap-2 text-start"],
+        className,
+      )}
       slot="trigger"
-      slotLeft={
-        <IconChevronRight
-          aria-hidden
-          className="group-expanded:rotate-90 transition-transform ease-out"
-        />
-      }
-      variant={variant}
     >
-      {children}
-    </Button>
+      {composeRenderProps(children, (children) => (
+        <>
+          <IconChevronRight
+            aria-hidden
+            className="transition-transform ease-out in-aria-expanded:rotate-90"
+          />
+          <span className="text-hi-contrast flex-1 py-1.25">{children}</span>
+        </>
+      ))}
+    </RACButton>
   );
 }
 DisclosureButton.displayName = "DisclosureButton";
+
+/* -----------------------------------------------------------------------------
+ * DisclosureGroup
+ * ---------------------------------------------------------------------------*/
+
+export interface DisclosureGroupProps extends RACDisclosureGroupProps {
+  /**
+   * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
+   */
+  ref?: ForwardedRef<HTMLDivElement>;
+}
+
+/**
+ * {@linkcode DisclosureGroup} stacks several {@linkcode Disclosure}s, and keeps only one open at a time by default.
+ *
+ * @see https://react-aria.adobe.com/DisclosureGroup
+ */
+export function DisclosureGroup(props: DisclosureGroupProps) {
+  return (
+    <RACDisclosureGroup
+      {...props}
+      className={mergeClassName("w-full", props.className)}
+    />
+  );
+}
+DisclosureGroup.displayName = "DisclosureGroup";
