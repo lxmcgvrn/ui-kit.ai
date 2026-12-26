@@ -12,36 +12,36 @@ The intent API uses color to communicate meaning in the UI. An intent can change
 
 There are eight background colors, in three groups, and each of them changes with the intent.
 
--   **Accent**: `bg-accent-lo-contrast` is for the main action, `bg-accent-md-contrast` for hover, and `bg-accent-hi-contrast` for press. Text on each of these colors is `text-on-accent`.
 -   **Base**: `bg-base` is for the page and its fields, and `bg-base-raised` for cards and menus.
 -   **Tint**: `bg-tint-lo-contrast` is for hover, selection and tags, `bg-tint-md-contrast` for press, and `bg-tint-hi-contrast` for what stands out at rest, such as alerts and chat bubbles.
+-   **Accent**: `bg-accent-lo-contrast` is for the main action, `bg-accent-md-contrast` for hover, and `bg-accent-hi-contrast` for press. Text on each of these colors is `text-on-accent`.
 
 | Utility class | CSS variable |
 | --- | --- |
-| `bg-accent-hi-contrast` | `--theme-default-bg-accent-hi-contrast` |
-| `bg-accent-lo-contrast` | `--theme-default-bg-accent-lo-contrast` |
-| `bg-accent-md-contrast` | `--theme-default-bg-accent-md-contrast` |
 | `bg-base` | `--theme-default-bg-base` |
 | `bg-base-raised` | `--theme-default-bg-base-raised` |
-| `bg-tint-hi-contrast` | `--theme-default-bg-tint-hi-contrast` |
 | `bg-tint-lo-contrast` | `--theme-default-bg-tint-lo-contrast` |
 | `bg-tint-md-contrast` | `--theme-default-bg-tint-md-contrast` |
+| `bg-tint-hi-contrast` | `--theme-default-bg-tint-hi-contrast` |
+| `bg-accent-lo-contrast` | `--theme-default-bg-accent-lo-contrast` |
+| `bg-accent-md-contrast` | `--theme-default-bg-accent-md-contrast` |
+| `bg-accent-hi-contrast` | `--theme-default-bg-accent-hi-contrast` |
 
 ## Text
 
 There are four text colors, each for a different kind of text, and they change with the intent.
 
--   **High**: `text-hi-contrast` is for primary text, such as headings, and what a user types.
--   **Low**: `text-lo-contrast` is for secondary text, such as descriptions, labels and body text.
--   **On accent**: `text-on-accent` is for text on an accent color, such as a primary button's label.
 -   **Placeholder**: `text-placeholder` is for a field's placeholder, and for text that's disabled.
+-   **Low**: `text-lo-contrast` is for secondary text, such as descriptions, labels and body text.
+-   **High**: `text-hi-contrast` is for primary text, such as headings, and what a user types.
+-   **On accent**: `text-on-accent` is for text on an accent color, such as a primary button's label.
 
 | Utility class | CSS variable |
 | --- | --- |
-| `text-hi-contrast` | `--theme-default-text-hi-contrast` |
-| `text-lo-contrast` | `--theme-default-text-lo-contrast` |
-| `text-on-accent` | `--theme-default-text-on-accent` |
 | `text-placeholder` | `--theme-default-text-placeholder` |
+| `text-lo-contrast` | `--theme-default-text-lo-contrast` |
+| `text-hi-contrast` | `--theme-default-text-hi-contrast` |
+| `text-on-accent` | `--theme-default-text-on-accent` |
 
 ## Border
 
