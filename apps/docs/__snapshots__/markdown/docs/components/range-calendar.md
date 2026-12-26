@@ -54,7 +54,7 @@ import { RangeCalendar } from "@ui-kit.ai/components";
 
 ```tsx
 import { parseDate } from "@internationalized/date";
-import { RangeCalendar, RangeCalendarGrid, RangeCalendarHeader } from "@ui-kit.ai/components";
+import { CalendarGrid, CalendarHeader, RangeCalendar } from "@ui-kit.ai/components";
 
 <RangeCalendar
   aria-label="Release dates"
@@ -64,10 +64,10 @@ import { RangeCalendar, RangeCalendarGrid, RangeCalendarHeader } from "@ui-kit.a
   }}
   visibleDuration={{ months: 2 }}
 >
-  <RangeCalendarHeader />
+  <CalendarHeader />
   <div className="flex gap-8 max-md:flex-col">
-    <RangeCalendarGrid />
-    <RangeCalendarGrid offset={{ months: 1 }} />
+    <CalendarGrid />
+    <CalendarGrid offset={{ months: 1 }} />
   </div>
 </RangeCalendar>
 ```
@@ -84,7 +84,7 @@ import { RangeCalendar, RangeCalendarGrid, RangeCalendarHeader } from "@ui-kit.a
 | `aria-label` | `string` | Defines a string value that labels the current element. |
 | `aria-labelledby` | `string` | Identifies the element (or elements) that labels the current element. |
 | `autoFocus` | `boolean` | Whether to automatically focus the calendar when it mounts. Default: `false` |
-| `children` | `ChildrenOrFunction<RangeCalendarRenderProps>` | The children of the component. A function may be provided to alter the children based on component state. Default: `( <> <RangeCalendarHeader /> <RangeCalendarGrid /> </> )` |
+| `children` | `ChildrenOrFunction<RangeCalendarRenderProps>` | The children of the component. A function may be provided to alter the children based on component state. Default: `( <> <CalendarHeader /> <CalendarGrid /> </> )` |
 | `className` | `ClassNameOrFunction<RangeCalendarRenderProps>` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state. |
 | `commitBehavior` | `"clear" \| "reset" \| "select"` | Controls the behavior when a pointer is released outside the calendar or a blur occurs mid selection: - `clear`: clear the currently selected range of dates. - `reset`: reset the selection to the previously selected range of dates. - `select`: select the currently hovered range of dates. Default: `"select"` |
 | `createCalendar` | `(identifier: CalendarIdentifier) => Calendar` | A function to create a new [Calendar](https://react-spectrum.adobe.com/internationalized/date/Calendar.html) object for a given calendar identifier. If not provided, the `createCalendar` function from `@internationalized/date` will be used. |
@@ -111,13 +111,13 @@ import { RangeCalendar, RangeCalendarGrid, RangeCalendarHeader } from "@ui-kit.a
 | `visibleDuration` | `DateDuration` | The amount of days that will be displayed at once. This affects how pagination works. Default: `{ months: 1 }` |
 | `weeksInMonth` | `number` | The number of weeks in a month. This overrides the default set by the locale. |
 
-### RangeCalendarHeader
+### CalendarHeader
 
 | Prop | Type | Description |
 | --- | --- | --- |
 | `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
 
-### RangeCalendarGrid
+### CalendarGrid
 
 | Prop | Type | Description |
 | --- | --- | --- |

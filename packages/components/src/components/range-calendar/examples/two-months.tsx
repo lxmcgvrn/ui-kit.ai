@@ -2,9 +2,9 @@
 
 import { parseDate } from "@internationalized/date";
 import {
+  CalendarGrid,
+  CalendarHeader,
   RangeCalendar,
-  RangeCalendarGrid,
-  RangeCalendarHeader,
 } from "@ui-kit.ai/components";
 
 export default function RangeCalendarTwoMonths() {
@@ -17,10 +17,10 @@ export default function RangeCalendarTwoMonths() {
       }}
       visibleDuration={{ months: 2 }}
     >
-      <RangeCalendarHeader />
+      <CalendarHeader />
       <div className="flex gap-8 max-md:flex-col">
-        <RangeCalendarGrid />
-        <RangeCalendarGrid offset={{ months: 1 }} />
+        <CalendarGrid />
+        <CalendarGrid offset={{ months: 1 }} />
       </div>
     </RangeCalendar>
   );

@@ -11,7 +11,7 @@ export async function formatExample(source: string) {
   const code = withoutLayout(source)
     .replace(/^"use client";\n/, "")
     .replace(
-      /export default function \w+\(\) \{\n\s+return (.*)\n\}\n$/s,
+      /export default function \w+\(\) \{\n\s+return ((?:(?!\n\}).)*)\n\}\n$/s,
       "$1",
     );
 

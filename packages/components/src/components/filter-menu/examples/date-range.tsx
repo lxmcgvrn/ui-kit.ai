@@ -3,6 +3,8 @@
 import { DateFormatter, parseDate } from "@internationalized/date";
 import {
   Button,
+  CalendarGrid,
+  CalendarHeader,
   DateInput,
   DateRangePicker,
   Dialog,
@@ -18,8 +20,6 @@ import {
   FilterMenuGroup,
   type FilterMenuGroupValue,
   RangeCalendar,
-  RangeCalendarGrid,
-  RangeCalendarHeader,
 } from "@ui-kit.ai/components";
 import { useState } from "react";
 import { Group as RACGroup } from "react-aria-components";
@@ -109,10 +109,10 @@ function DateRangeDialog({
             selectionAlignment="end"
             visibleDuration={{ months: 2 }}
           >
-            <RangeCalendarHeader />
+            <CalendarHeader />
             <div className="flex gap-8 max-md:flex-col max-md:gap-4">
-              <RangeCalendarGrid />
-              <RangeCalendarGrid offset={{ months: 1 }} />
+              <CalendarGrid />
+              <CalendarGrid offset={{ months: 1 }} />
             </div>
           </RangeCalendar>
         </DateRangePicker>

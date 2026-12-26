@@ -7,13 +7,17 @@
 ```tsx
 import { CodeBlock } from "@ui-kit.ai/components";
 
-<CodeBlock language="typescript">
-  {`const greet = (): void => {
+export default function CodeBlockDefault() {
+  return (
+    <CodeBlock language="typescript">
+      {`const greet = (): void => {
     console.log("Hello, world!");
 };
 
 greet();`}
-</CodeBlock>
+    </CodeBlock>
+  );
+}
 ```
 
 ## Examples
@@ -68,13 +72,17 @@ greet();`;
 ```tsx
 import { CodeBlock } from "@ui-kit.ai/components";
 
-<CodeBlock language="typescript" showLineNumbers>
-  {`const greet = (): void => {
+export default function CodeBlockLineNumbers() {
+  return (
+    <CodeBlock language="typescript" showLineNumbers>
+      {`const greet = (): void => {
     console.log("Hello, world!");
 };
 
 greet();`}
-</CodeBlock>
+    </CodeBlock>
+  );
+}
 ```
 
 ### Wrapped lines
@@ -120,11 +128,15 @@ greet()`}
 ```tsx
 import { CodeBlock } from "@ui-kit.ai/components";
 
-<CodeBlock language="rust">
-  {`fn main() {
+export default function CodeBlockRust() {
+  return (
+    <CodeBlock language="rust">
+      {`fn main() {
     println!("Hello, world!");
 }`}
-</CodeBlock>
+    </CodeBlock>
+  );
+}
 ```
 
 ## Props
