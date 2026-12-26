@@ -86,6 +86,8 @@ exports[`/docs/components/popover 1`] = `{"document":35199,"font":173580,"styles
 
 exports[`/docs/components/progress-bar 1`] = `{"document":26410,"font":173580,"stylesheet":15107,"script":291109}`;
 
+exports[`/docs/components/radio-group 1`] = `{"document":37000,"font":173580,"stylesheet":15294,"script":293164}`;
+
 exports[`/docs/components/range-calendar 1`] = `{"document":42375,"font":173580,"stylesheet":14699,"script":314581}`;
 
 exports[`/docs/components/search-field 1`] = `{"document":45734,"font":173580,"stylesheet":14699,"script":290122}`;

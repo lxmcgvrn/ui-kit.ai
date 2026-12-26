@@ -1,0 +1,48 @@
+import RadioGroupDefault from "@ui-kit.ai/components/radio-group/examples/default";
+import RadioGroupDescription from "@ui-kit.ai/components/radio-group/examples/description";
+import RadioGroupIsDisabled from "@ui-kit.ai/components/radio-group/examples/is-disabled";
+import RadioGroupIsInvalid from "@ui-kit.ai/components/radio-group/examples/is-invalid";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("radio-group");
+
+<ComponentHeader name="radio-group" />
+
+<ComponentPreview name="radio-group/default">
+  <RadioGroupDefault />
+</ComponentPreview>
+
+## Examples
+
+### Descriptions
+
+<ComponentPreview name="radio-group/description">
+  <RadioGroupDescription />
+</ComponentPreview>
+
+### Disabled
+
+<ComponentPreview name="radio-group/is-disabled">
+  <RadioGroupIsDisabled />
+</ComponentPreview>
+
+### Invalid
+
+<ComponentPreview name="radio-group/is-invalid">
+  <RadioGroupIsInvalid />
+</ComponentPreview>
+
+## Props
+
+### RadioGroup
+
+<Props component="RadioGroup" />
+
+### RadioField
+
+<Props component="RadioField" />
+
+### RadioButton
+
+<Props component="RadioButton" />

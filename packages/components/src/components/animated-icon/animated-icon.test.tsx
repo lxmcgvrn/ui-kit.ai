@@ -1,6 +1,6 @@
 import { IconPlayerPause, IconPlayerPlay } from "@tabler/icons-react";
-import { createRef } from "react";
-import { expect, test } from "vitest";
+import { createRef, useState } from "react";
+import { expect, test, vi } from "vitest";
 import { render } from "vitest-browser-react";
 
 import { AnimatedIcon } from "./animated-icon";
@@ -19,6 +19,45 @@ test("shows a new icon, then takes the old one away", async () => {
   );
 
   await expect.element(screen.getByTestId("pause")).toBeInTheDocument();
+  await expect.element(screen.getByTestId("play")).not.toBeInTheDocument();
+});
+
+function PlayButton() {
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  return (
+    <button
+      onClick={() => {
+        setIsPlaying(true);
+      }}
+    >
+      <AnimatedIcon>
+        {isPlaying ? (
+          <IconPlayerPause data-testid="pause" />
+        ) : (
+          <IconPlayerPlay data-testid="play" />
+        )}
+      </AnimatedIcon>
+    </button>
+  );
+}
+PlayButton.displayName = "PlayButton";
+
+test("keeps the old icon until its animation ends", async () => {
+  let finish = () => {};
+  const finished = new Promise<void>((resolve) => {
+    finish = resolve;
+  });
+  vi.spyOn(Element.prototype, "getAnimations").mockReturnValue([
+    { finished } as unknown as Animation,
+  ]);
+  const screen = await render(<PlayButton />);
+
+  await screen.getByRole("button").click();
+  await expect.element(screen.getByTestId("pause")).toBeInTheDocument();
+  await expect.element(screen.getByTestId("play")).toBeInTheDocument();
+
+  finish();
   await expect.element(screen.getByTestId("play")).not.toBeInTheDocument();
 });
 
