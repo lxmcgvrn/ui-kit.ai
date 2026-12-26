@@ -167,6 +167,12 @@ export {
   type DisclosureProps,
 } from "./components/disclosure/disclosure";
 export {
+  DropZone,
+  DropZoneLabel,
+  type DropZoneLabelProps,
+  type DropZoneProps,
+} from "./components/drop-zone/drop-zone";
+export {
   EmptyState,
   type EmptyStateProps,
 } from "./components/empty-state/empty-state";
@@ -184,6 +190,10 @@ export {
   FieldGroupSegment,
   type FieldGroupSegmentProps,
 } from "./components/field-group/field-group";
+export {
+  FileTrigger,
+  type FileTriggerProps,
+} from "./components/file-trigger/file-trigger";
 export {
   FilterMenu,
   FilterMenuGroup,
