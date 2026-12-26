@@ -41,7 +41,11 @@ export function AnimatedIcon({
 
   // Takes the old icon away once it has faded out, or at once if it doesn't fade.
   useEffect(() => {
-    const animations = oldIconRef.current?.getAnimations() ?? [];
+    if (oldIconRef.current == null) {
+      return;
+    }
+
+    const animations = oldIconRef.current.getAnimations();
 
     Promise.all(animations.map(({ finished }) => finished)).then(
       () => {
