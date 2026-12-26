@@ -1,0 +1,105 @@
+import TimeFieldDefault from "@ui-kit.ai/components/time-field/examples/default";
+import TimeFieldGranularity from "@ui-kit.ai/components/time-field/examples/granularity";
+import TimeFieldHourCycle from "@ui-kit.ai/components/time-field/examples/hour-cycle";
+import TimeFieldIsDisabled from "@ui-kit.ai/components/time-field/examples/is-disabled";
+import TimeFieldIsInvalid from "@ui-kit.ai/components/time-field/examples/is-invalid";
+import TimeFieldIsReadOnly from "@ui-kit.ai/components/time-field/examples/is-read-only";
+import TimeFieldWithConform from "@ui-kit.ai/components/time-field/examples/with-conform";
+import TimeFieldWithFormik from "@ui-kit.ai/components/time-field/examples/with-formik";
+import TimeFieldWithFormisch from "@ui-kit.ai/components/time-field/examples/with-formisch";
+import TimeFieldWithReactHookForm from "@ui-kit.ai/components/time-field/examples/with-react-hook-form";
+import TimeFieldWithTanStackForm from "@ui-kit.ai/components/time-field/examples/with-tanstack-form";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("time-field");
+
+<ComponentHeader name="time-field" />
+
+<ComponentPreview name="time-field/default">
+  <TimeFieldDefault />
+</ComponentPreview>
+
+## Usage guidelines
+
+Use it for a time on its own, such as a daily reminder. For a date with a time, use [DateField](/docs/components/date-field).
+
+To set a time, create it with [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) in a Client Component. Its times are class instances, which React can't pass as props to a Client Component from a Server Component.
+
+## Examples
+
+### 24 hours
+
+<ComponentPreview name="time-field/hour-cycle">
+  <TimeFieldHourCycle />
+</ComponentPreview>
+
+### Disabled
+
+<ComponentPreview name="time-field/is-disabled">
+  <TimeFieldIsDisabled />
+</ComponentPreview>
+
+### Invalid
+
+<ComponentPreview name="time-field/is-invalid">
+  <TimeFieldIsInvalid />
+</ComponentPreview>
+
+### Read only
+
+<ComponentPreview name="time-field/is-read-only">
+  <TimeFieldIsReadOnly />
+</ComponentPreview>
+
+### Seconds
+
+<ComponentPreview name="time-field/granularity">
+  <TimeFieldGranularity />
+</ComponentPreview>
+
+### With React Hook Form
+
+Wrap each field in `Controller` to get its value and error. See [React Hook Form's docs](https://react-hook-form.com/get-started#IntegratingwithUIlibraries) for more.
+
+<ComponentPreview name="time-field/with-react-hook-form">
+  <TimeFieldWithReactHookForm />
+</ComponentPreview>
+
+### With TanStack Form
+
+Wrap each field in `form.Field` to get its value and errors. See [TanStack Form's docs](https://tanstack.com/form/latest/docs/framework/react/guides/ui-libraries) for more.
+
+<ComponentPreview name="time-field/with-tanstack-form">
+  <TimeFieldWithTanStackForm />
+</ComponentPreview>
+
+### With Conform
+
+Call the `useForm` hook to get the name and errors of each field. See [Conform's docs](https://conform.guide/integration/ui-libraries) for more.
+
+<ComponentPreview name="time-field/with-conform">
+  <TimeFieldWithConform />
+</ComponentPreview>
+
+### With Formisch
+
+Wrap each field in `Field` to get its value and validation errors. See [Formisch's docs](https://formisch.dev/react/guides/react-aria/) for more.
+
+<ComponentPreview name="time-field/with-formisch">
+  <TimeFieldWithFormisch />
+</ComponentPreview>
+
+### With Formik
+
+Call the `useFormik` hook to get the value and error of each field. See [Formik's docs](https://formik.org/docs/api/useFormik) for more.
+
+<ComponentPreview name="time-field/with-formik">
+  <TimeFieldWithFormik />
+</ComponentPreview>
+
+## Props
+
+### TimeField
+
+<Props component="TimeField" />
