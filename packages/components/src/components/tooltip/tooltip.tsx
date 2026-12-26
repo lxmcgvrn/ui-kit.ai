@@ -69,6 +69,8 @@ const tooltipStyles = tv({
       "px-2 py-1",
       "text-sm",
       "bg-(--theme-default-text-hi-contrast) text-(--theme-default-bg-base-raised)",
+      // a fill for what's inside, such as a `Kbd`, that suits the inverted colors
+      "[--theme-default-bg-tint-hi-contrast:var(--theme-default-text-lo-contrast)]",
       "group rounded-sm drop-shadow-sm",
       // transition
       "transition-[opacity,translate] duration-200 ease-out will-change-transform",

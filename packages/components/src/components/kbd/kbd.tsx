@@ -25,7 +25,8 @@ export function Kbd(props: KbdProps) {
         "text-center align-text-bottom",
         "text-xs font-medium whitespace-nowrap",
         "px-1",
-        "rounded-sm border border-b-2 border-current",
+        "rounded-sm border border-b-2",
+        "border-lo-contrast bg-tint-hi-contrast",
         props.className,
       )}
     >
