@@ -216,6 +216,13 @@ function RowBg({ color }: { color: Color }) {
           color={color}
         />
       );
+    case Color.BG_TINT_MD_CONTRAST:
+      return (
+        <RowColor
+          className="bg-tint-md-contrast text-hi-contrast"
+          color={color}
+        />
+      );
     case Color.BORDER_HI_CONTRAST:
     case Color.BORDER_LO_CONTRAST:
     case Color.BORDER_MD_CONTRAST:
@@ -280,6 +287,7 @@ function RowRenderBorder({ color }: { color: Color }) {
     case Color.BG_BASE_RAISED:
     case Color.BG_TINT_HI_CONTRAST:
     case Color.BG_TINT_LO_CONTRAST:
+    case Color.BG_TINT_MD_CONTRAST:
     case Color.OUTLINE_FOCUS:
     case Color.TEXT_HI_CONTRAST:
     case Color.TEXT_LO_CONTRAST:
@@ -329,6 +337,7 @@ function RowRenderOutline({ color }: { color: Color }) {
     case Color.BG_BASE_RAISED:
     case Color.BG_TINT_HI_CONTRAST:
     case Color.BG_TINT_LO_CONTRAST:
+    case Color.BG_TINT_MD_CONTRAST:
     case Color.BORDER_HI_CONTRAST:
     case Color.BORDER_LO_CONTRAST:
     case Color.BORDER_MD_CONTRAST:
@@ -353,6 +362,7 @@ function RowRenderText({ color }: { color: Color }) {
     case Color.BG_BASE_RAISED:
     case Color.BG_TINT_HI_CONTRAST:
     case Color.BG_TINT_LO_CONTRAST:
+    case Color.BG_TINT_MD_CONTRAST:
     case Color.BORDER_HI_CONTRAST:
     case Color.BORDER_LO_CONTRAST:
     case Color.BORDER_MD_CONTRAST:

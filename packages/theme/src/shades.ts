@@ -308,6 +308,32 @@ export const SHADES: Shades = {
       }),
     },
   },
+  [Color.BG_TINT_MD_CONTRAST]: {
+    dark: {
+      muted: (hsl) => ({
+        ...hsl,
+        l: 0.16,
+        s: 0.07,
+      }),
+      vibrant: (hsl) => ({
+        ...hsl,
+        l: 0.222,
+        s: 0.5,
+      }),
+    },
+    light: {
+      muted: (hsl) => ({
+        ...hsl,
+        l: 0.92,
+        s: 0.1,
+      }),
+      vibrant: (hsl) => ({
+        ...hsl,
+        l: 0.948,
+        s: 1,
+      }),
+    },
+  },
   [Color.BORDER_HI_CONTRAST]: {
     dark: {
       muted: (hsl) => ({

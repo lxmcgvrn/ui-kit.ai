@@ -27,7 +27,7 @@ export const tagVariants = tv({
       default: [
         "bg-tint-lo-contrast border-md-contrast text-lo-contrast",
         "data-hovered:border-hi-contrast",
-        "pressed:border-hi-contrast pressed:bg-tint-hi-contrast",
+        "pressed:border-hi-contrast pressed:bg-tint-md-contrast",
       ],
       solid: [
         "bg-accent-lo-contrast border-md-contrast text-on-accent",

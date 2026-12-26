@@ -55,7 +55,7 @@ export const collectionItemStyles = tv({
     // the current page. A selected row keeps its weight, because medium text is wider.
     "selected:bg-tint-lo-contrast current:bg-tint-lo-contrast current:font-medium",
     // pressed, over the row's other colors: a mouse hovers over it, and may select it, as it presses
-    "pressed:bg-tint-hi-contrast!",
+    "pressed:bg-tint-md-contrast!",
     // keyboard focus: the accent color, in place of a ring
     "focus-visible:bg-accent-lo-contrast focus-visible:on-accent",
     "disabled:cursor-not-allowed disabled:opacity-50",

@@ -11,6 +11,7 @@ const EXPECTED = `
 	--theme-default-bg-base-raised: var(--theme-default-bg-base-raised);
 	--theme-default-bg-tint-hi-contrast: var(--theme-default-bg-tint-hi-contrast);
 	--theme-default-bg-tint-lo-contrast: var(--theme-default-bg-tint-lo-contrast);
+	--theme-default-bg-tint-md-contrast: var(--theme-default-bg-tint-md-contrast);
 	--theme-default-border-hi-contrast: var(--theme-default-border-hi-contrast);
 	--theme-default-border-lo-contrast: var(--theme-default-border-lo-contrast);
 	--theme-default-border-md-contrast: var(--theme-default-border-md-contrast);
@@ -28,6 +29,7 @@ const EXPECTED = `
 	--theme-default-bg-base-raised: var(--theme-error-bg-base-raised);
 	--theme-default-bg-tint-hi-contrast: var(--theme-error-bg-tint-hi-contrast);
 	--theme-default-bg-tint-lo-contrast: var(--theme-error-bg-tint-lo-contrast);
+	--theme-default-bg-tint-md-contrast: var(--theme-error-bg-tint-md-contrast);
 	--theme-default-border-hi-contrast: var(--theme-error-border-hi-contrast);
 	--theme-default-border-lo-contrast: var(--theme-error-border-lo-contrast);
 	--theme-default-border-md-contrast: var(--theme-error-border-md-contrast);
@@ -45,6 +47,7 @@ const EXPECTED = `
 	--theme-default-bg-base-raised: var(--theme-info-bg-base-raised);
 	--theme-default-bg-tint-hi-contrast: var(--theme-info-bg-tint-hi-contrast);
 	--theme-default-bg-tint-lo-contrast: var(--theme-info-bg-tint-lo-contrast);
+	--theme-default-bg-tint-md-contrast: var(--theme-info-bg-tint-md-contrast);
 	--theme-default-border-hi-contrast: var(--theme-info-border-hi-contrast);
 	--theme-default-border-lo-contrast: var(--theme-info-border-lo-contrast);
 	--theme-default-border-md-contrast: var(--theme-info-border-md-contrast);
@@ -62,6 +65,7 @@ const EXPECTED = `
 	--theme-default-bg-base-raised: var(--theme-success-bg-base-raised);
 	--theme-default-bg-tint-hi-contrast: var(--theme-success-bg-tint-hi-contrast);
 	--theme-default-bg-tint-lo-contrast: var(--theme-success-bg-tint-lo-contrast);
+	--theme-default-bg-tint-md-contrast: var(--theme-success-bg-tint-md-contrast);
 	--theme-default-border-hi-contrast: var(--theme-success-border-hi-contrast);
 	--theme-default-border-lo-contrast: var(--theme-success-border-lo-contrast);
 	--theme-default-border-md-contrast: var(--theme-success-border-md-contrast);
@@ -79,6 +83,7 @@ const EXPECTED = `
 	--theme-default-bg-base-raised: var(--theme-warning-bg-base-raised);
 	--theme-default-bg-tint-hi-contrast: var(--theme-warning-bg-tint-hi-contrast);
 	--theme-default-bg-tint-lo-contrast: var(--theme-warning-bg-tint-lo-contrast);
+	--theme-default-bg-tint-md-contrast: var(--theme-warning-bg-tint-md-contrast);
 	--theme-default-border-hi-contrast: var(--theme-warning-border-hi-contrast);
 	--theme-default-border-lo-contrast: var(--theme-warning-border-lo-contrast);
 	--theme-default-border-md-contrast: var(--theme-warning-border-md-contrast);

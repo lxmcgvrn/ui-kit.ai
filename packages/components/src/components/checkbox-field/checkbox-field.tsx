@@ -129,7 +129,7 @@ const boxStyles = tv({
     "group-hover:bg-tint-lo-contrast",
     "group-hover:border-hi-contrast",
     // pressed
-    "group-pressed:bg-tint-hi-contrast",
+    "group-pressed:bg-tint-md-contrast",
     "group-pressed:border-hi-contrast",
     // selected
     "group-selected:bg-accent-lo-contrast",

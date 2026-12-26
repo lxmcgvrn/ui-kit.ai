@@ -6,6 +6,7 @@ export enum Color {
   BG_BASE_RAISED = "bg-base-raised",
   BG_TINT_HI_CONTRAST = "bg-tint-hi-contrast",
   BG_TINT_LO_CONTRAST = "bg-tint-lo-contrast",
+  BG_TINT_MD_CONTRAST = "bg-tint-md-contrast",
   BORDER_HI_CONTRAST = "border-hi-contrast",
   BORDER_LO_CONTRAST = "border-lo-contrast",
   BORDER_MD_CONTRAST = "border-md-contrast",

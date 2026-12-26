@@ -35,6 +35,11 @@ export function generatePalette(hsl: Hsl, tone: Tone) {
       Color.BG_TINT_LO_CONTRAST,
       tone,
     ),
+    [Color.BG_TINT_MD_CONTRAST]: getLightDark(
+      hsl,
+      Color.BG_TINT_MD_CONTRAST,
+      tone,
+    ),
     [Color.BORDER_HI_CONTRAST]: getLightDark(
       hsl,
       Color.BORDER_HI_CONTRAST,
