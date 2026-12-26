@@ -305,9 +305,9 @@ export const SHADES: Shades = {
     dark: {
       muted: (hsl) => ({
         ...hsl,
-        alpha: 0.19,
+        alpha: 0.22,
         l: 0.92,
-        s: 0.91,
+        s: 0.95,
       }),
       vibrant: (hsl) => ({
         ...hsl,
@@ -319,8 +319,8 @@ export const SHADES: Shades = {
     light: {
       muted: (hsl) => ({
         ...hsl,
-        alpha: 0.15,
-        l: 0.09,
+        alpha: 0.17,
+        l: 0.1,
         s: 1,
       }),
       vibrant: (hsl) => ({
@@ -335,9 +335,9 @@ export const SHADES: Shades = {
     dark: {
       muted: (hsl) => ({
         ...hsl,
-        alpha: 0.11,
-        l: 0.9,
-        s: 0.73,
+        alpha: 0.08,
+        l: 0.92,
+        s: 0.95,
       }),
       vibrant: (hsl) => ({
         ...hsl,
@@ -349,8 +349,8 @@ export const SHADES: Shades = {
     light: {
       muted: (hsl) => ({
         ...hsl,
-        alpha: 0.09,
-        l: 0.09,
+        alpha: 0.07,
+        l: 0.1,
         s: 1,
       }),
       vibrant: (hsl) => ({
