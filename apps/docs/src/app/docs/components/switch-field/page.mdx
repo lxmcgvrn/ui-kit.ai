@@ -1,0 +1,51 @@
+import SwitchFieldDefault from "@ui-kit.ai/components/switch-field/examples/default";
+import SwitchFieldDescription from "@ui-kit.ai/components/switch-field/examples/description";
+import SwitchFieldIsDisabled from "@ui-kit.ai/components/switch-field/examples/is-disabled";
+import SwitchFieldIsInvalid from "@ui-kit.ai/components/switch-field/examples/is-invalid";
+import SwitchFieldOnTheRight from "@ui-kit.ai/components/switch-field/examples/on-the-right";
+
+import { getComponentMetadata } from "../../../../lib/pages";
+
+export const generateMetadata = () => getComponentMetadata("switch-field");
+
+<ComponentHeader name="switch-field" />
+
+<ComponentPreview name="switch-field/default">
+  <SwitchFieldDefault />
+</ComponentPreview>
+
+## Examples
+
+### Description
+
+<ComponentPreview name="switch-field/description">
+  <SwitchFieldDescription />
+</ComponentPreview>
+
+### Disabled
+
+<ComponentPreview name="switch-field/is-disabled">
+  <SwitchFieldIsDisabled />
+</ComponentPreview>
+
+### Invalid
+
+<ComponentPreview name="switch-field/is-invalid">
+  <SwitchFieldIsInvalid />
+</ComponentPreview>
+
+### On the right
+
+<ComponentPreview name="switch-field/on-the-right">
+  <SwitchFieldOnTheRight />
+</ComponentPreview>
+
+## Props
+
+### SwitchField
+
+<Props component="SwitchField" />
+
+### SwitchButton
+
+<Props component="SwitchButton" />
