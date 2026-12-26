@@ -209,14 +209,14 @@ describe("DisclosureGroup", () => {
   test("allows overriding its styles with `className`", async () => {
     const screen = await render(<DisclosureGroup data-testid="group" />);
     const group = screen.getByTestId("group");
-    await expect.element(group).toHaveClass("gap-1");
+    await expect.element(group).toHaveClass("w-full");
 
     await screen.rerender(
-      <DisclosureGroup className="gap-4" data-testid="group" />,
+      <DisclosureGroup className="w-64" data-testid="group" />,
     );
 
-    await expect.element(group).toHaveClass("gap-4");
-    await expect.element(group).not.toHaveClass("gap-1");
+    await expect.element(group).toHaveClass("w-64");
+    await expect.element(group).not.toHaveClass("w-full");
   });
 
   test("gives its ref to its root element", async () => {
