@@ -10,11 +10,12 @@ The intent API uses color to communicate meaning in the UI. An intent can change
 
 ## Background color
 
-There are eight background colors, in three groups, and each of them changes with the intent.
+There are nine background colors, in four groups, and each of them changes with the intent.
 
 -   **Base**: `bg-base` is for the page, and `bg-base-raised` for cards, menus, fields and checkboxes.
 -   **Tint**: `bg-tint-lo-contrast` is for hover, selection and tags, `bg-tint-md-contrast` for press, and `bg-tint-hi-contrast` for what stands out at rest, such as alerts and chat bubbles.
 -   **Accent**: `bg-accent-lo-contrast` is for the main action, `bg-accent-md-contrast` for hover, and `bg-accent-hi-contrast` for press. Text on each of these colors is `text-on-accent`.
+-   **Overlay**: `bg-overlay` dims the page behind a dialog, so it's the only one that's see-through.
 
 | Utility class | CSS variable |
 | --- | --- |
@@ -26,6 +27,7 @@ There are eight background colors, in three groups, and each of them changes wit
 | `bg-accent-lo-contrast` | `--theme-default-bg-accent-lo-contrast` |
 | `bg-accent-md-contrast` | `--theme-default-bg-accent-md-contrast` |
 | `bg-accent-hi-contrast` | `--theme-default-bg-accent-hi-contrast` |
+| `bg-overlay` | `--theme-default-bg-overlay` |
 
 ## Text
 

@@ -1,6 +1,13 @@
 import TooltipDefault from "@ui-kit.ai/components/tooltip/examples/default";
+import TooltipDelay from "@ui-kit.ai/components/tooltip/examples/delay";
+import TooltipIconButton from "@ui-kit.ai/components/tooltip/examples/icon-button";
+import TooltipInLabel from "@ui-kit.ai/components/tooltip/examples/in-label";
+import TooltipLink from "@ui-kit.ai/components/tooltip/examples/link";
+import TooltipLongText from "@ui-kit.ai/components/tooltip/examples/long-text";
 import TooltipPlacement from "@ui-kit.ai/components/tooltip/examples/placement";
 import TooltipTrigger from "@ui-kit.ai/components/tooltip/examples/trigger";
+import TooltipWithDescription from "@ui-kit.ai/components/tooltip/examples/with-description";
+import TooltipWithKbd from "@ui-kit.ai/components/tooltip/examples/with-kbd";
 
 import { getComponentMetadata } from "../../../../lib/pages";
 
@@ -12,7 +19,74 @@ export const generateMetadata = () => getComponentMetadata("tooltip");
   <TooltipDefault />
 </ComponentPreview>
 
+## Usage guidelines
+
+Use a `Tooltip` for a few words that help, but that nobody has to read. It opens on hover and keyboard focus, so never on a touchscreen. Put anything essential on the page, or in a `Popover`.
+
+### Dos and don'ts
+
+<Guidelines>
+  <Do>
+    Give an icon button its own `aria-label`, as a tooltip describes it but
+    doesn't name it.
+  </Do>
+  <Do>
+    Keep it to one short sentence, as it closes once the pointer or the focus
+    moves away.
+  </Do>
+  <Dont>
+    Put a link or a button in a tooltip, where a keyboard can't reach it. Use a
+    `Popover`.
+  </Dont>
+  <Dont>
+    Explain a disabled button in a tooltip: it can't be hovered or focused, so
+    it won't open.
+  </Dont>
+</Guidelines>
+
 ## Examples
+
+### Delay
+
+<ComponentPreview name="tooltip/delay">
+  <TooltipDelay />
+</ComponentPreview>
+
+### Description
+
+<ComponentPreview name="tooltip/with-description">
+  <TooltipWithDescription />
+</ComponentPreview>
+
+### Icon button
+
+<ComponentPreview name="tooltip/icon-button">
+  <TooltipIconButton />
+</ComponentPreview>
+
+### In a label
+
+<ComponentPreview name="tooltip/in-label">
+  <TooltipInLabel />
+</ComponentPreview>
+
+### Keyboard shortcut
+
+<ComponentPreview name="tooltip/with-kbd">
+  <TooltipWithKbd />
+</ComponentPreview>
+
+### Link
+
+<ComponentPreview name="tooltip/link">
+  <TooltipLink />
+</ComponentPreview>
+
+### Long text
+
+<ComponentPreview name="tooltip/long-text">
+  <TooltipLongText />
+</ComponentPreview>
 
 ### Placement
 

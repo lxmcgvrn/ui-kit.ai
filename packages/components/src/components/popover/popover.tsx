@@ -18,6 +18,8 @@ import { tv, twMerge } from "tailwind-variants";
 
 import type { Button } from "../button/button";
 
+import { overlayArrowStyles, overlayStyles } from "../../styles/overlay";
+
 /* -----------------------------------------------------------------------------
  * Popover
  * ---------------------------------------------------------------------------*/
@@ -67,7 +69,7 @@ export function Popover({
       {(showArrow ?? false) && (
         <RACOverlayArrow className="group">
           <svg
-            className={arrowStyles()}
+            className={overlayArrowStyles()}
             height={12}
             viewBox="0 0 12 12"
             width={12}
@@ -83,44 +85,8 @@ export function Popover({
 Popover.displayName = "Popover";
 
 const popoverStyles = tv({
-  base: [
-    "bg-base-raised rounded-sm",
-    "text-hi-contrast shadow-2xl forced-colors:bg-[Canvas]",
-    "border-lo-contrast border",
-    // transition
-    "transition-[opacity,translate] duration-200 ease-out will-change-transform",
-    "translate-y-0",
-    "translate-x-0",
-    // transform origin
-    "[--origin-x:0]",
-    "[--origin-y:0]",
-    // placement
-    "placement-top:[--origin-y:var(--spacing)]",
-    "placement-right:[--origin-x:--spacing(-1)]",
-    "placement-bottom:[--origin-y:--spacing(-1)]",
-    "placement-left:[--origin-x:var(--spacing)]",
-    // entering
-    "entering:opacity-0",
-    "entering:translate-y-(--origin-y)",
-    "entering:translate-x-(--origin-x)",
-    // exiting
-    "exiting:ease-in",
-    "exiting:opacity-0",
-    "exiting:translate-y-(--origin-y)",
-    "exiting:translate-x-(--origin-x)",
-    "exiting:pointer-events-none", // ensure content behind is immediately interactive
-  ],
-});
-
-const arrowStyles = tv({
-  base: [
-    "block fill-(--theme-default-bg-base-raised)",
-    "stroke-(--theme-default-border-lo-contrast) stroke-1",
-    "group-placement-left:-rotate-90",
-    "group-placement-right:rotate-90",
-    "group-placement-bottom:rotate-180",
-    "forced-colors:fill-[Canvas] forced-colors:stroke-[ButtonBorder]",
-  ],
+  base: "shadow-2xl",
+  extend: overlayStyles,
 });
 
 /* -----------------------------------------------------------------------------

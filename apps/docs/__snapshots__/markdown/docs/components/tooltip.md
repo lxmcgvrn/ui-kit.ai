@@ -14,7 +14,114 @@ import { Tooltip, TooltipInfoButton, TooltipTrigger } from "@ui-kit.ai/component
 </TooltipTrigger>
 ```
 
+## Usage guidelines
+
+Use a `Tooltip` for a few words that help, but that nobody has to read. It opens on hover and keyboard focus, so never on a touchscreen. Put anything essential on the page, or in a `Popover`.
+
+### Dos and don'ts
+
+-   **Do:** Give an icon button its own `aria-label`, as a tooltip describes it but doesn't name it.
+-   **Do:** Keep it to one short sentence, as it closes once the pointer or the focus moves away.
+-   **Don't:** Put a link or a button in a tooltip, where a keyboard can't reach it. Use a `Popover`.
+-   **Don't:** Explain a disabled button in a tooltip: it can't be hovered or focused, so it won't open.
+
 ## Examples
+
+### Delay
+
+```tsx
+import { Button, Tooltip, TooltipTrigger } from "@ui-kit.ai/components";
+
+<TooltipTrigger delay={1000}>
+  <Button variant="secondary">Preview</Button>
+  <Tooltip>Opens in a new tab</Tooltip>
+</TooltipTrigger>
+```
+
+### Description
+
+```tsx
+import { Button, Tooltip, TooltipTrigger } from "@ui-kit.ai/components";
+
+<TooltipTrigger>
+  <Button variant="secondary">1.4.0</Button>
+  <Tooltip>
+    <div>
+      <p>Latest version</p>
+      <p className="text-lo-contrast">Published 2 days ago</p>
+    </div>
+  </Tooltip>
+</TooltipTrigger>
+```
+
+### Icon button
+
+```tsx
+import { IconLink } from "@tabler/icons-react";
+import { Button, Tooltip, TooltipTrigger } from "@ui-kit.ai/components";
+
+<TooltipTrigger>
+  <Button aria-label="Copy link" isIcon variant="secondary">
+    <IconLink />
+  </Button>
+  <Tooltip>Copy link</Tooltip>
+</TooltipTrigger>
+```
+
+### In a label
+
+```tsx
+import { Input, Label, TextField, Tooltip, TooltipInfoButton, TooltipTrigger } from "@ui-kit.ai/components";
+
+<TextField className="w-full max-w-sm">
+  <Label>
+    Package name
+    <TooltipTrigger>
+      <TooltipInfoButton />
+      <Tooltip>Up to 214 lowercase characters</Tooltip>
+    </TooltipTrigger>
+  </Label>
+  <Input />
+</TextField>
+```
+
+### Keyboard shortcut
+
+```tsx
+import { Button, Kbd, Tooltip, TooltipTrigger } from "@ui-kit.ai/components";
+
+<TooltipTrigger>
+  <Button variant="secondary">Search</Button>
+  <Tooltip>
+    Search the docs
+    <Kbd>⌘K</Kbd>
+  </Tooltip>
+</TooltipTrigger>
+```
+
+### Link
+
+```tsx
+import { Link, Tooltip, TooltipTrigger } from "@ui-kit.ai/components";
+
+<TooltipTrigger>
+  <Link href="https://react-aria.adobe.com/Tooltip">React Aria</Link>
+  <Tooltip>react-aria.adobe.com</Tooltip>
+</TooltipTrigger>
+```
+
+### Long text
+
+```tsx
+import { Button, Tooltip, TooltipTrigger } from "@ui-kit.ai/components";
+
+<TooltipTrigger>
+  <Button variant="secondary">Deprecate</Button>
+  <Tooltip>
+    Anyone who installs this version gets a warning, but it stays available
+  </Tooltip>
+</TooltipTrigger>
+```
 
 ### Placement
 

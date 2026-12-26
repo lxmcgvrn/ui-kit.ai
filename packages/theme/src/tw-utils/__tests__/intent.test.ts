@@ -9,6 +9,7 @@ const EXPECTED = `
 	--theme-default-bg-accent-md-contrast: var(--theme-default-bg-accent-md-contrast);
 	--theme-default-bg-base: var(--theme-default-bg-base);
 	--theme-default-bg-base-raised: var(--theme-default-bg-base-raised);
+	--theme-default-bg-overlay: var(--theme-default-bg-overlay);
 	--theme-default-bg-tint-hi-contrast: var(--theme-default-bg-tint-hi-contrast);
 	--theme-default-bg-tint-lo-contrast: var(--theme-default-bg-tint-lo-contrast);
 	--theme-default-bg-tint-md-contrast: var(--theme-default-bg-tint-md-contrast);
@@ -27,6 +28,7 @@ const EXPECTED = `
 	--theme-default-bg-accent-md-contrast: var(--theme-error-bg-accent-md-contrast);
 	--theme-default-bg-base: var(--theme-error-bg-base);
 	--theme-default-bg-base-raised: var(--theme-error-bg-base-raised);
+	--theme-default-bg-overlay: var(--theme-error-bg-overlay);
 	--theme-default-bg-tint-hi-contrast: var(--theme-error-bg-tint-hi-contrast);
 	--theme-default-bg-tint-lo-contrast: var(--theme-error-bg-tint-lo-contrast);
 	--theme-default-bg-tint-md-contrast: var(--theme-error-bg-tint-md-contrast);
@@ -45,6 +47,7 @@ const EXPECTED = `
 	--theme-default-bg-accent-md-contrast: var(--theme-info-bg-accent-md-contrast);
 	--theme-default-bg-base: var(--theme-info-bg-base);
 	--theme-default-bg-base-raised: var(--theme-info-bg-base-raised);
+	--theme-default-bg-overlay: var(--theme-info-bg-overlay);
 	--theme-default-bg-tint-hi-contrast: var(--theme-info-bg-tint-hi-contrast);
 	--theme-default-bg-tint-lo-contrast: var(--theme-info-bg-tint-lo-contrast);
 	--theme-default-bg-tint-md-contrast: var(--theme-info-bg-tint-md-contrast);
@@ -63,6 +66,7 @@ const EXPECTED = `
 	--theme-default-bg-accent-md-contrast: var(--theme-success-bg-accent-md-contrast);
 	--theme-default-bg-base: var(--theme-success-bg-base);
 	--theme-default-bg-base-raised: var(--theme-success-bg-base-raised);
+	--theme-default-bg-overlay: var(--theme-success-bg-overlay);
 	--theme-default-bg-tint-hi-contrast: var(--theme-success-bg-tint-hi-contrast);
 	--theme-default-bg-tint-lo-contrast: var(--theme-success-bg-tint-lo-contrast);
 	--theme-default-bg-tint-md-contrast: var(--theme-success-bg-tint-md-contrast);
@@ -81,6 +85,7 @@ const EXPECTED = `
 	--theme-default-bg-accent-md-contrast: var(--theme-warning-bg-accent-md-contrast);
 	--theme-default-bg-base: var(--theme-warning-bg-base);
 	--theme-default-bg-base-raised: var(--theme-warning-bg-base-raised);
+	--theme-default-bg-overlay: var(--theme-warning-bg-overlay);
 	--theme-default-bg-tint-hi-contrast: var(--theme-warning-bg-tint-hi-contrast);
 	--theme-default-bg-tint-lo-contrast: var(--theme-warning-bg-tint-lo-contrast);
 	--theme-default-bg-tint-md-contrast: var(--theme-warning-bg-tint-md-contrast);

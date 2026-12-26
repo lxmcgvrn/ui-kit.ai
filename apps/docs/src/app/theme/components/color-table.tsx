@@ -44,6 +44,7 @@ export function ColorTableBg() {
         Color.BG_ACCENT_LO_CONTRAST,
         Color.BG_ACCENT_MD_CONTRAST,
         Color.BG_ACCENT_HI_CONTRAST,
+        Color.BG_OVERLAY,
       ]}
       label="Background colors"
     >
@@ -131,14 +132,9 @@ function ColorTable({ children, colors, label }: ColorTableProps) {
                   </RACButton>
                   <Tooltip>
                     <p>
-                      <strong className="font-medium text-(--theme-default-bg-base)">
-                        Utility class
-                      </strong>
-                      : {color} <br />
-                      <strong className="font-medium text-(--theme-default-bg-base)">
-                        Intent
-                      </strong>
-                      :{" "}
+                      <strong className="font-medium">Utility class</strong>:{" "}
+                      {color} <br />
+                      <strong className="font-medium">Intent</strong>:{" "}
                       <span className="capitalize">{intent ?? "default"}</span>{" "}
                       <br />
                     </p>
@@ -166,6 +162,7 @@ const swatchStyles = tv({
       [Color.BG_ACCENT_MD_CONTRAST]: "bg-accent-md-contrast text-on-accent",
       [Color.BG_BASE]: "bg-base text-hi-contrast",
       [Color.BG_BASE_RAISED]: "bg-base-raised text-hi-contrast",
+      [Color.BG_OVERLAY]: "bg-overlay text-hi-contrast",
       [Color.BG_TINT_HI_CONTRAST]: "bg-tint-hi-contrast text-hi-contrast",
       [Color.BG_TINT_LO_CONTRAST]: "bg-tint-lo-contrast text-hi-contrast",
       [Color.BG_TINT_MD_CONTRAST]: "bg-tint-md-contrast text-hi-contrast",

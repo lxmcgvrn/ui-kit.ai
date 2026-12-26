@@ -18,7 +18,7 @@ import {
   SearchField,
   useKbd,
 } from "@ui-kit.ai/components";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { tv } from "tailwind-variants";
 
 import { GUIDES } from "../lib/guides";
@@ -48,6 +48,7 @@ export function DocsSearchDialog() {
     textValue: title,
   }));
   const [isOpen, setIsOpen] = useState(false);
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
   const handleOpenChange = (open: boolean) => {
     setIsOpen(open);
   };
@@ -61,12 +62,14 @@ export function DocsSearchDialog() {
       <Button
         aria-label="Search"
         className="justify-between rounded-full px-2 text-xs shadow-none"
+        ref={searchButtonRef}
         variant="secondary"
       >
         <IconSearch className="text-lo-contrast" />
         <span className="text-lo-contrast shrink-0">⌘K</span>
       </Button>
-      <DialogModalOverlay>
+      {/* ⌘K opens it from anywhere, so focus would return to the last link clicked. */}
+      <DialogModalOverlay restoreFocus={searchButtonRef}>
         <DialogModal>
           <Dialog className="w-full md:h-[50vh]!" width="md">
             <Autocomplete>
