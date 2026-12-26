@@ -16,6 +16,7 @@ import {
 import { tv } from "tailwind-variants";
 
 import { mergeClassName } from "../../lib/merge-class-name";
+import { overlayArrowStyles, overlayStyles } from "../../styles/overlay";
 import { Button } from "../button/button";
 
 /* -----------------------------------------------------------------------------
@@ -41,6 +42,7 @@ export interface TooltipProps extends Omit<RACTooltipProps, "children"> {
 export function Tooltip({ children, ...props }: TooltipProps) {
   return (
     <RACTooltip
+      offset={10}
       {...props}
       className={composeRenderProps(props.className, (className, renderProps) =>
         tooltipStyles({
@@ -48,10 +50,14 @@ export function Tooltip({ children, ...props }: TooltipProps) {
           className,
         }),
       )}
-      offset={10}
     >
-      <RACOverlayArrow>
-        <svg className={arrowStyles()} height={8} viewBox="0 0 8 8" width={8}>
+      <RACOverlayArrow className="group">
+        <svg
+          className={overlayArrowStyles()}
+          height={8}
+          viewBox="0 0 8 8"
+          width={8}
+        >
           <path d="M0 0 L4 4 L8 0" />
         </svg>
       </RACOverlayArrow>
@@ -63,49 +69,8 @@ export function Tooltip({ children, ...props }: TooltipProps) {
 Tooltip.displayName = "Tooltip";
 
 const tooltipStyles = tv({
-  base: [
-    [
-      "inline-flex items-center gap-1",
-      "px-2 py-1",
-      "text-sm",
-      "bg-(--theme-default-text-hi-contrast) text-(--theme-default-bg-base-raised)",
-      // a fill for what's inside, such as a `Kbd`, that suits the inverted colors
-      "[--theme-default-bg-tint-hi-contrast:var(--theme-default-text-lo-contrast)]",
-      "group rounded-sm drop-shadow-sm",
-      // transition
-      "transition-[opacity,translate] duration-200 ease-out will-change-transform",
-      "translate-y-0",
-      "translate-x-0",
-      // transform origin
-      "[--origin-x:0]",
-      "[--origin-y:0]",
-      // placement
-      "placement-top:[--origin-y:var(--spacing)]",
-      "placement-right:[--origin-x:--spacing(-1)]",
-      "placement-bottom:[--origin-y:--spacing(-1)]",
-      "placement-left:[--origin-x:var(--spacing)]",
-      // entering
-      "entering:opacity-0",
-      "entering:translate-y-(--origin-y)",
-      "entering:translate-x-(--origin-x)",
-      // exiting
-      "exiting:ease-in",
-      "exiting:opacity-0",
-      "exiting:translate-y-(--origin-y)",
-      "exiting:translate-x-(--origin-x)",
-      "exiting:pointer-events-none", // ensure content behind is immediately interactive
-    ],
-  ],
-});
-
-const arrowStyles = tv({
-  base: [
-    "fill-(--theme-default-text-hi-contrast)",
-    "group-placement-left:-rotate-90",
-    "group-placement-right:rotate-90",
-    "group-placement-bottom:rotate-180",
-    "forced-colors:fill-[Canvas] forced-colors:stroke-[ButtonBorder]",
-  ],
+  base: "inline-flex max-w-xs items-center gap-1 px-2 py-1 text-sm shadow-md",
+  extend: overlayStyles,
 });
 
 /* -----------------------------------------------------------------------------

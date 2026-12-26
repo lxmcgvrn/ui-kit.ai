@@ -132,14 +132,9 @@ function ColorTable({ children, colors, label }: ColorTableProps) {
                   </RACButton>
                   <Tooltip>
                     <p>
-                      <strong className="font-medium text-(--theme-default-bg-base)">
-                        Utility class
-                      </strong>
-                      : {color} <br />
-                      <strong className="font-medium text-(--theme-default-bg-base)">
-                        Intent
-                      </strong>
-                      :{" "}
+                      <strong className="font-medium">Utility class</strong>:{" "}
+                      {color} <br />
+                      <strong className="font-medium">Intent</strong>:{" "}
                       <span className="capitalize">{intent ?? "default"}</span>{" "}
                       <br />
                     </p>
