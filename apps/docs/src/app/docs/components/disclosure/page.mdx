@@ -1,6 +1,8 @@
+import DisclosureCustomHeader from "@ui-kit.ai/components/disclosure/examples/custom-header";
 import DisclosureDefault from "@ui-kit.ai/components/disclosure/examples/default";
 import DisclosureDisclosureGroup from "@ui-kit.ai/components/disclosure/examples/disclosure-group";
 import DisclosureDisclosureGroupMultiple from "@ui-kit.ai/components/disclosure/examples/disclosure-group-multiple";
+import DisclosureShowMore from "@ui-kit.ai/components/disclosure/examples/show-more";
 
 import { getComponentMetadata } from "../../../../lib/pages";
 
@@ -24,6 +26,20 @@ export const generateMetadata = () => getComponentMetadata("disclosure");
 
 <ComponentPreview name="disclosure/disclosure-group-multiple">
   <DisclosureDisclosureGroupMultiple />
+</ComponentPreview>
+
+### Show more
+
+To open it with a button of your own, give the button `slot="trigger"`. The panel is indented to line up with a `DisclosureButton`, so change its side padding to fit, such as with `px-0`.
+
+<ComponentPreview name="disclosure/show-more">
+  <DisclosureShowMore />
+</ComponentPreview>
+
+### Custom header
+
+<ComponentPreview name="disclosure/custom-header">
+  <DisclosureCustomHeader />
 </ComponentPreview>
 
 ## Props

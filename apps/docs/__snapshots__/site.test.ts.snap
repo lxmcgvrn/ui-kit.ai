@@ -58,7 +58,7 @@ exports[`/docs/components/description 1`] = `{"document":18811,"font":173580,"st
 
 exports[`/docs/components/dialog 1`] = `{"document":56718,"font":173580,"stylesheet":15906,"script":293299}`;
 
-exports[`/docs/components/disclosure 1`] = `{"document":44347,"font":173580,"stylesheet":15823,"script":292493}`;
+exports[`/docs/components/disclosure 1`] = `{"document":48421,"font":173580,"stylesheet":15906,"script":295380}`;
 
 exports[`/docs/components/drop-zone 1`] = `{"document":37124,"font":173580,"stylesheet":15937,"script":316257}`;
 

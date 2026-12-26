@@ -90,6 +90,69 @@ import { Disclosure, DisclosureButton, DisclosureGroup, DisclosurePanel } from "
 </DisclosureGroup>
 ```
 
+### Show more
+
+To open it with a button of your own, give the button `slot="trigger"`. The panel is indented to line up with a `DisclosureButton`, so change its side padding to fit, such as with `px-0`.
+
+```tsx
+import { Button, Disclosure, DisclosurePanel } from "@ui-kit.ai/components";
+
+<Disclosure className="text-lo-contrast text-sm">
+  {({ isExpanded }) => (
+    <>
+      <p>
+        ui-kit.ai is a library of React components, built with React Aria,
+        styled with Tailwind CSS and easy to restyle.
+      </p>
+      <DisclosurePanel className="px-0">
+        <p className="pt-1">
+          Every component works with a keyboard, a screen reader and a touch
+          screen, in light mode and in dark mode.
+        </p>
+      </DisclosurePanel>
+      <Button className="mt-2" slot="trigger" variant="secondary">
+        {isExpanded ? "Show less" : "Show more"}
+      </Button>
+    </>
+  )}
+</Disclosure>
+```
+
+### Custom header
+
+```tsx
+import { IconMinus, IconPlus } from "@tabler/icons-react";
+import { AnimatedIcon, Button, Card, CardHeader, CardTitle, Disclosure, DisclosurePanel } from "@ui-kit.ai/components";
+
+<Card>
+  <Disclosure defaultExpanded>
+    {({ isExpanded }) => (
+      <>
+        <CardHeader>
+          <CardTitle>What you need</CardTitle>
+          <Button
+            aria-label="What you need"
+            isIcon
+            slot="trigger"
+            variant="tertiary"
+          >
+            <AnimatedIcon>
+              {isExpanded ? <IconMinus /> : <IconPlus />}
+            </AnimatedIcon>
+          </Button>
+        </CardHeader>
+        <DisclosurePanel className="px-4">
+          <p className="pb-2">
+            React 19 or later, and Tailwind CSS 4. Add the theme to your
+            stylesheet, and every component uses it.
+          </p>
+        </DisclosurePanel>
+      </>
+    )}
+  </Disclosure>
+</Card>
+```
+
 ## Props
 
 ### Disclosure

@@ -10,6 +10,7 @@ import {
   DisclosureGroup,
   DisclosurePanel,
 } from "./disclosure";
+import DisclosureShowMore from "./examples/show-more";
 
 const children = (
   <>
@@ -43,6 +44,18 @@ test("starts open with `defaultExpanded`", async () => {
   );
 
   await expect.element(screen.getByText("Fixes the build.")).toBeVisible();
+});
+
+test("opens with a button of your own, in its show more example", async () => {
+  const screen = await render(<DisclosureShowMore />);
+  const more = screen.getByText(/^Every component works/);
+  await expect.element(more).not.toBeVisible();
+
+  await screen.getByRole("button", { name: "Show more" }).click();
+  await expect.element(more).toBeVisible();
+
+  await screen.getByRole("button", { name: "Show less" }).click();
+  await expect.element(more).not.toBeVisible();
 });
 
 test("can't be opened when disabled", async () => {
