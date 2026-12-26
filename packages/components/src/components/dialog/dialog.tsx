@@ -353,6 +353,7 @@ const modalOverlayStyles = tv({
     "fixed inset-0 z-50",
     "h-dvh w-dvw",
     "flex items-center justify-center text-center",
+    "bg-overlay",
     // transition properties
     "transition-opacity duration-200 ease-out",
     // entering

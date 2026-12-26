@@ -240,6 +240,16 @@ const OUTLINE_FOCUS: ShadeLightDark = {
   light: { muted: outlineFocus("light"), vibrant: outlineFocus("light") },
 };
 
+/** Nearly black, and see-through, to dim the page. Dark mode needs more of it, as its page is nearly black too. */
+function overlay(alpha: number): ShadeFn {
+  return (hsl) => ({ ...hsl, alpha, l: 0.04, s: 0.3 });
+}
+
+const BG_OVERLAY: ShadeLightDark = {
+  dark: { muted: overlay(0.5), vibrant: overlay(0.5) },
+  light: { muted: overlay(0.3), vibrant: overlay(0.3) },
+};
+
 // const textAccentFn: ShadeFn = (hsl) => {
 //     const contrastRatio = wcagContrast(hsl, TEXT_HI_CONTRAST.light.vibrant(hsl))
 
@@ -256,6 +266,7 @@ export const SHADES: Shades = {
   [Color.BG_ACCENT_MD_CONTRAST]: BG_ACCENT_MD_CONTRAST,
   [Color.BG_BASE]: BG_BASE,
   [Color.BG_BASE_RAISED]: BG_BASE_RAISED,
+  [Color.BG_OVERLAY]: BG_OVERLAY,
   [Color.BG_TINT_HI_CONTRAST]: {
     dark: {
       muted: (hsl) => ({
