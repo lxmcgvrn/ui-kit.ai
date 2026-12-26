@@ -53,7 +53,7 @@ export const collectionHeaderStyles = tv({
 /**
  * A row in a list, as tall as a week in a calendar, so that they line up side by side. Its icons, and anything else without a color of its own, are quieter than its text.
  */
-export const collectionItemStyles = tv({
+const collectionItemStyles = tv({
   base: [
     "text-lo-contrast svg-lh mb-px items-center rounded-sm px-2 text-sm outline-0",
     "cursor-default forced-color-adjust-none select-none",
@@ -79,8 +79,24 @@ export const collectionGridItemStyles = tv({
 });
 
 /**
+ * A row whose text fills the space beside its icons and controls.
+ */
+export const collectionFlexItemStyles = tv({
+  base: "flex gap-2",
+  extend: collectionItemStyles,
+});
+
+/**
+ * A row of a tree, which indents each level by an icon and its gap.
+ */
+export const collectionTreeItemStyles = tv({
+  base: "pl-[calc((var(--tree-item-level)-1)*(--spacing(5.5))+(--spacing(2)))]",
+  extend: collectionFlexItemStyles,
+});
+
+/**
  * A row's text, in an element of its own beside any icons.
  */
 export const collectionItemTextStyles = tv({
-  base: "text-hi-contrast truncate py-1.25",
+  base: "text-hi-contrast flex-1 truncate py-1.25",
 });

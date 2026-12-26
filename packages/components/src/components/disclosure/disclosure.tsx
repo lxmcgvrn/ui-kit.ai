@@ -8,21 +8,24 @@ import type {
   DisclosureProps as RACDisclosureProps,
 } from "react-aria-components";
 
-import { IconChevronRight } from "@tabler/icons-react";
+import { IconChevronDown, IconChevronRight } from "@tabler/icons-react";
+import { useContext } from "react";
 import {
   composeRenderProps,
   Button as RACButton,
   Disclosure as RACDisclosure,
   DisclosureGroup as RACDisclosureGroup,
   DisclosurePanel as RACDisclosurePanel,
+  DisclosureStateContext as RACDisclosureStateContext,
 } from "react-aria-components";
 import { tv } from "tailwind-variants";
 
 import { mergeClassName } from "../../lib/merge-class-name";
 import {
-  collectionItemStyles,
+  collectionFlexItemStyles,
   collectionStyles,
 } from "../../styles/collection";
+import { AnimatedIcon } from "../animated-icon/animated-icon";
 
 /* -----------------------------------------------------------------------------
  * Disclosure
@@ -104,28 +107,33 @@ export interface DisclosureButtonProps extends RACButtonProps {
 }
 
 /**
- * {@linkcode DisclosureButton} expands and collapses a {@linkcode Disclosure}, with a chevron that turns with it.
+ * {@linkcode DisclosureButton} expands and collapses a {@linkcode Disclosure}, with a chevron that shows which it is.
  */
 export function DisclosureButton({
   children,
   className,
   ...props
 }: DisclosureButtonProps) {
+  const isExpanded = useContext(RACDisclosureStateContext)?.isExpanded ?? false;
+
   return (
     <RACButton
       {...props}
       className={mergeClassName(
-        [collectionItemStyles(), "flex w-full gap-2 text-start"],
+        [collectionFlexItemStyles(), "w-full text-start"],
         className,
       )}
       slot="trigger"
     >
       {composeRenderProps(children, (children) => (
         <>
-          <IconChevronRight
-            aria-hidden
-            className="transition-transform ease-out in-aria-expanded:rotate-90"
-          />
+          <AnimatedIcon>
+            {isExpanded ? (
+              <IconChevronDown aria-hidden />
+            ) : (
+              <IconChevronRight aria-hidden />
+            )}
+          </AnimatedIcon>
           <span className="text-hi-contrast flex-1 py-1.25">{children}</span>
         </>
       ))}
