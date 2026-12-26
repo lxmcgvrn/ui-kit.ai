@@ -24,8 +24,9 @@ export const fieldVariants = tv({
           "transition-colors",
           // hover
           "hover:[&:not([data-disabled])]:border-hi-contrast",
-          // focus, in the field or in the list it opened
-          "focus:border-hi-contrast focus-within:border-hi-contrast aria-expanded:border-hi-contrast",
+          // focus, in the field or in the popover it opened
+          "focus:border-hi-contrast focus-within:border-hi-contrast",
+          "aria-expanded:border-hi-contrast has-aria-expanded:border-hi-contrast",
           "focus-visible:forced-colors:border-[ButtonBorder]",
           // disabled
           "disabled:border-lo-contrast disabled:forced-colors:border-[GrayText]",

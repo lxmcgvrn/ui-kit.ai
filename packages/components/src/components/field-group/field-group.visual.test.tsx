@@ -1,5 +1,5 @@
-import { test } from "vitest";
-import { userEvent } from "vitest/browser";
+import { expect, test } from "vitest";
+import { page, userEvent } from "vitest/browser";
 
 import { COLOR_SCHEMES, renderCard } from "../../test/screenshot";
 import FieldGroupComboBoxMenu from "./examples/combo-box-menu";
@@ -35,6 +35,20 @@ test.each(COLOR_SCHEMES)(
     await userEvent.tab();
     await card.toMatchScreenshot(
       `field-group/select-search-field/focus-input-${scheme}`,
+    );
+  },
+);
+
+test.each(COLOR_SCHEMES)(
+  "border while a select it joins is open, in %s",
+  async (scheme) => {
+    const card = await renderCard(<FieldGroupSelectSearchField />, scheme);
+    const button = page.getByRole("button").first();
+    await userEvent.click(button);
+    await expect.element(page.getByRole("listbox")).toBeVisible();
+    await userEvent.unhover(button);
+    await card.toMatchScreenshot(
+      `field-group/select-search-field/open-select-${scheme}`,
     );
   },
 );
