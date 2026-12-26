@@ -20,7 +20,7 @@ export const fieldVariants = tv({
       false: [
         [
           "border-md-contrast border",
-          "bg-base",
+          "bg-base-raised",
           "transition-colors",
           // hover
           "hover:[&:not([data-disabled])]:border-hi-contrast",

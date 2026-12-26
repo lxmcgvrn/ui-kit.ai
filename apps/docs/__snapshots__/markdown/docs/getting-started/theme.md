@@ -12,7 +12,7 @@ The intent API uses color to communicate meaning in the UI. An intent can change
 
 There are eight background colors, in three groups, and each of them changes with the intent.
 
--   **Base**: `bg-base` is for the page and its fields, and `bg-base-raised` for cards and menus.
+-   **Base**: `bg-base` is for the page, and `bg-base-raised` for cards, menus, fields and checkboxes.
 -   **Tint**: `bg-tint-lo-contrast` is for hover, selection and tags, `bg-tint-md-contrast` for press, and `bg-tint-hi-contrast` for what stands out at rest, such as alerts and chat bubbles.
 -   **Accent**: `bg-accent-lo-contrast` is for the main action, `bg-accent-md-contrast` for hover, and `bg-accent-hi-contrast` for press. Text on each of these colors is `text-on-accent`.
 

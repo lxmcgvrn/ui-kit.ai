@@ -127,7 +127,7 @@ const boxStyles = tv({
   variants: {
     isChecked: {
       false: [
-        "bg-base",
+        "bg-base-raised",
         "group-hover:border-hi-contrast group-hover:bg-tint-lo-contrast",
         "group-pressed:border-hi-contrast group-pressed:bg-tint-md-contrast",
       ],
