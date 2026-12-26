@@ -139,7 +139,7 @@ const tabStyles = tv({
     "hover:text-hi-contrast",
     // selected
     "selected:text-hi-contrast",
-    "selected:border-(--theme-default-bg-primary)",
+    "selected:border-(--theme-default-bg-accent-md-contrast)",
     // disabled
     "disabled:text-placeholder disabled:cursor-not-allowed",
     "disabled:selected:text-lo-contrast forced-color-adjust-none",

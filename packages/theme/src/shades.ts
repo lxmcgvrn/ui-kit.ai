@@ -90,7 +90,7 @@ const BG_BASE_RAISED: ShadeLightDark = {
   },
 };
 
-const BG_PRIMARY: ShadeLightDark = {
+const BG_ACCENT_MD_CONTRAST: ShadeLightDark = {
   dark: {
     muted: (hsl) => {
       const contrastRatio = wcagContrast(hsl, BG_BASE.dark.muted(hsl));
@@ -129,11 +129,11 @@ const BG_PRIMARY: ShadeLightDark = {
   },
 };
 
-const TEXT_ACCENT: ShadeLightDark = {
+const TEXT_ON_ACCENT: ShadeLightDark = {
   dark: {
     muted: (hsl) => {
       const contrastRatio = wcagContrast(
-        BG_PRIMARY.dark.muted(hsl),
+        BG_ACCENT_MD_CONTRAST.dark.muted(hsl),
         TEXT_HI_CONTRAST.dark.muted(hsl),
       );
 
@@ -145,7 +145,7 @@ const TEXT_ACCENT: ShadeLightDark = {
     },
     vibrant: (hsl) => {
       const contrastRatio = wcagContrast(
-        BG_PRIMARY.dark.vibrant(hsl),
+        BG_ACCENT_MD_CONTRAST.dark.vibrant(hsl),
         TEXT_HI_CONTRAST.dark.vibrant(hsl),
       );
 
@@ -159,7 +159,7 @@ const TEXT_ACCENT: ShadeLightDark = {
   light: {
     muted: (hsl) => {
       const contrastRatio = wcagContrast(
-        BG_PRIMARY.light.muted(hsl),
+        BG_ACCENT_MD_CONTRAST.light.muted(hsl),
         TEXT_HI_CONTRAST.dark.muted(hsl),
       );
 
@@ -171,7 +171,7 @@ const TEXT_ACCENT: ShadeLightDark = {
     },
     vibrant: (hsl) => {
       const contrastRatio = wcagContrast(
-        BG_PRIMARY.light.vibrant(hsl),
+        BG_ACCENT_MD_CONTRAST.light.vibrant(hsl),
         TEXT_HI_CONTRAST.dark.vibrant(hsl),
       );
 
@@ -184,25 +184,25 @@ const TEXT_ACCENT: ShadeLightDark = {
   },
 };
 
-const BG_PRIMARY_HOVER: ShadeLightDark = {
+const BG_ACCENT_LO_CONTRAST: ShadeLightDark = {
   dark: {
     muted: (hsl) => {
-      const primary = BG_PRIMARY.dark.muted(hsl);
-      return { ...primary, l: primary.l + 0.05 };
+      const accent = BG_ACCENT_MD_CONTRAST.dark.muted(hsl);
+      return { ...accent, l: accent.l + 0.05 };
     },
     vibrant: (hsl) => {
-      const primary = BG_PRIMARY.dark.vibrant(hsl);
-      return { ...primary, l: primary.l + 0.05 };
+      const accent = BG_ACCENT_MD_CONTRAST.dark.vibrant(hsl);
+      return { ...accent, l: accent.l + 0.05 };
     },
   },
   light: {
     muted: (hsl) => {
-      const primary = BG_PRIMARY.light.muted(hsl);
-      return { ...primary, l: primary.l + 0.05 };
+      const accent = BG_ACCENT_MD_CONTRAST.light.muted(hsl);
+      return { ...accent, l: accent.l + 0.05 };
     },
     vibrant: (hsl) => {
-      const primary = BG_PRIMARY.light.vibrant(hsl);
-      return { ...primary, l: primary.l + 0.05 };
+      const accent = BG_ACCENT_MD_CONTRAST.light.vibrant(hsl);
+      return { ...accent, l: accent.l + 0.05 };
     },
   },
 };
@@ -221,7 +221,7 @@ function outlineFocus(mode: "dark" | "light"): ShadeFn {
     const isFaint = (color: Hsl) =>
       backgrounds.some((background) => wcagContrast(color, background) < 3);
 
-    let color = BG_PRIMARY_HOVER[mode].vibrant(hsl);
+    let color = BG_ACCENT_LO_CONTRAST[mode].vibrant(hsl);
     while (isFaint(color) && color.l > 0 && color.l < 1) {
       color = { ...color, l: Math.min(1, Math.max(0, color.l + step)) };
     }
@@ -245,10 +245,10 @@ const OUTLINE_FOCUS: ShadeLightDark = {
 // }
 
 export const SHADES: Shades = {
+  [Color.BG_ACCENT_LO_CONTRAST]: BG_ACCENT_LO_CONTRAST,
+  [Color.BG_ACCENT_MD_CONTRAST]: BG_ACCENT_MD_CONTRAST,
   [Color.BG_BASE]: BG_BASE,
   [Color.BG_BASE_RAISED]: BG_BASE_RAISED,
-  [Color.BG_PRIMARY]: BG_PRIMARY,
-  [Color.BG_PRIMARY_HOVER]: BG_PRIMARY_HOVER,
   [Color.BG_TINT_HI_CONTRAST]: {
     dark: {
       muted: (hsl) => ({
@@ -392,7 +392,6 @@ export const SHADES: Shades = {
     },
   },
   [Color.OUTLINE_FOCUS]: OUTLINE_FOCUS,
-  [Color.TEXT_ACCENT]: TEXT_ACCENT,
   [Color.TEXT_HI_CONTRAST]: TEXT_HI_CONTRAST,
   [Color.TEXT_LO_CONTRAST]: {
     dark: {
@@ -420,6 +419,7 @@ export const SHADES: Shades = {
       }),
     },
   },
+  [Color.TEXT_ON_ACCENT]: TEXT_ON_ACCENT,
   [Color.TEXT_PLACEHOLDER]: {
     dark: {
       muted: (hsl) => ({

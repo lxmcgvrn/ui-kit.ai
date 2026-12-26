@@ -87,7 +87,7 @@ export function CheckboxButton(props: CheckboxButtonProps) {
           return (
             <>
               <div className={boxStyles()}>
-                <AnimatedIcon className="text-accent">
+                <AnimatedIcon className="text-on-accent">
                   {isIndeterminate || isSelected ? (
                     <Icon aria-hidden className="size-3" />
                   ) : null}
@@ -131,12 +131,12 @@ const boxStyles = tv({
     // pressed
     "group-pressed:bg-tint-hi-contrast group-pressed:duration-0 group-focus:duration-500",
     // selected
-    "group-selected:bg-primary",
-    "group-selected:group-hover:bg-primary-hover",
-    "group-selected:group-pressed:bg-primary",
+    "group-selected:bg-accent-md-contrast",
+    "group-selected:group-hover:bg-accent-lo-contrast",
+    "group-selected:group-pressed:bg-accent-md-contrast",
     // indeterminate
-    "group-indeterminate:bg-primary",
-    "group-indeterminate:group-hover:bg-primary-hover",
-    "group-indeterminate:group-pressed:bg-primary",
+    "group-indeterminate:bg-accent-md-contrast",
+    "group-indeterminate:group-hover:bg-accent-lo-contrast",
+    "group-indeterminate:group-pressed:bg-accent-md-contrast",
   ],
 });

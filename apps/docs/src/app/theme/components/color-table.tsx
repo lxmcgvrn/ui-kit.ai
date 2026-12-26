@@ -175,17 +175,25 @@ function ColorTableHeader() {
 
 function RowBg({ color }: { color: Color }) {
   switch (color) {
+    case Color.BG_ACCENT_LO_CONTRAST:
+      return (
+        <RowColor
+          className="bg-accent-lo-contrast text-on-accent"
+          color={color}
+        />
+      );
+    case Color.BG_ACCENT_MD_CONTRAST:
+      return (
+        <RowColor
+          className="bg-accent-md-contrast text-on-accent"
+          color={color}
+        />
+      );
     case Color.BG_BASE:
       return <RowColor className="bg-base text-hi-contrast" color={color} />;
     case Color.BG_BASE_RAISED:
       return (
         <RowColor className="bg-base-raised text-hi-contrast" color={color} />
-      );
-    case Color.BG_PRIMARY:
-      return <RowColor className="bg-primary text-accent" color={color} />;
-    case Color.BG_PRIMARY_HOVER:
-      return (
-        <RowColor className="bg-primary-hover text-accent" color={color} />
       );
     case Color.BG_TINT_HI_CONTRAST:
       return (
@@ -205,9 +213,9 @@ function RowBg({ color }: { color: Color }) {
     case Color.BORDER_LO_CONTRAST:
     case Color.BORDER_MD_CONTRAST:
     case Color.OUTLINE_FOCUS:
-    case Color.TEXT_ACCENT:
     case Color.TEXT_HI_CONTRAST:
     case Color.TEXT_LO_CONTRAST:
+    case Color.TEXT_ON_ACCENT:
     case Color.TEXT_PLACEHOLDER:
       return null;
     default:
@@ -258,16 +266,16 @@ function RowColor({ className, color }: { className: string; color: Color }) {
 
 function RowRenderBorder({ color }: { color: Color }) {
   switch (color) {
+    case Color.BG_ACCENT_LO_CONTRAST:
+    case Color.BG_ACCENT_MD_CONTRAST:
     case Color.BG_BASE:
     case Color.BG_BASE_RAISED:
-    case Color.BG_PRIMARY:
-    case Color.BG_PRIMARY_HOVER:
     case Color.BG_TINT_HI_CONTRAST:
     case Color.BG_TINT_LO_CONTRAST:
     case Color.OUTLINE_FOCUS:
-    case Color.TEXT_ACCENT:
     case Color.TEXT_HI_CONTRAST:
     case Color.TEXT_LO_CONTRAST:
+    case Color.TEXT_ON_ACCENT:
     case Color.TEXT_PLACEHOLDER:
       return null;
     case Color.BORDER_HI_CONTRAST:
@@ -306,18 +314,18 @@ const focusRingStyles = tv({
 
 function RowRenderOutline({ color }: { color: Color }) {
   switch (color) {
+    case Color.BG_ACCENT_LO_CONTRAST:
+    case Color.BG_ACCENT_MD_CONTRAST:
     case Color.BG_BASE:
     case Color.BG_BASE_RAISED:
-    case Color.BG_PRIMARY:
-    case Color.BG_PRIMARY_HOVER:
     case Color.BG_TINT_HI_CONTRAST:
     case Color.BG_TINT_LO_CONTRAST:
     case Color.BORDER_HI_CONTRAST:
     case Color.BORDER_LO_CONTRAST:
     case Color.BORDER_MD_CONTRAST:
-    case Color.TEXT_ACCENT:
     case Color.TEXT_HI_CONTRAST:
     case Color.TEXT_LO_CONTRAST:
+    case Color.TEXT_ON_ACCENT:
     case Color.TEXT_PLACEHOLDER:
       return null;
     case Color.OUTLINE_FOCUS:
@@ -329,10 +337,10 @@ function RowRenderOutline({ color }: { color: Color }) {
 
 function RowRenderText({ color }: { color: Color }) {
   switch (color) {
+    case Color.BG_ACCENT_LO_CONTRAST:
+    case Color.BG_ACCENT_MD_CONTRAST:
     case Color.BG_BASE:
     case Color.BG_BASE_RAISED:
-    case Color.BG_PRIMARY:
-    case Color.BG_PRIMARY_HOVER:
     case Color.BG_TINT_HI_CONTRAST:
     case Color.BG_TINT_LO_CONTRAST:
     case Color.BORDER_HI_CONTRAST:
@@ -340,13 +348,6 @@ function RowRenderText({ color }: { color: Color }) {
     case Color.BORDER_MD_CONTRAST:
     case Color.OUTLINE_FOCUS:
       return null;
-    case Color.TEXT_ACCENT:
-      return (
-        <RowColor
-          className="border-lo-contrast bg-primary text-accent border"
-          color={color}
-        />
-      );
     case Color.TEXT_HI_CONTRAST:
       return (
         <RowColor
@@ -358,6 +359,13 @@ function RowRenderText({ color }: { color: Color }) {
       return (
         <RowColor
           className="border-lo-contrast text-lo-contrast border"
+          color={color}
+        />
+      );
+    case Color.TEXT_ON_ACCENT:
+      return (
+        <RowColor
+          className="border-lo-contrast bg-accent-md-contrast text-on-accent border"
           color={color}
         />
       );

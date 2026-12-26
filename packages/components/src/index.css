@@ -55,14 +55,18 @@ transition doesn't fade it in from the text color.
 }
 
 /*
-Colors for what sits on `bg-primary`, such as the content of a focused row. It
-changes the theme's own colors, as an intent does, so everything inside stays
-readable without knowing what it's on.
+Colors for what sits on the accent color, such as the content of a focused row.
+It changes the theme's own colors, as an intent does, so everything inside
+stays readable without knowing what it's on.
 */
-@utility on-primary {
-  --theme-default-text-hi-contrast: var(--theme-default-text-accent);
-  --theme-default-text-lo-contrast: var(--theme-default-text-accent);
-  --theme-default-text-placeholder: var(--theme-default-text-accent);
-  --theme-default-bg-tint-hi-contrast: var(--theme-default-bg-primary-hover);
-  --theme-default-bg-tint-lo-contrast: var(--theme-default-bg-primary);
+@utility on-accent {
+  --theme-default-text-hi-contrast: var(--theme-default-text-on-accent);
+  --theme-default-text-lo-contrast: var(--theme-default-text-on-accent);
+  --theme-default-text-placeholder: var(--theme-default-text-on-accent);
+  --theme-default-bg-tint-hi-contrast: var(
+    --theme-default-bg-accent-lo-contrast
+  );
+  --theme-default-bg-tint-lo-contrast: var(
+    --theme-default-bg-accent-md-contrast
+  );
 }

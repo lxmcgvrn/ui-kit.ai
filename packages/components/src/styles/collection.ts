@@ -56,8 +56,8 @@ export const collectionItemStyles = tv({
     "selected:bg-tint-lo-contrast current:bg-tint-lo-contrast current:font-medium",
     // pressed, over the row's other colors: a mouse hovers over it, and may select it, as it presses
     "pressed:bg-tint-hi-contrast!",
-    // keyboard focus: the primary color, in place of a ring
-    "focus-visible:bg-primary focus-visible:on-primary",
+    // keyboard focus: the accent color, in place of a ring
+    "focus-visible:bg-accent-md-contrast focus-visible:on-accent",
     "disabled:cursor-not-allowed disabled:opacity-50",
   ],
 });

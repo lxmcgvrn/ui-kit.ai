@@ -8,14 +8,18 @@ type Tone = "muted" | "vibrant";
 /** Each color of a palette, in light and dark mode. The accent colors are vibrant in every palette. */
 export function generatePalette(hsl: Hsl, tone: Tone) {
   return {
-    [Color.BG_BASE]: getLightDark(hsl, Color.BG_BASE, tone),
-    [Color.BG_BASE_RAISED]: getLightDark(hsl, Color.BG_BASE_RAISED, tone),
-    [Color.BG_PRIMARY]: getLightDark(hsl, Color.BG_PRIMARY, "vibrant"),
-    [Color.BG_PRIMARY_HOVER]: getLightDark(
+    [Color.BG_ACCENT_LO_CONTRAST]: getLightDark(
       hsl,
-      Color.BG_PRIMARY_HOVER,
+      Color.BG_ACCENT_LO_CONTRAST,
       "vibrant",
     ),
+    [Color.BG_ACCENT_MD_CONTRAST]: getLightDark(
+      hsl,
+      Color.BG_ACCENT_MD_CONTRAST,
+      "vibrant",
+    ),
+    [Color.BG_BASE]: getLightDark(hsl, Color.BG_BASE, tone),
+    [Color.BG_BASE_RAISED]: getLightDark(hsl, Color.BG_BASE_RAISED, tone),
     [Color.BG_TINT_HI_CONTRAST]: getLightDark(
       hsl,
       Color.BG_TINT_HI_CONTRAST,
@@ -42,9 +46,9 @@ export function generatePalette(hsl: Hsl, tone: Tone) {
       tone,
     ),
     [Color.OUTLINE_FOCUS]: getLightDark(hsl, Color.OUTLINE_FOCUS, "vibrant"),
-    [Color.TEXT_ACCENT]: getLightDark(hsl, Color.TEXT_ACCENT, "vibrant"),
     [Color.TEXT_HI_CONTRAST]: getLightDark(hsl, Color.TEXT_HI_CONTRAST, tone),
     [Color.TEXT_LO_CONTRAST]: getLightDark(hsl, Color.TEXT_LO_CONTRAST, tone),
+    [Color.TEXT_ON_ACCENT]: getLightDark(hsl, Color.TEXT_ON_ACCENT, "vibrant"),
     [Color.TEXT_PLACEHOLDER]: getLightDark(hsl, Color.TEXT_PLACEHOLDER, tone),
   };
 }

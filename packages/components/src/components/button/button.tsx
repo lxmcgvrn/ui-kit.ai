@@ -210,11 +210,11 @@ const buttonStyle = tv({
     },
     variant: {
       primary: [
-        "text-accent",
+        "text-on-accent",
         "shadow-xs",
-        "border-md-contrast bg-primary",
-        "hover:bg-primary-hover",
-        "pressed:bg-primary",
+        "border-md-contrast bg-accent-md-contrast",
+        "hover:bg-accent-lo-contrast",
+        "pressed:bg-accent-md-contrast",
       ],
       secondary: [
         "shadow-xs",

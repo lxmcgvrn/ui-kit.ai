@@ -46,11 +46,11 @@ test("keeps its icon in place when only the icon's props change", async () => {
 
   await screen.rerender(
     <AnimatedIcon>
-      <IconPlayerPause className="text-accent" data-testid="pause" />
+      <IconPlayerPause className="text-on-accent" data-testid="pause" />
     </AnimatedIcon>,
   );
 
-  await expect.element(pause).toHaveClass("text-accent");
+  await expect.element(pause).toHaveClass("text-on-accent");
   await expect.element(pause).toBeInTheDocument();
 });
 

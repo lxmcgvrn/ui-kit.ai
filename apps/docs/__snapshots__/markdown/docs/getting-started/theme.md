@@ -12,16 +12,16 @@ The intent API uses color to communicate meaning in the UI. An intent can change
 
 There are six background colors, in three groups, and each of them changes with the intent.
 
+-   **Accent**: `bg-accent-md-contrast` is for the main action, `bg-accent-lo-contrast` for hover.
 -   **Base**: `bg-base` is for the page and its fields, and `bg-base-raised` for cards and menus.
--   **Primary**: `bg-primary` is for the main action, and `bg-primary-hover` for when it is hovered.
 -   **Tint**: `bg-tint-lo-contrast` is for hover or selection, `bg-tint-hi-contrast` for press or tags.
 
 | Utility class | CSS variable |
 | --- | --- |
+| `bg-accent-lo-contrast` | `--theme-default-bg-accent-lo-contrast` |
+| `bg-accent-md-contrast` | `--theme-default-bg-accent-md-contrast` |
 | `bg-base` | `--theme-default-bg-base` |
 | `bg-base-raised` | `--theme-default-bg-base-raised` |
-| `bg-primary` | `--theme-default-bg-primary` |
-| `bg-primary-hover` | `--theme-default-bg-primary-hover` |
 | `bg-tint-hi-contrast` | `--theme-default-bg-tint-hi-contrast` |
 | `bg-tint-lo-contrast` | `--theme-default-bg-tint-lo-contrast` |
 
@@ -31,14 +31,14 @@ There are four text colors, each for a different kind of text, and they change w
 
 -   **High**: `text-hi-contrast` is for primary text, such as headings, and what a user types.
 -   **Low**: `text-lo-contrast` is for secondary text, such as descriptions, labels and body text.
+-   **On accent**: `text-on-accent` is for text on an accent color, such as a primary button's label.
 -   **Placeholder**: `text-placeholder` is for a field's placeholder, and for text that's disabled.
--   **Accent**: `text-accent` is for text on `bg-primary`, such as the label of a primary button.
 
 | Utility class | CSS variable |
 | --- | --- |
-| `text-accent` | `--theme-default-text-accent` |
 | `text-hi-contrast` | `--theme-default-text-hi-contrast` |
 | `text-lo-contrast` | `--theme-default-text-lo-contrast` |
+| `text-on-accent` | `--theme-default-text-on-accent` |
 | `text-placeholder` | `--theme-default-text-placeholder` |
 
 ## Border
