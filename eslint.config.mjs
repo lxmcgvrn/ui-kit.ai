@@ -173,18 +173,6 @@ const tailwind = {
     "better-tailwindcss/no-conflicting-classes": "error",
     "better-tailwindcss/no-deprecated-classes": "error",
     "better-tailwindcss/no-duplicate-classes": "error",
-    "better-tailwindcss/no-restricted-classes": [
-      "error",
-      {
-        restrict: [
-          {
-            message: "Use one of the theme's colors as it is, without opacity.",
-            // Such as `bg-current/10`. The theme's own colors don't take an opacity, so `no-unknown-classes` reports those.
-            pattern: String.raw`-(?:current|\(--[^)]+\)|\[#[^\]]+\])\/`,
-          },
-        ],
-      },
-    ],
     "better-tailwindcss/no-unknown-classes": "error",
   },
   settings: {
@@ -208,6 +196,20 @@ const tailwind = {
 const tailwindComponents = {
   files: ["packages/components/**"],
   name: "ui-kit/tailwind-components",
+  rules: {
+    "better-tailwindcss/no-restricted-classes": [
+      "error",
+      {
+        restrict: [
+          {
+            message: "Use one of the theme's colors as it is, without opacity.",
+            // Such as `bg-base/50`, but not `text-sm/6`, which sets a line height.
+            pattern: String.raw`(?:^|:)(?!text-(?:xs|sm|base|lg|\d?xl)\/)(?:bg|border|caret|decoration|divide|fill|from|outline|ring|shadow|stroke|text|to|via)-[^:]+\/`,
+          },
+        ],
+      },
+    ],
+  },
   settings: {
     "better-tailwindcss": {
       entryPoint: "packages/components/src/test/screenshot.css",

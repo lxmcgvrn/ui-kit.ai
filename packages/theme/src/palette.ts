@@ -46,15 +46,19 @@ ${generateThemeVars({
 }
 @utility bg-* {
   background-color: --value(--theme-default-bg-*, [color]);
+  background-color: --alpha(--value(--theme-default-bg-*, [color]) / calc(--modifier(integer) * 1%));
 }
 @utility text-* {
   color: --value(--theme-default-text-*, [color]);
+  color: --alpha(--value(--theme-default-text-*, [color]) / calc(--modifier(integer) * 1%));
 }
 @utility border-* {
   border-color: --value(--theme-default-border-*, [color]);
+  border-color: --alpha(--value(--theme-default-border-*, [color]) / calc(--modifier(integer) * 1%));
 }
 @utility outline-* {
   outline-color: --value(--theme-default-outline-*, [color]);
+  outline-color: --alpha(--value(--theme-default-outline-*, [color]) / calc(--modifier(integer) * 1%));
 }
 
 ${genIntentUtils()}
