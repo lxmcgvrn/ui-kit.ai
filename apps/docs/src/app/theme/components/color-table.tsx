@@ -1,5 +1,7 @@
 "use client";
 
+import type { ReactNode } from "react";
+
 import { IconCircleOff } from "@tabler/icons-react";
 import {
   Cell,
@@ -17,97 +19,137 @@ import { Button as RACButton } from "react-aria-components";
 import { tv, twMerge } from "tailwind-variants";
 
 const INTENTS = [null, "info", "success", "warning", "error"] as const;
-type Intent = (typeof INTENTS)[number];
+
+interface ColorTableProps {
+  /**
+   * What each swatch shows, in its color.
+   */
+  children: ReactNode;
+  /**
+   * The colors, from low to high contrast.
+   */
+  colors: Color[];
+  label: string;
+}
 
 export function ColorTableBg() {
   return (
-    <Table aria-label="Background colors" className="my-8" isCompact>
-      <ColorTableHeader />
-      <TableBody>
-        {Object.values(Color).map((color) => (
-          <RowBg color={color as Color} key={color} />
-        ))}
-      </TableBody>
-    </Table>
-  );
-}
-export function ColorTableBorder() {
-  return (
-    <Table aria-label="Border colors" className="my-8" isCompact>
-      <ColorTableHeader />
-      <TableBody>
-        {[
-          Color.BORDER_LO_CONTRAST,
-          Color.BORDER_MD_CONTRAST,
-          Color.BORDER_HI_CONTRAST,
-        ].map((color) => (
-          <RowRenderBorder color={color} key={color} />
-        ))}
-      </TableBody>
-    </Table>
-  );
-}
-export function ColorTableOutline() {
-  return (
-    <Table aria-label="Outline colors" className="my-8" isCompact>
-      <ColorTableHeader />
-      <TableBody>
-        {Object.values(Color).map((color) => (
-          <RowRenderOutline color={color as Color} key={color} />
-        ))}
-      </TableBody>
-    </Table>
-  );
-}
-export function ColorTableText() {
-  return (
-    <Table aria-label="Text colors" className="my-8" isCompact>
-      <ColorTableHeader />
-      <TableBody>
-        {Object.values(Color).map((color) => (
-          <RowRenderText color={color as Color} key={color} />
-        ))}
-      </TableBody>
-    </Table>
+    <ColorTable
+      colors={[
+        Color.BG_BASE,
+        Color.BG_BASE_RAISED,
+        Color.BG_TINT_LO_CONTRAST,
+        Color.BG_TINT_MD_CONTRAST,
+        Color.BG_TINT_HI_CONTRAST,
+        Color.BG_ACCENT_LO_CONTRAST,
+        Color.BG_ACCENT_MD_CONTRAST,
+        Color.BG_ACCENT_HI_CONTRAST,
+      ]}
+      label="Background colors"
+    >
+      Aa
+    </ColorTable>
   );
 }
 
-function CellBorder({
-  className,
-  colorName,
-  intent,
-}: {
-  className?: string;
-  colorName: string;
-  intent: Intent;
-}) {
+export function ColorTableBorder() {
   return (
-    <Cell
-      className={twMerge(intent, "w-15 border-0 py-1 pr-0 pl-2")}
-      data-no-markdown
+    <ColorTable
+      colors={[
+        Color.BORDER_LO_CONTRAST,
+        Color.BORDER_MD_CONTRAST,
+        Color.BORDER_HI_CONTRAST,
+      ]}
+      label="Border colors"
     >
-      <TooltipTrigger>
-        <RACButton
-          className={swatchStyles({
-            className: ["border-lo-contrast border", className],
-          })}
-        >
-          <IconCircleOff className="stroke-current *:stroke-1" />
-        </RACButton>
-        <Tooltip>
-          <p>
-            <strong className="font-medium text-(--theme-default-bg-base)">
-              Utility class
-            </strong>
-            : {colorName} <br />
-            <strong className="font-medium text-(--theme-default-bg-base)">
-              Intent
-            </strong>
-            : <span className="capitalize">{intent ?? "default"}</span> <br />
-          </p>
-        </Tooltip>
-      </TooltipTrigger>
-    </Cell>
+      <IconCircleOff className="stroke-current *:stroke-1" />
+    </ColorTable>
+  );
+}
+
+export function ColorTableOutline() {
+  return (
+    <ColorTable colors={[Color.OUTLINE_FOCUS]} label="Outline colors">
+      <IconCircleOff className="stroke-current *:stroke-1" />
+    </ColorTable>
+  );
+}
+
+export function ColorTableText() {
+  return (
+    <ColorTable
+      colors={[
+        Color.TEXT_PLACEHOLDER,
+        Color.TEXT_LO_CONTRAST,
+        Color.TEXT_HI_CONTRAST,
+        Color.TEXT_ON_ACCENT,
+      ]}
+      label="Text colors"
+    >
+      Aa
+    </ColorTable>
+  );
+}
+
+function ColorTable({ children, colors, label }: ColorTableProps) {
+  return (
+    <Table aria-label={label} className="my-8" isCompact>
+      <TableHeader className="**:border-b-0">
+        <Column className="text-xs" isRowHeader>
+          Utility class
+        </Column>
+        <Column className="pl-0 text-xs">CSS variable</Column>
+        {INTENTS.map((intent) => (
+          <Column
+            alignment="center"
+            className="pr-0 pl-2 text-xs capitalize"
+            data-no-markdown
+            key={intent}
+          >
+            {intent ?? "default"}
+          </Column>
+        ))}
+      </TableHeader>
+      <TableBody>
+        {colors.map((color) => (
+          <Row key={color}>
+            <Cell className="border-0 text-xs font-medium">
+              <CodeInline>{color}</CodeInline>
+            </Cell>
+            <Cell className="border-0 pl-0 text-xs font-medium">
+              <CodeInline>{`--theme-default-${color}`}</CodeInline>
+            </Cell>
+            {INTENTS.map((intent) => (
+              <Cell
+                className={twMerge(intent, "w-15 border-0 py-1 pr-0 pl-2")}
+                data-no-markdown
+                key={intent}
+              >
+                <TooltipTrigger>
+                  <RACButton className={swatchStyles({ color })}>
+                    {children}
+                  </RACButton>
+                  <Tooltip>
+                    <p>
+                      <strong className="font-medium text-(--theme-default-bg-base)">
+                        Utility class
+                      </strong>
+                      : {color} <br />
+                      <strong className="font-medium text-(--theme-default-bg-base)">
+                        Intent
+                      </strong>
+                      :{" "}
+                      <span className="capitalize">{intent ?? "default"}</span>{" "}
+                      <br />
+                    </p>
+                  </Tooltip>
+                </TooltipTrigger>
+              </Cell>
+            ))}
+          </Row>
+        ))}
+      </TableBody>
+    </Table>
   );
 }
 
@@ -117,258 +159,31 @@ const swatchStyles = tv({
     "size-10 sm:size-13",
     "focus-ring rounded-sm",
   ],
+  variants: {
+    color: {
+      [Color.BG_ACCENT_HI_CONTRAST]: "bg-accent-hi-contrast text-on-accent",
+      [Color.BG_ACCENT_LO_CONTRAST]: "bg-accent-lo-contrast text-on-accent",
+      [Color.BG_ACCENT_MD_CONTRAST]: "bg-accent-md-contrast text-on-accent",
+      [Color.BG_BASE]: "bg-base text-hi-contrast",
+      [Color.BG_BASE_RAISED]: "bg-base-raised text-hi-contrast",
+      [Color.BG_TINT_HI_CONTRAST]: "bg-tint-hi-contrast text-hi-contrast",
+      [Color.BG_TINT_LO_CONTRAST]: "bg-tint-lo-contrast text-hi-contrast",
+      [Color.BG_TINT_MD_CONTRAST]: "bg-tint-md-contrast text-hi-contrast",
+      [Color.BORDER_HI_CONTRAST]:
+        "border-hi-contrast border text-(--theme-default-border-hi-contrast)",
+      [Color.BORDER_LO_CONTRAST]:
+        "border-lo-contrast border text-(--theme-default-border-lo-contrast)",
+      [Color.BORDER_MD_CONTRAST]:
+        "border-md-contrast border text-(--theme-default-border-md-contrast)",
+      [Color.OUTLINE_FOCUS]: [
+        "border-lo-contrast border text-(--theme-default-outline-focus)",
+        "outline-focus outline-2 -outline-offset-2",
+      ],
+      [Color.TEXT_HI_CONTRAST]: "border-lo-contrast text-hi-contrast border",
+      [Color.TEXT_LO_CONTRAST]: "border-lo-contrast text-lo-contrast border",
+      [Color.TEXT_ON_ACCENT]:
+        "border-lo-contrast bg-accent-lo-contrast text-on-accent border",
+      [Color.TEXT_PLACEHOLDER]: "border-lo-contrast text-placeholder border",
+    } satisfies Record<Color, string | string[]>,
+  },
 });
-
-function CellColor({
-  className,
-  colorName,
-  intent,
-}: {
-  className?: string;
-  colorName: string;
-  intent?: Intent;
-}) {
-  return (
-    <Cell
-      className={twMerge(intent, "w-15 border-0 py-1 pr-0 pl-2")}
-      data-no-markdown
-    >
-      <TooltipTrigger>
-        <RACButton className={swatchStyles({ className })}>Aa</RACButton>
-        <Tooltip>
-          <p>
-            <strong className="font-medium text-(--theme-default-bg-base)">
-              Utility class
-            </strong>
-            : {colorName} <br />
-            <strong className="font-medium text-(--theme-default-bg-base)">
-              Intent
-            </strong>
-            : <span className="capitalize">{intent ?? "default"}</span> <br />
-          </p>
-        </Tooltip>
-      </TooltipTrigger>
-    </Cell>
-  );
-}
-
-function ColorTableHeader() {
-  return (
-    <TableHeader className="**:border-b-0">
-      <Column className="text-xs" isRowHeader>
-        Utility class
-      </Column>
-      <Column className="pl-0 text-xs">CSS variable</Column>
-      {INTENTS.map((intent) => (
-        <Column
-          alignment="center"
-          className="pr-0 pl-2 text-xs capitalize"
-          data-no-markdown
-          key={intent}
-        >
-          {intent ?? "default"}
-        </Column>
-      ))}
-    </TableHeader>
-  );
-}
-
-function RowBg({ color }: { color: Color }) {
-  switch (color) {
-    case Color.BG_BASE:
-      return <RowColor className="bg-base text-hi-contrast" color={color} />;
-    case Color.BG_BASE_RAISED:
-      return (
-        <RowColor className="bg-base-raised text-hi-contrast" color={color} />
-      );
-    case Color.BG_PRIMARY:
-      return <RowColor className="bg-primary text-accent" color={color} />;
-    case Color.BG_PRIMARY_HOVER:
-      return (
-        <RowColor className="bg-primary-hover text-accent" color={color} />
-      );
-    case Color.BG_TINT_HI_CONTRAST:
-      return (
-        <RowColor
-          className="bg-tint-hi-contrast text-hi-contrast"
-          color={color}
-        />
-      );
-    case Color.BG_TINT_LO_CONTRAST:
-      return (
-        <RowColor
-          className="bg-tint-lo-contrast text-hi-contrast"
-          color={color}
-        />
-      );
-    case Color.BORDER_HI_CONTRAST:
-    case Color.BORDER_LO_CONTRAST:
-    case Color.BORDER_MD_CONTRAST:
-    case Color.OUTLINE_FOCUS:
-    case Color.TEXT_ACCENT:
-    case Color.TEXT_HI_CONTRAST:
-    case Color.TEXT_LO_CONTRAST:
-    case Color.TEXT_PLACEHOLDER:
-      return null;
-    default:
-      color satisfies never;
-  }
-}
-function RowBorder({ className, color }: { className: string; color: Color }) {
-  return (
-    <Row>
-      <Cell className="border-0 text-xs font-medium">
-        <CodeInline>{color}</CodeInline>
-      </Cell>
-      <Cell className="border-0 pl-0 text-xs font-medium">
-        <CodeInline>{`--theme-default-${color}`}</CodeInline>
-      </Cell>
-      {INTENTS.map((intent) => (
-        <CellBorder
-          className={className}
-          colorName={color}
-          intent={intent}
-          key={intent}
-        />
-      ))}
-    </Row>
-  );
-}
-
-function RowColor({ className, color }: { className: string; color: Color }) {
-  return (
-    <Row>
-      <Cell className="border-0 text-xs font-medium">
-        <CodeInline>{color}</CodeInline>
-      </Cell>
-      <Cell className="border-0 pl-0 text-xs font-medium">
-        <CodeInline>{`--theme-default-${color}`}</CodeInline>
-      </Cell>
-      {INTENTS.map((intent) => (
-        <CellColor
-          className={className}
-          colorName={color}
-          intent={intent}
-          key={intent}
-        />
-      ))}
-    </Row>
-  );
-}
-
-function RowRenderBorder({ color }: { color: Color }) {
-  switch (color) {
-    case Color.BG_BASE:
-    case Color.BG_BASE_RAISED:
-    case Color.BG_PRIMARY:
-    case Color.BG_PRIMARY_HOVER:
-    case Color.BG_TINT_HI_CONTRAST:
-    case Color.BG_TINT_LO_CONTRAST:
-    case Color.OUTLINE_FOCUS:
-    case Color.TEXT_ACCENT:
-    case Color.TEXT_HI_CONTRAST:
-    case Color.TEXT_LO_CONTRAST:
-    case Color.TEXT_PLACEHOLDER:
-      return null;
-    case Color.BORDER_HI_CONTRAST:
-      return (
-        <RowBorder
-          className="border-hi-contrast text-(--theme-default-border-hi-contrast)"
-          color={color}
-        />
-      );
-    case Color.BORDER_LO_CONTRAST:
-      return (
-        <RowBorder
-          className="border-lo-contrast text-(--theme-default-border-lo-contrast)"
-          color={color}
-        />
-      );
-    case Color.BORDER_MD_CONTRAST:
-      return (
-        <RowBorder
-          className="border-md-contrast text-(--theme-default-border-md-contrast)"
-          color={color}
-        />
-      );
-
-    default:
-      color satisfies never;
-  }
-}
-
-const focusRingStyles = tv({
-  base: [
-    "text-(--theme-default-outline-focus)",
-    "outline-focus outline-2 -outline-offset-2",
-  ],
-});
-
-function RowRenderOutline({ color }: { color: Color }) {
-  switch (color) {
-    case Color.BG_BASE:
-    case Color.BG_BASE_RAISED:
-    case Color.BG_PRIMARY:
-    case Color.BG_PRIMARY_HOVER:
-    case Color.BG_TINT_HI_CONTRAST:
-    case Color.BG_TINT_LO_CONTRAST:
-    case Color.BORDER_HI_CONTRAST:
-    case Color.BORDER_LO_CONTRAST:
-    case Color.BORDER_MD_CONTRAST:
-    case Color.TEXT_ACCENT:
-    case Color.TEXT_HI_CONTRAST:
-    case Color.TEXT_LO_CONTRAST:
-    case Color.TEXT_PLACEHOLDER:
-      return null;
-    case Color.OUTLINE_FOCUS:
-      return <RowBorder className={focusRingStyles()} color={color} />;
-    default:
-      color satisfies never;
-  }
-}
-
-function RowRenderText({ color }: { color: Color }) {
-  switch (color) {
-    case Color.BG_BASE:
-    case Color.BG_BASE_RAISED:
-    case Color.BG_PRIMARY:
-    case Color.BG_PRIMARY_HOVER:
-    case Color.BG_TINT_HI_CONTRAST:
-    case Color.BG_TINT_LO_CONTRAST:
-    case Color.BORDER_HI_CONTRAST:
-    case Color.BORDER_LO_CONTRAST:
-    case Color.BORDER_MD_CONTRAST:
-    case Color.OUTLINE_FOCUS:
-      return null;
-    case Color.TEXT_ACCENT:
-      return (
-        <RowColor
-          className="border-lo-contrast bg-primary text-accent border"
-          color={color}
-        />
-      );
-    case Color.TEXT_HI_CONTRAST:
-      return (
-        <RowColor
-          className="border-lo-contrast text-hi-contrast border"
-          color={color}
-        />
-      );
-    case Color.TEXT_LO_CONTRAST:
-      return (
-        <RowColor
-          className="border-lo-contrast text-lo-contrast border"
-          color={color}
-        />
-      );
-    case Color.TEXT_PLACEHOLDER:
-      return (
-        <RowColor
-          className="border-lo-contrast text-placeholder border"
-          color={color}
-        />
-      );
-    default:
-      color satisfies never;
-  }
-}

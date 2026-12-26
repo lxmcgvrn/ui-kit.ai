@@ -26,9 +26,11 @@ Link.displayName = "Link";
 
 const linkStyles = tv({
   base: [
-    "text-hi-contrast",
-    "decoration-(--theme-default-text-lo-contrast) hover:underline",
-    "disabled:text-placeholder disabled:cursor-not-allowed",
+    "text-hi-contrast decoration-(--theme-default-text-lo-contrast)",
     "focus-ring rounded-sm",
+    "transition-colors ease-out",
+    "hover:underline",
+    "pressed:underline pressed:decoration-current",
+    "disabled:text-placeholder disabled:cursor-not-allowed",
   ],
 });

@@ -2,7 +2,7 @@
 
 exports[`/ 1`] = `{"document":28242,"font":173580,"stylesheet":14158,"script":292443,"image":275576}`;
 
-exports[`/404 1`] = `{"document":6279,"stylesheet":12683,"script":234685,"font":48250}`;
+exports[`/404 1`] = `{"document":6533,"stylesheet":14384,"script":237689,"font":48250}`;
 
 exports[`/docs/components/alert 1`] = `{"document":19429,"font":173580,"stylesheet":13294,"script":287737}`;
 
@@ -14,11 +14,11 @@ exports[`/docs/components/breadcrumbs 1`] = `{"document":29986,"font":173580,"st
 
 exports[`/docs/components/button 1`] = `{"document":46458,"font":173580,"stylesheet":13294,"script":287901}`;
 
-exports[`/docs/components/card 1`] = `{"document":22692,"font":173580,"stylesheet":13329,"script":289618}`;
+exports[`/docs/components/card 1`] = `{"document":25811,"font":173580,"stylesheet":14384,"script":290969}`;
 
 exports[`/docs/components/chat 1`] = `{"document":16419,"font":173580,"stylesheet":13294,"script":287737}`;
 
-exports[`/docs/components/checkbox-field 1`] = `{"document":53138,"font":173580,"stylesheet":13294,"script":351013}`;
+exports[`/docs/components/checkbox-field 1`] = `{"document":56169,"font":173580,"stylesheet":14384,"script":352504}`;
 
 exports[`/docs/components/checkbox-group 1`] = `{"document":54953,"font":173580,"stylesheet":13294,"script":351292}`;
 
@@ -82,7 +82,7 @@ exports[`/docs/components/navigation-tree 1`] = `{"document":50250,"font":173580
 
 exports[`/docs/components/popover 1`] = `{"document":34319,"font":173580,"stylesheet":13294,"script":288291}`;
 
-exports[`/docs/components/range-calendar 1`] = `{"document":38926,"font":173580,"stylesheet":13866,"script":312895}`;
+exports[`/docs/components/range-calendar 1`] = `{"document":41967,"font":173580,"stylesheet":14540,"script":313896}`;
 
 exports[`/docs/components/search-field 1`] = `{"document":44479,"font":173580,"stylesheet":13294,"script":287992}`;
 

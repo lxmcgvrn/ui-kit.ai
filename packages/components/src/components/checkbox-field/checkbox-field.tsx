@@ -16,6 +16,8 @@ import { tv } from "tailwind-variants";
 
 import type { CheckboxGroup } from "../checkbox-group/checkbox-group";
 
+import { AnimatedIcon } from "../animated-icon/animated-icon";
+
 /* -----------------------------------------------------------------------------
  * CheckboxField
  * ---------------------------------------------------------------------------*/
@@ -77,18 +79,24 @@ export function CheckboxButton(props: CheckboxButtonProps) {
         buttonStyles({ className }),
       )}
     >
-      {composeRenderProps(props.children, (children, { isIndeterminate }) => (
-        <>
-          <div className={boxStyles()}>
-            {isIndeterminate ? (
-              <IconMinus aria-hidden className={iconStyles()} />
-            ) : (
-              <IconCheck aria-hidden className={iconStyles()} />
-            )}
-          </div>
-          {children}
-        </>
-      ))}
+      {composeRenderProps(
+        props.children,
+        (children, { isIndeterminate, isSelected }) => {
+          const isChecked = isIndeterminate || isSelected;
+          const Icon = isIndeterminate ? IconMinus : IconCheck;
+
+          return (
+            <>
+              <div className={boxStyles({ isChecked })}>
+                <AnimatedIcon className="text-on-accent">
+                  {isChecked ? <Icon aria-hidden className="size-3" /> : null}
+                </AnimatedIcon>
+              </div>
+              {children}
+            </>
+          );
+        },
+      )}
     </RACCheckboxButton>
   );
 }
@@ -102,7 +110,7 @@ const buttonStyles = tv({
     "focus-ring rounded-sm transition",
     "group",
     "text-hi-contrast text-sm font-medium",
-    "hover:cursor-pointer",
+    "cursor-pointer",
     "disabled:cursor-not-allowed disabled:opacity-50",
     "invalid:error",
   ],
@@ -110,33 +118,24 @@ const buttonStyles = tv({
 
 const boxStyles = tv({
   base: [
-    "bg-base",
     "border-md-contrast border",
     "size-4",
-    "transition-colors",
+    "transition-colors ease-out",
     "flex shrink-0 items-center justify-center",
     "rounded-sm",
-    // hover
-    "group-hover:bg-tint-lo-contrast",
-    "group-hover:border-hi-contrast",
-    // selected
-    "group-selected:bg-primary",
-    "group-selected:group-hover:bg-primary",
-    // indeterminate
-    "group-indeterminate:bg-primary",
-    "group-indeterminate:group-hover:bg-primary",
   ],
-});
-
-const iconStyles = tv({
-  base: [
-    "size-3",
-    "transition-colors",
-    "stroke-transparent",
-    // hover
-    "group-hover:stroke-(--theme-default-text-lo-contrast)",
-    "group-hover/row:stroke-(--theme-default-text-lo-contrast)",
-    "group-selected:stroke-(--theme-default-text-accent)",
-    "group-indeterminate:stroke-(--theme-default-text-accent)",
-  ],
+  variants: {
+    isChecked: {
+      false: [
+        "bg-base-raised",
+        "group-hover:border-hi-contrast group-hover:bg-tint-lo-contrast",
+        "group-pressed:border-hi-contrast group-pressed:bg-tint-md-contrast",
+      ],
+      true: [
+        "bg-accent-lo-contrast",
+        "group-hover:bg-accent-md-contrast",
+        "group-pressed:bg-accent-hi-contrast",
+      ],
+    },
+  },
 });

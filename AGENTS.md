@@ -25,6 +25,35 @@ Workflows that run on `main` set `cache-mode: none`, and only the checks that sa
 caches for pull requests get `write-only`. Nothing on `main` reads a cache, because
 a poisoned one could end up in a release.
 
+## Hover and press
+
+Hovering moves a color one step away from the page, and pressing moves it one
+more, so every control answers in the same way:
+
+|                                            | Rest                    | Hover                   | Pressed                 |
+| ------------------------------------------ | ----------------------- | ----------------------- | ----------------------- |
+| Quiet, such as a secondary button or a row | none                    | `bg-tint-lo-contrast`   | `bg-tint-md-contrast`   |
+| Tinted, such as a tag                      | `bg-tint-lo-contrast`   | `bg-tint-md-contrast`   | `bg-tint-hi-contrast`   |
+| Solid, such as a primary button            | `bg-accent-lo-contrast` | `bg-accent-md-contrast` | `bg-accent-hi-contrast` |
+
+Write one string per state, next to the component's other styles, in this order:
+
+```ts
+"border-md-contrast text-lo-contrast bg-transparent",
+"hover:border-hi-contrast hover:bg-tint-lo-contrast",
+"focus-visible:border-hi-contrast",
+"pressed:border-hi-contrast pressed:bg-tint-md-contrast",
+"disabled:cursor-not-allowed disabled:opacity-50",
+```
+
+- **Repeat in `pressed:` what `hover:` changes.** A touchscreen never hovers, so
+  a press has to stand out from rest on its own.
+- **Put `selected:` last, then `selected:pressed:`.** `selected:` wins over
+  `pressed:`, so without the second, pressing what's selected shows nothing. If
+  being selected changes every state, as in a checkbox, use a variant instead.
+- **Use the theme's colors**, not opacity or a mix. Animate them with
+  `transition-colors ease-out`, and leave the duration to the theme.
+
 ## Documenting components
 
 Documentation starts in the source. Most people meet a component in their

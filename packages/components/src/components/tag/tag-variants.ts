@@ -6,6 +6,7 @@ export const tagVariants = tv({
     // 'shadow-xs',
     "inline-flex shrink-0 items-center justify-center gap-1.5",
     "focus-ring rounded-full border",
+    "transition-colors ease-out",
     "svg-lh",
     // padding
     "px-3 py-px",
@@ -21,18 +22,25 @@ export const tagVariants = tv({
       false: "border-solid",
       true: "border-dashed",
     },
-    // `data-hovered` comes from React Aria, so `Tag` itself, which isn't interactive, doesn't react.
+    variant: {
+      default: "bg-tint-lo-contrast border-md-contrast text-lo-contrast",
+      solid: "bg-accent-lo-contrast border-md-contrast text-on-accent",
+    },
+  },
+});
+
+/**
+ * A tag that can be pressed, such as a `TagButton` or `TagLink`.
+ */
+export const pressableTagVariants = tv({
+  extend: tagVariants,
+  variants: {
     variant: {
       default: [
-        "bg-tint-hi-contrast/80 border-md-contrast text-lo-contrast",
-        "data-hovered:bg-tint-hi-contrast",
-        "pressed:bg-tint-hi-contrast",
+        "hover:border-hi-contrast hover:bg-tint-md-contrast",
+        "pressed:border-hi-contrast pressed:bg-tint-hi-contrast",
       ],
-      solid: [
-        "bg-primary border-md-contrast text-accent",
-        "data-hovered:bg-primary-hover",
-        "pressed:bg-primary",
-      ],
+      solid: ["hover:bg-accent-md-contrast", "pressed:bg-accent-hi-contrast"],
     },
   },
 });

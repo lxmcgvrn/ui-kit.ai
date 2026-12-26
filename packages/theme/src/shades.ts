@@ -1,6 +1,6 @@
 import type { Hsl } from "culori";
 
-import { wcagContrast } from "culori";
+import { clampChroma, converter, wcagContrast } from "culori";
 
 import { Color } from "./types";
 
@@ -90,7 +90,7 @@ const BG_BASE_RAISED: ShadeLightDark = {
   },
 };
 
-const BG_PRIMARY: ShadeLightDark = {
+const BG_ACCENT_LO_CONTRAST: ShadeLightDark = {
   dark: {
     muted: (hsl) => {
       const contrastRatio = wcagContrast(hsl, BG_BASE.dark.muted(hsl));
@@ -129,11 +129,11 @@ const BG_PRIMARY: ShadeLightDark = {
   },
 };
 
-const TEXT_ACCENT: ShadeLightDark = {
+const TEXT_ON_ACCENT: ShadeLightDark = {
   dark: {
     muted: (hsl) => {
       const contrastRatio = wcagContrast(
-        BG_PRIMARY.dark.muted(hsl),
+        BG_ACCENT_LO_CONTRAST.dark.muted(hsl),
         TEXT_HI_CONTRAST.dark.muted(hsl),
       );
 
@@ -145,7 +145,7 @@ const TEXT_ACCENT: ShadeLightDark = {
     },
     vibrant: (hsl) => {
       const contrastRatio = wcagContrast(
-        BG_PRIMARY.dark.vibrant(hsl),
+        BG_ACCENT_LO_CONTRAST.dark.vibrant(hsl),
         TEXT_HI_CONTRAST.dark.vibrant(hsl),
       );
 
@@ -159,7 +159,7 @@ const TEXT_ACCENT: ShadeLightDark = {
   light: {
     muted: (hsl) => {
       const contrastRatio = wcagContrast(
-        BG_PRIMARY.light.muted(hsl),
+        BG_ACCENT_LO_CONTRAST.light.muted(hsl),
         TEXT_HI_CONTRAST.dark.muted(hsl),
       );
 
@@ -171,7 +171,7 @@ const TEXT_ACCENT: ShadeLightDark = {
     },
     vibrant: (hsl) => {
       const contrastRatio = wcagContrast(
-        BG_PRIMARY.light.vibrant(hsl),
+        BG_ACCENT_LO_CONTRAST.light.vibrant(hsl),
         TEXT_HI_CONTRAST.dark.vibrant(hsl),
       );
 
@@ -184,28 +184,34 @@ const TEXT_ACCENT: ShadeLightDark = {
   },
 };
 
-const BG_PRIMARY_HOVER: ShadeLightDark = {
-  dark: {
-    muted: (hsl) => {
-      const primary = BG_PRIMARY.dark.muted(hsl);
-      return { ...primary, l: primary.l + 0.05 };
+const toHsl = converter("hsl");
+const toOklch = converter("oklch");
+
+/**
+ * Moves the accent color away from the page: lighter in dark mode, and darker in light mode. OKLCH
+ * makes a step look the same size in every color.
+ */
+function stepAccent(step: number): ShadeLightDark {
+  const shade =
+    (mode: "dark" | "light", tone: "muted" | "vibrant"): ShadeFn =>
+    (hsl) => {
+      const accent = toOklch(BG_ACCENT_LO_CONTRAST[mode][tone](hsl));
+      const l = accent.l + (mode === "dark" ? step : -step);
+
+      return toHsl(clampChroma({ ...accent, l }, "oklch"));
+    };
+
+  return {
+    dark: { muted: shade("dark", "muted"), vibrant: shade("dark", "vibrant") },
+    light: {
+      muted: shade("light", "muted"),
+      vibrant: shade("light", "vibrant"),
     },
-    vibrant: (hsl) => {
-      const primary = BG_PRIMARY.dark.vibrant(hsl);
-      return { ...primary, l: primary.l + 0.05 };
-    },
-  },
-  light: {
-    muted: (hsl) => {
-      const primary = BG_PRIMARY.light.muted(hsl);
-      return { ...primary, l: primary.l + 0.05 };
-    },
-    vibrant: (hsl) => {
-      const primary = BG_PRIMARY.light.vibrant(hsl);
-      return { ...primary, l: primary.l + 0.05 };
-    },
-  },
-};
+  };
+}
+
+const BG_ACCENT_MD_CONTRAST = stepAccent(0.025);
+const BG_ACCENT_HI_CONTRAST = stepAccent(0.05);
 
 /**
  * A button's hover color, darkened in light mode and lightened in dark mode until it has a
@@ -221,7 +227,7 @@ function outlineFocus(mode: "dark" | "light"): ShadeFn {
     const isFaint = (color: Hsl) =>
       backgrounds.some((background) => wcagContrast(color, background) < 3);
 
-    let color = BG_PRIMARY_HOVER[mode].vibrant(hsl);
+    let color = BG_ACCENT_MD_CONTRAST[mode].vibrant(hsl);
     while (isFaint(color) && color.l > 0 && color.l < 1) {
       color = { ...color, l: Math.min(1, Math.max(0, color.l + step)) };
     }
@@ -245,10 +251,11 @@ const OUTLINE_FOCUS: ShadeLightDark = {
 // }
 
 export const SHADES: Shades = {
+  [Color.BG_ACCENT_HI_CONTRAST]: BG_ACCENT_HI_CONTRAST,
+  [Color.BG_ACCENT_LO_CONTRAST]: BG_ACCENT_LO_CONTRAST,
+  [Color.BG_ACCENT_MD_CONTRAST]: BG_ACCENT_MD_CONTRAST,
   [Color.BG_BASE]: BG_BASE,
   [Color.BG_BASE_RAISED]: BG_BASE_RAISED,
-  [Color.BG_PRIMARY]: BG_PRIMARY,
-  [Color.BG_PRIMARY_HOVER]: BG_PRIMARY_HOVER,
   [Color.BG_TINT_HI_CONTRAST]: {
     dark: {
       muted: (hsl) => ({
@@ -297,6 +304,32 @@ export const SHADES: Shades = {
       vibrant: (hsl) => ({
         ...hsl,
         l: 0.96,
+        s: 1,
+      }),
+    },
+  },
+  [Color.BG_TINT_MD_CONTRAST]: {
+    dark: {
+      muted: (hsl) => ({
+        ...hsl,
+        l: 0.16,
+        s: 0.07,
+      }),
+      vibrant: (hsl) => ({
+        ...hsl,
+        l: 0.222,
+        s: 0.5,
+      }),
+    },
+    light: {
+      muted: (hsl) => ({
+        ...hsl,
+        l: 0.92,
+        s: 0.1,
+      }),
+      vibrant: (hsl) => ({
+        ...hsl,
+        l: 0.948,
         s: 1,
       }),
     },
@@ -392,7 +425,6 @@ export const SHADES: Shades = {
     },
   },
   [Color.OUTLINE_FOCUS]: OUTLINE_FOCUS,
-  [Color.TEXT_ACCENT]: TEXT_ACCENT,
   [Color.TEXT_HI_CONTRAST]: TEXT_HI_CONTRAST,
   [Color.TEXT_LO_CONTRAST]: {
     dark: {
@@ -420,6 +452,7 @@ export const SHADES: Shades = {
       }),
     },
   },
+  [Color.TEXT_ON_ACCENT]: TEXT_ON_ACCENT,
   [Color.TEXT_PLACEHOLDER]: {
     dark: {
       muted: (hsl) => ({

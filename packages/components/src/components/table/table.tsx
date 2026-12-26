@@ -375,16 +375,13 @@ const rowStyles = tv({
     "group/row",
     "w-full",
     "focus-ring-inset relative",
-    "text-hi-contrast disabled:text-placeholder",
-    "transition-colors",
-    // hover styles
-    "hover:bg-tint-lo-contrast hover:select-none",
-    "hover:cursor-pointer hover:disabled:cursor-not-allowed",
-    // pressed styles
-    "pressed:bg-tint-lo-contrast",
-    // selected styles
-    "selected:select-none",
-    "selected:bg-tint-lo-contrast",
+    "text-hi-contrast",
+    "transition-colors ease-out",
+    "hover:bg-tint-lo-contrast hover:cursor-pointer hover:select-none",
+    "pressed:bg-tint-md-contrast",
+    "disabled:text-placeholder disabled:cursor-not-allowed",
+    "selected:bg-tint-lo-contrast selected:select-none",
+    "selected:pressed:bg-tint-md-contrast",
   ],
 });
 

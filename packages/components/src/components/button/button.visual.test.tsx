@@ -19,14 +19,19 @@ test.each(COLOR_SCHEMES)(
   },
 );
 
-test.each(COLOR_SCHEMES)(
-  "background of a pressed secondary button, in %s",
-  async (scheme) => {
-    const card = await renderCard(<ButtonDefault />, scheme);
-    await userEvent.tab();
-    await userEvent.tab();
-    await userEvent.keyboard("[Space>]");
-    onTestFinished(() => userEvent.keyboard("[/Space]"));
-    await card.toMatchScreenshot(`button/default/pressed-secondary-${scheme}`);
-  },
-);
+test.each(COLOR_SCHEMES)("pressed primary button, in %s", async (scheme) => {
+  const card = await renderCard(<ButtonDefault />, scheme);
+  await userEvent.tab();
+  await userEvent.keyboard("[Space>]");
+  onTestFinished(() => userEvent.keyboard("[/Space]"));
+  await card.toMatchScreenshot(`button/default/pressed-primary-${scheme}`);
+});
+
+test.each(COLOR_SCHEMES)("pressed secondary button, in %s", async (scheme) => {
+  const card = await renderCard(<ButtonDefault />, scheme);
+  await userEvent.tab();
+  await userEvent.tab();
+  await userEvent.keyboard("[Space>]");
+  onTestFinished(() => userEvent.keyboard("[/Space]"));
+  await card.toMatchScreenshot(`button/default/pressed-secondary-${scheme}`);
+});

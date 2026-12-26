@@ -9,7 +9,7 @@ import type { Tag, TagCommonProps } from "./tag";
 
 import { mergeClassName } from "../../lib/merge-class-name";
 import { renderSlot, Slot } from "../../types/slotted-node";
-import { tagVariants } from "./tag-variants";
+import { pressableTagVariants } from "./tag-variants";
 
 export interface TagButtonProps extends RACButtonProps, TagCommonProps {
   /**
@@ -37,7 +37,7 @@ export function TagButton({
       {...props}
       className={mergeClassName(
         [
-          tagVariants({
+          pressableTagVariants({
             isDashed,
             variant,
           }),

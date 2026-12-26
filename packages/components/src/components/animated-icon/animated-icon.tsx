@@ -76,7 +76,7 @@ AnimatedIcon.displayName = "AnimatedIcon";
 const iconStyles = tv({
   base: [
     "col-start-1 row-start-1 grid place-items-center",
-    "transition-[opacity,scale,filter] duration-300 ease-out",
+    "transition-[opacity,scale,filter] duration-200 ease-out",
     // The new icon, but not the first one to show
     "not-only:starting:opacity-0",
     "motion-safe:not-only:starting:scale-50 motion-safe:not-only:starting:blur-[2px]",

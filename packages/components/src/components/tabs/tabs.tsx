@@ -124,24 +124,24 @@ Tab.displayName = "Tab";
 
 const tabStyles = tv({
   base: [
-    "px-5 py-2.5",
-    // outlines the text, so that the tab's own corners, and its line, stay straight
-    "relative outline-0 before:absolute before:inset-x-3 before:inset-y-1.5 before:rounded-sm",
-    "before:outline-focus focus-visible:before:outline-2",
+    "px-4.5 py-2.5",
+    // outlines and tints the text, so that the tab's own corners, and its line, stay straight
+    "relative isolate outline-0",
+    "before:absolute before:inset-1.5 before:-z-10 before:rounded-sm",
+    "before:transition-colors before:ease-out",
+    "before:outline-focus",
     "text-lo-contrast text-sm whitespace-nowrap",
     "font-medium",
     "flex items-center",
     "cursor-pointer",
-    // pressed
-    "pressed:text-lo-contrast",
-    // hover
-    "hover:text-hi-contrast",
-    // selected
-    "selected:text-hi-contrast",
-    "selected:border-(--theme-default-bg-primary)",
-    // disabled
+    "transition-colors ease-out",
+    "forced-color-adjust-none",
+    "hover:text-hi-contrast hover:before:bg-tint-lo-contrast",
+    "focus-visible:before:outline-2",
+    "pressed:text-hi-contrast pressed:before:bg-tint-md-contrast",
     "disabled:text-placeholder disabled:cursor-not-allowed",
-    "disabled:selected:text-lo-contrast forced-color-adjust-none",
+    "selected:border-(--theme-default-bg-accent-lo-contrast) selected:text-hi-contrast",
+    "selected:disabled:text-lo-contrast",
     // horizontal
     "group-orientation-horizontal/tabs:border-b",
     "group-orientation-horizontal/tabs:border-lo-contrast",

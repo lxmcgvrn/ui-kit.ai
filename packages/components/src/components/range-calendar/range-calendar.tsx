@@ -202,7 +202,7 @@ RangeCalendarCell.displayName = "RangeCalendarCell";
 const cellStyles = tv({
   base: [
     "group/day cursor-pointer outline-0",
-    "selected:bg-primary/20",
+    "selected:bg-accent-lo-contrast/20",
     "selection-start:rounded-s-full selection-end:rounded-e-full",
     "in-[td:first-child,td:has([data-outside-month])+td]:rounded-s-full",
     "in-[td:last-child,td:has(+td_[data-outside-month])]:rounded-e-full",
@@ -217,11 +217,15 @@ const dayStyles = tv({
     "relative flex size-9 items-center justify-center rounded-full",
     "text-hi-contrast text-sm tabular-nums",
     "group-data-today/day:font-semibold",
-    "group-hover/day:bg-primary/20",
-    "group-selection-start/day:bg-primary group-selection-start/day:text-accent",
-    "group-selection-end/day:bg-primary group-selection-end/day:text-accent",
+    "outline-focus",
+    "group-hover/day:bg-accent-lo-contrast/20",
+    "group-focus-visible/day:outline-2 group-focus-visible/day:outline-offset-2",
+    "group-pressed/day:bg-tint-md-contrast",
     "group-unavailable/day:line-through",
     "group-disabled/day:text-placeholder",
-    "outline-focus group-focus-visible/day:outline-2 group-focus-visible/day:outline-offset-2",
+    "group-selection-start/day:bg-accent-lo-contrast group-selection-start/day:text-on-accent",
+    "group-selection-start/day:group-pressed/day:bg-accent-hi-contrast",
+    "group-selection-end/day:bg-accent-lo-contrast group-selection-end/day:text-on-accent",
+    "group-selection-end/day:group-pressed/day:bg-accent-hi-contrast",
   ],
 });
