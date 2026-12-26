@@ -6,6 +6,8 @@ import { userEvent } from "vitest/browser";
 import type { DropZoneProps } from "./drop-zone";
 
 import { DropZone, DropZoneLabel } from "./drop-zone";
+import DropZoneDefault from "./examples/default";
+import DropZoneMultipleFiles from "./examples/multiple-files";
 
 const source = (
   <p
@@ -114,4 +116,44 @@ test("gives refs to each of its parts", async () => {
 
   expect(zone.current).toBe(screen.getByTestId("zone").element());
   expect(label.current).toBe(screen.getByText("Drop text here").element());
+});
+
+test("shows its file, in its default example", async () => {
+  const screen = await render(<DropZoneDefault />);
+
+  await userEvent.upload(
+    screen.container.querySelector("input[type=file]") ??
+      expect.fail("It has no file input"),
+    new File(["Hello"], "notes.txt"),
+  );
+
+  await expect.element(screen.getByText("notes.txt")).toBeVisible();
+  await expect
+    .element(screen.getByRole("button", { name: "Replace" }))
+    .toBeVisible();
+});
+
+test("lists its files, and removes them, in its multiple files example", async () => {
+  const screen = await render(<DropZoneMultipleFiles />);
+  const input =
+    screen.container.querySelector("input[type=file]") ??
+    expect.fail("It has no file input");
+
+  await userEvent.upload(input, [
+    new File(["Hello"], "notes.txt"),
+    new File(["Hello"], "photo.png"),
+  ]);
+  await userEvent.upload(input, new File(["Bye"], "notes.txt"));
+
+  await expect.element(screen.getByRole("row")).toHaveLength(2);
+
+  await screen
+    .getByRole("row", { name: "photo.png" })
+    .getByRole("button", { name: /Remove/ })
+    .click();
+
+  await expect.element(screen.getByRole("row")).toHaveLength(1);
+  await expect
+    .element(screen.getByRole("row", { name: "notes.txt" }))
+    .toBeVisible();
 });

@@ -1,18 +1,30 @@
 "use client";
 
-import { IconUpload } from "@tabler/icons-react";
-import { DropZone, DropZoneLabel } from "@ui-kit.ai/components";
+import { IconCircleCheck, IconPhoto } from "@tabler/icons-react";
+import { AnimatedIcon, DropZone, DropZoneLabel } from "@ui-kit.ai/components";
+import { useState } from "react";
 
 export default function DropZoneGetDropOperation() {
+  const [name, setName] = useState<string>();
+
   return (
     <div className="w-full max-w-sm" data-example-layout>
       <DropZone
         getDropOperation={(types) =>
           types.has("image/png") ? "copy" : "cancel"
         }
+        onDrop={({ items }) =>
+          setName(items.find((item) => item.kind === "file")?.name)
+        }
       >
-        <IconUpload />
-        <DropZoneLabel>Drop a PNG here</DropZoneLabel>
+        <AnimatedIcon>
+          {name == null ? (
+            <IconPhoto />
+          ) : (
+            <IconCircleCheck className="success text-lo-contrast" />
+          )}
+        </AnimatedIcon>
+        <DropZoneLabel>{name ?? "Drop a PNG here"}</DropZoneLabel>
       </DropZone>
     </div>
   );

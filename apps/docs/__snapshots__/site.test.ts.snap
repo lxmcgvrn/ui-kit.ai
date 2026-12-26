@@ -60,7 +60,7 @@ exports[`/docs/components/dialog 1`] = `{"document":54790,"font":173580,"stylesh
 
 exports[`/docs/components/disclosure 1`] = `{"document":44347,"font":173580,"stylesheet":15823,"script":292493}`;
 
-exports[`/docs/components/drop-zone 1`] = `{"document":28755,"font":173580,"stylesheet":15937,"script":310966}`;
+exports[`/docs/components/drop-zone 1`] = `{"document":37124,"font":173580,"stylesheet":15937,"script":316257}`;
 
 exports[`/docs/components/empty-state 1`] = `{"document":17946,"font":173580,"stylesheet":14699,"script":289874}`;
 

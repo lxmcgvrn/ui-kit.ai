@@ -6,40 +6,90 @@
 -   [React Aria](https://react-aria.adobe.com/DropZone)
 
 ```tsx
-import { IconUpload } from "@tabler/icons-react";
-import { Button, DropZone, DropZoneLabel, FileTrigger } from "@ui-kit.ai/components";
+import { IconCircleCheck, IconUpload } from "@tabler/icons-react";
+import { AnimatedIcon, Button, DropZone, DropZoneLabel, type DropZoneProps, FileTrigger } from "@ui-kit.ai/components";
+import { useState } from "react";
 
-<DropZone>
-  <IconUpload />
-  <DropZoneLabel>Drop a file here, or browse for one</DropZoneLabel>
-  <FileTrigger>
-    <Button variant="secondary">Browse</Button>
-  </FileTrigger>
-</DropZone>
+export default function DropZoneDefault() {
+  const [file, setFile] = useState<File>();
+
+  const onDrop: DropZoneProps["onDrop"] = ({ items }) => {
+    const item = items.find((item) => item.kind === "file");
+    void item?.getFile().then(setFile);
+  };
+
+  return (
+    <DropZone onDrop={onDrop}>
+      <AnimatedIcon>
+        {file ? (
+          <IconCircleCheck className="success text-lo-contrast" />
+        ) : (
+          <IconUpload />
+        )}
+      </AnimatedIcon>
+      <DropZoneLabel>
+        {file?.name ?? "Drop a file here, or browse for one"}
+      </DropZoneLabel>
+      <FileTrigger onSelect={(files) => setFile(files?.[0] ?? file)}>
+        <Button variant="secondary">{file ? "Replace" : "Browse"}</Button>
+      </FileTrigger>
+    </DropZone>
+  );
+}
 ```
 
 ## Examples
 
-### Dropped files
+### Multiple files
 
 ```tsx
-import { DropZone, DropZoneLabel } from "@ui-kit.ai/components";
-import { useState } from "react";
+import { IconUpload } from "@tabler/icons-react";
+import { Button, DropZone, DropZoneLabel, type DropZoneProps, FileTrigger, TagGroup, TagList, TagListItem } from "@ui-kit.ai/components";
+import { type Key, useState } from "react";
 
-export default function DropZoneOnDrop() {
-  const [names, setNames] = useState<string[]>([]);
+export default function DropZoneMultipleFiles() {
+  const [files, setFiles] = useState<File[]>([]);
+
+  const addFiles = (added: File[]) => {
+    const names = new Set(added.map(({ name }) => name));
+
+    setFiles((files) => [
+      ...files.filter(({ name }) => !names.has(name)),
+      ...added,
+    ]);
+  };
+
+  const onDrop: DropZoneProps["onDrop"] = ({ items }) => {
+    const dropped = items.filter((item) => item.kind === "file");
+    void Promise.all(dropped.map((item) => item.getFile())).then(addFiles);
+  };
+
+  const onRemove = (names: Set<Key>) => {
+    setFiles((files) => files.filter(({ name }) => !names.has(name)));
+  };
 
   return (
-    <DropZone
-      onDrop={({ items }) =>
-        setNames(
-          items.filter((item) => item.kind === "file").map(({ name }) => name),
-        )
-      }
-    >
-      <DropZoneLabel>Drop files here</DropZoneLabel>
-      <p>{names.join(", ") || "No files yet"}</p>
-    </DropZone>
+    <>
+      <DropZone onDrop={onDrop}>
+        <IconUpload />
+        <DropZoneLabel>Drop files here, or browse for them</DropZoneLabel>
+        <FileTrigger
+          allowsMultiple
+          onSelect={(files) => addFiles([...(files ?? [])])}
+        >
+          <Button variant="secondary">Browse</Button>
+        </FileTrigger>
+      </DropZone>
+      <TagGroup aria-label="Files" onRemove={onRemove}>
+        <TagList items={files} renderEmptyState={() => "No files yet"}>
+          {({ name }) => (
+            <TagListItem className="max-w-full" id={name} textValue={name}>
+              <span className="truncate">{name}</span>
+            </TagListItem>
+          )}
+        </TagList>
+      </TagGroup>
+    </>
   );
 }
 ```
@@ -47,15 +97,31 @@ export default function DropZoneOnDrop() {
 ### Accepted files
 
 ```tsx
-import { IconUpload } from "@tabler/icons-react";
-import { DropZone, DropZoneLabel } from "@ui-kit.ai/components";
+import { IconCircleCheck, IconPhoto } from "@tabler/icons-react";
+import { AnimatedIcon, DropZone, DropZoneLabel } from "@ui-kit.ai/components";
+import { useState } from "react";
 
-<DropZone
-  getDropOperation={(types) => (types.has("image/png") ? "copy" : "cancel")}
->
-  <IconUpload />
-  <DropZoneLabel>Drop a PNG here</DropZoneLabel>
-</DropZone>
+export default function DropZoneGetDropOperation() {
+  const [name, setName] = useState<string>();
+
+  return (
+    <DropZone
+      getDropOperation={(types) => (types.has("image/png") ? "copy" : "cancel")}
+      onDrop={({ items }) =>
+        setName(items.find((item) => item.kind === "file")?.name)
+      }
+    >
+      <AnimatedIcon>
+        {name == null ? (
+          <IconPhoto />
+        ) : (
+          <IconCircleCheck className="success text-lo-contrast" />
+        )}
+      </AnimatedIcon>
+      <DropZoneLabel>{name ?? "Drop a PNG here"}</DropZoneLabel>
+    </DropZone>
+  );
+}
 ```
 
 ### Disabled
