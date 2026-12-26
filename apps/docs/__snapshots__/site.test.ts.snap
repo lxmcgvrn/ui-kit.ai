@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`/ 1`] = `{"document":28748,"font":173580,"stylesheet":14699,"script":293643,"image":275461}`;
+exports[`/ 1`] = `{"document":32025,"font":173580,"stylesheet":15807,"script":294713,"image":275116}`;
 
 exports[`/404 1`] = `{"document":6529,"stylesheet":14699,"script":238757,"font":48250}`;
 
@@ -26,9 +26,9 @@ exports[`/docs/components/code-block 1`] = `{"document":23672,"font":173580,"sty
 
 exports[`/docs/components/code-inline 1`] = `{"document":17640,"font":173580,"stylesheet":14699,"script":289874}`;
 
-exports[`/docs/components/color-field 1`] = `{"document":32466,"font":173580,"stylesheet":14699,"script":322126}`;
+exports[`/docs/components/color-field 1`] = `{"document":33412,"font":173580,"stylesheet":15805,"script":325355}`;
 
-exports[`/docs/components/color-slider 1`] = `{"document":24355,"font":173580,"stylesheet":14699,"script":315610}`;
+exports[`/docs/components/color-slider 1`] = `{"document":25359,"font":173580,"stylesheet":15805,"script":318880}`;
 
 exports[`/docs/components/color-swatch 1`] = `{"document":21324,"font":173580,"stylesheet":14699,"script":304543}`;
 
@@ -96,6 +96,8 @@ exports[`/docs/components/search-field 1`] = `{"document":45734,"font":173580,"s
 
 exports[`/docs/components/select 1`] = `{"document":76956,"font":173580,"stylesheet":14699,"script":357388}`;
 
+exports[`/docs/components/separator 1`] = `{"document":20952,"font":173580,"stylesheet":15805,"script":291093}`;
+
 exports[`/docs/components/skeleton 1`] = `{"document":16136,"font":173580,"stylesheet":14699,"script":289874}`;
 
 exports[`/docs/components/slider 1`] = `{"document":34506,"font":173580,"stylesheet":15598,"script":304816}`;
@@ -115,6 +117,8 @@ exports[`/docs/components/text-field 1`] = `{"document":85064,"font":173580,"sty
 exports[`/docs/components/toggle-button 1`] = `{"document":29185,"font":173580,"stylesheet":15802,"script":292136}`;
 
 exports[`/docs/components/toggle-button-group 1`] = `{"document":26489,"font":173580,"stylesheet":15802,"script":292264}`;
+
+exports[`/docs/components/toolbar 1`] = `{"document":27656,"font":173580,"stylesheet":15807,"script":293750}`;
 
 exports[`/docs/components/tooltip 1`] = `{"document":47250,"font":173580,"stylesheet":14967,"script":291605}`;
 

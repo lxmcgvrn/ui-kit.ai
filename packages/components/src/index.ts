@@ -240,6 +240,10 @@ export {
   type SelectButtonProps,
   type SelectProps,
 } from "./components/select/select";
+export {
+  Separator,
+  type SeparatorProps,
+} from "./components/separator/separator";
 export { Skeleton, type SkeletonProps } from "./components/skeleton/skeleton";
 export {
   Slider,
@@ -305,6 +309,7 @@ export {
   ToggleButton,
   type ToggleButtonProps,
 } from "./components/toggle-button/toggle-button";
+export { Toolbar, type ToolbarProps } from "./components/toolbar/toolbar";
 export {
   Tooltip,
   TooltipInfoButton,
