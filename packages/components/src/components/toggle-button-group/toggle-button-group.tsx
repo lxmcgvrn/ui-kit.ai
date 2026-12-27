@@ -39,20 +39,14 @@ ToggleButtonGroup.displayName = "ToggleButtonGroup";
 
 const toggleButtonGroupStyles = tv({
   base: [
-    "isolate flex w-fit",
+    "group/toggle-button-group isolate flex w-fit",
     "border-md-contrast rounded-sm border shadow-xs",
     "disabled:border-lo-contrast",
-    // The group draws the frame, so a button's border is only the line before it.
-    "*:rounded-none *:border-0 *:border-inherit! *:bg-clip-padding *:shadow-none",
-    // The focused button comes forward, so that its ring shows over the next one.
-    "*:focus-visible:z-10",
   ],
   variants: {
     orientation: {
-      horizontal:
-        "*:not-first:border-s *:first:rounded-s-sm *:last:rounded-e-sm",
-      vertical:
-        "flex-col *:not-first:border-t *:first:rounded-t-sm *:last:rounded-b-sm",
+      horizontal: "",
+      vertical: "flex-col",
     },
   },
 });

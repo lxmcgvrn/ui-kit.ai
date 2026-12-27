@@ -28,13 +28,15 @@ const PLACEMENTS = [
 
 export default function PopoverPlacement() {
   return (
-    <div
-      className="grid grid-cols-3 gap-2 *:nth-5:col-start-3"
-      data-example-layout
-    >
+    <div className="grid grid-cols-3 gap-2" data-example-layout>
       {PLACEMENTS.map(({ icon, placement }) => (
         <DialogTrigger key={placement}>
-          <Button aria-label={placement} isIcon variant="secondary">
+          <Button
+            aria-label={placement}
+            className={placement === "right" ? "col-start-3" : undefined}
+            isIcon
+            variant="secondary"
+          >
             {icon}
           </Button>
           <Popover placement={placement}>

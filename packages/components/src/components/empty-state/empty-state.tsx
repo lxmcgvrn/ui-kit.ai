@@ -60,7 +60,7 @@ export function EmptyState({
     >
       {renderSlot(icon, {
         "aria-hidden": true,
-        className: "text-lo-contrast mb-4 block size-8 [&>*]:stroke-[1.5]",
+        className: "text-lo-contrast mb-4 block size-8 stroke-[1.5]",
         role: "img",
       })}
 
