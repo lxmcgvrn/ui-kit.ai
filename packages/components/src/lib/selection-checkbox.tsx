@@ -18,7 +18,8 @@ export function SelectionCheckbox({
 
   return (
     <CheckboxField slot="selection">
-      <CheckboxButton />
+      {/* `leading-none` keeps the page still when the arrow keys reach the checkbox: https://github.com/adobe/react-spectrum/issues/10196 */}
+      <CheckboxButton className="leading-none" />
     </CheckboxField>
   );
 }
