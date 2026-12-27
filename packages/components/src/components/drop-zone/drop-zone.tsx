@@ -44,14 +44,15 @@ DropZone.displayName = "DropZone";
 
 const dropZoneStyles = tv({
   base: [
-    "flex w-full flex-col items-center justify-center gap-3 p-6",
-    "text-lo-contrast text-center text-balance",
-    "border-md-contrast rounded-sm border border-dashed",
-    "transition-colors ease-out",
-    "focus-ring",
-    "disabled:cursor-not-allowed disabled:opacity-50",
+    "flex w-full flex-col items-center justify-center gap-3",
+    "p-6",
+    "rounded-sm border border-dashed",
+    "text-lo-contrast border-md-contrast",
+    "text-center text-balance",
+    "focus-ring transition-colors ease-out",
     "drop-target:border-hi-contrast drop-target:bg-tint-lo-contrast",
     "drop-target:forced-colors:border-[Highlight]",
+    "disabled:cursor-not-allowed disabled:opacity-50",
   ],
 });
 

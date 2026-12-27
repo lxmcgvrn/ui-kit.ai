@@ -57,8 +57,7 @@ Slider.displayName = "Slider";
 
 const sliderStyles = tv({
   base: [
-    "orientation-vertical:flex orientation-vertical:w-fit",
-    "orientation-vertical:flex-col orientation-vertical:items-center",
+    "orientation-vertical:flex orientation-vertical:w-fit orientation-vertical:flex-col orientation-vertical:items-center",
   ],
   extend: trackLayoutStyles,
 });
@@ -124,9 +123,9 @@ SliderTrack.displayName = "SliderTrack";
 const sliderTrackStyles = tv({
   base: [
     "group/slider-track col-span-full flex items-center justify-center",
-    "disabled:opacity-50",
     "orientation-horizontal:mx-2 orientation-horizontal:h-4",
     "orientation-vertical:my-2 orientation-vertical:h-40 orientation-vertical:w-4",
+    "disabled:opacity-50",
   ],
 });
 
@@ -134,9 +133,7 @@ const grooveStyles = tv({
   base: [
     "absolute",
     "group-orientation-horizontal/slider-track:-inset-x-2",
-    "group-orientation-vertical/slider-track:-inset-y-2",
-    "group-orientation-vertical/slider-track:h-auto",
-    "group-orientation-vertical/slider-track:w-1.5",
+    "group-orientation-vertical/slider-track:-inset-y-2 group-orientation-vertical/slider-track:h-auto group-orientation-vertical/slider-track:w-1.5",
   ],
   extend: trackStyles,
 });
@@ -167,13 +164,13 @@ SliderThumb.displayName = "SliderThumb";
 
 const thumbStyles = tv({
   base: [
-    "size-4 rounded-full border-2 shadow-sm",
-    "border-(--theme-default-bg-accent-lo-contrast)",
-    "bg-(--theme-default-text-on-accent)",
+    "size-4",
+    "rounded-full border-2 shadow-sm",
+    "border-(--theme-default-bg-accent-lo-contrast) bg-(--theme-default-text-on-accent)",
     "focus-ring transition-colors ease-out",
-    "hover:border-(--theme-default-bg-accent-md-contrast)",
-    "dragging:border-(--theme-default-bg-accent-hi-contrast)",
     "group-orientation-horizontal/slider-track:top-1/2",
     "group-orientation-vertical/slider-track:left-1/2",
+    "hover:border-(--theme-default-bg-accent-md-contrast)",
+    "dragging:border-(--theme-default-bg-accent-hi-contrast)",
   ],
 });

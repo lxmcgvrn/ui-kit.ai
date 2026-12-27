@@ -117,7 +117,9 @@ const circleStyles = tv({
 
 const dotStyles = tv({
   base: [
-    "size-1.5 rounded-full bg-(--theme-default-text-on-accent)",
+    "size-1.5",
+    "rounded-full",
+    "bg-(--theme-default-text-on-accent)",
     "forced-colors:bg-[Highlight]",
   ],
 });

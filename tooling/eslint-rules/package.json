@@ -10,7 +10,9 @@
   "license": "MIT",
   "author": "Alex McGovern",
   "type": "module",
-  "exports": "./src/module-order.mjs",
+  "exports": {
+    "./*": "./src/*.mjs"
+  },
   "scripts": {
     "check:eslint": "eslint .",
     "check:tsc": "tsc",

@@ -55,8 +55,12 @@ export const collectionHeaderStyles = tv({
  */
 export const collectionItemStyles = tv({
   base: [
-    "text-lo-contrast svg-lh mb-px items-center rounded-sm px-2 text-sm outline-0",
-    "cursor-default forced-color-adjust-none select-none",
+    "items-center",
+    "mb-px px-2",
+    "rounded-sm",
+    "text-lo-contrast forced-color-adjust-none",
+    "svg-lh text-sm",
+    "cursor-default outline-0 select-none",
     // hover, unless a keyboard is moving focus through the list
     "group-not-has-data-focus-visible/collection:hover:bg-tint-lo-contrast",
     // the accent color, in place of a ring

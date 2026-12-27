@@ -75,13 +75,14 @@ ColorSwatchPickerItem.displayName = "ColorSwatchPickerItem";
 
 const itemStyles = tv({
   base: [
-    "cursor-pointer rounded-lg border-2 border-transparent p-0.5",
-    "transition-colors ease-out",
+    "p-0.5",
+    "rounded-lg border-2",
+    "text-hi-contrast border-transparent",
+    "focus-ring cursor-pointer transition-colors ease-out",
     "hover:border-md-contrast",
-    "focus-ring",
-    "disabled:cursor-not-allowed disabled:opacity-50",
     "pressed:border-hi-contrast",
-    "text-hi-contrast selected:border-current",
+    "disabled:cursor-not-allowed disabled:opacity-50",
+    "selected:border-current",
     "selected:forced-colors:border-[Highlight]",
   ],
 });

@@ -2,19 +2,16 @@ import { tv } from "tailwind-variants";
 
 export const buttonStyles = tv({
   base: [
-    "focus-ring rounded-sm",
-    "in-data-field-group:focus-visible:outline-0",
-    "border in-data-field-group-segment:border-0",
     "inline-flex shrink-0 items-center justify-center gap-1.5",
-    "text-center text-sm font-medium",
-    "cursor-pointer",
-    "transition-colors ease-out",
     "px-4 py-1.25",
+    "rounded-sm border",
+    "svg-lh text-center text-sm font-medium",
+    "focus-ring cursor-pointer transition-colors ease-out",
+    "in-data-field-group-segment:border-0",
     "has-data-[slot=slot-left]:pl-3",
     "has-data-[slot=slot-right]:pr-3",
-    "svg-lh",
-    "disabled:cursor-not-allowed",
-    "disabled:opacity-50",
+    "in-data-field-group:focus-visible:outline-0",
+    "disabled:cursor-not-allowed disabled:opacity-50",
   ],
   defaultVariants: {
     variant: "primary",
@@ -26,9 +23,8 @@ export const buttonStyles = tv({
     },
     variant: {
       primary: [
-        "on-accent text-on-accent",
         "shadow-xs",
-        "border-md-contrast bg-accent-lo-contrast",
+        "on-accent text-on-accent border-md-contrast bg-accent-lo-contrast",
         "hover:bg-accent-md-contrast",
         "pressed:bg-accent-hi-contrast",
       ],

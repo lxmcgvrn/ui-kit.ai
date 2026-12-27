@@ -33,8 +33,11 @@ export function Label(props: LabelProps) {
     <RACLabel
       {...props}
       className={twMerge(
-        "mb-1 block w-fit cursor-default",
-        "text-lo-contrast text-sm font-medium",
+        "block w-fit",
+        "mb-1",
+        "text-lo-contrast",
+        "text-sm font-medium",
+        "cursor-default",
         "group-invalid:error",
         "group-disabled:cursor-not-allowed group-disabled:opacity-50",
         props.className,
