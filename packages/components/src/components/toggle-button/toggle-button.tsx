@@ -3,7 +3,11 @@
 import type { ForwardedRef } from "react";
 import type { ToggleButtonProps as RACToggleButtonProps } from "react-aria-components";
 
-import { ToggleButton as RACToggleButton } from "react-aria-components";
+import { useContext } from "react";
+import {
+  ToggleButton as RACToggleButton,
+  ToggleGroupStateContext as RACToggleGroupStateContext,
+} from "react-aria-components";
 import { tv } from "tailwind-variants";
 
 import type { ButtonProps } from "../button/button";
@@ -33,11 +37,17 @@ export function ToggleButton({
   variant = "secondary",
   ...props
 }: ToggleButtonProps) {
+  const isInGroup = useContext(RACToggleGroupStateContext) !== null;
+
   return (
     <RACToggleButton
       {...props}
       className={mergeClassName(
-        toggleButtonStyles({ isIcon, variant }),
+        toggleButtonStyles({
+          className: isInGroup ? groupedStyles() : undefined,
+          isIcon,
+          variant,
+        }),
         props.className,
       )}
     />
@@ -52,4 +62,22 @@ const toggleButtonStyles = tv({
     "selected:forced-colors:bg-[Highlight] selected:forced-colors:text-[HighlightText]",
   ],
   extend: buttonStyles,
+});
+
+/**
+ * A button in a `ToggleButtonGroup`, which draws the frame around them all.
+ */
+const groupedStyles = tv({
+  base: [
+    // its border is only the line before it
+    "rounded-none border-0 border-inherit! bg-clip-padding shadow-none",
+    "group-orientation-horizontal/toggle-button-group:not-first:border-s",
+    "group-orientation-horizontal/toggle-button-group:first:rounded-s-sm",
+    "group-orientation-horizontal/toggle-button-group:last:rounded-e-sm",
+    "group-orientation-vertical/toggle-button-group:not-first:border-t",
+    "group-orientation-vertical/toggle-button-group:first:rounded-t-sm",
+    "group-orientation-vertical/toggle-button-group:last:rounded-b-sm",
+    // it comes forward when focused, so that its ring shows over the next one
+    "focus-visible:z-10",
+  ],
 });

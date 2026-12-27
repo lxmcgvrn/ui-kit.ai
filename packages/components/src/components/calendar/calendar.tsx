@@ -150,6 +150,10 @@ export interface CalendarGridProps extends Omit<
   "children"
 > {
   /**
+   * Whether to hide the month's name, such as below menus that show it. Screen readers still read it out.
+   */
+  isCaptionHidden?: boolean;
+  /**
    * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
    */
   ref?: ForwardedRef<HTMLTableElement>;
@@ -159,7 +163,11 @@ export interface CalendarGridProps extends Omit<
  * {@linkcode CalendarGrid} is one month of a {@linkcode Calendar} or {@linkcode RangeCalendar}, with its name and a row
  * for each week.
  */
-export function CalendarGrid({ ref, ...props }: CalendarGridProps) {
+export function CalendarGrid({
+  isCaptionHidden = false,
+  ref,
+  ...props
+}: CalendarGridProps) {
   return (
     <RACCalendarGrid
       {...props}
@@ -169,7 +177,7 @@ export function CalendarGrid({ ref, ...props }: CalendarGridProps) {
       )}
       ref={ref}
     >
-      <caption className="pt-1.25 pb-2">
+      <caption className={isCaptionHidden ? "sr-only" : "pt-1.25 pb-2"}>
         <RACCalendarHeading
           className="text-hi-contrast text-sm font-medium"
           offset={props.offset}

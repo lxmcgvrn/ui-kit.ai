@@ -49,7 +49,7 @@ export function SwitchField(props: SwitchFieldProps) {
 SwitchField.displayName = "SwitchField";
 
 const fieldStyles = tv({
-  base: "[:where(&>[slot])]:ms-10",
+  base: "[--choice-indent:--spacing(10)]",
   extend: choiceFieldStyles,
 });
 

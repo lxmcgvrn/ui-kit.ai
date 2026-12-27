@@ -209,8 +209,8 @@ const tailwindComponents = {
           {
             message:
               "Give the element classes of its own, instead of styling it from around it.",
-            // Such as `**:[input]:block` or `[&_svg]:size-4`, which reach anything inside, however deep.
-            pattern: String.raw`(?:^|:)(?:\*\*:|\[[^\]]*&[\s_])`,
+            // Such as `*:border-0`, `**:[input]:block`, `[&>*]:p-2` or `[&_svg]:size-4`.
+            pattern: String.raw`(?:^|:)(?:\*{1,2}:|\[[^\]]*&\)?[\s_>+~])`,
           },
         ],
       },
