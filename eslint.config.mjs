@@ -206,6 +206,12 @@ const tailwindComponents = {
             // Such as `bg-base/50`, but not `text-sm/6`, which sets a line height.
             pattern: String.raw`(?:^|:)(?!text-(?:xs|sm|base|lg|\d?xl)\/)(?:bg|border|caret|decoration|divide|fill|from|outline|ring|shadow|stroke|text|to|via)-[^:]+\/`,
           },
+          {
+            message:
+              "Give the element classes of its own, instead of styling it from around it.",
+            // Such as `**:[input]:block` or `[&_svg]:size-4`, which reach anything inside, however deep.
+            pattern: String.raw`(?:^|:)(?:\*\*:|\[[^\]]*&[\s_])`,
+          },
         ],
       },
     ],
