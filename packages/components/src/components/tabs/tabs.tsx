@@ -80,8 +80,7 @@ TabList.displayName = "TabList";
 
 const tabListStyles = tv({
   base: [
-    "group/tabs",
-    "relative flex max-w-full",
+    "group/tabs relative flex max-w-full",
     // carries the tabs' line to the end of the list
     "after:border-lo-contrast after:grow",
   ],
@@ -124,30 +123,24 @@ Tab.displayName = "Tab";
 
 const tabStyles = tv({
   base: [
+    "relative isolate flex items-center",
     "px-5 py-2.75",
+    "text-lo-contrast forced-color-adjust-none",
+    "text-sm font-medium whitespace-nowrap",
+    "cursor-pointer outline-0 transition-colors ease-out",
     // outlines and tints the text, so that the tab's own corners, and its line, stay straight
-    "relative isolate outline-0",
     "before:absolute before:inset-1.5 before:-z-10 before:rounded-sm",
-    "before:transition-colors before:ease-out",
-    "before:outline-focus",
-    "text-lo-contrast text-sm whitespace-nowrap",
-    "font-medium",
-    "flex items-center",
-    "cursor-pointer",
-    "transition-colors ease-out",
-    "forced-color-adjust-none",
-    "hover:text-hi-contrast hover:before:bg-tint-lo-contrast",
+    "before:outline-focus before:transition-colors before:ease-out",
+    "group-orientation-horizontal/tabs:border-b group-orientation-horizontal/tabs:border-lo-contrast",
+    "group-orientation-vertical/tabs:border-r group-orientation-vertical/tabs:border-lo-contrast",
+    "hover:text-hi-contrast",
+    "hover:before:bg-tint-lo-contrast",
     "focus-visible:before:outline-2",
-    "pressed:text-hi-contrast pressed:before:bg-tint-md-contrast",
+    "pressed:text-hi-contrast",
+    "pressed:before:bg-tint-md-contrast",
     "disabled:text-placeholder disabled:cursor-not-allowed",
     "selected:border-(--theme-default-bg-accent-lo-contrast) selected:text-hi-contrast",
     "selected:disabled:text-lo-contrast",
-    // horizontal
-    "group-orientation-horizontal/tabs:border-b",
-    "group-orientation-horizontal/tabs:border-lo-contrast",
-    // vertical
-    "group-orientation-vertical/tabs:border-r",
-    "group-orientation-vertical/tabs:border-lo-contrast",
   ],
 });
 

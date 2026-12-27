@@ -54,20 +54,13 @@ Dialog.displayName = "Dialog";
 
 const dialogStyles = tv({
   base: [
-    "group/dialog",
-    "flex flex-col",
-    "md:shadow-2xl",
-    "outline-0",
-    "relative",
+    "group/dialog relative flex h-dvh max-h-dvh w-full max-w-dvw flex-col",
+    "rounded-none border",
+    "bg-base-raised text-lo-contrast border-lo-contrast",
     "text-left",
-    "bg-base-raised text-lo-contrast",
-    // height
-    "h-dvh max-h-dvh md:h-[unset] md:max-h-[inherit]",
-    "w-full max-w-dvw",
-    // border
-    "rounded-none md:rounded-lg",
+    "outline-0",
+    "md:h-[unset] md:max-h-[inherit] md:rounded-lg md:shadow-2xl",
     "max-md:border-0",
-    "border-lo-contrast border",
     "[[data-placement]>&]:p-4",
   ],
   variants: {
@@ -135,11 +128,9 @@ export function DialogContent({ ref, ...props }: DialogContentProps) {
     <div
       {...props}
       className={twMerge(
-        "scrollbar-thin overflow-y-auto",
-        "text-sm",
-        "shrink grow",
-        // padding
+        "shrink grow scrollbar-thin overflow-y-auto",
         "p-4",
+        "text-sm",
         "group-has-data-dialog-footer/dialog:pb-2",
         "group-has-data-dialog-header/dialog:pt-2",
         props.className,
@@ -174,9 +165,7 @@ export function DialogFooter({ children, ...props }: DialogFooterProps) {
     <footer
       {...props}
       className={twMerge(
-        "min-h-10",
-        "flex shrink-0 items-center justify-between gap-2",
-        // padding
+        "flex min-h-10 shrink-0 items-center justify-between gap-2",
         "p-4",
         "group-has-data-dialog-content/dialog:pt-2",
         props.className,
@@ -213,7 +202,6 @@ export function DialogHeader(props: DialogHeaderProps) {
       {...props}
       className={twMerge(
         "flex shrink-0 items-center justify-between gap-4",
-        // padding
         "p-4",
         "group-has-data-dialog-content/dialog:pb-2",
         props.className,
@@ -300,20 +288,15 @@ DialogModal.displayName = "DialogModal";
 
 const modalStyles = tv({
   base: [
-    "h-dvh w-dvw md:size-auto md:max-h-[75dvh]",
-    "flex items-center justify-center",
-    "relative",
-    "forced-colors:bg-[Canvas]",
-    // transition
+    "relative flex h-dvh w-dvw items-center justify-center",
     "transition-transform duration-200 ease-out",
-    // entering
-    // 'md:entering:translate-y-4',
+    "md:size-auto md:max-h-[75dvh]",
+    "forced-colors:bg-[Canvas]",
     "md:entering:scale-95",
-    // exiting
-    // 'md:exiting:translate-y-4',
     "exiting:ease-in",
     "md:exiting:scale-98",
-    "exiting:pointer-events-none", // ensure content behind is immediately interactive
+    // ensure content behind is immediately interactive
+    "exiting:pointer-events-none",
   ],
 });
 
@@ -350,16 +333,13 @@ DialogModalOverlay.displayName = "DialogModalOverlay";
 
 const modalOverlayStyles = tv({
   base: [
-    "fixed inset-0 z-50",
-    "h-dvh w-dvw",
-    "flex items-center justify-center text-center",
+    "fixed inset-0 z-50 flex h-dvh w-dvw items-center justify-center",
     "bg-overlay",
-    // transition properties
+    "text-center",
     "transition-opacity duration-200 ease-out",
-    // entering
     "entering:opacity-0",
-    // exiting
     "exiting:opacity-0",
-    "exiting:pointer-events-none", // ensure content behind is immediately interactive
+    // ensure content behind is immediately interactive
+    "exiting:pointer-events-none",
   ],
 });

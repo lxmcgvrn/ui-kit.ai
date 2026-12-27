@@ -93,11 +93,12 @@ const trackStyles = tv({
 
 const thumbStyles = tv({
   base: [
-    "size-3 rounded-full",
+    "size-3",
+    "rounded-full",
     "bg-(--theme-default-text-lo-contrast)",
     "transition duration-150 ease-out",
-    "group-selected:bg-(--theme-default-text-on-accent)",
-    "group-selected:translate-x-3 rtl:group-selected:-translate-x-3",
     "forced-colors:bg-[ButtonText]",
+    "group-selected:bg-(--theme-default-text-on-accent) group-selected:translate-x-3",
+    "rtl:group-selected:-translate-x-3",
   ],
 });

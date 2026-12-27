@@ -136,8 +136,10 @@ const tagListItemStyles = tv({
 
 const removeButtonStyles = tv({
   base: [
-    "focus-ring -me-1.5 cursor-pointer rounded-full",
-    "text-placeholder transition-colors ease-out",
+    "-me-1.5",
+    "rounded-full",
+    "text-placeholder",
+    "focus-ring cursor-pointer transition-colors ease-out",
     "hover:text-lo-contrast",
     "pressed:text-hi-contrast",
   ],

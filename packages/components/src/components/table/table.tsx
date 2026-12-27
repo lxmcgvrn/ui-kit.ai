@@ -128,13 +128,14 @@ Cell.displayName = "Cell";
 
 const cellStyles = tv({
   base: [
-    "text-sm",
     "px-4 py-2",
-    "transition-colors",
-    "focus-ring-inset",
-    "group-data-compact/table:first:pl-0 group-data-compact/table:last:pr-0",
-    // border styles
-    "border-lo-contrast border-b group-last/row:border-b-0",
+    "border-b",
+    "border-lo-contrast",
+    "text-sm",
+    "focus-ring-inset transition-colors",
+    "group-data-compact/table:first:pl-0",
+    "group-data-compact/table:last:pr-0",
+    "group-last/row:border-b-0",
   ],
   defaultVariants: {
     alignment: "start",
@@ -232,25 +233,24 @@ Column.displayName = "Column";
 
 const columnWrapperStyles = tv({
   base: [
-    "group/column",
-    "border-lo-contrast border-b",
-    "[&:focus-within]:z-20 [&:hover]:z-20",
-    "text-lo-contrast hover:text-hi-contrast",
-    "align-bottom",
-    "cursor-default hover:cursor-pointer",
+    "group/column align-bottom",
+    "border-b",
+    "border-lo-contrast text-lo-contrast",
+    "cursor-default",
+    "[&:focus-within]:z-20",
+    "[&:hover]:z-20",
+    "hover:text-hi-contrast hover:cursor-pointer",
   ],
 });
 
 const columnStyles = tv({
   base: [
-    "text-sm",
-    "text-start",
+    "flex flex-1 items-center gap-1",
     "px-4 py-2",
+    "text-start text-sm font-semibold",
+    "focus-ring-inset",
     "group-data-compact/table:group-first/column:pl-0",
     "group-data-compact/table:group-last/column:pr-0",
-    "font-semibold",
-    "flex flex-1 items-center gap-1",
-    "focus-ring-inset",
   ],
   variants: {
     alignment: {
@@ -312,9 +312,7 @@ export function ResizableTableContainer(props: ResizableTableContainerProps) {
     <RACResizableTableContainer
       {...props}
       className={twMerge(
-        "relative",
-        "w-full",
-        "scrollbar-thin overflow-auto",
+        "relative w-full scrollbar-thin overflow-auto",
         props.className,
       )}
     />
@@ -372,11 +370,9 @@ Row.displayName = "Row";
 
 const rowStyles = tv({
   base: [
-    "group/row",
-    "w-full",
-    "focus-ring-inset relative",
+    "group/row relative w-full",
     "text-hi-contrast",
-    "transition-colors ease-out",
+    "focus-ring-inset transition-colors ease-out",
     "hover:bg-tint-lo-contrast hover:cursor-pointer hover:select-none",
     "pressed:bg-tint-md-contrast",
     "disabled:text-placeholder disabled:cursor-not-allowed",

@@ -6,10 +6,10 @@ import { tv } from "tailwind-variants";
 export const choiceFieldStyles = tv({
   base: [
     "group flex flex-col",
-    "in-[[role=group],[role=radiogroup]]:mb-1",
-    "in-[[role=group],[role=radiogroup]]:last-of-type:mb-2",
     // The description and error read these, to line up with the label, right below it.
     "[--choice-gap:0px] [--choice-indent:--spacing(7)]",
+    "in-[[role=group],[role=radiogroup]]:mb-1",
+    "in-[[role=group],[role=radiogroup]]:last-of-type:mb-2",
   ],
 });
 
@@ -21,10 +21,11 @@ export const choiceButtonStyles = tv({
     "group flex items-center gap-3",
     // a wider area to click, as a table's checkboxes have no text
     "-mx-1 px-1",
-    "text-hi-contrast text-sm font-medium",
+    "text-hi-contrast",
+    "text-sm font-medium",
     "cursor-pointer",
-    "disabled:cursor-not-allowed disabled:opacity-50",
     "invalid:error",
+    "disabled:cursor-not-allowed disabled:opacity-50",
   ],
 });
 
@@ -34,9 +35,10 @@ export const choiceButtonStyles = tv({
 export const choiceBoxStyles = tv({
   base: [
     "flex size-4 shrink-0 items-center justify-center",
-    "border-md-contrast border",
-    "outline-focus outline-offset-2 group-focus-visible:outline-2",
-    "transition-colors ease-out",
+    "border",
+    "border-md-contrast",
+    "outline-focus outline-offset-2 transition-colors ease-out",
+    "group-focus-visible:outline-2",
   ],
   variants: {
     isChecked: {

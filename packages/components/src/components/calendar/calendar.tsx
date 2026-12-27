@@ -243,11 +243,12 @@ CalendarCell.displayName = "CalendarCell";
 
 const cellStyles = tv({
   base: [
-    "group/day relative flex cursor-pointer justify-center outline-0",
+    "group/day relative flex justify-center",
+    "cursor-pointer outline-0",
+    "outside-month:invisible",
     // keeps its ring above the days around it
     "focus-visible:z-1",
     "disabled:cursor-not-allowed",
-    "outside-month:invisible",
   ],
 });
 
@@ -257,23 +258,23 @@ const bandStyles = tv({
   base: [
     "absolute inset-0",
     "from-(--theme-default-bg-tint-md-contrast)",
-    "group-selected/day:bg-tint-md-contrast",
     "group-selection-start/day:inset-s-0.5 group-selection-start/day:rounded-s-full",
     "group-selection-end/day:inset-e-0.5 group-selection-end/day:rounded-e-full",
     "in-[td:first-child]:inset-s-0.5 in-[td:first-child]:rounded-s-full",
     "in-[td:last-child]:inset-e-0.5 in-[td:last-child]:rounded-e-full",
+    "group-selected/day:bg-tint-md-contrast",
   ],
   variants: {
     endsLater: {
       true: [
-        "group-selected/day:bg-transparent",
-        "group-selected/day:bg-linear-to-r group-selected/day:rtl:bg-linear-to-l",
+        "group-selected/day:bg-transparent group-selected/day:bg-linear-to-r",
+        "group-selected/day:rtl:bg-linear-to-l",
       ],
     },
     startsEarlier: {
       true: [
-        "group-selected/day:bg-transparent",
-        "group-selected/day:bg-linear-to-l group-selected/day:rtl:bg-linear-to-r",
+        "group-selected/day:bg-transparent group-selected/day:bg-linear-to-l",
+        "group-selected/day:rtl:bg-linear-to-r",
       ],
     },
   },
@@ -282,16 +283,19 @@ const bandStyles = tv({
 // The circle around a day's number, filled for a date that's picked, and for the first and last of a range.
 const dayStyles = tv({
   base: [
-    "relative flex size-7.25 items-center justify-center rounded-full",
+    "relative flex size-7.25 items-center justify-center",
+    "rounded-full",
     "text-xs tabular-nums",
+    "outline-focus",
     "group-data-today/day:font-semibold",
-    "outline-focus group-focus-visible/day:outline-2",
     "group-unavailable/day:line-through",
+    "group-focus-visible/day:outline-2",
   ],
   variants: {
     isFilled: {
       false: [
-        "text-hi-contrast -outline-offset-2",
+        "text-hi-contrast",
+        "-outline-offset-2",
         "group-hover/day:bg-tint-lo-contrast",
         "group-pressed/day:bg-tint-md-contrast",
         "group-disabled/day:text-placeholder",

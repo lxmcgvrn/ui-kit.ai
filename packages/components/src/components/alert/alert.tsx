@@ -76,14 +76,10 @@ Alert.displayName = "Alert";
 
 const alertStyles = tv({
   base: [
-    "w-full",
-    "rounded-lg",
-    "shadow-xs",
-    "border-lo-contrast border",
-    "bg-tint-hi-contrast",
-    "text-lo-contrast",
+    "flex w-full items-center gap-3",
     "p-2 pl-3",
-    "flex items-center gap-3",
+    "rounded-lg border shadow-xs",
+    "border-lo-contrast bg-tint-hi-contrast text-lo-contrast",
     "text-sm",
   ],
 });

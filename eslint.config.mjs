@@ -1,5 +1,6 @@
 import jsPlugin from "@eslint/js";
-import { moduleOrder } from "@ui-kit.ai/eslint-rules";
+import { classOrder } from "@ui-kit.ai/eslint-rules/class-order";
+import { moduleOrder } from "@ui-kit.ai/eslint-rules/module-order";
 import eslintConfigPrettier from "eslint-config-prettier";
 import tailwindPlugin from "eslint-plugin-better-tailwindcss";
 import { getDefaultSelectors } from "eslint-plugin-better-tailwindcss/defaults";
@@ -12,6 +13,11 @@ import { configs as sonarjsConfigs } from "eslint-plugin-sonarjs";
 import { defineConfig } from "eslint/config";
 import globals from "globals";
 import { configs as tseslintConfigs } from "typescript-eslint";
+
+/** The rules in `tooling/eslint-rules`. */
+const UI_KIT = {
+  rules: { "class-order": classOrder, "module-order": moduleOrder },
+};
 
 const SOURCE_FILES = ["**/*.{ts,tsx,js,jsx,mjs,cjs}"];
 
@@ -292,6 +298,15 @@ const SHARED_PROPS = {
 };
 
 /** @type {import('eslint').Linter.Config} */
+const classes = {
+  files: ["packages/components/src/**"],
+  ignores: ["**/examples/**", "**/*.test.*"],
+  name: "ui-kit/classes",
+  plugins: { "ui-kit": UI_KIT },
+  rules: { "ui-kit/class-order": "error" },
+};
+
+/** @type {import('eslint').Linter.Config} */
 const modules = {
   files: [
     "packages/components/src/components/*/*.tsx",
@@ -299,7 +314,7 @@ const modules = {
   ],
   ignores: ["**/*.test.*"],
   name: "ui-kit/modules",
-  plugins: { "ui-kit": { rules: { "module-order": moduleOrder } } },
+  plugins: { "ui-kit": UI_KIT },
   rules: {
     "perfectionist/sort-modules": "off",
     "ui-kit/module-order": "error",
@@ -376,6 +391,7 @@ export default defineConfig([
   tailwindComponents,
   tailwindDocs,
   components,
+  classes,
   modules,
   jsdoc,
   examples,

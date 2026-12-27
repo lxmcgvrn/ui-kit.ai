@@ -5,30 +5,19 @@ import { tv } from "tailwind-variants";
  */
 export const overlayStyles = tv({
   base: [
-    "border-lo-contrast bg-base-raised text-hi-contrast rounded-sm border",
-    "forced-colors:bg-[Canvas]",
-    // transition
+    "translate-0 [--origin-x:0] [--origin-y:0]",
+    "rounded-sm border",
+    "border-lo-contrast bg-base-raised text-hi-contrast",
     "transition-[opacity,translate] duration-200 ease-out will-change-transform",
-    "translate-y-0",
-    "translate-x-0",
-    // transform origin
-    "[--origin-x:0]",
-    "[--origin-y:0]",
-    // placement
+    "forced-colors:bg-[Canvas]",
     "placement-top:[--origin-y:var(--spacing)]",
     "placement-right:[--origin-x:--spacing(-1)]",
     "placement-bottom:[--origin-y:--spacing(-1)]",
     "placement-left:[--origin-x:var(--spacing)]",
-    // entering
-    "entering:opacity-0",
-    "entering:translate-y-(--origin-y)",
-    "entering:translate-x-(--origin-x)",
-    // exiting
-    "exiting:ease-in",
-    "exiting:opacity-0",
-    "exiting:translate-y-(--origin-y)",
-    "exiting:translate-x-(--origin-x)",
-    "exiting:pointer-events-none", // ensure content behind is immediately interactive
+    "entering:opacity-0 entering:translate-y-(--origin-y) entering:translate-x-(--origin-x)",
+    "exiting:ease-in exiting:opacity-0 exiting:translate-y-(--origin-y) exiting:translate-x-(--origin-x)",
+    // ensure content behind is immediately interactive
+    "exiting:pointer-events-none",
   ],
 });
 
@@ -37,8 +26,8 @@ export const overlayStyles = tv({
  */
 export const overlayArrowStyles = tv({
   base: [
-    "block fill-(--theme-default-bg-base-raised)",
-    "stroke-(--theme-default-border-lo-contrast) stroke-1",
+    "block",
+    "fill-(--theme-default-bg-base-raised) stroke-(--theme-default-border-lo-contrast) stroke-1",
     "group-placement-left:-rotate-90",
     "group-placement-right:rotate-90",
     "group-placement-bottom:rotate-180",
