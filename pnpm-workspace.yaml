@@ -12,7 +12,7 @@ allowBuilds:
 # Versions more than one package uses, or that must match one here.
 catalog:
   "@microsoft/api-extractor": 7.61.1
-  "@tabler/icons-react": 3.59.0
+  "@tabler/icons-react": 3.60.0
   "@tailwindcss/postcss": 4.3.5
   "@tailwindcss/vite": 4.3.5
   "@types/node": 26.6.12
