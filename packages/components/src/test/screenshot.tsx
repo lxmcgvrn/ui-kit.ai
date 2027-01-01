@@ -19,7 +19,6 @@ const cardStyles = tv({
     "h-[270px] w-[480px]",
     "flex items-center-safe justify-center",
     "px-12 py-6",
-
     "bg-base-raised",
 
     // dots

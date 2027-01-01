@@ -86,11 +86,10 @@ ColorSwatchPickerItem.displayName = "ColorSwatchPickerItem";
 const itemStyles = tv({
   base: [
     "p-0.5",
-    "rounded-lg border-2",
+    "rounded-lg border-2 border-transparent",
+    "text-hi-contrast",
     "cursor-pointer focus-ring",
     "transition-colors ease-out",
-
-    "border-transparent text-hi-contrast",
 
     "hover:border-md-contrast",
     "disabled:cursor-not-allowed disabled:opacity-50",

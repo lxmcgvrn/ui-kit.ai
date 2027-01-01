@@ -13,9 +13,7 @@ const thumbStyles = tv({
   base: [
     "top-1/2",
     "size-6",
-    "rounded-full border-3 shadow-lg",
+    "rounded-full border-3 border-[#ffffff] shadow-lg",
     "focus-ring",
-
-    "border-[#ffffff]",
   ],
 });

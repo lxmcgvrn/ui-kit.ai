@@ -40,10 +40,8 @@ const labelStyles = tv({
     "w-fit",
     "block",
     "mb-1",
-    "text-sm font-medium",
+    "text-sm font-medium text-lo-contrast",
     "cursor-default",
-
-    "text-lo-contrast",
 
     "group-invalid/field:error",
     "group-disabled/field:cursor-not-allowed",

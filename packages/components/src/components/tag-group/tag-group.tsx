@@ -132,10 +132,9 @@ const removeButtonStyles = tv({
   base: [
     "-me-1.5",
     "rounded-full",
+    "text-placeholder",
     "cursor-pointer focus-ring",
     "transition-colors ease-out",
-
-    "text-placeholder",
 
     "hover:text-lo-contrast",
     "pressed:text-hi-contrast",

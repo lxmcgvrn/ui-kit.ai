@@ -95,9 +95,9 @@ const avatarStyles = tv({
   base: [
     "size-12",
     "flex shrink-0 items-center justify-center overflow-hidden",
-    "uppercase",
-
-    "border-lo-contrast bg-tint-hi-contrast text-lo-contrast",
+    "border-lo-contrast",
+    "text-lo-contrast uppercase",
+    "bg-tint-hi-contrast",
   ],
   variants: {
     variant: {

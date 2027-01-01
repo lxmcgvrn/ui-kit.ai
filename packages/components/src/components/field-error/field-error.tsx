@@ -33,8 +33,7 @@ const fieldErrorStyles = tv({
   base: [
     "block",
     "ms-(--choice-indent,0) mt-1",
-    "text-sm font-medium",
-
-    "text-lo-contrast error",
+    "text-sm font-medium text-lo-contrast",
+    "error",
   ],
 });

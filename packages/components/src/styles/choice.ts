@@ -26,10 +26,8 @@ export const choiceButtonStyles = tv({
     "flex items-center gap-3",
     // a wider area to click, as a table's checkboxes have no text
     "-mx-1 px-1",
-    "text-sm font-medium",
+    "text-sm font-medium text-hi-contrast",
     "cursor-pointer",
-
-    "text-hi-contrast",
 
     "invalid:error",
     "disabled:cursor-not-allowed disabled:opacity-50",
@@ -43,11 +41,9 @@ export const choiceBoxStyles = tv({
   base: [
     "size-4",
     "flex shrink-0 items-center justify-center",
-    "border",
+    "border border-md-contrast",
     "outline-offset-2 outline-focus",
     "transition-colors ease-out",
-
-    "border-md-contrast",
 
     "group-focus-visible/choice:outline-2",
   ],

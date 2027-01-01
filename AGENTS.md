@@ -32,20 +32,20 @@ are its blocks, with a blank line between them:
 
 1. **Name**: `group/dialog`, which other elements' classes refer to. A plain `group`
    would also answer to one around it, so lint asks for a name.
-2. **Structure**, with a string for each of these, in this order:
+2. **At rest**, with a string for each of these, in this order:
    - **Icons**: `svg-lh`, which sizes the icons inside.
    - **Position**: `absolute`, `inset-0`, `z-10` and the like.
    - **Size**: width, height, and their limits.
    - **Layout**: flex and grid, overflow, and variables.
    - **Spacing**: margin and padding.
-   - **Edges**: border width, corners and shadow.
-   - **Text**: size, weight, alignment and wrapping.
+   - **Edges**: border width and color, corners and shadow.
+   - **Text**: size, weight, color, alignment and wrapping.
    - **Interaction**: cursor, focus ring and text selection.
    - **Motion**: transitions and animations.
-3. **Color**: background, text, border and opacity, in one string.
-4. **Variants**, such as `hover:`, with a string for each, in the order of
+   - **Background**: its color, and any fill, stroke or opacity.
+3. **Variants**, such as `hover:`, with a string for each, in the order of
    Tailwind's CSS, where a later one usually wins.
-5. **Forced colors**, for people who replace a site's colors with their own.
+4. **Forced colors**, for people who replace a site's colors with their own.
 
 ```ts
 "group/row",
@@ -53,12 +53,11 @@ are its blocks, with a blank line between them:
 "svg-lh",
 "inline-flex items-center gap-1.5",
 "px-4 py-1.25",
-"rounded-sm border",
-"text-sm font-medium",
-"focus-ring cursor-pointer",
+"rounded-sm border border-md-contrast",
+"text-sm font-medium text-lo-contrast",
+"cursor-pointer focus-ring",
 "transition-colors ease-out",
-
-"border-md-contrast text-lo-contrast bg-transparent",
+"bg-transparent",
 
 "hover:border-hi-contrast hover:bg-tint-lo-contrast",
 "disabled:cursor-not-allowed disabled:opacity-50",

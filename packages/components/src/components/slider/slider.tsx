@@ -191,11 +191,10 @@ SliderThumb.displayName = "SliderThumb";
 const thumbStyles = tv({
   base: [
     "size-4",
-    "rounded-full border-2 shadow-sm",
+    "rounded-full border-2",
+    "border-(--theme-default-bg-accent-lo-contrast) shadow-sm",
     "focus-ring",
     "transition-colors ease-out",
-
-    "border-(--theme-default-bg-accent-lo-contrast)",
     "bg-(--theme-default-on-accent)",
 
     "hover:border-(--theme-default-bg-accent-md-contrast)",

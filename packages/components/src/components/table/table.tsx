@@ -137,12 +137,10 @@ Cell.displayName = "Cell";
 const cellStyles = tv({
   base: [
     "px-4 py-2",
-    "border-b",
+    "border-b border-lo-contrast",
     "text-sm",
     "focus-ring-inset",
     "transition-colors",
-
-    "border-lo-contrast",
 
     "group-last/row:border-b-0",
     "group-data-compact/table:first:pl-0",
@@ -243,10 +241,9 @@ const columnWrapperStyles = tv({
     "group/column",
 
     "align-bottom",
-    "border-b",
+    "border-b border-lo-contrast",
+    "text-lo-contrast",
     "cursor-default",
-
-    "border-lo-contrast text-lo-contrast",
 
     "hover:cursor-pointer hover:text-hi-contrast",
     "[&:focus-within]:z-20",
@@ -393,10 +390,9 @@ const rowStyles = tv({
 
     "relative",
     "w-full",
+    "text-hi-contrast",
     "focus-ring-inset",
     "transition-colors ease-out",
-
-    "text-hi-contrast",
 
     "hover:cursor-pointer hover:bg-tint-lo-contrast",
     "hover:select-none",

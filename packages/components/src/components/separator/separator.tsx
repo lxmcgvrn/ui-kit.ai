@@ -32,8 +32,6 @@ Separator.displayName = "Separator";
 const separatorStyles = tv({
   base: [
     "shrink-0 self-stretch",
-    "border-0 border-s border-t",
-
-    "border-lo-contrast",
+    "border-0 border-s border-t border-lo-contrast",
   ],
 });

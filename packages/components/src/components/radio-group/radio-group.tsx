@@ -119,8 +119,8 @@ const dotStyles = tv({
   base: [
     "size-1.5",
     "rounded-full",
-
-    "bg-current text-hi-contrast",
+    "text-hi-contrast",
+    "bg-current",
 
     "forced-colors:bg-[Highlight]",
   ],

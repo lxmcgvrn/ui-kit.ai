@@ -7,11 +7,11 @@ export const overlayStyles = tv({
   base: [
     "translate-0",
     "[--origin-x:0] [--origin-y:0]",
-    "rounded-sm border",
+    "rounded-sm border border-lo-contrast",
+    "text-hi-contrast",
     "transition-[opacity,translate] duration-200 ease-out",
     "will-change-transform",
-
-    "border-lo-contrast bg-base-raised text-hi-contrast",
+    "bg-base-raised",
 
     "placement-left:[--origin-x:var(--spacing)]",
     "placement-right:[--origin-x:--spacing(-1)]",
@@ -19,7 +19,8 @@ export const overlayStyles = tv({
     "placement-bottom:[--origin-y:--spacing(-1)]",
     "entering:translate-x-(--origin-x)",
     "entering:translate-y-(--origin-y) entering:opacity-0",
-    "exiting:pointer-events-none", // ensure content behind is immediately interactive
+    // ensure content behind is immediately interactive
+    "exiting:pointer-events-none",
     "exiting:translate-x-(--origin-x)",
     "exiting:translate-y-(--origin-y) exiting:opacity-0",
     "exiting:ease-in",
@@ -34,7 +35,6 @@ export const overlayStyles = tv({
 export const overlayArrowStyles = tv({
   base: [
     "block",
-
     "fill-(--theme-default-bg-base-raised)",
     "stroke-(--theme-default-border-lo-contrast) stroke-1",
 

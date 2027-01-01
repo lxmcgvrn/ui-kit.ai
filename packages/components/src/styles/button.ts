@@ -29,24 +29,26 @@ export const buttonStyles = tv({
     },
     variant: {
       primary: [
-        "shadow-xs",
-
-        "border-md-contrast bg-accent-lo-contrast text-hi-contrast",
+        "border-md-contrast shadow-xs",
+        "text-hi-contrast",
+        "bg-accent-lo-contrast",
 
         "hover:bg-accent-md-contrast",
         "pressed:bg-accent-hi-contrast",
       ],
       secondary: [
-        "shadow-xs",
-
-        "border-md-contrast bg-transparent text-lo-contrast",
+        "border-md-contrast shadow-xs",
+        "text-lo-contrast",
+        "bg-transparent",
 
         "hover:border-hi-contrast hover:bg-tint-lo-contrast",
         "focus-visible:border-hi-contrast",
         "pressed:border-hi-contrast pressed:bg-tint-md-contrast",
       ],
       tertiary: [
-        "border-transparent bg-transparent text-lo-contrast",
+        "border-transparent",
+        "text-lo-contrast",
+        "bg-transparent",
 
         "hover:bg-tint-lo-contrast",
         "pressed:bg-tint-md-contrast",

@@ -18,8 +18,8 @@ import path from "node:path";
 /**
  * Sorts a list of class strings, so that every component's styles read the same
  * way, in blocks with a blank line between them: the name that other classes know
- * it by, such as `group/row`, its structure, one group to a string, its colors,
- * its variants, one to a string, and last, what changes in forced colors. What
+ * it by, such as `group/row`, how it looks at rest, one group to a string, its
+ * variants, one to a string, and last, what changes in forced colors. What
  * changes with the width, such as `md:`, goes below the group that it changes. A
  * string that gets too long goes on in another.
  *
@@ -184,8 +184,7 @@ const createRule = (tailwind) => ({
       if (hasState(name)) {
         return [VARIANTS, 0, order];
       }
-      const group = readGroup(name);
-      return [group === COLOR ? COLORS : STRUCTURE, group, order];
+      return [REST, readGroup(name), order];
     }
 
     /**
@@ -248,7 +247,7 @@ const createRule = (tailwind) => ({
         "`{{name}}` sets CSS that isn't in a group. Add it to one in `class-order.mjs`.",
       length: `Put a string of over ${MAX_LENGTH} characters in an array, which splits it.`,
       order:
-        "Sort these classes, or run `eslint --fix`. Start with a name, such as `group/row`, and a blank line. Then give each of these a string, in this order: icon size, position, size, layout, spacing, edges, text, interaction, motion. Then add a block for each of these, below a blank line: colors, variants, with a string for each, and forced colors. Put `md:` and other widths in a string below the group they change. Split a string of over 60 characters.",
+        "Sort these classes, or run `eslint --fix`. Start with a name, such as `group/row`, and a blank line. Then give each of these a string, in this order: icon size, position, size, layout, spacing, edges, text, interaction, motion, background. An edge's color goes with the edge, and a text's with the text. Then add a block for each of these, below a blank line: variants, with a string for each, and forced colors. Put `md:` and other widths in a string below the group they change. Split a string of over 60 characters.",
     },
     schema: [],
     type: "layout",
@@ -390,21 +389,20 @@ const GROUPS = [
   // spacing: around and inside it
   [/^(margin|padding)/],
   // edges
-  [/^box-shadow$/, /^border.*-(radius|style|width)$/],
+  [/^box-shadow$/, /^border.*-(color|radius|style|width)$/],
   // text
   [
     /^(font|letter|line-height|list|overflow-wrap|white-space|word)/,
-    /^text-(?!decoration-color)/,
+    /^(-webkit-text-|color$|text)/,
   ],
   // interaction: how it answers a pointer or keyboard
   [/^(appearance|cursor|outline|pointer-events|resize|user-select)/],
   // motion
   [/^(animation|transition|will-change)/],
-  // color, in a block of its own
+  // background, and anything else that paints it
   [
     /^(--theme|--tw-gradient|background|fill|filter|opacity|stroke)/,
-    /^(border.*color|color|forced-color-adjust)$/,
-    /^(-webkit-)?text-decoration-color$/,
+    /^forced-color-adjust$/,
   ],
 ];
 
@@ -419,9 +417,7 @@ function countIn(group, properties) {
 }
 
 /** The sections of a list, in order. */
-const [NAME, STRUCTURE, COLORS, VARIANTS, FORCED_COLORS] = [0, 1, 2, 3, 4];
-
-const COLOR = GROUPS.length - 1;
+const [NAME, REST, VARIANTS, FORCED_COLORS] = [0, 1, 2, 3];
 
 /**
  * @param {Line['rank']} a

@@ -73,7 +73,6 @@ const groupedStyles = tv({
   base: [
     // its border is only the line before it
     "rounded-none border-0 border-inherit! shadow-none",
-
     "bg-clip-padding",
 
     "group-orientation-horizontal/toggle-button-group:not-first:border-s",

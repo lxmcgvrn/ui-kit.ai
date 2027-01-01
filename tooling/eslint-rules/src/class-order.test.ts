@@ -37,7 +37,7 @@ const classOrder = await createClassOrder(
 tester.run("class-order", classOrder as never, {
   invalid: [
     invalid(
-      "gives each group of classes at rest a string, in order, and colors a block",
+      "gives each group of classes at rest a string, in order",
       [
         "focus-ring text-sm rounded-sm",
         "font-medium bg-base border",
@@ -49,17 +49,23 @@ tester.run("class-order", classOrder as never, {
         "flex",
         "px-2",
         "rounded-sm border",
-        "text-sm font-medium",
+        "text-sm font-medium text-lo-contrast",
         "focus-ring cursor-pointer",
         "ease-out transition-colors",
-        "",
-        "bg-base text-lo-contrast",
+        "bg-base",
       ],
     ),
     invalid(
-      "puts the color of an underline with the other colors",
-      ["underline decoration-current", "", "text-hi-contrast"],
-      ["underline", "", "decoration-current text-hi-contrast"],
+      "puts the color of an edge with the edge, and of text or an underline with the text",
+      [
+        "border-b underline",
+        "",
+        "border-md-contrast text-hi-contrast decoration-current",
+      ],
+      [
+        "border-b border-md-contrast",
+        "underline text-hi-contrast decoration-current",
+      ],
     ),
     invalid(
       "leaves a blank line, then gives each variant a string, in Tailwind's order",
@@ -146,16 +152,6 @@ tester.run("class-order", classOrder as never, {
       ["flex", "px-2", "", "hover:flex", "hover:before:flex"],
     ),
     invalid(
-      "tells a border's width from its color, and a text's size from its color",
-      ["text-[92%] border-b text-(--color) border-md-contrast text-center"],
-      [
-        "border-b",
-        "text-[92%] text-center",
-        "",
-        "text-(--color) border-md-contrast",
-      ],
-    ),
-    invalid(
       "puts a class in the group that most of its CSS is in",
       ["truncate sr-only"],
       ["sr-only", "truncate"],
@@ -163,7 +159,7 @@ tester.run("class-order", classOrder as never, {
     invalid(
       "groups negative and important classes as it does any other",
       ["border-inherit! -mx-1"],
-      ["-mx-1", "", "border-inherit!"],
+      ["-mx-1", "border-inherit!"],
     ),
     invalid(
       "puts a name that other classes refer to first, in a block of its own",
@@ -185,7 +181,6 @@ tester.run("class-order", classOrder as never, {
         "max-md:border-0",
         "md:border-2",
         "text-sm",
-        "",
         "bg-base",
         "md:bg-base-raised",
         "",
@@ -283,11 +278,9 @@ tester.run("class-order", classOrder as never, {
     "relative isolate",
     "flex items-center",
     "px-5 py-2.75",
-    "text-sm font-medium whitespace-nowrap",
+    "text-sm font-medium whitespace-nowrap text-lo-contrast",
     "cursor-pointer outline-0",
     "transition-colors ease-out",
-
-    "text-lo-contrast",
 
     "group-orientation-horizontal/tabs:border-b",
     "group-orientation-horizontal/tabs:border-lo-contrast",

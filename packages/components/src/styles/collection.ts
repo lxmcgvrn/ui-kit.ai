@@ -61,9 +61,7 @@ export const collectionHeaderStyles = tv({
   base: [
     "col-span-full",
     "mb-1.25 px-2 py-1.25",
-    "text-sm font-medium",
-
-    "text-lo-contrast",
+    "text-sm font-medium text-lo-contrast",
   ],
 });
 
@@ -76,10 +74,8 @@ const collectionItemStyles = tv({
     "items-center",
     "mb-px px-2",
     "rounded-sm",
-    "text-sm",
+    "text-sm text-lo-contrast",
     "cursor-default outline-0 select-none",
-
-    "text-lo-contrast",
 
     // unless a keyboard is moving focus through the list
     "group-not-has-data-focus-visible/collection:hover:bg-tint-lo-contrast",

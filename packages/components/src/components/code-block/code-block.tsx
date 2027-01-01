@@ -67,10 +67,8 @@ const codeBlockStyles = tv({
   base: [
     "flex scrollbar-thin overflow-auto",
     "rounded-sm",
-    "font-mono text-sm",
+    "font-mono text-sm text-hi-contrast",
     "focus-ring",
-
-    "text-hi-contrast",
 
     // line numbers
     "data-lines:before:me-4 data-lines:before:text-end",

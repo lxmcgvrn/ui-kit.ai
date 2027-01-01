@@ -30,9 +30,8 @@ const kbdStyles = tv({
     "w-min min-w-5",
     "align-text-bottom",
     "px-1",
-    "rounded-sm border border-b-2",
+    "rounded-sm border border-b-2 border-lo-contrast",
     "text-center text-xs font-medium whitespace-nowrap",
-
-    "border-lo-contrast bg-tint-hi-contrast",
+    "bg-tint-hi-contrast",
   ],
 });

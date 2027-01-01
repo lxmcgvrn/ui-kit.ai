@@ -57,8 +57,7 @@ const codeInlineStyles = tv({
   base: [
     "px-1 py-0.25",
     "rounded-sm",
-    "text-[92%]",
-
-    "bg-tint-lo-contrast text-hi-contrast",
+    "text-[92%] text-hi-contrast",
+    "bg-tint-lo-contrast",
   ],
 });

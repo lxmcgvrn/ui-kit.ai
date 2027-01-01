@@ -110,7 +110,6 @@ const messageBubbleStyles = tv({
         "right-0",
         "justify-self-end-safe",
         "rounded-xl rounded-tr-none",
-
         "bg-tint-hi-contrast",
       ],
     },

@@ -80,10 +80,9 @@ const alertStyles = tv({
     "w-full",
     "flex items-center gap-3",
     "p-2 pl-3",
-    "rounded-lg border shadow-xs",
-    "text-sm",
-
-    "border-lo-contrast bg-tint-hi-contrast text-lo-contrast",
+    "rounded-lg border border-lo-contrast shadow-xs",
+    "text-sm text-lo-contrast",
+    "bg-tint-hi-contrast",
   ],
   extend: intentStyles,
 });

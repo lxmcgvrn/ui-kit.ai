@@ -35,9 +35,8 @@ const topNavStyles = tv({
     "h-12",
     "flex items-center justify-between",
     "px-6 py-2",
-    "border-b",
-
-    "border-lo-contrast bg-base",
+    "border-b border-lo-contrast",
+    "bg-base",
   ],
   variants: {
     sticky: {

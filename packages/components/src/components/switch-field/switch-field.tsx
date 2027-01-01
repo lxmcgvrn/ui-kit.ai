@@ -95,9 +95,9 @@ const thumbStyles = tv({
   base: [
     "size-3",
     "rounded-full",
+    "text-lo-contrast",
     "transition duration-150 ease-out",
-
-    "bg-current text-lo-contrast",
+    "bg-current",
 
     "group-selected/choice:translate-x-3",
     "rtl:group-selected/choice:-translate-x-3",

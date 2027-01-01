@@ -11,9 +11,7 @@ export const trackLayoutStyles = tv({
 
     "w-full",
     "grid grid-cols-[1fr_auto] items-baseline gap-x-4",
-    "text-sm tabular-nums",
-
-    "text-lo-contrast",
+    "text-sm text-lo-contrast tabular-nums",
   ],
   extend: intentStyles,
 });
@@ -26,7 +24,6 @@ export const trackStyles = tv({
     "h-1.5",
     "col-span-full overflow-hidden",
     "rounded-full",
-
     "bg-tint-hi-contrast",
 
     "forced-colors:border",
@@ -40,7 +37,6 @@ export const trackFillStyles = tv({
   base: [
     "h-full",
     "rounded-full",
-
     "bg-accent-lo-contrast",
 
     "forced-colors:bg-[Highlight]",

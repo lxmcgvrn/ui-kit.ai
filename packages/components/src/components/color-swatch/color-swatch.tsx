@@ -34,8 +34,6 @@ const colorSwatchStyles = tv({
   base: [
     "size-8",
     "inline-block",
-    "rounded-sm border shadow-sm",
-
-    "border-lo-contrast",
+    "rounded-sm border border-lo-contrast shadow-sm",
   ],
 });

@@ -43,10 +43,8 @@ const descriptionStyles = tv({
     // closer to the label of a choice, and lined up with it
     "ms-(--choice-indent,0) mt-(--choice-gap,--spacing(2))",
     "mb-1",
-    "text-sm font-normal",
+    "text-sm font-normal text-lo-contrast",
     "cursor-default",
-
-    "text-lo-contrast",
 
     "group-invalid/field:error",
     "group-disabled/field:cursor-not-allowed",

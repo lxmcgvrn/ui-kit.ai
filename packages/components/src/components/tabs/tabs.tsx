@@ -141,11 +141,10 @@ const tabStyles = tv({
     "relative isolate",
     "flex items-center",
     "px-5 py-2.75",
-    "text-sm font-medium whitespace-nowrap",
+    "border-lo-contrast",
+    "text-sm font-medium whitespace-nowrap text-lo-contrast",
     "cursor-pointer outline-0",
     "transition-colors ease-out",
-
-    "border-lo-contrast text-lo-contrast",
 
     "group-orientation-horizontal/tabs:border-b",
     "group-orientation-vertical/tabs:border-r",

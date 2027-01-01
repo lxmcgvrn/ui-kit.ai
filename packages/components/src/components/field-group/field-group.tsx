@@ -92,9 +92,8 @@ FieldGroupSegment.displayName = "FieldGroupSegment";
 const fieldGroupSegmentStyles = tv({
   base: [
     "flex items-center self-stretch",
-    "focus-ring-inset",
-
     "border-inherit",
+    "focus-ring-inset",
 
     "not-last:border-e",
   ],

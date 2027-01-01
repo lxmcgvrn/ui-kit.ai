@@ -200,12 +200,7 @@ const calendarGridStyles = tv({
 });
 
 const headerCellStyles = tv({
-  base: [
-    "h-7.25 w-8.25",
-    "text-center text-xs font-normal",
-
-    "text-lo-contrast",
-  ],
+  base: ["h-7.25 w-8.25", "text-center text-xs font-normal text-lo-contrast"],
 });
 
 function CalendarCell(props: RACCalendarCellProps) {
@@ -271,7 +266,6 @@ const cellStyles = tv({
 const bandStyles = tv({
   base: [
     "absolute inset-0",
-
     "from-(--theme-default-bg-tint-md-contrast)",
 
     "group-selected/day:bg-tint-md-contrast",
@@ -319,9 +313,8 @@ const dayStyles = tv({
   variants: {
     isFilled: {
       false: [
-        "-outline-offset-2",
-
         "text-hi-contrast",
+        "-outline-offset-2",
 
         "group-hover/day:bg-tint-lo-contrast",
         "group-disabled/day:text-placeholder",

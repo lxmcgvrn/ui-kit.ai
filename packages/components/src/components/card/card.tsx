@@ -36,9 +36,9 @@ const cardStyles = tv({
   base: [
     "relative",
     "overflow-hidden",
-    "rounded-lg border shadow-xs",
-
-    "border-lo-contrast bg-base-raised text-lo-contrast",
+    "rounded-lg border border-lo-contrast shadow-xs",
+    "text-lo-contrast",
+    "bg-base-raised",
   ],
 });
 

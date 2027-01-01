@@ -60,13 +60,12 @@ const dialogStyles = tv({
     "h-dvh max-h-dvh w-full max-w-dvw",
     "md:h-[unset] md:max-h-[inherit]",
     "flex flex-col",
-    "rounded-none border",
+    "rounded-none border border-lo-contrast",
     "max-md:border-0",
     "md:rounded-lg md:shadow-2xl",
-    "text-left",
+    "text-left text-lo-contrast",
     "outline-0",
-
-    "border-lo-contrast bg-base-raised text-lo-contrast",
+    "bg-base-raised",
 
     "[[data-placement]>&]:p-4",
   ],
@@ -362,7 +361,6 @@ const modalOverlayStyles = tv({
     "flex items-center justify-center",
     "text-center",
     "transition-opacity duration-200 ease-out",
-
     "bg-overlay",
 
     "entering:opacity-0",

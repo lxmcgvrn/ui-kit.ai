@@ -4,10 +4,8 @@ export const fieldStyles = tv({
   base: [
     "px-3 py-1.25",
     "rounded-sm",
-    "text-sm",
+    "text-sm text-hi-contrast",
     "focus-ring",
-
-    "text-hi-contrast",
 
     "group-invalid/field:error",
     "placeholder:text-placeholder",
@@ -24,10 +22,9 @@ export const fieldStyles = tv({
   variants: {
     isBorderless: {
       false: [
-        "border",
+        "border border-md-contrast",
         "transition-colors",
-
-        "border-md-contrast bg-base-raised",
+        "bg-base-raised",
 
         "focus-within:border-hi-contrast",
         "focus:border-hi-contrast",
@@ -42,7 +39,7 @@ export const fieldStyles = tv({
         "disabled:forced-colors:border-[GrayText]",
       ],
       // The border keeps its place, so that a field is the same size with or without it.
-      true: ["border", "border-transparent bg-transparent"],
+      true: ["border border-transparent", "bg-transparent"],
     },
   },
 });
