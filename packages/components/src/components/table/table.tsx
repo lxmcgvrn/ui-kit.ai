@@ -394,8 +394,8 @@ const rowStyles = tv({
     "focus-ring-inset",
     "transition-colors ease-out",
 
-    "hover:cursor-pointer hover:bg-tint-lo-contrast",
-    "hover:select-none",
+    "hover:cursor-pointer hover:select-none",
+    "hover:bg-tint-lo-contrast",
     "disabled:cursor-not-allowed disabled:text-placeholder",
     "pressed:bg-tint-md-contrast",
     "selected:bg-tint-lo-contrast selected:select-none",

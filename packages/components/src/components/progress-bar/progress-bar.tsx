@@ -101,7 +101,7 @@ ProgressCircle.displayName = "ProgressCircle";
 const progressCircleStyles = tv({ base: "size-6", extend: intentStyles });
 
 const circleStyles = tv({
-  base: "size-full fill-none stroke-3",
+  base: ["size-full", "fill-none stroke-3"],
   variants: {
     isIndeterminate: {
       false: "-rotate-90",

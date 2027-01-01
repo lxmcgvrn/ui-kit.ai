@@ -21,13 +21,13 @@ import path from "node:path";
  * it by, such as `group/row`, how it looks at rest, one group to a string, its
  * variants, one to a string, and last, what changes in forced colors. What
  * changes with the width, such as `md:`, goes below the group that it changes. A
- * string that gets too long goes on in another.
+ * variant's string that gets too long is split into the same groups.
  *
  * Tailwind says which CSS each class sets, which puts it in a group, and the
  * order of the variants, in which a later one wins. A string below a comment
  * keeps its classes, as the comment is about them.
  * @param {string} stylesheet The path of the one that sets Tailwind up.
- * @returns {Promise<TSESLint.RuleModule<'group' | 'length' | 'order'>>}
+ * @returns {Promise<TSESLint.RuleModule<'array' | 'group' | 'order'>>}
  */
 export async function createClassOrder(stylesheet) {
   const tailwind = await __unstable__loadDesignSystem(
@@ -39,7 +39,7 @@ export async function createClassOrder(stylesheet) {
 
 /**
  * @param {Tailwind} tailwind
- * @returns {TSESLint.RuleModule<'group' | 'length' | 'order'>}
+ * @returns {TSESLint.RuleModule<'array' | 'group' | 'order'>}
  */
 const createRule = (tailwind) => ({
   create: ({ report, sourceCode }) => {
@@ -47,9 +47,7 @@ const createRule = (tailwind) => ({
     const check = (nodes) => {
       const first = nodes[0];
       const last = nodes.at(-1);
-      const classes = nodes.map(({ value }) =>
-        value.split(/\s+/).filter(Boolean),
-      );
+      const classes = nodes.map(readClasses);
       if (!first || !last || !classes.flat().every(isKnown)) {
         return;
       }
@@ -77,10 +75,7 @@ const createRule = (tailwind) => ({
           hasGap: index > 0 && sourceCode.lines[start - 2]?.trim() === "",
         };
       });
-      const sorted = sortLines(lines).map((line, index, all) => ({
-        ...line,
-        hasGap: index > 0 && line.rank[0] !== all[index - 1]?.rank[0],
-      }));
+      const sorted = addGaps(sortLines(lines));
       // Prettier removes a blank line from a list that fits on one.
       const isOneLine = first.loc.start.line === last.loc.end.line;
       const [before, after] = [lines, sorted].map((all) =>
@@ -97,7 +92,7 @@ const createRule = (tailwind) => ({
       const end = Math.max(...ranges.map((range) => range[1]));
       const next = sourceCode.getTokenAfter(last);
       const hasComma = next?.value === "," && next.range[1] <= end;
-      const text = sorted.map(print).join(",\n") + (hasComma ? "," : "");
+      const text = printAll(sorted) + (hasComma ? "," : "");
       report({
         fix: (fixer) => fixer.replaceTextRange([start, end], text),
         loc: { end: last.loc.end, start: first.loc.start },
@@ -106,22 +101,51 @@ const createRule = (tailwind) => ({
     };
 
     return {
-      [`CallExpression[callee.name='tv'] Property > Literal.value[value=/^.{${MAX_LENGTH + 1},}$/]`]:
-        (/** @type {TSESTree.StringLiteral} */ node) => {
-          if (node.value.includes(" ")) {
-            report({
-              fix: (fixer) => fixer.replaceText(node, `[${node.raw}]`),
-              messageId: "length",
-              node,
-            });
-          }
-        },
       [CLASS_ARRAY]: (/** @type {TSESTree.ArrayExpression} */ node) => {
+        const [first, ...others] = node.elements;
+        if (isString(first ?? null) && others.length === 0) {
+          checkOnly(node, /** @type {TSESTree.StringLiteral} */ (first));
+        }
         for (const run of readRuns(node.elements)) {
           check(run);
         }
       },
+      [CLASS_STRING]: (/** @type {TSESTree.StringLiteral} */ node) => {
+        const classes = readClasses(node);
+        if (!classes.every(isKnown)) {
+          return;
+        }
+        const sorted = sortLines([{ classes, comments: [] }]);
+        if (sorted.length > 1) {
+          report({
+            fix: (fixer) =>
+              fixer.replaceText(node, `[${printAll(addGaps(sorted))}]`),
+            messageId: "order",
+            node,
+          });
+        }
+      },
     };
+
+    /**
+     * Takes a string out of an array that holds nothing else.
+     * @param {TSESTree.ArrayExpression} array
+     * @param {TSESTree.StringLiteral} node
+     */
+    function checkOnly(array, node) {
+      const classes = readClasses(node);
+      if (
+        classes.every(isKnown) &&
+        sourceCode.getCommentsInside(array).length === 0 &&
+        sortLines([{ classes, comments: [] }]).length === 1
+      ) {
+        report({
+          fix: (fixer) => fixer.replaceText(array, node.raw),
+          messageId: "array",
+          node: array,
+        });
+      }
+    }
 
     /**
      * Whether a string is a class, and not a value of a variant, for example.
@@ -196,6 +220,21 @@ const createRule = (tailwind) => ({
     }
 
     /**
+     * Splits classes that are too long for a string into their groups, so that
+     * each one starts a string of its own.
+     * @param {string[]} sorted
+     * @param {string[]} names The same classes, in the order that Prettier keeps them in.
+     */
+    function splitLine(sorted, names) {
+      if (isShort(sorted)) {
+        return [names];
+      }
+      return [...Map.groupBy(sorted, readGroup)]
+        .toSorted(([a], [b]) => a - b)
+        .flatMap(([, group]) => fillLines(group, names));
+    }
+
+    /**
      * @param {Omit<Line, 'key' | 'rank'>[]} lines
      */
     function sortLines(lines) {
@@ -226,7 +265,7 @@ const createRule = (tailwind) => ({
           // Prettier may have put them in another order.
           const sorted = names.toSorted(compareNames);
           const rank = rankOf(sorted[0] ?? "");
-          return fillLines(sorted, names).map((classes, index) => ({
+          return splitLine(sorted, names).map((classes, index) => ({
             classes,
             comments: index === 0 ? (group[0]?.comments ?? []) : [],
             key:
@@ -243,16 +282,21 @@ const createRule = (tailwind) => ({
     docs: { description: "Lists of classes read in the same order." },
     fixable: "code",
     messages: {
+      array: "Use a plain string, as these classes are all in one group.",
       group:
         "`{{name}}` sets CSS that isn't in a group. Add it to one in `class-order.mjs`.",
-      length: `Put a string of over ${MAX_LENGTH} characters in an array, which splits it.`,
       order:
-        "Sort these classes, or run `eslint --fix`. Start with a name, such as `group/row`, and a blank line. Then give each of these a string, in this order: icon size, position, size, layout, spacing, edges, text, interaction, motion, background. An edge's color goes with the edge, and a text's with the text. Then add a block for each of these, below a blank line: variants, with a string for each, and forced colors. Put `md:` and other widths in a string below the group they change. Split a string of over 60 characters.",
+        "Sort these classes, or run `eslint --fix`. Start with a name, such as `group/row`, and a blank line. Then give each of these a string, in this order: icon size, position, size, layout, spacing, edges, text, interaction, motion, background. An edge's color goes with the edge, and a text's with the text. Then add a block for each of these, below a blank line: variants, with a string for each, and forced colors. Put `md:` and other widths in a string below the group they change. Split a variant of over 60 characters into the same groups.",
     },
     schema: [],
     type: "layout",
   },
 });
+
+/** @param {TSESTree.StringLiteral} node */
+function readClasses({ value }) {
+  return value.split(/\s+/).filter(Boolean);
+}
 
 /** A class with no styles of its own, which other classes refer to, such as `group/row`. */
 const MARKER = /^(group|peer)(\/|$)/;
@@ -305,6 +349,17 @@ function readCommentsAbove(sourceCode, node) {
     );
 }
 
+/**
+ * Puts a blank line between each section and the next.
+ * @param {Line[]} lines
+ */
+function addGaps(lines) {
+  return lines.map((line, index) => ({
+    ...line,
+    hasGap: index > 0 && line.rank[0] !== lines[index - 1]?.rank[0],
+  }));
+}
+
 /** @param {Omit<Line, 'key' | 'rank'> & { hasGap: boolean }} line */
 function print({ classes, comments, hasGap }) {
   return (
@@ -313,12 +368,24 @@ function print({ classes, comments, hasGap }) {
   );
 }
 
-/** Short enough to read at a glance, and to fit Prettier's 80 when indented. */
-const MAX_LENGTH = 60;
+/** @param {Parameters<typeof print>[0][]} lines */
+function printAll(lines) {
+  return lines.map(print).join(",\n");
+}
 
 /** An array of classes, rather than of the values that a compound variant is for, or that a condition checks. */
 const CLASS_ARRAY =
   "CallExpression[callee.name='tv'] ArrayExpression:not(MemberExpression > *, Property[key.name=/^compound/] Property:not([key.name=/^class/]) > *)";
+
+/**
+ * @param {TSESTree.Node | null} node
+ * @returns {node is TSESTree.StringLiteral}
+ */
+function isString(node) {
+  return (
+    node !== null && node.type === "Literal" && typeof node.value === "string"
+  );
+}
 
 /**
  * The strings next to each other in a list, such as those after a call.
@@ -337,15 +404,9 @@ function readRuns(nodes) {
   return runs;
 }
 
-/**
- * @param {TSESTree.Node | null} node
- * @returns {node is TSESTree.StringLiteral}
- */
-function isString(node) {
-  return (
-    node !== null && node.type === "Literal" && typeof node.value === "string"
-  );
-}
+/** Several classes in a string of their own, such as `base: "flex w-full"`. */
+const CLASS_STRING =
+  "CallExpression[callee.name='tv'] Property > Literal.value[value=/\\s/]";
 
 /** A variant for a width of the screen or a container, such as `md` or `@max-lg`. */
 const WIDTH = /^@?((max|min)-.+|\d?xl|lg|md|sm)$/;
@@ -419,6 +480,33 @@ function countIn(group, properties) {
 /** The sections of a list, in order. */
 const [NAME, REST, VARIANTS, FORCED_COLORS] = [0, 1, 2, 3];
 
+/** @param {string[]} names */
+function isShort(names) {
+  return names.join(" ").length <= MAX_LENGTH;
+}
+
+/** Short enough to read at a glance, and to fit Prettier's 80 when indented. */
+const MAX_LENGTH = 60;
+
+/**
+ * Splits classes between strings, each as long as it can be.
+ * @param {string[]} sorted
+ * @param {string[]} names The same classes, in the order that Prettier keeps them in.
+ */
+function fillLines(sorted, names) {
+  /** @type {string[][]} */
+  const lines = [];
+  for (const name of sorted) {
+    const line = lines.at(-1);
+    if (line && isShort([...line, name])) {
+      line.push(name);
+    } else {
+      lines.push([name]);
+    }
+  }
+  return lines.map((line) => names.filter((name) => line.includes(name)));
+}
+
 /**
  * @param {Line['rank']} a
  * @param {Line['rank']} b
@@ -436,23 +524,4 @@ function sortByRank(lines) {
   const sorted = lines.toSorted((a, b) => compare(a.rank, b.rank));
   const keys = sorted.map(({ key }) => key);
   return sorted.sort((a, b) => keys.indexOf(a.key) - keys.indexOf(b.key));
-}
-
-/**
- * Splits classes between strings, each as long as it can be.
- * @param {string[]} sorted
- * @param {string[]} names The same classes, in the order that Prettier keeps them in.
- */
-function fillLines(sorted, names) {
-  /** @type {string[][]} */
-  const lines = [];
-  for (const name of sorted) {
-    const line = lines.at(-1);
-    if (line && [...line, name].join(" ").length <= MAX_LENGTH) {
-      line.push(name);
-    } else {
-      lines.push([name]);
-    }
-  }
-  return lines.map((line) => names.filter((name) => line.includes(name)));
 }

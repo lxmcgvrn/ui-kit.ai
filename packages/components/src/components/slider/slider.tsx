@@ -64,7 +64,7 @@ const sliderStyles = tv({
   variants: {
     orientation: {
       horizontal: "grid",
-      vertical: "flex w-fit flex-col items-center",
+      vertical: ["w-fit", "flex flex-col items-center"],
     },
   },
 });
@@ -145,8 +145,8 @@ const sliderTrackStyles = tv({
   ],
   variants: {
     orientation: {
-      horizontal: "mx-2 h-4",
-      vertical: "my-2 h-40 w-4",
+      horizontal: ["h-4", "mx-2"],
+      vertical: ["h-40 w-4", "my-2"],
     },
   },
 });
@@ -157,7 +157,7 @@ const grooveStyles = tv({
   variants: {
     orientation: {
       horizontal: "-inset-x-2",
-      vertical: "-inset-y-2 h-auto w-1.5",
+      vertical: ["-inset-y-2", "h-auto w-1.5"],
     },
   },
 });

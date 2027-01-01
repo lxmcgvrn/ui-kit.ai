@@ -55,7 +55,7 @@ export function Toolbar({
 Toolbar.displayName = "Toolbar";
 
 const toolbarStyles = tv({
-  base: "flex w-fit items-center gap-1.5",
+  base: ["w-fit", "flex items-center gap-1.5"],
   variants: {
     orientation: {
       horizontal: "flex-row",

@@ -167,7 +167,7 @@ const clearButtonStyles = tv({
   variants: {
     isEmpty: {
       false: "opacity-100",
-      true: "invisible hidden opacity-0",
+      true: ["invisible hidden", "opacity-0"],
     },
   },
 });

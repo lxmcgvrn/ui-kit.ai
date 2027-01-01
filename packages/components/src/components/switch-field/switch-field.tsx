@@ -87,7 +87,7 @@ export function SwitchButton(props: SwitchButtonProps) {
 SwitchButton.displayName = "SwitchButton";
 
 const trackStyles = tv({
-  base: "w-7 justify-start rounded-full px-px",
+  base: ["w-7", "justify-start", "px-px", "rounded-full"],
   extend: choiceBoxStyles,
 });
 

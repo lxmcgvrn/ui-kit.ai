@@ -35,7 +35,7 @@ export const fieldStyles = tv({
 
         "disabled:forced-colors:border-[GrayText]",
       ],
-      true: "border-transparent bg-transparent",
+      true: ["border-transparent", "bg-transparent"],
     },
   },
 });

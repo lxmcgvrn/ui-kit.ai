@@ -49,7 +49,7 @@ export function Tabs(props: TabsProps) {
 Tabs.displayName = "Tabs";
 
 const tabsStyles = tv({
-  base: "flex w-full",
+  base: ["w-full", "flex"],
   variants: {
     orientation: {
       horizontal: "flex-col",
@@ -101,8 +101,8 @@ const tabListStyles = tv({
   ],
   variants: {
     orientation: {
-      horizontal: "scrollbar-none flex-row overflow-x-auto after:border-b",
-      vertical: "flex-col after:border-r",
+      horizontal: ["scrollbar-none flex-row overflow-x-auto", "after:border-b"],
+      vertical: ["flex-col", "after:border-r"],
     },
   },
 });
@@ -150,7 +150,8 @@ const tabStyles = tv({
     "group-orientation-vertical/tabs:border-r",
     // outlines and tints the text, so that the tab's own corners, and its line, stay straight
     "before:absolute before:inset-1.5 before:-z-10",
-    "before:rounded-sm before:outline-focus",
+    "before:rounded-sm",
+    "before:outline-focus",
     "before:transition-colors before:ease-out",
     "hover:text-hi-contrast",
     "hover:before:bg-tint-lo-contrast",

@@ -74,9 +74,10 @@ are its blocks, with a blank line between them:
   its own classes, and moves with its comment.
 - **Put what changes with the width below the group it changes**, such as
   `"md:rounded-lg"` right below `"rounded-none border"`.
-- **Keep a string to 60 characters**, and carry on in another below it.
-- **Use one string for a few classes** in a plain `className` or a `tv` variant,
-  such as `"flex w-full"`. In an array, each group gets a string of its own.
+- **Keep a string to 60 characters.** A variant that's longer is split into the same
+  groups, in the same order, as the classes at rest.
+- **Group every list in `tv`**, however short, such as `["w-full", "flex"]`. Classes
+  that are all in one group are a plain string. Prettier sorts a plain `className`.
 - **Use `tv` for anything more**, such as a condition, an `intent` or another
   component's styles, which it takes with `extend`. `twMerge` and `mergeClassName`
   only add a `className` to one string or `tv` call.

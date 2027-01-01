@@ -26,8 +26,16 @@ export const tagStyles = tv({
       true: "border-dashed",
     },
     variant: {
-      default: "border-md-contrast bg-tint-lo-contrast text-lo-contrast",
-      solid: "border-md-contrast bg-accent-lo-contrast text-hi-contrast",
+      default: [
+        "border-md-contrast",
+        "text-lo-contrast",
+        "bg-tint-lo-contrast",
+      ],
+      solid: [
+        "border-md-contrast",
+        "text-hi-contrast",
+        "bg-accent-lo-contrast",
+      ],
     },
   },
 });

@@ -107,21 +107,42 @@ tester.run("class-order", classOrder as never, {
       ],
     ),
     invalid(
-      "splits a string of over 60 characters, and fills each line",
+      "splits a variant of over 60 characters into its groups, in the same order",
       [
-        "orientation-vertical:flex orientation-vertical:w-fit orientation-vertical:flex-col orientation-vertical:items-center",
+        "hover:cursor-pointer hover:bg-tint-lo-contrast hover:select-none",
+        "before:ease-out before:rounded-sm before:absolute before:inset-1.5 before:transition-colors",
       ],
       [
-        "orientation-vertical:flex orientation-vertical:w-fit",
-        "orientation-vertical:flex-col",
-        "orientation-vertical:items-center",
+        "before:absolute before:inset-1.5",
+        "before:rounded-sm",
+        "before:ease-out before:transition-colors",
+        "hover:cursor-pointer hover:select-none",
+        "hover:bg-tint-lo-contrast",
+      ],
+    ),
+    invalid(
+      "splits a group of over 60 characters, and fills each line",
+      [
+        "group-data-compact/table:flex group-data-compact/table:flex-col group-data-compact/table:gap-1",
+      ],
+      [
+        "group-data-compact/table:flex",
+        "group-data-compact/table:flex-col",
+        "group-data-compact/table:gap-1",
       ],
     ),
     {
-      code: `tv({ base: "${"flex ".repeat(17)}px-2" })`,
-      errors: [{ messageId: "length" }],
-      name: "puts a string of over 60 characters in an array",
-      output: `tv({ base: ["${"flex ".repeat(17)}px-2"] })`,
+      code: 'tv({ variants: { size: { sm: "px-2 hover:flex w-full flex" } } })',
+      errors: [{ messageId: "order" }],
+      name: "sorts a string of more than one group into an array",
+      output:
+        'tv({ variants: { size: { sm: ["w-full",\n"flex",\n"px-2",\n\n"hover:flex"] } } })',
+    },
+    {
+      code: 'tv({ base: ["flex flex-col"] })',
+      errors: [{ messageId: "array" }],
+      name: "takes the only string out of an array",
+      output: 'tv({ base: "flex flex-col" })',
     },
     invalid(
       "puts what changes in forced colors last, in a block of its own",
@@ -288,7 +309,8 @@ tester.run("class-order", classOrder as never, {
     "group-orientation-vertical/tabs:border-lo-contrast",
     // outlines and tints the text, so that the tab's own corners, and its line, stay straight
     "before:absolute before:inset-1.5 before:-z-10",
-    "before:outline-focus before:rounded-sm",
+    "before:rounded-sm",
+    "before:outline-focus",
     "before:transition-colors before:ease-out",
     "hover:text-hi-contrast",
     "hover:before:bg-tint-lo-contrast",
@@ -314,7 +336,7 @@ tester.run("class-order", classOrder as never, {
       name: "needs no blank line in a list on one line, where Prettier removes it",
     },
     {
-      code: 'tv({ compoundVariants: [{ display: ["table", "block"], class: ["flex"] }] })',
+      code: 'tv({ compoundVariants: [{ display: ["table", "block"], class: "flex" }] })',
       name: "leaves the values that a compound variant is for",
     },
     {
@@ -326,8 +348,12 @@ tester.run("class-order", classOrder as never, {
       name: "leaves a list with a class that Tailwind doesn't know",
     },
     {
-      code: 'tv({ base: "px-2 flex" })',
-      name: "leaves the order in a single string to Prettier",
+      code: 'tv({ base: "flex-col flex" })',
+      name: "leaves the order in a string of one group to Prettier",
+    },
+    {
+      code: 'tv({ base: [// a row\n"flex"] })',
+      name: "leaves the only string in an array that has a comment",
     },
     {
       code: 'twMerge("group relative flex", className)',

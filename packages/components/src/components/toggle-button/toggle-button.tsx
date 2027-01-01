@@ -60,8 +60,8 @@ const toggleButtonStyles = tv({
     "selected:bg-tint-md-contrast selected:text-hi-contrast",
     "selected:pressed:bg-tint-hi-contrast",
 
-    "selected:forced-colors:bg-[Highlight]",
     "selected:forced-colors:text-[HighlightText]",
+    "selected:forced-colors:bg-[Highlight]",
   ],
   extend: buttonStyles,
 });

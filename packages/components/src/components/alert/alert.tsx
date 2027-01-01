@@ -88,5 +88,5 @@ const alertStyles = tv({
 });
 
 const titleStyles = tv({
-  base: "block font-medium",
+  base: ["block", "font-medium"],
 });

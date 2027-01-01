@@ -45,7 +45,7 @@ export function ColorSwatchPicker(props: ColorSwatchPickerProps) {
 ColorSwatchPicker.displayName = "ColorSwatchPicker";
 
 const colorSwatchPickerStyles = tv({
-  base: "flex w-fit flex-wrap gap-1",
+  base: ["w-fit", "flex flex-wrap gap-1"],
   variants: {
     layout: {
       grid: "flex-row",

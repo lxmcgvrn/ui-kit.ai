@@ -6,7 +6,7 @@ import { intentStyles } from "./intent";
  * A list that the arrow keys move through, such as a `ListBox` or `NavigationTree`.
  */
 const collectionStyles = tv({
-  base: "group/collection outline-0",
+  base: ["group/collection", "outline-0"],
 });
 
 /**
@@ -43,7 +43,12 @@ export const collectionSubgridStyles = tv({
  * A list that fills a popover, and scrolls inside it, such as a `Menu`.
  */
 export const collectionPopoverStyles = tv({
-  base: "max-h-[inherit] scrollbar-thin overflow-auto rounded-sm p-1",
+  base: [
+    "max-h-[inherit]",
+    "scrollbar-thin overflow-auto",
+    "p-1",
+    "rounded-sm",
+  ],
   extend: collectionGridStyles,
 });
 
@@ -113,7 +118,7 @@ export const collectionGridItemStyles = tv({
  * A row's text, in an element of its own beside any icons.
  */
 const collectionItemTextStyles = tv({
-  base: "truncate py-1.25 text-hi-contrast",
+  base: ["py-1.25", "truncate text-hi-contrast"],
 });
 
 /**

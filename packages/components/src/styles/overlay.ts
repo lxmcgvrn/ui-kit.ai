@@ -18,12 +18,14 @@ export const overlayStyles = tv({
     "placement-top:[--origin-y:var(--spacing)]",
     "placement-bottom:[--origin-y:--spacing(-1)]",
     "entering:translate-x-(--origin-x)",
-    "entering:translate-y-(--origin-y) entering:opacity-0",
+    "entering:translate-y-(--origin-y)",
+    "entering:opacity-0",
     // ensure content behind is immediately interactive
     "exiting:pointer-events-none",
     "exiting:translate-x-(--origin-x)",
-    "exiting:translate-y-(--origin-y) exiting:opacity-0",
+    "exiting:translate-y-(--origin-y)",
     "exiting:ease-in",
+    "exiting:opacity-0",
 
     "forced-colors:bg-[Canvas]",
   ],

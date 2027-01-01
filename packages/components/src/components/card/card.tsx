@@ -77,13 +77,13 @@ export function CardHeader({ className, variant, ...props }: CardHeaderProps) {
 CardHeader.displayName = "CardHeader";
 
 const cardHeaderStyles = tv({
-  base: "flex items-center justify-between gap-4 px-4",
+  base: ["flex items-center justify-between gap-4", "px-4"],
   defaultVariants: {
     variant: "default",
   },
   variants: {
     variant: {
-      bordered: "min-h-12 border-b border-lo-contrast py-2",
+      bordered: ["min-h-12", "py-2", "border-b border-lo-contrast"],
       default: "my-4",
     },
   },
