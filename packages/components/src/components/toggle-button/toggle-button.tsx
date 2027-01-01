@@ -77,11 +77,9 @@ const groupedStyles = tv({
     "group-orientation-horizontal/toggle-button-group:not-first:border-s",
     "group-orientation-horizontal/toggle-button-group:first:rounded-s-sm",
     "group-orientation-horizontal/toggle-button-group:last:rounded-e-sm",
-
     "group-orientation-vertical/toggle-button-group:not-first:border-t",
     "group-orientation-vertical/toggle-button-group:first:rounded-t-sm",
     "group-orientation-vertical/toggle-button-group:last:rounded-b-sm",
-
     // it comes forward when focused, so that its ring shows over the next one
     "focus-visible:z-10",
   ],

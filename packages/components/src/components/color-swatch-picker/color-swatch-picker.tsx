@@ -83,11 +83,8 @@ const itemStyles = tv({
     "text-hi-contrast border-transparent",
 
     "hover:border-md-contrast",
-
     "disabled:cursor-not-allowed disabled:opacity-50",
-
     "pressed:border-hi-contrast",
-
     "selected:border-current",
 
     "selected:forced-colors:border-[Highlight]",

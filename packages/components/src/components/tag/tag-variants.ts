@@ -38,7 +38,6 @@ export const pressableTagVariants = tv({
     variant: {
       default: [
         "hover:border-hi-contrast hover:bg-tint-md-contrast",
-
         "pressed:border-hi-contrast pressed:bg-tint-hi-contrast",
       ],
       solid: ["hover:bg-accent-md-contrast", "pressed:bg-accent-hi-contrast"],

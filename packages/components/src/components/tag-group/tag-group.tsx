@@ -144,7 +144,6 @@ const removeButtonStyles = tv({
     "text-placeholder",
 
     "hover:text-lo-contrast",
-
     "pressed:text-hi-contrast",
   ],
 });

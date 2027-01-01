@@ -42,9 +42,8 @@ are its blocks, with a blank line between them:
    - **Interaction**: cursor, focus ring and text selection.
    - **Motion**: transitions and animations.
 3. **Color**: background, text, border and opacity, in one string.
-4. **Variants**, each in a block of its own, such as `hover:`, in the order of
-   Tailwind's CSS, where a later one usually wins. Only `data-` attributes with the
-   same prefix share a block, such as `has-data-[slot=slot-left]:`.
+4. **Variants**, such as `hover:`, with a string for each, in the order of
+   Tailwind's CSS, where a later one usually wins.
 5. **Forced colors**, for people who replace a site's colors with their own.
 
 ```ts
@@ -61,14 +60,10 @@ are its blocks, with a blank line between them:
 "border-md-contrast text-lo-contrast bg-transparent",
 
 "hover:border-hi-contrast hover:bg-tint-lo-contrast",
-
 "disabled:cursor-not-allowed disabled:opacity-50",
-
 "has-data-[slot=slot-left]:pl-3",
 "has-data-[slot=slot-right]:pr-3",
-
 "pressed:border-hi-contrast pressed:bg-tint-md-contrast",
-
 "selected:bg-tint-md-contrast",
 "selected:pressed:bg-tint-hi-contrast",
 
@@ -82,6 +77,9 @@ are its blocks, with a blank line between them:
 - **Keep a string to 80 characters**, and carry on in another below it.
 - **Use one string for a few classes** in a plain `className` or a `tv` variant,
   such as `"flex w-full"`. Everywhere else, each group gets a string of its own.
+- **Use a selector for a state**, such as `pressed:`, and a `tv` variant for what's
+  set once, such as an orientation, on the element that React Aria gives it to. A
+  `className` can't override a selector, as it's more specific than a plain class.
 - **Style an element with its own classes**, not its parent's, such as `*:block`.
 
 ## Hover and press

@@ -41,7 +41,6 @@ export function Description(props: DescriptionProps) {
         "text-lo-contrast",
 
         "group-invalid:error",
-
         "group-disabled:cursor-not-allowed group-disabled:opacity-50",
         props.className,
       )}

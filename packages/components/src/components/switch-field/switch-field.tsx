@@ -97,10 +97,9 @@ const thumbStyles = tv({
     "rounded-full",
     "transition duration-150 ease-out",
 
-    "bg-(--theme-default-text-lo-contrast)",
+    "text-lo-contrast bg-current",
 
-    "group-selected:bg-(--theme-default-text-on-accent) group-selected:translate-x-3",
-
+    "group-selected:text-on-accent group-selected:translate-x-3",
     "rtl:group-selected:-translate-x-3",
 
     "forced-colors:bg-[ButtonText]",

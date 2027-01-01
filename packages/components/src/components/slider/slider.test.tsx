@@ -173,15 +173,15 @@ test("allows overriding each part's styles with `className`", async () => {
   const thumb = screen.getByTestId("thumb");
   await expect.element(slider).toHaveClass("w-full");
   await expect.element(output).toHaveClass("group-disabled:opacity-50");
-  await expect.element(track).toHaveClass("justify-center");
-  await expect.element(thumb).toHaveClass("size-4");
+  await expect.element(track).toHaveClass("h-4");
+  await expect.element(thumb).toHaveClass("top-1/2");
 
   await screen.rerender(
     parts({
       output: "group-disabled:opacity-100",
       slider: "w-64",
-      thumb: "size-6",
-      track: "justify-start",
+      thumb: "top-0",
+      track: "h-8",
     }),
   );
 
@@ -189,10 +189,10 @@ test("allows overriding each part's styles with `className`", async () => {
   await expect.element(slider).not.toHaveClass("w-full");
   await expect.element(output).toHaveClass("group-disabled:opacity-100");
   await expect.element(output).not.toHaveClass("group-disabled:opacity-50");
-  await expect.element(track).toHaveClass("justify-start");
-  await expect.element(track).not.toHaveClass("justify-center");
-  await expect.element(thumb).toHaveClass("size-6");
-  await expect.element(thumb).not.toHaveClass("size-4");
+  await expect.element(track).toHaveClass("h-8");
+  await expect.element(track).not.toHaveClass("h-4");
+  await expect.element(thumb).toHaveClass("top-0");
+  await expect.element(thumb).not.toHaveClass("top-1/2");
 });
 
 test("gives refs to each of its parts", async () => {

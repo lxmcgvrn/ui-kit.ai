@@ -71,13 +71,9 @@ tester.run("class-order", classOrder as never, {
         "flex",
         "",
         "hover:bg-base",
-        "",
         "focus-visible:z-1",
-        "",
         "disabled:opacity-50 disabled:cursor-not-allowed",
-        "",
         "pressed:bg-base",
-        "",
         "selected:bg-base",
         "selected:pressed:bg-base",
       ],
@@ -94,30 +90,9 @@ tester.run("class-order", classOrder as never, {
       [
         "group-first/row:flex",
         "group-first/row:last:flex",
-        "",
         "group-last/row:border-b-0",
-        "",
         "hover:flex",
         "hover:before:flex",
-      ],
-    ),
-    invalid(
-      "gives `data-` attributes with the same prefix one block",
-      [
-        "has-data-[slot=a]:flex",
-        "in-data-a:focus-visible:flex",
-        "has-pressed:flex",
-        "has-data-[slot=b]:flex",
-        "in-data-b:flex",
-      ],
-      [
-        "in-data-a:focus-visible:flex",
-        "in-data-b:flex",
-        "",
-        "has-data-[slot=a]:flex",
-        "has-data-[slot=b]:flex",
-        "",
-        "has-pressed:flex",
       ],
     ),
     invalid(
@@ -236,7 +211,7 @@ tester.run("class-order", classOrder as never, {
     invalid(
       "reads the colons in brackets as part of a class",
       ["[&:focus-within]:px-1 hover:[&:not([a])]:px-1", "flex"],
-      ["flex", "", "[&:focus-within]:px-1", "", "hover:[&:not([a])]:px-1"],
+      ["flex", "", "[&:focus-within]:px-1", "hover:[&:not([a])]:px-1"],
     ),
     invalid(
       "moves a string with its comment, and keeps its classes together",
@@ -300,10 +275,8 @@ tester.run("class-order", classOrder as never, {
     "transition-colors ease-out",
 
     "disabled:cursor-not-allowed disabled:opacity-50",
-
     "in-data-field-group:focus-visible:outline-0",
     "in-data-field-group-segment:border-0",
-
     "has-data-[slot=slot-left]:pl-3",
     "has-data-[slot=slot-right]:pr-3",
   ],
@@ -324,24 +297,17 @@ tester.run("class-order", classOrder as never, {
 
     "group-orientation-horizontal/tabs:border-b",
     "group-orientation-horizontal/tabs:border-lo-contrast",
-
     "group-orientation-vertical/tabs:border-r",
     "group-orientation-vertical/tabs:border-lo-contrast",
-
     // outlines and tints the text, so that the tab's own corners, and its line, stay straight
     "before:absolute before:inset-1.5 before:-z-10 before:rounded-sm",
     "before:outline-focus before:transition-colors before:ease-out",
-
     "hover:text-hi-contrast",
     "hover:before:bg-tint-lo-contrast",
-
     "focus-visible:before:outline-2",
-
     "disabled:text-placeholder disabled:cursor-not-allowed",
-
     "pressed:text-hi-contrast",
     "pressed:before:bg-tint-md-contrast",
-
     "selected:border-(--theme-default-bg-accent-lo-contrast)",
     "selected:text-hi-contrast",
     "selected:disabled:text-lo-contrast",
@@ -352,7 +318,7 @@ tester.run("class-order", classOrder as never, {
       name: "allows a tab's classes",
     },
     {
-      code: 'tv({ base: [\n"flex",\n"px-2",\n\n"hover:px-3",\n\n"pressed:px-3"] })',
+      code: 'tv({ base: [\n"flex",\n"px-2",\n\n"hover:px-3",\n"pressed:px-3"] })',
       name: "allows sorted classes",
     },
     {

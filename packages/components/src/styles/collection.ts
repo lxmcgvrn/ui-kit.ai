@@ -67,17 +67,12 @@ export const collectionItemStyles = tv({
 
     // unless a keyboard is moving focus through the list
     "group-not-has-data-focus-visible/collection:hover:bg-tint-lo-contrast",
-
     // the accent color, in place of a ring
     "focus-visible:bg-accent-lo-contrast focus-visible:on-accent",
-
     "disabled:cursor-not-allowed disabled:opacity-50",
-
     "current:bg-tint-lo-contrast current:font-medium",
-
     // important, because the hover above is stronger than a plain `pressed:`
     "pressed:bg-tint-md-contrast!",
-
     // a selected row keeps its weight, unlike the current page, because medium text is wider
     "selected:bg-tint-lo-contrast",
 

@@ -72,7 +72,6 @@ const inputStyles = tv({
 
     // A search input draws its own clear button, as a FieldButton.
     "[&::-webkit-search-cancel-button]:appearance-none",
-
     "[&::-webkit-search-decoration]:appearance-none",
   ],
   extend: fieldVariants,

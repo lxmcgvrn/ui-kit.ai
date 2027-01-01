@@ -144,7 +144,6 @@ const cellStyles = tv({
     "border-lo-contrast",
 
     "group-last/row:border-b-0",
-
     "group-data-compact/table:first:pl-0",
     "group-data-compact/table:last:pr-0",
   ],
@@ -253,9 +252,7 @@ const columnWrapperStyles = tv({
     "border-lo-contrast text-lo-contrast",
 
     "hover:text-hi-contrast hover:cursor-pointer",
-
     "[&:focus-within]:z-20",
-
     "[&:hover]:z-20",
   ],
 });
@@ -401,11 +398,8 @@ const rowStyles = tv({
     "text-hi-contrast",
 
     "hover:bg-tint-lo-contrast hover:cursor-pointer hover:select-none",
-
     "disabled:text-placeholder disabled:cursor-not-allowed",
-
     "pressed:bg-tint-md-contrast",
-
     "selected:bg-tint-lo-contrast selected:select-none",
     "selected:pressed:bg-tint-md-contrast",
   ],

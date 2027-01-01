@@ -10,13 +10,9 @@ export const fieldVariants = tv({
     "text-hi-contrast",
 
     "group-invalid:error",
-
     "placeholder:text-placeholder",
-
     "invalid:error",
-
     "disabled:text-placeholder disabled:cursor-not-allowed",
-
     "in-data-field-group:rounded-none in-data-field-group:border-0",
     "in-data-field-group:bg-transparent",
     "in-data-field-group:focus-visible:outline-0",
@@ -33,16 +29,11 @@ export const fieldVariants = tv({
         "border-md-contrast bg-base-raised",
 
         "focus-within:border-hi-contrast",
-
         "focus:border-hi-contrast",
-
         "disabled:border-lo-contrast",
-
         "has-aria-expanded:border-hi-contrast",
-
         // focus is in the popover it opened
         "aria-expanded:border-hi-contrast",
-
         "hover:[&:not([data-disabled])]:border-hi-contrast",
 
         "forced-colors:border-[Highlight]",

@@ -135,28 +135,19 @@ const tabStyles = tv({
     "cursor-pointer outline-0",
     "transition-colors ease-out",
 
-    "text-lo-contrast",
+    "text-lo-contrast border-lo-contrast",
 
     "group-orientation-horizontal/tabs:border-b",
-    "group-orientation-horizontal/tabs:border-lo-contrast",
-
     "group-orientation-vertical/tabs:border-r",
-    "group-orientation-vertical/tabs:border-lo-contrast",
-
     // outlines and tints the text, so that the tab's own corners, and its line, stay straight
     "before:absolute before:inset-1.5 before:-z-10 before:rounded-sm",
     "before:outline-focus before:transition-colors before:ease-out",
-
     "hover:text-hi-contrast",
     "hover:before:bg-tint-lo-contrast",
-
     "focus-visible:before:outline-2",
-
     "disabled:text-placeholder disabled:cursor-not-allowed",
-
     "pressed:text-hi-contrast",
     "pressed:before:bg-tint-md-contrast",
-
     "selected:border-(--theme-default-bg-accent-lo-contrast)",
     "selected:text-hi-contrast",
     "selected:disabled:text-lo-contrast",

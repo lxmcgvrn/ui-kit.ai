@@ -12,17 +12,16 @@ import path from "node:path";
  * @property {string[]} classes
  * @property {string[]} comments
  * @property {[section: number, group: number, order: number]} rank Where it goes: its section, its group in that, then its place in Tailwind's CSS.
- * @property {string} block What it shares with the lines next to it that have no blank line between them.
+ * @property {string} key Lines with the same one stay together: their first variant, or their section.
  */
 
 /**
  * Sorts a list of class strings, so that every component's styles read the same
  * way, in blocks with a blank line between them: the name that other classes know
  * it by, such as `group/row`, its structure, one group to a string, its colors,
- * its variants, and last, what changes in forced colors. Each variant has a block
- * of its own, and `data-` attributes with the same prefix share one. What changes
- * with the width, such as `md:`, goes below the group that it changes. A string that
- * gets too long goes on in another.
+ * its variants, one to a string, and last, what changes in forced colors. What
+ * changes with the width, such as `md:`, goes below the group that it changes. A
+ * string that gets too long goes on in another.
  *
  * Tailwind says which CSS each class sets, which puts it in a group, and the
  * order of the variants, in which a later one wins. A string below a comment
@@ -83,7 +82,7 @@ const createRule = (tailwind) => ({
       });
       const sorted = sortLines(lines).map((line, index, all) => ({
         ...line,
-        hasGap: index > 0 && line.block !== all[index - 1]?.block,
+        hasGap: index > 0 && line.rank[0] !== all[index - 1]?.rank[0],
       }));
       // Prettier removes a blank line from a list that fits on one.
       const isOneLine = first.loc.start.line === last.loc.end.line;
@@ -208,17 +207,15 @@ const createRule = (tailwind) => ({
     }
 
     /**
-     * A class's first variant, without the value of a `data-` attribute.
+     * A class's first variant, such as `hover` in `hover:before:flex`.
      * @param {string} name
      */
-    function readBlock(name) {
-      const variant = tailwind.parseCandidate(name)[0]?.variants.at(-1);
-      const text = variant ? tailwind.printVariant(variant) : "";
-      return text.replace(DATA_VALUE, "$1");
+    function readFirstVariant(name) {
+      return readVariants(name).at(-1) ?? "";
     }
 
     /**
-     * @param {Omit<Line, 'block' | 'rank'>[]} lines
+     * @param {Omit<Line, 'key' | 'rank'>[]} lines
      */
     function sortLines(lines) {
       // Each place is among the classes given, so give them all at once.
@@ -242,17 +239,19 @@ const createRule = (tailwind) => ({
             ? `${index}`
             : [...rankOf(name).slice(0, 2), ...readVariants(name)].join(),
       );
-      return sortBlocks(
+      return sortByRank(
         [...groups.values()].flatMap((group) => {
           const names = group.map(({ name }) => name);
           // Prettier may have put them in another order.
           const sorted = names.toSorted(compareNames);
           const rank = rankOf(sorted[0] ?? "");
           return fillLines(sorted, names).map((classes, index) => ({
-            block:
-              rank[0] === VARIANTS ? readBlock(sorted[0] ?? "") : `${rank[0]}`,
             classes,
             comments: index === 0 ? (group[0]?.comments ?? []) : [],
+            key:
+              rank[0] === VARIANTS
+                ? readFirstVariant(sorted[0] ?? "")
+                : `${rank[0]}`,
             rank,
           }));
         }),
@@ -267,7 +266,7 @@ const createRule = (tailwind) => ({
         "`{{name}}` sets CSS that isn't in a group. Add it to one in `class-order.mjs`.",
       length: `Put a string of over ${MAX_LENGTH} characters in an array, which splits it.`,
       order:
-        "Sort these classes, or run `eslint --fix`. Start with a name, such as `group/row`, and a blank line. Then give each of these a string, in this order: icon size, position, size, layout, spacing, edges, text, interaction, motion. Then add a block for each of these, below a blank line: colors, each variant, and forced colors. Only `data-` variants with the same prefix share a block. Put `md:` and other widths in a string below the group they change. Split a string of over 80 characters.",
+        "Sort these classes, or run `eslint --fix`. Start with a name, such as `group/row`, and a blank line. Then give each of these a string, in this order: icon size, position, size, layout, spacing, edges, text, interaction, motion. Then add a block for each of these, below a blank line: colors, variants, with a string for each, and forced colors. Put `md:` and other widths in a string below the group they change. Split a string of over 80 characters.",
     },
     schema: [],
     type: "layout",
@@ -325,7 +324,7 @@ function readCommentsAbove(sourceCode, node) {
     );
 }
 
-/** @param {Omit<Line, 'block' | 'rank'> & { hasGap: boolean }} line */
+/** @param {Omit<Line, 'key' | 'rank'> & { hasGap: boolean }} line */
 function print({ classes, comments, hasGap }) {
   return (
     (hasGap ? "\n" : "") +
@@ -438,9 +437,6 @@ const [NAME, STRUCTURE, COLORS, VARIANTS, FORCED_COLORS] = [0, 1, 2, 3, 4];
 
 const COLOR = GROUPS.length - 1;
 
-/** The value in `has-data-[slot=left]`, for example. */
-const DATA_VALUE = /^((?:[a-z]+-)*data-).*/;
-
 /**
  * @param {Line['rank']} a
  * @param {Line['rank']} b
@@ -450,16 +446,14 @@ function compare(a, b) {
 }
 
 /**
- * Sorts lines by their place, then brings each block together, where the first
- * of its lines is.
+ * Sorts lines by their place, then brings each variant's together, where the
+ * first of them is.
  * @param {Line[]} lines
  */
-function sortBlocks(lines) {
+function sortByRank(lines) {
   const sorted = lines.toSorted((a, b) => compare(a.rank, b.rank));
-  const blocks = sorted.map(({ block }) => block);
-  return sorted.sort(
-    (a, b) => blocks.indexOf(a.block) - blocks.indexOf(b.block),
-  );
+  const keys = sorted.map(({ key }) => key);
+  return sorted.sort((a, b) => keys.indexOf(a.key) - keys.indexOf(b.key));
 }
 
 /**

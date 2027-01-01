@@ -49,18 +49,24 @@ export function Slider<T extends number | number[] = number>(
   return (
     <RACSlider
       {...props}
-      className={mergeClassName(sliderStyles(), props.className)}
+      className={composeRenderProps(
+        props.className,
+        (className, { orientation }) =>
+          sliderStyles({ className, orientation }),
+      )}
     />
   );
 }
 Slider.displayName = "Slider";
 
 const sliderStyles = tv({
-  base: [
-    "orientation-vertical:flex orientation-vertical:w-fit",
-    "orientation-vertical:flex-col orientation-vertical:items-center",
-  ],
   extend: trackLayoutStyles,
+  variants: {
+    orientation: {
+      horizontal: "",
+      vertical: "flex w-fit flex-col items-center",
+    },
+  },
 });
 
 /* -----------------------------------------------------------------------------
@@ -105,16 +111,23 @@ export function SliderTrack(props: SliderTrackProps) {
   return (
     <RACSliderTrack
       {...props}
-      className={mergeClassName(sliderTrackStyles(), props.className)}
+      className={composeRenderProps(
+        props.className,
+        (className, { orientation }) =>
+          sliderTrackStyles({ className, orientation }),
+      )}
     >
-      {composeRenderProps(props.children, (children = <SliderThumb />) => (
-        <>
-          <div className={grooveStyles()}>
-            <RACSliderFill className={trackFillStyles()} />
-          </div>
-          {children}
-        </>
-      ))}
+      {composeRenderProps(
+        props.children,
+        (children = <SliderThumb />, { orientation }) => (
+          <>
+            <div className={grooveStyles({ orientation })}>
+              <RACSliderFill className={trackFillStyles()} />
+            </div>
+            {children}
+          </>
+        ),
+      )}
     </RACSliderTrack>
   );
 }
@@ -123,29 +136,27 @@ SliderTrack.displayName = "SliderTrack";
 // The track is a thumb shorter than its groove, so that a thumb stays inside it at either end.
 const sliderTrackStyles = tv({
   base: [
-    "group/slider-track",
-
     "col-span-full flex items-center justify-center",
 
     "disabled:opacity-50",
-
-    "orientation-horizontal:mx-2 orientation-horizontal:h-4",
-
-    "orientation-vertical:my-2 orientation-vertical:h-40 orientation-vertical:w-4",
   ],
+  variants: {
+    orientation: {
+      horizontal: "mx-2 h-4",
+      vertical: "my-2 h-40 w-4",
+    },
+  },
 });
 
 const grooveStyles = tv({
-  base: [
-    "absolute",
-
-    "group-orientation-horizontal/slider-track:-inset-x-2",
-
-    "group-orientation-vertical/slider-track:-inset-y-2",
-    "group-orientation-vertical/slider-track:h-auto",
-    "group-orientation-vertical/slider-track:w-1.5",
-  ],
+  base: "absolute",
   extend: trackStyles,
+  variants: {
+    orientation: {
+      horizontal: "-inset-x-2",
+      vertical: "-inset-y-2 h-auto w-1.5",
+    },
+  },
 });
 
 /* -----------------------------------------------------------------------------
@@ -166,7 +177,9 @@ export function SliderThumb(props: SliderThumbProps) {
   return (
     <RACSliderThumb
       {...props}
-      className={mergeClassName(thumbStyles(), props.className)}
+      className={composeRenderProps(props.className, (className, { state }) =>
+        thumbStyles({ className, orientation: state.orientation }),
+      )}
     />
   );
 }
@@ -179,15 +192,15 @@ const thumbStyles = tv({
     "focus-ring",
     "transition-colors ease-out",
 
-    "border-(--theme-default-bg-accent-lo-contrast)",
-    "bg-(--theme-default-text-on-accent)",
-
-    "group-orientation-horizontal/slider-track:top-1/2",
-
-    "group-orientation-vertical/slider-track:left-1/2",
+    "text-on-accent border-(--theme-default-bg-accent-lo-contrast) bg-current",
 
     "hover:border-(--theme-default-bg-accent-md-contrast)",
-
     "dragging:border-(--theme-default-bg-accent-hi-contrast)",
   ],
+  variants: {
+    orientation: {
+      horizontal: "top-1/2",
+      vertical: "left-1/2",
+    },
+  },
 });

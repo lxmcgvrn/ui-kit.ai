@@ -32,7 +32,6 @@ export const choiceButtonStyles = tv({
     "text-hi-contrast",
 
     "invalid:error",
-
     "disabled:cursor-not-allowed disabled:opacity-50",
   ],
 });
@@ -58,14 +57,12 @@ export const choiceBoxStyles = tv({
         "bg-base-raised",
 
         "group-hover:border-hi-contrast group-hover:bg-tint-lo-contrast",
-
         "group-pressed:border-hi-contrast group-pressed:bg-tint-md-contrast",
       ],
       true: [
         "bg-accent-lo-contrast",
 
         "group-hover:bg-accent-md-contrast",
-
         "group-pressed:bg-accent-hi-contrast",
       ],
     },

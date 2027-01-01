@@ -13,16 +13,11 @@ export const overlayStyles = tv({
     "border-lo-contrast bg-base-raised text-hi-contrast",
 
     "placement-left:[--origin-x:var(--spacing)]",
-
     "placement-right:[--origin-x:--spacing(-1)]",
-
     "placement-top:[--origin-y:var(--spacing)]",
-
     "placement-bottom:[--origin-y:--spacing(-1)]",
-
     "entering:translate-y-(--origin-y) entering:translate-x-(--origin-x)",
     "entering:opacity-0",
-
     // ensure content behind is immediately interactive
     "exiting:pointer-events-none",
     "exiting:translate-y-(--origin-y) exiting:translate-x-(--origin-x)",
@@ -43,9 +38,7 @@ export const overlayArrowStyles = tv({
     "stroke-(--theme-default-border-lo-contrast) stroke-1",
 
     "group-placement-left:-rotate-90",
-
     "group-placement-right:rotate-90",
-
     "group-placement-bottom:rotate-180",
 
     "forced-colors:fill-[Canvas] forced-colors:stroke-[ButtonBorder]",

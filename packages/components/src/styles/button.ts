@@ -11,10 +11,8 @@ export const buttonStyles = tv({
     "transition-colors ease-out",
 
     "disabled:cursor-not-allowed disabled:opacity-50",
-
     "in-data-field-group:focus-visible:outline-0",
     "in-data-field-group-segment:border-0",
-
     "has-data-[slot=slot-left]:pl-3",
     "has-data-[slot=slot-right]:pr-3",
   ],
@@ -33,7 +31,6 @@ export const buttonStyles = tv({
         "on-accent text-on-accent border-md-contrast bg-accent-lo-contrast",
 
         "hover:bg-accent-md-contrast",
-
         "pressed:bg-accent-hi-contrast",
       ],
       secondary: [
@@ -42,16 +39,13 @@ export const buttonStyles = tv({
         "border-md-contrast text-lo-contrast bg-transparent",
 
         "hover:border-hi-contrast hover:bg-tint-lo-contrast",
-
         "focus-visible:border-hi-contrast",
-
         "pressed:border-hi-contrast pressed:bg-tint-md-contrast",
       ],
       tertiary: [
         "text-lo-contrast border-transparent bg-transparent",
 
         "hover:bg-tint-lo-contrast",
-
         "pressed:bg-tint-md-contrast",
       ],
     },

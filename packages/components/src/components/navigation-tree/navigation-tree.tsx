@@ -155,7 +155,6 @@ export function NavigationTreeItem<T extends object>(
 
           // the link, rather than the row, is what's pressed
           "has-pressed:bg-tint-md-contrast!",
-
           // the folded item that hides the current page
           "data-current-ancestor:not-expanded:font-medium",
         ],
