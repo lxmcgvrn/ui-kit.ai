@@ -65,11 +65,21 @@ const heroStyles = tv({
 
 function ChatMessages() {
   return (
-    <Card className="bg-base-raised/50 h-[180px] w-[360px] p-4 shadow-xl backdrop-blur-3xl">
+    <Card className={chatMessagesStyles()}>
       <ChatDefault />
     </Card>
   );
 }
+
+const chatMessagesStyles = tv({
+  base: [
+    "h-[180px] w-[360px]",
+    "p-4",
+    "shadow-xl",
+
+    "bg-base-raised/50 backdrop-blur-3xl",
+  ],
+});
 
 function ChatReactionControls() {
   return (

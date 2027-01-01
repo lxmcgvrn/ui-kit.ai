@@ -69,7 +69,13 @@ export function Tooltip({ children, ...props }: TooltipProps) {
 Tooltip.displayName = "Tooltip";
 
 const tooltipStyles = tv({
-  base: "inline-flex max-w-xs items-center gap-1 px-2 py-1 text-sm shadow-md",
+  base: [
+    "max-w-xs",
+    "inline-flex items-center gap-1",
+    "px-2 py-1",
+    "shadow-md",
+    "text-sm",
+  ],
   extend: overlayStyles,
 });
 

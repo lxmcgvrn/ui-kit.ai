@@ -266,7 +266,7 @@ const createRule = (tailwind) => ({
         "`{{name}}` sets CSS that isn't in a group. Add it to one in `class-order.mjs`.",
       length: `Put a string of over ${MAX_LENGTH} characters in an array, which splits it.`,
       order:
-        "Sort these classes, or run `eslint --fix`. Start with a name, such as `group/row`, and a blank line. Then give each of these a string, in this order: icon size, position, size, layout, spacing, edges, text, interaction, motion. Then add a block for each of these, below a blank line: colors, variants, with a string for each, and forced colors. Put `md:` and other widths in a string below the group they change. Split a string of over 80 characters.",
+        "Sort these classes, or run `eslint --fix`. Start with a name, such as `group/row`, and a blank line. Then give each of these a string, in this order: icon size, position, size, layout, spacing, edges, text, interaction, motion. Then add a block for each of these, below a blank line: colors, variants, with a string for each, and forced colors. Put `md:` and other widths in a string below the group they change. Split a string of over 60 characters.",
     },
     schema: [],
     type: "layout",
@@ -332,8 +332,8 @@ function print({ classes, comments, hasGap }) {
   );
 }
 
-/** As wide as Prettier lets code be. */
-const MAX_LENGTH = 80;
+/** Short enough to read at a glance, and to fit Prettier's 80 when indented. */
+const MAX_LENGTH = 60;
 
 /**
  * @param {TSESTree.Node | null} node

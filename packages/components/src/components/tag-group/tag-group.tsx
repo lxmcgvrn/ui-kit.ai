@@ -124,7 +124,7 @@ export function TagListItem({ intent, ...props }: TagListItemProps) {
 TagListItem.displayName = "TagListItem";
 
 const tagListItemStyles = tv({
-  base: "cursor-default disabled:cursor-not-allowed disabled:opacity-50",
+  base: ["cursor-default", "disabled:cursor-not-allowed disabled:opacity-50"],
   extend: pressableTagVariants,
   variants: {
     variant: {

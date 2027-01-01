@@ -28,7 +28,8 @@ export const buttonStyles = tv({
       primary: [
         "shadow-xs",
 
-        "on-accent text-on-accent border-md-contrast bg-accent-lo-contrast",
+        "text-on-accent border-md-contrast bg-accent-lo-contrast",
+        "on-accent",
 
         "hover:bg-accent-md-contrast",
         "pressed:bg-accent-hi-contrast",

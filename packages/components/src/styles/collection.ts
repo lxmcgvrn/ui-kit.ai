@@ -48,7 +48,13 @@ export const collectionSectionStyles = tv({
  * The heading of a section of rows.
  */
 export const collectionHeaderStyles = tv({
-  base: "text-lo-contrast col-span-full mb-1.25 px-2 py-1.25 text-sm font-medium",
+  base: [
+    "col-span-full",
+    "mb-1.25 px-2 py-1.25",
+    "text-sm font-medium",
+
+    "text-lo-contrast",
+  ],
 });
 
 /**

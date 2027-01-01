@@ -96,19 +96,20 @@ tester.run("class-order", classOrder as never, {
       ],
     ),
     invalid(
-      "splits a string of over 80 characters, and fills each line",
+      "splits a string of over 60 characters, and fills each line",
       [
         "orientation-vertical:flex orientation-vertical:w-fit orientation-vertical:flex-col orientation-vertical:items-center",
       ],
       [
         "orientation-vertical:flex orientation-vertical:w-fit",
-        "orientation-vertical:flex-col orientation-vertical:items-center",
+        "orientation-vertical:flex-col",
+        "orientation-vertical:items-center",
       ],
     ),
     {
       code: `tv({ base: "${"flex ".repeat(17)}px-2" })`,
       errors: [{ messageId: "length" }],
-      name: "puts a string of over 80 characters in an array",
+      name: "puts a string of over 60 characters in an array",
       output: `tv({ base: ["${"flex ".repeat(17)}px-2"] })`,
     },
     invalid(
@@ -300,8 +301,9 @@ tester.run("class-order", classOrder as never, {
     "group-orientation-vertical/tabs:border-r",
     "group-orientation-vertical/tabs:border-lo-contrast",
     // outlines and tints the text, so that the tab's own corners, and its line, stay straight
-    "before:absolute before:inset-1.5 before:-z-10 before:rounded-sm",
-    "before:outline-focus before:transition-colors before:ease-out",
+    "before:absolute before:inset-1.5 before:-z-10",
+    "before:outline-focus before:rounded-sm",
+    "before:transition-colors before:ease-out",
     "hover:text-hi-contrast",
     "hover:before:bg-tint-lo-contrast",
     "focus-visible:before:outline-2",

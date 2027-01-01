@@ -56,8 +56,10 @@ export const choiceBoxStyles = tv({
       false: [
         "bg-base-raised",
 
-        "group-hover:border-hi-contrast group-hover:bg-tint-lo-contrast",
-        "group-pressed:border-hi-contrast group-pressed:bg-tint-md-contrast",
+        "group-hover:border-hi-contrast",
+        "group-hover:bg-tint-lo-contrast",
+        "group-pressed:border-hi-contrast",
+        "group-pressed:bg-tint-md-contrast",
       ],
       true: [
         "bg-accent-lo-contrast",

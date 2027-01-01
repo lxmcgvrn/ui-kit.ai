@@ -187,7 +187,7 @@ export function CalendarGrid({
       </caption>
       <RACCalendarGridHeader>
         {(day) => (
-          <RACCalendarHeaderCell className="text-lo-contrast h-7.25 w-8.25 text-center text-xs font-normal">
+          <RACCalendarHeaderCell className={headerCellStyles()}>
             {day}
           </RACCalendarHeaderCell>
         )}
@@ -199,6 +199,15 @@ export function CalendarGrid({
   );
 }
 CalendarGrid.displayName = "CalendarGrid";
+
+const headerCellStyles = tv({
+  base: [
+    "h-7.25 w-8.25",
+    "text-center text-xs font-normal",
+
+    "text-lo-contrast",
+  ],
+});
 
 function CalendarCell(props: RACCalendarCellProps) {
   const { date } = props;
@@ -267,21 +276,27 @@ const bandStyles = tv({
     "from-(--theme-default-bg-tint-md-contrast)",
 
     "group-selected/day:bg-tint-md-contrast",
-    "group-selection-start/day:inset-s-0.5 group-selection-start/day:rounded-s-full",
-    "group-selection-end/day:inset-e-0.5 group-selection-end/day:rounded-e-full",
-    "in-[td:first-child]:inset-s-0.5 in-[td:first-child]:rounded-s-full",
-    "in-[td:last-child]:inset-e-0.5 in-[td:last-child]:rounded-e-full",
+    "group-selection-start/day:inset-s-0.5",
+    "group-selection-start/day:rounded-s-full",
+    "group-selection-end/day:inset-e-0.5",
+    "group-selection-end/day:rounded-e-full",
+    "in-[td:first-child]:inset-s-0.5",
+    "in-[td:first-child]:rounded-s-full",
+    "in-[td:last-child]:inset-e-0.5",
+    "in-[td:last-child]:rounded-e-full",
   ],
   variants: {
     endsLater: {
       true: [
-        "group-selected/day:bg-transparent group-selected/day:bg-linear-to-r",
+        "group-selected/day:bg-transparent",
+        "group-selected/day:bg-linear-to-r",
         "group-selected/day:rtl:bg-linear-to-l",
       ],
     },
     startsEarlier: {
       true: [
-        "group-selected/day:bg-transparent group-selected/day:bg-linear-to-l",
+        "group-selected/day:bg-transparent",
+        "group-selected/day:bg-linear-to-l",
         "group-selected/day:rtl:bg-linear-to-r",
       ],
     },

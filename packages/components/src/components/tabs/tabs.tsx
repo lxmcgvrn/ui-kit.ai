@@ -140,8 +140,9 @@ const tabStyles = tv({
     "group-orientation-horizontal/tabs:border-b",
     "group-orientation-vertical/tabs:border-r",
     // outlines and tints the text, so that the tab's own corners, and its line, stay straight
-    "before:absolute before:inset-1.5 before:-z-10 before:rounded-sm",
-    "before:outline-focus before:transition-colors before:ease-out",
+    "before:absolute before:inset-1.5 before:-z-10",
+    "before:outline-focus before:rounded-sm",
+    "before:transition-colors before:ease-out",
     "hover:text-hi-contrast",
     "hover:before:bg-tint-lo-contrast",
     "focus-visible:before:outline-2",

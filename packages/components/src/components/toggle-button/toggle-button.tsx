@@ -72,7 +72,9 @@ const toggleButtonStyles = tv({
 const groupedStyles = tv({
   base: [
     // its border is only the line before it
-    "rounded-none border-0 border-inherit! bg-clip-padding shadow-none",
+    "rounded-none border-0 border-inherit! shadow-none",
+
+    "bg-clip-padding",
 
     "group-orientation-horizontal/toggle-button-group:not-first:border-s",
     "group-orientation-horizontal/toggle-button-group:first:rounded-s-sm",

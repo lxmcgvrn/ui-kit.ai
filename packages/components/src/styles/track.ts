@@ -34,7 +34,14 @@ export const trackStyles = tv({
  * The filled part of a track, which is as wide as its value.
  */
 export const trackFillStyles = tv({
-  base: "bg-accent-lo-contrast h-full rounded-full forced-colors:bg-[Highlight]",
+  base: [
+    "h-full",
+    "rounded-full",
+
+    "bg-accent-lo-contrast",
+
+    "forced-colors:bg-[Highlight]",
+  ],
   variants: {
     isIndeterminate: {
       true: "animate-indeterminate w-2/5",

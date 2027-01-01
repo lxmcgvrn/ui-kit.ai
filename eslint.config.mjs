@@ -136,9 +136,9 @@ const RESTRICTED_SYNTAX = [
   {
     // A longer class list rarely fits on a line.
     message:
-      "Move a class list of over 70 characters to `tv`, as an array with a string for each group of related classes.",
+      "Move a class list of over 60 characters to `tv`, as an array with a string for each group of related classes.",
     selector:
-      "JSXAttribute[name.name=/[cC]lassName$/] :matches(Literal[value=/^[^]{71,}$/], TemplateElement[value.raw=/^[^]{71,}$/])",
+      "JSXAttribute[name.name=/[cC]lassName$/] :matches(Literal[value=/^(?=\\S+\\s)[^]{61,}$/], TemplateElement[value.raw=/^(?=\\S+\\s)[^]{61,}$/])",
   },
 ];
 
