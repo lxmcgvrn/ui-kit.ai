@@ -42,13 +42,13 @@ export function SwitchField(props: SwitchFieldProps) {
   return (
     <RACSwitchField
       {...props}
-      className={mergeClassName(fieldStyles(), props.className)}
+      className={mergeClassName(switchFieldStyles(), props.className)}
     />
   );
 }
 SwitchField.displayName = "SwitchField";
 
-const fieldStyles = tv({
+const switchFieldStyles = tv({
   base: "[--choice-indent:--spacing(10)]",
   extend: choiceFieldStyles,
 });

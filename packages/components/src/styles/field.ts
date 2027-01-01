@@ -1,6 +1,6 @@
 import { tv } from "tailwind-variants";
 
-export const fieldVariants = tv({
+export const fieldStyles = tv({
   base: [
     "px-3 py-1.25",
     "rounded-sm",

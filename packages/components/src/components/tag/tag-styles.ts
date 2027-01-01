@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 import { intentStyles } from "../../styles/intent";
 
-export const tagVariants = tv({
+export const tagStyles = tv({
   base: [
     "svg-lh",
     "inline-flex shrink-0 items-center justify-center gap-1.5",
@@ -35,8 +35,8 @@ export const tagVariants = tv({
 /**
  * A tag that can be pressed, such as a `TagButton` or `TagLink`.
  */
-export const pressableTagVariants = tv({
-  extend: tagVariants,
+export const pressableTagStyles = tv({
+  extend: tagStyles,
   variants: {
     variant: {
       default: [

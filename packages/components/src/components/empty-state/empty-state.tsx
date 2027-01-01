@@ -63,11 +63,7 @@ export function EmptyState({
       ) : null}
 
       {actions && actions.length > 0 ? (
-        <div
-          className={actionsStyle({
-            actions: actions.length,
-          })}
-        >
+        <div className="mx-auto grid auto-cols-fr grid-flow-col gap-2">
           {actions[0]}
           {actions[1]}
         </div>
@@ -84,14 +80,4 @@ const emptyStateStyles = tv({
     "p-6",
     "text-center text-balance",
   ],
-});
-
-const actionsStyle = tv({
-  base: "mx-auto",
-  variants: {
-    actions: {
-      1: "",
-      2: "grid grid-cols-2 gap-2",
-    },
-  },
 });

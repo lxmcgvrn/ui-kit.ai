@@ -57,6 +57,11 @@ tester.run("class-order", classOrder as never, {
       ],
     ),
     invalid(
+      "puts the color of an underline with the other colors",
+      ["underline decoration-current", "", "text-hi-contrast"],
+      ["underline", "", "decoration-current text-hi-contrast"],
+    ),
+    invalid(
       "leaves a blank line, then gives each variant a string, in Tailwind's order",
       [
         "selected:bg-base",

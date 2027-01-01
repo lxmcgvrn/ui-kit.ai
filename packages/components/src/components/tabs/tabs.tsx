@@ -39,14 +39,24 @@ export function Tabs(props: TabsProps) {
   return (
     <RACTabs
       {...props}
-      className={mergeClassName(
-        "flex w-full orientation-horizontal:flex-col",
+      className={composeRenderProps(
         props.className,
+        (className, { orientation }) => tabsStyles({ className, orientation }),
       )}
     />
   );
 }
 Tabs.displayName = "Tabs";
+
+const tabsStyles = tv({
+  base: "flex w-full",
+  variants: {
+    orientation: {
+      horizontal: "flex-col",
+      vertical: "flex-row",
+    },
+  },
+});
 
 /* -----------------------------------------------------------------------------
  * TabList

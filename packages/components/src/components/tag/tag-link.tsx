@@ -9,7 +9,7 @@ import type { Tag, TagCommonProps } from "./tag";
 
 import { mergeClassName } from "../../lib/merge-class-name";
 import { renderSlot, Slot } from "../../types/slotted-node";
-import { pressableTagVariants } from "./tag-variants";
+import { pressableTagStyles } from "./tag-styles";
 
 export interface TagLinkProps extends RACLinkProps, TagCommonProps {
   /**
@@ -36,7 +36,7 @@ export const TagLink = ({
     <RACLink
       {...props}
       className={mergeClassName(
-        pressableTagVariants({ intent, isDashed, variant }),
+        pressableTagStyles({ intent, isDashed, variant }),
         className,
       )}
       ref={ref}

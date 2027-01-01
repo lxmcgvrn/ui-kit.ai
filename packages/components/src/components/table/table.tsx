@@ -169,7 +169,7 @@ const cellSkeletonStyles = tv({
     alignment: {
       center: "mx-auto",
       end: "ml-auto",
-      start: "",
+      start: "mr-auto",
     },
   },
 });

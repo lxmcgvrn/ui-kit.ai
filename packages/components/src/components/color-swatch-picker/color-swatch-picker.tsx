@@ -7,6 +7,7 @@ import type {
 } from "react-aria-components";
 
 import {
+  composeRenderProps,
   ColorSwatchPicker as RACColorSwatchPicker,
   ColorSwatchPickerItem as RACColorSwatchPickerItem,
 } from "react-aria-components";
@@ -35,14 +36,23 @@ export function ColorSwatchPicker(props: ColorSwatchPickerProps) {
   return (
     <RACColorSwatchPicker
       {...props}
-      className={mergeClassName(
-        "flex w-fit flex-wrap gap-1 layout-stack:flex-col",
-        props.className,
+      className={composeRenderProps(props.className, (className, { layout }) =>
+        colorSwatchPickerStyles({ className, layout }),
       )}
     />
   );
 }
 ColorSwatchPicker.displayName = "ColorSwatchPicker";
+
+const colorSwatchPickerStyles = tv({
+  base: "flex w-fit flex-wrap gap-1",
+  variants: {
+    layout: {
+      grid: "flex-row",
+      stack: "flex-col",
+    },
+  },
+});
 
 /* -----------------------------------------------------------------------------
  * ColorSwatchPickerItem

@@ -43,7 +43,10 @@ export function Toolbar({
     >
       <RACToolbar
         {...props}
-        className={mergeClassName(toolbarStyles(), props.className)}
+        className={mergeClassName(
+          toolbarStyles({ orientation }),
+          props.className,
+        )}
         orientation={orientation}
       />
     </RACProvider>
@@ -52,5 +55,11 @@ export function Toolbar({
 Toolbar.displayName = "Toolbar";
 
 const toolbarStyles = tv({
-  base: ["w-fit", "flex items-center gap-1.5", "orientation-vertical:flex-col"],
+  base: "flex w-fit items-center gap-1.5",
+  variants: {
+    orientation: {
+      horizontal: "flex-row",
+      vertical: "flex-col",
+    },
+  },
 });

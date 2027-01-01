@@ -63,7 +63,7 @@ const sliderStyles = tv({
   extend: trackLayoutStyles,
   variants: {
     orientation: {
-      horizontal: "",
+      horizontal: "grid",
       vertical: "flex w-fit flex-col items-center",
     },
   },

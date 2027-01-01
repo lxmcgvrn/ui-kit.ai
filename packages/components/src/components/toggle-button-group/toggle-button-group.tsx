@@ -52,7 +52,7 @@ const toggleButtonGroupStyles = tv({
   ],
   variants: {
     orientation: {
-      horizontal: "",
+      horizontal: "flex-row",
       vertical: "flex-col",
     },
   },

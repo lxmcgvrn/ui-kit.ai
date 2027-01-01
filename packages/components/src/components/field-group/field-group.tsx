@@ -6,7 +6,7 @@ import { type ForwardedRef } from "react";
 import { composeRenderProps, Group as RACGroup } from "react-aria-components";
 import { tv } from "tailwind-variants";
 
-import { fieldVariants } from "../../styles/field-variants";
+import { fieldStyles } from "../../styles/field";
 
 /* -----------------------------------------------------------------------------
  * FieldGroup
@@ -56,7 +56,7 @@ const fieldGroupStyles = tv({
 
     "has-data-field-group-segment:focus-visible:outline-0",
   ],
-  extend: fieldVariants,
+  extend: fieldStyles,
 });
 
 /* -----------------------------------------------------------------------------

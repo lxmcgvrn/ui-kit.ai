@@ -1,21 +1,11 @@
 import type { ReactNode } from "react";
 
-import { tv, twMerge } from "tailwind-variants";
+import { twMerge } from "tailwind-variants";
 
 /**
  * Up to two actions, such as buttons.
  */
 export type ActionNodes = [ReactNode, ReactNode?];
-
-const actionsStyles = tv({
-  base: "shrink-0",
-  variants: {
-    actions: {
-      1: "",
-      2: "flex gap-2",
-    },
-  },
-});
 
 /**
  * Renders up to two actions, side by side.
@@ -32,9 +22,7 @@ export function renderActionNodes({
   }
 
   return (
-    <div
-      className={twMerge(actionsStyles({ actions: actions.length }), className)}
-    >
+    <div className={twMerge("flex shrink-0 gap-2", className)}>
       {actions[0]}
       {actions[1]}
     </div>

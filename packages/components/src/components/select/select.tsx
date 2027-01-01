@@ -21,7 +21,7 @@ import type { OptionsSchema } from "../../types/options";
 
 import { mergeClassName } from "../../lib/merge-class-name";
 import { collectionPopoverStyles } from "../../styles/collection";
-import { fieldVariants } from "../../styles/field-variants";
+import { fieldStyles } from "../../styles/field";
 import { renderSlot, type SlotNode } from "../../types/slotted-node";
 import { OptionRenderer } from "../options/options";
 import { Popover } from "../popover/popover";
@@ -174,7 +174,7 @@ const selectButtonStyles = tv({
     "has-data-[slot=slot-left]:pl-2",
     "has-data-[slot=slot-right]:pr-2",
   ],
-  extend: fieldVariants,
+  extend: fieldStyles,
 });
 
 const selectValueStyles = tv({

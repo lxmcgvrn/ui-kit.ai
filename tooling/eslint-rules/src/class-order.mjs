@@ -392,7 +392,10 @@ const GROUPS = [
   // edges
   [/^box-shadow$/, /^border.*-(radius|style|width)$/],
   // text
-  [/^(font|letter|line-height|list|overflow-wrap|text|white-space|word)/],
+  [
+    /^(font|letter|line-height|list|overflow-wrap|white-space|word)/,
+    /^text-(?!decoration-color)/,
+  ],
   // interaction: how it answers a pointer or keyboard
   [/^(appearance|cursor|outline|pointer-events|resize|user-select)/],
   // motion
@@ -401,6 +404,7 @@ const GROUPS = [
   [
     /^(--theme|--tw-gradient|background|fill|filter|opacity|stroke)/,
     /^(border.*color|color|forced-color-adjust)$/,
+    /^(-webkit-)?text-decoration-color$/,
   ],
 ];
 

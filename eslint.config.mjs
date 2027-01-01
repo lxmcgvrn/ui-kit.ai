@@ -154,6 +154,17 @@ const RESTRICTED_SYNTAX = [
       )
       .join(),
   },
+  {
+    message:
+      "End the name of a `tv` call in `Styles`, as in `buttonStyles`, so that they read alike.",
+    selector:
+      "VariableDeclarator[init.callee.name='tv']:not([id.name=/Styles$/])",
+  },
+  {
+    message:
+      "Leave out a value with no classes, or say what it looks like, such as `flex-row`.",
+    selector: "CallExpression[callee.name='tv'] Property > Literal[value='']",
+  },
 ];
 
 /** @type {import('eslint').Linter.Config} */
@@ -241,6 +252,12 @@ const tailwindComponents = {
               "Give the element classes of its own, instead of styling it from around it.",
             // Such as `*:border-0`, `**:[input]:block`, `[&>*]:p-2` or `[&_svg]:size-4`.
             pattern: String.raw`(?:^|:)(?:\*{1,2}:|\[[^\]]*&\)?[\s_>+~])`,
+          },
+          {
+            message:
+              "Use a `tv` variant, as this is set once, so that a `className` can override it.",
+            // But not `group-orientation-*`, for an element that isn't given it.
+            pattern: "(?:^|:)(?:layout|orientation)-[a-z]+:",
           },
         ],
       },

@@ -21,7 +21,7 @@ import type { Intent } from "../../types/intent";
 import type { Tag } from "../tag/tag";
 
 import { mergeClassName } from "../../lib/merge-class-name";
-import { pressableTagVariants } from "../tag/tag-variants";
+import { pressableTagStyles } from "../tag/tag-styles";
 
 /* -----------------------------------------------------------------------------
  * TagGroup
@@ -125,7 +125,7 @@ TagListItem.displayName = "TagListItem";
 
 const tagListItemStyles = tv({
   base: ["cursor-default", "disabled:cursor-not-allowed disabled:opacity-50"],
-  extend: pressableTagVariants,
+  extend: pressableTagStyles,
 });
 
 const removeButtonStyles = tv({
