@@ -66,7 +66,7 @@ const dialogStyles = tv({
     "text-left",
     "outline-0",
 
-    "bg-base-raised text-lo-contrast border-lo-contrast",
+    "border-lo-contrast bg-base-raised text-lo-contrast",
 
     "[[data-placement]>&]:p-4",
   ],

@@ -37,7 +37,7 @@ export function AllComponentsCards() {
 const frameStyles = tv({
   base: [
     "overflow-hidden rounded-lg",
-    "border-lo-contrast group-hover:border-md-contrast border",
+    "border border-lo-contrast group-hover:border-md-contrast",
     "transition-colors",
   ],
 });
@@ -59,7 +59,7 @@ async function getImages(slug: string) {
 async function Screenshot({ page }: { page: Page }) {
   const images = await getImages(page.slug);
   if (!images) {
-    return <div className="bg-base-raised aspect-video" />;
+    return <div className="aspect-video bg-base-raised" />;
   }
 
   return (

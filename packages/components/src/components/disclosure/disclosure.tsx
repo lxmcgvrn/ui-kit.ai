@@ -126,7 +126,7 @@ export function DisclosureButton({
             aria-hidden
             className="transition-transform ease-out in-aria-expanded:rotate-90"
           />
-          <span className="text-hi-contrast flex-1 py-1.25">{children}</span>
+          <span className="flex-1 py-1.25 text-hi-contrast">{children}</span>
         </>
       ))}
     </RACButton>

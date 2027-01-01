@@ -26,8 +26,8 @@ export const tagVariants = tv({
       true: "border-dashed",
     },
     variant: {
-      default: "bg-tint-lo-contrast border-md-contrast text-lo-contrast",
-      solid: "bg-accent-lo-contrast border-md-contrast text-on-accent",
+      default: "border-md-contrast bg-tint-lo-contrast text-lo-contrast",
+      solid: "border-md-contrast bg-accent-lo-contrast text-on-accent",
     },
   },
 });

@@ -83,7 +83,7 @@ const cardHeaderStyles = tv({
   },
   variants: {
     variant: {
-      bordered: "border-lo-contrast min-h-12 border-b py-2",
+      bordered: "min-h-12 border-b border-lo-contrast py-2",
       default: "my-4",
     },
   },

@@ -189,7 +189,7 @@ function FilterMenuField({
             variant="tertiary"
           >
             {name}{" "}
-            <span className="text-hi-contrast truncate">
+            <span className="truncate text-hi-contrast">
               {picked.join(", ")}
             </span>
           </Button>

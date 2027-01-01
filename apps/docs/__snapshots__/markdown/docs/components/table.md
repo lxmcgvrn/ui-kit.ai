@@ -98,7 +98,7 @@ import { Button, Cell, Column, Label, Row, Select, SelectButton, Table, TableBod
   </TableBody>
 </Table>
 <div className="mt-4 flex w-full items-center justify-between">
-  <span className="text-lo-contrast text-sm font-medium whitespace-nowrap">
+  <span className="text-sm font-medium whitespace-nowrap text-lo-contrast">
     7–9 of 100
   </span>
   <nav aria-label="Pages" className="flex items-center justify-center gap-1">

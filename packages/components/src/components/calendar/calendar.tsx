@@ -176,7 +176,7 @@ export function CalendarGrid({
     >
       <caption className={isCaptionHidden ? "sr-only" : "pt-1.25 pb-2"}>
         <RACCalendarHeading
-          className="text-hi-contrast text-sm font-medium"
+          className="text-sm font-medium text-hi-contrast"
           offset={props.offset}
         />
       </caption>

@@ -20,7 +20,7 @@ export default function CodeBlockTitle() {
       <Card>
         <CardHeader variant="bordered">
           <CardTitle className="flex items-center gap-2 text-sm">
-            <IconFileCode className="text-lo-contrast size-4" />
+            <IconFileCode className="size-4 text-lo-contrast" />
             greet.ts
           </CardTitle>
           <CopyButton value={CODE} />

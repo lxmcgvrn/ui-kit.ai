@@ -12,7 +12,7 @@ export const fieldVariants = tv({
     "group-invalid:error",
     "placeholder:text-placeholder",
     "invalid:error",
-    "disabled:text-placeholder disabled:cursor-not-allowed",
+    "disabled:cursor-not-allowed disabled:text-placeholder",
     "in-data-field-group:rounded-none",
     "in-data-field-group:border-0",
     "in-data-field-group:bg-transparent",

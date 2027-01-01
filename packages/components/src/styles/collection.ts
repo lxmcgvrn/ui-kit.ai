@@ -117,7 +117,7 @@ export const collectionGridItemStyles = tv({
  * A row's text, in an element of its own beside any icons.
  */
 const collectionItemTextStyles = tv({
-  base: "text-hi-contrast truncate py-1.25",
+  base: "truncate py-1.25 text-hi-contrast",
 });
 
 /**

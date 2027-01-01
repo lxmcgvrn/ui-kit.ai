@@ -52,7 +52,7 @@ const dropZoneStyles = tv({
     "focus-ring",
     "transition-colors ease-out",
 
-    "text-lo-contrast border-md-contrast",
+    "border-md-contrast text-lo-contrast",
 
     "disabled:cursor-not-allowed disabled:opacity-50",
     "drop-target:border-hi-contrast",
@@ -81,7 +81,7 @@ export function DropZoneLabel(props: DropZoneLabelProps) {
     <RACText
       {...props}
       className={twMerge(
-        "text-hi-contrast font-medium wrap-anywhere",
+        "font-medium wrap-anywhere text-hi-contrast",
         props.className,
       )}
     />

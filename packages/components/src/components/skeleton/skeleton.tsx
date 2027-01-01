@@ -17,7 +17,7 @@ export function Skeleton(props: SkeletonProps) {
     <div
       {...props}
       className={twMerge(
-        "bg-tint-hi-contrast h-4 max-w-full animate-pulse rounded-sm",
+        "h-4 max-w-full animate-pulse rounded-sm bg-tint-hi-contrast",
         props.className,
       )}
     />

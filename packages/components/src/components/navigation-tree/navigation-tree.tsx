@@ -186,7 +186,7 @@ export function NavigationTreeItemContent({
           {children}
           {hasChildItems ? (
             <RACButton
-              className="svg-lh text-placeholder focus-ring rounded-sm"
+              className="svg-lh rounded-sm text-placeholder focus-ring"
               slot="chevron"
             >
               <IconChevronRight aria-hidden className={chevronStyles()} />

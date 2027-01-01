@@ -9,7 +9,7 @@ export const buttonStyles = tv({
     "px-4 py-1.25",
     "rounded-sm border",
     "text-center text-sm font-medium",
-    "focus-ring cursor-pointer",
+    "cursor-pointer focus-ring",
     "transition-colors ease-out",
 
     "disabled:cursor-not-allowed disabled:opacity-50",
@@ -31,7 +31,7 @@ export const buttonStyles = tv({
       primary: [
         "shadow-xs",
 
-        "text-on-accent border-md-contrast bg-accent-lo-contrast",
+        "border-md-contrast bg-accent-lo-contrast text-on-accent",
         "on-accent",
 
         "hover:bg-accent-md-contrast",
@@ -40,14 +40,14 @@ export const buttonStyles = tv({
       secondary: [
         "shadow-xs",
 
-        "border-md-contrast text-lo-contrast bg-transparent",
+        "border-md-contrast bg-transparent text-lo-contrast",
 
         "hover:border-hi-contrast hover:bg-tint-lo-contrast",
         "focus-visible:border-hi-contrast",
         "pressed:border-hi-contrast pressed:bg-tint-md-contrast",
       ],
       tertiary: [
-        "text-lo-contrast border-transparent bg-transparent",
+        "border-transparent bg-transparent text-lo-contrast",
 
         "hover:bg-tint-lo-contrast",
         "pressed:bg-tint-md-contrast",

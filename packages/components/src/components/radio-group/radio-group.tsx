@@ -120,7 +120,7 @@ const dotStyles = tv({
     "size-1.5",
     "rounded-full",
 
-    "text-on-accent bg-current",
+    "bg-current text-on-accent",
 
     "forced-colors:bg-[Highlight]",
   ],

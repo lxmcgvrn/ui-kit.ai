@@ -178,9 +178,9 @@ function HomepageCard({
   return (
     <section>
       <div className={cardIconStyles({ className: gradientClassName })}>
-        <Icon className="text-on-accent size-8" stroke={1.25} />
+        <Icon className="size-8 text-on-accent" stroke={1.25} />
       </div>
-      <Heading className="text-hi-contrast mb-2 text-xl font-bold" level={4}>
+      <Heading className="mb-2 text-xl font-bold text-hi-contrast" level={4}>
         {title}
       </Heading>
       <Markdown className="text-balance">{description}</Markdown>
@@ -192,7 +192,7 @@ const cardIconStyles = tv({
   base: [
     "flex items-center justify-center",
     "mb-4 size-16",
-    "border-lo-contrast rounded-xl shadow-xl",
+    "rounded-xl border-lo-contrast shadow-xl",
     "bg-linear-to-tr",
     "from-(--theme-info-bg-accent-lo-contrast)",
     "via-(--theme-info-bg-accent-md-contrast)",

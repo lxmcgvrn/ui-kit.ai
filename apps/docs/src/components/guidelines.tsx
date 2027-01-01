@@ -44,13 +44,13 @@ function Guideline({
     <li className="flex items-start gap-2">
       <span
         aria-hidden
-        className={`${intent} svg-lh text-lo-contrast flex shrink-0`}
+        className={`${intent} flex svg-lh shrink-0 text-lo-contrast`}
         data-no-markdown
       >
         {icon}
       </span>
       <span>
-        <strong className="text-hi-contrast font-medium">{label}:</strong>{" "}
+        <strong className="font-medium text-hi-contrast">{label}:</strong>{" "}
         {unwrap(children)}
       </span>
     </li>

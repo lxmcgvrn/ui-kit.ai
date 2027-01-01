@@ -248,7 +248,7 @@ const columnWrapperStyles = tv({
 
     "border-lo-contrast text-lo-contrast",
 
-    "hover:text-hi-contrast hover:cursor-pointer",
+    "hover:cursor-pointer hover:text-hi-contrast",
     "[&:focus-within]:z-20",
     "[&:hover]:z-20",
   ],
@@ -398,9 +398,9 @@ const rowStyles = tv({
 
     "text-hi-contrast",
 
-    "hover:bg-tint-lo-contrast hover:cursor-pointer",
+    "hover:cursor-pointer hover:bg-tint-lo-contrast",
     "hover:select-none",
-    "disabled:text-placeholder disabled:cursor-not-allowed",
+    "disabled:cursor-not-allowed disabled:text-placeholder",
     "pressed:bg-tint-md-contrast",
     "selected:bg-tint-lo-contrast selected:select-none",
     "selected:pressed:bg-tint-md-contrast",

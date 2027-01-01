@@ -116,10 +116,10 @@ function ChatTextArea() {
         />
       </TextField>
       <div className="flex gap-2">
-        <TagButton className="bg-base-raised/20 w-6 px-1.5" excludeFromTabOrder>
+        <TagButton className="w-6 bg-base-raised/20 px-1.5" excludeFromTabOrder>
           <IconPlus />
         </TagButton>
-        <TagButton className="bg-base-raised/20 w-6 px-1.5" excludeFromTabOrder>
+        <TagButton className="w-6 bg-base-raised/20 px-1.5" excludeFromTabOrder>
           <IconPaperclip />
         </TagButton>
         <Button

@@ -36,7 +36,7 @@ export function ColorSwatchPicker(props: ColorSwatchPickerProps) {
     <RACColorSwatchPicker
       {...props}
       className={mergeClassName(
-        "layout-stack:flex-col flex w-fit flex-wrap gap-1",
+        "flex w-fit flex-wrap gap-1 layout-stack:flex-col",
         props.className,
       )}
     />
@@ -77,10 +77,10 @@ const itemStyles = tv({
   base: [
     "p-0.5",
     "rounded-lg border-2",
-    "focus-ring cursor-pointer",
+    "cursor-pointer focus-ring",
     "transition-colors ease-out",
 
-    "text-hi-contrast border-transparent",
+    "border-transparent text-hi-contrast",
 
     "hover:border-md-contrast",
     "disabled:cursor-not-allowed disabled:opacity-50",

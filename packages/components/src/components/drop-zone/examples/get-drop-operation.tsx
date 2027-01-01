@@ -21,7 +21,7 @@ export default function DropZoneGetDropOperation() {
           {name == null ? (
             <IconPhoto />
           ) : (
-            <IconCircleCheck className="success text-lo-contrast" />
+            <IconCircleCheck className="text-lo-contrast success" />
           )}
         </AnimatedIcon>
         <DropZoneLabel>{name ?? "Drop a PNG here"}</DropZoneLabel>

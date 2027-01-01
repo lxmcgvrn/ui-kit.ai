@@ -1,4 +1,5 @@
 {
   "plugins": ["prettier-plugin-packagejson", "prettier-plugin-tailwindcss"],
-  "tailwindFunctions": ["tv", "twMerge", "mergeClassName"]
+  "tailwindFunctions": ["tv", "twMerge", "mergeClassName"],
+  "tailwindStylesheet": "./packages/components/tailwind.css"
 }

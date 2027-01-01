@@ -40,7 +40,7 @@ export function Tabs(props: TabsProps) {
     <RACTabs
       {...props}
       className={mergeClassName(
-        "orientation-horizontal:flex-col flex w-full",
+        "flex w-full orientation-horizontal:flex-col",
         props.className,
       )}
     />
@@ -87,7 +87,7 @@ const tabListStyles = tv({
     "flex",
 
     // carries the tabs' line to the end of the list
-    "after:border-lo-contrast after:grow",
+    "after:grow after:border-lo-contrast",
   ],
   variants: {
     orientation: {
@@ -135,18 +135,18 @@ const tabStyles = tv({
     "cursor-pointer outline-0",
     "transition-colors ease-out",
 
-    "text-lo-contrast border-lo-contrast",
+    "border-lo-contrast text-lo-contrast",
 
     "group-orientation-horizontal/tabs:border-b",
     "group-orientation-vertical/tabs:border-r",
     // outlines and tints the text, so that the tab's own corners, and its line, stay straight
     "before:absolute before:inset-1.5 before:-z-10",
-    "before:outline-focus before:rounded-sm",
+    "before:rounded-sm before:outline-focus",
     "before:transition-colors before:ease-out",
     "hover:text-hi-contrast",
     "hover:before:bg-tint-lo-contrast",
     "focus-visible:before:outline-2",
-    "disabled:text-placeholder disabled:cursor-not-allowed",
+    "disabled:cursor-not-allowed disabled:text-placeholder",
     "pressed:text-hi-contrast",
     "pressed:before:bg-tint-md-contrast",
     "selected:border-(--theme-default-bg-accent-lo-contrast)",
@@ -176,7 +176,7 @@ export function TabPanel(props: TabPanelProps) {
     <RACTabPanel
       {...props}
       className={mergeClassName(
-        "focus-ring flex-1 rounded-sm",
+        "flex-1 rounded-sm focus-ring",
         props.className,
       )}
     />

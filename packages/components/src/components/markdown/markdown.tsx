@@ -119,7 +119,7 @@ const COMPONENTS = {
   strong: ({ node: _node, ...props }) => (
     <strong
       {...props}
-      className={twMerge("text-hi-contrast font-medium", props.className)}
+      className={twMerge("font-medium text-hi-contrast", props.className)}
     />
   ),
   ul: ({ node: _node, ...props }) => (

@@ -30,7 +30,7 @@ const print = (lines: string[]) =>
 const classOrder = await createClassOrder(
   path.resolve(
     import.meta.dirname,
-    "../../../packages/components/src/test/screenshot.css",
+    "../../../packages/components/tailwind.css",
   ),
 );
 

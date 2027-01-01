@@ -47,7 +47,7 @@ export const trackFillStyles = tv({
   ],
   variants: {
     isIndeterminate: {
-      true: "animate-indeterminate w-2/5",
+      true: "w-2/5 animate-indeterminate",
     },
   },
 });

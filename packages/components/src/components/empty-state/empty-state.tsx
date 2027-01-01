@@ -55,7 +55,7 @@ export function EmptyState({
         role: "img",
       })}
 
-      <Heading className="text-hi-contrast mb-1 text-base" level={2}>
+      <Heading className="mb-1 text-base text-hi-contrast" level={2}>
         {title}
       </Heading>
       {body != null ? (

@@ -18,7 +18,7 @@ import { configs as tseslintConfigs } from "typescript-eslint";
 /** Sets Tailwind up with the theme and the components' own classes. */
 const COMPONENTS_CSS = path.resolve(
   import.meta.dirname,
-  "packages/components/src/test/screenshot.css",
+  "packages/components/tailwind.css",
 );
 
 /** The rules in `tooling/eslint-rules`. */

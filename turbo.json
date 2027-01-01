@@ -17,6 +17,7 @@
     },
     "//#check:prettier": {
       "cache": false,
+      "dependsOn": ["@ui-kit.ai/theme#gen"],
       "outputLogs": "new-only"
     },
     "//#check:syncpack": {
@@ -30,6 +31,7 @@
     },
     "//#fix:prettier": {
       "cache": false,
+      "dependsOn": ["@ui-kit.ai/theme#gen"],
       "outputLogs": "new-only"
     },
     "@ui-kit.ai/theme#gen": {

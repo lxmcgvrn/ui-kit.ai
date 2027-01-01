@@ -153,7 +153,7 @@ const swatchStyles = tv({
   base: [
     "mx-auto flex items-center justify-center",
     "size-10 sm:size-13",
-    "focus-ring rounded-sm",
+    "rounded-sm focus-ring",
   ],
   variants: {
     color: {
@@ -167,20 +167,20 @@ const swatchStyles = tv({
       [Color.BG_TINT_LO_CONTRAST]: "bg-tint-lo-contrast text-hi-contrast",
       [Color.BG_TINT_MD_CONTRAST]: "bg-tint-md-contrast text-hi-contrast",
       [Color.BORDER_HI_CONTRAST]:
-        "border-hi-contrast border text-(--theme-default-border-hi-contrast)",
+        "border border-hi-contrast text-(--theme-default-border-hi-contrast)",
       [Color.BORDER_LO_CONTRAST]:
-        "border-lo-contrast border text-(--theme-default-border-lo-contrast)",
+        "border border-lo-contrast text-(--theme-default-border-lo-contrast)",
       [Color.BORDER_MD_CONTRAST]:
-        "border-md-contrast border text-(--theme-default-border-md-contrast)",
+        "border border-md-contrast text-(--theme-default-border-md-contrast)",
       [Color.OUTLINE_FOCUS]: [
-        "border-lo-contrast border text-(--theme-default-outline-focus)",
-        "outline-focus outline-2 -outline-offset-2",
+        "border border-lo-contrast text-(--theme-default-outline-focus)",
+        "outline-2 -outline-offset-2 outline-focus",
       ],
-      [Color.TEXT_HI_CONTRAST]: "border-lo-contrast text-hi-contrast border",
-      [Color.TEXT_LO_CONTRAST]: "border-lo-contrast text-lo-contrast border",
+      [Color.TEXT_HI_CONTRAST]: "border border-lo-contrast text-hi-contrast",
+      [Color.TEXT_LO_CONTRAST]: "border border-lo-contrast text-lo-contrast",
       [Color.TEXT_ON_ACCENT]:
-        "border-lo-contrast bg-accent-lo-contrast text-on-accent border",
-      [Color.TEXT_PLACEHOLDER]: "border-lo-contrast text-placeholder border",
+        "border border-lo-contrast bg-accent-lo-contrast text-on-accent",
+      [Color.TEXT_PLACEHOLDER]: "border border-lo-contrast text-placeholder",
     } satisfies Record<Color, string | string[]>,
   },
 });

@@ -92,7 +92,7 @@ function OptionsItem<TType extends OptionType>({
             </span>
             {props.description != null ? (
               <RACText
-                className="text-lo-contrast block truncate"
+                className="block truncate text-lo-contrast"
                 slot="description"
               >
                 {props.description}
