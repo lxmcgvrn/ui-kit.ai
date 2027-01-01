@@ -202,6 +202,15 @@ const javascript = {
   },
 };
 
+/** Classes that no file may use. A config that restricts more has to include them. */
+const RESTRICTED_CLASSES = [
+  {
+    message:
+      "Name the group, as in `group/field` and `group-hover/field:`, so that it answers only to its own.",
+    pattern: String.raw`(?:^|:)(?:group|peer)(?:$|-(?:[^:[\]/]|\[[^\]]*\])+:)`,
+  },
+];
+
 /** @type {import('eslint').Linter.Config} */
 const tailwind = {
   files: SOURCE_FILES,
@@ -214,6 +223,10 @@ const tailwind = {
     "better-tailwindcss/no-conflicting-classes": "error",
     "better-tailwindcss/no-deprecated-classes": "error",
     "better-tailwindcss/no-duplicate-classes": "error",
+    "better-tailwindcss/no-restricted-classes": [
+      "error",
+      { restrict: RESTRICTED_CLASSES },
+    ],
     "better-tailwindcss/no-unknown-classes": "error",
   },
   settings: {
@@ -242,6 +255,7 @@ const tailwindComponents = {
       "error",
       {
         restrict: [
+          ...RESTRICTED_CLASSES,
           {
             message: "Use one of the theme's colors as it is, without opacity.",
             // Such as `bg-base/50`, but not `text-sm/6`, which sets a line height.

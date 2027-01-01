@@ -67,7 +67,7 @@ export function Popover({
       )}
     >
       {(showArrow ?? false) && (
-        <RACOverlayArrow className="group">
+        <RACOverlayArrow className="group/overlay-arrow">
           <svg
             className={overlayArrowStyles()}
             height={12}

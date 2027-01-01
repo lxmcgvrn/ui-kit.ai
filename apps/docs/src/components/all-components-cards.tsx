@@ -12,7 +12,7 @@ export function AllComponentsCards() {
   return (
     <>
       {getComponentPages().map((page) => (
-        <div className="group relative" key={page.slug}>
+        <div className="group/card relative" key={page.slug}>
           <div className={frameStyles()}>
             <Screenshot page={page} />
           </div>
@@ -37,7 +37,7 @@ export function AllComponentsCards() {
 const frameStyles = tv({
   base: [
     "overflow-hidden rounded-lg",
-    "border border-lo-contrast group-hover:border-md-contrast",
+    "border border-lo-contrast group-hover/card:border-md-contrast",
     "transition-colors",
   ],
 });

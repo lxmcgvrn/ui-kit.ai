@@ -34,7 +34,7 @@ export function DateField<T extends RACDateValue = RACDateValue>({
     <RACDateField
       {...props}
       className={mergeClassName(
-        "group relative w-full invalid:error",
+        "group/field relative w-full invalid:error",
         props.className,
       )}
       ref={ref}

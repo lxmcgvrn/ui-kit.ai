@@ -87,7 +87,10 @@ export function SliderOutput(props: SliderOutputProps) {
   return (
     <RACSliderOutput
       {...props}
-      className={mergeClassName("group-disabled:opacity-50", props.className)}
+      className={mergeClassName(
+        "group-disabled/field:opacity-50",
+        props.className,
+      )}
     />
   );
 }

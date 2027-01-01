@@ -65,7 +65,10 @@ export function ComboBox<
   return (
     <RACComboBox<T>
       {...props}
-      className={mergeClassName("group relative w-full grow", props.className)}
+      className={mergeClassName(
+        "group/field relative w-full grow",
+        props.className,
+      )}
       ref={ref}
     >
       {(renderProps) => (

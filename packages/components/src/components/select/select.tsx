@@ -69,7 +69,7 @@ export function Select<
     <RACSelect
       {...props}
       className={mergeClassName(
-        "group relative w-full invalid:error",
+        "group/field relative w-full invalid:error",
         props.className,
       )}
       ref={ref}

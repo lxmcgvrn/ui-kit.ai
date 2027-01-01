@@ -7,7 +7,7 @@ import { intentStyles } from "./intent";
  */
 export const trackLayoutStyles = tv({
   base: [
-    "group",
+    "group/field",
 
     "w-full",
     "grid grid-cols-[1fr_auto] items-baseline gap-x-4",

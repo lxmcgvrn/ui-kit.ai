@@ -33,7 +33,7 @@ const fieldButtonStyles = tv({
     "text-placeholder",
 
     "not-last-of-type:mr-px",
-    "group-invalid:error",
+    "group-invalid/field:error",
     "last-of-type:mr-1",
   ],
 });

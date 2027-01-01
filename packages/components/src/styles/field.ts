@@ -9,7 +9,7 @@ export const fieldStyles = tv({
 
     "text-hi-contrast",
 
-    "group-invalid:error",
+    "group-invalid/field:error",
     "placeholder:text-placeholder",
     "invalid:error",
     "disabled:cursor-not-allowed disabled:text-placeholder",

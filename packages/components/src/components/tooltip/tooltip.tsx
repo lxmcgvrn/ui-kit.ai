@@ -51,7 +51,7 @@ export function Tooltip({ children, ...props }: TooltipProps) {
         }),
       )}
     >
-      <RACOverlayArrow className="group">
+      <RACOverlayArrow className="group/overlay-arrow">
         <svg
           className={overlayArrowStyles()}
           height={8}

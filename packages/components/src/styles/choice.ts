@@ -5,7 +5,7 @@ import { tv } from "tailwind-variants";
  */
 export const choiceFieldStyles = tv({
   base: [
-    "group",
+    "group/field",
 
     "flex flex-col",
     // The description and error read these, to line up with the label, right below it.
@@ -21,7 +21,7 @@ export const choiceFieldStyles = tv({
  */
 export const choiceButtonStyles = tv({
   base: [
-    "group",
+    "group/choice",
 
     "flex items-center gap-3",
     // a wider area to click, as a table's checkboxes have no text
@@ -49,23 +49,23 @@ export const choiceBoxStyles = tv({
 
     "border-md-contrast",
 
-    "group-focus-visible:outline-2",
+    "group-focus-visible/choice:outline-2",
   ],
   variants: {
     isChecked: {
       false: [
         "bg-base-raised",
 
-        "group-hover:border-hi-contrast",
-        "group-hover:bg-tint-lo-contrast",
-        "group-pressed:border-hi-contrast",
-        "group-pressed:bg-tint-md-contrast",
+        "group-hover/choice:border-hi-contrast",
+        "group-hover/choice:bg-tint-lo-contrast",
+        "group-pressed/choice:border-hi-contrast",
+        "group-pressed/choice:bg-tint-md-contrast",
       ],
       true: [
         "bg-accent-lo-contrast",
 
-        "group-hover:bg-accent-md-contrast",
-        "group-pressed:bg-accent-hi-contrast",
+        "group-hover/choice:bg-accent-md-contrast",
+        "group-pressed/choice:bg-accent-hi-contrast",
       ],
     },
   },

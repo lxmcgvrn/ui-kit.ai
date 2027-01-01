@@ -45,7 +45,8 @@ const labelStyles = tv({
 
     "text-lo-contrast",
 
-    "group-invalid:error",
-    "group-disabled:cursor-not-allowed group-disabled:opacity-50",
+    "group-invalid/field:error",
+    "group-disabled/field:cursor-not-allowed",
+    "group-disabled/field:opacity-50",
   ],
 });

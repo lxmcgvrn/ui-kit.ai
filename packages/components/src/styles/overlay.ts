@@ -38,9 +38,9 @@ export const overlayArrowStyles = tv({
     "fill-(--theme-default-bg-base-raised)",
     "stroke-(--theme-default-border-lo-contrast) stroke-1",
 
-    "group-placement-left:-rotate-90",
-    "group-placement-right:rotate-90",
-    "group-placement-bottom:rotate-180",
+    "group-placement-left/overlay-arrow:-rotate-90",
+    "group-placement-right/overlay-arrow:rotate-90",
+    "group-placement-bottom/overlay-arrow:rotate-180",
 
     "forced-colors:fill-[Canvas]",
     "forced-colors:stroke-[ButtonBorder]",
