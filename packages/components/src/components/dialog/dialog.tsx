@@ -315,7 +315,6 @@ const modalStyles = tv({
 
     "md:entering:scale-95",
     "md:exiting:scale-98",
-    // ensure content behind is immediately interactive
     "exiting:pointer-events-none exiting:ease-in",
 
     "forced-colors:bg-[Canvas]",
@@ -363,7 +362,6 @@ const modalOverlayStyles = tv({
     "bg-overlay",
 
     "entering:opacity-0",
-    // ensure content behind is immediately interactive
     "exiting:pointer-events-none exiting:opacity-0",
   ],
 });

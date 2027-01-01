@@ -84,7 +84,6 @@ DisclosurePanel.displayName = "DisclosurePanel";
 
 const disclosurePanelStyles = tv({
   base: [
-    // lines its text up with the button's, which comes after a chevron
     "ps-7.5 pe-2",
     "text-sm text-lo-contrast",
 

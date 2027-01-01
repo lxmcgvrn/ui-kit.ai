@@ -55,7 +55,6 @@ export function HomepageHero({ className }: { className?: string }) {
 const heroStyles = tv({
   base: [
     "relative h-[180px] w-[360px]",
-    // dots overlay
     "after:absolute after:inset-[-75%] after:-z-10",
     "after:bg-[radial-gradient(var(--theme-info-border-hi-contrast)_1px,transparent_1px)]",
     "after:bg-size-[16px_16px]",

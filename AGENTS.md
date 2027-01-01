@@ -70,8 +70,9 @@ are its blocks, with a blank line between them:
 "forced-colors:border-[ButtonBorder]",
 ```
 
-- **Comment only to say why**, above the string it's about. It doesn't change how the
-  classes are grouped, so name the class if the string holds others.
+- **Comment only on a class that looks wrong, or safe to remove, but isn't**, and say
+  why, above its string. Sorting moves a comment with its string, so never use one as
+  a heading, and name the class if the string holds others.
 - **Put what changes with the width below the group it changes**, such as
   `"md:rounded-lg"` right below `"rounded-none border"`.
 - **Keep a string to 60 characters.** A variant that's longer is split into the same

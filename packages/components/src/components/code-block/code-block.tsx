@@ -70,7 +70,6 @@ const codeBlockStyles = tv({
     "font-mono text-sm text-hi-contrast",
     "focus-ring",
 
-    // line numbers
     "data-lines:before:me-4",
     "data-lines:before:text-end",
     "data-lines:before:text-placeholder",

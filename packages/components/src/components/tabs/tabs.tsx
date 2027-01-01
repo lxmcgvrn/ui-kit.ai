@@ -96,7 +96,6 @@ const tabListStyles = tv({
     "max-w-full",
     "flex",
 
-    // carries the tabs' line to the end of the list
     "after:grow after:border-lo-contrast",
   ],
   variants: {
@@ -148,7 +147,7 @@ const tabStyles = tv({
 
     "group-orientation-horizontal/tabs:border-b",
     "group-orientation-vertical/tabs:border-r",
-    // outlines and tints the text, so that the tab's own corners, and its line, stay straight
+    // on `before:`, because rounding the tab would bend its line
     "before:absolute before:inset-1.5 before:-z-10",
     "before:rounded-sm",
     "before:outline-focus",

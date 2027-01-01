@@ -254,7 +254,6 @@ const cellStyles = tv({
     "flex justify-center",
     "cursor-pointer outline-0",
 
-    // keeps its ring above the days around it
     "focus-visible:z-1",
     "disabled:cursor-not-allowed",
     "outside-month:invisible",
@@ -319,7 +318,7 @@ const dayStyles = tv({
         "group-hover/day:bg-tint-lo-contrast",
         "group-disabled/day:text-placeholder",
         "group-pressed/day:bg-tint-md-contrast",
-        // on the band behind a range
+        // inside a range, a day is selected but not filled
         "group-selected/day:group-hover/day:bg-tint-hi-contrast",
         "group-selected/day:group-pressed/day:bg-tint-hi-contrast",
       ],

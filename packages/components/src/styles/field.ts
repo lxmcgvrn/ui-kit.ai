@@ -11,7 +11,6 @@ export const fieldStyles = tv({
     "placeholder:text-placeholder",
     "invalid:intent-error",
     "disabled:cursor-not-allowed disabled:text-placeholder",
-    // The group draws these for the fields in it.
     "in-data-field-group:border-0",
     "in-data-field-group:bg-transparent",
     "in-data-field-group:focus-visible:outline-0",

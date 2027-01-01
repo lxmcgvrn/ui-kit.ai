@@ -25,7 +25,6 @@ export const collectionGridStyles = tv({
     // `content-start`, so that rows keep their height in a taller list
     "grid grid-cols-[auto_1fr_auto] content-start",
 
-    // an empty list's message isn't a row, so it needs no columns
     "empty:block",
   ],
   extend: collectionStyles,
@@ -81,9 +80,7 @@ const collectionItemStyles = tv({
     "text-sm text-lo-contrast",
     "cursor-default outline-0 select-none",
 
-    // unless a keyboard is moving focus through the list
     "group-not-has-data-focus-visible/collection:hover:bg-tint-lo-contrast",
-    // the accent color, in place of a ring
     "focus-visible:bg-accent-lo-contrast",
     "disabled:cursor-not-allowed disabled:opacity-50",
     "current:bg-tint-lo-contrast current:font-medium",

@@ -151,12 +151,10 @@ const itemStyles = tv({
   base: [
     "group/navigation-tree-item",
 
-    // indents each level by an icon and its gap
     "pl-[calc((var(--tree-item-level)-1)*(--spacing(5.5))+(--spacing(2)))]",
 
-    // the link, rather than the row, is what's pressed
+    // important, because a row's hover is stronger
     "has-pressed:bg-tint-md-contrast!",
-    // the folded item that hides the current page
     "data-current-ancestor:not-expanded:font-medium",
   ],
   extend: collectionListItemStyles,

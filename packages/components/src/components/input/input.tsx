@@ -54,7 +54,6 @@ const iconStyles = tv({
   base: [
     "svg-lh",
     "absolute inset-y-0 left-0",
-    // as wide as the field is tall, so that any icon is as far from the start as from the top
     "w-8",
     "flex items-center justify-center",
     "text-sm text-placeholder",
@@ -68,7 +67,6 @@ const inputStyles = tv({
   base: [
     "w-full",
 
-    // A search input draws its own clear button, as a FieldButton.
     "[&::-webkit-search-cancel-button]:appearance-none",
     "[&::-webkit-search-decoration]:appearance-none",
   ],
