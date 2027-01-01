@@ -215,32 +215,38 @@ function CalendarCell(props: RACCalendarCellProps) {
         isSelectionEnd,
         isSelectionStart,
         isToday,
-      }) => (
-        <>
-          {isRange && (
-            <span
-              className={bandStyles({
-                endsLater:
-                  date.day === date.calendar.getDaysInMonth(date) &&
-                  !isSelectionEnd,
-                startsEarlier: date.day === 1 && !isSelectionStart,
-              })}
-            />
-          )}
-          <span
-            className={dayStyles({
-              isFilled: isRange
-                ? isSelectionStart || isSelectionEnd
-                : isSelected,
-            })}
-          >
-            {formattedDate}
-            {isToday && (
-              <span className="absolute bottom-0.5 size-1 rounded-full bg-current" />
+      }) => {
+        const isInRange =
+          isRange && isSelected && !isSelectionStart && !isSelectionEnd;
+
+        return (
+          <>
+            {isRange && isSelected && (
+              <span
+                className={bandStyles({
+                  endsLater:
+                    date.day === date.calendar.getDaysInMonth(date) &&
+                    !isSelectionEnd,
+                  isEnd: isSelectionEnd,
+                  isStart: isSelectionStart,
+                  startsEarlier: date.day === 1 && !isSelectionStart,
+                })}
+              />
             )}
-          </span>
-        </>
-      )}
+            <span
+              className={dayStyles({
+                isFilled: isSelected && !isInRange,
+                isInRange,
+              })}
+            >
+              {formattedDate}
+              {isToday && (
+                <span className="absolute bottom-0.5 size-1 rounded-full bg-current" />
+              )}
+            </span>
+          </>
+        );
+      }}
     </RACCalendarCell>
   );
 }
@@ -260,18 +266,14 @@ const cellStyles = tv({
   ],
 });
 
-// A day's part of the band behind the range. It ends at the edge of the day's circle where the range or a week starts
-// and ends, and fades out where the range goes on in another month.
+// A day's part of the band behind the range, which is round where the range or a week starts and ends, and fades out
+// where the range goes on in another month.
 const bandStyles = tv({
   base: [
     "absolute inset-0",
+    "bg-tint-md-contrast",
     "from-(--theme-default-bg-tint-md-contrast)",
 
-    "group-selected/day:bg-tint-md-contrast",
-    "group-selection-start/day:inset-s-0.5",
-    "group-selection-start/day:rounded-s-full",
-    "group-selection-end/day:inset-e-0.5",
-    "group-selection-end/day:rounded-e-full",
     "in-[td:first-child]:inset-s-0.5",
     "in-[td:first-child]:rounded-s-full",
     "in-[td:last-child]:inset-e-0.5",
@@ -279,18 +281,16 @@ const bandStyles = tv({
   ],
   variants: {
     endsLater: {
-      true: [
-        "group-selected/day:bg-transparent",
-        "group-selected/day:bg-linear-to-r",
-        "group-selected/day:rtl:bg-linear-to-l",
-      ],
+      true: ["bg-transparent bg-linear-to-r", "rtl:bg-linear-to-l"],
+    },
+    isEnd: {
+      true: ["inset-e-0.5", "rounded-e-full"],
+    },
+    isStart: {
+      true: ["inset-s-0.5", "rounded-s-full"],
     },
     startsEarlier: {
-      true: [
-        "group-selected/day:bg-transparent",
-        "group-selected/day:bg-linear-to-l",
-        "group-selected/day:rtl:bg-linear-to-r",
-      ],
+      true: ["bg-transparent bg-linear-to-l", "rtl:bg-linear-to-r"],
     },
   },
 });
@@ -302,34 +302,24 @@ const dayStyles = tv({
     "size-7.25",
     "flex items-center justify-center",
     "rounded-full",
-    "text-xs tabular-nums",
-    "outline-focus",
+    "text-xs text-hi-contrast tabular-nums",
+    "-outline-offset-2 outline-focus",
 
+    "group-hover/day:bg-tint-lo-contrast",
     "group-focus-visible/day:outline-2",
+    "group-disabled/day:text-placeholder",
     "group-data-today/day:font-semibold",
     "group-unavailable/day:line-through",
+    "group-pressed/day:bg-tint-md-contrast",
   ],
   variants: {
     isFilled: {
-      false: [
-        "text-hi-contrast",
-        "-outline-offset-2",
-
-        "group-hover/day:bg-tint-lo-contrast",
-        "group-disabled/day:text-placeholder",
-        "group-pressed/day:bg-tint-md-contrast",
-        // inside a range, a day is selected but not filled
-        "group-selected/day:group-hover/day:bg-tint-hi-contrast",
-        "group-selected/day:group-pressed/day:bg-tint-hi-contrast",
-      ],
+      true: ["outline-offset-2", "bg-accent-lo-contrast"],
+    },
+    isInRange: {
       true: [
-        "text-hi-contrast",
-        // the ring goes outside, because the circle is nearly its color
-        "outline-offset-2",
-        "bg-accent-lo-contrast",
-
-        "group-hover/day:bg-accent-md-contrast",
-        "group-pressed/day:bg-accent-hi-contrast",
+        "group-hover/day:bg-tint-hi-contrast",
+        "group-pressed/day:bg-tint-hi-contrast",
       ],
     },
   },

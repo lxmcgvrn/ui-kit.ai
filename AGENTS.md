@@ -30,7 +30,7 @@ a poisoned one could end up in a release.
 Every list of classes has the same shape, and `eslint --fix` sorts it. These
 are its blocks, with a blank line between them:
 
-1. **Name**: `group/dialog`, which other elements' classes refer to. A plain `group`
+1. **Name**: `group/field`, which other elements' classes refer to. A plain `group`
    would also answer to one around it, so lint asks for a name.
 2. **At rest**, with a string for each of these, in this order:
    - **Icons**: `svg-lh`, which sizes the icons inside.

@@ -54,8 +54,6 @@ Dialog.displayName = "Dialog";
 
 const dialogStyles = tv({
   base: [
-    "group/dialog",
-
     "relative",
     "h-dvh max-h-dvh w-full max-w-dvw",
     "md:h-[unset] md:max-h-[inherit]",
