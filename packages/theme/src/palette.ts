@@ -48,6 +48,17 @@ ${generateThemeVars({
   background-color: --value(--theme-default-bg-*, [color]);
   background-color: --alpha(--value(--theme-default-bg-*, [color]) / calc(--modifier(integer) * 1%));
 }
+/* Also changes the text and tints on it, so that they stay readable, and hover and press show. */
+@utility bg-accent-* {
+  background-color: --value(--theme-default-bg-accent-*);
+  background-color: --alpha(--value(--theme-default-bg-accent-*) / calc(--modifier(integer) * 1%));
+  --theme-default-text-hi-contrast: var(--theme-default-on-accent);
+  --theme-default-text-lo-contrast: var(--theme-default-on-accent);
+  --theme-default-text-placeholder: var(--theme-default-on-accent);
+  --theme-default-bg-tint-lo-contrast: var(--theme-default-bg-accent-md-contrast);
+  --theme-default-bg-tint-md-contrast: var(--theme-default-bg-accent-hi-contrast);
+  --theme-default-bg-tint-hi-contrast: var(--theme-default-bg-accent-hi-contrast);
+}
 @utility text-* {
   color: --value(--theme-default-text-*, [color]);
   color: --alpha(--value(--theme-default-text-*, [color]) / calc(--modifier(integer) * 1%));

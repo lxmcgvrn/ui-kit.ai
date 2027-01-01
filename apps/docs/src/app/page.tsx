@@ -178,7 +178,10 @@ function HomepageCard({
   return (
     <section>
       <div className={cardIconStyles({ className: gradientClassName })}>
-        <Icon className="size-8 text-on-accent" stroke={1.25} />
+        <Icon
+          className="size-8 text-(--theme-default-on-accent)"
+          stroke={1.25}
+        />
       </div>
       <Heading className="mb-2 text-xl font-bold text-hi-contrast" level={4}>
         {title}

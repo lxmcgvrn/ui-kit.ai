@@ -14,7 +14,7 @@ There are nine background colors, in four groups, and each of them changes with 
 
 -   **Base**: `bg-base` is for the page, and `bg-base-raised` for cards, menus, fields and checkboxes.
 -   **Tint**: `bg-tint-lo-contrast` is for hover, selection and tags, `bg-tint-md-contrast` for press, and `bg-tint-hi-contrast` for what stands out at rest, such as alerts and chat bubbles.
--   **Accent**: `bg-accent-lo-contrast` is for the main action, `bg-accent-md-contrast` for hover, and `bg-accent-hi-contrast` for press. Text on each of these colors is `text-on-accent`.
+-   **Accent**: `bg-accent-lo-contrast` is for the main action, `bg-accent-md-contrast` for hover, and `bg-accent-hi-contrast` for press. Text and tints on them change color to stay readable.
 -   **Overlay**: `bg-overlay` dims the page behind a dialog, so it's the only one that's see-through.
 
 | Utility class | CSS variable |
@@ -31,19 +31,17 @@ There are nine background colors, in four groups, and each of them changes with 
 
 ## Text
 
-There are four text colors, each for a different kind of text, and they change with the intent.
+There are three text colors, each for a different kind of text, and they change with the intent. On an accent color, they're all `--theme-default-on-accent`, so that all of them stay readable.
 
 -   **Placeholder**: `text-placeholder` is for a field's placeholder, and for text that's disabled.
 -   **Low**: `text-lo-contrast` is for secondary text, such as descriptions, labels and body text.
 -   **High**: `text-hi-contrast` is for primary text, such as headings, and what a user types.
--   **On accent**: `text-on-accent` is for text on an accent color, such as a primary button's label.
 
 | Utility class | CSS variable |
 | --- | --- |
 | `text-placeholder` | `--theme-default-text-placeholder` |
 | `text-lo-contrast` | `--theme-default-text-lo-contrast` |
 | `text-hi-contrast` | `--theme-default-text-hi-contrast` |
-| `text-on-accent` | `--theme-default-text-on-accent` |
 
 ## Border
 

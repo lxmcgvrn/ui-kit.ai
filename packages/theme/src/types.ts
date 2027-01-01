@@ -11,10 +11,10 @@ export enum Color {
   BORDER_HI_CONTRAST = "border-hi-contrast",
   BORDER_LO_CONTRAST = "border-lo-contrast",
   BORDER_MD_CONTRAST = "border-md-contrast",
+  ON_ACCENT = "on-accent",
   OUTLINE_FOCUS = "outline-focus",
   TEXT_HI_CONTRAST = "text-hi-contrast",
   TEXT_LO_CONTRAST = "text-lo-contrast",
-  TEXT_ON_ACCENT = "text-on-accent",
   TEXT_PLACEHOLDER = "text-placeholder",
 }
 

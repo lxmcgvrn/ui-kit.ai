@@ -192,8 +192,8 @@ const thumbStyles = tv({
     "focus-ring",
     "transition-colors ease-out",
 
-    "border-(--theme-default-bg-accent-lo-contrast) bg-current",
-    "text-on-accent",
+    "border-(--theme-default-bg-accent-lo-contrast)",
+    "bg-(--theme-default-on-accent)",
 
     "hover:border-(--theme-default-bg-accent-md-contrast)",
     "dragging:border-(--theme-default-bg-accent-hi-contrast)",

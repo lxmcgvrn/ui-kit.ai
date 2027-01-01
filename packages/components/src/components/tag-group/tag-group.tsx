@@ -126,12 +126,6 @@ TagListItem.displayName = "TagListItem";
 const tagListItemStyles = tv({
   base: ["cursor-default", "disabled:cursor-not-allowed disabled:opacity-50"],
   extend: pressableTagVariants,
-  variants: {
-    variant: {
-      // for the button that removes it
-      solid: "on-accent",
-    },
-  },
 });
 
 const removeButtonStyles = tv({

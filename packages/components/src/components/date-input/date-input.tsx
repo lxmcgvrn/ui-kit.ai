@@ -76,7 +76,7 @@ const segmentStyles = tv({
 
     "not-type-literal:px-0.5 not-type-literal:tabular-nums",
     "placeholder-shown:text-placeholder",
-    "focus:bg-accent-lo-contrast focus:text-on-accent",
+    "focus:bg-accent-lo-contrast focus:text-hi-contrast",
     "type-literal:text-placeholder",
   ],
 });

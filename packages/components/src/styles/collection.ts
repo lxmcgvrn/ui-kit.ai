@@ -84,7 +84,7 @@ const collectionItemStyles = tv({
     // unless a keyboard is moving focus through the list
     "group-not-has-data-focus-visible/collection:hover:bg-tint-lo-contrast",
     // the accent color, in place of a ring
-    "focus-visible:bg-accent-lo-contrast focus-visible:on-accent",
+    "focus-visible:bg-accent-lo-contrast",
     "disabled:cursor-not-allowed disabled:opacity-50",
     "current:bg-tint-lo-contrast current:font-medium",
     // important, because the hover above is stronger than a plain `pressed:`

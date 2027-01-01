@@ -27,7 +27,7 @@ export const tagVariants = tv({
     },
     variant: {
       default: "border-md-contrast bg-tint-lo-contrast text-lo-contrast",
-      solid: "border-md-contrast bg-accent-lo-contrast text-on-accent",
+      solid: "border-md-contrast bg-accent-lo-contrast text-hi-contrast",
     },
   },
 });

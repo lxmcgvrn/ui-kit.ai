@@ -332,7 +332,7 @@ const dayStyles = tv({
       ],
       true: [
         // the ring goes outside, because the circle is nearly its color
-        "bg-accent-lo-contrast text-on-accent outline-offset-2",
+        "bg-accent-lo-contrast text-hi-contrast outline-offset-2",
 
         "group-hover/day:bg-accent-md-contrast",
         "group-pressed/day:bg-accent-hi-contrast",
