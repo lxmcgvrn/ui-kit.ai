@@ -22,9 +22,8 @@ export const collectionListStyles = tv({
  */
 export const collectionGridStyles = tv({
   base: [
-    "grid grid-cols-[auto_1fr_auto]",
-    // rows keep their height in a taller list
-    "content-start",
+    // `content-start`, so that rows keep their height in a taller list
+    "grid grid-cols-[auto_1fr_auto] content-start",
 
     // an empty list's message isn't a row, so it needs no columns
     "empty:block",

@@ -41,8 +41,7 @@ const descriptionStyles = tv({
     "w-fit",
     "block",
     // closer to the label of a choice, and lined up with it
-    "ms-(--choice-indent,0) mt-(--choice-gap,--spacing(2))",
-    "mb-1",
+    "ms-(--choice-indent,0) mt-(--choice-gap,--spacing(2)) mb-1",
     "text-sm font-normal text-lo-contrast",
     "cursor-default",
 

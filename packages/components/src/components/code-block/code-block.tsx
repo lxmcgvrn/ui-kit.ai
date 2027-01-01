@@ -71,7 +71,8 @@ const codeBlockStyles = tv({
     "focus-ring",
 
     // line numbers
-    "data-lines:before:me-4 data-lines:before:text-end",
+    "data-lines:before:me-4",
+    "data-lines:before:text-end",
     "data-lines:before:text-placeholder",
     LINE_NUMBERS,
   ],

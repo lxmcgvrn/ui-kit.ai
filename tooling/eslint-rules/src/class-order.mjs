@@ -24,8 +24,8 @@ import path from "node:path";
  * variant's string that gets too long is split into the same groups.
  *
  * Tailwind says which CSS each class sets, which puts it in a group, and the
- * order of the variants, in which a later one wins. A string below a comment
- * keeps its classes, as the comment is about them.
+ * order of the variants, in which a later one wins. A comment changes
+ * none of this, and stays above the first class of the string that it was above.
  * @param {string} stylesheet The path of the one that sets Tailwind up.
  * @returns {Promise<TSESLint.RuleModule<'array' | 'group' | 'order'>>}
  */
@@ -251,13 +251,14 @@ const createRule = (tailwind) => ({
       const compareNames = (a, b) => compare(rankOf(a), rankOf(b));
 
       const groups = Map.groupBy(
-        lines.flatMap(({ classes, comments }, index) =>
-          classes.map((name) => ({ comments, index, name })),
+        lines.flatMap(({ classes, comments }) =>
+          classes.map((name, index) => ({
+            comments: index === 0 ? comments : [],
+            name,
+          })),
         ),
-        ({ comments, index, name }) =>
-          comments.length > 0
-            ? `${index}`
-            : [...rankOf(name).slice(0, 2), ...readVariants(name)].join(),
+        ({ name }) =>
+          [...rankOf(name).slice(0, 2), ...readVariants(name)].join(),
       );
       return sortByRank(
         [...groups.values()].flatMap((group) => {
@@ -265,9 +266,9 @@ const createRule = (tailwind) => ({
           // Prettier may have put them in another order.
           const sorted = names.toSorted(compareNames);
           const rank = rankOf(sorted[0] ?? "");
-          return splitLine(sorted, names).map((classes, index) => ({
+          return splitLine(sorted, names).map((classes) => ({
             classes,
-            comments: index === 0 ? (group[0]?.comments ?? []) : [],
+            comments: pickComments(group, classes),
             key:
               rank[0] === VARIANTS
                 ? readFirstVariant(sorted[0] ?? "")
@@ -524,4 +525,15 @@ function sortByRank(lines) {
   const sorted = lines.toSorted((a, b) => compare(a.rank, b.rank));
   const keys = sorted.map(({ key }) => key);
   return sorted.sort((a, b) => keys.indexOf(a.key) - keys.indexOf(b.key));
+}
+
+/**
+ * The comments that go above a string, which are those of the classes in it.
+ * @param {{ comments: string[], name: string }[]} group
+ * @param {string[]} classes
+ */
+function pickComments(group, classes) {
+  return group
+    .filter(({ name }) => classes.includes(name))
+    .flatMap(({ comments }) => comments);
 }

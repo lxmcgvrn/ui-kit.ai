@@ -7,9 +7,9 @@ export const choiceFieldStyles = tv({
   base: [
     "group/field",
 
-    "flex flex-col",
-    // The description and error read these, to line up with the label, right below it.
-    "[--choice-gap:0px] [--choice-indent:--spacing(7)]",
+    // The description and error read the variables, to line up with the label, right below it.
+    "flex flex-col [--choice-gap:0px]",
+    "[--choice-indent:--spacing(7)]",
 
     "invalid:intent-error",
     "in-[[role=group],[role=radiogroup]]:mb-1",

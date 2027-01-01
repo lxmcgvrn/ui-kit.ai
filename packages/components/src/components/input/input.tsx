@@ -55,10 +55,12 @@ const iconStyles = tv({
     "svg-lh",
     "absolute inset-y-0 left-0",
     // as wide as the field is tall, so that any icon is as far from the start as from the top
-    "w-8 in-data-field-group:w-7.5",
+    "w-8",
     "flex items-center justify-center",
     "text-sm text-placeholder",
     "pointer-events-none",
+
+    "in-data-field-group:w-7.5",
   ],
 });
 

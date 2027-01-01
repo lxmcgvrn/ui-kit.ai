@@ -70,8 +70,8 @@ are its blocks, with a blank line between them:
 "forced-colors:border-[ButtonBorder]",
 ```
 
-- **Comment only to say why**, above the string it's about. That string then keeps
-  its own classes, and moves with its comment.
+- **Comment only to say why**, above the string it's about. It doesn't change how the
+  classes are grouped, so name the class if the string holds others.
 - **Put what changes with the width below the group it changes**, such as
   `"md:rounded-lg"` right below `"rounded-none border"`.
 - **Keep a string to 60 characters.** A variant that's longer is split into the same

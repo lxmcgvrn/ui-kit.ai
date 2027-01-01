@@ -20,10 +20,10 @@ export const overlayStyles = tv({
     "entering:translate-x-(--origin-x)",
     "entering:translate-y-(--origin-y)",
     "entering:opacity-0",
-    // ensure content behind is immediately interactive
-    "exiting:pointer-events-none",
     "exiting:translate-x-(--origin-x)",
     "exiting:translate-y-(--origin-y)",
+    // ensure content behind is immediately interactive
+    "exiting:pointer-events-none",
     "exiting:ease-in",
     "exiting:opacity-0",
 
