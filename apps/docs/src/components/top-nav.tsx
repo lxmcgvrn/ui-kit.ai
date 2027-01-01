@@ -4,6 +4,7 @@ import type { ComponentProps } from "react";
 
 import { IconBrandGithub } from "@tabler/icons-react";
 import { Link, LinkButton, TopNav as UIKitTopNav } from "@ui-kit.ai/components";
+import { tv } from "tailwind-variants";
 
 import { hrefs } from "../lib/hrefs";
 import { DocsSearchDialog } from "./docs-search-dialog";
@@ -12,10 +13,7 @@ export function TopNav() {
   return (
     <UIKitTopNav>
       <div className="flex items-center gap-6">
-        <Link
-          className="flex items-center gap-1 font-semibold no-underline!"
-          href="/"
-        >
+        <Link className={homeLinkStyles()} href="/">
           ❖ ui-kit.ai
         </Link>
         <div className="hidden items-center gap-4 md:flex">
@@ -48,6 +46,16 @@ export function TopNav() {
     </UIKitTopNav>
   );
 }
+
+const homeLinkStyles = tv({
+  base: [
+    "flex items-center gap-1",
+    "font-semibold",
+
+    "hover:no-underline",
+    "pressed:no-underline",
+  ],
+});
 
 function TopNavLink(props: ComponentProps<typeof Link>) {
   return <Link {...props} className="text-sm" />;

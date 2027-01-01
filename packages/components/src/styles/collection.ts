@@ -84,10 +84,12 @@ const collectionItemStyles = tv({
     "focus-visible:bg-accent-lo-contrast",
     "disabled:cursor-not-allowed disabled:opacity-50",
     "current:bg-tint-lo-contrast current:font-medium",
-    // important, because the hover above is stronger than a plain `pressed:`
-    "pressed:bg-tint-md-contrast!",
+    "pressed:bg-tint-md-contrast",
+    // `pressed:` alone is weaker than the hover above
+    "hover:pressed:bg-tint-md-contrast",
     // a selected row keeps its weight, unlike the current page, because medium text is wider
     "selected:bg-tint-lo-contrast",
+    "selected:pressed:bg-tint-md-contrast",
 
     "forced-color-adjust-none",
   ],

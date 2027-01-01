@@ -71,7 +71,7 @@ export function DocsSearchDialog() {
       {/* ⌘K opens it from anywhere, so focus would return to the last link clicked. */}
       <DialogModalOverlay restoreFocus={searchButtonRef}>
         <DialogModal>
-          <Dialog className="w-full md:h-[50vh]!" width="md">
+          <Dialog className="w-full md:h-[50vh]" width="md">
             <Autocomplete>
               <DialogHeader className="border-b border-lo-contrast py-2 pr-4 pl-2">
                 <SearchField aria-label="Search..." autoFocus>
@@ -84,7 +84,7 @@ export function DocsSearchDialog() {
                 </SearchField>
                 <Kbd>Esc</Kbd>
               </DialogHeader>
-              <DialogContent className="grid p-1!">
+              <DialogContent className="grid p-1">
                 <Menu
                   items={items}
                   renderEmptyState={() => (

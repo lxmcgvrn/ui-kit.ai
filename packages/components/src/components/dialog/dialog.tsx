@@ -134,7 +134,6 @@ export function DialogContent({ ref, ...props }: DialogContentProps) {
     <div
       {...props}
       className={twMerge(dialogContentStyles(), props.className)}
-      data-dialog-content
       ref={ref}
     />
   );
@@ -144,11 +143,11 @@ DialogContent.displayName = "DialogContent";
 const dialogContentStyles = tv({
   base: [
     "shrink grow scrollbar-thin overflow-y-auto",
-    "p-4",
+    "px-4 py-2",
     "text-sm",
 
-    "group-has-data-dialog-footer/dialog:pb-2",
-    "group-has-data-dialog-header/dialog:pt-2",
+    "first:pt-4",
+    "last:pb-4",
   ],
 });
 
@@ -175,7 +174,6 @@ export function DialogFooter({ children, ...props }: DialogFooterProps) {
     <footer
       {...props}
       className={twMerge(dialogFooterStyles(), props.className)}
-      data-dialog-footer
     >
       {children}
     </footer>
@@ -187,9 +185,9 @@ const dialogFooterStyles = tv({
   base: [
     "min-h-10",
     "flex shrink-0 items-center justify-between gap-2",
-    "p-4",
+    "px-4 pt-2 pb-4",
 
-    "group-has-data-dialog-content/dialog:pt-2",
+    "first:pt-4",
   ],
 });
 
@@ -216,7 +214,6 @@ export function DialogHeader(props: DialogHeaderProps) {
     <header
       {...props}
       className={twMerge(dialogHeaderStyles(), props.className)}
-      data-dialog-header
     />
   );
 }
@@ -225,9 +222,9 @@ DialogHeader.displayName = "DialogHeader";
 const dialogHeaderStyles = tv({
   base: [
     "flex shrink-0 items-center justify-between gap-4",
-    "p-4",
+    "px-4 pt-4 pb-2",
 
-    "group-has-data-dialog-content/dialog:pb-2",
+    "last:pb-4",
   ],
 });
 

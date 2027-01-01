@@ -219,6 +219,11 @@ const RESTRICTED_CLASSES = [
       "Write each state on its own, such as `hover:` and `disabled:`, as the later one wins.",
     pattern: String.raw`\[&:not\(`,
   },
+  {
+    message:
+      "Find what the class is losing to, and change that, instead of using `!`.",
+    pattern: "(?:^|:)!|!$",
+  },
 ];
 
 /** @type {import('eslint').Linter.Config} */

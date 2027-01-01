@@ -46,7 +46,7 @@ export function ToggleButton({
         toggleButtonStyles({
           className: isInGroup ? groupedStyles() : undefined,
           isIcon,
-          variant,
+          variant: isInGroup ? "tertiary" : variant,
         }),
         props.className,
       )}
@@ -71,7 +71,7 @@ const toggleButtonStyles = tv({
  */
 const groupedStyles = tv({
   base: [
-    "rounded-none border-0 border-inherit! shadow-none",
+    "rounded-none border-0 border-inherit",
     "bg-clip-padding",
 
     "group-orientation-horizontal/toggle-button-group:not-first:border-s",

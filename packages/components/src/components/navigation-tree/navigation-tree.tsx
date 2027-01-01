@@ -153,9 +153,11 @@ const itemStyles = tv({
 
     "pl-[calc((var(--tree-item-level)-1)*(--spacing(5.5))+(--spacing(2)))]",
 
-    // important, because a row's hover is stronger
-    "has-pressed:bg-tint-md-contrast!",
+    "has-pressed:bg-tint-md-contrast",
+    // `has-pressed:` alone is weaker than a row's hover
+    "hover:has-pressed:bg-tint-md-contrast",
     "data-current-ancestor:not-expanded:font-medium",
+    "current:has-pressed:bg-tint-md-contrast",
   ],
   extend: collectionListItemStyles,
 });
