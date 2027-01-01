@@ -128,14 +128,22 @@ Cell.displayName = "Cell";
 
 const cellStyles = tv({
   base: [
+    // spacing
     "px-4 py-2",
+    // shape
     "border-b",
+    // color
     "border-lo-contrast",
+    // text
     "text-sm",
-    "focus-ring-inset transition-colors",
+    // motion
+    "transition-colors",
+    // context
     "group-data-compact/table:first:pl-0",
     "group-data-compact/table:last:pr-0",
     "group-last/row:border-b-0",
+    // focus
+    "focus-ring-inset",
   ],
   defaultVariants: {
     alignment: "start",
@@ -233,24 +241,35 @@ Column.displayName = "Column";
 
 const columnWrapperStyles = tv({
   base: [
+    // layout
     "group/column align-bottom",
+    // shape
     "border-b",
+    // color
     "border-lo-contrast text-lo-contrast",
+    // behavior
     "cursor-default",
-    "[&:focus-within]:z-20",
+    // hover
     "[&:hover]:z-20",
     "hover:text-hi-contrast hover:cursor-pointer",
+    // focus
+    "[&:focus-within]:z-20",
   ],
 });
 
 const columnStyles = tv({
   base: [
+    // layout
     "flex flex-1 items-center gap-1",
+    // spacing
     "px-4 py-2",
+    // text
     "text-start text-sm font-semibold",
-    "focus-ring-inset",
+    // context
     "group-data-compact/table:group-first/column:pl-0",
     "group-data-compact/table:group-last/column:pr-0",
+    // focus
+    "focus-ring-inset",
   ],
   variants: {
     alignment: {
@@ -269,9 +288,11 @@ function ColumnSortControl({
   return (
     <span
       className={twMerge(
-        "flex",
-        "svg-lh",
+        // layout
+        "svg-lh flex",
+        // motion
         "transition-opacity",
+        // media
         "forced-colors:text-[ButtonText]",
         !sortDirection ? "opacity-50" : null,
       )}
@@ -370,12 +391,21 @@ Row.displayName = "Row";
 
 const rowStyles = tv({
   base: [
+    // layout
     "group/row relative w-full",
+    // color
     "text-hi-contrast",
-    "focus-ring-inset transition-colors ease-out",
+    // motion
+    "transition-colors ease-out",
+    // hover
     "hover:bg-tint-lo-contrast hover:cursor-pointer hover:select-none",
+    // focus
+    "focus-ring-inset",
+    // pressed
     "pressed:bg-tint-md-contrast",
+    // disabled
     "disabled:text-placeholder disabled:cursor-not-allowed",
+    // selected
     "selected:bg-tint-lo-contrast selected:select-none",
     "selected:pressed:bg-tint-md-contrast",
   ],

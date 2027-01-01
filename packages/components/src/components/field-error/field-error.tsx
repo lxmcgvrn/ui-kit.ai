@@ -23,9 +23,13 @@ export function FieldError({ ref, ...props }: FieldErrorProps) {
       {...props}
       className={mergeClassName(
         [
+          // layout
           "block",
+          // spacing
           "ms-(--choice-indent,0) mt-1",
+          // color
           "error text-lo-contrast",
+          // text
           "text-sm font-medium",
         ],
         props.className,

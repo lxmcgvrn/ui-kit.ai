@@ -35,9 +35,13 @@ export function CodeInline({
   return (
     <code
       className={twMerge(
+        // spacing
         "px-1 py-0.25",
+        // shape
         "rounded-sm",
+        // color
         "bg-tint-lo-contrast text-hi-contrast",
+        // text
         "text-[92%]",
         language != null && `language-${language}`,
         className,

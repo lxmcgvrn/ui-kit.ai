@@ -122,16 +122,21 @@ SliderTrack.displayName = "SliderTrack";
 // The track is a thumb shorter than its groove, so that a thumb stays inside it at either end.
 const sliderTrackStyles = tv({
   base: [
+    // layout
     "group/slider-track col-span-full flex items-center justify-center",
+    // context
     "orientation-horizontal:mx-2 orientation-horizontal:h-4",
     "orientation-vertical:my-2 orientation-vertical:h-40 orientation-vertical:w-4",
+    // disabled
     "disabled:opacity-50",
   ],
 });
 
 const grooveStyles = tv({
   base: [
+    // layout
     "absolute",
+    // context
     "group-orientation-horizontal/slider-track:-inset-x-2",
     "group-orientation-vertical/slider-track:-inset-y-2 group-orientation-vertical/slider-track:h-auto group-orientation-vertical/slider-track:w-1.5",
   ],
@@ -164,13 +169,22 @@ SliderThumb.displayName = "SliderThumb";
 
 const thumbStyles = tv({
   base: [
+    // layout
     "size-4",
+    // shape
     "rounded-full border-2 shadow-sm",
+    // color
     "border-(--theme-default-bg-accent-lo-contrast) bg-(--theme-default-text-on-accent)",
-    "focus-ring transition-colors ease-out",
+    // motion
+    "transition-colors ease-out",
+    // context
     "group-orientation-horizontal/slider-track:top-1/2",
     "group-orientation-vertical/slider-track:left-1/2",
+    // hover
     "hover:border-(--theme-default-bg-accent-md-contrast)",
+    // focus
+    "focus-ring",
+    // dragging
     "dragging:border-(--theme-default-bg-accent-hi-contrast)",
   ],
 });

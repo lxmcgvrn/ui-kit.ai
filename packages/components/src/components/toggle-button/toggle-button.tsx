@@ -69,14 +69,17 @@ const toggleButtonStyles = tv({
  */
 const groupedStyles = tv({
   base: [
+    // shape
     // its border is only the line before it
     "rounded-none border-0 border-inherit! bg-clip-padding shadow-none",
+    // context
     "group-orientation-horizontal/toggle-button-group:not-first:border-s",
     "group-orientation-horizontal/toggle-button-group:first:rounded-s-sm",
     "group-orientation-horizontal/toggle-button-group:last:rounded-e-sm",
     "group-orientation-vertical/toggle-button-group:not-first:border-t",
     "group-orientation-vertical/toggle-button-group:first:rounded-t-sm",
     "group-orientation-vertical/toggle-button-group:last:rounded-b-sm",
+    // focus
     // it comes forward when focused, so that its ring shows over the next one
     "focus-visible:z-10",
   ],

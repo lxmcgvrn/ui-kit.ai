@@ -13,6 +13,7 @@ allowBuilds:
 catalog:
   "@microsoft/api-extractor": 7.61.1
   "@tabler/icons-react": 3.59.0
+  "@tailwindcss/node": 4.3.5
   "@tailwindcss/postcss": 4.3.5
   "@tailwindcss/vite": 4.3.5
   "@types/node": 26.6.12
