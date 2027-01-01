@@ -48,9 +48,11 @@ FieldGroup.displayName = "FieldGroup";
 
 const fieldGroupStyles = tv({
   base: [
-    "group relative",
-    "flex items-center p-0",
-    "overflow-hidden",
+    // layout
+    "group relative flex items-center overflow-hidden",
+    // spacing
+    "p-0",
+    // focus
     "has-data-field-group-segment:focus-visible:outline-0",
   ],
   extend: fieldVariants,
@@ -88,8 +90,13 @@ FieldGroupSegment.displayName = "FieldGroupSegment";
 
 const fieldGroupSegmentStyles = tv({
   base: [
+    // layout
     "flex items-center self-stretch",
-    "border-inherit not-last:border-e",
+    // color
+    "border-inherit",
+    // context
+    "not-last:border-e",
+    // focus
     "focus-ring-inset",
   ],
 });

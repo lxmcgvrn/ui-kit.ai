@@ -19,10 +19,15 @@ export function FieldButton({ ...props }: FieldButtonProps) {
       {...props}
       className={mergeClassName(
         [
+          // spacing
           "px-1 py-px",
+          // color
           "text-placeholder",
+          // context
+          "not-last-of-type:mr-px",
+          "last-of-type:mr-1",
+          // invalid
           "group-invalid:error",
-          "not-last-of-type:mr-px last-of-type:mr-1",
         ],
         props.className,
       )}

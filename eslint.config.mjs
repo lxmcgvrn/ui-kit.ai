@@ -1,5 +1,6 @@
 import jsPlugin from "@eslint/js";
-import { moduleOrder } from "@ui-kit.ai/eslint-rules";
+import { createClassOrder } from "@ui-kit.ai/eslint-rules/class-order";
+import { moduleOrder } from "@ui-kit.ai/eslint-rules/module-order";
 import eslintConfigPrettier from "eslint-config-prettier";
 import tailwindPlugin from "eslint-plugin-better-tailwindcss";
 import { getDefaultSelectors } from "eslint-plugin-better-tailwindcss/defaults";
@@ -11,7 +12,22 @@ import reactHooksPlugin from "eslint-plugin-react-hooks";
 import { configs as sonarjsConfigs } from "eslint-plugin-sonarjs";
 import { defineConfig } from "eslint/config";
 import globals from "globals";
+import path from "node:path";
 import { configs as tseslintConfigs } from "typescript-eslint";
+
+/** Sets Tailwind up with the theme and the components' own classes. */
+const COMPONENTS_CSS = path.resolve(
+  import.meta.dirname,
+  "packages/components/src/test/screenshot.css",
+);
+
+/** The rules in `tooling/eslint-rules`. */
+const UI_KIT = {
+  rules: {
+    "class-order": await createClassOrder(COMPONENTS_CSS),
+    "module-order": moduleOrder,
+  },
+};
 
 const SOURCE_FILES = ["**/*.{ts,tsx,js,jsx,mjs,cjs}"];
 
@@ -206,13 +222,19 @@ const tailwindComponents = {
             // Such as `bg-base/50`, but not `text-sm/6`, which sets a line height.
             pattern: String.raw`(?:^|:)(?!text-(?:xs|sm|base|lg|\d?xl)\/)(?:bg|border|caret|decoration|divide|fill|from|outline|ring|shadow|stroke|text|to|via)-[^:]+\/`,
           },
+          {
+            message:
+              "Give the element classes of its own, instead of styling it from around it.",
+            // Such as `*:border-0`, `**:[input]:block`, `[&>*]:p-2` or `[&_svg]:size-4`.
+            pattern: String.raw`(?:^|:)(?:\*{1,2}:|\[[^\]]*&\)?[\s_>+~])`,
+          },
         ],
       },
     ],
   },
   settings: {
     "better-tailwindcss": {
-      entryPoint: "packages/components/src/test/screenshot.css",
+      entryPoint: COMPONENTS_CSS,
     },
   },
 };
@@ -286,6 +308,15 @@ const SHARED_PROPS = {
 };
 
 /** @type {import('eslint').Linter.Config} */
+const classes = {
+  files: ["packages/components/src/**"],
+  ignores: ["**/examples/**", "**/*.test.*"],
+  name: "ui-kit/classes",
+  plugins: { "ui-kit": UI_KIT },
+  rules: { "ui-kit/class-order": "error" },
+};
+
+/** @type {import('eslint').Linter.Config} */
 const modules = {
   files: [
     "packages/components/src/components/*/*.tsx",
@@ -293,7 +324,7 @@ const modules = {
   ],
   ignores: ["**/*.test.*"],
   name: "ui-kit/modules",
-  plugins: { "ui-kit": { rules: { "module-order": moduleOrder } } },
+  plugins: { "ui-kit": UI_KIT },
   rules: {
     "perfectionist/sort-modules": "off",
     "ui-kit/module-order": "error",
@@ -370,6 +401,7 @@ export default defineConfig([
   tailwindComponents,
   tailwindDocs,
   components,
+  classes,
   modules,
   jsdoc,
   examples,

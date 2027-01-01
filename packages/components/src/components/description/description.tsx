@@ -30,9 +30,21 @@ export function Description(props: DescriptionProps) {
     <RACText
       {...props}
       className={twMerge(
-        "mt-2 mb-1 block w-fit cursor-default",
-        "text-lo-contrast text-sm font-normal",
+        // layout
+        "block w-fit",
+        // spacing
+        "mb-1",
+        // closer to the label of a choice, and lined up with it
+        "ms-(--choice-indent,0) mt-(--choice-gap,--spacing(2))",
+        // color
+        "text-lo-contrast",
+        // text
+        "text-sm font-normal",
+        // behavior
+        "cursor-default",
+        // invalid
         "group-invalid:error",
+        // disabled
         "group-disabled:cursor-not-allowed group-disabled:opacity-50",
         props.className,
       )}

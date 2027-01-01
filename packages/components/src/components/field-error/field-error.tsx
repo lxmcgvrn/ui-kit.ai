@@ -22,7 +22,16 @@ export function FieldError({ ref, ...props }: FieldErrorProps) {
     <RACFieldError
       {...props}
       className={mergeClassName(
-        ["error text-lo-contrast block text-sm font-medium", "mt-1"],
+        [
+          // layout
+          "block",
+          // spacing
+          "ms-(--choice-indent,0) mt-1",
+          // color
+          "error text-lo-contrast",
+          // text
+          "text-sm font-medium",
+        ],
         props.className,
       )}
       ref={ref}

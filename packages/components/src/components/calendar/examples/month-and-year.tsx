@@ -35,7 +35,7 @@ export default function CalendarMonthAndYear() {
           {(props) => <PickerSelect {...props} />}
         </RACCalendarYearPicker>
       </div>
-      <CalendarGrid className="*:[caption]:sr-only" />
+      <CalendarGrid isCaptionHidden />
     </Calendar>
   );
 }

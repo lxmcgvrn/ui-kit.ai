@@ -150,6 +150,10 @@ export interface CalendarGridProps extends Omit<
   "children"
 > {
   /**
+   * Whether to hide the month's name, such as below menus that show it. Screen readers still read it out.
+   */
+  isCaptionHidden?: boolean;
+  /**
    * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
    */
   ref?: ForwardedRef<HTMLTableElement>;
@@ -159,7 +163,11 @@ export interface CalendarGridProps extends Omit<
  * {@linkcode CalendarGrid} is one month of a {@linkcode Calendar} or {@linkcode RangeCalendar}, with its name and a row
  * for each week.
  */
-export function CalendarGrid({ ref, ...props }: CalendarGridProps) {
+export function CalendarGrid({
+  isCaptionHidden = false,
+  ref,
+  ...props
+}: CalendarGridProps) {
   return (
     <RACCalendarGrid
       {...props}
@@ -169,7 +177,7 @@ export function CalendarGrid({ ref, ...props }: CalendarGridProps) {
       )}
       ref={ref}
     >
-      <caption className="pt-1.25 pb-2">
+      <caption className={isCaptionHidden ? "sr-only" : "pt-1.25 pb-2"}>
         <RACCalendarHeading
           className="text-hi-contrast text-sm font-medium"
           offset={props.offset}
@@ -235,11 +243,18 @@ CalendarCell.displayName = "CalendarCell";
 
 const cellStyles = tv({
   base: [
-    "group/day relative flex cursor-pointer justify-center outline-0",
+    // layout
+    "group/day relative flex justify-center",
+    // behavior
+    "cursor-pointer",
+    // context
+    "outside-month:invisible",
+    // focus
+    "outline-0",
     // keeps its ring above the days around it
     "focus-visible:z-1",
+    // disabled
     "disabled:cursor-not-allowed",
-    "outside-month:invisible",
   ],
 });
 
@@ -247,25 +262,29 @@ const cellStyles = tv({
 // and ends, and fades out where the range goes on in another month.
 const bandStyles = tv({
   base: [
+    // layout
     "absolute inset-0",
+    // color
     "from-(--theme-default-bg-tint-md-contrast)",
-    "group-selected/day:bg-tint-md-contrast",
+    // context
     "group-selection-start/day:inset-s-0.5 group-selection-start/day:rounded-s-full",
     "group-selection-end/day:inset-e-0.5 group-selection-end/day:rounded-e-full",
     "in-[td:first-child]:inset-s-0.5 in-[td:first-child]:rounded-s-full",
     "in-[td:last-child]:inset-e-0.5 in-[td:last-child]:rounded-e-full",
+    // selected
+    "group-selected/day:bg-tint-md-contrast",
   ],
   variants: {
     endsLater: {
       true: [
-        "group-selected/day:bg-transparent",
-        "group-selected/day:bg-linear-to-r group-selected/day:rtl:bg-linear-to-l",
+        "group-selected/day:bg-transparent group-selected/day:bg-linear-to-r",
+        "group-selected/day:rtl:bg-linear-to-l",
       ],
     },
     startsEarlier: {
       true: [
-        "group-selected/day:bg-transparent",
-        "group-selected/day:bg-linear-to-l group-selected/day:rtl:bg-linear-to-r",
+        "group-selected/day:bg-transparent group-selected/day:bg-linear-to-l",
+        "group-selected/day:rtl:bg-linear-to-r",
       ],
     },
   },
@@ -274,27 +293,44 @@ const bandStyles = tv({
 // The circle around a day's number, filled for a date that's picked, and for the first and last of a range.
 const dayStyles = tv({
   base: [
-    "relative flex size-7.25 items-center justify-center rounded-full",
+    // layout
+    "relative flex size-7.25 items-center justify-center",
+    // shape
+    "rounded-full",
+    // text
     "text-xs tabular-nums",
+    // context
     "group-data-today/day:font-semibold",
-    "outline-focus group-focus-visible/day:outline-2",
     "group-unavailable/day:line-through",
+    // focus
+    "outline-focus",
+    "group-focus-visible/day:outline-2",
   ],
   variants: {
     isFilled: {
       false: [
-        "text-hi-contrast -outline-offset-2",
+        // color
+        "text-hi-contrast",
+        // hover
         "group-hover/day:bg-tint-lo-contrast",
+        // focus
+        "-outline-offset-2",
+        // pressed
         "group-pressed/day:bg-tint-md-contrast",
+        // disabled
         "group-disabled/day:text-placeholder",
+        // selected
         // on the band behind a range
         "group-selected/day:group-hover/day:bg-tint-hi-contrast",
         "group-selected/day:group-pressed/day:bg-tint-hi-contrast",
       ],
       true: [
+        // color
         // the ring goes outside, because the circle is nearly its color
         "bg-accent-lo-contrast text-on-accent outline-offset-2",
+        // hover
         "group-hover/day:bg-accent-md-contrast",
+        // pressed
         "group-pressed/day:bg-accent-hi-contrast",
       ],
     },

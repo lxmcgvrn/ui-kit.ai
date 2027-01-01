@@ -124,6 +124,7 @@ import { CalendarGrid, CalendarHeader, RangeCalendar } from "@ui-kit.ai/componen
 | Prop | Type | Description |
 | --- | --- | --- |
 | `className` | `string` | The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. |
+| `isCaptionHidden` | `boolean` | Whether to hide the month's name, such as below menus that show it. Screen readers still read it out. Default: `false` |
 | `offset` | `DateDuration` | An offset from the beginning of the visible date range that this CalendarGrid should display. Useful when displaying more than one month at a time. |
 | `ref` | `React.ForwardedRef<HTMLTableElement>` | A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node. |
 | `render` | `DOMRenderFunction<"table", undefined>` | Overrides the default DOM element with a custom render function. This allows rendering existing components with built-in styles and behaviors such as router links, animation libraries, and pre-styled components. Requirements: - You must render the expected element type (e.g. if `<button>` is expected, you cannot render an `<a>`). - Only a single root DOM element can be rendered (no fragments). - You must pass through props and ref to the underlying DOM element, merging with your own prop as appropriate. |

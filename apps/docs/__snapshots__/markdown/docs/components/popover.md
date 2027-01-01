@@ -42,7 +42,12 @@ const PLACEMENTS = [
 
 {PLACEMENTS.map(({ icon, placement }) => (
   <DialogTrigger key={placement}>
-    <Button aria-label={placement} isIcon variant="secondary">
+    <Button
+      aria-label={placement}
+      className={placement === "right" ? "col-start-3" : undefined}
+      isIcon
+      variant="secondary"
+    >
       {icon}
     </Button>
     <Popover placement={placement}>

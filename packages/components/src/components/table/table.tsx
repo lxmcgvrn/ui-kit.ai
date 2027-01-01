@@ -128,13 +128,22 @@ Cell.displayName = "Cell";
 
 const cellStyles = tv({
   base: [
-    "text-sm",
+    // spacing
     "px-4 py-2",
+    // shape
+    "border-b",
+    // color
+    "border-lo-contrast",
+    // text
+    "text-sm",
+    // motion
     "transition-colors",
+    // context
+    "group-data-compact/table:first:pl-0",
+    "group-data-compact/table:last:pr-0",
+    "group-last/row:border-b-0",
+    // focus
     "focus-ring-inset",
-    "group-data-compact/table:first:pl-0 group-data-compact/table:last:pr-0",
-    // border styles
-    "border-lo-contrast border-b group-last/row:border-b-0",
   ],
   defaultVariants: {
     alignment: "start",
@@ -232,24 +241,34 @@ Column.displayName = "Column";
 
 const columnWrapperStyles = tv({
   base: [
-    "group/column",
-    "border-lo-contrast border-b",
-    "[&:focus-within]:z-20 [&:hover]:z-20",
-    "text-lo-contrast hover:text-hi-contrast",
-    "align-bottom",
-    "cursor-default hover:cursor-pointer",
+    // layout
+    "group/column align-bottom",
+    // shape
+    "border-b",
+    // color
+    "border-lo-contrast text-lo-contrast",
+    // behavior
+    "cursor-default",
+    // hover
+    "[&:hover]:z-20",
+    "hover:text-hi-contrast hover:cursor-pointer",
+    // focus
+    "[&:focus-within]:z-20",
   ],
 });
 
 const columnStyles = tv({
   base: [
-    "text-sm",
-    "text-start",
+    // layout
+    "flex flex-1 items-center gap-1",
+    // spacing
     "px-4 py-2",
+    // text
+    "text-start text-sm font-semibold",
+    // context
     "group-data-compact/table:group-first/column:pl-0",
     "group-data-compact/table:group-last/column:pr-0",
-    "font-semibold",
-    "flex flex-1 items-center gap-1",
+    // focus
     "focus-ring-inset",
   ],
   variants: {
@@ -269,9 +288,11 @@ function ColumnSortControl({
   return (
     <span
       className={twMerge(
-        "flex",
-        "svg-lh",
+        // layout
+        "svg-lh flex",
+        // motion
         "transition-opacity",
+        // media
         "forced-colors:text-[ButtonText]",
         !sortDirection ? "opacity-50" : null,
       )}
@@ -312,9 +333,7 @@ export function ResizableTableContainer(props: ResizableTableContainerProps) {
     <RACResizableTableContainer
       {...props}
       className={twMerge(
-        "relative",
-        "w-full",
-        "scrollbar-thin overflow-auto",
+        "relative w-full scrollbar-thin overflow-auto",
         props.className,
       )}
     />
@@ -372,14 +391,21 @@ Row.displayName = "Row";
 
 const rowStyles = tv({
   base: [
-    "group/row",
-    "w-full",
-    "focus-ring-inset relative",
+    // layout
+    "group/row relative w-full",
+    // color
     "text-hi-contrast",
+    // motion
     "transition-colors ease-out",
+    // hover
     "hover:bg-tint-lo-contrast hover:cursor-pointer hover:select-none",
+    // focus
+    "focus-ring-inset",
+    // pressed
     "pressed:bg-tint-md-contrast",
+    // disabled
     "disabled:text-placeholder disabled:cursor-not-allowed",
+    // selected
     "selected:bg-tint-lo-contrast selected:select-none",
     "selected:pressed:bg-tint-md-contrast",
   ],

@@ -75,13 +75,26 @@ ColorSwatchPickerItem.displayName = "ColorSwatchPickerItem";
 
 const itemStyles = tv({
   base: [
-    "cursor-pointer rounded-lg border-2 border-transparent p-0.5",
+    // spacing
+    "p-0.5",
+    // shape
+    "rounded-lg border-2",
+    // color
+    "text-hi-contrast border-transparent",
+    // behavior
+    "cursor-pointer",
+    // motion
     "transition-colors ease-out",
+    // hover
     "hover:border-md-contrast",
+    // focus
     "focus-ring",
-    "disabled:cursor-not-allowed disabled:opacity-50",
+    // pressed
     "pressed:border-hi-contrast",
-    "text-hi-contrast selected:border-current",
+    // disabled
+    "disabled:cursor-not-allowed disabled:opacity-50",
+    // selected
+    "selected:border-current",
     "selected:forced-colors:border-[Highlight]",
   ],
 });

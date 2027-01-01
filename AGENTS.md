@@ -36,13 +36,21 @@ more, so every control answers in the same way:
 | Tinted, such as a tag                      | `bg-tint-lo-contrast`   | `bg-tint-md-contrast`   | `bg-tint-hi-contrast`   |
 | Solid, such as a primary button            | `bg-accent-lo-contrast` | `bg-accent-md-contrast` | `bg-accent-hi-contrast` |
 
-Write one string per state, next to the component's other styles, in this order:
+Write one string per state, after the styles at rest: layout, spacing, shape,
+color, text, behavior, then motion. What draws the focus ring goes with `focus`.
+`eslint --fix` sorts them, and writes the headings. Any other comment stays with
+the string below it, so use one to say why:
 
 ```ts
+// color
 "border-md-contrast text-lo-contrast bg-transparent",
+// hover
 "hover:border-hi-contrast hover:bg-tint-lo-contrast",
+// focus
 "focus-visible:border-hi-contrast",
+// pressed
 "pressed:border-hi-contrast pressed:bg-tint-md-contrast",
+// disabled
 "disabled:cursor-not-allowed disabled:opacity-50",
 ```
 

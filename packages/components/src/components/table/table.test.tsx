@@ -5,6 +5,8 @@ import { expect, test, vi } from "vitest";
 import { render } from "vitest-browser-react";
 import { userEvent } from "vitest/browser";
 
+import { RouterProvider } from "../router-provider/router-provider";
+import TableOnAction from "./examples/on-action";
 import {
   Cell,
   Column,
@@ -76,6 +78,63 @@ test("has no checkboxes when rows can't be selected", async () => {
   const screen = await render(<Table aria-label="Fruit">{children}</Table>);
 
   await expect.element(screen.getByRole("checkbox")).toHaveLength(0);
+});
+
+test("calls a row's `onAction` when it's pressed", async () => {
+  const onAction = vi.fn();
+  const screen = await render(
+    <Table aria-label="Fruit">
+      <TableHeader>
+        <Column isRowHeader>Name</Column>
+      </TableHeader>
+      <TableBody>
+        <Row onAction={onAction}>
+          <Cell>Apple</Cell>
+        </Row>
+      </TableBody>
+    </Table>,
+  );
+
+  await screen.getByRole("row", { name: "Apple" }).click();
+  expect(onAction).toHaveBeenCalledOnce();
+
+  await userEvent.keyboard("{Enter}");
+  expect(onAction).toHaveBeenCalledTimes(2);
+});
+
+test("opens a row's `href` when it's pressed", async () => {
+  const navigate = vi.fn<(path: string) => void>();
+  const screen = await render(
+    <RouterProvider navigate={navigate}>
+      <Table aria-label="Fruit">
+        <TableHeader>
+          <Column isRowHeader>Name</Column>
+        </TableHeader>
+        <TableBody>
+          <Row href="/apple">
+            <Cell>Apple</Cell>
+          </Row>
+        </TableBody>
+      </Table>
+    </RouterProvider>,
+  );
+
+  await screen.getByRole("row", { name: "Apple" }).click();
+
+  expect(navigate.mock.lastCall?.[0]).toBe("/apple");
+});
+
+test("shows a row's details in a dialog, in its action example", async () => {
+  const screen = await render(<TableOnAction />);
+  const cell = screen.getByRole("gridcell", { name: "2025-06-15" });
+
+  await cell.click();
+  await expect
+    .element(screen.getByRole("dialog", { name: "0.0.14" }))
+    .toBeVisible();
+  await userEvent.keyboard("{Escape}");
+
+  await expect.element(cell).toHaveFocus();
 });
 
 test("sorts by a column when its header is pressed", async () => {

@@ -50,17 +50,19 @@ export function EmptyState({
   return (
     <div
       className={twMerge(
-        "text-center text-balance",
-        "w-full",
+        // layout
+        "flex w-full flex-col items-center justify-center",
+        // spacing
         "p-6",
-        "flex flex-col items-center justify-center",
+        // text
+        "text-center text-balance",
         className,
       )}
       ref={ref}
     >
       {renderSlot(icon, {
         "aria-hidden": true,
-        className: "text-lo-contrast mb-4 block size-8 [&>*]:stroke-[1.5]",
+        className: "text-lo-contrast mb-4 block size-8 stroke-[1.5]",
         role: "img",
       })}
 

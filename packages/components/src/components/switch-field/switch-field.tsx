@@ -49,7 +49,7 @@ export function SwitchField(props: SwitchFieldProps) {
 SwitchField.displayName = "SwitchField";
 
 const fieldStyles = tv({
-  base: "[:where(&>[slot])]:ms-10",
+  base: "[--choice-indent:--spacing(10)]",
   extend: choiceFieldStyles,
 });
 
@@ -93,11 +93,18 @@ const trackStyles = tv({
 
 const thumbStyles = tv({
   base: [
-    "size-3 rounded-full",
+    // layout
+    "size-3",
+    // shape
+    "rounded-full",
+    // color
     "bg-(--theme-default-text-lo-contrast)",
+    // motion
     "transition duration-150 ease-out",
-    "group-selected:bg-(--theme-default-text-on-accent)",
-    "group-selected:translate-x-3 rtl:group-selected:-translate-x-3",
+    // media
     "forced-colors:bg-[ButtonText]",
+    // selected
+    "group-selected:bg-(--theme-default-text-on-accent) group-selected:translate-x-3",
+    "rtl:group-selected:-translate-x-3",
   ],
 });

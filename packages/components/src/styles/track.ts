@@ -5,8 +5,12 @@ import { tv } from "tailwind-variants";
  */
 export const trackLayoutStyles = tv({
   base: [
-    "group grid grid-cols-[1fr_auto] items-baseline gap-x-4",
-    "text-lo-contrast w-full text-sm tabular-nums",
+    // layout
+    "group grid w-full grid-cols-[1fr_auto] items-baseline gap-x-4",
+    // color
+    "text-lo-contrast",
+    // text
+    "text-sm tabular-nums",
   ],
 });
 
@@ -15,7 +19,13 @@ export const trackLayoutStyles = tv({
  */
 export const trackStyles = tv({
   base: [
-    "bg-tint-hi-contrast col-span-full h-1.5 overflow-hidden rounded-full",
+    // layout
+    "col-span-full h-1.5 overflow-hidden",
+    // shape
+    "rounded-full",
+    // color
+    "bg-tint-hi-contrast",
+    // media
     "forced-colors:border",
   ],
 });

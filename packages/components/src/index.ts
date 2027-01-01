@@ -157,11 +157,13 @@ export {
   type DialogTriggerProps,
 } from "./components/dialog/dialog";
 export {
+  DisclosureGroup,
+  type DisclosureGroupProps,
+} from "./components/disclosure-group/disclosure-group";
+export {
   Disclosure,
   DisclosureButton,
   type DisclosureButtonProps,
-  DisclosureGroup,
-  type DisclosureGroupProps,
   DisclosurePanel,
   type DisclosurePanelProps,
   type DisclosureProps,
@@ -381,6 +383,20 @@ export {
   type TooltipTriggerProps,
 } from "./components/tooltip/tooltip";
 export { TopNav, type TopNavProps } from "./components/top-nav/top-nav";
+export {
+  Tree,
+  TreeHeader,
+  type TreeHeaderProps,
+  TreeItem,
+  TreeItemContent,
+  type TreeItemContentProps,
+  type TreeItemProps,
+  TreeItemText,
+  type TreeItemTextProps,
+  type TreeProps,
+  TreeSection,
+  type TreeSectionProps,
+} from "./components/tree/tree";
 export { useKbd } from "./hooks/use-kbd";
 export { type ActionNodes } from "./types/action-nodes";
 export { type Intent } from "./types/intent";

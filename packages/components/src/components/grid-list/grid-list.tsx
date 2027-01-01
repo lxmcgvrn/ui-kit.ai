@@ -19,17 +19,14 @@ import { twMerge } from "tailwind-variants";
 import type { ListBox } from "../list-box/list-box";
 
 import { mergeClassName } from "../../lib/merge-class-name";
+import { SelectionCheckbox } from "../../lib/selection-checkbox";
 import {
+  collectionFlexItemStyles,
   collectionHeaderStyles,
-  collectionItemStyles,
   collectionItemTextStyles,
   collectionSectionStyles,
   collectionStyles,
 } from "../../styles/collection";
-import {
-  CheckboxButton,
-  CheckboxField,
-} from "../checkbox-field/checkbox-field";
 
 /* -----------------------------------------------------------------------------
  * GridList
@@ -138,20 +135,16 @@ export function GridListItem<T extends object>(props: GridListItemProps<T>) {
   return (
     <RACGridListItem
       {...props}
-      className={mergeClassName(
-        [collectionItemStyles(), "flex gap-2"],
-        props.className,
-      )}
+      className={mergeClassName(collectionFlexItemStyles(), props.className)}
     >
       {composeRenderProps(
         props.children,
         (children, { selectionBehavior, selectionMode }) => (
           <>
-            {selectionBehavior === "toggle" && selectionMode !== "none" ? (
-              <CheckboxField slot="selection">
-                <CheckboxButton />
-              </CheckboxField>
-            ) : null}
+            <SelectionCheckbox
+              selectionBehavior={selectionBehavior}
+              selectionMode={selectionMode}
+            />
             {children}
           </>
         ),
@@ -183,7 +176,7 @@ export function GridListItemText(props: GridListItemTextProps) {
   return (
     <span
       {...props}
-      className={twMerge(collectionItemTextStyles(), "flex-1", props.className)}
+      className={twMerge(collectionItemTextStyles(), props.className)}
     />
   );
 }

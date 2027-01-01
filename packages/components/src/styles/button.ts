@@ -2,19 +2,27 @@ import { tv } from "tailwind-variants";
 
 export const buttonStyles = tv({
   base: [
-    "focus-ring rounded-sm",
-    "in-data-field-group:focus-visible:outline-0",
-    "border in-data-field-group-segment:border-0",
-    "inline-flex shrink-0 items-center justify-center gap-1.5",
-    "text-center text-sm font-medium",
-    "cursor-pointer",
-    "transition-colors ease-out",
+    // layout
+    "svg-lh inline-flex shrink-0 items-center justify-center gap-1.5",
+    // spacing
     "px-4 py-1.25",
+    // shape
+    "rounded-sm border",
+    // text
+    "text-center text-sm font-medium",
+    // behavior
+    "cursor-pointer",
+    // motion
+    "transition-colors ease-out",
+    // context
+    "in-data-field-group-segment:border-0",
     "has-data-[slot=slot-left]:pl-3",
     "has-data-[slot=slot-right]:pr-3",
-    "svg-lh",
-    "disabled:cursor-not-allowed",
-    "disabled:opacity-50",
+    // focus
+    "focus-ring",
+    "in-data-field-group:focus-visible:outline-0",
+    // disabled
+    "disabled:cursor-not-allowed disabled:opacity-50",
   ],
   defaultVariants: {
     variant: "primary",
@@ -26,22 +34,33 @@ export const buttonStyles = tv({
     },
     variant: {
       primary: [
-        "on-accent text-on-accent",
+        // shape
         "shadow-xs",
-        "border-md-contrast bg-accent-lo-contrast",
+        // color
+        "on-accent text-on-accent border-md-contrast bg-accent-lo-contrast",
+        // hover
         "hover:bg-accent-md-contrast",
+        // pressed
         "pressed:bg-accent-hi-contrast",
       ],
       secondary: [
+        // shape
         "shadow-xs",
+        // color
         "border-md-contrast text-lo-contrast bg-transparent",
+        // hover
         "hover:border-hi-contrast hover:bg-tint-lo-contrast",
+        // focus
         "focus-visible:border-hi-contrast",
+        // pressed
         "pressed:border-hi-contrast pressed:bg-tint-md-contrast",
       ],
       tertiary: [
+        // color
         "text-lo-contrast border-transparent bg-transparent",
+        // hover
         "hover:bg-tint-lo-contrast",
+        // pressed
         "pressed:bg-tint-md-contrast",
       ],
     },

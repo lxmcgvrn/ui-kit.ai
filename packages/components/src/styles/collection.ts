@@ -12,9 +12,11 @@ export const collectionStyles = tv({
  */
 export const collectionGridStyles = tv({
   base: [
+    // layout
     "grid grid-cols-[auto_1fr_auto]",
     // rows keep their height in a taller list
     "content-start",
+    // context
     // an empty list's message isn't a row, so it needs no columns
     "empty:block",
   ],
@@ -53,19 +55,36 @@ export const collectionHeaderStyles = tv({
 /**
  * A row in a list, as tall as a week in a calendar, so that they line up side by side. Its icons, and anything else without a color of its own, are quieter than its text.
  */
-export const collectionItemStyles = tv({
+const collectionItemStyles = tv({
   base: [
-    "text-lo-contrast svg-lh mb-px items-center rounded-sm px-2 text-sm outline-0",
-    "cursor-default forced-color-adjust-none select-none",
-    // hover, unless a keyboard is moving focus through the list
+    // layout
+    "svg-lh items-center",
+    // spacing
+    "mb-px px-2",
+    // shape
+    "rounded-sm",
+    // color
+    "text-lo-contrast forced-color-adjust-none",
+    // text
+    "text-sm",
+    // behavior
+    "cursor-default select-none",
+    // hover
+    // unless a keyboard is moving focus through the list
     "group-not-has-data-focus-visible/collection:hover:bg-tint-lo-contrast",
+    // focus
+    "outline-0",
     // the accent color, in place of a ring
     "focus-visible:bg-accent-lo-contrast focus-visible:on-accent",
+    // pressed
     // important, because the hover above is stronger than a plain `pressed:`
     "pressed:bg-tint-md-contrast!",
+    // disabled
     "disabled:cursor-not-allowed disabled:opacity-50",
+    // selected
     // a selected row keeps its weight, unlike the current page, because medium text is wider
     "selected:bg-tint-lo-contrast",
+    // current
     "current:bg-tint-lo-contrast current:font-medium",
   ],
 });
@@ -79,8 +98,24 @@ export const collectionGridItemStyles = tv({
 });
 
 /**
+ * A row whose text fills the space beside its icons and controls.
+ */
+export const collectionFlexItemStyles = tv({
+  base: "flex gap-2",
+  extend: collectionItemStyles,
+});
+
+/**
+ * A row of a tree, which indents each level by an icon and its gap.
+ */
+export const collectionTreeItemStyles = tv({
+  base: "pl-[calc((var(--tree-item-level)-1)*(--spacing(5.5))+(--spacing(2)))]",
+  extend: collectionFlexItemStyles,
+});
+
+/**
  * A row's text, in an element of its own beside any icons.
  */
 export const collectionItemTextStyles = tv({
-  base: "text-hi-contrast truncate py-1.25",
+  base: "text-hi-contrast flex-1 truncate py-1.25",
 });
