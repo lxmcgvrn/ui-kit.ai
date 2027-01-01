@@ -29,7 +29,7 @@ export interface ChatProps {
 export function Chat({ children, className, ref }: ChatProps) {
   return (
     <section
-      className={twMerge("flex w-full flex-col gap-4", className)}
+      className={twMerge("w-full", "flex flex-col gap-4", className)}
       ref={ref}
     >
       {children}
@@ -102,12 +102,13 @@ ChatMessage.displayName = "ChatMessage";
 export type ChatOrigin = "them" | "us";
 
 const messageBubbleStyles = tv({
-  base: ["relative", "px-3 py-2", "text-hi-contrast", "md:max-w-4/5"],
+  base: ["relative", "md:max-w-4/5", "px-3 py-2", "text-hi-contrast"],
   variants: {
     origin: {
       them: ["left-0"],
       us: [
-        "right-0 justify-self-end-safe",
+        "right-0",
+        "justify-self-end-safe",
         "rounded-xl rounded-tr-none",
 
         "bg-tint-hi-contrast",

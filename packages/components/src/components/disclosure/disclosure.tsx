@@ -118,7 +118,7 @@ export function DisclosureButton({
     <RACButton
       {...props}
       className={mergeClassName(
-        [collectionItemStyles(), "flex w-full gap-2", "text-start"],
+        [collectionItemStyles(), "w-full", "flex gap-2", "text-start"],
         className,
       )}
       slot="trigger"

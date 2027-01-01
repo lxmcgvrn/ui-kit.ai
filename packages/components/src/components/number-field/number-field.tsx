@@ -37,7 +37,7 @@ export function NumberField({
     <RACNumberField
       {...props}
       className={mergeClassName(
-        "group invalid:error w-full tabular-nums",
+        ["group", "w-full", "tabular-nums", "invalid:error"],
         props.className,
       )}
     >

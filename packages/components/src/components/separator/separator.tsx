@@ -24,7 +24,10 @@ export function Separator(props: SeparatorProps) {
       {...props}
       // It has no size of its own, so whichever way it stretches, only one of its borders shows.
       className={twMerge(
-        "border-lo-contrast shrink-0 self-stretch border-0 border-s border-t",
+        "shrink-0 self-stretch",
+        "border-0 border-s border-t",
+
+        "border-lo-contrast",
         props.className,
       )}
     />

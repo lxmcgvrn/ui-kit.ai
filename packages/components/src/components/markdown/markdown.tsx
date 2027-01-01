@@ -143,7 +143,8 @@ const COMPONENTS = {
     <ol
       {...props}
       className={twMerge(
-        "my-4 list-outside list-decimal pl-4",
+        "my-4 pl-4",
+        "list-outside list-decimal",
         props.className,
       )}
     />
@@ -155,13 +156,22 @@ const COMPONENTS = {
   strong: ({ node: _node, ...props }) => (
     <strong
       {...props}
-      className={twMerge("text-hi-contrast font-medium", props.className)}
+      className={twMerge(
+        "font-medium",
+
+        "text-hi-contrast",
+        props.className,
+      )}
     />
   ),
   ul: ({ node: _node, ...props }) => (
     <ul
       {...props}
-      className={twMerge("my-4 list-outside list-disc pl-4", props.className)}
+      className={twMerge(
+        "my-4 pl-4",
+        "list-outside list-disc",
+        props.className,
+      )}
     />
   ),
 } satisfies ReactMarkdownComponents;

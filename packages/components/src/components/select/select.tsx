@@ -69,7 +69,7 @@ export function Select<
     <RACSelect
       {...props}
       className={mergeClassName(
-        "group invalid:error relative w-full",
+        ["group", "relative", "w-full", "invalid:error"],
         props.className,
       )}
       ref={ref}
@@ -172,7 +172,8 @@ SelectButton.displayName = "SelectButton";
 
 const selectButtonStyles = tv({
   base: [
-    "flex w-full items-center gap-2",
+    "w-full",
+    "flex items-center gap-2",
     "pr-2.5",
     "text-start",
     "cursor-pointer",

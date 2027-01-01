@@ -39,7 +39,11 @@ ToggleButtonGroup.displayName = "ToggleButtonGroup";
 
 const toggleButtonGroupStyles = tv({
   base: [
-    "group/toggle-button-group isolate flex w-fit",
+    "group/toggle-button-group",
+
+    "isolate",
+    "w-fit",
+    "flex",
     "rounded-sm border shadow-xs",
 
     "border-md-contrast",

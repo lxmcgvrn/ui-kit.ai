@@ -65,7 +65,7 @@ export function TagList<T extends object>(props: TagListProps<T>) {
     <RACTagList
       {...props}
       className={mergeClassName(
-        "flex flex-wrap gap-1.5 text-sm",
+        ["flex flex-wrap gap-1.5", "text-sm"],
         props.className,
       )}
     />
@@ -136,13 +136,15 @@ const tagListItemStyles = tv({
 
 const removeButtonStyles = tv({
   base: [
-    "-me-1.5 rounded-full",
+    "-me-1.5",
+    "rounded-full",
     "focus-ring cursor-pointer",
     "transition-colors ease-out",
 
     "text-placeholder",
 
     "hover:text-lo-contrast",
+
     "pressed:text-hi-contrast",
   ],
 });

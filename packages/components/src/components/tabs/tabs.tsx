@@ -40,7 +40,7 @@ export function Tabs(props: TabsProps) {
     <RACTabs
       {...props}
       className={mergeClassName(
-        "orientation-horizontal:flex-col flex w-full",
+        ["w-full", "flex", "orientation-horizontal:flex-col"],
         props.className,
       )}
     />
@@ -80,7 +80,11 @@ TabList.displayName = "TabList";
 
 const tabListStyles = tv({
   base: [
-    "group/tabs relative flex max-w-full",
+    "group/tabs",
+
+    "relative",
+    "max-w-full",
+    "flex",
 
     // carries the tabs' line to the end of the list
     "after:border-lo-contrast after:grow",
@@ -124,7 +128,8 @@ Tab.displayName = "Tab";
 
 const tabStyles = tv({
   base: [
-    "relative isolate flex items-center",
+    "relative isolate",
+    "flex items-center",
     "px-5 py-2.75",
     "text-sm font-medium whitespace-nowrap",
     "cursor-pointer outline-0",
@@ -132,18 +137,28 @@ const tabStyles = tv({
 
     "text-lo-contrast",
 
-    "group-orientation-horizontal/tabs:border-b group-orientation-horizontal/tabs:border-lo-contrast",
-    "group-orientation-vertical/tabs:border-r group-orientation-vertical/tabs:border-lo-contrast",
+    "group-orientation-horizontal/tabs:border-b",
+    "group-orientation-horizontal/tabs:border-lo-contrast",
+
+    "group-orientation-vertical/tabs:border-r",
+    "group-orientation-vertical/tabs:border-lo-contrast",
+
     // outlines and tints the text, so that the tab's own corners, and its line, stay straight
     "before:absolute before:inset-1.5 before:-z-10 before:rounded-sm",
     "before:outline-focus before:transition-colors before:ease-out",
+
     "hover:text-hi-contrast",
     "hover:before:bg-tint-lo-contrast",
+
     "focus-visible:before:outline-2",
+
     "disabled:text-placeholder disabled:cursor-not-allowed",
+
     "pressed:text-hi-contrast",
     "pressed:before:bg-tint-md-contrast",
-    "selected:border-(--theme-default-bg-accent-lo-contrast) selected:text-hi-contrast",
+
+    "selected:border-(--theme-default-bg-accent-lo-contrast)",
+    "selected:text-hi-contrast",
     "selected:disabled:text-lo-contrast",
 
     "forced-color-adjust-none",
@@ -169,7 +184,7 @@ export function TabPanel(props: TabPanelProps) {
     <RACTabPanel
       {...props}
       className={mergeClassName(
-        "focus-ring flex-1 rounded-sm",
+        ["flex-1", "rounded-sm", "focus-ring"],
         props.className,
       )}
     />

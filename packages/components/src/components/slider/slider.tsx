@@ -57,7 +57,8 @@ Slider.displayName = "Slider";
 
 const sliderStyles = tv({
   base: [
-    "orientation-vertical:flex orientation-vertical:w-fit orientation-vertical:flex-col orientation-vertical:items-center",
+    "orientation-vertical:flex orientation-vertical:w-fit",
+    "orientation-vertical:flex-col orientation-vertical:items-center",
   ],
   extend: trackLayoutStyles,
 });
@@ -122,10 +123,14 @@ SliderTrack.displayName = "SliderTrack";
 // The track is a thumb shorter than its groove, so that a thumb stays inside it at either end.
 const sliderTrackStyles = tv({
   base: [
-    "group/slider-track col-span-full flex items-center justify-center",
+    "group/slider-track",
+
+    "col-span-full flex items-center justify-center",
 
     "disabled:opacity-50",
+
     "orientation-horizontal:mx-2 orientation-horizontal:h-4",
+
     "orientation-vertical:my-2 orientation-vertical:h-40 orientation-vertical:w-4",
   ],
 });
@@ -135,7 +140,10 @@ const grooveStyles = tv({
     "absolute",
 
     "group-orientation-horizontal/slider-track:-inset-x-2",
-    "group-orientation-vertical/slider-track:-inset-y-2 group-orientation-vertical/slider-track:h-auto group-orientation-vertical/slider-track:w-1.5",
+
+    "group-orientation-vertical/slider-track:-inset-y-2",
+    "group-orientation-vertical/slider-track:h-auto",
+    "group-orientation-vertical/slider-track:w-1.5",
   ],
   extend: trackStyles,
 });
@@ -171,11 +179,15 @@ const thumbStyles = tv({
     "focus-ring",
     "transition-colors ease-out",
 
-    "border-(--theme-default-bg-accent-lo-contrast) bg-(--theme-default-text-on-accent)",
+    "border-(--theme-default-bg-accent-lo-contrast)",
+    "bg-(--theme-default-text-on-accent)",
 
     "group-orientation-horizontal/slider-track:top-1/2",
+
     "group-orientation-vertical/slider-track:left-1/2",
+
     "hover:border-(--theme-default-bg-accent-md-contrast)",
+
     "dragging:border-(--theme-default-bg-accent-hi-contrast)",
   ],
 });

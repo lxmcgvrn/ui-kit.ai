@@ -24,7 +24,9 @@ export function FieldButton({ ...props }: FieldButtonProps) {
           "text-placeholder",
 
           "not-last-of-type:mr-px",
+
           "group-invalid:error",
+
           "last-of-type:mr-1",
         ],
         props.className,

@@ -2,8 +2,10 @@ import { tv } from "tailwind-variants";
 
 export const tagVariants = tv({
   base: [
-    "svg-lh inline-flex shrink-0 items-center justify-center gap-1.5",
-    "rounded-full border px-3 py-px",
+    "svg-lh",
+    "inline-flex shrink-0 items-center justify-center gap-1.5",
+    "px-3 py-px",
+    "rounded-full border",
     "text-center text-sm font-medium",
     "focus-ring",
     "transition-colors ease-out",
@@ -36,6 +38,7 @@ export const pressableTagVariants = tv({
     variant: {
       default: [
         "hover:border-hi-contrast hover:bg-tint-md-contrast",
+
         "pressed:border-hi-contrast pressed:bg-tint-hi-contrast",
       ],
       solid: ["hover:bg-accent-md-contrast", "pressed:bg-accent-hi-contrast"],

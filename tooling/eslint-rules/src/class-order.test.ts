@@ -41,12 +41,14 @@ tester.run("class-order", classOrder as never, {
       [
         "focus-ring text-sm rounded-sm",
         "font-medium bg-base border",
-        "text-lo-contrast px-2 flex",
+        "text-lo-contrast px-2 flex svg-lh",
         "ease-out cursor-pointer transition-colors",
       ],
       [
+        "svg-lh",
         "flex",
-        "rounded-sm border px-2",
+        "px-2",
+        "rounded-sm border",
         "text-sm font-medium",
         "focus-ring cursor-pointer",
         "ease-out transition-colors",
@@ -69,13 +71,71 @@ tester.run("class-order", classOrder as never, {
         "flex",
         "",
         "hover:bg-base",
+        "",
         "focus-visible:z-1",
+        "",
         "disabled:opacity-50 disabled:cursor-not-allowed",
+        "",
         "pressed:bg-base",
+        "",
         "selected:bg-base",
         "selected:pressed:bg-base",
       ],
     ),
+    invalid(
+      "keeps a variant's strings together, where the first of them goes",
+      [
+        "group-last/row:border-b-0",
+        "group-first/row:flex",
+        "hover:flex",
+        "group-first/row:last:flex",
+        "hover:before:flex",
+      ],
+      [
+        "group-first/row:flex",
+        "group-first/row:last:flex",
+        "",
+        "group-last/row:border-b-0",
+        "",
+        "hover:flex",
+        "hover:before:flex",
+      ],
+    ),
+    invalid(
+      "gives `data-` attributes with the same prefix one block",
+      [
+        "has-data-[slot=a]:flex",
+        "in-data-a:focus-visible:flex",
+        "has-pressed:flex",
+        "has-data-[slot=b]:flex",
+        "in-data-b:flex",
+      ],
+      [
+        "in-data-a:focus-visible:flex",
+        "in-data-b:flex",
+        "",
+        "has-data-[slot=a]:flex",
+        "has-data-[slot=b]:flex",
+        "",
+        "has-pressed:flex",
+      ],
+    ),
+    invalid(
+      "splits a string of over 80 characters, and fills each line",
+      [
+        "orientation-vertical:flex orientation-vertical:w-fit orientation-vertical:flex-col orientation-vertical:items-center",
+      ],
+      [
+        "orientation-vertical:flex orientation-vertical:w-fit",
+        "orientation-vertical:flex-col orientation-vertical:items-center",
+      ],
+    ),
+    {
+      code: `tv({ base: "${"flex ".repeat(17)}px-2" })`,
+      errors: [{ messageId: "length" }],
+      name: "puts a string of over 80 characters in an array",
+      output: `tv({ base: ["${"flex ".repeat(17)}px-2"] })`,
+    },
     invalid(
       "puts what changes in forced colors last, in a block of its own",
       [
@@ -101,8 +161,8 @@ tester.run("class-order", classOrder as never, {
     ),
     invalid(
       "removes any other blank line",
-      ["flex", "", "px-2", "", "hover:flex", "", "pressed:flex"],
-      ["flex", "px-2", "", "hover:flex", "pressed:flex"],
+      ["flex", "", "px-2", "", "hover:flex", "", "hover:before:flex"],
+      ["flex", "px-2", "", "hover:flex", "hover:before:flex"],
     ),
     invalid(
       "tells a border's width from its color, and a text's size from its color",
@@ -125,14 +185,58 @@ tester.run("class-order", classOrder as never, {
       ["-mx-1", "", "border-inherit!"],
     ),
     invalid(
-      "puts a class that others refer to, and a variable, with the layout",
-      ["px-2 group/row [--gap:0px]"],
-      ["group/row [--gap:0px]", "px-2"],
+      "puts a name that other classes refer to first, in a block of its own",
+      ["hover:flex", "px-2 flex group/row"],
+      ["group/row", "", "flex", "px-2", "", "hover:flex"],
+    ),
+    {
+      code: 'twMerge("px-2 flex", className)',
+      errors: [{ messageId: "order" }],
+      name: "splits the one string beside a `className`",
+      output: 'twMerge("flex",\n"px-2", className)',
+    },
+    {
+      code: 'mergeClassName("group relative flex", className)',
+      errors: [{ messageId: "order" }],
+      name: "splits the one string that `mergeClassName` takes, in an array",
+      output: 'mergeClassName(["group",\n\n"relative",\n"flex"], className)',
+    },
+    invalid(
+      "puts what changes with the width below the group it changes",
+      [
+        "text-sm border h-dvh bg-base",
+        "md:entering:scale-95",
+        "md:h-auto md:max-h-full md:border-2 md:bg-base-raised",
+        "max-md:border-0",
+      ],
+      [
+        "h-dvh",
+        "md:h-auto md:max-h-full",
+        "border",
+        "max-md:border-0",
+        "md:border-2",
+        "text-sm",
+        "",
+        "bg-base",
+        "md:bg-base-raised",
+        "",
+        "md:entering:scale-95",
+      ],
+    ),
+    invalid(
+      "gives position, size and layout a string each",
+      ["relative flex h-dvh max-w-dvw flex-col"],
+      ["relative", "h-dvh max-w-dvw", "flex flex-col"],
+    ),
+    invalid(
+      "puts a variable with the layout",
+      ["px-2 flex [--gap:0px]"],
+      ["flex [--gap:0px]", "px-2"],
     ),
     invalid(
       "reads the colons in brackets as part of a class",
       ["[&:focus-within]:px-1 hover:[&:not([a])]:px-1", "flex"],
-      ["flex", "", "[&:focus-within]:px-1", "hover:[&:not([a])]:px-1"],
+      ["flex", "", "[&:focus-within]:px-1", "", "hover:[&:not([a])]:px-1"],
     ),
     invalid(
       "moves a string with its comment, and keeps its classes together",
@@ -185,7 +289,70 @@ tester.run("class-order", classOrder as never, {
   ],
   valid: [
     {
-      code: 'tv({ base: [\n"flex",\n"px-2",\n\n"hover:px-3",\n"pressed:px-3"] })',
+      code: `tv({
+  base: [
+    "svg-lh",
+    "inline-flex shrink-0 items-center justify-center gap-1.5",
+    "px-4 py-1.25",
+    "rounded-sm border",
+    "text-center text-sm font-medium",
+    "focus-ring cursor-pointer",
+    "transition-colors ease-out",
+
+    "disabled:cursor-not-allowed disabled:opacity-50",
+
+    "in-data-field-group:focus-visible:outline-0",
+    "in-data-field-group-segment:border-0",
+
+    "has-data-[slot=slot-left]:pl-3",
+    "has-data-[slot=slot-right]:pr-3",
+  ],
+})`,
+      name: "allows a button's classes",
+    },
+    {
+      code: `tv({
+  base: [
+    "relative isolate",
+    "flex items-center",
+    "px-5 py-2.75",
+    "text-sm font-medium whitespace-nowrap",
+    "cursor-pointer outline-0",
+    "transition-colors ease-out",
+
+    "text-lo-contrast",
+
+    "group-orientation-horizontal/tabs:border-b",
+    "group-orientation-horizontal/tabs:border-lo-contrast",
+
+    "group-orientation-vertical/tabs:border-r",
+    "group-orientation-vertical/tabs:border-lo-contrast",
+
+    // outlines and tints the text, so that the tab's own corners, and its line, stay straight
+    "before:absolute before:inset-1.5 before:-z-10 before:rounded-sm",
+    "before:outline-focus before:transition-colors before:ease-out",
+
+    "hover:text-hi-contrast",
+    "hover:before:bg-tint-lo-contrast",
+
+    "focus-visible:before:outline-2",
+
+    "disabled:text-placeholder disabled:cursor-not-allowed",
+
+    "pressed:text-hi-contrast",
+    "pressed:before:bg-tint-md-contrast",
+
+    "selected:border-(--theme-default-bg-accent-lo-contrast)",
+    "selected:text-hi-contrast",
+    "selected:disabled:text-lo-contrast",
+
+    "forced-color-adjust-none",
+  ],
+})`,
+      name: "allows a tab's classes",
+    },
+    {
+      code: 'tv({ base: [\n"flex",\n"px-2",\n\n"hover:px-3",\n\n"pressed:px-3"] })',
       name: "allows sorted classes",
     },
     {
@@ -209,12 +376,8 @@ tester.run("class-order", classOrder as never, {
       name: "leaves the order in a single string to Prettier",
     },
     {
-      code: 'twMerge("px-2 flex", className)',
-      name: "leaves a string that a call takes on its own",
-    },
-    {
-      code: 'mergeClassName("px-2 flex", className)',
-      name: "leaves the one string that `mergeClassName` takes",
+      code: 'mergeClassName("flex gap-2", className)',
+      name: "leaves one string that `mergeClassName` takes for one group",
     },
     { code: 'const keys = ["px-2", "flex"]', name: "allows any other list" },
   ],

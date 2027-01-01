@@ -34,7 +34,9 @@ const linkStyles = tv({
     "text-hi-contrast",
 
     "hover:underline",
+
     "disabled:text-placeholder disabled:cursor-not-allowed",
+
     "pressed:underline pressed:decoration-current",
   ],
 });

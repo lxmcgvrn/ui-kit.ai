@@ -48,7 +48,10 @@ FieldGroup.displayName = "FieldGroup";
 
 const fieldGroupStyles = tv({
   base: [
-    "group relative flex items-center overflow-hidden",
+    "group",
+
+    "relative",
+    "flex items-center overflow-hidden",
     "p-0",
 
     "has-data-field-group-segment:focus-visible:outline-0",

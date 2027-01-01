@@ -5,7 +5,10 @@ import { tv } from "tailwind-variants";
  */
 export const trackLayoutStyles = tv({
   base: [
-    "group grid w-full grid-cols-[1fr_auto] items-baseline gap-x-4",
+    "group",
+
+    "w-full",
+    "grid grid-cols-[1fr_auto] items-baseline gap-x-4",
     "text-sm tabular-nums",
 
     "text-lo-contrast",
@@ -17,7 +20,8 @@ export const trackLayoutStyles = tv({
  */
 export const trackStyles = tv({
   base: [
-    "col-span-full h-1.5 overflow-hidden",
+    "h-1.5",
+    "col-span-full overflow-hidden",
     "rounded-full",
 
     "bg-tint-hi-contrast",

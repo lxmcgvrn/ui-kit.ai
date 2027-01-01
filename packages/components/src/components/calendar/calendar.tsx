@@ -126,7 +126,8 @@ export function CalendarHeader(props: CalendarHeaderProps) {
     <header
       {...props}
       className={twMerge(
-        "absolute inset-x-0.5 top-0 flex justify-between",
+        "absolute inset-x-0.5 top-0",
+        "flex justify-between",
         props.className,
       )}
     >
@@ -172,7 +173,8 @@ export function CalendarGrid({
     <RACCalendarGrid
       {...props}
       className={twMerge(
-        "size-fit border-separate border-spacing-x-0 border-spacing-y-0.5",
+        "size-fit",
+        "border-separate border-spacing-x-0 border-spacing-y-0.5",
         props.className,
       )}
       ref={ref}
@@ -243,12 +245,17 @@ CalendarCell.displayName = "CalendarCell";
 
 const cellStyles = tv({
   base: [
-    "group/day relative flex justify-center",
+    "group/day",
+
+    "relative",
+    "flex justify-center",
     "cursor-pointer outline-0",
 
     // keeps its ring above the days around it
     "focus-visible:z-1",
+
     "disabled:cursor-not-allowed",
+
     "outside-month:invisible",
   ],
 });
@@ -262,9 +269,13 @@ const bandStyles = tv({
     "from-(--theme-default-bg-tint-md-contrast)",
 
     "group-selected/day:bg-tint-md-contrast",
+
     "group-selection-start/day:inset-s-0.5 group-selection-start/day:rounded-s-full",
+
     "group-selection-end/day:inset-e-0.5 group-selection-end/day:rounded-e-full",
+
     "in-[td:first-child]:inset-s-0.5 in-[td:first-child]:rounded-s-full",
+
     "in-[td:last-child]:inset-e-0.5 in-[td:last-child]:rounded-e-full",
   ],
   variants: {
@@ -286,13 +297,17 @@ const bandStyles = tv({
 // The circle around a day's number, filled for a date that's picked, and for the first and last of a range.
 const dayStyles = tv({
   base: [
-    "relative flex size-7.25 items-center justify-center",
+    "relative",
+    "size-7.25",
+    "flex items-center justify-center",
     "rounded-full",
     "text-xs tabular-nums",
     "outline-focus",
 
     "group-focus-visible/day:outline-2",
+
     "group-data-today/day:font-semibold",
+
     "group-unavailable/day:line-through",
   ],
   variants: {
@@ -303,8 +318,11 @@ const dayStyles = tv({
         "text-hi-contrast",
 
         "group-hover/day:bg-tint-lo-contrast",
+
         "group-disabled/day:text-placeholder",
+
         "group-pressed/day:bg-tint-md-contrast",
+
         // on the band behind a range
         "group-selected/day:group-hover/day:bg-tint-hi-contrast",
         "group-selected/day:group-pressed/day:bg-tint-hi-contrast",
@@ -314,6 +332,7 @@ const dayStyles = tv({
         "bg-accent-lo-contrast text-on-accent outline-offset-2",
 
         "group-hover/day:bg-accent-md-contrast",
+
         "group-pressed/day:bg-accent-hi-contrast",
       ],
     },

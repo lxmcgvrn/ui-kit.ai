@@ -50,7 +50,8 @@ export function EmptyState({
   return (
     <div
       className={twMerge(
-        "flex w-full flex-col items-center justify-center",
+        "w-full",
+        "flex flex-col items-center justify-center",
         "p-6",
         "text-center text-balance",
         className,

@@ -35,7 +35,8 @@ export function CodeInline({
   return (
     <code
       className={twMerge(
-        "rounded-sm px-1 py-0.25",
+        "px-1 py-0.25",
+        "rounded-sm",
         "text-[92%]",
 
         "bg-tint-lo-contrast text-hi-contrast",

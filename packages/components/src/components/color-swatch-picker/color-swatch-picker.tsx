@@ -36,7 +36,7 @@ export function ColorSwatchPicker(props: ColorSwatchPickerProps) {
     <RACColorSwatchPicker
       {...props}
       className={mergeClassName(
-        "layout-stack:flex-col flex w-fit flex-wrap gap-1",
+        ["w-fit", "flex flex-wrap gap-1", "layout-stack:flex-col"],
         props.className,
       )}
     />
@@ -75,15 +75,19 @@ ColorSwatchPickerItem.displayName = "ColorSwatchPickerItem";
 
 const itemStyles = tv({
   base: [
-    "rounded-lg border-2 p-0.5",
+    "p-0.5",
+    "rounded-lg border-2",
     "focus-ring cursor-pointer",
     "transition-colors ease-out",
 
     "text-hi-contrast border-transparent",
 
     "hover:border-md-contrast",
+
     "disabled:cursor-not-allowed disabled:opacity-50",
+
     "pressed:border-hi-contrast",
+
     "selected:border-current",
 
     "selected:forced-colors:border-[Highlight]",

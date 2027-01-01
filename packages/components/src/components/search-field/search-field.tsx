@@ -35,7 +35,10 @@ export function SearchField({
   return (
     <RACSearchField
       {...props}
-      className={mergeClassName("group relative w-full", props.className)}
+      className={mergeClassName(
+        ["group", "relative", "w-full"],
+        props.className,
+      )}
       ref={ref}
     >
       {children}

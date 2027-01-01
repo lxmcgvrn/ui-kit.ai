@@ -66,7 +66,14 @@ export function Table({ className, isCompact, ...props }: TableProps) {
     <RACTable
       {...props}
       className={mergeClassName(
-        "group/table w-full border-separate border-spacing-0 focus:outline-0",
+        [
+          "group/table",
+
+          "w-full",
+          "border-separate border-spacing-0",
+
+          "focus:outline-0",
+        ],
         className,
       )}
       data-compact={isCompact === true || undefined}
@@ -128,7 +135,8 @@ Cell.displayName = "Cell";
 
 const cellStyles = tv({
   base: [
-    "border-b px-4 py-2",
+    "px-4 py-2",
+    "border-b",
     "text-sm",
     "focus-ring-inset",
     "transition-colors",
@@ -136,6 +144,7 @@ const cellStyles = tv({
     "border-lo-contrast",
 
     "group-last/row:border-b-0",
+
     "group-data-compact/table:first:pl-0",
     "group-data-compact/table:last:pr-0",
   ],
@@ -235,14 +244,18 @@ Column.displayName = "Column";
 
 const columnWrapperStyles = tv({
   base: [
-    "group/column align-bottom",
+    "group/column",
+
+    "align-bottom",
     "border-b",
     "cursor-default",
 
     "border-lo-contrast text-lo-contrast",
 
     "hover:text-hi-contrast hover:cursor-pointer",
+
     "[&:focus-within]:z-20",
+
     "[&:hover]:z-20",
   ],
 });
@@ -274,7 +287,8 @@ function ColumnSortControl({
   return (
     <span
       className={twMerge(
-        "svg-lh flex",
+        "svg-lh",
+        "flex",
         "transition-opacity",
 
         "forced-colors:text-[ButtonText]",
@@ -317,7 +331,9 @@ export function ResizableTableContainer(props: ResizableTableContainerProps) {
     <RACResizableTableContainer
       {...props}
       className={twMerge(
-        "relative w-full scrollbar-thin overflow-auto",
+        "relative",
+        "w-full",
+        "scrollbar-thin overflow-auto",
         props.className,
       )}
     />
@@ -375,15 +391,21 @@ Row.displayName = "Row";
 
 const rowStyles = tv({
   base: [
-    "group/row relative w-full",
+    "group/row",
+
+    "relative",
+    "w-full",
     "focus-ring-inset",
     "transition-colors ease-out",
 
     "text-hi-contrast",
 
     "hover:bg-tint-lo-contrast hover:cursor-pointer hover:select-none",
+
     "disabled:text-placeholder disabled:cursor-not-allowed",
+
     "pressed:bg-tint-md-contrast",
+
     "selected:bg-tint-lo-contrast selected:select-none",
     "selected:pressed:bg-tint-md-contrast",
   ],

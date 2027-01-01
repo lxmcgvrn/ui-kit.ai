@@ -60,7 +60,8 @@ const toggleButtonStyles = tv({
     "selected:bg-tint-md-contrast selected:text-hi-contrast",
     "selected:pressed:bg-tint-hi-contrast",
 
-    "selected:forced-colors:bg-[Highlight] selected:forced-colors:text-[HighlightText]",
+    "selected:forced-colors:bg-[Highlight]",
+    "selected:forced-colors:text-[HighlightText]",
   ],
   extend: buttonStyles,
 });
@@ -74,11 +75,13 @@ const groupedStyles = tv({
     "rounded-none border-0 border-inherit! bg-clip-padding shadow-none",
 
     "group-orientation-horizontal/toggle-button-group:not-first:border-s",
-    "group-orientation-vertical/toggle-button-group:not-first:border-t",
     "group-orientation-horizontal/toggle-button-group:first:rounded-s-sm",
-    "group-orientation-vertical/toggle-button-group:first:rounded-t-sm",
     "group-orientation-horizontal/toggle-button-group:last:rounded-e-sm",
+
+    "group-orientation-vertical/toggle-button-group:not-first:border-t",
+    "group-orientation-vertical/toggle-button-group:first:rounded-t-sm",
     "group-orientation-vertical/toggle-button-group:last:rounded-b-sm",
+
     // it comes forward when focused, so that its ring shows over the next one
     "focus-visible:z-10",
   ],

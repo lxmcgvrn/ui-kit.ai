@@ -34,7 +34,9 @@ export function Heading({ level = 3, ...props }: HeadingProps) {
       {...props}
       className={twMerge(
         heading({ level }),
-        "text-hi-contrast mb-4",
+        "mb-4",
+
+        "text-hi-contrast",
         props.className,
       )}
       level={level}

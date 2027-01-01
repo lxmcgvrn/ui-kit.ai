@@ -43,7 +43,12 @@ export function Toolbar({
       <RACToolbar
         {...props}
         className={mergeClassName(
-          "orientation-vertical:flex-col flex w-fit items-center gap-1.5",
+          [
+            "w-fit",
+            "flex items-center gap-1.5",
+
+            "orientation-vertical:flex-col",
+          ],
           props.className,
         )}
         orientation={orientation}

@@ -27,22 +27,33 @@ a poisoned one could end up in a release.
 
 ## Writing styles
 
-Every list of classes has the same shape, and `eslint --fix` sorts it. It has up
-to four blocks, with a blank line between them:
+Every list of classes has the same shape, and `eslint --fix` sorts it. These
+are its blocks, with a blank line between them:
 
-1. **Structure**, with a string for each of these, in this order:
-   - **Layout**: position, size, flex and grid, overflow, and variables.
-   - **Box**: margin, padding, border width, corners and shadow.
+1. **Name**: `group` or `group/dialog`, which other elements' classes refer to.
+2. **Structure**, with a string for each of these, in this order:
+   - **Icons**: `svg-lh`, which sizes the icons inside.
+   - **Position**: `absolute`, `inset-0`, `z-10` and the like.
+   - **Size**: width, height, and their limits.
+   - **Layout**: flex and grid, overflow, and variables.
+   - **Spacing**: margin and padding.
+   - **Edges**: border width, corners and shadow.
    - **Text**: size, weight, alignment and wrapping.
    - **Interaction**: cursor, focus ring and text selection.
    - **Motion**: transitions and animations.
-2. **Color**: background, text, border and opacity, in one string.
-3. **Variants**, with a string for each, in the order Tailwind puts them in its
-   CSS, where a later one usually wins.
-4. **Forced colors**, for people who replace a site's colors with their own.
+3. **Color**: background, text, border and opacity, in one string.
+4. **Variants**, each in a block of its own, such as `hover:`, in the order of
+   Tailwind's CSS, where a later one usually wins. Only `data-` attributes with the
+   same prefix share a block, such as `has-data-[slot=slot-left]:`.
+5. **Forced colors**, for people who replace a site's colors with their own.
 
 ```ts
-"rounded-sm border px-4 py-1.25",
+"group/row",
+
+"svg-lh",
+"inline-flex items-center gap-1.5",
+"px-4 py-1.25",
+"rounded-sm border",
 "text-sm font-medium",
 "focus-ring cursor-pointer",
 "transition-colors ease-out",
@@ -50,15 +61,27 @@ to four blocks, with a blank line between them:
 "border-md-contrast text-lo-contrast bg-transparent",
 
 "hover:border-hi-contrast hover:bg-tint-lo-contrast",
+
 "disabled:cursor-not-allowed disabled:opacity-50",
+
+"has-data-[slot=slot-left]:pl-3",
+"has-data-[slot=slot-right]:pr-3",
+
 "pressed:border-hi-contrast pressed:bg-tint-md-contrast",
+
+"selected:bg-tint-md-contrast",
+"selected:pressed:bg-tint-hi-contrast",
 
 "forced-colors:border-[ButtonBorder]",
 ```
 
 - **Comment only to say why**, above the string it's about. That string then keeps
   its own classes, and moves with its comment.
-- **Keep a short list in one string**, such as `"flex gap-2"`.
+- **Put what changes with the width below the group it changes**, such as
+  `"md:rounded-lg"` right below `"rounded-none border"`.
+- **Keep a string to 80 characters**, and carry on in another below it.
+- **Use one string for a few classes** in a plain `className` or a `tv` variant,
+  such as `"flex w-full"`. Everywhere else, each group gets a string of its own.
 - **Style an element with its own classes**, not its parent's, such as `*:block`.
 
 ## Hover and press

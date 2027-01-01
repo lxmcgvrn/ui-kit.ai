@@ -54,15 +54,20 @@ Dialog.displayName = "Dialog";
 
 const dialogStyles = tv({
   base: [
-    "group/dialog relative flex h-dvh max-h-dvh w-full max-w-dvw flex-col",
+    "group/dialog",
+
+    "relative",
+    "h-dvh max-h-dvh w-full max-w-dvw",
+    "md:h-[unset] md:max-h-[inherit]",
+    "flex flex-col",
     "rounded-none border",
+    "max-md:border-0",
+    "md:rounded-lg md:shadow-2xl",
     "text-left",
     "outline-0",
 
     "bg-base-raised text-lo-contrast border-lo-contrast",
 
-    "max-md:border-0",
-    "md:h-[unset] md:max-h-[inherit] md:rounded-lg md:shadow-2xl",
     "[[data-placement]>&]:p-4",
   ],
   variants: {
@@ -168,7 +173,8 @@ export function DialogFooter({ children, ...props }: DialogFooterProps) {
     <footer
       {...props}
       className={twMerge(
-        "flex min-h-10 shrink-0 items-center justify-between gap-2",
+        "min-h-10",
+        "flex shrink-0 items-center justify-between gap-2",
         "p-4",
 
         "group-has-data-dialog-content/dialog:pt-2",
@@ -234,7 +240,7 @@ export function DialogTitle({ children, ...props }: DialogTitleProps) {
   return (
     <Heading
       {...props}
-      className={twMerge("mb-0 text-base", props.className)}
+      className={twMerge("mb-0", "text-base", props.className)}
       level={3}
       slot="title"
     >
@@ -293,15 +299,18 @@ DialogModal.displayName = "DialogModal";
 
 const modalStyles = tv({
   base: [
-    "relative flex h-dvh w-dvw items-center justify-center",
+    "relative",
+    "h-dvh w-dvw",
+    "md:size-auto md:max-h-[75dvh]",
+    "flex items-center justify-center",
     "transition-transform duration-200 ease-out",
 
-    "md:size-auto md:max-h-[75dvh]",
     "md:entering:scale-95",
+    "md:exiting:scale-98",
+
     // ensure content behind is immediately interactive
     "exiting:pointer-events-none",
     "exiting:ease-in",
-    "md:exiting:scale-98",
 
     "forced-colors:bg-[Canvas]",
   ],
@@ -340,13 +349,16 @@ DialogModalOverlay.displayName = "DialogModalOverlay";
 
 const modalOverlayStyles = tv({
   base: [
-    "fixed inset-0 z-50 flex h-dvh w-dvw items-center justify-center",
+    "fixed inset-0 z-50",
+    "h-dvh w-dvw",
+    "flex items-center justify-center",
     "text-center",
     "transition-opacity duration-200 ease-out",
 
     "bg-overlay",
 
     "entering:opacity-0",
+
     // ensure content behind is immediately interactive
     "exiting:pointer-events-none",
     "exiting:opacity-0",

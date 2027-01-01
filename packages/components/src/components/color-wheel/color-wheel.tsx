@@ -34,7 +34,10 @@ export function ColorWheel({
   return (
     <RACColorWheel
       {...props}
-      className={mergeClassName("w-fit disabled:opacity-50", props.className)}
+      className={mergeClassName(
+        ["w-fit", "disabled:opacity-50"],
+        props.className,
+      )}
       innerRadius={innerRadius}
       outerRadius={outerRadius}
     >

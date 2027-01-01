@@ -32,7 +32,8 @@ ColorSwatch.displayName = "ColorSwatch";
 
 const colorSwatchStyles = tv({
   base: [
-    "inline-block size-8",
+    "size-8",
+    "inline-block",
     "rounded-sm border shadow-sm",
 
     "border-lo-contrast",

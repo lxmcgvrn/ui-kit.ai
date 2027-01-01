@@ -34,7 +34,8 @@ Card.displayName = "Card";
 
 const cardStyles = tv({
   base: [
-    "relative overflow-hidden",
+    "relative",
+    "overflow-hidden",
     "rounded-lg border shadow-xs",
 
     "border-lo-contrast bg-base-raised text-lo-contrast",
@@ -101,7 +102,7 @@ export function CardTitle({ children, ...props }: CardTitleProps) {
   return (
     <Heading
       {...props}
-      className={twMerge("mb-0 text-base", props.className)}
+      className={twMerge("mb-0", "text-base", props.className)}
       level={3}
       slot="title"
     >
@@ -131,7 +132,10 @@ export interface CardBodyProps extends HTMLProps<HTMLDivElement> {
  */
 export function CardBody(props: CardBodyProps) {
   return (
-    <div {...props} className={twMerge("my-4 px-4 text-sm", props.className)} />
+    <div
+      {...props}
+      className={twMerge("my-4 px-4", "text-sm", props.className)}
+    />
   );
 }
 CardBody.displayName = "CardBody";
@@ -158,7 +162,7 @@ export function CardFooter(props: CardFooterProps) {
   return (
     <footer
       {...props}
-      className={twMerge("my-4 flex items-center px-4", props.className)}
+      className={twMerge("flex items-center", "my-4 px-4", props.className)}
     />
   );
 }

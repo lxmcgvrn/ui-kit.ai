@@ -11,20 +11,24 @@ import path from "node:path";
  * @typedef {object} Line
  * @property {string[]} classes
  * @property {string[]} comments
- * @property {[block: number, place: number]} rank Where it goes: its block, then its place in it.
+ * @property {[section: number, group: number, order: number]} rank Where it goes: its section, its group in that, then its place in Tailwind's CSS.
+ * @property {string} block What it shares with the lines next to it that have no blank line between them.
  */
 
 /**
  * Sorts a list of class strings, so that every component's styles read the same
- * way, in blocks with a blank line between them: its structure, one group to a
- * string, then its colors, then each variant, such as `hover:`, and last, what
- * changes in forced colors.
+ * way, in blocks with a blank line between them: the name that other classes know
+ * it by, such as `group/row`, its structure, one group to a string, its colors,
+ * its variants, and last, what changes in forced colors. Each variant has a block
+ * of its own, and `data-` attributes with the same prefix share one. What changes
+ * with the width, such as `md:`, goes below the group that it changes. A string that
+ * gets too long goes on in another.
  *
  * Tailwind says which CSS each class sets, which puts it in a group, and the
  * order of the variants, in which a later one wins. A string below a comment
  * keeps its classes, as the comment is about them.
  * @param {string} stylesheet The path of the one that sets Tailwind up.
- * @returns {Promise<TSESLint.RuleModule<'group' | 'order'>>}
+ * @returns {Promise<TSESLint.RuleModule<'group' | 'length' | 'order'>>}
  */
 export async function createClassOrder(stylesheet) {
   const tailwind = await __unstable__loadDesignSystem(
@@ -36,12 +40,15 @@ export async function createClassOrder(stylesheet) {
 
 /**
  * @param {Tailwind} tailwind
- * @returns {TSESLint.RuleModule<'group' | 'order'>}
+ * @returns {TSESLint.RuleModule<'group' | 'length' | 'order'>}
  */
 const createRule = (tailwind) => ({
   create: ({ report, sourceCode }) => {
-    /** @param {TSESTree.StringLiteral[]} nodes */
-    const check = (nodes) => {
+    /**
+     * @param {TSESTree.StringLiteral[]} nodes
+     * @param {boolean} [needsArray] Whether only an array can hold several strings here.
+     */
+    const check = (nodes, needsArray = false) => {
       const first = nodes[0];
       const last = nodes.at(-1);
       const classes = nodes.map(({ value }) =>
@@ -53,7 +60,10 @@ const createRule = (tailwind) => ({
 
       const stray = classes
         .flat()
-        .find((name) => !hasVariant(name) && readGroup(name) === -1);
+        .find(
+          (name) =>
+            !MARKER.test(name) && !hasState(name) && readGroup(name) === -1,
+        );
       if (stray !== undefined) {
         report({ data: { name: stray }, messageId: "group", node: first });
         return;
@@ -73,7 +83,7 @@ const createRule = (tailwind) => ({
       });
       const sorted = sortLines(lines).map((line, index, all) => ({
         ...line,
-        hasGap: index > 0 && line.rank[0] !== all[index - 1]?.rank[0],
+        hasGap: index > 0 && line.block !== all[index - 1]?.block,
       }));
       // Prettier removes a blank line from a list that fits on one.
       const isOneLine = first.loc.start.line === last.loc.end.line;
@@ -82,7 +92,8 @@ const createRule = (tailwind) => ({
           .map((line) => print(isOneLine ? { ...line, hasGap: false } : line))
           .join(),
       );
-      if (before === after) {
+      // Prettier sorts a string that stays on its own.
+      if (before === after || (needsArray && sorted.length === 1)) {
         return;
       }
 
@@ -91,28 +102,43 @@ const createRule = (tailwind) => ({
       const end = Math.max(...ranges.map((range) => range[1]));
       const next = sourceCode.getTokenAfter(last);
       const hasComma = next?.value === "," && next.range[1] <= end;
+      const text = sorted.map(print).join(",\n") + (hasComma ? "," : "");
       report({
         fix: (fixer) =>
-          fixer.replaceTextRange(
-            [start, end],
-            sorted.map(print).join(",\n") + (hasComma ? "," : ""),
-          ),
+          fixer.replaceTextRange([start, end], needsArray ? `[${text}]` : text),
         loc: { end: last.loc.end, start: first.loc.start },
         messageId: "order",
       });
     };
 
     return {
+      [`CallExpression[callee.name='tv'] Property > Literal.value[value=/^.{${MAX_LENGTH + 1},}$/]`]:
+        (/** @type {TSESTree.StringLiteral} */ node) => {
+          if (node.value.includes(" ")) {
+            report({
+              fix: (fixer) => fixer.replaceText(node, `[${node.raw}]`),
+              messageId: "length",
+              node,
+            });
+          }
+        },
+      "CallExpression[callee.name='mergeClassName'] > Literal.arguments:first-child":
+        (/** @type {TSESTree.Literal} */ node) => {
+          if (isString(node)) {
+            check([node], true);
+          }
+        },
       "CallExpression[callee.name='twMerge']": (
         /** @type {TSESTree.CallExpression} */ node,
       ) => {
-        // A string on its own is short enough to read as it is.
-        readRuns(node.arguments)
-          .filter((run) => run.length > 1)
-          .forEach(check);
+        for (const run of readRuns(node.arguments)) {
+          check(run);
+        }
       },
       [CLASS_ARRAY]: (/** @type {TSESTree.ArrayExpression} */ node) => {
-        readRuns(node.elements).forEach(check);
+        for (const run of readRuns(node.elements)) {
+          check(run);
+        }
       },
     };
 
@@ -129,27 +155,31 @@ const createRule = (tailwind) => ({
       return tailwind.candidatesToAst([name])[0] ?? [];
     }
 
-    /** @param {string} name */
-    function hasVariant(name) {
-      return readVariants(name) !== "";
+    /**
+     * Whether a class has a variant other than the widths that it's for.
+     * @param {string} name
+     */
+    function hasState(name) {
+      return readVariants(name).some((variant) => !WIDTH.test(variant));
     }
 
     /** @param {string} name */
     function readVariants(name) {
-      return (tailwind.parseCandidate(name)[0]?.variants ?? [])
-        .map((variant) => tailwind.printVariant(variant))
-        .join();
+      return (tailwind.parseCandidate(name)[0]?.variants ?? []).map((variant) =>
+        tailwind.printVariant(variant),
+      );
     }
 
     /**
-     * The group that most of a class's properties are in, or -1.
+     * The group that most of a class's properties are in, or -1 if there's none.
      * @param {string} name
      */
     function readGroup(name) {
-      if (MARKER.test(name)) {
-        return 0;
+      const css = compile(name);
+      if (css.some((rule) => rule.kind === "rule" && SVG.test(rule.selector))) {
+        return ICON;
       }
-      const properties = readProperties(compile(name));
+      const properties = readProperties(css);
       const counts = GROUPS.map((group) => countIn(group, properties));
       const most = Math.max(...counts);
       return most === 0 ? -1 : counts.indexOf(most);
@@ -161,44 +191,72 @@ const createRule = (tailwind) => ({
      * @returns {Line['rank']}
      */
     function readRank(name, order) {
+      if (MARKER.test(name)) {
+        return [NAME, 0, order];
+      }
       const isForced = readProperties(compile(name)).includes(
         "forced-color-adjust",
       );
       if (isForced || readVariants(name).includes("forced-colors")) {
-        return [3, order];
+        return [FORCED_COLORS, 0, order];
       }
-      if (hasVariant(name)) {
-        return [2, order];
+      if (hasState(name)) {
+        return [VARIANTS, 0, order];
       }
       const group = readGroup(name);
-      return group === COLOR ? [1, 0] : [0, group];
+      return [group === COLOR ? COLORS : STRUCTURE, group, order];
     }
 
     /**
-     * @param {Omit<Line, 'rank'>[]} lines
-     * @returns {Line[]}
+     * A class's first variant, without the value of a `data-` attribute.
+     * @param {string} name
+     */
+    function readBlock(name) {
+      const variant = tailwind.parseCandidate(name)[0]?.variants.at(-1);
+      const text = variant ? tailwind.printVariant(variant) : "";
+      return text.replace(DATA_VALUE, "$1");
+    }
+
+    /**
+     * @param {Omit<Line, 'block' | 'rank'>[]} lines
      */
     function sortLines(lines) {
       // Each place is among the classes given, so give them all at once.
       const order = new Map(
         tailwind.getClassOrder(lines.flatMap(({ classes }) => classes)),
       );
-      /** @type {Map<string, Line>} */
-      const sorted = new Map();
-      for (const [index, { classes, comments }] of lines.entries()) {
-        for (const name of classes) {
-          const variants = readVariants(name);
-          const rank = readRank(name, Number(order.get(name)));
-          const key =
-            comments.length > 0 ? `${index}` : variants || rank.join();
-          const line = sorted.get(key) ?? { classes: [], comments, rank };
-          line.classes.push(name);
-          // Prettier may sort another class first.
-          line.rank = compare(rank, line.rank) < 0 ? rank : line.rank;
-          sorted.set(key, line);
-        }
-      }
-      return [...sorted.values()].sort((a, b) => compare(a.rank, b.rank));
+      /** @param {string} name */
+      const rankOf = (name) => readRank(name, Number(order.get(name)));
+      /**
+       * @param {string} a
+       * @param {string} b
+       */
+      const compareNames = (a, b) => compare(rankOf(a), rankOf(b));
+
+      const groups = Map.groupBy(
+        lines.flatMap(({ classes, comments }, index) =>
+          classes.map((name) => ({ comments, index, name })),
+        ),
+        ({ comments, index, name }) =>
+          comments.length > 0
+            ? `${index}`
+            : [...rankOf(name).slice(0, 2), ...readVariants(name)].join(),
+      );
+      return sortBlocks(
+        [...groups.values()].flatMap((group) => {
+          const names = group.map(({ name }) => name);
+          // Prettier may have put them in another order.
+          const sorted = names.toSorted(compareNames);
+          const rank = rankOf(sorted[0] ?? "");
+          return fillLines(sorted, names).map((classes, index) => ({
+            block:
+              rank[0] === VARIANTS ? readBlock(sorted[0] ?? "") : `${rank[0]}`,
+            classes,
+            comments: index === 0 ? (group[0]?.comments ?? []) : [],
+            rank,
+          }));
+        }),
+      );
     }
   },
   meta: {
@@ -207,13 +265,17 @@ const createRule = (tailwind) => ({
     messages: {
       group:
         "`{{name}}` sets CSS that isn't in a group. Add it to one in `class-order.mjs`.",
+      length: `Put a string of over ${MAX_LENGTH} characters in an array, which splits it.`,
       order:
-        "Sort these classes, or run `eslint --fix`. Give each of these a string, in this order: layout, box, text, interaction, motion. Leave a blank line, then give these a string each: colors, a blank line, each variant in Tailwind's order, a blank line, and each variant for forced colors.",
+        "Sort these classes, or run `eslint --fix`. Start with a name, such as `group/row`, and a blank line. Then give each of these a string, in this order: icon size, position, size, layout, spacing, edges, text, interaction, motion. Then add a block for each of these, below a blank line: colors, each variant, and forced colors. Only `data-` variants with the same prefix share a block. Put `md:` and other widths in a string below the group they change. Split a string of over 80 characters.",
     },
     schema: [],
     type: "layout",
   },
 });
+
+/** A class with no styles of its own, which other classes refer to, such as `group/row`. */
+const MARKER = /^(group|peer)(\/|$)/;
 
 /**
  * The comments among some strings, each with the one it's about: the string it
@@ -263,11 +325,24 @@ function readCommentsAbove(sourceCode, node) {
     );
 }
 
-/** @param {Omit<Line, 'rank'> & { hasGap: boolean }} line */
+/** @param {Omit<Line, 'block' | 'rank'> & { hasGap: boolean }} line */
 function print({ classes, comments, hasGap }) {
   return (
     (hasGap ? "\n" : "") +
     [...comments, JSON.stringify(classes.join(" "))].join("\n")
+  );
+}
+
+/** As wide as Prettier lets code be. */
+const MAX_LENGTH = 80;
+
+/**
+ * @param {TSESTree.Node | null} node
+ * @returns {node is TSESTree.StringLiteral}
+ */
+function isString(node) {
+  return (
+    node !== null && node.type === "Literal" && typeof node.value === "string"
   );
 }
 
@@ -288,22 +363,16 @@ function readRuns(nodes) {
   return runs;
 }
 
-/**
- * @param {TSESTree.Node | null} node
- * @returns {node is TSESTree.StringLiteral}
- */
-function isString(node) {
-  return (
-    node !== null && node.type === "Literal" && typeof node.value === "string"
-  );
-}
-
 /** An array of classes, rather than of the values that a compound variant is for, or that a condition checks. */
 const CLASS_ARRAY =
   "CallExpression[callee.name=/^(?:mergeClassName|tv|twMerge)$/] ArrayExpression:not(MemberExpression > *, Property[key.name=/^compound/] Property:not([key.name=/^class/]) > *)";
 
-/** A class with no styles of its own, which other classes refer to, such as `group/row`. */
-const MARKER = /^(group|peer)(\/|$)/;
+/** A variant for a width of the screen or a container, such as `md` or `@max-lg`. */
+const WIDTH = /^@?((max|min)-.+|\d?xl|lg|md|sm)$/;
+
+const SVG = /\bsvg\b/;
+
+const ICON = 0;
 
 /**
  * The CSS properties that a class sets, in any of its rules.
@@ -321,17 +390,26 @@ function readProperties(nodes) {
 
 /** The CSS that each group of classes at rest sets, in order. */
 const GROUPS = [
-  // layout: where it goes, its size, how its content is laid out, and any variables
+  // icon: the size of the icons inside it, which no property tells apart
+  [],
+  // position: where it goes, and what it's above
   [
-    /^(bottom|clip|inset|isolation|left|object|overflow|position|right|rotate)/,
-    /^(scale|scrollbar|top|translate|visibility|z-index)/,
-    /^(aspect|height|max-|min-|width)/,
+    /^(bottom|inset|isolation|left|position|right|rotate|scale|top)/,
+    /^(translate|z-index)/,
+  ],
+  // size
+  [/^(aspect|height|max-|min-|width)/],
+  // layout: how its content is laid out, and any variables
+  [
+    /^(clip|object|overflow|scrollbar|visibility)/,
     /^(align|border-(collapse|spacing)|column|display|flex|gap|grid|justify)/,
     /^(order|place-|row-gap|vertical-align)/,
     /^--(?!theme|tw)/,
   ],
-  // box: the space around and inside it, and its edges
-  [/^(box-shadow|margin|padding)/, /^border.*-(radius|style|width)$/],
+  // spacing: around and inside it
+  [/^(margin|padding)/],
+  // edges
+  [/^box-shadow$/, /^border.*-(radius|style|width)$/],
   // text
   [/^(font|letter|line-height|list|overflow-wrap|text|white-space|word)/],
   // interaction: how it answers a pointer or keyboard
@@ -355,12 +433,50 @@ function countIn(group, properties) {
   ).length;
 }
 
+/** The sections of a list, in order. */
+const [NAME, STRUCTURE, COLORS, VARIANTS, FORCED_COLORS] = [0, 1, 2, 3, 4];
+
 const COLOR = GROUPS.length - 1;
+
+/** The value in `has-data-[slot=left]`, for example. */
+const DATA_VALUE = /^((?:[a-z]+-)*data-).*/;
 
 /**
  * @param {Line['rank']} a
  * @param {Line['rank']} b
  */
 function compare(a, b) {
-  return a[0] - b[0] || a[1] - b[1];
+  return a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+}
+
+/**
+ * Sorts lines by their place, then brings each block together, where the first
+ * of its lines is.
+ * @param {Line[]} lines
+ */
+function sortBlocks(lines) {
+  const sorted = lines.toSorted((a, b) => compare(a.rank, b.rank));
+  const blocks = sorted.map(({ block }) => block);
+  return sorted.sort(
+    (a, b) => blocks.indexOf(a.block) - blocks.indexOf(b.block),
+  );
+}
+
+/**
+ * Splits classes between strings, each as long as it can be.
+ * @param {string[]} sorted
+ * @param {string[]} names The same classes, in the order that Prettier keeps them in.
+ */
+function fillLines(sorted, names) {
+  /** @type {string[][]} */
+  const lines = [];
+  for (const name of sorted) {
+    const line = lines.at(-1);
+    if (line && [...line, name].join(" ").length <= MAX_LENGTH) {
+      line.push(name);
+    } else {
+      lines.push([name]);
+    }
+  }
+  return lines.map((line) => names.filter((name) => line.includes(name)));
 }
