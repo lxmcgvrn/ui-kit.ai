@@ -4,6 +4,7 @@ import { render } from "vitest-browser-react";
 import { userEvent } from "vitest/browser";
 
 import { FieldButton } from "./field-button";
+import "../../test/screenshot.css";
 
 test("calls `onPress` when pressed, unless disabled", async () => {
   const onPress = vi.fn();
@@ -55,12 +56,11 @@ test("gives its render props to `className`", async () => {
 test("allows overriding its styles with `className`", async () => {
   const screen = await render(<FieldButton>Clear</FieldButton>);
   const button = screen.getByRole("button");
-  await expect.element(button).toHaveClass("px-1");
+  await expect.element(button).toHaveStyle({ paddingInline: "4px" });
 
   await screen.rerender(<FieldButton className="px-2">Clear</FieldButton>);
 
-  await expect.element(button).toHaveClass("px-2");
-  await expect.element(button).not.toHaveClass("px-1");
+  await expect.element(button).toHaveStyle({ paddingInline: "8px" });
 });
 
 test("gives its ref to its root element", async () => {

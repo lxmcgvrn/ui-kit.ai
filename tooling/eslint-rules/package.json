@@ -10,15 +10,23 @@
   "license": "MIT",
   "author": "Alex McGovern",
   "type": "module",
-  "exports": "./src/module-order.mjs",
+  "exports": {
+    "./*": "./src/*.mjs"
+  },
   "scripts": {
     "check:eslint": "eslint .",
     "check:tsc": "tsc",
     "fix:eslint": "eslint . --fix"
   },
+  "dependencies": {
+    "@tailwindcss/node": "catalog:"
+  },
   "devDependencies": {
+    "@eslint/css": "catalog:",
+    "@eslint/css-tree": "4.1.5",
     "@typescript-eslint/utils": "catalog:",
     "eslint": "catalog:",
+    "tailwind-csstree": "catalog:",
     "typescript": "catalog:",
     "typescript-eslint": "catalog:",
     "vitest": "catalog:"

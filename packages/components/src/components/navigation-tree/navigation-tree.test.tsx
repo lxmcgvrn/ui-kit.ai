@@ -14,6 +14,7 @@ import {
   NavigationTreeItemLink,
   NavigationTreeSection,
 } from "./navigation-tree";
+import "../../test/screenshot.css";
 
 function Item({
   children,
@@ -212,31 +213,27 @@ test("allows overriding each part's styles with `className`", async () => {
   const item = screen.getByRole("row", { name: "Docs" });
   const link = screen.getByRole("link");
   await expect.element(tree).toHaveClass("w-full");
-  await expect.element(section).toHaveClass("not-first:mt-4");
-  await expect.element(header).toHaveClass("text-sm");
-  await expect.element(item).toHaveClass("rounded-sm");
-  await expect.element(link).toHaveClass("py-1.25");
+  await expect.element(section).toHaveStyle({ marginTop: "0px" });
+  await expect.element(header).toHaveStyle({ fontSize: "14px" });
+  await expect.element(item).toHaveStyle({ borderRadius: "4px" });
+  await expect.element(link).toHaveStyle({ paddingBlock: "5px" });
 
   await screen.rerender(
     parts({
       header: "text-base",
       item: "rounded-lg",
       link: "py-4",
-      section: "not-first:mt-8",
+      section: "mt-8",
       tree: "w-sm",
     }),
   );
 
   await expect.element(tree).toHaveClass("w-sm");
   await expect.element(tree).not.toHaveClass("w-full");
-  await expect.element(section).toHaveClass("not-first:mt-8");
-  await expect.element(section).not.toHaveClass("not-first:mt-4");
-  await expect.element(header).toHaveClass("text-base");
-  await expect.element(header).not.toHaveClass("text-sm");
-  await expect.element(item).toHaveClass("rounded-lg");
-  await expect.element(item).not.toHaveClass("rounded-sm");
-  await expect.element(link).toHaveClass("py-4");
-  await expect.element(link).not.toHaveClass("py-1.25");
+  await expect.element(section).toHaveStyle({ marginTop: "32px" });
+  await expect.element(header).toHaveStyle({ fontSize: "16px" });
+  await expect.element(item).toHaveStyle({ borderRadius: "8px" });
+  await expect.element(link).toHaveStyle({ paddingBlock: "16px" });
 });
 
 test("gives refs to each of its parts", async () => {

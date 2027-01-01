@@ -11,8 +11,10 @@ allowBuilds:
   esbuild: false
 # Versions more than one package uses, or that must match one here.
 catalog:
+  "@eslint/css": 2.0.1
   "@microsoft/api-extractor": 7.61.1
   "@tabler/icons-react": 3.59.0
+  "@tailwindcss/node": 4.3.5
   "@tailwindcss/postcss": 4.3.5
   "@tailwindcss/vite": 4.3.5
   "@types/node": 26.6.12
@@ -29,6 +31,7 @@ catalog:
   react-dom: 19.3.1
   react-markdown: 10.1.0
   react-server-dom-parcel: 19.3.1
+  tailwind-csstree: 0.4.4
   tailwind-variants: 4.1.0
   tailwindcss: 4.3.5
   typescript: 6.0.3

@@ -20,6 +20,7 @@ import {
   TextFieldCopyButton,
   TextFieldVisibilityButton,
 } from "./text-field";
+import "../../test/screenshot.css";
 
 const children = (
   <>
@@ -219,8 +220,8 @@ test("allows overriding each part's styles with `className`", async () => {
   const visibilityButton = screen.getByRole("button", { name: "Hide" });
   await expect.element(field).toHaveClass("w-full");
   await expect.element(clearButton).toHaveClass("transition-opacity");
-  await expect.element(copyButton).toHaveClass("px-1");
-  await expect.element(visibilityButton).toHaveClass("px-1");
+  await expect.element(copyButton).toHaveStyle({ paddingInline: "4px" });
+  await expect.element(visibilityButton).toHaveStyle({ paddingInline: "4px" });
 
   await screen.rerender(
     parts({
@@ -235,10 +236,8 @@ test("allows overriding each part's styles with `className`", async () => {
   await expect.element(field).not.toHaveClass("w-full");
   await expect.element(clearButton).toHaveClass("transition-none");
   await expect.element(clearButton).not.toHaveClass("transition-opacity");
-  await expect.element(copyButton).toHaveClass("px-2");
-  await expect.element(copyButton).not.toHaveClass("px-1");
-  await expect.element(visibilityButton).toHaveClass("px-2");
-  await expect.element(visibilityButton).not.toHaveClass("px-1");
+  await expect.element(copyButton).toHaveStyle({ paddingInline: "8px" });
+  await expect.element(visibilityButton).toHaveStyle({ paddingInline: "8px" });
 });
 
 test("gives refs to each of its parts", async () => {

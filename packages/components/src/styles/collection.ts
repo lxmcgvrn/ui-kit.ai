@@ -1,86 +1,40 @@
 import { tv } from "tailwind-variants";
 
-/**
- * A list that the arrow keys move through, such as a `ListBox` or `NavigationTree`.
- */
 export const collectionStyles = tv({
-  base: "group/collection outline-0",
+  base: "collection",
 });
 
-/**
- * A list whose rows share three columns, for an icon, text and a checkmark, so that the text lines up. A column that no row uses takes no space.
- */
 export const collectionGridStyles = tv({
-  base: [
-    "grid grid-cols-[auto_1fr_auto]",
-    // rows keep their height in a taller list
-    "content-start",
-    // an empty list's message isn't a row, so it needs no columns
-    "empty:block",
-  ],
+  base: "collection--grid",
   extend: collectionStyles,
 });
 
-/**
- * A row, or a section of rows, that lines up with the columns of the list it's in.
- */
 export const collectionSubgridStyles = tv({
-  base: "col-span-full grid grid-cols-subgrid",
+  base: "collection__subgrid",
 });
 
-/**
- * A list that fills a popover, and scrolls inside it, such as a `Menu`.
- */
 export const collectionPopoverStyles = tv({
-  base: "max-h-[inherit] scrollbar-thin overflow-auto rounded-sm p-1",
+  base: "collection--popover",
   extend: collectionGridStyles,
 });
 
-/**
- * A section of rows, apart from the one above it.
- */
 export const collectionSectionStyles = tv({
-  base: "not-first:mt-4",
+  base: "collection__section",
 });
 
-/**
- * The heading of a section of rows.
- */
 export const collectionHeaderStyles = tv({
-  base: "text-lo-contrast col-span-full mb-1.25 px-2 py-1.25 text-sm font-medium",
+  base: "collection__header",
 });
 
-/**
- * A row in a list, as tall as a week in a calendar, so that they line up side by side. Its icons, and anything else without a color of its own, are quieter than its text.
- */
 export const collectionItemStyles = tv({
-  base: [
-    "text-lo-contrast svg-lh mb-px items-center rounded-sm px-2 text-sm outline-0",
-    "cursor-default forced-color-adjust-none select-none",
-    // hover, unless a keyboard is moving focus through the list
-    "group-not-has-data-focus-visible/collection:hover:bg-tint-lo-contrast",
-    // the accent color, in place of a ring
-    "focus-visible:bg-accent-lo-contrast focus-visible:on-accent",
-    // important, because the hover above is stronger than a plain `pressed:`
-    "pressed:bg-tint-md-contrast!",
-    "disabled:cursor-not-allowed disabled:opacity-50",
-    // a selected row keeps its weight, unlike the current page, because medium text is wider
-    "selected:bg-tint-lo-contrast",
-    "current:bg-tint-lo-contrast current:font-medium",
-  ],
+  base: "collection__item",
 });
 
-/**
- * A row of a grid. The space between its parts is their margin, because a gap would also indent rows without an icon.
- */
 export const collectionGridItemStyles = tv({
-  base: [collectionSubgridStyles(), "space-x-2"],
+  base: "collection__subgrid collection__item--grid",
   extend: collectionItemStyles,
 });
 
-/**
- * A row's text, in an element of its own beside any icons.
- */
 export const collectionItemTextStyles = tv({
-  base: "text-hi-contrast truncate py-1.25",
+  base: "collection__text",
 });

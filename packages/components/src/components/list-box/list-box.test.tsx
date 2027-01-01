@@ -6,6 +6,7 @@ import { render } from "vitest-browser-react";
 import { userEvent } from "vitest/browser";
 
 import { ListBox } from "./list-box";
+import "../../test/screenshot.css";
 
 const items = [
   { id: "mit", textValue: "MIT" },
@@ -92,14 +93,13 @@ test("gives its render props to `className`", async () => {
 test("allows overriding its styles with `className`", async () => {
   const screen = await render(<ListBox aria-label="License" items={items} />);
   const listBox = screen.getByRole("listbox");
-  await expect.element(listBox).toHaveClass("outline-0");
+  await expect.element(listBox).toHaveStyle({ outlineWidth: "0px" });
 
   await screen.rerender(
     <ListBox aria-label="License" className="outline-1" items={items} />,
   );
 
-  await expect.element(listBox).toHaveClass("outline-1");
-  await expect.element(listBox).not.toHaveClass("outline-0");
+  await expect.element(listBox).toHaveStyle({ outlineWidth: "1px" });
 });
 
 test("gives its ref to its root element", async () => {

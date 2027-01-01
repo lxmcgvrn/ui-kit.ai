@@ -20,6 +20,7 @@ import {
   NumberFieldDecrementButton,
   NumberFieldIncrementButton,
 } from "./number-field";
+import "../../test/screenshot.css";
 
 const field = (props?: Partial<NumberFieldProps>) => (
   <NumberField {...props}>
@@ -178,17 +179,15 @@ test("allows overriding each part's styles with `className`", async () => {
   const decrement = screen.getByRole("button", { name: "Decrease Copies" });
   const increment = screen.getByRole("button", { name: "Increase Copies" });
   await expect.element(field).toHaveClass("w-full");
-  await expect.element(decrement).toHaveClass("px-1");
-  await expect.element(increment).toHaveClass("px-1");
+  await expect.element(decrement).toHaveStyle({ paddingInline: "4px" });
+  await expect.element(increment).toHaveStyle({ paddingInline: "4px" });
 
   await screen.rerender(parts({ button: "px-3", field: "w-64" }));
 
   await expect.element(field).toHaveClass("w-64");
   await expect.element(field).not.toHaveClass("w-full");
-  await expect.element(decrement).toHaveClass("px-3");
-  await expect.element(decrement).not.toHaveClass("px-1");
-  await expect.element(increment).toHaveClass("px-3");
-  await expect.element(increment).not.toHaveClass("px-1");
+  await expect.element(decrement).toHaveStyle({ paddingInline: "12px" });
+  await expect.element(increment).toHaveStyle({ paddingInline: "12px" });
 });
 
 test("gives refs to each of its parts", async () => {

@@ -4,6 +4,7 @@ import { render } from "vitest-browser-react";
 import { userEvent } from "vitest/browser";
 
 import { Button, LinkButton } from "./button";
+import "../../test/screenshot.css";
 
 describe.each([
   { Component: Button, name: "Button", role: "button" },
@@ -70,7 +71,7 @@ describe.each([
   test("allows overriding its styles with `className`, and adds its `intent`", async () => {
     const screen = await render(<Component intent="error">Delete</Component>);
     const element = screen.getByRole(role);
-    await expect.element(element).toHaveClass("px-4");
+    await expect.element(element).toHaveStyle({ paddingInline: "16px" });
 
     await screen.rerender(
       <Component className="px-8" intent="error">
@@ -78,8 +79,7 @@ describe.each([
       </Component>,
     );
 
-    await expect.element(element).toHaveClass("px-8");
-    await expect.element(element).not.toHaveClass("px-4");
+    await expect.element(element).toHaveStyle({ paddingInline: "32px" });
     await expect.element(element).toHaveClass("error");
   });
 });

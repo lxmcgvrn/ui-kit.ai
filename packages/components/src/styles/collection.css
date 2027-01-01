@@ -1,0 +1,112 @@
+/* A list that the arrow keys move through, such as a `ListBox` or `NavigationTree`. */
+.collection {
+  @apply outline-0;
+}
+
+/*
+A list whose rows share three columns, for an icon, text and a checkmark, so
+that the text lines up. A column that no row uses takes no space.
+*/
+.collection--grid {
+  /* Rows keep their height in a taller list. */
+  @apply grid grid-cols-[auto_1fr_auto] content-start;
+
+  /* An empty list's message isn't a row, so it needs no columns. */
+  @variant empty {
+    @apply block;
+  }
+}
+
+/* A row, or a section of rows, that lines up with the columns of the list it's in. */
+.collection__subgrid {
+  @apply col-span-full grid grid-cols-subgrid;
+}
+
+/* A list that fills a popover, and scrolls inside it, such as a `Menu`. */
+.collection--popover {
+  @apply max-h-[inherit] scrollbar-thin overflow-auto;
+  @apply p-1;
+  @apply rounded-sm;
+}
+
+/* A section of rows, apart from the one above it. */
+.collection__section {
+  @variant not-first {
+    @apply mt-4;
+  }
+}
+
+/* The heading of a section of rows. */
+.collection__header {
+  @apply col-span-full;
+  @apply mb-1.25 px-2 py-1.25;
+  @apply text-lo-contrast;
+  @apply text-sm font-medium;
+}
+
+/*
+A row in a list, as tall as a week in a calendar, so that they line up side by
+side. Its icons, and anything else without a color of its own, are quieter than
+its text.
+*/
+.collection__item {
+  @apply svg-lh items-center;
+  @apply mb-px px-2;
+  @apply rounded-sm;
+  @apply text-lo-contrast forced-color-adjust-none;
+  @apply text-sm;
+  @apply cursor-default select-none;
+  @apply outline-0;
+
+  @variant hover {
+    /* Unless a keyboard is moving focus through the list. */
+    :where(.collection:not(:has([data-focus-visible]))) & {
+      @apply bg-tint-lo-contrast;
+    }
+  }
+
+  /* The accent color, in place of a ring. */
+  @variant focus-visible {
+    @apply on-accent bg-accent-lo-contrast;
+  }
+
+  @variant pressed {
+    @apply bg-tint-md-contrast;
+  }
+
+  @variant disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  /* A selected row keeps its weight, unlike the current page, because medium text is wider. */
+  @variant selected {
+    @apply bg-tint-lo-contrast;
+
+    @variant pressed {
+      @apply bg-tint-md-contrast;
+    }
+  }
+
+  @variant current {
+    @apply bg-tint-lo-contrast font-medium;
+
+    @variant pressed {
+      @apply bg-tint-md-contrast;
+    }
+  }
+}
+
+/*
+A row of a grid. The space between its parts is their margin, because a gap
+would also indent rows without an icon.
+*/
+.collection__item--grid {
+  @apply space-x-2;
+}
+
+/* A row's text, in an element of its own beside any icons. */
+.collection__text {
+  @apply py-1.25;
+  @apply text-hi-contrast;
+  @apply truncate;
+}

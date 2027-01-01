@@ -1,5 +1,9 @@
 @import "@ui-kit.ai/theme/style.css";
 
+/* In any order, because an element's classes come from only one of them. */
+@import "./styles/button.css" layer(components);
+@import "./styles/collection.css" layer(components);
+
 @plugin "tailwindcss-react-aria-components";
 
 @theme {
@@ -67,19 +71,26 @@ transition doesn't fade it in from the text color.
 /*
 Colors for what sits on the accent color, such as the content of a focused row.
 It changes the theme's own colors, as an intent does, so everything inside
-stays readable without knowing what it's on.
+stays readable without knowing what it's on. It's important so that it wins over
+an intent on the same element.
 */
 @utility on-accent {
-  --theme-default-text-hi-contrast: var(--theme-default-text-on-accent);
-  --theme-default-text-lo-contrast: var(--theme-default-text-on-accent);
-  --theme-default-text-placeholder: var(--theme-default-text-on-accent);
+  --theme-default-text-hi-contrast: var(
+    --theme-default-text-on-accent
+  ) !important;
+  --theme-default-text-lo-contrast: var(
+    --theme-default-text-on-accent
+  ) !important;
+  --theme-default-text-placeholder: var(
+    --theme-default-text-on-accent
+  ) !important;
   --theme-default-bg-tint-hi-contrast: var(
     --theme-default-bg-accent-hi-contrast
-  );
+  ) !important;
   --theme-default-bg-tint-lo-contrast: var(
     --theme-default-bg-accent-lo-contrast
-  );
+  ) !important;
   --theme-default-bg-tint-md-contrast: var(
     --theme-default-bg-accent-md-contrast
-  );
+  ) !important;
 }

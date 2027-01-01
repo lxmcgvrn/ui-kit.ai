@@ -3,6 +3,7 @@ import { expect, test, vi } from "vitest";
 import { render } from "vitest-browser-react";
 
 import { ToggleButton } from "./toggle-button";
+import "../../test/screenshot.css";
 
 test("turns on and off when pressed", async () => {
   const onChange = vi.fn();
@@ -63,12 +64,11 @@ test("gives its render props to `className` and `children`", async () => {
 test("allows overriding its styles with `className`", async () => {
   const screen = await render(<ToggleButton>Pin</ToggleButton>);
   const button = screen.getByRole("button");
-  await expect.element(button).toHaveClass("px-4");
+  await expect.element(button).toHaveStyle({ paddingInline: "16px" });
 
   await screen.rerender(<ToggleButton className="px-8">Pin</ToggleButton>);
 
-  await expect.element(button).toHaveClass("px-8");
-  await expect.element(button).not.toHaveClass("px-4");
+  await expect.element(button).toHaveStyle({ paddingInline: "32px" });
 });
 
 test("gives its ref to its root element", async () => {

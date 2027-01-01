@@ -16,6 +16,7 @@ import {
   GridListItemText,
   GridListSection,
 } from "./grid-list";
+import "../../test/screenshot.css";
 
 const items = ["Logo", "Notes"].map((name) => (
   <GridListItem id={name} key={name} textValue={name}>
@@ -163,31 +164,27 @@ test("allows overriding each part's styles with `className`", async () => {
   const item = screen.getByRole("row", { name: "Logo" });
   const text = screen.getByText("Logo");
   await expect.element(list).toHaveClass("w-full");
-  await expect.element(section).toHaveClass("not-first:mt-4");
-  await expect.element(header).toHaveClass("px-2");
-  await expect.element(item).toHaveClass("rounded-sm");
-  await expect.element(text).toHaveClass("flex-1");
+  await expect.element(section).toHaveStyle({ marginTop: "0px" });
+  await expect.element(header).toHaveStyle({ paddingInline: "8px" });
+  await expect.element(item).toHaveStyle({ borderRadius: "4px" });
+  await expect.element(text).toHaveStyle({ flexGrow: "1" });
 
   await screen.rerender(
     parts({
       header: "px-1",
       item: "rounded-none",
       list: "w-32",
-      section: "not-first:mt-8",
+      section: "mt-8",
       text: "flex-none",
     }),
   );
 
   await expect.element(list).toHaveClass("w-32");
   await expect.element(list).not.toHaveClass("w-full");
-  await expect.element(section).toHaveClass("not-first:mt-8");
-  await expect.element(section).not.toHaveClass("not-first:mt-4");
-  await expect.element(header).toHaveClass("px-1");
-  await expect.element(header).not.toHaveClass("px-2");
-  await expect.element(item).toHaveClass("rounded-none");
-  await expect.element(item).not.toHaveClass("rounded-sm");
-  await expect.element(text).toHaveClass("flex-none");
-  await expect.element(text).not.toHaveClass("flex-1");
+  await expect.element(section).toHaveStyle({ marginTop: "32px" });
+  await expect.element(header).toHaveStyle({ paddingInline: "4px" });
+  await expect.element(item).toHaveStyle({ borderRadius: "0px" });
+  await expect.element(text).toHaveStyle({ flexGrow: "0" });
 });
 
 test("gives refs to each of its parts", async () => {

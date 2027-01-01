@@ -36,23 +36,49 @@ more, so every control answers in the same way:
 | Tinted, such as a tag                      | `bg-tint-lo-contrast`   | `bg-tint-md-contrast`   | `bg-tint-hi-contrast`   |
 | Solid, such as a primary button            | `bg-accent-lo-contrast` | `bg-accent-md-contrast` | `bg-accent-hi-contrast` |
 
-Write one string per state, next to the component's other styles, in this order:
-
-```ts
-"border-md-contrast text-lo-contrast bg-transparent",
-"hover:border-hi-contrast hover:bg-tint-lo-contrast",
-"focus-visible:border-hi-contrast",
-"pressed:border-hi-contrast pressed:bg-tint-md-contrast",
-"disabled:cursor-not-allowed disabled:opacity-50",
-```
-
-- **Repeat in `pressed:` what `hover:` changes.** A touchscreen never hovers, so
-  a press has to stand out from rest on its own.
-- **Put `selected:` last, then `selected:pressed:`.** `selected:` wins over
-  `pressed:`, so without the second, pressing what's selected shows nothing. If
+- **Repeat in `pressed` what `hover` changes.** A touchscreen never hovers, so a
+  press has to stand out from rest on its own.
+- **Put `selected` last, with `pressed` inside it.** `selected` wins over
+  `pressed`, so without the second, pressing what's selected shows nothing. If
   being selected changes every state, as in a checkbox, use a variant instead.
 - **Use the theme's colors**, not opacity or a mix. Animate them with
   `transition-colors ease-out`, and leave the duration to the theme.
+
+## Component styles
+
+Styles are moving from lists of classes to CSS files. Write new ones in CSS, as in
+`packages/components/src/styles/button.css`, and import each file in `index.css`
+with `layer(components)`, where any utility wins over it:
+
+```css
+.button--secondary {
+  @apply shadow-xs;
+  @apply border-md-contrast text-lo-contrast bg-transparent;
+
+  @variant hover {
+    @apply border-hi-contrast bg-tint-lo-contrast;
+  }
+
+  @variant pressed {
+    @apply border-hi-contrast bg-tint-md-contrast;
+  }
+}
+```
+
+- **Name classes after their file**, in BEM: `.collection`, a part such as
+  `.collection__item`, and a variant of either, such as `.collection__item--grid`.
+  Pick between variants with `tv`, which keeps their props typed.
+- **Give an element component classes from one file only**, so that the order of
+  the files never matters. To change another component, pass it utilities, or add
+  a variant to its file, as `.button--field` is for `FieldButton`.
+- **Write an `@apply` for each group at rest**, then a block for each state.
+  States later in the file win, so `eslint --fix` puts them in order.
+- **Apply utilities, rather than set variables.** A misspelled class fails the
+  build, and a misspelled variable doesn't. Use a variable only for a value that
+  another element needs.
+
+Until a component's styles move, write one string for each state in its list of
+classes, in the same order.
 
 ## Documenting components
 
@@ -167,6 +193,9 @@ Test a component's parts together, as in "gives refs to each of its parts".
   text, its focus or its accessible description.
 - **Wait for the page, not the clock.** Check it with `await expect.element()`,
   which retries. If the component has a timer, use Vitest's fake timers.
+- **Load the styles to test an override.** A component whose styles are in CSS
+  keeps its classes when it's given a `className`, so import
+  `src/test/screenshot.css` and check the style that wins with `toHaveStyle`.
 - **Test only what's ours.** React Aria tests its own behavior, so check once
   that a prop reaches it, not every way it's handled. Screenshots check how it
   looks, so name a class only to test `className`.

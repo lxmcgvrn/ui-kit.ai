@@ -6,6 +6,7 @@ import { userEvent } from "vitest/browser";
 import { Button } from "../button/button";
 import { Tooltip, TooltipTrigger } from "../tooltip/tooltip";
 import { CopyButton } from "./copy-button";
+import "../../test/screenshot.css";
 
 test("copies its value, and says so", async () => {
   const writeText = vi
@@ -123,12 +124,11 @@ test("closes its tooltip when another opens", async () => {
 test("allows overriding its styles with `className`", async () => {
   const screen = await render(<CopyButton value="npm i" />);
   const button = screen.getByRole("button");
-  await expect.element(button).toHaveClass("px-2");
+  await expect.element(button).toHaveStyle({ paddingInline: "8px" });
 
   await screen.rerender(<CopyButton className="px-8" value="npm i" />);
 
-  await expect.element(button).toHaveClass("px-8");
-  await expect.element(button).not.toHaveClass("px-2");
+  await expect.element(button).toHaveStyle({ paddingInline: "32px" });
 });
 
 test("gives its ref to its root element", async () => {

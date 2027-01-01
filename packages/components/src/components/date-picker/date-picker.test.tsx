@@ -23,6 +23,7 @@ import DatePickerWithFormik from "./examples/with-formik";
 import DatePickerWithFormisch from "./examples/with-formisch";
 import DatePickerWithReactHookForm from "./examples/with-react-hook-form";
 import DatePickerWithTanStackForm from "./examples/with-tanstack-form";
+import "../../test/screenshot.css";
 
 const june = parseDate("2026-06-09");
 
@@ -185,14 +186,13 @@ test("allows overriding each part's styles with `className`", async () => {
   const root = screen.getByTestId("picker");
   const button = screen.getByRole("button");
   await expect.element(root).toHaveClass("w-full");
-  await expect.element(button).toHaveClass("px-1");
+  await expect.element(button).toHaveStyle({ paddingInline: "4px" });
 
   await screen.rerender(parts({ button: "px-2", picker: "w-64" }));
 
   await expect.element(root).toHaveClass("w-64");
   await expect.element(root).not.toHaveClass("w-full");
-  await expect.element(button).toHaveClass("px-2");
-  await expect.element(button).not.toHaveClass("px-1");
+  await expect.element(button).toHaveStyle({ paddingInline: "8px" });
 });
 
 test("gives refs to each of its parts", async () => {

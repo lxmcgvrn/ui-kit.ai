@@ -1,5 +1,9 @@
+import css from "@eslint/css";
 import jsPlugin from "@eslint/js";
-import { moduleOrder } from "@ui-kit.ai/eslint-rules";
+import { createClassGroups } from "@ui-kit.ai/eslint-rules/class-groups";
+import { createCssOrder } from "@ui-kit.ai/eslint-rules/css-order";
+import { moduleOrder } from "@ui-kit.ai/eslint-rules/module-order";
+import { createOneCssFile } from "@ui-kit.ai/eslint-rules/one-css-file";
 import eslintConfigPrettier from "eslint-config-prettier";
 import tailwindPlugin from "eslint-plugin-better-tailwindcss";
 import { getDefaultSelectors } from "eslint-plugin-better-tailwindcss/defaults";
@@ -11,7 +15,26 @@ import reactHooksPlugin from "eslint-plugin-react-hooks";
 import { configs as sonarjsConfigs } from "eslint-plugin-sonarjs";
 import { defineConfig } from "eslint/config";
 import globals from "globals";
+import path from "node:path";
+import { tailwind4 } from "tailwind-csstree";
 import { configs as tseslintConfigs } from "typescript-eslint";
+
+/** Sets Tailwind up with the theme and the components' own classes. */
+const COMPONENTS_CSS = path.resolve(
+  import.meta.dirname,
+  "packages/components/src/test/screenshot.css",
+);
+
+/** The rules in `tooling/eslint-rules`. */
+const UI_KIT = {
+  rules: {
+    "css-order": createCssOrder(await createClassGroups(COMPONENTS_CSS)),
+    "module-order": moduleOrder,
+    "one-css-file": createOneCssFile(
+      path.resolve(import.meta.dirname, "packages/components/src"),
+    ),
+  },
+};
 
 const SOURCE_FILES = ["**/*.{ts,tsx,js,jsx,mjs,cjs}"];
 
@@ -44,6 +67,7 @@ const presets = [
 
 /** @type {import('eslint').Linter.Config} */
 const language = {
+  files: SOURCE_FILES,
   languageOptions: {
     globals: {
       ...globals.browser,
@@ -212,7 +236,8 @@ const tailwindComponents = {
   },
   settings: {
     "better-tailwindcss": {
-      entryPoint: "packages/components/src/test/screenshot.css",
+      detectComponentClasses: true,
+      entryPoint: COMPONENTS_CSS,
     },
   },
 };
@@ -228,6 +253,7 @@ const tailwindDocs = {
 
 /** @type {import('eslint').Linter.Config} */
 const sonarjs = {
+  files: SOURCE_FILES,
   name: "ui-kit/sonarjs",
   rules: {
     "sonarjs/cognitive-complexity": ["error", 10],
@@ -244,7 +270,7 @@ const sonarjs = {
 
 /** @type {import('eslint').Linter.Config} */
 const components = {
-  files: ["packages/components/**"],
+  files: ["packages/components/**/*.{ts,tsx,mjs}"],
   name: "ui-kit/components",
   rules: {
     "no-restricted-syntax": [
@@ -286,6 +312,34 @@ const SHARED_PROPS = {
 };
 
 /** @type {import('eslint').Linter.Config} */
+const classes = {
+  files: ["packages/components/src/**"],
+  ignores: ["**/examples/**", "**/*.test.*"],
+  name: "ui-kit/classes",
+  plugins: { "ui-kit": UI_KIT },
+  rules: { "ui-kit/one-css-file": "error" },
+};
+
+/** Each component's CSS, which `index.css` puts in Tailwind's `components` layer. */
+const styles = defineConfig({
+  extends: [css.configs.recommended],
+  files: ["packages/components/src/{components,styles}/**/*.css"],
+  language: "css/css",
+  languageOptions: { customSyntax: tailwind4, tolerant: true },
+  name: "ui-kit/styles",
+  plugins: {
+    "better-tailwindcss": tailwindPlugin,
+    css,
+    "ui-kit": UI_KIT,
+  },
+  rules: {
+    // Tailwind checks these, and it knows every variant.
+    "css/no-invalid-at-rules": "off",
+    "ui-kit/css-order": "error",
+  },
+});
+
+/** @type {import('eslint').Linter.Config} */
 const modules = {
   files: [
     "packages/components/src/components/*/*.tsx",
@@ -293,7 +347,7 @@ const modules = {
   ],
   ignores: ["**/*.test.*"],
   name: "ui-kit/modules",
-  plugins: { "ui-kit": { rules: { "module-order": moduleOrder } } },
+  plugins: { "ui-kit": UI_KIT },
   rules: {
     "perfectionist/sort-modules": "off",
     "ui-kit/module-order": "error",
@@ -360,7 +414,7 @@ const examples = {
 
 export default defineConfig([
   ignores,
-  ...presets,
+  { extends: presets, files: SOURCE_FILES },
   language,
   typescript,
   javascript,
@@ -370,6 +424,8 @@ export default defineConfig([
   tailwindComponents,
   tailwindDocs,
   components,
+  classes,
+  ...styles,
   modules,
   jsdoc,
   examples,

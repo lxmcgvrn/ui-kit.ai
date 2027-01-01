@@ -3,6 +3,7 @@ import { render } from "vitest-browser-react";
 
 import { ListBox } from "../list-box/list-box";
 import { Menu } from "../menu/menu";
+import "../../test/screenshot.css";
 
 const items = [
   {
@@ -145,13 +146,12 @@ test("allows overriding an option's styles with `className`, and adds its `inten
   const pear = { id: "pear", intent: "error", textValue: "Pear" } as const;
   const screen = await render(<ListBox aria-label="Fruit" items={[pear]} />);
   const option = screen.getByRole("option");
-  await expect.element(option).toHaveClass("px-2");
+  await expect.element(option).toHaveStyle({ paddingInline: "8px" });
 
   await screen.rerender(
     <ListBox aria-label="Fruit" items={[{ ...pear, className: "px-4" }]} />,
   );
 
-  await expect.element(option).toHaveClass("px-4");
-  await expect.element(option).not.toHaveClass("px-2");
+  await expect.element(option).toHaveStyle({ paddingInline: "16px" });
   await expect.element(option).toHaveClass("error");
 });

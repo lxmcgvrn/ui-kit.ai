@@ -17,15 +17,7 @@ export function FieldButton({ ...props }: FieldButtonProps) {
       isIcon
       variant="tertiary"
       {...props}
-      className={mergeClassName(
-        [
-          "px-1 py-px",
-          "text-placeholder",
-          "group-invalid:error",
-          "not-last-of-type:mr-px last-of-type:mr-1",
-        ],
-        props.className,
-      )}
+      className={mergeClassName("button--field", props.className)}
       excludeFromTabOrder
     />
   );

@@ -1,0 +1,95 @@
+.button {
+  @apply svg-lh inline-flex shrink-0 items-center justify-center gap-1.5;
+  @apply px-4 py-1.25;
+  @apply rounded-sm border;
+  @apply text-center text-sm font-medium;
+  @apply cursor-pointer;
+  @apply transition-colors ease-out;
+  @apply focus-ring;
+
+  @variant in-data-field-group {
+    @variant focus-visible {
+      @apply outline-0;
+    }
+  }
+
+  @variant in-data-field-group-segment {
+    @apply border-0 px-3;
+  }
+
+  @variant has-data-[slot=slot-left] {
+    @apply pl-3;
+  }
+
+  @variant has-data-[slot=slot-right] {
+    @apply pr-3;
+  }
+
+  @variant disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+}
+
+.button--icon {
+  @apply px-2;
+}
+
+.button--primary {
+  @apply shadow-xs;
+  @apply on-accent text-on-accent border-md-contrast bg-accent-lo-contrast;
+
+  @variant hover {
+    @apply bg-accent-md-contrast;
+  }
+
+  @variant pressed {
+    @apply bg-accent-hi-contrast;
+  }
+}
+
+.button--secondary {
+  @apply shadow-xs;
+  @apply border-md-contrast text-lo-contrast bg-transparent;
+
+  @variant hover {
+    @apply border-hi-contrast bg-tint-lo-contrast;
+  }
+
+  @variant focus-visible {
+    @apply border-hi-contrast;
+  }
+
+  @variant pressed {
+    @apply border-hi-contrast bg-tint-md-contrast;
+  }
+}
+
+.button--tertiary {
+  @apply text-lo-contrast border-transparent bg-transparent;
+
+  @variant hover {
+    @apply bg-tint-lo-contrast;
+  }
+
+  @variant pressed {
+    @apply bg-tint-md-contrast;
+  }
+}
+
+/* A `FieldButton`, which fits inside a field. */
+.button--field {
+  @apply px-1 py-px;
+  @apply text-placeholder;
+
+  @variant not-last-of-type {
+    @apply mr-px;
+  }
+
+  @variant last-of-type {
+    @apply mr-1;
+  }
+
+  @variant group-invalid {
+    @apply error;
+  }
+}
