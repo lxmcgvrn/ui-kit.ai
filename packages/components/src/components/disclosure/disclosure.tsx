@@ -84,10 +84,14 @@ DisclosurePanel.displayName = "DisclosurePanel";
 
 const disclosurePanelStyles = tv({
   base: [
+    // spacing
     // lines its text up with the button's, which comes after a chevron
     "ps-7.5 pe-2",
+    // color
     "text-lo-contrast",
+    // text
     "text-sm",
+    // context
     // a closed panel takes no space
     "not-aria-hidden:pt-1 not-aria-hidden:pb-2",
   ],

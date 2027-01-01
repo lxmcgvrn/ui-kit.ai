@@ -243,11 +243,17 @@ CalendarCell.displayName = "CalendarCell";
 
 const cellStyles = tv({
   base: [
+    // layout
     "group/day relative flex justify-center",
-    "cursor-pointer outline-0",
+    // behavior
+    "cursor-pointer",
+    // context
     "outside-month:invisible",
+    // focus
+    "outline-0",
     // keeps its ring above the days around it
     "focus-visible:z-1",
+    // disabled
     "disabled:cursor-not-allowed",
   ],
 });
@@ -256,12 +262,16 @@ const cellStyles = tv({
 // and ends, and fades out where the range goes on in another month.
 const bandStyles = tv({
   base: [
+    // layout
     "absolute inset-0",
+    // color
     "from-(--theme-default-bg-tint-md-contrast)",
+    // context
     "group-selection-start/day:inset-s-0.5 group-selection-start/day:rounded-s-full",
     "group-selection-end/day:inset-e-0.5 group-selection-end/day:rounded-e-full",
     "in-[td:first-child]:inset-s-0.5 in-[td:first-child]:rounded-s-full",
     "in-[td:last-child]:inset-e-0.5 in-[td:last-child]:rounded-e-full",
+    // selected
     "group-selected/day:bg-tint-md-contrast",
   ],
   variants: {
@@ -283,30 +293,44 @@ const bandStyles = tv({
 // The circle around a day's number, filled for a date that's picked, and for the first and last of a range.
 const dayStyles = tv({
   base: [
+    // layout
     "relative flex size-7.25 items-center justify-center",
+    // shape
     "rounded-full",
+    // text
     "text-xs tabular-nums",
-    "outline-focus",
+    // context
     "group-data-today/day:font-semibold",
     "group-unavailable/day:line-through",
+    // focus
+    "outline-focus",
     "group-focus-visible/day:outline-2",
   ],
   variants: {
     isFilled: {
       false: [
+        // color
         "text-hi-contrast",
-        "-outline-offset-2",
+        // hover
         "group-hover/day:bg-tint-lo-contrast",
+        // focus
+        "-outline-offset-2",
+        // pressed
         "group-pressed/day:bg-tint-md-contrast",
+        // disabled
         "group-disabled/day:text-placeholder",
+        // selected
         // on the band behind a range
         "group-selected/day:group-hover/day:bg-tint-hi-contrast",
         "group-selected/day:group-pressed/day:bg-tint-hi-contrast",
       ],
       true: [
+        // color
         // the ring goes outside, because the circle is nearly its color
         "bg-accent-lo-contrast text-on-accent outline-offset-2",
+        // hover
         "group-hover/day:bg-accent-md-contrast",
+        // pressed
         "group-pressed/day:bg-accent-hi-contrast",
       ],
     },

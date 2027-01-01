@@ -34,8 +34,11 @@ Card.displayName = "Card";
 
 const cardStyles = tv({
   base: [
+    // layout
     "relative overflow-hidden",
+    // shape
     "rounded-lg border shadow-xs",
+    // color
     "border-lo-contrast bg-base-raised text-lo-contrast",
   ],
 });

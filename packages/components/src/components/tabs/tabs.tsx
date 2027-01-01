@@ -80,7 +80,9 @@ TabList.displayName = "TabList";
 
 const tabListStyles = tv({
   base: [
+    // layout
     "group/tabs relative flex max-w-full",
+    // after
     // carries the tabs' line to the end of the list
     "after:border-lo-contrast after:grow",
   ],
@@ -123,22 +125,37 @@ Tab.displayName = "Tab";
 
 const tabStyles = tv({
   base: [
+    // layout
     "relative isolate flex items-center",
+    // spacing
     "px-5 py-2.75",
+    // color
     "text-lo-contrast forced-color-adjust-none",
+    // text
     "text-sm font-medium whitespace-nowrap",
-    "cursor-pointer outline-0 transition-colors ease-out",
+    // behavior
+    "cursor-pointer",
+    // motion
+    "transition-colors ease-out",
+    // before
     // outlines and tints the text, so that the tab's own corners, and its line, stay straight
     "before:absolute before:inset-1.5 before:-z-10 before:rounded-sm",
     "before:outline-focus before:transition-colors before:ease-out",
+    // context
     "group-orientation-horizontal/tabs:border-b group-orientation-horizontal/tabs:border-lo-contrast",
     "group-orientation-vertical/tabs:border-r group-orientation-vertical/tabs:border-lo-contrast",
+    // hover
     "hover:text-hi-contrast",
     "hover:before:bg-tint-lo-contrast",
+    // focus
+    "outline-0",
     "focus-visible:before:outline-2",
+    // pressed
     "pressed:text-hi-contrast",
     "pressed:before:bg-tint-md-contrast",
+    // disabled
     "disabled:text-placeholder disabled:cursor-not-allowed",
+    // selected
     "selected:border-(--theme-default-bg-accent-lo-contrast) selected:text-hi-contrast",
     "selected:disabled:text-lo-contrast",
   ],

@@ -202,7 +202,9 @@ NavigationTreeItemContent.displayName = "NavigationTreeItemContent";
 
 const chevronStyles = tv({
   base: [
+    // motion
     "transition-transform ease-out",
+    // expanded
     "group-expanded/navigation-tree-item:rotate-90",
   ],
 });

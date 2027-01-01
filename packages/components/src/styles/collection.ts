@@ -12,9 +12,11 @@ export const collectionStyles = tv({
  */
 export const collectionGridStyles = tv({
   base: [
+    // layout
     "grid grid-cols-[auto_1fr_auto]",
     // rows keep their height in a taller list
     "content-start",
+    // context
     // an empty list's message isn't a row, so it needs no columns
     "empty:block",
   ],
@@ -55,21 +57,34 @@ export const collectionHeaderStyles = tv({
  */
 export const collectionItemStyles = tv({
   base: [
-    "items-center",
+    // layout
+    "svg-lh items-center",
+    // spacing
     "mb-px px-2",
+    // shape
     "rounded-sm",
+    // color
     "text-lo-contrast forced-color-adjust-none",
-    "svg-lh text-sm",
-    "cursor-default outline-0 select-none",
-    // hover, unless a keyboard is moving focus through the list
+    // text
+    "text-sm",
+    // behavior
+    "cursor-default select-none",
+    // hover
+    // unless a keyboard is moving focus through the list
     "group-not-has-data-focus-visible/collection:hover:bg-tint-lo-contrast",
+    // focus
+    "outline-0",
     // the accent color, in place of a ring
     "focus-visible:bg-accent-lo-contrast focus-visible:on-accent",
+    // pressed
     // important, because the hover above is stronger than a plain `pressed:`
     "pressed:bg-tint-md-contrast!",
+    // disabled
     "disabled:cursor-not-allowed disabled:opacity-50",
+    // selected
     // a selected row keeps its weight, unlike the current page, because medium text is wider
     "selected:bg-tint-lo-contrast",
+    // current
     "current:bg-tint-lo-contrast current:font-medium",
   ],
 });

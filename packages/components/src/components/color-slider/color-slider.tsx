@@ -56,5 +56,10 @@ const sliderStyles = tv({
 });
 
 const trackStyles = tv({
-  base: ["relative h-6 w-full", "rounded-sm"],
+  base: [
+    // layout
+    "relative h-6 w-full",
+    // shape
+    "rounded-sm",
+  ],
 });

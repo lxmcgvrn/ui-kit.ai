@@ -1,5 +1,5 @@
 import jsPlugin from "@eslint/js";
-import { classOrder } from "@ui-kit.ai/eslint-rules/class-order";
+import { createClassOrder } from "@ui-kit.ai/eslint-rules/class-order";
 import { moduleOrder } from "@ui-kit.ai/eslint-rules/module-order";
 import eslintConfigPrettier from "eslint-config-prettier";
 import tailwindPlugin from "eslint-plugin-better-tailwindcss";
@@ -12,11 +12,21 @@ import reactHooksPlugin from "eslint-plugin-react-hooks";
 import { configs as sonarjsConfigs } from "eslint-plugin-sonarjs";
 import { defineConfig } from "eslint/config";
 import globals from "globals";
+import path from "node:path";
 import { configs as tseslintConfigs } from "typescript-eslint";
+
+/** Sets Tailwind up with the theme and the components' own classes. */
+const COMPONENTS_CSS = path.resolve(
+  import.meta.dirname,
+  "packages/components/src/test/screenshot.css",
+);
 
 /** The rules in `tooling/eslint-rules`. */
 const UI_KIT = {
-  rules: { "class-order": classOrder, "module-order": moduleOrder },
+  rules: {
+    "class-order": await createClassOrder(COMPONENTS_CSS),
+    "module-order": moduleOrder,
+  },
 };
 
 const SOURCE_FILES = ["**/*.{ts,tsx,js,jsx,mjs,cjs}"];
@@ -224,7 +234,7 @@ const tailwindComponents = {
   },
   settings: {
     "better-tailwindcss": {
-      entryPoint: "packages/components/src/test/screenshot.css",
+      entryPoint: COMPONENTS_CSS,
     },
   },
 };

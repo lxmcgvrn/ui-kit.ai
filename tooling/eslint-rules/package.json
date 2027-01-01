@@ -18,6 +18,9 @@
     "check:tsc": "tsc",
     "fix:eslint": "eslint . --fix"
   },
+  "dependencies": {
+    "@tailwindcss/node": "catalog:"
+  },
   "devDependencies": {
     "@typescript-eslint/utils": "catalog:",
     "eslint": "catalog:",
