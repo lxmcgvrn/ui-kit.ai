@@ -24,7 +24,7 @@ export default function DropZoneDefault() {
       <DropZone onDrop={onDrop}>
         <AnimatedIcon>
           {file ? (
-            <IconCircleCheck className="text-lo-contrast success" />
+            <IconCircleCheck className="text-lo-contrast intent-success" />
           ) : (
             <IconUpload />
           )}

@@ -18,7 +18,14 @@ import { Color } from "@ui-kit.ai/theme";
 import { Button as RACButton } from "react-aria-components";
 import { tv, twMerge } from "tailwind-variants";
 
-const INTENTS = [null, "info", "success", "warning", "error"] as const;
+/** Each intent's name, with its class, which has to be written out for Tailwind to find it. */
+const INTENTS = [
+  ["default", ""],
+  ["info", "intent-info"],
+  ["success", "intent-success"],
+  ["warning", "intent-warning"],
+  ["error", "intent-error"],
+] as const;
 
 interface ColorTableProps {
   /**
@@ -102,14 +109,14 @@ function ColorTable({ children, colors, label }: ColorTableProps) {
           Utility class
         </Column>
         <Column className="pl-0 text-xs">CSS variable</Column>
-        {INTENTS.map((intent) => (
+        {INTENTS.map(([intent]) => (
           <Column
             alignment="center"
             className="pr-0 pl-2 text-xs capitalize"
             data-no-markdown
             key={intent}
           >
-            {intent ?? "default"}
+            {intent}
           </Column>
         ))}
       </TableHeader>
@@ -122,9 +129,9 @@ function ColorTable({ children, colors, label }: ColorTableProps) {
             <Cell className="border-0 pl-0 text-xs font-medium">
               <CodeInline>{`--theme-default-${color}`}</CodeInline>
             </Cell>
-            {INTENTS.map((intent) => (
+            {INTENTS.map(([intent, className]) => (
               <Cell
-                className={twMerge("w-15 border-0 py-1 pr-0 pl-2", intent)}
+                className={twMerge("w-15 border-0 py-1 pr-0 pl-2", className)}
                 data-no-markdown
                 key={intent}
               >
@@ -137,8 +144,7 @@ function ColorTable({ children, colors, label }: ColorTableProps) {
                       <strong className="font-medium">Utility class</strong>:{" "}
                       {color} <br />
                       <strong className="font-medium">Intent</strong>:{" "}
-                      <span className="capitalize">{intent ?? "default"}</span>{" "}
-                      <br />
+                      <span className="capitalize">{intent}</span> <br />
                     </p>
                   </Tooltip>
                 </TooltipTrigger>

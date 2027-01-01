@@ -71,7 +71,7 @@ test("allows overriding its styles with `className`, and adds its `intent`", asy
 
   await expect.element(alert).toHaveClass("w-64");
   await expect.element(alert).not.toHaveClass("w-full");
-  await expect.element(alert).toHaveClass("success");
+  await expect.element(alert).toHaveClass("intent-success");
 });
 
 test("gives its ref to its root element", async () => {

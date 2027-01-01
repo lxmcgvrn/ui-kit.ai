@@ -3,9 +3,10 @@ import { Color, Intent } from "../types";
 
 export function genIntentUtils(): string {
   return Object.values(Intent)
+    .filter((intent) => intent !== Intent.DEFAULT)
     .map((intent) => {
       // `:where`, so that an accent background on the same element keeps its own text and tints
-      return `@utility ${intent} {\n\t:where(&) {\n${getStyles(intent)}\n\t}\n}`;
+      return `@utility intent-${intent} {\n\t:where(&) {\n${getStyles(intent)}\n\t}\n}`;
     })
     .join("\n");
 }

@@ -159,7 +159,7 @@ test("allows overriding each part's styles with `className`, and adds its `inten
   await expect.element(list).not.toHaveClass("gap-1.5");
   await expect.element(item).toHaveClass("px-6");
   await expect.element(item).not.toHaveClass("px-3");
-  await expect.element(item).toHaveClass("success");
+  await expect.element(item).toHaveClass("intent-success");
 });
 
 test("gives refs to each of its parts", async () => {

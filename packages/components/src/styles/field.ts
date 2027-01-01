@@ -7,9 +7,9 @@ export const fieldStyles = tv({
     "text-sm text-hi-contrast",
     "focus-ring",
 
-    "group-invalid/field:error",
+    "group-invalid/field:intent-error",
     "placeholder:text-placeholder",
-    "invalid:error",
+    "invalid:intent-error",
     "disabled:cursor-not-allowed disabled:text-placeholder",
     "in-data-field-group:rounded-none",
     "in-data-field-group:border-0",

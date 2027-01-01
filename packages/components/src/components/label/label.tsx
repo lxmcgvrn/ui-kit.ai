@@ -43,7 +43,7 @@ const labelStyles = tv({
     "text-sm font-medium text-lo-contrast",
     "cursor-default",
 
-    "group-invalid/field:error",
+    "group-invalid/field:intent-error",
     "group-disabled/field:cursor-not-allowed",
     "group-disabled/field:opacity-50",
   ],

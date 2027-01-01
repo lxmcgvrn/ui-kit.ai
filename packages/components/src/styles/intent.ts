@@ -8,9 +8,9 @@ import type { Intent } from "../types/intent";
 export const intentStyles = tv({
   variants: {
     intent: {
-      error: "error",
-      success: "success",
-      warning: "warning",
+      error: "intent-error",
+      success: "intent-success",
+      warning: "intent-warning",
     } satisfies Record<Intent, string>,
   },
 });

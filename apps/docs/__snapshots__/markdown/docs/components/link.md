@@ -18,7 +18,7 @@ import { Link } from "@ui-kit.ai/components";
 ```tsx
 import { Link } from "@ui-kit.ai/components";
 
-<Link className="text-lo-contrast underline error" href="#">
+<Link className="text-lo-contrast underline intent-error" href="#">
   Read the docs
 </Link>
 ```

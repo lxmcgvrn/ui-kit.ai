@@ -80,7 +80,7 @@ describe.each([
 
     await expect.element(element).toHaveClass("px-8");
     await expect.element(element).not.toHaveClass("px-4");
-    await expect.element(element).toHaveClass("error");
+    await expect.element(element).toHaveClass("intent-error");
   });
 });
 

@@ -153,5 +153,5 @@ test("allows overriding an option's styles with `className`, and adds its `inten
 
   await expect.element(option).toHaveClass("px-4");
   await expect.element(option).not.toHaveClass("px-2");
-  await expect.element(option).toHaveClass("error");
+  await expect.element(option).toHaveClass("intent-error");
 });

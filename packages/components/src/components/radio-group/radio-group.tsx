@@ -45,7 +45,10 @@ export function RadioGroup(props: RadioGroupProps) {
   return (
     <RACRadioGroup
       {...props}
-      className={mergeClassName("group/field invalid:error", props.className)}
+      className={mergeClassName(
+        "group/field invalid:intent-error",
+        props.className,
+      )}
     />
   );
 }

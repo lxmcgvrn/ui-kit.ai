@@ -44,7 +44,7 @@ import { FieldButton } from "@ui-kit.ai/components";
 import { IconClipboardCopy, IconEye, IconX } from "@tabler/icons-react";
 import { FieldButton } from "@ui-kit.ai/components";
 
-<div className="error">
+<div className="intent-error">
   <div className="flex gap-2">
     <FieldButton aria-label="Clear field">
       <IconX />
