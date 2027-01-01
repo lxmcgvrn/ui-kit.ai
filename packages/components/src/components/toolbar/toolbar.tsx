@@ -33,7 +33,12 @@ export function Toolbar({
     <RACProvider
       values={[
         [RACToggleButtonGroupContext, { orientation }],
-        [RACSeparatorContext, { orientation }],
+        [
+          RACSeparatorContext,
+          {
+            orientation: orientation === "vertical" ? "horizontal" : "vertical",
+          },
+        ],
       ]}
     >
       <RACToolbar

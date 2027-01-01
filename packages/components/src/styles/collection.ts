@@ -5,7 +5,7 @@ import { intentStyles } from "./intent";
 /**
  * A list that the arrow keys move through, such as a `ListBox` or `NavigationTree`.
  */
-export const collectionStyles = tv({
+const collectionStyles = tv({
   base: "group/collection outline-0",
 });
 
@@ -70,7 +70,7 @@ export const collectionHeaderStyles = tv({
 /**
  * A row in a list, as tall as a week in a calendar, so that they line up side by side. Its icons, and anything else without a color of its own, are quieter than its text.
  */
-export const collectionItemStyles = tv({
+const collectionItemStyles = tv({
   base: [
     "svg-lh",
     "items-center",
@@ -116,7 +116,7 @@ export const collectionGridItemStyles = tv({
 /**
  * A row's text, in an element of its own beside any icons.
  */
-export const collectionItemTextStyles = tv({
+const collectionItemTextStyles = tv({
   base: "text-hi-contrast truncate py-1.25",
 });
 
