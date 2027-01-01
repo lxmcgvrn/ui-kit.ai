@@ -209,6 +209,16 @@ const RESTRICTED_CLASSES = [
       "Name the group, as in `group/field` and `group-hover/field:`, so that it answers only to its own.",
     pattern: String.raw`(?:^|:)(?:group|peer)(?:$|-(?:[^:[\]/]|\[[^\]]*\])+:)`,
   },
+  {
+    message:
+      "Set `invalid:intent-error` on the field, which passes its colors down to what's in it.",
+    pattern: "(?:^|:)group-invalid(?:/[^:]+)?:",
+  },
+  {
+    message:
+      "Write each state on its own, such as `hover:` and `disabled:`, as the later one wins.",
+    pattern: String.raw`\[&:not\(`,
+  },
 ];
 
 /** @type {import('eslint').Linter.Config} */

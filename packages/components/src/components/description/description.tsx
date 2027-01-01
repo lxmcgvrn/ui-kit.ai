@@ -46,7 +46,6 @@ const descriptionStyles = tv({
     "text-sm font-normal text-lo-contrast",
     "cursor-default",
 
-    "group-invalid/field:intent-error",
     "group-disabled/field:cursor-not-allowed",
     "group-disabled/field:opacity-50",
   ],

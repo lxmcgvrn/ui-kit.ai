@@ -80,6 +80,8 @@ are its blocks, with a blank line between them:
 - **Use `tv` for anything more**, such as a condition, an `intent` or another
   component's styles, which it takes with `extend`. `twMerge` and `mergeClassName`
   only add a `className` to one string or `tv` call.
+- **Put what every value of a variant shares in `base`**, such as a `border` whose
+  color is all that changes, so that each value holds only what's different.
 - **Use a selector for a state**, such as `pressed:`, and a `tv` variant for what's
   set once, such as an orientation, on the element that React Aria gives it to. A
   `className` can't override a selector, as it's more specific than a plain class.

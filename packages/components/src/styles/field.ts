@@ -3,15 +3,15 @@ import { tv } from "tailwind-variants";
 export const fieldStyles = tv({
   base: [
     "px-3 py-1.25",
-    "rounded-sm",
+    "rounded-sm border",
     "text-sm text-hi-contrast",
     "focus-ring",
+    "transition-colors ease-out",
 
-    "group-invalid/field:intent-error",
     "placeholder:text-placeholder",
     "invalid:intent-error",
     "disabled:cursor-not-allowed disabled:text-placeholder",
-    "in-data-field-group:rounded-none",
+    // The group draws these for the fields in it.
     "in-data-field-group:border-0",
     "in-data-field-group:bg-transparent",
     "in-data-field-group:focus-visible:outline-0",
@@ -22,24 +22,20 @@ export const fieldStyles = tv({
   variants: {
     isBorderless: {
       false: [
-        "border border-md-contrast",
-        "transition-colors",
+        "border-md-contrast",
         "bg-base-raised",
 
         "focus-within:border-hi-contrast",
+        "hover:border-hi-contrast",
         "focus:border-hi-contrast",
         "disabled:border-lo-contrast",
-        "has-aria-expanded:border-hi-contrast",
         // focus is in the popover it opened
-        "aria-expanded:border-hi-contrast",
-        "hover:[&:not([data-disabled])]:border-hi-contrast",
+        "has-aria-expanded:border-hi-contrast",
+        "pressed:border-hi-contrast",
 
-        "forced-colors:border-[Highlight]",
-        "focus-visible:forced-colors:border-[ButtonBorder]",
         "disabled:forced-colors:border-[GrayText]",
       ],
-      // The border keeps its place, so that a field is the same size with or without it.
-      true: ["border border-transparent", "bg-transparent"],
+      true: "border-transparent bg-transparent",
     },
   },
 });

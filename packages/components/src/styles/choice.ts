@@ -11,6 +11,7 @@ export const choiceFieldStyles = tv({
     // The description and error read these, to line up with the label, right below it.
     "[--choice-gap:0px] [--choice-indent:--spacing(7)]",
 
+    "invalid:intent-error",
     "in-[[role=group],[role=radiogroup]]:mb-1",
     "in-[[role=group],[role=radiogroup]]:last-of-type:mb-2",
   ],

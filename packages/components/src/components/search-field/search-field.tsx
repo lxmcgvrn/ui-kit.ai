@@ -35,7 +35,10 @@ export function SearchField({
   return (
     <RACSearchField
       {...props}
-      className={mergeClassName("group/field relative w-full", props.className)}
+      className={mergeClassName(
+        "group/field relative w-full invalid:intent-error",
+        props.className,
+      )}
       ref={ref}
     >
       {children}

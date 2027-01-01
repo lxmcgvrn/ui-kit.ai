@@ -32,12 +32,8 @@ export function FieldGroup({ isBorderless, ref, ...props }: FieldGroupProps) {
   return (
     <RACGroup
       {...props}
-      className={composeRenderProps(props.className, (className, renderProps) =>
-        fieldGroupStyles({
-          ...renderProps,
-          className,
-          isBorderless,
-        }),
+      className={composeRenderProps(props.className, (className) =>
+        fieldGroupStyles({ className, isBorderless }),
       )}
       data-field-group
       ref={ref}
