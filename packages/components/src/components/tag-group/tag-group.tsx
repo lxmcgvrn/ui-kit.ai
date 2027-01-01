@@ -65,7 +65,7 @@ export function TagList<T extends object>(props: TagListProps<T>) {
     <RACTagList
       {...props}
       className={mergeClassName(
-        ["flex flex-wrap gap-1.5", "text-sm"],
+        "flex flex-wrap gap-1.5 text-sm",
         props.className,
       )}
     />
@@ -101,11 +101,11 @@ export function TagListItem({ intent, ...props }: TagListItemProps) {
       className={composeRenderProps(
         props.className,
         (className, { isSelected }) =>
-          twMerge(
-            tagListItemStyles({ variant: isSelected ? "solid" : "default" }),
-            intent,
+          tagListItemStyles({
             className,
-          ),
+            intent,
+            variant: isSelected ? "solid" : "default",
+          }),
       )}
     >
       {composeRenderProps(props.children, (children, { allowsRemoving }) => (

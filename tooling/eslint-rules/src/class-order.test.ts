@@ -165,18 +165,6 @@ tester.run("class-order", classOrder as never, {
       ["hover:flex", "px-2 flex group/row"],
       ["group/row", "", "flex", "px-2", "", "hover:flex"],
     ),
-    {
-      code: 'twMerge("px-2 flex", className)',
-      errors: [{ messageId: "order" }],
-      name: "splits the one string beside a `className`",
-      output: 'twMerge("flex",\n"px-2", className)',
-    },
-    {
-      code: 'mergeClassName("group relative flex", className)',
-      errors: [{ messageId: "order" }],
-      name: "splits the one string that `mergeClassName` takes, in an array",
-      output: 'mergeClassName(["group",\n\n"relative",\n"flex"], className)',
-    },
     invalid(
       "puts what changes with the width below the group it changes",
       [
@@ -237,10 +225,10 @@ tester.run("class-order", classOrder as never, {
       output: 'tv({ base: [// a row\n"flex",\n"px-2",\n] })',
     },
     {
-      code: 'twMerge("px-2", "flex", fn(a /* note */))',
+      code: 'tv({ base: ["px-2", "flex", fn(a /* note */)] })',
       errors: [{ messageId: "order" }],
       name: "sorts a call's strings, and keeps its other arguments",
-      output: 'twMerge("flex",\n"px-2", fn(a /* note */))',
+      output: 'tv({ base: ["flex",\n"px-2", fn(a /* note */)] })',
     },
     {
       code: 'tv({ base: [row(), // shared\n"px-2", "flex", isWide && "w-full"] })',
@@ -332,7 +320,7 @@ tester.run("class-order", classOrder as never, {
       name: "leaves the values that a compound variant is for",
     },
     {
-      code: 'twMerge(["table", "block"].includes(display) && "p-2")',
+      code: 'tv({ base: [["table", "block"].includes(display) && "p-2"] })',
       name: "leaves the values that a condition checks",
     },
     {
@@ -344,8 +332,8 @@ tester.run("class-order", classOrder as never, {
       name: "leaves the order in a single string to Prettier",
     },
     {
-      code: 'mergeClassName("flex gap-2", className)',
-      name: "leaves one string that `mergeClassName` takes for one group",
+      code: 'twMerge("group relative flex", className)',
+      name: "leaves the one string that `twMerge` takes",
     },
     { code: 'const keys = ["px-2", "flex"]', name: "allows any other list" },
   ],

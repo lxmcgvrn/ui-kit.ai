@@ -25,7 +25,7 @@ export function ColorArea(props: ColorAreaProps) {
     <RACColorArea
       {...props}
       className={mergeClassName(
-        ["aspect-square w-full", "rounded-sm", "disabled:opacity-50"],
+        "aspect-square w-full rounded-sm disabled:opacity-50",
         props.className,
       )}
     >

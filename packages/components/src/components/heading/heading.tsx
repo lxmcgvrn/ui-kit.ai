@@ -32,20 +32,15 @@ export function Heading({ level = 3, ...props }: HeadingProps) {
   return (
     <RACHeading
       {...props}
-      className={twMerge(
-        heading({ level }),
-        "mb-4",
-
-        "text-hi-contrast",
-        props.className,
-      )}
+      className={twMerge(headingStyles({ level }), props.className)}
       level={level}
     />
   );
 }
 Heading.displayName = "Heading";
 
-const heading = tv({
+const headingStyles = tv({
+  base: ["mb-4", "text-hi-contrast"],
   variants: {
     level: {
       1: "text-3xl font-bold",

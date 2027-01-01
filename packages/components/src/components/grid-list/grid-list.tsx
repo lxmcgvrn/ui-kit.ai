@@ -21,10 +21,10 @@ import type { ListBox } from "../list-box/list-box";
 import { mergeClassName } from "../../lib/merge-class-name";
 import {
   collectionHeaderStyles,
-  collectionItemStyles,
-  collectionItemTextStyles,
+  collectionListItemStyles,
+  collectionListItemTextStyles,
+  collectionListStyles,
   collectionSectionStyles,
-  collectionStyles,
 } from "../../styles/collection";
 import {
   CheckboxButton,
@@ -51,10 +51,7 @@ export function GridList<T extends object>(props: GridListProps<T>) {
   return (
     <RACGridList
       {...props}
-      className={mergeClassName(
-        [collectionStyles(), "w-full"],
-        props.className,
-      )}
+      className={mergeClassName(collectionListStyles(), props.className)}
     />
   );
 }
@@ -138,10 +135,7 @@ export function GridListItem<T extends object>(props: GridListItemProps<T>) {
   return (
     <RACGridListItem
       {...props}
-      className={mergeClassName(
-        [collectionItemStyles(), "flex gap-2"],
-        props.className,
-      )}
+      className={mergeClassName(collectionListItemStyles(), props.className)}
     >
       {composeRenderProps(
         props.children,
@@ -183,7 +177,7 @@ export function GridListItemText(props: GridListItemTextProps) {
   return (
     <span
       {...props}
-      className={twMerge(collectionItemTextStyles(), "flex-1", props.className)}
+      className={twMerge(collectionListItemTextStyles(), props.className)}
     />
   );
 }

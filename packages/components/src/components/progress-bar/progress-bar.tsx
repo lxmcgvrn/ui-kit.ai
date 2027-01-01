@@ -13,6 +13,7 @@ import type { Intent } from "../../types/intent";
 
 import { mergeClassName } from "../../lib/merge-class-name";
 import { ValueTrack } from "../../lib/value-track";
+import { intentStyles } from "../../styles/intent";
 import { trackLayoutStyles } from "../../styles/track";
 
 /* -----------------------------------------------------------------------------
@@ -39,7 +40,7 @@ export function ProgressBar({ intent, ...props }: ProgressBarProps) {
   return (
     <RACProgressBar
       {...props}
-      className={mergeClassName([trackLayoutStyles(), intent], props.className)}
+      className={mergeClassName(trackLayoutStyles({ intent }), props.className)}
     >
       {composeRenderProps(props.children, (children, renderProps) => (
         <ValueTrack {...renderProps}>{children}</ValueTrack>
@@ -65,7 +66,10 @@ export function ProgressCircle({ intent, ...props }: ProgressCircleProps) {
   return (
     <RACProgressBar
       {...props}
-      className={mergeClassName(["size-6", intent], props.className)}
+      className={mergeClassName(
+        progressCircleStyles({ intent }),
+        props.className,
+      )}
     >
       {({ isIndeterminate, percentage = 25 }) => (
         <svg
@@ -93,6 +97,8 @@ export function ProgressCircle({ intent, ...props }: ProgressCircleProps) {
   );
 }
 ProgressCircle.displayName = "ProgressCircle";
+
+const progressCircleStyles = tv({ base: "size-6", extend: intentStyles });
 
 const circleStyles = tv({
   base: "size-full fill-none stroke-3",

@@ -10,7 +10,7 @@ import {
   MenuSection as RACMenuSection,
   Text as RACText,
 } from "react-aria-components";
-import { twMerge } from "tailwind-variants";
+import { tv } from "tailwind-variants";
 
 import type {
   OptionsItemSchema,
@@ -24,8 +24,8 @@ import type { Menu } from "../menu/menu";
 import { mergeClassName } from "../../lib/merge-class-name";
 import {
   collectionGridItemStyles,
+  collectionGridItemTextStyles,
   collectionHeaderStyles,
-  collectionItemTextStyles,
   collectionSubgridStyles,
 } from "../../styles/collection";
 import { AnimatedIcon } from "../animated-icon/animated-icon";
@@ -79,14 +79,14 @@ function OptionsItem<TType extends OptionType>({
       {...props}
       aria-label={props.textValue}
       className={mergeClassName(
-        [collectionGridItemStyles(), intent],
+        collectionGridItemStyles({ intent }),
         className,
       )}
     >
       {({ isSelected, selectionMode }) => (
         <>
           {props.icon}
-          <div className={twMerge(collectionItemTextStyles(), "col-start-2")}>
+          <div className={collectionGridItemTextStyles()}>
             <span className="block truncate">
               {props.children ?? props.textValue}
             </span>
@@ -132,7 +132,7 @@ function OptionsSection<TType extends OptionType>({
   const Component = type === "listbox" ? RACListBoxSection : RACMenuSection;
 
   return (
-    <Component className={twMerge(collectionSubgridStyles(), "not-last:mb-2")}>
+    <Component className={sectionStyles()}>
       {props.textValue != null ? (
         <RACHeader className={collectionHeaderStyles()}>
           {props.textValue}
@@ -152,3 +152,8 @@ function OptionsSection<TType extends OptionType>({
   );
 }
 OptionsSection.displayName = "OptionsSection";
+
+const sectionStyles = tv({
+  base: "not-last:mb-2",
+  extend: collectionSubgridStyles,
+});

@@ -36,7 +36,7 @@ export function ColorSwatchPicker(props: ColorSwatchPickerProps) {
     <RACColorSwatchPicker
       {...props}
       className={mergeClassName(
-        ["w-fit", "flex flex-wrap gap-1", "layout-stack:flex-col"],
+        "layout-stack:flex-col flex w-fit flex-wrap gap-1",
         props.className,
       )}
     />

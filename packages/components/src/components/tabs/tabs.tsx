@@ -40,7 +40,7 @@ export function Tabs(props: TabsProps) {
     <RACTabs
       {...props}
       className={mergeClassName(
-        ["w-full", "flex", "orientation-horizontal:flex-col"],
+        "orientation-horizontal:flex-col flex w-full",
         props.className,
       )}
     />
@@ -176,7 +176,7 @@ export function TabPanel(props: TabPanelProps) {
     <RACTabPanel
       {...props}
       className={mergeClassName(
-        ["flex-1", "rounded-sm", "focus-ring"],
+        "focus-ring flex-1 rounded-sm",
         props.className,
       )}
     />

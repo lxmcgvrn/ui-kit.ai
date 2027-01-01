@@ -1,5 +1,7 @@
 "use client";
 
+import { tv } from "tailwind-variants";
+
 import { mergeClassName } from "../../lib/merge-class-name";
 import { Button, type ButtonProps } from "../button/button";
 
@@ -17,20 +19,21 @@ export function FieldButton({ ...props }: FieldButtonProps) {
       isIcon
       variant="tertiary"
       {...props}
-      className={mergeClassName(
-        [
-          "px-1 py-px",
-
-          "text-placeholder",
-
-          "not-last-of-type:mr-px",
-          "group-invalid:error",
-          "last-of-type:mr-1",
-        ],
-        props.className,
-      )}
+      className={mergeClassName(fieldButtonStyles(), props.className)}
       excludeFromTabOrder
     />
   );
 }
 FieldButton.displayName = "FieldButton";
+
+const fieldButtonStyles = tv({
+  base: [
+    "px-1 py-px",
+
+    "text-placeholder",
+
+    "not-last-of-type:mr-px",
+    "group-invalid:error",
+    "last-of-type:mr-1",
+  ],
+});

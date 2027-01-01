@@ -91,48 +91,12 @@ const COMPONENTS = {
     );
   },
   code: ({ children }) => <CodeInline>{String(children)}</CodeInline>,
-  h1: ({ node: _node, ...props }) => (
-    <Heading
-      {...props}
-      className={twMerge(props.className, "mb-4")}
-      level={1}
-    />
-  ),
-  h2: ({ node: _node, ...props }) => (
-    <Heading
-      {...props}
-      className={twMerge(props.className, "mb-4")}
-      level={2}
-    />
-  ),
-  h3: ({ node: _node, ...props }) => (
-    <Heading
-      {...props}
-      className={twMerge(props.className, "mb-4")}
-      level={3}
-    />
-  ),
-  h4: ({ node: _node, ...props }) => (
-    <Heading
-      {...props}
-      className={twMerge(props.className, "mb-4")}
-      level={4}
-    />
-  ),
-  h5: ({ node: _node, ...props }) => (
-    <Heading
-      {...props}
-      className={twMerge(props.className, "mb-4")}
-      level={5}
-    />
-  ),
-  h6: ({ node: _node, ...props }) => (
-    <Heading
-      {...props}
-      className={twMerge(props.className, "mb-4")}
-      level={6}
-    />
-  ),
+  h1: ({ node: _node, ...props }) => <Heading {...props} level={1} />,
+  h2: ({ node: _node, ...props }) => <Heading {...props} level={2} />,
+  h3: ({ node: _node, ...props }) => <Heading {...props} level={3} />,
+  h4: ({ node: _node, ...props }) => <Heading {...props} level={4} />,
+  h5: ({ node: _node, ...props }) => <Heading {...props} level={5} />,
+  h6: ({ node: _node, ...props }) => <Heading {...props} level={6} />,
   img({ alt, src }) {
     return <img alt={alt} className="h-auto max-w-full" src={src} />;
   },
@@ -143,8 +107,7 @@ const COMPONENTS = {
     <ol
       {...props}
       className={twMerge(
-        "my-4 pl-4",
-        "list-outside list-decimal",
+        "my-4 list-outside list-decimal pl-4",
         props.className,
       )}
     />
@@ -156,22 +119,13 @@ const COMPONENTS = {
   strong: ({ node: _node, ...props }) => (
     <strong
       {...props}
-      className={twMerge(
-        "font-medium",
-
-        "text-hi-contrast",
-        props.className,
-      )}
+      className={twMerge("text-hi-contrast font-medium", props.className)}
     />
   ),
   ul: ({ node: _node, ...props }) => (
     <ul
       {...props}
-      className={twMerge(
-        "my-4 pl-4",
-        "list-outside list-disc",
-        props.className,
-      )}
+      className={twMerge("my-4 list-outside list-disc pl-4", props.className)}
     />
   ),
 } satisfies ReactMarkdownComponents;

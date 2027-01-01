@@ -122,7 +122,7 @@ function ColorTable({ children, colors, label }: ColorTableProps) {
             </Cell>
             {INTENTS.map((intent) => (
               <Cell
-                className={twMerge(intent, "w-15 border-0 py-1 pr-0 pl-2")}
+                className={twMerge("w-15 border-0 py-1 pr-0 pl-2", intent)}
                 data-no-markdown
                 key={intent}
               >

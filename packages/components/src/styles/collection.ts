@@ -1,10 +1,20 @@
 import { tv } from "tailwind-variants";
 
+import { intentStyles } from "./intent";
+
 /**
  * A list that the arrow keys move through, such as a `ListBox` or `NavigationTree`.
  */
 export const collectionStyles = tv({
   base: "group/collection outline-0",
+});
+
+/**
+ * A list whose rows each lay out their own content, such as a `GridList`.
+ */
+export const collectionListStyles = tv({
+  base: "w-full",
+  extend: collectionStyles,
 });
 
 /**
@@ -84,6 +94,15 @@ export const collectionItemStyles = tv({
 
     "forced-color-adjust-none",
   ],
+  extend: intentStyles,
+});
+
+/**
+ * A row in a list whose rows each lay out their own content.
+ */
+export const collectionListItemStyles = tv({
+  base: "flex gap-2",
+  extend: collectionItemStyles,
 });
 
 /**
@@ -99,4 +118,20 @@ export const collectionGridItemStyles = tv({
  */
 export const collectionItemTextStyles = tv({
   base: "text-hi-contrast truncate py-1.25",
+});
+
+/**
+ * The text of a row in a list whose rows share columns, after its icon.
+ */
+export const collectionGridItemTextStyles = tv({
+  base: "col-start-2",
+  extend: collectionItemTextStyles,
+});
+
+/**
+ * The text of a row in a list whose rows each lay out their own content, which fills the space that's left.
+ */
+export const collectionListItemTextStyles = tv({
+  base: "flex-1",
+  extend: collectionItemTextStyles,
 });

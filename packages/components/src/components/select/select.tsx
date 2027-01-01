@@ -15,7 +15,7 @@ import {
   SelectStateContext as RACSelectStateContext,
   SelectValue as RACSelectValue,
 } from "react-aria-components";
-import { tv, twMerge } from "tailwind-variants";
+import { tv } from "tailwind-variants";
 
 import type { OptionsSchema } from "../../types/options";
 
@@ -69,7 +69,7 @@ export function Select<
     <RACSelect
       {...props}
       className={mergeClassName(
-        ["group", "relative", "w-full", "invalid:error"],
+        "group invalid:error relative w-full",
         props.className,
       )}
       ref={ref}
@@ -149,14 +149,7 @@ export function SelectButton({
         className: "text-placeholder svg-lh",
         "data-slot": "slot-left",
       })}
-      <RACSelectValue
-        className={twMerge([
-          "inline-flex flex-1 items-center gap-2",
-          "truncate",
-
-          "placeholder-shown:text-placeholder",
-        ])}
-      >
+      <RACSelectValue className={selectValueStyles()}>
         {({ defaultChildren, isPlaceholder, selectedText }) =>
           isPlaceholder ? defaultChildren : selectedText
         }
@@ -182,4 +175,13 @@ const selectButtonStyles = tv({
     "has-data-[slot=slot-right]:pr-2",
   ],
   extend: fieldVariants,
+});
+
+const selectValueStyles = tv({
+  base: [
+    "inline-flex flex-1 items-center gap-2",
+    "truncate",
+
+    "placeholder-shown:text-placeholder",
+  ],
 });

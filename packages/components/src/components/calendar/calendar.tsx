@@ -126,8 +126,7 @@ export function CalendarHeader(props: CalendarHeaderProps) {
     <header
       {...props}
       className={twMerge(
-        "absolute inset-x-0.5 top-0",
-        "flex justify-between",
+        "absolute inset-x-0.5 top-0 flex justify-between",
         props.className,
       )}
     >
@@ -172,11 +171,7 @@ export function CalendarGrid({
   return (
     <RACCalendarGrid
       {...props}
-      className={twMerge(
-        "size-fit",
-        "border-separate border-spacing-x-0 border-spacing-y-0.5",
-        props.className,
-      )}
+      className={twMerge(calendarGridStyles(), props.className)}
       ref={ref}
     >
       <caption className={isCaptionHidden ? "sr-only" : "pt-1.25 pb-2"}>
@@ -199,6 +194,10 @@ export function CalendarGrid({
   );
 }
 CalendarGrid.displayName = "CalendarGrid";
+
+const calendarGridStyles = tv({
+  base: ["size-fit", "border-separate border-spacing-x-0 border-spacing-y-0.5"],
+});
 
 const headerCellStyles = tv({
   base: [

@@ -76,7 +76,10 @@ are its blocks, with a blank line between them:
   `"md:rounded-lg"` right below `"rounded-none border"`.
 - **Keep a string to 60 characters**, and carry on in another below it.
 - **Use one string for a few classes** in a plain `className` or a `tv` variant,
-  such as `"flex w-full"`. Everywhere else, each group gets a string of its own.
+  such as `"flex w-full"`. In an array, each group gets a string of its own.
+- **Use `tv` for anything more**, such as a condition, an `intent` or another
+  component's styles, which it takes with `extend`. `twMerge` and `mergeClassName`
+  only add a `className` to one string or `tv` call.
 - **Use a selector for a state**, such as `pressed:`, and a `tv` variant for what's
   set once, such as an orientation, on the element that React Aria gives it to. A
   `className` can't override a selector, as it's more specific than a plain class.

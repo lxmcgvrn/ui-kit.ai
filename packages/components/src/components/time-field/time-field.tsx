@@ -33,7 +33,7 @@ export function TimeField<T extends RACTimeValue = RACTimeValue>({
     <RACTimeField
       {...props}
       className={mergeClassName(
-        ["group", "relative", "w-full", "invalid:error"],
+        "group invalid:error relative w-full",
         props.className,
       )}
     >

@@ -7,8 +7,8 @@ import { tv, twMerge } from "tailwind-variants";
  */
 export type ActionNodes = [ReactNode, ReactNode?];
 
-const actionsStyle = tv({
-  base: "",
+const actionsStyles = tv({
+  base: "shrink-0",
   variants: {
     actions: {
       1: "",
@@ -33,13 +33,7 @@ export function renderActionNodes({
 
   return (
     <div
-      className={twMerge(
-        actionsStyle({
-          actions: actions.length,
-        }),
-        "shrink-0",
-        className,
-      )}
+      className={twMerge(actionsStyles({ actions: actions.length }), className)}
     >
       {actions[0]}
       {actions[1]}

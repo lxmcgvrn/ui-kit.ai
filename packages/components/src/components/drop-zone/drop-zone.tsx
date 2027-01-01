@@ -81,10 +81,7 @@ export function DropZoneLabel(props: DropZoneLabelProps) {
     <RACText
       {...props}
       className={twMerge(
-        "wrap-anywhere",
-        "font-medium",
-
-        "text-hi-contrast",
+        "text-hi-contrast font-medium wrap-anywhere",
         props.className,
       )}
     />

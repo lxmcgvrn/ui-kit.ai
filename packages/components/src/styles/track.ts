@@ -1,5 +1,7 @@
 import { tv } from "tailwind-variants";
 
+import { intentStyles } from "./intent";
+
 /**
  * A value on a scale, such as a `Meter`: its label and its text share a line, above a track.
  */
@@ -13,6 +15,7 @@ export const trackLayoutStyles = tv({
 
     "text-lo-contrast",
   ],
+  extend: intentStyles,
 });
 
 /**

@@ -36,13 +36,7 @@ export const TagLink = ({
     <RACLink
       {...props}
       className={mergeClassName(
-        [
-          pressableTagVariants({
-            isDashed,
-            variant,
-          }),
-          intent,
-        ],
+        pressableTagVariants({ intent, isDashed, variant }),
         className,
       )}
       ref={ref}

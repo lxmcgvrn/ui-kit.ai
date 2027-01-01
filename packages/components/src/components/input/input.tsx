@@ -4,7 +4,7 @@ import type { ForwardedRef, ReactNode } from "react";
 import type { InputProps as RACInputProps } from "react-aria-components";
 
 import { Input as RACInput } from "react-aria-components";
-import { tv, twMerge } from "tailwind-variants";
+import { tv } from "tailwind-variants";
 
 import type { TextField } from "../text-field/text-field";
 
@@ -33,23 +33,7 @@ export interface InputProps extends RACInputProps {
 export const Input = ({ icon, isBorderless, ref, ...props }: InputProps) => {
   return (
     <div className="relative inline-flex w-full items-center">
-      {icon != null ? (
-        <div
-          className={twMerge(
-            "svg-lh",
-            "absolute inset-y-0 left-0",
-            // as wide as the field is tall, so that any icon is as far from the start as from the top
-            "w-8 in-data-field-group:w-7.5",
-            "flex items-center justify-center",
-            "text-sm",
-            "pointer-events-none",
-
-            "text-placeholder",
-          )}
-        >
-          {icon}
-        </div>
-      ) : null}
+      {icon != null ? <div className={iconStyles()}>{icon}</div> : null}
       <RACInput
         {...props}
         className={mergeClassName(
@@ -65,6 +49,20 @@ export const Input = ({ icon, isBorderless, ref, ...props }: InputProps) => {
   );
 };
 Input.displayName = "Input";
+
+const iconStyles = tv({
+  base: [
+    "svg-lh",
+    "absolute inset-y-0 left-0",
+    // as wide as the field is tall, so that any icon is as far from the start as from the top
+    "w-8 in-data-field-group:w-7.5",
+    "flex items-center justify-center",
+    "text-sm",
+    "pointer-events-none",
+
+    "text-placeholder",
+  ],
+});
 
 const inputStyles = tv({
   base: [

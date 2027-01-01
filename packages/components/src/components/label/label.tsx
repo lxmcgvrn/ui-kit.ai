@@ -4,7 +4,7 @@ import type { ForwardedRef, ReactNode } from "react";
 import type { LabelProps as RACLabelProps } from "react-aria-components";
 
 import { Label as RACLabel } from "react-aria-components";
-import { twMerge } from "tailwind-variants";
+import { tv, twMerge } from "tailwind-variants";
 
 export interface LabelProps extends RACLabelProps {
   /**
@@ -30,22 +30,22 @@ export interface LabelProps extends RACLabelProps {
  */
 export function Label(props: LabelProps) {
   return (
-    <RACLabel
-      {...props}
-      className={twMerge(
-        "w-fit",
-        "block",
-        "mb-1",
-        "text-sm font-medium",
-        "cursor-default",
-
-        "text-lo-contrast",
-
-        "group-invalid:error",
-        "group-disabled:cursor-not-allowed group-disabled:opacity-50",
-        props.className,
-      )}
-    />
+    <RACLabel {...props} className={twMerge(labelStyles(), props.className)} />
   );
 }
 Label.displayName = "Label";
+
+const labelStyles = tv({
+  base: [
+    "w-fit",
+    "block",
+    "mb-1",
+    "text-sm font-medium",
+    "cursor-default",
+
+    "text-lo-contrast",
+
+    "group-invalid:error",
+    "group-disabled:cursor-not-allowed group-disabled:opacity-50",
+  ],
+});

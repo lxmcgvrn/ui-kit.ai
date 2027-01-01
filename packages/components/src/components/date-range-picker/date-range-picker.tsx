@@ -40,7 +40,7 @@ export function DateRangePicker<T extends RACDateValue = RACDateValue>({
     <RACDateRangePicker
       {...props}
       className={mergeClassName(
-        ["group", "relative", "w-full", "invalid:error"],
+        "group invalid:error relative w-full",
         props.className,
       )}
       ref={ref}

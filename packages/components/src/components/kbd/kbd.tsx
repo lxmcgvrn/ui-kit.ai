@@ -1,6 +1,6 @@
 import type { HTMLProps, ReactNode } from "react";
 
-import { twMerge } from "tailwind-variants";
+import { tv, twMerge } from "tailwind-variants";
 
 export interface KbdProps extends HTMLProps<HTMLDivElement> {
   /**
@@ -18,21 +18,21 @@ export interface KbdProps extends HTMLProps<HTMLDivElement> {
  */
 export function Kbd(props: KbdProps) {
   return (
-    <div
-      {...props}
-      className={twMerge(
-        "w-min min-w-5",
-        "align-text-bottom",
-        "px-1",
-        "rounded-sm border border-b-2",
-        "text-center text-xs font-medium whitespace-nowrap",
-
-        "border-lo-contrast bg-tint-hi-contrast",
-        props.className,
-      )}
-    >
+    <div {...props} className={twMerge(kbdStyles(), props.className)}>
       <span className="block">{props.children}</span>
     </div>
   );
 }
 Kbd.displayName = "Kbd";
+
+const kbdStyles = tv({
+  base: [
+    "w-min min-w-5",
+    "align-text-bottom",
+    "px-1",
+    "rounded-sm border border-b-2",
+    "text-center text-xs font-medium whitespace-nowrap",
+
+    "border-lo-contrast bg-tint-hi-contrast",
+  ],
+});

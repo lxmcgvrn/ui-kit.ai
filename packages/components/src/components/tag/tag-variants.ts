@@ -1,5 +1,7 @@
 import { tv } from "tailwind-variants";
 
+import { intentStyles } from "../../styles/intent";
+
 export const tagVariants = tv({
   base: [
     "svg-lh",
@@ -17,6 +19,7 @@ export const tagVariants = tv({
     isDashed: false,
     variant: "default",
   },
+  extend: intentStyles,
   variants: {
     isDashed: {
       false: "border-solid",

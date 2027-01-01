@@ -48,16 +48,7 @@ export function EmptyState({
   title,
 }: EmptyStateProps) {
   return (
-    <div
-      className={twMerge(
-        "w-full",
-        "flex flex-col items-center justify-center",
-        "p-6",
-        "text-center text-balance",
-        className,
-      )}
-      ref={ref}
-    >
+    <div className={twMerge(emptyStateStyles(), className)} ref={ref}>
       {renderSlot(icon, {
         "aria-hidden": true,
         className: "text-lo-contrast mb-4 block size-8 stroke-[1.5]",
@@ -85,6 +76,15 @@ export function EmptyState({
   );
 }
 EmptyState.displayName = "EmptyState";
+
+const emptyStateStyles = tv({
+  base: [
+    "w-full",
+    "flex flex-col items-center justify-center",
+    "p-6",
+    "text-center text-balance",
+  ],
+});
 
 const actionsStyle = tv({
   base: "mx-auto",

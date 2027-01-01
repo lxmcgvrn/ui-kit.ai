@@ -3,7 +3,7 @@
 import type { ForwardedRef, ReactNode } from "react";
 
 import { Text as RACText } from "react-aria-components";
-import { twMerge } from "tailwind-variants";
+import { tv, twMerge } from "tailwind-variants";
 
 import type { LabelProps } from "../label/label";
 
@@ -29,23 +29,26 @@ export function Description(props: DescriptionProps) {
   return (
     <RACText
       {...props}
-      className={twMerge(
-        "w-fit",
-        "block",
-        // closer to the label of a choice, and lined up with it
-        "ms-(--choice-indent,0) mt-(--choice-gap,--spacing(2))",
-        "mb-1",
-        "text-sm font-normal",
-        "cursor-default",
-
-        "text-lo-contrast",
-
-        "group-invalid:error",
-        "group-disabled:cursor-not-allowed group-disabled:opacity-50",
-        props.className,
-      )}
+      className={twMerge(descriptionStyles(), props.className)}
       slot="description"
     />
   );
 }
 Description.displayName = "Description";
+
+const descriptionStyles = tv({
+  base: [
+    "w-fit",
+    "block",
+    // closer to the label of a choice, and lined up with it
+    "ms-(--choice-indent,0) mt-(--choice-gap,--spacing(2))",
+    "mb-1",
+    "text-sm font-normal",
+    "cursor-default",
+
+    "text-lo-contrast",
+
+    "group-invalid:error",
+    "group-disabled:cursor-not-allowed group-disabled:opacity-50",
+  ],
+});

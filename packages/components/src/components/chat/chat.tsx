@@ -29,7 +29,7 @@ export interface ChatProps {
 export function Chat({ children, className, ref }: ChatProps) {
   return (
     <section
-      className={twMerge("w-full", "flex flex-col gap-4", className)}
+      className={twMerge("flex w-full flex-col gap-4", className)}
       ref={ref}
     >
       {children}

@@ -43,11 +43,8 @@ export async function createClassOrder(stylesheet) {
  */
 const createRule = (tailwind) => ({
   create: ({ report, sourceCode }) => {
-    /**
-     * @param {TSESTree.StringLiteral[]} nodes
-     * @param {boolean} [needsArray] Whether only an array can hold several strings here.
-     */
-    const check = (nodes, needsArray = false) => {
+    /** @param {TSESTree.StringLiteral[]} nodes */
+    const check = (nodes) => {
       const first = nodes[0];
       const last = nodes.at(-1);
       const classes = nodes.map(({ value }) =>
@@ -91,8 +88,7 @@ const createRule = (tailwind) => ({
           .map((line) => print(isOneLine ? { ...line, hasGap: false } : line))
           .join(),
       );
-      // Prettier sorts a string that stays on its own.
-      if (before === after || (needsArray && sorted.length === 1)) {
+      if (before === after) {
         return;
       }
 
@@ -103,8 +99,7 @@ const createRule = (tailwind) => ({
       const hasComma = next?.value === "," && next.range[1] <= end;
       const text = sorted.map(print).join(",\n") + (hasComma ? "," : "");
       report({
-        fix: (fixer) =>
-          fixer.replaceTextRange([start, end], needsArray ? `[${text}]` : text),
+        fix: (fixer) => fixer.replaceTextRange([start, end], text),
         loc: { end: last.loc.end, start: first.loc.start },
         messageId: "order",
       });
@@ -121,19 +116,6 @@ const createRule = (tailwind) => ({
             });
           }
         },
-      "CallExpression[callee.name='mergeClassName'] > Literal.arguments:first-child":
-        (/** @type {TSESTree.Literal} */ node) => {
-          if (isString(node)) {
-            check([node], true);
-          }
-        },
-      "CallExpression[callee.name='twMerge']": (
-        /** @type {TSESTree.CallExpression} */ node,
-      ) => {
-        for (const run of readRuns(node.arguments)) {
-          check(run);
-        }
-      },
       [CLASS_ARRAY]: (/** @type {TSESTree.ArrayExpression} */ node) => {
         for (const run of readRuns(node.elements)) {
           check(run);
@@ -335,15 +317,9 @@ function print({ classes, comments, hasGap }) {
 /** Short enough to read at a glance, and to fit Prettier's 80 when indented. */
 const MAX_LENGTH = 60;
 
-/**
- * @param {TSESTree.Node | null} node
- * @returns {node is TSESTree.StringLiteral}
- */
-function isString(node) {
-  return (
-    node !== null && node.type === "Literal" && typeof node.value === "string"
-  );
-}
+/** An array of classes, rather than of the values that a compound variant is for, or that a condition checks. */
+const CLASS_ARRAY =
+  "CallExpression[callee.name='tv'] ArrayExpression:not(MemberExpression > *, Property[key.name=/^compound/] Property:not([key.name=/^class/]) > *)";
 
 /**
  * The strings next to each other in a list, such as those after a call.
@@ -362,9 +338,15 @@ function readRuns(nodes) {
   return runs;
 }
 
-/** An array of classes, rather than of the values that a compound variant is for, or that a condition checks. */
-const CLASS_ARRAY =
-  "CallExpression[callee.name=/^(?:mergeClassName|tv|twMerge)$/] ArrayExpression:not(MemberExpression > *, Property[key.name=/^compound/] Property:not([key.name=/^class/]) > *)";
+/**
+ * @param {TSESTree.Node | null} node
+ * @returns {node is TSESTree.StringLiteral}
+ */
+function isString(node) {
+  return (
+    node !== null && node.type === "Literal" && typeof node.value === "string"
+  );
+}
 
 /** A variant for a width of the screen or a container, such as `md` or `@max-lg`. */
 const WIDTH = /^@?((max|min)-.+|\d?xl|lg|md|sm)$/;

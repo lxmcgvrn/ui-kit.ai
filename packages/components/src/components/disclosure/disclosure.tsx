@@ -20,8 +20,8 @@ import { tv } from "tailwind-variants";
 
 import { mergeClassName } from "../../lib/merge-class-name";
 import {
-  collectionItemStyles,
-  collectionStyles,
+  collectionListItemStyles,
+  collectionListStyles,
 } from "../../styles/collection";
 
 /* -----------------------------------------------------------------------------
@@ -44,7 +44,7 @@ export function Disclosure({ children, className, ...props }: DisclosureProps) {
   return (
     <RACDisclosure
       {...props}
-      className={mergeClassName([collectionStyles(), "w-full"], className)}
+      className={mergeClassName(collectionListStyles(), className)}
     >
       {children}
     </RACDisclosure>
@@ -117,10 +117,7 @@ export function DisclosureButton({
   return (
     <RACButton
       {...props}
-      className={mergeClassName(
-        [collectionItemStyles(), "w-full", "flex gap-2", "text-start"],
-        className,
-      )}
+      className={mergeClassName(triggerStyles(), className)}
       slot="trigger"
     >
       {composeRenderProps(children, (children) => (
@@ -136,6 +133,11 @@ export function DisclosureButton({
   );
 }
 DisclosureButton.displayName = "DisclosureButton";
+
+const triggerStyles = tv({
+  base: ["w-full", "text-start"],
+  extend: collectionListItemStyles,
+});
 
 /* -----------------------------------------------------------------------------
  * DisclosureGroup

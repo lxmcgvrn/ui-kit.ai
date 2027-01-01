@@ -6,6 +6,7 @@ import { tv, twMerge } from "tailwind-variants";
 import type { ActionNodes } from "../../types/action-nodes";
 import type { Intent } from "../../types/intent";
 
+import { intentStyles } from "../../styles/intent";
 import { renderActionNodes } from "../../types/action-nodes";
 import { renderSlot } from "../../types/slotted-node";
 
@@ -48,7 +49,7 @@ export function Alert({
   ...props
 }: AlertProps) {
   return (
-    <div {...props} className={twMerge(alertStyles(), className, intent)}>
+    <div {...props} className={twMerge(alertStyles({ intent }), className)}>
       {renderSlot(icon, {
         "aria-hidden": true,
         className: "svg-lh",
@@ -84,6 +85,7 @@ const alertStyles = tv({
 
     "border-lo-contrast bg-tint-hi-contrast text-lo-contrast",
   ],
+  extend: intentStyles,
 });
 
 const titleStyles = tv({

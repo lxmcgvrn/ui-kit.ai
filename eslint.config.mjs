@@ -140,6 +140,20 @@ const RESTRICTED_SYNTAX = [
     selector:
       "JSXAttribute[name.name=/[cC]lassName$/] :matches(Literal[value=/^(?=\\S+\\s)[^]{61,}$/], TemplateElement[value.raw=/^(?=\\S+\\s)[^]{61,}$/])",
   },
+  {
+    message:
+      "Give this a string or one `tv` call, then the `className`. Put anything more in the `tv` call, such as a condition or another component's styles.",
+    selector: [
+      ":not([arguments.length=2])",
+      " > :matches(ArrayExpression, ConditionalExpression, LogicalExpression, TemplateLiteral)",
+      " > Literal.arguments:nth-child(2)",
+    ]
+      .map(
+        (rest) =>
+          `CallExpression[callee.name=/^(mergeClassName|twMerge)$/]${rest}`,
+      )
+      .join(),
+  },
 ];
 
 /** @type {import('eslint').Linter.Config} */

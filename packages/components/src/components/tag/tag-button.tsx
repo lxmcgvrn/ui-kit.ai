@@ -36,13 +36,7 @@ export function TagButton({
     <RACButton
       {...props}
       className={mergeClassName(
-        [
-          pressableTagVariants({
-            isDashed,
-            variant,
-          }),
-          intent,
-        ],
+        pressableTagVariants({ intent, isDashed, variant }),
         className,
       )}
       ref={ref}

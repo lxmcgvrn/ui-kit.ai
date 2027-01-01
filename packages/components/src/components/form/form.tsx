@@ -23,8 +23,7 @@ export function Form(props: FormProps) {
     <RACForm
       {...props}
       className={twMerge(
-        "w-full",
-        "flex flex-col items-start gap-4",
+        "flex w-full flex-col items-start gap-4",
         props.className,
       )}
     />

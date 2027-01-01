@@ -1,5 +1,7 @@
 import { tv } from "tailwind-variants";
 
+import { intentStyles } from "./intent";
+
 export const buttonStyles = tv({
   base: [
     "svg-lh",
@@ -19,6 +21,7 @@ export const buttonStyles = tv({
   defaultVariants: {
     variant: "primary",
   },
+  extend: intentStyles,
   variants: {
     isIcon: {
       false: "in-data-field-group-segment:px-3",

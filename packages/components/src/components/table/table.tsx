@@ -65,22 +65,23 @@ export function Table({ className, isCompact, ...props }: TableProps) {
   return (
     <RACTable
       {...props}
-      className={mergeClassName(
-        [
-          "group/table",
-
-          "w-full",
-          "border-separate border-spacing-0",
-
-          "focus:outline-0",
-        ],
-        className,
-      )}
+      className={mergeClassName(tableStyles(), className)}
       data-compact={isCompact === true || undefined}
     />
   );
 }
 Table.displayName = "Table";
+
+const tableStyles = tv({
+  base: [
+    "group/table",
+
+    "w-full",
+    "border-separate border-spacing-0",
+
+    "focus:outline-0",
+  ],
+});
 
 /* -----------------------------------------------------------------------------
  * Cell
@@ -211,14 +212,10 @@ export function Column({
       {(renderProps) => (
         <div className="flex items-center">
           <RACGroup
-            className={() =>
-              twMerge(
-                columnStyles({ alignment }),
-                typeof className === "function"
-                  ? className({ ...renderProps, defaultClassName: "" })
-                  : className,
-              )
-            }
+            className={mergeClassName(
+              columnStyles({ alignment }),
+              className,
+            )({ ...renderProps, defaultClassName: undefined })}
             role="presentation"
             tabIndex={-1}
           >
@@ -282,16 +279,7 @@ function ColumnSortControl({
   sortDirection: RACSortDirection | undefined;
 }) {
   return (
-    <span
-      className={twMerge(
-        "svg-lh",
-        "flex",
-        "transition-opacity",
-
-        "forced-colors:text-[ButtonText]",
-        !sortDirection ? "opacity-50" : null,
-      )}
-    >
+    <span className={sortControlStyles({ isSorted: Boolean(sortDirection) })}>
       <AnimatedIcon>
         {sortDirection ? (
           SORT_ICONS[sortDirection]
@@ -303,6 +291,21 @@ function ColumnSortControl({
   );
 }
 ColumnSortControl.displayName = "ColumnSortControl";
+
+const sortControlStyles = tv({
+  base: [
+    "svg-lh",
+    "flex",
+    "transition-opacity",
+
+    "forced-colors:text-[ButtonText]",
+  ],
+  variants: {
+    isSorted: {
+      false: "opacity-50",
+    },
+  },
+});
 
 const SORT_ICONS = {
   ascending: <IconArrowUp aria-hidden />,
@@ -328,9 +331,7 @@ export function ResizableTableContainer(props: ResizableTableContainerProps) {
     <RACResizableTableContainer
       {...props}
       className={twMerge(
-        "relative",
-        "w-full",
-        "scrollbar-thin overflow-auto",
+        "relative w-full scrollbar-thin overflow-auto",
         props.className,
       )}
     />

@@ -134,21 +134,24 @@ export function DialogContent({ ref, ...props }: DialogContentProps) {
   return (
     <div
       {...props}
-      className={twMerge(
-        "shrink grow scrollbar-thin overflow-y-auto",
-        "p-4",
-        "text-sm",
-
-        "group-has-data-dialog-footer/dialog:pb-2",
-        "group-has-data-dialog-header/dialog:pt-2",
-        props.className,
-      )}
+      className={twMerge(dialogContentStyles(), props.className)}
       data-dialog-content
       ref={ref}
     />
   );
 }
 DialogContent.displayName = "DialogContent";
+
+const dialogContentStyles = tv({
+  base: [
+    "shrink grow scrollbar-thin overflow-y-auto",
+    "p-4",
+    "text-sm",
+
+    "group-has-data-dialog-footer/dialog:pb-2",
+    "group-has-data-dialog-header/dialog:pt-2",
+  ],
+});
 
 /* -----------------------------------------------------------------------------
  * DialogFooter
@@ -172,14 +175,7 @@ export function DialogFooter({ children, ...props }: DialogFooterProps) {
   return (
     <footer
       {...props}
-      className={twMerge(
-        "min-h-10",
-        "flex shrink-0 items-center justify-between gap-2",
-        "p-4",
-
-        "group-has-data-dialog-content/dialog:pt-2",
-        props.className,
-      )}
+      className={twMerge(dialogFooterStyles(), props.className)}
       data-dialog-footer
     >
       {children}
@@ -187,6 +183,16 @@ export function DialogFooter({ children, ...props }: DialogFooterProps) {
   );
 }
 DialogFooter.displayName = "DialogFooter";
+
+const dialogFooterStyles = tv({
+  base: [
+    "min-h-10",
+    "flex shrink-0 items-center justify-between gap-2",
+    "p-4",
+
+    "group-has-data-dialog-content/dialog:pt-2",
+  ],
+});
 
 /* -----------------------------------------------------------------------------
  * DialogHeader
@@ -210,18 +216,21 @@ export function DialogHeader(props: DialogHeaderProps) {
   return (
     <header
       {...props}
-      className={twMerge(
-        "flex shrink-0 items-center justify-between gap-4",
-        "p-4",
-
-        "group-has-data-dialog-content/dialog:pb-2",
-        props.className,
-      )}
+      className={twMerge(dialogHeaderStyles(), props.className)}
       data-dialog-header
     />
   );
 }
 DialogHeader.displayName = "DialogHeader";
+
+const dialogHeaderStyles = tv({
+  base: [
+    "flex shrink-0 items-center justify-between gap-4",
+    "p-4",
+
+    "group-has-data-dialog-content/dialog:pb-2",
+  ],
+});
 
 /* -----------------------------------------------------------------------------
  * DialogTitle
@@ -240,7 +249,7 @@ export function DialogTitle({ children, ...props }: DialogTitleProps) {
   return (
     <Heading
       {...props}
-      className={twMerge("mb-0", "text-base", props.className)}
+      className={twMerge("mb-0 text-base", props.className)}
       level={3}
       slot="title"
     >

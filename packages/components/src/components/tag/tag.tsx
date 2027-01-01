@@ -39,14 +39,7 @@ export function Tag({
   return (
     <div
       {...props}
-      className={twMerge(
-        tagVariants({
-          isDashed,
-          variant,
-        }),
-        className,
-        intent,
-      )}
+      className={twMerge(tagVariants({ intent, isDashed, variant }), className)}
       ref={ref}
     >
       {renderSlot(slotLeft, {

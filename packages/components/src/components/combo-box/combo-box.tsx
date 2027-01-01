@@ -12,6 +12,7 @@ import {
   ListBox as RACListBox,
   useSlottedContext,
 } from "react-aria-components";
+import { tv } from "tailwind-variants";
 
 import type { OptionsSchema } from "../../types/options";
 
@@ -64,10 +65,7 @@ export function ComboBox<
   return (
     <RACComboBox<T>
       {...props}
-      className={mergeClassName(
-        ["group", "relative", "w-full", "grow"],
-        props.className,
-      )}
+      className={mergeClassName("group relative w-full grow", props.className)}
       ref={ref}
     >
       {(renderProps) => (
@@ -145,10 +143,7 @@ export function ComboBoxClearButton(props: ComboBoxClearButtonProps) {
       {...props}
       aria-label="Clear"
       className={mergeClassName(
-        [
-          "transition-opacity",
-          isEmpty ? "invisible hidden opacity-0" : "opacity-100",
-        ],
+        clearButtonStyles({ isEmpty }),
         props.className,
       )}
       isDisabled={isEmpty || openButton?.isDisabled}
@@ -163,6 +158,16 @@ export function ComboBoxClearButton(props: ComboBoxClearButtonProps) {
   );
 }
 ComboBoxClearButton.displayName = "ComboBoxClearButton";
+
+const clearButtonStyles = tv({
+  base: "transition-opacity",
+  variants: {
+    isEmpty: {
+      false: "opacity-100",
+      true: "invisible hidden opacity-0",
+    },
+  },
+});
 
 /* -----------------------------------------------------------------------------
  * ComboBoxFieldGroup

@@ -28,10 +28,7 @@ export function ColorField({
   return (
     <RACColorField
       {...props}
-      className={mergeClassName(
-        ["group", "relative", "w-full", "grow"],
-        props.className,
-      )}
+      className={mergeClassName("group relative w-full grow", props.className)}
       ref={ref}
     >
       {(renderProps) =>
