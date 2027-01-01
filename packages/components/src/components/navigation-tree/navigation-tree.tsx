@@ -147,10 +147,10 @@ export function NavigationTreeItem<T extends object>(
       className={mergeClassName(
         [
           collectionItemStyles(),
-          "group/navigation-tree-item",
-          "flex gap-2",
+          "group/navigation-tree-item flex gap-2",
           // indents each level by an icon and its gap
           "pl-[calc((var(--tree-item-level)-1)*(--spacing(5.5))+(--spacing(2)))]",
+
           // the link, rather than the row, is what's pressed
           "has-pressed:bg-tint-md-contrast!",
           // the folded item that hides the current page
@@ -202,9 +202,8 @@ NavigationTreeItemContent.displayName = "NavigationTreeItemContent";
 
 const chevronStyles = tv({
   base: [
-    // motion
     "transition-transform ease-out",
-    // expanded
+
     "group-expanded/navigation-tree-item:rotate-90",
   ],
 });
@@ -225,7 +224,7 @@ export function NavigationTreeItemLink(props: NavigationTreeItemLinkProps) {
     <RACLink
       {...props}
       className={mergeClassName(
-        [collectionItemTextStyles(), "flex-1 cursor-default outline-0"],
+        [collectionItemTextStyles(), "flex-1", "cursor-default outline-0"],
         props.className,
       )}
     />

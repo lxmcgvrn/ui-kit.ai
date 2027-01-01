@@ -7,23 +7,24 @@ import path from "node:path";
 /** @typedef {Awaited<ReturnType<typeof __unstable__loadDesignSystem>>} Tailwind */
 
 /**
- * Classes that share a line, with the comments above it.
+ * Classes that share a string, with the comments above it.
  * @typedef {object} Line
  * @property {string[]} classes
  * @property {string[]} comments
- * @property {number[]} rank Where it goes: its headings, from the last, then whether it has a variant.
+ * @property {[block: number, place: number]} rank Where it goes: its block, then its place in it.
  */
 
 /**
  * Sorts a list of class strings, so that every component's styles read the same
- * way: how it looks at rest, one group to a line, then what each variant
- * changes, one variant to a line, with states such as `hover:` last. If the
- * list needs several headings, such as `// hover`, each goes above its lines. A
- * string below any other comment keeps its classes, as the comment is about them.
+ * way, in blocks with a blank line between them: its structure, one group to a
+ * string, then its colors, then each variant, such as `hover:`, and last, what
+ * changes in forced colors.
  *
- * Tailwind says what each class is for, from the CSS it makes for it.
+ * Tailwind says which CSS each class sets, which puts it in a group, and the
+ * order of the variants, in which a later one wins. A string below a comment
+ * keeps its classes, as the comment is about them.
  * @param {string} stylesheet The path of the one that sets Tailwind up.
- * @returns {Promise<TSESLint.RuleModule<'order'>>}
+ * @returns {Promise<TSESLint.RuleModule<'group' | 'order'>>}
  */
 export async function createClassOrder(stylesheet) {
   const tailwind = await __unstable__loadDesignSystem(
@@ -35,34 +36,53 @@ export async function createClassOrder(stylesheet) {
 
 /**
  * @param {Tailwind} tailwind
- * @returns {TSESLint.RuleModule<'order'>}
+ * @returns {TSESLint.RuleModule<'group' | 'order'>}
  */
 const createRule = (tailwind) => ({
   create: ({ report, sourceCode }) => {
-    /** @param {(TSESTree.Node | null)[]} nodes */
+    /** @param {TSESTree.StringLiteral[]} nodes */
     const check = (nodes) => {
       const first = nodes[0];
       const last = nodes.at(-1);
-      if (!first || !last || !nodes.every(isString)) {
+      const classes = nodes.map(({ value }) =>
+        value.split(/\s+/).filter(Boolean),
+      );
+      if (!first || !last || !classes.flat().every(isKnown)) {
         return;
       }
 
-      const texts = nodes.map(({ value }) =>
-        value.split(/\s+/).filter(Boolean),
-      );
-      if (!texts.flat().every(isKnown)) {
+      const stray = classes
+        .flat()
+        .find((name) => !hasVariant(name) && readGroup(name) === -1);
+      if (stray !== undefined) {
+        report({ data: { name: stray }, messageId: "group", node: first });
         return;
       }
 
       const comments = readComments(sourceCode, nodes);
-      const lines = nodes.map((node, index) => ({
-        classes: texts[index] ?? [],
-        comments: comments
-          .filter((comment) => comment.node === node)
-          .map(({ text }) => text),
+      const lines = nodes.map((node, index) => {
+        const own = comments.filter((comment) => comment.node === node);
+        const start = Math.min(
+          ...[node, ...own].map(({ loc }) => loc.start.line),
+        );
+        return {
+          classes: classes[index] ?? [],
+          comments: own.map(({ text }) => text),
+          hasGap: index > 0 && sourceCode.lines[start - 2]?.trim() === "",
+        };
+      });
+      const sorted = sortLines(lines).map((line, index, all) => ({
+        ...line,
+        hasGap: index > 0 && line.rank[0] !== all[index - 1]?.rank[0],
       }));
-      const sorted = sortLines(lines);
-      if (sorted.map(print).join() === lines.map(print).join()) {
+      // Prettier removes a blank line from a list that fits on one.
+      const isOneLine = first.loc.start.line === last.loc.end.line;
+      const [before, after] = [lines, sorted].map((all) =>
+        all
+          .map((line) => print(isOneLine ? { ...line, hasGap: false } : line))
+          .join(),
+      );
+      if (before === after) {
         return;
       }
 
@@ -86,15 +106,13 @@ const createRule = (tailwind) => ({
       "CallExpression[callee.name='twMerge']": (
         /** @type {TSESTree.CallExpression} */ node,
       ) => {
-        const end = node.arguments.findIndex((argument) => !isString(argument));
-        const strings =
-          end === -1 ? node.arguments : node.arguments.slice(0, end);
-        if (strings.length > 1) {
-          check(strings);
-        }
+        // A string on its own is short enough to read as it is.
+        readRuns(node.arguments)
+          .filter((run) => run.length > 1)
+          .forEach(check);
       },
       [CLASS_ARRAY]: (/** @type {TSESTree.ArrayExpression} */ node) => {
-        check(node.elements);
+        readRuns(node.elements).forEach(check);
       },
     };
 
@@ -106,89 +124,169 @@ const createRule = (tailwind) => ({
       return MARKER.test(name) || compile(name).length > 0;
     }
 
-    /**
-     * @param {Omit<Line, 'rank'>[]} lines
-     * @returns {Omit<Line, 'rank'>[]}
-     */
-    function sortLines(lines) {
-      /** @type {Map<string, Line>} */
-      const sorted = new Map();
-      for (const [index, { classes, comments }] of lines.entries()) {
-        const kept = comments.filter((comment) => !isHeading(comment));
-        for (const name of classes) {
-          const variants = readVariants(name);
-          const rank = readRank(name, variants);
-          const key =
-            kept.length > 0
-              ? `${index}`
-              : variants.join(":") || `at rest ${rank}`;
-          const line = sorted.get(key) ?? { classes: [], comments: kept, rank };
-          line.classes.push(name);
-          // Prettier may sort another class first.
-          line.rank = compare(rank, line.rank) < 0 ? rank : line.rank;
-          sorted.set(key, line);
-        }
-      }
-
-      const result = [...sorted.values()].sort((a, b) =>
-        compare(a.rank, b.rank),
-      );
-      const headings = result.map(({ rank }) => HEADINGS[rank[0] ?? 0]?.name);
-      const hasHeadings = new Set(headings).size > 1;
-      return result.map(({ classes, comments }, index) => ({
-        classes,
-        comments:
-          hasHeadings && headings[index] !== headings[index - 1]
-            ? [`// ${headings[index]}`, ...comments]
-            : comments,
-      }));
-    }
-
     /** @param {string} name */
     function compile(name) {
       return tailwind.candidatesToAst([name])[0] ?? [];
     }
 
     /** @param {string} name */
+    function hasVariant(name) {
+      return readVariants(name) !== "";
+    }
+
+    /** @param {string} name */
     function readVariants(name) {
-      const variants = tailwind.parseCandidate(name)[0]?.variants ?? [];
-      return variants
+      return (tailwind.parseCandidate(name)[0]?.variants ?? [])
         .map((variant) => tailwind.printVariant(variant))
-        .reverse();
+        .join();
+    }
+
+    /**
+     * The group that most of a class's properties are in, or -1.
+     * @param {string} name
+     */
+    function readGroup(name) {
+      if (MARKER.test(name)) {
+        return 0;
+      }
+      const properties = readProperties(compile(name));
+      const counts = GROUPS.map((group) => countIn(group, properties));
+      const most = Math.max(...counts);
+      return most === 0 ? -1 : counts.indexOf(most);
     }
 
     /**
      * @param {string} name
-     * @param {string[]} variants
+     * @param {number} order Its place in Tailwind's CSS.
+     * @returns {Line['rank']}
      */
-    function readRank(name, variants) {
-      if (variants.length > 0) {
-        const headings = variants.map(readVariantHeading);
-        const states = headings.filter((heading) => heading > CONTEXT);
-        return [
-          ...(states.length > 0
-            ? states.sort((a, b) => b - a)
-            : [Math.max(...headings)]),
-          1,
-        ];
-      }
-      const properties = readProperties(compile(name));
-      const heading = HEADINGS.findIndex(({ property }) =>
-        properties.some((name) => property?.test(name) === true),
+    function readRank(name, order) {
+      const isForced = readProperties(compile(name)).includes(
+        "forced-color-adjust",
       );
-      return [Math.max(heading, 0), 0];
+      if (isForced || readVariants(name).includes("forced-colors")) {
+        return [3, order];
+      }
+      if (hasVariant(name)) {
+        return [2, order];
+      }
+      const group = readGroup(name);
+      return group === COLOR ? [1, 0] : [0, group];
+    }
+
+    /**
+     * @param {Omit<Line, 'rank'>[]} lines
+     * @returns {Line[]}
+     */
+    function sortLines(lines) {
+      // Each place is among the classes given, so give them all at once.
+      const order = new Map(
+        tailwind.getClassOrder(lines.flatMap(({ classes }) => classes)),
+      );
+      /** @type {Map<string, Line>} */
+      const sorted = new Map();
+      for (const [index, { classes, comments }] of lines.entries()) {
+        for (const name of classes) {
+          const variants = readVariants(name);
+          const rank = readRank(name, Number(order.get(name)));
+          const key =
+            comments.length > 0 ? `${index}` : variants || rank.join();
+          const line = sorted.get(key) ?? { classes: [], comments, rank };
+          line.classes.push(name);
+          // Prettier may sort another class first.
+          line.rank = compare(rank, line.rank) < 0 ? rank : line.rank;
+          sorted.set(key, line);
+        }
+      }
+      return [...sorted.values()].sort((a, b) => compare(a.rank, b.rank));
     }
   },
   meta: {
     docs: { description: "Lists of classes read in the same order." },
     fixable: "code",
     messages: {
-      order: `Sort these classes, or run \`eslint --fix\`. Give each of these a string, in this order, and a heading if there are several: ${HEADINGS.map(({ name }) => name).join(", ")}.`,
+      group:
+        "`{{name}}` sets CSS that isn't in a group. Add it to one in `class-order.mjs`.",
+      order:
+        "Sort these classes, or run `eslint --fix`. Give each of these a string, in this order: layout, box, text, interaction, motion. Leave a blank line, then give these a string each: colors, a blank line, each variant in Tailwind's order, a blank line, and each variant for forced colors.",
     },
     schema: [],
     type: "layout",
   },
 });
+
+/**
+ * The comments among some strings, each with the one it's about: the string it
+ * follows on a line, or else the next.
+ * @param {Readonly<TSESLint.SourceCode>} sourceCode
+ * @param {TSESTree.StringLiteral[]} nodes
+ */
+function readComments(sourceCode, nodes) {
+  return nodes
+    .flatMap((node, index) => {
+      const next = sourceCode.getTokenAfter(node);
+      return [
+        ...(index === 0 ? readCommentsAbove(sourceCode, node) : []),
+        ...sourceCode.getCommentsAfter(node),
+        ...(next?.value === "," ? sourceCode.getCommentsAfter(next) : []),
+      ];
+    })
+    .map((comment) => {
+      const node =
+        nodes.findLast(
+          ({ loc, range }) =>
+            loc.end.line === comment.loc.start.line &&
+            range[1] <= comment.range[0],
+        ) ?? nodes.find(({ range }) => comment.range[1] <= range[0]);
+      return {
+        loc: comment.loc,
+        node,
+        range: comment.range,
+        text: sourceCode.getText(comment),
+      };
+    })
+    .filter(({ node }) => node);
+}
+
+/**
+ * Leaves out a comment at the end of the line before, which is about what's on it.
+ * @param {Readonly<TSESLint.SourceCode>} sourceCode
+ * @param {TSESTree.StringLiteral} node
+ */
+function readCommentsAbove(sourceCode, node) {
+  const previous = sourceCode.getTokenBefore(node);
+  return sourceCode
+    .getCommentsBefore(node)
+    .filter(
+      ({ loc }) =>
+        previous?.value !== "," || previous.loc.end.line < loc.start.line,
+    );
+}
+
+/** @param {Omit<Line, 'rank'> & { hasGap: boolean }} line */
+function print({ classes, comments, hasGap }) {
+  return (
+    (hasGap ? "\n" : "") +
+    [...comments, JSON.stringify(classes.join(" "))].join("\n")
+  );
+}
+
+/**
+ * The strings next to each other in a list, such as those after a call.
+ * @param {(TSESTree.Node | null)[]} nodes
+ */
+function readRuns(nodes) {
+  /** @type {TSESTree.StringLiteral[][]} */
+  const runs = [[]];
+  for (const node of nodes) {
+    if (isString(node)) {
+      runs.at(-1)?.push(node);
+    } else {
+      runs.push([]);
+    }
+  }
+  return runs;
+}
 
 /**
  * @param {TSESTree.Node | null} node
@@ -200,128 +298,12 @@ function isString(node) {
   );
 }
 
-/**
- * The comments among some strings, each with the one it's about: the string it
- * follows on a line, or else the next. A heading with nothing below it goes with
- * the last, to be removed.
- * @param {Readonly<TSESLint.SourceCode>} sourceCode
- * @param {TSESTree.StringLiteral[]} nodes
- */
-function readComments(sourceCode, nodes) {
-  return nodes
-    .flatMap((node, index) => {
-      const next = sourceCode.getTokenAfter(node);
-      return [
-        ...(index === 0 ? sourceCode.getCommentsBefore(node) : []),
-        ...sourceCode.getCommentsAfter(node),
-        ...(next?.value === "," ? sourceCode.getCommentsAfter(next) : []),
-      ];
-    })
-    .map((comment) => {
-      const text = sourceCode.getText(comment);
-      const node =
-        nodes.findLast(
-          ({ loc, range }) =>
-            loc.end.line === comment.loc.start.line &&
-            range[1] <= comment.range[0],
-        ) ??
-        nodes.find(({ range }) => comment.range[1] <= range[0]) ??
-        (isHeading(text) ? nodes.at(-1) : undefined);
-      return { node, range: comment.range, text };
-    })
-    .filter(({ node }) => node);
-}
-
-/** @param {string} comment */
-function isHeading(comment) {
-  return HEADINGS.some(({ name }) => comment === `// ${name}`);
-}
-
-/**
- * The headings, in order, and what goes below each: at rest, the classes that
- * set a CSS property, and otherwise those with a variant of the same name.
- * @type {{ name: string, property?: RegExp, variant?: RegExp }[]}
- */
-const HEADINGS = [
-  { name: "layout" },
-  { name: "spacing", property: /^(margin|padding)/ },
-  { name: "shape", property: /^(border.*-(radius|style|width)|box-shadow)$/ },
-  {
-    name: "color",
-    property:
-      /^(?!outline).*color|^(--theme|--tw-gradient|background|fill|filter|opacity|stroke)/,
-  },
-  {
-    name: "text",
-    property:
-      /^(font|letter|line-height|list|overflow-wrap|text|white-space|word)/,
-  },
-  {
-    name: "behavior",
-    property: /^(appearance|cursor|pointer-events|resize|user-select)/,
-  },
-  { name: "motion", property: /^(animation|transition|will-change)/ },
-  { name: "before" },
-  { name: "after" },
-  { name: "placeholder", variant: /^placeholder-shown$/ },
-  {
-    name: "media",
-    variant: /^(\d?xl|sm|md|lg|dark|forced-colors|motion-\w+|print)$/,
-  },
-  { name: "context" },
-  { name: "expanded", variant: /^open$/ },
-  { name: "hover" },
-  { name: "focus", property: /^outline/, variant: /^focus-(visible|within)$/ },
-  { name: "pressed", variant: /^active$/ },
-  { name: "dragging" },
-  { name: "drop-target" },
-  { name: "invalid" },
-  { name: "disabled" },
-  { name: "selected" },
-  { name: "current" },
-  { name: "entering" },
-  { name: "exiting" },
-];
-
-/** @param {Omit<Line, 'rank'>} line */
-function print({ classes, comments }) {
-  return [...comments, JSON.stringify(classes.join(" "))].join("\n");
-}
-
 /** An array of classes, rather than of the values that a compound variant is for, or that a condition checks. */
 const CLASS_ARRAY =
   "CallExpression[callee.name=/^(?:mergeClassName|tv|twMerge)$/] ArrayExpression:not(MemberExpression > *, Property[key.name=/^compound/] Property:not([key.name=/^class/]) > *)";
 
 /** A class with no styles of its own, which other classes refer to, such as `group/row`. */
 const MARKER = /^(group|peer)(\/|$)/;
-
-/**
- * @param {number[]} a
- * @param {number[]} b
- */
-function compare(a, b) {
-  const index = a.findIndex((value, i) => value !== b[i]);
-  return index === -1
-    ? a.length - b.length
-    : (a[index] ?? -1) - (b[index] ?? -1);
-}
-
-/**
- * The heading for `focus` in `group-focus-visible/row`, or for `hover` in `[&:hover]`.
- * @param {string} variant
- */
-function readVariantHeading(variant) {
-  const state = variant.replace(
-    /^(?:\[&:|(?:aria|group|has|in|max|peer)-)*([\w-]+).*/,
-    "$1",
-  );
-  const heading = HEADINGS.findIndex(
-    ({ name, variant }) => name === state || variant?.test(state) === true,
-  );
-  return heading === -1 ? CONTEXT : heading;
-}
-
-const CONTEXT = HEADINGS.findIndex(({ name }) => name === "context");
 
 /**
  * The CSS properties that a class sets, in any of its rules.
@@ -335,4 +317,50 @@ function readProperties(nodes) {
     }
     return "nodes" in node ? readProperties(node.nodes) : [];
   });
+}
+
+/** The CSS that each group of classes at rest sets, in order. */
+const GROUPS = [
+  // layout: where it goes, its size, how its content is laid out, and any variables
+  [
+    /^(bottom|clip|inset|isolation|left|object|overflow|position|right|rotate)/,
+    /^(scale|scrollbar|top|translate|visibility|z-index)/,
+    /^(aspect|height|max-|min-|width)/,
+    /^(align|border-(collapse|spacing)|column|display|flex|gap|grid|justify)/,
+    /^(order|place-|row-gap|vertical-align)/,
+    /^--(?!theme|tw)/,
+  ],
+  // box: the space around and inside it, and its edges
+  [/^(box-shadow|margin|padding)/, /^border.*-(radius|style|width)$/],
+  // text
+  [/^(font|letter|line-height|list|overflow-wrap|text|white-space|word)/],
+  // interaction: how it answers a pointer or keyboard
+  [/^(appearance|cursor|outline|pointer-events|resize|user-select)/],
+  // motion
+  [/^(animation|transition|will-change)/],
+  // color, in a block of its own
+  [
+    /^(--theme|--tw-gradient|background|fill|filter|opacity|stroke)/,
+    /^(border.*color|color|forced-color-adjust)$/,
+  ],
+];
+
+/**
+ * @param {RegExp[]} group
+ * @param {string[]} properties
+ */
+function countIn(group, properties) {
+  return properties.filter((property) =>
+    group.some((pattern) => pattern.test(property)),
+  ).length;
+}
+
+const COLOR = GROUPS.length - 1;
+
+/**
+ * @param {Line['rank']} a
+ * @param {Line['rank']} b
+ */
+function compare(a, b) {
+  return a[0] - b[0] || a[1] - b[1];
 }

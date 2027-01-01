@@ -128,22 +128,16 @@ Cell.displayName = "Cell";
 
 const cellStyles = tv({
   base: [
-    // spacing
-    "px-4 py-2",
-    // shape
-    "border-b",
-    // color
-    "border-lo-contrast",
-    // text
+    "border-b px-4 py-2",
     "text-sm",
-    // motion
+    "focus-ring-inset",
     "transition-colors",
-    // context
+
+    "border-lo-contrast",
+
+    "group-last/row:border-b-0",
     "group-data-compact/table:first:pl-0",
     "group-data-compact/table:last:pr-0",
-    "group-last/row:border-b-0",
-    // focus
-    "focus-ring-inset",
   ],
   defaultVariants: {
     alignment: "start",
@@ -241,35 +235,27 @@ Column.displayName = "Column";
 
 const columnWrapperStyles = tv({
   base: [
-    // layout
     "group/column align-bottom",
-    // shape
     "border-b",
-    // color
-    "border-lo-contrast text-lo-contrast",
-    // behavior
     "cursor-default",
-    // hover
-    "[&:hover]:z-20",
+
+    "border-lo-contrast text-lo-contrast",
+
     "hover:text-hi-contrast hover:cursor-pointer",
-    // focus
     "[&:focus-within]:z-20",
+    "[&:hover]:z-20",
   ],
 });
 
 const columnStyles = tv({
   base: [
-    // layout
     "flex flex-1 items-center gap-1",
-    // spacing
     "px-4 py-2",
-    // text
     "text-start text-sm font-semibold",
-    // context
+    "focus-ring-inset",
+
     "group-data-compact/table:group-first/column:pl-0",
     "group-data-compact/table:group-last/column:pr-0",
-    // focus
-    "focus-ring-inset",
   ],
   variants: {
     alignment: {
@@ -288,11 +274,9 @@ function ColumnSortControl({
   return (
     <span
       className={twMerge(
-        // layout
         "svg-lh flex",
-        // motion
         "transition-opacity",
-        // media
+
         "forced-colors:text-[ButtonText]",
         !sortDirection ? "opacity-50" : null,
       )}
@@ -391,21 +375,15 @@ Row.displayName = "Row";
 
 const rowStyles = tv({
   base: [
-    // layout
     "group/row relative w-full",
-    // color
-    "text-hi-contrast",
-    // motion
-    "transition-colors ease-out",
-    // hover
-    "hover:bg-tint-lo-contrast hover:cursor-pointer hover:select-none",
-    // focus
     "focus-ring-inset",
-    // pressed
-    "pressed:bg-tint-md-contrast",
-    // disabled
+    "transition-colors ease-out",
+
+    "text-hi-contrast",
+
+    "hover:bg-tint-lo-contrast hover:cursor-pointer hover:select-none",
     "disabled:text-placeholder disabled:cursor-not-allowed",
-    // selected
+    "pressed:bg-tint-md-contrast",
     "selected:bg-tint-lo-contrast selected:select-none",
     "selected:pressed:bg-tint-md-contrast",
   ],

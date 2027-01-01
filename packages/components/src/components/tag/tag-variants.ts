@@ -2,21 +2,14 @@ import { tv } from "tailwind-variants";
 
 export const tagVariants = tv({
   base: [
-    // layout
     "svg-lh inline-flex shrink-0 items-center justify-center gap-1.5",
-    // spacing
-    "px-3 py-px",
-    // shape
-    "rounded-full border",
-    // text
+    "rounded-full border px-3 py-px",
     "text-center text-sm font-medium",
-    // motion
+    "focus-ring",
     "transition-colors ease-out",
-    // context
+
     "has-data-[slot=slot-left]:pl-1.5",
     "has-data-[slot=slot-right]:pr-1.5",
-    // focus
-    "focus-ring",
   ],
   defaultVariants: {
     isDashed: false,
@@ -42,17 +35,10 @@ export const pressableTagVariants = tv({
   variants: {
     variant: {
       default: [
-        // hover
         "hover:border-hi-contrast hover:bg-tint-md-contrast",
-        // pressed
         "pressed:border-hi-contrast pressed:bg-tint-hi-contrast",
       ],
-      solid: [
-        // hover
-        "hover:bg-accent-md-contrast",
-        // pressed
-        "pressed:bg-accent-hi-contrast",
-      ],
+      solid: ["hover:bg-accent-md-contrast", "pressed:bg-accent-hi-contrast"],
     },
   },
 });

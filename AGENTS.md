@@ -25,6 +25,42 @@ Workflows that run on `main` set `cache-mode: none`, and only the checks that sa
 caches for pull requests get `write-only`. Nothing on `main` reads a cache, because
 a poisoned one could end up in a release.
 
+## Writing styles
+
+Every list of classes has the same shape, and `eslint --fix` sorts it. It has up
+to four blocks, with a blank line between them:
+
+1. **Structure**, with a string for each of these, in this order:
+   - **Layout**: position, size, flex and grid, overflow, and variables.
+   - **Box**: margin, padding, border width, corners and shadow.
+   - **Text**: size, weight, alignment and wrapping.
+   - **Interaction**: cursor, focus ring and text selection.
+   - **Motion**: transitions and animations.
+2. **Color**: background, text, border and opacity, in one string.
+3. **Variants**, with a string for each, in the order Tailwind puts them in its
+   CSS, where a later one usually wins.
+4. **Forced colors**, for people who replace a site's colors with their own.
+
+```ts
+"rounded-sm border px-4 py-1.25",
+"text-sm font-medium",
+"focus-ring cursor-pointer",
+"transition-colors ease-out",
+
+"border-md-contrast text-lo-contrast bg-transparent",
+
+"hover:border-hi-contrast hover:bg-tint-lo-contrast",
+"disabled:cursor-not-allowed disabled:opacity-50",
+"pressed:border-hi-contrast pressed:bg-tint-md-contrast",
+
+"forced-colors:border-[ButtonBorder]",
+```
+
+- **Comment only to say why**, above the string it's about. That string then keeps
+  its own classes, and moves with its comment.
+- **Keep a short list in one string**, such as `"flex gap-2"`.
+- **Style an element with its own classes**, not its parent's, such as `*:block`.
+
 ## Hover and press
 
 Hovering moves a color one step away from the page, and pressing moves it one
@@ -36,29 +72,11 @@ more, so every control answers in the same way:
 | Tinted, such as a tag                      | `bg-tint-lo-contrast`   | `bg-tint-md-contrast`   | `bg-tint-hi-contrast`   |
 | Solid, such as a primary button            | `bg-accent-lo-contrast` | `bg-accent-md-contrast` | `bg-accent-hi-contrast` |
 
-Write one string per state, after the styles at rest: layout, spacing, shape,
-color, text, behavior, then motion. What draws the focus ring goes with `focus`.
-`eslint --fix` sorts them, and writes the headings. Any other comment stays with
-the string below it, so use one to say why:
-
-```ts
-// color
-"border-md-contrast text-lo-contrast bg-transparent",
-// hover
-"hover:border-hi-contrast hover:bg-tint-lo-contrast",
-// focus
-"focus-visible:border-hi-contrast",
-// pressed
-"pressed:border-hi-contrast pressed:bg-tint-md-contrast",
-// disabled
-"disabled:cursor-not-allowed disabled:opacity-50",
-```
-
 - **Repeat in `pressed:` what `hover:` changes.** A touchscreen never hovers, so
   a press has to stand out from rest on its own.
-- **Put `selected:` last, then `selected:pressed:`.** `selected:` wins over
-  `pressed:`, so without the second, pressing what's selected shows nothing. If
-  being selected changes every state, as in a checkbox, use a variant instead.
+- **Add `selected:pressed:` to `selected:`.** `selected:` wins over `pressed:`, so
+  without the second, pressing what's selected shows nothing. If being selected
+  changes every state, as in a checkbox, use a variant instead.
 - **Use the theme's colors**, not opacity or a mix. Animate them with
   `transition-colors ease-out`, and leave the duration to the theme.
 

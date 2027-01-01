@@ -66,8 +66,12 @@ const LINE_NUMBERS = "data-lines:before:content-[attr(data-lines)_/_'']";
 const codeBlockStyles = tv({
   base: [
     "flex scrollbar-thin overflow-auto",
-    "text-hi-contrast font-mono text-sm",
-    "focus-ring rounded-sm",
+    "rounded-sm",
+    "font-mono text-sm",
+    "focus-ring",
+
+    "text-hi-contrast",
+
     // line numbers
     "data-lines:before:text-placeholder data-lines:before:me-4 data-lines:before:text-end",
     LINE_NUMBERS,

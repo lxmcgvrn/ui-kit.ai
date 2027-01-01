@@ -26,9 +26,10 @@ export function TopNav({ sticky = true, ...props }: TopNavProps) {
       {...props}
       className={twMerge(
         sticky === true ? "sticky top-0 z-50" : "",
-        "border-lo-contrast bg-base h-12 border-b",
-        "flex items-center justify-between",
-        "px-6 py-2",
+        "flex h-12 items-center justify-between",
+        "border-b px-6 py-2",
+
+        "border-lo-contrast bg-base",
         props.className,
       )}
     />

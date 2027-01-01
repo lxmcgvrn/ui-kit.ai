@@ -36,16 +36,13 @@ export const Input = ({ icon, isBorderless, ref, ...props }: InputProps) => {
       {icon != null ? (
         <div
           className={twMerge(
-            // layout
             // as wide as the field is tall, so that any icon is as far from the start as from the top
             "w-8 in-data-field-group:w-7.5",
             "svg-lh absolute inset-y-0 left-0 flex items-center justify-center",
-            // color
-            "text-placeholder",
-            // text
             "text-sm",
-            // behavior
             "pointer-events-none",
+
+            "text-placeholder",
           )}
         >
           {icon}
@@ -69,9 +66,8 @@ Input.displayName = "Input";
 
 const inputStyles = tv({
   base: [
-    // layout
     "w-full",
-    // context
+
     // A search input draws its own clear button, as a FieldButton.
     "[&::-webkit-search-cancel-button]:appearance-none",
     "[&::-webkit-search-decoration]:appearance-none",

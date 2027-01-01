@@ -11,13 +11,10 @@ ColorThumb.displayName = "ColorThumb";
 
 const thumbStyles = tv({
   base: [
-    // layout
     "top-1/2 size-6",
-    // shape
     "rounded-full border-3 shadow-lg",
-    // color
-    "border-[#ffffff]",
-    // focus
     "focus-ring",
+
+    "border-[#ffffff]",
   ],
 });

@@ -79,16 +79,14 @@ AnimatedIcon.displayName = "AnimatedIcon";
 
 const iconStyles = tv({
   base: [
-    // layout
     "col-start-1 row-start-1 grid place-items-center",
-    // motion
     "transition-[opacity,scale,filter] duration-200 ease-out",
-    // context
-    // The new icon, but not the first one to show
-    "not-only:starting:opacity-0",
-    "motion-safe:not-only:starting:scale-50 motion-safe:not-only:starting:blur-[2px]",
+
     // The old icon
     "not-last:opacity-0",
     "motion-safe:not-last:scale-50 motion-safe:not-last:blur-[2px]",
+    // The new icon, but not the first one to show
+    "not-only:starting:opacity-0",
+    "motion-safe:not-only:starting:scale-50 motion-safe:not-only:starting:blur-[2px]",
   ],
 });

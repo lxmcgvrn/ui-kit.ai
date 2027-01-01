@@ -21,16 +21,11 @@ export function Kbd(props: KbdProps) {
     <div
       {...props}
       className={twMerge(
-        // layout
         "w-min min-w-5 align-text-bottom",
-        // spacing
-        "px-1",
-        // shape
-        "rounded-sm border border-b-2",
-        // color
-        "border-lo-contrast bg-tint-hi-contrast",
-        // text
+        "rounded-sm border border-b-2 px-1",
         "text-center text-xs font-medium whitespace-nowrap",
+
+        "border-lo-contrast bg-tint-hi-contrast",
         props.className,
       )}
     >

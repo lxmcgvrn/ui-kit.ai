@@ -151,11 +151,9 @@ export function SelectButton({
       })}
       <RACSelectValue
         className={twMerge([
-          // layout
           "inline-flex flex-1 items-center gap-2",
-          // text
           "truncate",
-          // placeholder
+
           "placeholder-shown:text-placeholder",
         ])}
       >
@@ -174,15 +172,11 @@ SelectButton.displayName = "SelectButton";
 
 const selectButtonStyles = tv({
   base: [
-    // layout
     "flex w-full items-center gap-2",
-    // spacing
     "pr-2.5",
-    // text
     "text-start",
-    // behavior
     "cursor-pointer",
-    // context
+
     "has-data-[slot=slot-left]:pl-2",
     "has-data-[slot=slot-right]:pr-2",
   ],
