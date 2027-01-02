@@ -89,6 +89,7 @@ const fieldGroupSegmentStyles = tv({
   base: [
     "flex items-center self-stretch",
     "border-inherit",
+    "text-lo-contrast",
     "focus-ring-inset",
 
     "not-last:border-e",

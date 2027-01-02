@@ -73,27 +73,43 @@ export const collectionHeaderStyles = tv({
  */
 const collectionItemStyles = tv({
   base: [
+    "group/item",
+
     "svg-lh",
     "items-center",
     "mb-px px-2",
     "rounded-sm",
-    "text-sm text-lo-contrast",
+    "text-sm",
     "cursor-default outline-0 select-none",
 
-    "group-not-has-data-focus-visible/collection:hover:bg-tint-lo-contrast",
-    "focus-visible:bg-accent-lo-contrast",
     "disabled:cursor-not-allowed disabled:opacity-50",
-    "current:bg-tint-lo-contrast current:font-medium",
-    "pressed:bg-tint-md-contrast",
-    // `pressed:` alone is weaker than the hover above
-    "hover:pressed:bg-tint-md-contrast",
-    // a selected row keeps its weight, unlike the current page, because medium text is wider
-    "selected:bg-tint-lo-contrast",
-    "selected:pressed:bg-tint-md-contrast",
+    "current:font-medium",
 
     "forced-color-adjust-none",
   ],
   extend: intentStyles,
+  variants: {
+    isFocusVisible: {
+      false: [
+        "text-lo-contrast",
+
+        "group-not-has-data-focus-visible/collection:hover:bg-tint-lo-contrast",
+        "current:bg-tint-lo-contrast",
+        "pressed:bg-tint-md-contrast",
+        // `pressed:` alone is weaker than the hover above
+        "hover:pressed:bg-tint-md-contrast",
+        // a selected row keeps its weight, unlike the current page, because medium text is wider
+        "selected:bg-tint-lo-contrast",
+        "selected:pressed:bg-tint-md-contrast",
+      ],
+      true: [
+        "text-on-accent",
+        "bg-accent-lo-contrast",
+
+        "pressed:bg-accent-hi-contrast",
+      ],
+    },
+  },
 });
 
 /**
@@ -116,7 +132,12 @@ export const collectionGridItemStyles = tv({
  * A row's text, in an element of its own beside any icons.
  */
 const collectionItemTextStyles = tv({
-  base: ["py-1.25", "truncate text-hi-contrast"],
+  base: [
+    "py-1.25",
+    "truncate text-hi-contrast",
+
+    "group-focus-visible/item:text-on-accent",
+  ],
 });
 
 /**

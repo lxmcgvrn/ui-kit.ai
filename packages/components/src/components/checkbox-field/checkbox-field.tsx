@@ -79,7 +79,7 @@ export function CheckboxButton(props: CheckboxButtonProps) {
           return (
             <>
               <div className={boxStyles({ isChecked })}>
-                <AnimatedIcon className="text-hi-contrast">
+                <AnimatedIcon className="text-on-accent">
                   {isChecked ? <Icon aria-hidden className="size-3" /> : null}
                 </AnimatedIcon>
               </div>

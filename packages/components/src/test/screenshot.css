@@ -13,8 +13,6 @@
   }
 
   ::selection {
-    @apply bg-accent-lo-contrast;
-    /* a selection can't read the colors its own background sets */
-    color: var(--theme-default-on-accent);
+    @apply bg-accent-lo-contrast text-on-accent;
   }
 }

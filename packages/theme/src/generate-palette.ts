@@ -56,10 +56,10 @@ export function generatePalette(hsl: Hsl, tone: Tone) {
       Color.BORDER_MD_CONTRAST,
       tone,
     ),
-    [Color.ON_ACCENT]: getLightDark(hsl, Color.ON_ACCENT, "vibrant"),
     [Color.OUTLINE_FOCUS]: getLightDark(hsl, Color.OUTLINE_FOCUS, "vibrant"),
     [Color.TEXT_HI_CONTRAST]: getLightDark(hsl, Color.TEXT_HI_CONTRAST, tone),
     [Color.TEXT_LO_CONTRAST]: getLightDark(hsl, Color.TEXT_LO_CONTRAST, tone),
+    [Color.TEXT_ON_ACCENT]: getLightDark(hsl, Color.TEXT_ON_ACCENT, "vibrant"),
     [Color.TEXT_PLACEHOLDER]: getLightDark(hsl, Color.TEXT_PLACEHOLDER, tone),
   };
 }

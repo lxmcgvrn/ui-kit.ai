@@ -10,6 +10,7 @@ import type {
 
 import { IconChevronRight } from "@tabler/icons-react";
 import {
+  composeRenderProps,
   Button as RACButton,
   Link as RACLink,
   NavigationTree as RACNavigationTree,
@@ -141,7 +142,11 @@ export function NavigationTreeItem<T extends object>(
   return (
     <RACNavigationTreeItem
       {...props}
-      className={mergeClassName(itemStyles(), props.className)}
+      className={composeRenderProps(
+        props.className,
+        (className, { isFocusVisible }) =>
+          itemStyles({ className, isFocusVisible }),
+      )}
     />
   );
 }
@@ -149,17 +154,22 @@ NavigationTreeItem.displayName = "NavigationTreeItem";
 
 const itemStyles = tv({
   base: [
-    "group/navigation-tree-item",
-
     "pl-[calc((var(--tree-item-level)-1)*(--spacing(5.5))+(--spacing(2)))]",
 
-    "has-pressed:bg-tint-md-contrast",
-    // `has-pressed:` alone is weaker than a row's hover
-    "hover:has-pressed:bg-tint-md-contrast",
     "data-current-ancestor:not-expanded:font-medium",
-    "current:has-pressed:bg-tint-md-contrast",
   ],
   extend: collectionListItemStyles,
+  variants: {
+    isFocusVisible: {
+      false: [
+        "has-pressed:bg-tint-md-contrast",
+        // `has-pressed:` alone is weaker than a row's hover
+        "hover:has-pressed:bg-tint-md-contrast",
+        "current:has-pressed:bg-tint-md-contrast",
+      ],
+      true: "has-pressed:bg-accent-hi-contrast",
+    },
+  },
 });
 
 /* -----------------------------------------------------------------------------
@@ -185,10 +195,7 @@ export function NavigationTreeItemContent({
         <>
           {children}
           {hasChildItems ? (
-            <RACButton
-              className="svg-lh rounded-sm text-placeholder focus-ring"
-              slot="chevron"
-            >
+            <RACButton className={chevronButtonStyles()} slot="chevron">
               <IconChevronRight aria-hidden className={chevronStyles()} />
             </RACButton>
           ) : null}
@@ -199,12 +206,19 @@ export function NavigationTreeItemContent({
 }
 NavigationTreeItemContent.displayName = "NavigationTreeItemContent";
 
-const chevronStyles = tv({
+const chevronButtonStyles = tv({
   base: [
-    "transition-transform ease-out",
+    "svg-lh",
+    "rounded-sm",
+    "text-placeholder",
+    "focus-ring",
 
-    "group-expanded/navigation-tree-item:rotate-90",
+    "group-focus-visible/item:text-on-accent",
   ],
+});
+
+const chevronStyles = tv({
+  base: ["transition-transform ease-out", "group-expanded/item:rotate-90"],
 });
 
 /* -----------------------------------------------------------------------------

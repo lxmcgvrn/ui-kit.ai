@@ -35,12 +35,9 @@ interface ColorTableProps {
   /**
    * The colors, from low to high contrast.
    */
-  colors: ColorWithClass[];
+  colors: Color[];
   label: string;
 }
-
-/** The colors with a class. An accent background sets the other one. */
-type ColorWithClass = Exclude<Color, Color.ON_ACCENT>;
 
 export function ColorTableBg() {
   return (
@@ -93,6 +90,7 @@ export function ColorTableText() {
         Color.TEXT_PLACEHOLDER,
         Color.TEXT_LO_CONTRAST,
         Color.TEXT_HI_CONTRAST,
+        Color.TEXT_ON_ACCENT,
       ]}
       label="Text colors"
     >
@@ -165,9 +163,9 @@ const swatchStyles = tv({
   ],
   variants: {
     color: {
-      [Color.BG_ACCENT_HI_CONTRAST]: "bg-accent-hi-contrast text-hi-contrast",
-      [Color.BG_ACCENT_LO_CONTRAST]: "bg-accent-lo-contrast text-hi-contrast",
-      [Color.BG_ACCENT_MD_CONTRAST]: "bg-accent-md-contrast text-hi-contrast",
+      [Color.BG_ACCENT_HI_CONTRAST]: "bg-accent-hi-contrast text-on-accent",
+      [Color.BG_ACCENT_LO_CONTRAST]: "bg-accent-lo-contrast text-on-accent",
+      [Color.BG_ACCENT_MD_CONTRAST]: "bg-accent-md-contrast text-on-accent",
       [Color.BG_BASE]: "bg-base text-hi-contrast",
       [Color.BG_BASE_RAISED]: "bg-base-raised text-hi-contrast",
       [Color.BG_OVERLAY]: "bg-overlay text-hi-contrast",
@@ -186,7 +184,9 @@ const swatchStyles = tv({
       ],
       [Color.TEXT_HI_CONTRAST]: "border border-lo-contrast text-hi-contrast",
       [Color.TEXT_LO_CONTRAST]: "border border-lo-contrast text-lo-contrast",
+      [Color.TEXT_ON_ACCENT]:
+        "border border-lo-contrast bg-accent-lo-contrast text-on-accent",
       [Color.TEXT_PLACEHOLDER]: "border border-lo-contrast text-placeholder",
-    } satisfies Record<ColorWithClass, string | string[]>,
+    } satisfies Record<Color, string | string[]>,
   },
 });

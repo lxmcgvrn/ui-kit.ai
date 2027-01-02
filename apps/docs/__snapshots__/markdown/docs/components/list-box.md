@@ -97,7 +97,7 @@ import { IconApple, IconBanana, IconCarrot, IconLeaf } from "@tabler/icons-react
 import { ListBox } from "@ui-kit.ai/components";
 
 const tile =
-  "bg-tint-hi-contrast flex size-8 items-center justify-center rounded-sm text-base";
+  "bg-tint-hi-contrast flex size-8 items-center justify-center rounded-sm text-base text-lo-contrast";
 
 <ListBox
   aria-label="Food"

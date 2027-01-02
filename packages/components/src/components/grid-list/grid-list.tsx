@@ -135,7 +135,11 @@ export function GridListItem<T extends object>(props: GridListItemProps<T>) {
   return (
     <RACGridListItem
       {...props}
-      className={mergeClassName(collectionListItemStyles(), props.className)}
+      className={composeRenderProps(
+        props.className,
+        (className, { isFocusVisible }) =>
+          collectionListItemStyles({ className, isFocusVisible }),
+      )}
     >
       {composeRenderProps(
         props.children,

@@ -2,6 +2,7 @@ import type { ListBoxItemProps as RACListBoxItemProps } from "react-aria-compone
 
 import { IconCheck } from "@tabler/icons-react";
 import {
+  composeRenderProps,
   Collection as RACCollection,
   Header as RACHeader,
   ListBoxItem as RACListBoxItem,
@@ -21,7 +22,6 @@ import type {
 import type { ListBox } from "../list-box/list-box";
 import type { Menu } from "../menu/menu";
 
-import { mergeClassName } from "../../lib/merge-class-name";
 import {
   collectionGridItemStyles,
   collectionGridItemTextStyles,
@@ -78,9 +78,10 @@ function OptionsItem<TType extends OptionType>({
     <Component
       {...props}
       aria-label={props.textValue}
-      className={mergeClassName(
-        collectionGridItemStyles({ intent }),
+      className={composeRenderProps(
         className,
+        (className, { isFocusVisible }) =>
+          collectionGridItemStyles({ className, intent, isFocusVisible }),
       )}
     >
       {({ isSelected, selectionMode }) => (
@@ -91,10 +92,7 @@ function OptionsItem<TType extends OptionType>({
               {props.children ?? props.textValue}
             </span>
             {props.description != null ? (
-              <RACText
-                className="block truncate text-lo-contrast"
-                slot="description"
-              >
+              <RACText className={descriptionStyles()} slot="description">
                 {props.description}
               </RACText>
             ) : null}
@@ -111,6 +109,15 @@ function OptionsItem<TType extends OptionType>({
   );
 }
 OptionsItem.displayName = "OptionsItem";
+
+const descriptionStyles = tv({
+  base: [
+    "block",
+    "truncate text-lo-contrast",
+
+    "group-focus-visible/item:text-on-accent",
+  ],
+});
 
 type OptionsSectionProps<TType extends OptionType> =
   OptionsSectionSchema<TType> & {

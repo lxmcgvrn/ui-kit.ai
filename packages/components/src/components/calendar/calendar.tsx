@@ -302,19 +302,26 @@ const dayStyles = tv({
     "size-7.25",
     "flex items-center justify-center",
     "rounded-full",
-    "text-xs text-hi-contrast tabular-nums",
+    "text-xs tabular-nums",
     "-outline-offset-2 outline-focus",
 
     "group-hover/day:bg-tint-lo-contrast",
     "group-focus-visible/day:outline-2",
-    "group-disabled/day:text-placeholder",
     "group-data-today/day:font-semibold",
     "group-unavailable/day:line-through",
     "group-pressed/day:bg-tint-md-contrast",
   ],
   variants: {
     isFilled: {
-      true: ["outline-offset-2", "bg-accent-lo-contrast"],
+      false: ["text-hi-contrast", "group-disabled/day:text-placeholder"],
+      true: [
+        "text-on-accent",
+        "outline-offset-2",
+        "bg-accent-lo-contrast",
+
+        "group-hover/day:bg-accent-md-contrast",
+        "group-pressed/day:bg-accent-hi-contrast",
+      ],
     },
     isInRange: {
       true: [

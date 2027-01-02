@@ -132,7 +132,10 @@ interface FilterMenuPartProps {
 function FilterMenuSubmenu({ children, name }: FilterMenuPartProps) {
   return (
     <RACSubmenuTrigger>
-      <RACMenuItem className={submenuStyles()} textValue={name}>
+      <RACMenuItem
+        className={({ isFocusVisible }) => submenuStyles({ isFocusVisible })}
+        textValue={name}
+      >
         <span className={collectionGridItemTextStyles()}>{name}</span>
         <IconChevronRight aria-hidden />
       </RACMenuItem>
@@ -143,8 +146,12 @@ function FilterMenuSubmenu({ children, name }: FilterMenuPartProps) {
 FilterMenuSubmenu.displayName = "FilterMenuSubmenu";
 
 const submenuStyles = tv({
-  base: "open:bg-tint-lo-contrast",
   extend: collectionGridItemStyles,
+  variants: {
+    isFocusVisible: {
+      false: "open:bg-tint-lo-contrast",
+    },
+  },
 });
 
 interface FilterMenuFieldProps extends FilterMenuPartProps {

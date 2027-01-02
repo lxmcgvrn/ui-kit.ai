@@ -100,6 +100,7 @@ const thumbStyles = tv({
     "bg-current",
 
     "group-selected/choice:translate-x-3",
+    "group-selected/choice:text-on-accent",
     "rtl:group-selected/choice:-translate-x-3",
 
     "forced-colors:bg-[ButtonText]",

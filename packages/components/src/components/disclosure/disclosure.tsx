@@ -114,7 +114,11 @@ export function DisclosureButton({
   return (
     <RACButton
       {...props}
-      className={mergeClassName(triggerStyles(), className)}
+      className={composeRenderProps(
+        className,
+        (className, { isFocusVisible }) =>
+          triggerStyles({ className, isFocusVisible }),
+      )}
       slot="trigger"
     >
       {composeRenderProps(children, (children) => (
@@ -123,7 +127,7 @@ export function DisclosureButton({
             aria-hidden
             className="transition-transform ease-out in-aria-expanded:rotate-90"
           />
-          <span className="flex-1 py-1.25 text-hi-contrast">{children}</span>
+          <span className={labelStyles()}>{children}</span>
         </>
       ))}
     </RACButton>
@@ -134,6 +138,16 @@ DisclosureButton.displayName = "DisclosureButton";
 const triggerStyles = tv({
   base: ["w-full", "text-start"],
   extend: collectionListItemStyles,
+});
+
+const labelStyles = tv({
+  base: [
+    "flex-1",
+    "py-1.25",
+    "text-hi-contrast",
+
+    "group-focus-visible/item:text-on-accent",
+  ],
 });
 
 /* -----------------------------------------------------------------------------

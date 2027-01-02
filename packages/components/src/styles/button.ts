@@ -18,6 +18,13 @@ export const buttonStyles = tv({
     "has-data-[slot=slot-left]:pl-3",
     "has-data-[slot=slot-right]:pr-3",
   ],
+  compoundVariants: [
+    {
+      className: "text-lo-contrast",
+      intent: ["error", "success", "warning"],
+      variant: "tertiary",
+    },
+  ],
   defaultVariants: {
     variant: "primary",
   },
@@ -30,7 +37,7 @@ export const buttonStyles = tv({
     variant: {
       primary: [
         "border-md-contrast shadow-xs",
-        "text-hi-contrast",
+        "text-on-accent",
         "bg-accent-lo-contrast",
 
         "hover:bg-accent-md-contrast",
@@ -47,7 +54,7 @@ export const buttonStyles = tv({
       ],
       tertiary: [
         "border-transparent",
-        "text-lo-contrast",
+        "text-inherit",
         "bg-transparent",
 
         "hover:bg-tint-lo-contrast",

@@ -31,11 +31,7 @@ export const tagStyles = tv({
         "text-lo-contrast",
         "bg-tint-lo-contrast",
       ],
-      solid: [
-        "border-md-contrast",
-        "text-hi-contrast",
-        "bg-accent-lo-contrast",
-      ],
+      solid: ["border-md-contrast", "text-on-accent", "bg-accent-lo-contrast"],
     },
   },
 });

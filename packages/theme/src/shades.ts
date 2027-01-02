@@ -129,7 +129,7 @@ const BG_ACCENT_LO_CONTRAST: ShadeLightDark = {
   },
 };
 
-const ON_ACCENT: ShadeLightDark = {
+const TEXT_ON_ACCENT: ShadeLightDark = {
   dark: {
     muted: (hsl) => {
       const contrastRatio = wcagContrast(
@@ -435,7 +435,6 @@ export const SHADES: Shades = {
       }),
     },
   },
-  [Color.ON_ACCENT]: ON_ACCENT,
   [Color.OUTLINE_FOCUS]: OUTLINE_FOCUS,
   [Color.TEXT_HI_CONTRAST]: TEXT_HI_CONTRAST,
   [Color.TEXT_LO_CONTRAST]: {
@@ -464,6 +463,7 @@ export const SHADES: Shades = {
       }),
     },
   },
+  [Color.TEXT_ON_ACCENT]: TEXT_ON_ACCENT,
   [Color.TEXT_PLACEHOLDER]: {
     dark: {
       muted: (hsl) => ({

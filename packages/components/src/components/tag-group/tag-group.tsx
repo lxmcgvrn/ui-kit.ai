@@ -108,16 +108,22 @@ export function TagListItem({ intent, ...props }: TagListItemProps) {
           }),
       )}
     >
-      {composeRenderProps(props.children, (children, { allowsRemoving }) => (
-        <>
-          {children}
-          {allowsRemoving ? (
-            <RACButton className={removeButtonStyles()} slot="remove">
-              <IconX aria-hidden />
-            </RACButton>
-          ) : null}
-        </>
-      ))}
+      {composeRenderProps(
+        props.children,
+        (children, { allowsRemoving, isSelected }) => (
+          <>
+            {children}
+            {allowsRemoving ? (
+              <RACButton
+                className={removeButtonStyles({ isSelected })}
+                slot="remove"
+              >
+                <IconX aria-hidden />
+              </RACButton>
+            ) : null}
+          </>
+        ),
+      )}
     </RACTag>
   );
 }
@@ -132,11 +138,17 @@ const removeButtonStyles = tv({
   base: [
     "-me-1.5",
     "rounded-full",
-    "text-placeholder",
     "cursor-pointer focus-ring",
     "transition-colors ease-out",
-
-    "hover:text-lo-contrast",
-    "pressed:text-hi-contrast",
   ],
+  variants: {
+    isSelected: {
+      false: [
+        "text-placeholder",
+
+        "hover:text-lo-contrast",
+        "pressed:text-hi-contrast",
+      ],
+    },
+  },
 });
