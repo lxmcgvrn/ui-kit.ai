@@ -213,7 +213,7 @@ const chevronButtonStyles = tv({
     "text-placeholder",
     "focus-ring",
 
-    "group-focus-visible/item:text-on-accent",
+    "group-focus-visible/item:text-[white]",
   ],
 });
 

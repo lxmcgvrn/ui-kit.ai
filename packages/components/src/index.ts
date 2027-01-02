@@ -216,6 +216,7 @@ export {
 } from "./components/grid-list/grid-list";
 export { Heading, type HeadingProps } from "./components/heading/heading";
 export { Input, type InputProps } from "./components/input/input";
+export { ItemIcon, type ItemIconProps } from "./components/item-icon/item-icon";
 export { Kbd, type KbdProps } from "./components/kbd/kbd";
 export { Label, type LabelProps } from "./components/label/label";
 export { Link, type LinkProps } from "./components/link/link";

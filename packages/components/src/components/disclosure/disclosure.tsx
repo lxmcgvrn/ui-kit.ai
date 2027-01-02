@@ -146,7 +146,7 @@ const labelStyles = tv({
     "py-1.25",
     "text-hi-contrast",
 
-    "group-focus-visible/item:text-on-accent",
+    "group-focus-visible/item:text-[white]",
   ],
 });
 

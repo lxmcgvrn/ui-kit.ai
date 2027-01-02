@@ -13,23 +13,16 @@ import {
   DialogTrigger,
   EmptyState,
   Input,
+  ItemIcon,
   Kbd,
   Menu,
   SearchField,
   useKbd,
 } from "@ui-kit.ai/components";
 import { useRef, useState } from "react";
-import { tv } from "tailwind-variants";
 
 import { GUIDES } from "../lib/guides";
 import { usePages } from "./providers/pages-provider";
-
-const iconFrameStyles = tv({
-  base: [
-    "size-8 rounded-sm bg-tint-hi-contrast text-base",
-    "flex items-center justify-center",
-  ],
-});
 
 export function DocsSearchDialog() {
   const items: OptionsSchema<"listbox">[] = [
@@ -43,7 +36,7 @@ export function DocsSearchDialog() {
   ].map(({ description, href, icon, title }) => ({
     description,
     href,
-    icon: <div className={iconFrameStyles()}>{icon}</div>,
+    icon: <ItemIcon>{icon}</ItemIcon>,
     id: title,
     textValue: title,
   }));
