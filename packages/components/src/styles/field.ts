@@ -6,7 +6,7 @@ export const fieldStyles = tv({
     "rounded-sm border",
     "text-sm text-hi-contrast",
     "focus-ring",
-    "transition-colors ease-out",
+    "duration-150 ease-out motion-safe:transition-colors",
     "placeholder:text-placeholder",
     "invalid:intent-error",
     "disabled:cursor-not-allowed disabled:text-placeholder",

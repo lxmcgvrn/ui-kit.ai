@@ -38,7 +38,7 @@ const frameStyles = tv({
   base: [
     "overflow-hidden rounded-lg",
     "border border-lo-contrast group-hover/card:border-md-contrast",
-    "transition-colors",
+    "duration-150 ease-out motion-safe:transition-colors",
   ],
 });
 
@@ -64,8 +64,8 @@ async function Screenshot({ page }: { page: Page }) {
 
   return (
     <>
-      <Image alt="" className="ease-out not-dark:hidden" src={images.dark} />
-      <Image alt="" className="ease-in-out dark:hidden" src={images.light} />
+      <Image alt="" className="not-dark:hidden" src={images.dark} />
+      <Image alt="" className="dark:hidden" src={images.light} />
     </>
   );
 }

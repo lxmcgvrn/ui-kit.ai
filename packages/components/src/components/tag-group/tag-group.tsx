@@ -139,7 +139,7 @@ const removeButtonStyles = tv({
     "-me-1.5",
     "rounded-full",
     "cursor-pointer focus-ring",
-    "transition-colors ease-out",
+    "duration-150 ease-out motion-safe:transition-colors",
   ],
   variants: {
     isSelected: {

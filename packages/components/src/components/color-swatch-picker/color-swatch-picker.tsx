@@ -89,7 +89,7 @@ const itemStyles = tv({
     "rounded-lg border-2 border-transparent",
     "text-hi-contrast",
     "cursor-pointer focus-ring",
-    "transition-colors ease-out",
+    "duration-150 ease-out motion-safe:transition-colors",
     "hover:border-md-contrast",
     "disabled:cursor-not-allowed disabled:opacity-50",
     "pressed:border-hi-contrast",

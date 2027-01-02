@@ -1,6 +1,6 @@
 import type { HTMLProps } from "react";
 
-import { twMerge } from "tailwind-variants";
+import { tv, twMerge } from "tailwind-variants";
 
 export interface SkeletonProps extends HTMLProps<HTMLDivElement> {
   /**
@@ -14,13 +14,16 @@ export interface SkeletonProps extends HTMLProps<HTMLDivElement> {
  */
 export function Skeleton(props: SkeletonProps) {
   return (
-    <div
-      {...props}
-      className={twMerge(
-        "h-4 max-w-full animate-pulse rounded-sm bg-tint-hi-contrast",
-        props.className,
-      )}
-    />
+    <div {...props} className={twMerge(skeletonStyles(), props.className)} />
   );
 }
 Skeleton.displayName = "Skeleton";
+
+const skeletonStyles = tv({
+  base: [
+    "h-4 max-w-full",
+    "rounded-sm",
+    "motion-safe:animate-pulse",
+    "bg-tint-hi-contrast",
+  ],
+});

@@ -40,7 +40,7 @@ export const choiceBoxStyles = tv({
     "flex shrink-0 items-center justify-center",
     "border border-md-contrast",
     "outline-offset-2 outline-focus",
-    "transition-colors ease-out",
+    "duration-150 ease-out motion-safe:transition-colors",
     "group-focus-visible/choice:outline-2",
   ],
   variants: {

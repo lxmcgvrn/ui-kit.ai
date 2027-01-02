@@ -138,7 +138,6 @@ const cellStyles = tv({
     "border-b border-lo-contrast",
     "text-sm",
     "focus-ring-inset",
-    "transition-colors",
     "group-last/row:border-b-0",
     "group-data-compact/table:first:pl-0",
     "group-data-compact/table:last:pr-0",
@@ -287,7 +286,7 @@ const sortControlStyles = tv({
   base: [
     "svg-lh",
     "flex",
-    "transition-opacity",
+    "duration-150 ease-out motion-safe:transition-opacity",
     "forced-colors:text-[ButtonText]",
   ],
   variants: {
@@ -384,7 +383,7 @@ const rowStyles = tv({
     "w-full",
     "text-hi-contrast",
     "focus-ring-inset",
-    "transition-colors ease-out",
+    "duration-150 ease-out motion-safe:transition-colors",
     "hover:cursor-pointer hover:select-none",
     "hover:bg-tint-lo-contrast",
     "disabled:cursor-not-allowed disabled:text-placeholder",

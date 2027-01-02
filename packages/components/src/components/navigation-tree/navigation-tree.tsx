@@ -216,7 +216,11 @@ const chevronButtonStyles = tv({
 });
 
 const chevronStyles = tv({
-  base: ["transition-transform ease-out", "group-expanded/item:rotate-90"],
+  base: [
+    "transform-gpu duration-150 ease-out",
+    "motion-safe:transition-transform",
+    "group-expanded/item:rotate-90",
+  ],
 });
 
 /* -----------------------------------------------------------------------------

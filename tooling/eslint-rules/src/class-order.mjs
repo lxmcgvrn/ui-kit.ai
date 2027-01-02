@@ -154,11 +154,20 @@ const createRule = (tailwind) => ({
     }
 
     /**
-     * Whether a class has a variant other than the widths that it's for.
+     * Whether a class has a variant other than the widths that it's for, or `motion-safe`.
      * @param {string} name
      */
     function hasState(name) {
-      return readVariants(name).some((variant) => !WIDTH.test(variant));
+      return readStates(name).some((variant) => !WIDTH.test(variant));
+    }
+
+    /**
+     * A class's variants, other than `motion-safe`, so that a transition shares a
+     * string with its duration.
+     * @param {string} name
+     */
+    function readStates(name) {
+      return readVariants(name).filter((variant) => variant !== "motion-safe");
     }
 
     /** @param {string} name */
@@ -253,7 +262,7 @@ const createRule = (tailwind) => ({
           })),
         ),
         ({ name, only }) =>
-          [only, ...rankOf(name).slice(0, 2), ...readVariants(name)].join(),
+          [only, ...rankOf(name).slice(0, 2), ...readStates(name)].join(),
       );
       return sortByRank(
         [...groups.values()].flatMap((group) => {
@@ -444,8 +453,8 @@ const GROUPS = [
   ],
   // interaction: how it answers a pointer or keyboard
   [/^(appearance|cursor|outline|pointer-events|resize|user-select)/],
-  // motion
-  [/^(animation|transition|will-change)/],
+  // motion: what animates, and `transform-gpu`, which makes it smooth
+  [/^(animation|transform$|transition|will-change)/],
   // background, and anything else that paints it
   [
     /^(--theme|--tw-gradient|background|fill|filter|opacity|stroke)/,

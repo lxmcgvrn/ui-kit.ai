@@ -122,10 +122,7 @@ export function DisclosureButton({
     >
       {composeRenderProps(children, (children) => (
         <>
-          <IconChevronRight
-            aria-hidden
-            className="transition-transform ease-out in-aria-expanded:rotate-90"
-          />
+          <IconChevronRight aria-hidden className={chevronStyles()} />
           <span className={labelStyles()}>{children}</span>
         </>
       ))}
@@ -137,6 +134,14 @@ DisclosureButton.displayName = "DisclosureButton";
 const triggerStyles = tv({
   base: ["w-full", "text-start"],
   extend: collectionListItemStyles,
+});
+
+const chevronStyles = tv({
+  base: [
+    "transform-gpu duration-150 ease-out",
+    "motion-safe:transition-transform",
+    "in-aria-expanded:rotate-90",
+  ],
 });
 
 const labelStyles = tv({

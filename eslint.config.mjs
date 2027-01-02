@@ -1,6 +1,7 @@
 import jsPlugin from "@eslint/js";
 import { createClassOrder } from "@ui-kit.ai/eslint-rules/class-order";
 import { moduleOrder } from "@ui-kit.ai/eslint-rules/module-order";
+import { transition } from "@ui-kit.ai/eslint-rules/transition";
 import eslintConfigPrettier from "eslint-config-prettier";
 import tailwindPlugin from "eslint-plugin-better-tailwindcss";
 import { getDefaultSelectors } from "eslint-plugin-better-tailwindcss/defaults";
@@ -26,6 +27,7 @@ const UI_KIT = {
   rules: {
     "class-order": await createClassOrder(COMPONENTS_CSS),
     "module-order": moduleOrder,
+    transition,
   },
 };
 
@@ -234,6 +236,25 @@ const RESTRICTED_CLASSES = [
     // Such as `text-[white]` or `border-t-[#fff]`, but not `forced-colors:bg-[Canvas]`.
     pattern: String.raw`^(?!.*forced-colors:)(?:.*:)?${COLOR_UTILITY}(?:[a-z]+-)?\[(?:[A-Za-z]+\]|[^\]]*(?:#[\dA-Fa-f]{3}|(?:rgb|hsl|hwb|lab|lch|color|color-mix)a?\())`,
   },
+  {
+    message:
+      "Name what changes, as in `transition-colors` or `transition-[opacity,scale]`, so that nothing else animates.",
+    pattern: "(?:^|:)transition(?:-all)?$",
+  },
+  {
+    message: "Use `duration-150`, `duration-300` or `duration-450`.",
+    pattern: "(?:^|:)duration-(?!(?:150|300|450)$)",
+  },
+  {
+    fix: "$1motion-safe:transition-$2",
+    message:
+      "Use `motion-safe:transition-$2`, so that it only runs for people who haven't asked for less motion.",
+    pattern: "^(?!.*motion-safe:)(.*:)?transition-(?!none$)(.+)$",
+  },
+  {
+    message: "Use `motion-safe:` on what moves, instead of undoing it.",
+    pattern: "(?:^|:)motion-reduce:",
+  },
 ];
 
 /** @type {import('eslint').Linter.Config} */
@@ -387,6 +408,14 @@ const classes = {
 };
 
 /** @type {import('eslint').Linter.Config} */
+const transitions = {
+  files: SOURCE_FILES,
+  name: "ui-kit/transitions",
+  plugins: { "ui-kit": UI_KIT },
+  rules: { "ui-kit/transition": "error" },
+};
+
+/** @type {import('eslint').Linter.Config} */
 const modules = {
   files: [
     "packages/components/src/components/*/*.tsx",
@@ -472,6 +501,7 @@ export default defineConfig([
   tailwindDocs,
   components,
   classes,
+  transitions,
   modules,
   jsdoc,
   examples,

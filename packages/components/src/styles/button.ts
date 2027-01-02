@@ -10,7 +10,7 @@ export const buttonStyles = tv({
     "rounded-sm border",
     "text-center text-sm font-medium",
     "cursor-pointer focus-ring",
-    "transition-colors ease-out",
+    "duration-150 ease-out motion-safe:transition-colors",
     "disabled:cursor-not-allowed disabled:opacity-50",
     "in-data-field-group:focus-visible:outline-0",
     "in-data-field-group-segment:border-0",

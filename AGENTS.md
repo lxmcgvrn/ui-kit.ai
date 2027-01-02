@@ -43,7 +43,7 @@ blank lines:
    - **Shadow**: `shadow-xs` and the like.
    - **Text**: size, weight, color, alignment and wrapping.
    - **Interaction**: cursor, focus ring and text selection.
-   - **Motion**: transitions and animations.
+   - **Motion**: transitions, with `transform-gpu`, and animations.
    - **Background**: its color, and any fill, stroke or opacity.
 3. **Variants**, such as `hover:`, with a string for each, in the order of
    Tailwind's CSS, where a later one usually wins. `not-first:` goes below `first:`.
@@ -57,7 +57,7 @@ blank lines:
 "rounded-sm border border-md-contrast",
 "text-sm font-medium text-lo-contrast",
 "cursor-pointer focus-ring",
-"transition-colors ease-out",
+"duration-150 ease-out motion-safe:transition-colors",
 "bg-transparent",
 "hover:border-hi-contrast hover:bg-tint-lo-contrast",
 "disabled:cursor-not-allowed disabled:opacity-50",
@@ -111,8 +111,19 @@ more, so every control answers in the same way:
 - **Set the text color wherever you set a background**, such as `text-on-accent` on an
   accent. A background changes nothing else, so style each thing on it too.
 - **Use the theme's colors**, not one of your own, such as `text-[white]`, nor opacity
-  or a mix. Animate them with `transition-colors ease-out`, and leave the duration to
-  the theme.
+  or a mix. Animate them with `motion-safe:transition-colors`.
+
+## Transitions
+
+Lint checks these, and `eslint --fix` adds what's missing:
+
+- **Start it with `motion-safe:`**, so that it only runs for people who haven't asked for
+  less motion. Tailwind doesn't do this for us.
+- **Name what changes**, such as `transition-colors` or `transition-[opacity,scale]`. A
+  plain `transition` animates everything else too.
+- **Set a duration**: `duration-150`, or `duration-300` or `duration-450` for something
+  larger. Set an easing too, which is `ease-out` unless something is leaving.
+- **Add `transform-gpu` to what moves**, turns or changes size.
 
 ## Documenting components
 

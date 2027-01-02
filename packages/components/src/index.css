@@ -3,7 +3,6 @@
 @plugin "tailwindcss-react-aria-components";
 
 @theme {
-  --default-transition-duration: 50ms;
   --animate-indeterminate: indeterminate 1.5s ease-in-out infinite;
 
   @keyframes indeterminate {

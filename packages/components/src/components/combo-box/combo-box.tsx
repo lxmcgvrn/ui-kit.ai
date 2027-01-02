@@ -163,11 +163,9 @@ export function ComboBoxClearButton(props: ComboBoxClearButtonProps) {
 ComboBoxClearButton.displayName = "ComboBoxClearButton";
 
 const clearButtonStyles = tv({
-  base: "transition-opacity",
   variants: {
     isEmpty: {
-      false: "opacity-100",
-      true: ["invisible hidden", "opacity-0"],
+      true: "hidden",
     },
   },
 });

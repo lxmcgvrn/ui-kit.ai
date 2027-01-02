@@ -236,13 +236,13 @@ test("allows overriding each part's styles with `className`", async () => {
   await expect.element(comboBox).toHaveClass("w-full");
   await expect.element(group).toHaveClass("items-center");
   await expect.element(input).toHaveClass("px-3");
-  await expect.element(clearButton).toHaveClass("transition-opacity");
+  await expect.element(clearButton).toHaveClass("px-1");
   await expect.element(button).toHaveClass("px-1");
 
   await screen.rerender(
     parts({
       button: "px-2",
-      clearButton: "transition-none",
+      clearButton: "px-2",
       comboBox: "w-64",
       group: "items-end",
       input: "px-2",
@@ -255,8 +255,8 @@ test("allows overriding each part's styles with `className`", async () => {
   await expect.element(group).not.toHaveClass("items-center");
   await expect.element(input).toHaveClass("px-2");
   await expect.element(input).not.toHaveClass("px-3");
-  await expect.element(clearButton).toHaveClass("transition-none");
-  await expect.element(clearButton).not.toHaveClass("transition-opacity");
+  await expect.element(clearButton).toHaveClass("px-2");
+  await expect.element(clearButton).not.toHaveClass("px-1");
   await expect.element(button).toHaveClass("px-2");
   await expect.element(button).not.toHaveClass("px-1");
 });

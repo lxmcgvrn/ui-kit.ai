@@ -56,6 +56,22 @@ tester.run("class-order", classOrder as never, {
       ],
     ),
     invalid(
+      "keeps a transition with its duration, for people who allow motion",
+      [
+        "motion-safe:transition-colors bg-base",
+        "relative transform-gpu",
+        "before:motion-safe:transition-colors",
+        "duration-150",
+        "before:duration-150",
+      ],
+      [
+        "relative",
+        "motion-safe:transition-colors transform-gpu duration-150",
+        "bg-base",
+        "before:motion-safe:transition-colors before:duration-150",
+      ],
+    ),
+    invalid(
       "puts the color of an edge with the edge, and of text or an underline with the text",
       [
         "border-b underline",

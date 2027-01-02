@@ -50,7 +50,7 @@ const dropZoneStyles = tv({
     "rounded-sm border border-dashed border-md-contrast",
     "text-center text-balance text-lo-contrast",
     "focus-ring",
-    "transition-colors ease-out",
+    "duration-150 ease-out motion-safe:transition-colors",
     "disabled:cursor-not-allowed disabled:opacity-50",
     "drop-target:border-hi-contrast",
     "drop-target:bg-tint-lo-contrast",

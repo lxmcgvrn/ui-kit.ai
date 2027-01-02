@@ -134,12 +134,7 @@ export interface TextFieldClearButtonProps extends ComponentProps<
 export function TextFieldClearButton(props: TextFieldClearButtonProps) {
   return (
     <TooltipTrigger delay={0}>
-      <FieldButton
-        aria-label="Clear"
-        {...props}
-        className={mergeClassName("transition-opacity", props.className)}
-        slot="clear"
-      >
+      <FieldButton aria-label="Clear" {...props} slot="clear">
         <IconX aria-hidden />
       </FieldButton>
 

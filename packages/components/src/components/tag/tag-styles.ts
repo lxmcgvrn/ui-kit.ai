@@ -10,7 +10,7 @@ export const tagStyles = tv({
     "rounded-full border",
     "text-center text-sm font-medium",
     "focus-ring",
-    "transition-colors ease-out",
+    "duration-150 ease-out motion-safe:transition-colors",
     "has-data-[slot=slot-left]:pl-1.5",
     "has-data-[slot=slot-right]:pr-1.5",
   ],
