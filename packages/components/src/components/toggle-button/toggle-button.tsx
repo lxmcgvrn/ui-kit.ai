@@ -62,6 +62,7 @@ const toggleButtonStyles = tv({
 
     "selected:forced-colors:text-[HighlightText]",
     "selected:forced-colors:bg-[Highlight]",
+    "selected:pressed:forced-colors:bg-[Highlight]",
   ],
   extend: buttonStyles,
 });
