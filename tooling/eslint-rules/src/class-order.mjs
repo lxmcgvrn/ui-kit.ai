@@ -17,11 +17,11 @@ import path from "node:path";
 
 /**
  * Sorts a list of class strings, so that every component's styles read the same
- * way, in blocks with a blank line between them: the name that other classes know
- * it by, such as `group/row`, how it looks at rest, one group to a string, its
- * variants, one to a string, and last, what changes in forced colors. What
- * changes with the width, such as `md:`, goes below the group that it changes. A
- * variant's string that gets too long is split into the same groups.
+ * way: the name that other classes know it by, such as `group/row`, how it looks at
+ * rest, one group to a string, its variants, one to a string, and last, what changes
+ * in forced colors. What changes with the width, such as `md:`, goes below the group
+ * that it changes. A variant's string that gets too long is split into the same
+ * groups. There are no blank lines.
  *
  * Tailwind says which CSS each class sets, which puts it in a group, and the
  * order of the variants, in which a later one wins. A comment changes
@@ -67,24 +67,16 @@ const createRule = (tailwind) => ({
       const comments = readComments(sourceCode, nodes);
       const lines = nodes.map((node, index) => {
         const own = comments.filter((comment) => comment.node === node);
-        const start = Math.min(
-          ...[node, ...own].map(({ loc }) => loc.start.line),
-        );
         return {
           classes: classes[index] ?? [],
           comments: own.map(({ text }) => text),
-          hasGap: index > 0 && sourceCode.lines[start - 2]?.trim() === "",
         };
       });
-      const sorted = addGaps(sortLines(lines));
-      // Prettier removes a blank line from a list that fits on one.
-      const isOneLine = first.loc.start.line === last.loc.end.line;
-      const [before, after] = [lines, sorted].map((all) =>
-        all
-          .map((line) => print(isOneLine ? { ...line, hasGap: false } : line))
-          .join(),
-      );
-      if (before === after) {
+      const text = printAll(sortLines(lines));
+      const hasGap = sourceCode.lines
+        .slice(first.loc.start.line, last.loc.end.line)
+        .some((line) => line.trim() === "");
+      if (!hasGap && text === printAll(lines)) {
         return;
       }
 
@@ -93,9 +85,9 @@ const createRule = (tailwind) => ({
       const end = Math.max(...ranges.map((range) => range[1]));
       const next = sourceCode.getTokenAfter(last);
       const hasComma = next?.value === "," && next.range[1] <= end;
-      const text = printAll(sorted) + (hasComma ? "," : "");
       report({
-        fix: (fixer) => fixer.replaceTextRange([start, end], text),
+        fix: (fixer) =>
+          fixer.replaceTextRange([start, end], text + (hasComma ? "," : "")),
         loc: { end: last.loc.end, start: first.loc.start },
         messageId: "order",
       });
@@ -119,8 +111,7 @@ const createRule = (tailwind) => ({
         const sorted = sortLines([{ classes, comments: [] }]);
         if (sorted.length > 1) {
           report({
-            fix: (fixer) =>
-              fixer.replaceText(node, `[${printAll(addGaps(sorted))}]`),
+            fix: (fixer) => fixer.replaceText(node, `[${printAll(sorted)}]`),
             messageId: "order",
             node,
           });
@@ -290,7 +281,7 @@ const createRule = (tailwind) => ({
       group:
         "`{{name}}` sets CSS that isn't in a group. Add it to one in `class-order.mjs`.",
       order:
-        "Sort these classes, or run `eslint --fix`. Start with a name, such as `group/row`, and a blank line. Then give each of these a string, in this order: icon size, position, size, layout, spacing, edges, text, interaction, motion, background. An edge's color goes with the edge, and a text's with the text. Then add a block for each of these, below a blank line: variants, with a string for each, and forced colors. Put `md:` and other widths in a string below the group they change. Split a variant of over 60 characters into the same groups.",
+        "Sort these classes, or run `eslint --fix`. Leave no blank lines. Start with a name, such as `group/row`. Then give each of these a string, in this order: icon size, position, size, layout, spacing, edges, text, interaction, motion, background. An edge's color goes with the edge, and a text's with the text. Then add the variants, with a string for each, and forced colors. Put `md:` and other widths in a string below the group they change. Split a variant of over 60 characters into the same groups.",
     },
     schema: [],
     type: "layout",
@@ -353,28 +344,13 @@ function readCommentsAbove(sourceCode, node) {
     );
 }
 
-/**
- * Puts a blank line between each section and the next.
- * @param {Line[]} lines
- */
-function addGaps(lines) {
-  return lines.map((line, index) => ({
-    ...line,
-    hasGap: index > 0 && line.rank[0] !== lines[index - 1]?.rank[0],
-  }));
-}
-
-/** @param {Omit<Line, 'key' | 'rank'> & { hasGap: boolean }} line */
-function print({ classes, comments, hasGap }) {
-  return (
-    (hasGap ? "\n" : "") +
-    [...comments, JSON.stringify(classes.join(" "))].join("\n")
-  );
-}
-
-/** @param {Parameters<typeof print>[0][]} lines */
+/** @param {Pick<Line, 'classes' | 'comments'>[]} lines */
 function printAll(lines) {
-  return lines.map(print).join(",\n");
+  return lines
+    .map(({ classes, comments }) =>
+      [...comments, JSON.stringify(classes.join(" "))].join("\n"),
+    )
+    .join(",\n");
 }
 
 /** An array of classes, rather than of the values that a compound variant is for, or that a condition checks. */

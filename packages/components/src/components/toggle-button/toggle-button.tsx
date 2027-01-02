@@ -59,7 +59,6 @@ const toggleButtonStyles = tv({
   base: [
     "selected:bg-tint-md-contrast selected:text-hi-contrast",
     "selected:pressed:bg-tint-hi-contrast",
-
     "selected:forced-colors:text-[HighlightText]",
     "selected:forced-colors:bg-[Highlight]",
     "selected:pressed:forced-colors:bg-[Highlight]",
@@ -74,7 +73,6 @@ const groupedStyles = tv({
   base: [
     "rounded-none border-0 border-inherit",
     "bg-clip-padding",
-
     "group-orientation-horizontal/toggle-button-group:not-first:border-s",
     "group-orientation-horizontal/toggle-button-group:first:rounded-s-sm",
     "group-orientation-horizontal/toggle-button-group:last:rounded-e-sm",

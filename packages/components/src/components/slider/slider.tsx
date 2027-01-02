@@ -140,7 +140,6 @@ SliderTrack.displayName = "SliderTrack";
 const sliderTrackStyles = tv({
   base: [
     "col-span-full flex items-center justify-center",
-
     "disabled:opacity-50",
   ],
   variants: {
@@ -197,7 +196,6 @@ const thumbStyles = tv({
     "focus-ring",
     "transition-colors ease-out",
     "bg-current",
-
     "hover:border-(--theme-default-bg-accent-md-contrast)",
     "dragging:border-(--theme-default-bg-accent-hi-contrast)",
   ],

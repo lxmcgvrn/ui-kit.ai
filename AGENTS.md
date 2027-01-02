@@ -27,8 +27,8 @@ a poisoned one could end up in a release.
 
 ## Writing styles
 
-Every list of classes has the same shape, and `eslint --fix` sorts it. These
-are its blocks, with a blank line between them:
+Every list of classes has the same shape, and `eslint --fix` sorts it, with no
+blank lines:
 
 1. **Name**: `group/field`, which other elements' classes refer to. A plain `group`
    would also answer to one around it, so lint asks for a name.
@@ -49,7 +49,6 @@ are its blocks, with a blank line between them:
 
 ```ts
 "group/row",
-
 "svg-lh",
 "inline-flex items-center gap-1.5",
 "px-4 py-1.25",
@@ -58,7 +57,6 @@ are its blocks, with a blank line between them:
 "cursor-pointer focus-ring",
 "transition-colors ease-out",
 "bg-transparent",
-
 "hover:border-hi-contrast hover:bg-tint-lo-contrast",
 "disabled:cursor-not-allowed disabled:opacity-50",
 "has-data-[slot=slot-left]:pl-3",
@@ -66,7 +64,6 @@ are its blocks, with a blank line between them:
 "pressed:border-hi-contrast pressed:bg-tint-md-contrast",
 "selected:bg-tint-md-contrast",
 "selected:pressed:bg-tint-hi-contrast",
-
 "forced-colors:border-[ButtonBorder]",
 ```
 

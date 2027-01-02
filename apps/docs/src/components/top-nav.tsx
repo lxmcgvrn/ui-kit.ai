@@ -51,7 +51,6 @@ const homeLinkStyles = tv({
   base: [
     "flex items-center gap-1",
     "font-semibold",
-
     "hover:no-underline",
     "pressed:no-underline",
   ],

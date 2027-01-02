@@ -31,7 +31,6 @@ const itemIconStyles = tv({
     "rounded-sm",
     "text-base text-lo-contrast",
     "bg-tint-hi-contrast",
-
     "group-focus-visible/item:text-on-accent",
     "group-focus-visible/item:bg-accent-hi-contrast",
   ],

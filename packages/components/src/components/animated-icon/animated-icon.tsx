@@ -81,7 +81,6 @@ const iconStyles = tv({
   base: [
     "col-start-1 row-start-1 grid place-items-center",
     "transition-[opacity,scale,filter] duration-200 ease-out",
-
     "not-last:opacity-0",
     "motion-safe:not-last:scale-50",
     "motion-safe:not-last:blur-[2px]",

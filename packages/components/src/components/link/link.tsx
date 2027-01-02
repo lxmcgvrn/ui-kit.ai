@@ -31,7 +31,6 @@ const linkStyles = tv({
     "decoration-(--theme-default-text-lo-contrast)",
     "focus-ring",
     "transition-colors ease-out",
-
     "hover:underline",
     "disabled:cursor-not-allowed disabled:text-placeholder",
     "pressed:underline pressed:decoration-current",

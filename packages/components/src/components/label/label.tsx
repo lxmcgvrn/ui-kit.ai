@@ -42,7 +42,6 @@ const labelStyles = tv({
     "mb-1",
     "text-sm font-medium text-lo-contrast",
     "cursor-default",
-
     "group-disabled/field:cursor-not-allowed",
     "group-disabled/field:opacity-50",
   ],

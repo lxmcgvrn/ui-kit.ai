@@ -43,7 +43,6 @@ const descriptionStyles = tv({
     "ms-(--choice-indent,0) mt-(--choice-gap,--spacing(2)) mb-1",
     "text-sm font-normal text-lo-contrast",
     "cursor-default",
-
     "group-disabled/field:cursor-not-allowed",
     "group-disabled/field:opacity-50",
   ],

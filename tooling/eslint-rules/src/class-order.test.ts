@@ -68,7 +68,7 @@ tester.run("class-order", classOrder as never, {
       ],
     ),
     invalid(
-      "leaves a blank line, then gives each variant a string, in Tailwind's order",
+      "gives each variant a string, in Tailwind's order",
       [
         "selected:bg-base",
         "disabled:opacity-50",
@@ -80,7 +80,6 @@ tester.run("class-order", classOrder as never, {
       ],
       [
         "flex",
-        "",
         "hover:bg-base",
         "focus-visible:z-1",
         "disabled:opacity-50 disabled:cursor-not-allowed",
@@ -136,7 +135,7 @@ tester.run("class-order", classOrder as never, {
       errors: [{ messageId: "order" }],
       name: "sorts a string of more than one group into an array",
       output:
-        'tv({ variants: { size: { sm: ["w-full",\n"flex",\n"px-2",\n\n"hover:flex"] } } })',
+        'tv({ variants: { size: { sm: ["w-full",\n"flex",\n"px-2",\n"hover:flex"] } } })',
     },
     {
       code: 'tv({ base: ["flex flex-col"] })',
@@ -145,7 +144,7 @@ tester.run("class-order", classOrder as never, {
       output: 'tv({ base: "flex flex-col" })',
     },
     invalid(
-      "puts what changes in forced colors last, in a block of its own",
+      "puts what changes in forced colors last",
       [
         "forced-color-adjust-none",
         "disabled:forced-colors:text-[GrayText]",
@@ -154,23 +153,16 @@ tester.run("class-order", classOrder as never, {
       ],
       [
         "bg-base",
-        "",
         "selected:bg-base",
-        "",
         "forced-color-adjust-none",
         "forced-colors:flex",
         "disabled:forced-colors:text-[GrayText]",
       ],
     ),
     invalid(
-      "adds a missing blank line",
-      ["flex", "hover:flex"],
-      ["flex", "", "hover:flex"],
-    ),
-    invalid(
-      "removes any other blank line",
+      "removes every blank line",
       ["flex", "", "px-2", "", "hover:flex", "", "hover:before:flex"],
-      ["flex", "px-2", "", "hover:flex", "hover:before:flex"],
+      ["flex", "px-2", "hover:flex", "hover:before:flex"],
     ),
     invalid(
       "puts a class in the group that most of its CSS is in",
@@ -183,9 +175,9 @@ tester.run("class-order", classOrder as never, {
       ["-mx-1", "border-inherit!"],
     ),
     invalid(
-      "puts a name that other classes refer to first, in a block of its own",
+      "puts a name that other classes refer to first",
       ["hover:flex", "px-2 flex group/row"],
-      ["group/row", "", "flex", "px-2", "", "hover:flex"],
+      ["group/row", "flex", "px-2", "hover:flex"],
     ),
     invalid(
       "puts what changes with the width below the group it changes",
@@ -204,7 +196,6 @@ tester.run("class-order", classOrder as never, {
         "text-sm",
         "bg-base",
         "md:bg-base-raised",
-        "",
         "md:entering:scale-95",
       ],
     ),
@@ -221,7 +212,7 @@ tester.run("class-order", classOrder as never, {
     invalid(
       "reads the colons in brackets as part of a class",
       ["[&:focus-within]:px-1 hover:[&:not([a])]:px-1", "flex"],
-      ["flex", "", "[&:focus-within]:px-1", "hover:[&:not([a])]:px-1"],
+      ["flex", "[&:focus-within]:px-1", "hover:[&:not([a])]:px-1"],
     ),
     invalid(
       "groups classes as if there were no comments, and keeps each above the class it was above",
@@ -241,7 +232,6 @@ tester.run("class-order", classOrder as never, {
         "// a wide area to click",
         "px-1",
         "text-sm",
-        "",
         "// unless it's pressed",
         "hover:z-1 hover:flex",
       ],
@@ -268,9 +258,9 @@ tester.run("class-order", classOrder as never, {
       ],
     ),
     invalid(
-      "leaves the blank line above a comment",
+      "removes a blank line above or below a comment",
+      ["flex", "", "// unless it's disabled", "", "hover:flex"],
       ["flex", "// unless it's disabled", "hover:flex"],
-      ["flex", "", "// unless it's disabled", "hover:flex"],
     ),
     {
       code: 'tv({ base: ["px-2", // a wide area\n"grid", // rows\n] })',
@@ -322,7 +312,6 @@ tester.run("class-order", classOrder as never, {
     "text-center text-sm font-medium",
     "focus-ring cursor-pointer",
     "transition-colors ease-out",
-
     "disabled:cursor-not-allowed disabled:opacity-50",
     "in-data-field-group:focus-visible:outline-0",
     "in-data-field-group-segment:border-0",
@@ -341,7 +330,6 @@ tester.run("class-order", classOrder as never, {
     "text-sm font-medium whitespace-nowrap text-lo-contrast",
     "cursor-pointer outline-0",
     "transition-colors ease-out",
-
     "group-orientation-horizontal/tabs:border-b",
     "group-orientation-horizontal/tabs:border-lo-contrast",
     "group-orientation-vertical/tabs:border-r",
@@ -360,19 +348,14 @@ tester.run("class-order", classOrder as never, {
     "selected:border-(--theme-default-bg-accent-lo-contrast)",
     "selected:text-hi-contrast",
     "selected:disabled:text-lo-contrast",
-
     "forced-color-adjust-none",
   ],
 })`,
       name: "allows a tab's classes",
     },
     {
-      code: 'tv({ base: [\n"flex",\n"px-2",\n\n"hover:px-3",\n"pressed:px-3"] })',
+      code: 'tv({ base: [\n"flex",\n"px-2",\n"hover:px-3",\n"pressed:px-3"] })',
       name: "allows sorted classes",
-    },
-    {
-      code: 'tv({ base: ["flex", "hover:px-3"] })',
-      name: "needs no blank line in a list on one line, where Prettier removes it",
     },
     {
       code: 'tv({ compoundVariants: [{ display: ["table", "block"], class: "flex" }] })',

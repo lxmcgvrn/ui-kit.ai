@@ -12,7 +12,6 @@ export const overlayStyles = tv({
     "transition-[opacity,translate] duration-200 ease-out",
     "will-change-transform",
     "bg-base-raised",
-
     "placement-left:[--origin-x:var(--spacing)]",
     "placement-right:[--origin-x:--spacing(-1)]",
     "placement-top:[--origin-y:var(--spacing)]",
@@ -25,7 +24,6 @@ export const overlayStyles = tv({
     "exiting:pointer-events-none",
     "exiting:ease-in",
     "exiting:opacity-0",
-
     "forced-colors:bg-[Canvas]",
   ],
 });
@@ -38,11 +36,9 @@ export const overlayArrowStyles = tv({
     "block",
     "fill-(--theme-default-bg-base-raised)",
     "stroke-(--theme-default-border-lo-contrast) stroke-1",
-
     "group-placement-left/overlay-arrow:-rotate-90",
     "group-placement-right/overlay-arrow:rotate-90",
     "group-placement-bottom/overlay-arrow:rotate-180",
-
     "forced-colors:fill-[Canvas]",
     "forced-colors:stroke-[ButtonBorder]",
   ],

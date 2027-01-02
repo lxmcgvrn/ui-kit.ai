@@ -20,7 +20,6 @@ const cardStyles = tv({
     "flex items-center-safe justify-center",
     "px-12 py-6",
     "bg-base-raised",
-
     "after:absolute after:inset-3 after:-z-10",
     "after:bg-[radial-gradient(var(--theme-default-bg-tint-hi-contrast)_1px,transparent_1px)]",
     "after:bg-size-[16px_16px]",

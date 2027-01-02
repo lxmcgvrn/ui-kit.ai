@@ -98,11 +98,9 @@ const thumbStyles = tv({
     "text-lo-contrast",
     "transition duration-150 ease-out",
     "bg-current",
-
     "group-selected/choice:translate-x-3",
     "group-selected/choice:text-on-accent",
     "rtl:group-selected/choice:-translate-x-3",
-
     "forced-colors:bg-[ButtonText]",
   ],
 });

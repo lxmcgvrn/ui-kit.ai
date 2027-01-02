@@ -11,7 +11,6 @@ export const buttonStyles = tv({
     "text-center text-sm font-medium",
     "cursor-pointer focus-ring",
     "transition-colors ease-out",
-
     "disabled:cursor-not-allowed disabled:opacity-50",
     "in-data-field-group:focus-visible:outline-0",
     "in-data-field-group-segment:border-0",
@@ -39,7 +38,6 @@ export const buttonStyles = tv({
         "border-md-contrast shadow-xs",
         "text-on-accent",
         "bg-accent-lo-contrast",
-
         "hover:bg-accent-md-contrast",
         "pressed:bg-accent-hi-contrast",
       ],
@@ -47,7 +45,6 @@ export const buttonStyles = tv({
         "border-md-contrast shadow-xs",
         "text-lo-contrast",
         "bg-transparent",
-
         "hover:border-hi-contrast hover:bg-tint-lo-contrast",
         "focus-visible:border-hi-contrast",
         "pressed:border-hi-contrast pressed:bg-tint-md-contrast",
@@ -56,7 +53,6 @@ export const buttonStyles = tv({
         "border-transparent",
         "text-inherit",
         "bg-transparent",
-
         "hover:bg-tint-lo-contrast",
         "pressed:bg-tint-md-contrast",
       ],

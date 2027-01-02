@@ -30,7 +30,6 @@ const fieldButtonStyles = tv({
   base: [
     "px-1 py-px",
     "text-placeholder",
-
     "not-last-of-type:mr-px",
     "last-of-type:mr-1",
   ],

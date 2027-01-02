@@ -86,7 +86,6 @@ const disclosurePanelStyles = tv({
   base: [
     "ps-7.5 pe-2",
     "text-sm text-lo-contrast",
-
     // a closed panel takes no space
     "not-aria-hidden:pt-1 not-aria-hidden:pb-2",
   ],
@@ -145,7 +144,6 @@ const labelStyles = tv({
     "flex-1",
     "py-1.25",
     "text-hi-contrast",
-
     "group-focus-visible/item:text-on-accent",
   ],
 });

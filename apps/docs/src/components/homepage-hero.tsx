@@ -75,7 +75,6 @@ const chatMessagesStyles = tv({
     "h-[180px] w-[360px]",
     "p-4",
     "shadow-xl",
-
     "bg-base-raised/50 backdrop-blur-3xl",
   ],
 });

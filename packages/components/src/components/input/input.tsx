@@ -58,7 +58,6 @@ const iconStyles = tv({
     "flex items-center justify-center",
     "text-sm text-placeholder",
     "pointer-events-none",
-
     "in-data-field-group:w-7.5",
   ],
 });
@@ -66,7 +65,6 @@ const iconStyles = tv({
 const inputStyles = tv({
   base: [
     "w-full",
-
     "[&::-webkit-search-cancel-button]:appearance-none",
     "[&::-webkit-search-decoration]:appearance-none",
   ],

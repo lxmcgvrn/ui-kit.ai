@@ -155,7 +155,6 @@ NavigationTreeItem.displayName = "NavigationTreeItem";
 const itemStyles = tv({
   base: [
     "pl-[calc((var(--tree-item-level)-1)*(--spacing(5.5))+(--spacing(2)))]",
-
     "data-current-ancestor:not-expanded:font-medium",
   ],
   extend: collectionListItemStyles,
@@ -212,7 +211,6 @@ const chevronButtonStyles = tv({
     "rounded-sm",
     "text-placeholder",
     "focus-ring",
-
     "group-focus-visible/item:text-on-accent",
   ],
 });

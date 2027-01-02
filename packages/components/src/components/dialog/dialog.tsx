@@ -64,7 +64,6 @@ const dialogStyles = tv({
     "text-left text-lo-contrast",
     "outline-0",
     "bg-base-raised",
-
     "[[data-placement]>&]:p-4",
   ],
   variants: {
@@ -143,7 +142,6 @@ const dialogContentStyles = tv({
     "shrink grow scrollbar-thin overflow-y-auto",
     "px-4 py-2",
     "text-sm",
-
     "first:pt-4",
     "last:pb-4",
   ],
@@ -184,7 +182,6 @@ const dialogFooterStyles = tv({
     "min-h-10",
     "flex shrink-0 items-center justify-between gap-2",
     "px-4 pt-2 pb-4",
-
     "first:pt-4",
   ],
 });
@@ -221,7 +218,6 @@ const dialogHeaderStyles = tv({
   base: [
     "flex shrink-0 items-center justify-between gap-4",
     "px-4 pt-4 pb-2",
-
     "last:pb-4",
   ],
 });
@@ -307,11 +303,9 @@ const modalStyles = tv({
     "md:size-auto md:max-h-[75dvh]",
     "flex items-center justify-center",
     "transition-transform duration-200 ease-out",
-
     "md:entering:scale-95",
     "md:exiting:scale-98",
     "exiting:pointer-events-none exiting:ease-in",
-
     "forced-colors:bg-[Canvas]",
   ],
 });
@@ -355,7 +349,6 @@ const modalOverlayStyles = tv({
     "text-center",
     "transition-opacity duration-200 ease-out",
     "bg-overlay",
-
     "entering:opacity-0",
     "exiting:pointer-events-none exiting:opacity-0",
   ],

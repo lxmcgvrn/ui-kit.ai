@@ -255,11 +255,9 @@ CalendarCell.displayName = "CalendarCell";
 const cellStyles = tv({
   base: [
     "group/day",
-
     "relative",
     "flex justify-center",
     "cursor-pointer outline-0",
-
     "focus-visible:z-1",
     "disabled:cursor-not-allowed",
     "outside-month:invisible",
@@ -273,7 +271,6 @@ const bandStyles = tv({
     "absolute inset-0",
     "bg-tint-md-contrast",
     "from-(--theme-default-bg-tint-md-contrast)",
-
     "in-[td:first-child]:inset-s-0.5",
     "in-[td:first-child]:rounded-s-full",
     "in-[td:last-child]:inset-e-0.5",
@@ -304,7 +301,6 @@ const dayStyles = tv({
     "rounded-full",
     "text-xs tabular-nums",
     "-outline-offset-2 outline-focus",
-
     "group-hover/day:bg-tint-lo-contrast",
     "group-focus-visible/day:outline-2",
     "group-data-today/day:font-semibold",
@@ -318,7 +314,6 @@ const dayStyles = tv({
         "text-on-accent",
         "outline-offset-2",
         "bg-accent-lo-contrast",
-
         "group-hover/day:bg-accent-md-contrast",
         "group-pressed/day:bg-accent-hi-contrast",
       ],

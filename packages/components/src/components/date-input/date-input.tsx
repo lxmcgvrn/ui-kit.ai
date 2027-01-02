@@ -73,7 +73,6 @@ const segmentStyles = tv({
   base: [
     "rounded-sm",
     "outline-0",
-
     "not-type-literal:px-0.5 not-type-literal:tabular-nums",
     "placeholder-shown:text-placeholder",
     "focus:bg-accent-lo-contrast focus:text-on-accent",

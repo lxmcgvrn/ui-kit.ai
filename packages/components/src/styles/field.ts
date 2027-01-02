@@ -7,7 +7,6 @@ export const fieldStyles = tv({
     "text-sm text-hi-contrast",
     "focus-ring",
     "transition-colors ease-out",
-
     "placeholder:text-placeholder",
     "invalid:intent-error",
     "disabled:cursor-not-allowed disabled:text-placeholder",
@@ -23,7 +22,6 @@ export const fieldStyles = tv({
       false: [
         "border-md-contrast",
         "bg-base-raised",
-
         "focus-within:border-hi-contrast",
         "hover:border-hi-contrast",
         "focus:border-hi-contrast",
@@ -31,7 +29,6 @@ export const fieldStyles = tv({
         // focus is in the popover it opened
         "has-aria-expanded:border-hi-contrast",
         "pressed:border-hi-contrast",
-
         "disabled:forced-colors:border-[GrayText]",
       ],
       true: ["border-transparent", "bg-transparent"],

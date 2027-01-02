@@ -24,7 +24,6 @@ export const collectionGridStyles = tv({
   base: [
     // `content-start`, so that rows keep their height in a taller list
     "grid grid-cols-[auto_1fr_auto] content-start",
-
     "empty:block",
   ],
   extend: collectionStyles,
@@ -74,17 +73,14 @@ export const collectionHeaderStyles = tv({
 const collectionItemStyles = tv({
   base: [
     "group/item",
-
     "svg-lh",
     "items-center",
     "mb-px px-2",
     "rounded-sm",
     "text-sm",
     "cursor-default outline-0 select-none",
-
     "disabled:cursor-not-allowed disabled:opacity-50",
     "current:font-medium",
-
     "forced-color-adjust-none",
   ],
   extend: intentStyles,
@@ -92,7 +88,6 @@ const collectionItemStyles = tv({
     isFocusVisible: {
       false: [
         "text-lo-contrast",
-
         "group-not-has-data-focus-visible/collection:hover:bg-tint-lo-contrast",
         "current:bg-tint-lo-contrast",
         "pressed:bg-tint-md-contrast",
@@ -105,7 +100,6 @@ const collectionItemStyles = tv({
       true: [
         "text-on-accent",
         "bg-accent-lo-contrast",
-
         "pressed:bg-accent-hi-contrast",
       ],
     },
@@ -135,7 +129,6 @@ const collectionItemTextStyles = tv({
   base: [
     "py-1.25",
     "truncate text-hi-contrast",
-
     "group-focus-visible/item:text-on-accent",
   ],
 });

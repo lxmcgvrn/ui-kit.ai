@@ -90,12 +90,10 @@ const itemStyles = tv({
     "text-hi-contrast",
     "cursor-pointer focus-ring",
     "transition-colors ease-out",
-
     "hover:border-md-contrast",
     "disabled:cursor-not-allowed disabled:opacity-50",
     "pressed:border-hi-contrast",
     "selected:border-current",
-
     "selected:forced-colors:border-[Highlight]",
   ],
 });

@@ -61,7 +61,6 @@ export function CodeBlock({
 CodeBlock.displayName = "CodeBlock";
 
 // The empty text stops screen readers from reading the numbers out.
-const LINE_NUMBERS = "data-lines:before:content-[attr(data-lines)_/_'']";
 
 const codeBlockStyles = tv({
   base: [
@@ -69,11 +68,10 @@ const codeBlockStyles = tv({
     "rounded-sm",
     "font-mono text-sm text-hi-contrast",
     "focus-ring",
-
+    "data-lines:before:content-[attr(data-lines)/'']",
     "data-lines:before:me-4",
     "data-lines:before:text-end",
     "data-lines:before:text-placeholder",
-    LINE_NUMBERS,
   ],
 });
 

@@ -170,7 +170,6 @@ const selectButtonStyles = tv({
     "pr-2.5",
     "text-start",
     "cursor-pointer",
-
     "has-data-[slot=slot-left]:pl-2",
     "has-data-[slot=slot-right]:pr-2",
   ],
@@ -181,7 +180,6 @@ const selectValueStyles = tv({
   base: [
     "inline-flex flex-1 items-center gap-2",
     "truncate",
-
     "placeholder-shown:text-placeholder",
   ],
 });

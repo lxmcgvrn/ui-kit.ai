@@ -6,11 +6,9 @@ import { tv } from "tailwind-variants";
 export const choiceFieldStyles = tv({
   base: [
     "group/field",
-
     // `Description` and `FieldError` read these variables
     "flex flex-col [--choice-gap:0px]",
     "[--choice-indent:--spacing(7)]",
-
     "invalid:intent-error",
     "in-[[role=group],[role=radiogroup]]:mb-1",
     "in-[[role=group],[role=radiogroup]]:last-of-type:mb-2",
@@ -23,13 +21,11 @@ export const choiceFieldStyles = tv({
 export const choiceButtonStyles = tv({
   base: [
     "group/choice",
-
     "flex items-center gap-3",
     // a wider area to click, as a table's checkboxes have no text
     "-mx-1 px-1",
     "text-sm font-medium text-hi-contrast",
     "cursor-pointer",
-
     "invalid:intent-error",
     "disabled:cursor-not-allowed disabled:opacity-50",
   ],
@@ -45,14 +41,12 @@ export const choiceBoxStyles = tv({
     "border border-md-contrast",
     "outline-offset-2 outline-focus",
     "transition-colors ease-out",
-
     "group-focus-visible/choice:outline-2",
   ],
   variants: {
     isChecked: {
       false: [
         "bg-base-raised",
-
         "group-hover/choice:border-hi-contrast",
         "group-hover/choice:bg-tint-lo-contrast",
         "group-pressed/choice:border-hi-contrast",
@@ -60,7 +54,6 @@ export const choiceBoxStyles = tv({
       ],
       true: [
         "bg-accent-lo-contrast",
-
         "group-hover/choice:bg-accent-md-contrast",
         "group-pressed/choice:bg-accent-hi-contrast",
       ],

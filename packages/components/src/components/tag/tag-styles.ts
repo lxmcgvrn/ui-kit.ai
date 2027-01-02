@@ -11,7 +11,6 @@ export const tagStyles = tv({
     "text-center text-sm font-medium",
     "focus-ring",
     "transition-colors ease-out",
-
     "has-data-[slot=slot-left]:pl-1.5",
     "has-data-[slot=slot-right]:pr-1.5",
   ],

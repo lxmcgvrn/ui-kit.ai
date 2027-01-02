@@ -114,7 +114,6 @@ const descriptionStyles = tv({
   base: [
     "block",
     "truncate text-lo-contrast",
-
     "group-focus-visible/item:text-on-accent",
   ],
 });

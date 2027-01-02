@@ -75,10 +75,8 @@ Table.displayName = "Table";
 const tableStyles = tv({
   base: [
     "group/table",
-
     "w-full",
     "border-separate border-spacing-0",
-
     "focus:outline-0",
   ],
 });
@@ -141,7 +139,6 @@ const cellStyles = tv({
     "text-sm",
     "focus-ring-inset",
     "transition-colors",
-
     "group-last/row:border-b-0",
     "group-data-compact/table:first:pl-0",
     "group-data-compact/table:last:pr-0",
@@ -239,12 +236,10 @@ Column.displayName = "Column";
 const columnWrapperStyles = tv({
   base: [
     "group/column",
-
     "align-bottom",
     "border-b border-lo-contrast",
     "text-lo-contrast",
     "cursor-default",
-
     "hover:cursor-pointer hover:text-hi-contrast",
     "[&:focus-within]:z-20",
     "[&:hover]:z-20",
@@ -257,7 +252,6 @@ const columnStyles = tv({
     "px-4 py-2",
     "text-start text-sm font-semibold",
     "focus-ring-inset",
-
     "group-data-compact/table:group-first/column:pl-0",
     "group-data-compact/table:group-last/column:pr-0",
   ],
@@ -294,7 +288,6 @@ const sortControlStyles = tv({
     "svg-lh",
     "flex",
     "transition-opacity",
-
     "forced-colors:text-[ButtonText]",
   ],
   variants: {
@@ -387,13 +380,11 @@ Row.displayName = "Row";
 const rowStyles = tv({
   base: [
     "group/row",
-
     "relative",
     "w-full",
     "text-hi-contrast",
     "focus-ring-inset",
     "transition-colors ease-out",
-
     "hover:cursor-pointer hover:select-none",
     "hover:bg-tint-lo-contrast",
     "disabled:cursor-not-allowed disabled:text-placeholder",

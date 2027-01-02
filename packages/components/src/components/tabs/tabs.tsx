@@ -91,11 +91,9 @@ TabList.displayName = "TabList";
 const tabListStyles = tv({
   base: [
     "group/tabs",
-
     "relative",
     "max-w-full",
     "flex",
-
     "after:grow after:border-lo-contrast",
   ],
   variants: {
@@ -144,7 +142,6 @@ const tabStyles = tv({
     "text-sm font-medium whitespace-nowrap text-lo-contrast",
     "cursor-pointer outline-0",
     "transition-colors ease-out",
-
     "group-orientation-horizontal/tabs:border-b",
     "group-orientation-vertical/tabs:border-r",
     // on `before:`, because rounding the tab would bend its line
@@ -161,7 +158,6 @@ const tabStyles = tv({
     "selected:border-(--theme-default-bg-accent-lo-contrast)",
     "selected:text-hi-contrast",
     "selected:disabled:text-lo-contrast",
-
     "forced-color-adjust-none",
   ],
 });
