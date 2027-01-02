@@ -106,6 +106,33 @@ tester.run("class-order", classOrder as never, {
       ],
     ),
     invalid(
+      "puts what's for the opposite of a state below what's for the state",
+      [
+        "not-first:border-t",
+        "not-first:hover:flex",
+        "group-not-first/row:flex",
+        "hover:not-first:flex",
+        "not-last:mb-px",
+        "hover:first:flex",
+        "focus:flex",
+        "group-first/row:flex",
+        "first:flex",
+        "first:hover:flex",
+      ],
+      [
+        "not-last:mb-px",
+        "group-first/row:flex",
+        "group-not-first/row:flex",
+        "first:flex",
+        "first:hover:flex",
+        "not-first:border-t",
+        "not-first:hover:flex",
+        "hover:first:flex",
+        "hover:not-first:flex",
+        "focus:flex",
+      ],
+    ),
+    invalid(
       "splits a variant of over 60 characters into its groups, in the same order",
       [
         "hover:cursor-pointer hover:bg-tint-lo-contrast hover:select-none",

@@ -27,10 +27,5 @@ export function FieldButton({ ...props }: FieldButtonProps) {
 FieldButton.displayName = "FieldButton";
 
 const fieldButtonStyles = tv({
-  base: [
-    "px-1 py-px",
-    "text-placeholder",
-    "not-last-of-type:mr-px",
-    "last-of-type:mr-1",
-  ],
+  base: ["mr-px px-1 py-px", "text-placeholder", "last-of-type:mr-1"],
 });

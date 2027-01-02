@@ -13,6 +13,7 @@ import path from "node:path";
  * @property {string[]} comments
  * @property {[section: number, group: number, order: number]} rank Where it goes: its section, its group in that, then its place in Tailwind's CSS.
  * @property {string} key Lines with the same one stay together: their first variant, or their section.
+ * @property {string[]} variants The ones that its classes have, such as `first` and `hover` in `first:hover:flex`.
  */
 
 /**
@@ -20,8 +21,8 @@ import path from "node:path";
  * way: the name that other classes know it by, such as `group/row`, how it looks at
  * rest, one group to a string, its variants, one to a string, and last, what changes
  * in forced colors. What changes with the width, such as `md:`, goes below the group
- * that it changes. A variant's string that gets too long is split into the same
- * groups. There are no blank lines.
+ * that it changes, and a `not-` variant below its opposite. A variant's string that
+ * gets too long is split into the same groups. There are no blank lines.
  *
  * Tailwind says which CSS each class sets, which puts it in a group, and the
  * order of the variants, in which a later one wins. A comment changes
@@ -227,7 +228,7 @@ const createRule = (tailwind) => ({
     }
 
     /**
-     * @param {Omit<Line, 'key' | 'rank'>[]} lines
+     * @param {Pick<Line, 'classes' | 'comments'>[]} lines
      */
     function sortLines(lines) {
       // Each place is among the classes given, so give them all at once.
@@ -268,6 +269,7 @@ const createRule = (tailwind) => ({
                 ? readFirstVariant(sorted[0] ?? "")
                 : `${rank[0]}`,
             rank,
+            variants: readVariants(sorted[0] ?? "").toReversed(),
           }));
         }),
       );
@@ -281,7 +283,7 @@ const createRule = (tailwind) => ({
       group:
         "`{{name}}` sets CSS that isn't in a group. Add it to one in `class-order.mjs`.",
       order:
-        "Sort these classes, or run `eslint --fix`. Leave no blank lines. Start with a name, such as `group/row`. Then give each of these a string, in this order: icon size, position, size, layout, overflow, spacing, edges, shadow, text, interaction, motion, background. An edge's color goes with the edge, and a text's with the text. Then add the variants, with a string for each, and forced colors. Put `md:` and other widths in a string below the group they change. Split a variant of over 60 characters into the same groups.",
+        "Sort these classes, or run `eslint --fix`. Leave no blank lines. Start with a name, such as `group/row`. Then give each of these a string, in this order: icon size, position, size, layout, overflow, spacing, edges, shadow, text, interaction, motion, background. An edge's color goes with the edge, and a text's with the text. Then add the variants, with a string for each, and forced colors. Put `not-first:` and the like below their opposite, such as `first:`. Put `md:` and other widths in a string below the group they change. Split a variant of over 60 characters into the same groups.",
     },
     schema: [],
     type: "layout",
@@ -517,8 +519,40 @@ function isDisabled(comments) {
 function sortByRank(lines) {
   const sorted = lines.toSorted((a, b) => compare(a.rank, b.rank));
   const keys = sorted.map(({ key }) => key);
-  return sorted.sort((a, b) => keys.indexOf(a.key) - keys.indexOf(b.key));
+  const grouped = sorted.toSorted(
+    (a, b) => keys.indexOf(a.key) - keys.indexOf(b.key),
+  );
+  return pairOpposites(grouped);
 }
+
+/**
+ * Moves what's for the opposite of a state, such as `not-first:`, below what's for
+ * the state. Both never apply at once, so neither has to win.
+ * @param {Line[]} lines
+ */
+function pairOpposites(lines) {
+  const paired = [...lines];
+  // Each goes right below its state, so start with the last.
+  for (const line of lines.toReversed()) {
+    const index = line.variants.findIndex((variant) => NOT.test(variant));
+    const state = line.variants
+      .slice(0, index + 1)
+      .map((variant) => variant.replace(NOT, "$1"));
+    const pair = paired.findLast(
+      ({ rank, variants }) =>
+        rank[0] === line.rank[0] &&
+        state.every((variant, place) => variant === variants[place]),
+    );
+    if (index !== -1 && pair) {
+      paired.splice(paired.indexOf(line), 1);
+      paired.splice(paired.indexOf(pair) + 1, 0, line);
+    }
+  }
+  return paired;
+}
+
+/** A variant for the opposite of a state, such as `not-first` or `group-not-first/row`. */
+const NOT = /^(group-|peer-)?not-/;
 
 /**
  * The comments that go above a string, which are those of the classes in it.

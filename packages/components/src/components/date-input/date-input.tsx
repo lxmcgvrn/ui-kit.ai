@@ -71,11 +71,12 @@ const dateInputStyles = tv({
 
 const segmentStyles = tv({
   base: [
+    "px-0.5",
     "rounded-sm",
+    "tabular-nums",
     "outline-0",
-    "not-type-literal:px-0.5 not-type-literal:tabular-nums",
     "placeholder-shown:text-placeholder",
     "focus:bg-accent-lo-contrast focus:text-on-accent",
-    "type-literal:text-placeholder",
+    "type-literal:px-0 type-literal:text-placeholder",
   ],
 });

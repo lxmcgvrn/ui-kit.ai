@@ -46,7 +46,7 @@ blank lines:
    - **Motion**: transitions and animations.
    - **Background**: its color, and any fill, stroke or opacity.
 3. **Variants**, such as `hover:`, with a string for each, in the order of
-   Tailwind's CSS, where a later one usually wins.
+   Tailwind's CSS, where a later one usually wins. `not-first:` goes below `first:`.
 4. **Forced colors**, for people who replace a site's colors with their own.
 
 ```ts
@@ -85,6 +85,8 @@ blank lines:
   only add a `className` to one string or `tv` call.
 - **Put what every value of a variant shares in `base`**, such as a `border` whose
   color is all that changes, so that each value holds only what's different.
+- **Use a default and an exception if a state and its opposite set the same thing**, such
+  as `mr-px` and `last:mr-1`, not `not-last:mr-px`. A `className` can override a default.
 - **Use a selector for a state**, such as `pressed:`, and a `tv` variant for what's
   set once, such as an orientation, on the element that React Aria gives it to. A
   `className` can't override a selector, as it's more specific than a plain class.
