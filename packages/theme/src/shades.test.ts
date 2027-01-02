@@ -35,3 +35,15 @@ test.each(accents)(
     expect(contrast(Color.BG_ACCENT_HI_CONTRAST)).toBeGreaterThan(md);
   },
 );
+
+test.each(accents)(
+  "text on $preset's $name has a contrast of 3:1 with it, in $mode mode",
+  ({ hsl, mode }) => {
+    const contrast = wcagContrast(
+      SHADES[Color.TEXT_ON_ACCENT][mode].vibrant(hsl),
+      SHADES[Color.BG_ACCENT_LO_CONTRAST][mode].vibrant(hsl),
+    );
+
+    expect(contrast).toBeGreaterThanOrEqual(3);
+  },
+);
