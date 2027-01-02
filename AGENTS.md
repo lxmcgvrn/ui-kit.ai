@@ -73,6 +73,8 @@ are its blocks, with a blank line between them:
 - **Comment only on a class that looks wrong, or safe to remove, but isn't**, and say
   why, above its string. Sorting moves a comment with its string, so never use one as
   a heading, and name the class if the string holds others.
+- **Give a class that needs `eslint-disable-next-line` a string of its own**, so that the
+  rule still covers the rest. Sorting keeps it apart.
 - **Put what changes with the width below the group it changes**, such as
   `"md:rounded-lg"` right below `"rounded-none border"`.
 - **Keep a string to 60 characters.** A variant that's longer is split into the same

@@ -25,7 +25,8 @@ import path from "node:path";
  *
  * Tailwind says which CSS each class sets, which puts it in a group, and the
  * order of the variants, in which a later one wins. A comment changes
- * none of this, and stays above the first class of the string that it was above.
+ * none of this, and stays above the first class of the string that it was above,
+ * unless it disables a lint rule, which then can't cover any other string's classes.
  * @param {string} stylesheet The path of the one that sets Tailwind up.
  * @returns {Promise<TSESLint.RuleModule<'array' | 'group' | 'order'>>}
  */
@@ -251,14 +252,16 @@ const createRule = (tailwind) => ({
       const compareNames = (a, b) => compare(rankOf(a), rankOf(b));
 
       const groups = Map.groupBy(
-        lines.flatMap(({ classes, comments }) =>
+        lines.flatMap(({ classes, comments }, line) =>
           classes.map((name, index) => ({
             comments: index === 0 ? comments : [],
             name,
+            // Keeps its string apart from the rest of its group.
+            only: isDisabled(comments) ? line : "",
           })),
         ),
-        ({ name }) =>
-          [...rankOf(name).slice(0, 2), ...readVariants(name)].join(),
+        ({ name, only }) =>
+          [only, ...rankOf(name).slice(0, 2), ...readVariants(name)].join(),
       );
       return sortByRank(
         [...groups.values()].flatMap((group) => {
@@ -514,6 +517,16 @@ function fillLines(sorted, names) {
  */
 function compare(a, b) {
   return a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+}
+
+/**
+ * Whether a comment disables a lint rule for the string below it.
+ * @param {string[]} comments
+ */
+function isDisabled(comments) {
+  return comments.some((comment) =>
+    comment.includes("eslint-disable-next-line"),
+  );
 }
 
 /**

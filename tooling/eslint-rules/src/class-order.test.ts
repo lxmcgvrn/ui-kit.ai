@@ -252,6 +252,22 @@ tester.run("class-order", classOrder as never, {
       ["// a row", "// that wraps", "flex flex-wrap"],
     ),
     invalid(
+      "sorts a string that a lint rule is disabled for, but keeps it apart from its group",
+      [
+        "// eslint-disable-next-line no-undef -- over any color",
+        "border-[#ffffff]",
+        "shadow-lg",
+        "flex",
+        "rounded-full",
+      ],
+      [
+        "flex",
+        "shadow-lg rounded-full",
+        "// eslint-disable-next-line no-undef -- over any color",
+        "border-[#ffffff]",
+      ],
+    ),
+    invalid(
       "leaves the blank line above a comment",
       ["flex", "// unless it's disabled", "hover:flex"],
       ["flex", "", "// unless it's disabled", "hover:flex"],
