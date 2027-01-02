@@ -34,9 +34,12 @@ Card.displayName = "Card";
 
 const cardStyles = tv({
   base: [
-    "relative overflow-hidden",
-    "border-lo-contrast rounded-lg border",
-    "bg-base-raised text-lo-contrast shadow-xs",
+    "relative",
+    "text-lo-contrast",
+    "bg-base-raised",
+    "rounded-lg border border-lo-contrast",
+    "overflow-hidden",
+    "shadow-xs",
   ],
 });
 
@@ -75,13 +78,13 @@ export function CardHeader({ className, variant, ...props }: CardHeaderProps) {
 CardHeader.displayName = "CardHeader";
 
 const cardHeaderStyles = tv({
-  base: "flex items-center justify-between gap-4 px-4",
+  base: ["flex items-center justify-between gap-4", "px-4"],
   defaultVariants: {
     variant: "default",
   },
   variants: {
     variant: {
-      bordered: "border-lo-contrast min-h-12 border-b py-2",
+      bordered: ["py-2", "min-h-12", "border-b border-lo-contrast"],
       default: "my-4",
     },
   },

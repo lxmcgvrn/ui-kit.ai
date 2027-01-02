@@ -69,7 +69,7 @@ const mdxComponents: MDXComponents = {
   pre: CodeFence,
   Props,
   strong: ({ children }: ComponentProps<"strong">) => (
-    <strong className="text-hi-contrast font-medium">{children}</strong>
+    <strong className="font-medium text-hi-contrast">{children}</strong>
   ),
   ul: ({ children }: ComponentProps<"ul">) => (
     <ul className="mb-4 list-outside list-disc pl-4">{children}</ul>

@@ -36,7 +36,7 @@ There are four text colors, each for a different kind of text, and they change w
 -   **Placeholder**: `text-placeholder` is for a field's placeholder, and for text that's disabled.
 -   **Low**: `text-lo-contrast` is for secondary text, such as descriptions, labels and body text.
 -   **High**: `text-hi-contrast` is for primary text, such as headings, and what a user types.
--   **On accent**: `text-on-accent` is for text on an accent color, such as a primary button's label.
+-   **On accent**: `text-on-accent` is for text on an accent: white, or nearly black on a light accent.
 
 | Utility class | CSS variable |
 | --- | --- |

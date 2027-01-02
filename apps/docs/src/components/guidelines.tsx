@@ -2,13 +2,14 @@ import type { ReactNode } from "react";
 
 import { IconCheck, IconX } from "@tabler/icons-react";
 import { isValidElement } from "react";
+import { twMerge } from "tailwind-variants";
 
 import { Paragraph } from "./paragraph";
 
 /** Something to do, marked with a check. */
 export function Do({ children }: { children: ReactNode }) {
   return (
-    <Guideline icon={<IconCheck />} intent="success" label="Do">
+    <Guideline className="intent-success" icon={<IconCheck />} label="Do">
       {children}
     </Guideline>
   );
@@ -17,7 +18,7 @@ export function Do({ children }: { children: ReactNode }) {
 /** Something not to do, marked with a cross. */
 export function Dont({ children }: { children: ReactNode }) {
   return (
-    <Guideline icon={<IconX />} intent="error" label="Don't">
+    <Guideline className="intent-error" icon={<IconX />} label="Don't">
       {children}
     </Guideline>
   );
@@ -31,26 +32,26 @@ export function Guidelines({ children }: { children: ReactNode }) {
 /** The icon carries the color, and the label the meaning, so the Markdown copy keeps only the label. */
 function Guideline({
   children,
+  className,
   icon,
-  intent,
   label,
 }: {
   children: ReactNode;
+  className: string;
   icon: ReactNode;
-  intent: "error" | "success";
   label: string;
 }) {
   return (
     <li className="flex items-start gap-2">
       <span
         aria-hidden
-        className={`${intent} text-lo-contrast flex h-lh shrink-0 items-center [&_svg]:size-4`}
+        className={twMerge("flex svg-lh shrink-0 text-lo-contrast", className)}
         data-no-markdown
       >
         {icon}
       </span>
       <span>
-        <strong className="text-hi-contrast font-medium">{label}:</strong>{" "}
+        <strong className="font-medium text-hi-contrast">{label}:</strong>{" "}
         {unwrap(children)}
       </span>
     </li>

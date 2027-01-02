@@ -49,6 +49,7 @@
 - [GridList](https://ui-kit.ai/docs/components/grid-list.md): `GridList` is a list of rows like a [`ListBox`](https://ui-kit.ai/docs/components/list-box), but each row can also hold buttons and other controls.
 - [Heading](https://ui-kit.ai/docs/components/heading.md): `Heading` titles a section of a page, as an `h1` to an `h6`, in the library's title font and type scale.
 - [Input](https://ui-kit.ai/docs/components/input.md): `Input` is the text box inside a field, such as a [`TextField`](https://ui-kit.ai/docs/components/text-field), with an optional icon at the start of it.
+- [ItemIcon](https://ui-kit.ai/docs/components/item-icon.md): `ItemIcon` shows a row's icon in a square, beside its text and description, in a list such as a [`ListBox`](https://ui-kit.ai/docs/components/list-box) or [`Menu`](https://ui-kit.ai/docs/components/menu). It changes color along with the row when keyboard focus moves onto it.
 - [Kbd](https://ui-kit.ai/docs/components/kbd.md): `Kbd` shows a keyboard shortcut as a row of keys, such as the one that opens a search dialog.
 - [Label](https://ui-kit.ai/docs/components/label.md): `Label` names a field, on screen and for screen readers, which read it out as the field is focused.
 - [Link](https://ui-kit.ai/docs/components/link.md): `Link` takes a user to another page or resource, either within the application or on another site.

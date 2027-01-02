@@ -21,7 +21,7 @@ import type { Intent } from "../../types/intent";
 import type { Tag } from "../tag/tag";
 
 import { mergeClassName } from "../../lib/merge-class-name";
-import { pressableTagVariants } from "../tag/tag-variants";
+import { pressableTagStyles } from "../tag/tag-styles";
 
 /* -----------------------------------------------------------------------------
  * TagGroup
@@ -101,44 +101,53 @@ export function TagListItem({ intent, ...props }: TagListItemProps) {
       className={composeRenderProps(
         props.className,
         (className, { isSelected }) =>
-          twMerge(
-            tagListItemStyles({ variant: isSelected ? "solid" : "default" }),
-            intent,
+          tagListItemStyles({
             className,
-          ),
+            intent,
+            variant: isSelected ? "solid" : "default",
+          }),
       )}
     >
-      {composeRenderProps(props.children, (children, { allowsRemoving }) => (
-        <>
-          {children}
-          {allowsRemoving ? (
-            <RACButton className={removeButtonStyles()} slot="remove">
-              <IconX aria-hidden />
-            </RACButton>
-          ) : null}
-        </>
-      ))}
+      {composeRenderProps(
+        props.children,
+        (children, { allowsRemoving, isSelected }) => (
+          <>
+            {children}
+            {allowsRemoving ? (
+              <RACButton
+                className={removeButtonStyles({ isSelected })}
+                slot="remove"
+              >
+                <IconX aria-hidden />
+              </RACButton>
+            ) : null}
+          </>
+        ),
+      )}
     </RACTag>
   );
 }
 TagListItem.displayName = "TagListItem";
 
 const tagListItemStyles = tv({
-  base: "cursor-default disabled:cursor-not-allowed disabled:opacity-50",
-  extend: pressableTagVariants,
-  variants: {
-    variant: {
-      // for the button that removes it
-      solid: "on-accent",
-    },
-  },
+  base: ["cursor-default", "disabled:cursor-not-allowed disabled:opacity-50"],
+  extend: pressableTagStyles,
 });
 
 const removeButtonStyles = tv({
   base: [
-    "focus-ring -me-1.5 cursor-pointer rounded-full",
-    "text-placeholder transition-colors ease-out",
-    "hover:text-lo-contrast",
-    "pressed:text-hi-contrast",
+    "-me-1.5",
+    "rounded-full",
+    "cursor-pointer focus-ring",
+    "duration-150 ease-out motion-safe:transition-colors",
   ],
+  variants: {
+    isSelected: {
+      false: [
+        "text-placeholder",
+        "hover:text-lo-contrast",
+        "pressed:text-hi-contrast",
+      ],
+    },
+  },
 });

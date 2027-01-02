@@ -84,7 +84,7 @@ export function Breadcrumb({
             className={isCurrent ? "disabled:cursor-auto" : undefined}
           />
           {!isCurrent && (
-            <IconChevronRight aria-hidden className="text-hi-contrast svg-lh" />
+            <IconChevronRight aria-hidden className="svg-lh text-hi-contrast" />
           )}
         </>
       )}

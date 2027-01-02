@@ -108,7 +108,7 @@ test.each(tags)(
 
     await expect.element(tag).toHaveClass("rounded-none");
     await expect.element(tag).not.toHaveClass("rounded-full");
-    await expect.element(tag).toHaveClass("error");
+    await expect.element(tag).toHaveClass("intent-error");
   },
 );
 

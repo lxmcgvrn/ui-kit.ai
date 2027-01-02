@@ -52,9 +52,9 @@ export function ColorSlider(props: ColorSliderProps) {
 ColorSlider.displayName = "ColorSlider";
 
 const sliderStyles = tv({
-  base: ["w-full"],
+  base: "w-full",
 });
 
 const trackStyles = tv({
-  base: ["relative", "w-full", "h-6", "rounded-sm"],
+  base: ["relative", "h-6 w-full", "rounded-sm"],
 });

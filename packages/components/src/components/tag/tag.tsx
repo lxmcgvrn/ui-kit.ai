@@ -5,7 +5,7 @@ import { twMerge } from "tailwind-variants";
 import type { Intent } from "../../types/intent";
 
 import { renderSlot, Slot, type SlotNode } from "../../types/slotted-node";
-import { tagVariants } from "./tag-variants";
+import { tagStyles } from "./tag-styles";
 
 export interface TagProps extends HTMLProps<HTMLDivElement>, TagCommonProps {
   /**
@@ -39,14 +39,7 @@ export function Tag({
   return (
     <div
       {...props}
-      className={twMerge(
-        tagVariants({
-          isDashed,
-          variant,
-        }),
-        className,
-        intent,
-      )}
+      className={twMerge(tagStyles({ intent, isDashed, variant }), className)}
       ref={ref}
     >
       {renderSlot(slotLeft, {

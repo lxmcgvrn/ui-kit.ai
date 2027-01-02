@@ -94,10 +94,7 @@ import { ListBox } from "@ui-kit.ai/components";
 
 ```tsx
 import { IconApple, IconBanana, IconCarrot, IconLeaf } from "@tabler/icons-react";
-import { ListBox } from "@ui-kit.ai/components";
-
-const tile =
-  "bg-tint-hi-contrast flex size-8 items-center justify-center rounded-sm text-base";
+import { ItemIcon, ListBox } from "@ui-kit.ai/components";
 
 <ListBox
   aria-label="Food"
@@ -105,9 +102,9 @@ const tile =
     {
       description: "Crisp and sweet",
       icon: (
-        <div className={tile}>
+        <ItemIcon>
           <IconApple />
-        </div>
+        </ItemIcon>
       ),
       id: "apple",
       textValue: "Apple",
@@ -115,9 +112,9 @@ const tile =
     {
       description: "Soft and creamy",
       icon: (
-        <div className={tile}>
+        <ItemIcon>
           <IconBanana />
-        </div>
+        </ItemIcon>
       ),
       id: "banana",
       textValue: "Banana",
@@ -125,9 +122,9 @@ const tile =
     {
       description: "Crunchy and earthy",
       icon: (
-        <div className={tile}>
+        <ItemIcon>
           <IconCarrot />
-        </div>
+        </ItemIcon>
       ),
       id: "carrot",
       textValue: "Carrot",
@@ -135,9 +132,9 @@ const tile =
     {
       description: "Leafy and mild",
       icon: (
-        <div className={tile}>
+        <ItemIcon>
           <IconLeaf />
-        </div>
+        </ItemIcon>
       ),
       id: "spinach",
       textValue: "Spinach",

@@ -32,7 +32,7 @@ async function Description({
     <>
       <Markdown>{description}</Markdown>
       {defaultValue != null && (
-        <p className="text-lo-contrast mt-1">
+        <p className="mt-1 text-lo-contrast">
           Default: <CodeInline>{await formatType(defaultValue)}</CodeInline>
         </p>
       )}
@@ -43,7 +43,7 @@ async function Description({
 function Title({ prop: { isRequired, name } }: { prop: Prop }) {
   return (
     <>
-      <code className="text-hi-contrast font-mono font-medium">{name}</code>
+      <code className="font-mono font-medium text-hi-contrast">{name}</code>
       {isRequired && " (required)"}
     </>
   );

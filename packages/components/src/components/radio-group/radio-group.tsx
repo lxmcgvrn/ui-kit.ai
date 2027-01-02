@@ -45,7 +45,10 @@ export function RadioGroup(props: RadioGroupProps) {
   return (
     <RACRadioGroup
       {...props}
-      className={mergeClassName("group invalid:error", props.className)}
+      className={mergeClassName(
+        "group/field invalid:intent-error",
+        props.className,
+      )}
     />
   );
 }
@@ -117,7 +120,10 @@ const circleStyles = tv({
 
 const dotStyles = tv({
   base: [
-    "size-1.5 rounded-full bg-(--theme-default-text-on-accent)",
+    "size-1.5",
+    "text-on-accent",
+    "bg-current",
+    "rounded-full",
     "forced-colors:bg-[Highlight]",
   ],
 });

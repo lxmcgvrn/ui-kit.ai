@@ -12,7 +12,7 @@ export function DemoContainer({
   return (
     <div
       className={twMerge(
-        "border-lo-contrast rounded-lg border border-dashed p-4",
+        "rounded-lg border border-dashed border-lo-contrast p-4",
         className,
       )}
     >

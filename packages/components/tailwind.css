@@ -1,0 +1,3 @@
+/* Tailwind with the library's styles, as an app sets it up. Prettier and ESLint read it to sort and check classes. */
+@import "tailwindcss";
+@import "@ui-kit.ai/components/style.css";

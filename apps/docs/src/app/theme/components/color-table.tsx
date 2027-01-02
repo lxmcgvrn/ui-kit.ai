@@ -18,7 +18,14 @@ import { Color } from "@ui-kit.ai/theme";
 import { Button as RACButton } from "react-aria-components";
 import { tv, twMerge } from "tailwind-variants";
 
-const INTENTS = [null, "info", "success", "warning", "error"] as const;
+/** Each intent's name, with its class, which has to be written out for Tailwind to find it. */
+const INTENTS = [
+  ["default", ""],
+  ["info", "intent-info"],
+  ["success", "intent-success"],
+  ["warning", "intent-warning"],
+  ["error", "intent-error"],
+] as const;
 
 interface ColorTableProps {
   /**
@@ -100,14 +107,14 @@ function ColorTable({ children, colors, label }: ColorTableProps) {
           Utility class
         </Column>
         <Column className="pl-0 text-xs">CSS variable</Column>
-        {INTENTS.map((intent) => (
+        {INTENTS.map(([intent]) => (
           <Column
             alignment="center"
             className="pr-0 pl-2 text-xs capitalize"
             data-no-markdown
             key={intent}
           >
-            {intent ?? "default"}
+            {intent}
           </Column>
         ))}
       </TableHeader>
@@ -120,9 +127,9 @@ function ColorTable({ children, colors, label }: ColorTableProps) {
             <Cell className="border-0 pl-0 text-xs font-medium">
               <CodeInline>{`--theme-default-${color}`}</CodeInline>
             </Cell>
-            {INTENTS.map((intent) => (
+            {INTENTS.map(([intent, className]) => (
               <Cell
-                className={twMerge(intent, "w-15 border-0 py-1 pr-0 pl-2")}
+                className={twMerge("w-15 border-0 py-1 pr-0 pl-2", className)}
                 data-no-markdown
                 key={intent}
               >
@@ -135,8 +142,7 @@ function ColorTable({ children, colors, label }: ColorTableProps) {
                       <strong className="font-medium">Utility class</strong>:{" "}
                       {color} <br />
                       <strong className="font-medium">Intent</strong>:{" "}
-                      <span className="capitalize">{intent ?? "default"}</span>{" "}
-                      <br />
+                      <span className="capitalize">{intent}</span> <br />
                     </p>
                   </Tooltip>
                 </TooltipTrigger>
@@ -153,7 +159,7 @@ const swatchStyles = tv({
   base: [
     "mx-auto flex items-center justify-center",
     "size-10 sm:size-13",
-    "focus-ring rounded-sm",
+    "rounded-sm focus-ring",
   ],
   variants: {
     color: {
@@ -167,20 +173,20 @@ const swatchStyles = tv({
       [Color.BG_TINT_LO_CONTRAST]: "bg-tint-lo-contrast text-hi-contrast",
       [Color.BG_TINT_MD_CONTRAST]: "bg-tint-md-contrast text-hi-contrast",
       [Color.BORDER_HI_CONTRAST]:
-        "border-hi-contrast border text-(--theme-default-border-hi-contrast)",
+        "border border-hi-contrast text-(--theme-default-border-hi-contrast)",
       [Color.BORDER_LO_CONTRAST]:
-        "border-lo-contrast border text-(--theme-default-border-lo-contrast)",
+        "border border-lo-contrast text-(--theme-default-border-lo-contrast)",
       [Color.BORDER_MD_CONTRAST]:
-        "border-md-contrast border text-(--theme-default-border-md-contrast)",
+        "border border-md-contrast text-(--theme-default-border-md-contrast)",
       [Color.OUTLINE_FOCUS]: [
-        "border-lo-contrast border text-(--theme-default-outline-focus)",
-        "outline-focus outline-2 -outline-offset-2",
+        "border border-lo-contrast text-(--theme-default-outline-focus)",
+        "outline-2 -outline-offset-2 outline-focus",
       ],
-      [Color.TEXT_HI_CONTRAST]: "border-lo-contrast text-hi-contrast border",
-      [Color.TEXT_LO_CONTRAST]: "border-lo-contrast text-lo-contrast border",
+      [Color.TEXT_HI_CONTRAST]: "border border-lo-contrast text-hi-contrast",
+      [Color.TEXT_LO_CONTRAST]: "border border-lo-contrast text-lo-contrast",
       [Color.TEXT_ON_ACCENT]:
-        "border-lo-contrast bg-accent-lo-contrast text-on-accent border",
-      [Color.TEXT_PLACEHOLDER]: "border-lo-contrast text-placeholder border",
+        "border border-lo-contrast bg-accent-lo-contrast text-on-accent",
+      [Color.TEXT_PLACEHOLDER]: "border border-lo-contrast text-placeholder",
     } satisfies Record<Color, string | string[]>,
   },
 });

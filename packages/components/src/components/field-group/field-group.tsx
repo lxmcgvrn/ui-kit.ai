@@ -6,7 +6,7 @@ import { type ForwardedRef } from "react";
 import { composeRenderProps, Group as RACGroup } from "react-aria-components";
 import { tv } from "tailwind-variants";
 
-import { fieldVariants } from "../../styles/field-variants";
+import { fieldStyles } from "../../styles/field";
 
 /* -----------------------------------------------------------------------------
  * FieldGroup
@@ -32,12 +32,8 @@ export function FieldGroup({ isBorderless, ref, ...props }: FieldGroupProps) {
   return (
     <RACGroup
       {...props}
-      className={composeRenderProps(props.className, (className, renderProps) =>
-        fieldGroupStyles({
-          ...renderProps,
-          className,
-          isBorderless,
-        }),
+      className={composeRenderProps(props.className, (className) =>
+        fieldGroupStyles({ className, isBorderless }),
       )}
       data-field-group
       ref={ref}
@@ -48,12 +44,14 @@ FieldGroup.displayName = "FieldGroup";
 
 const fieldGroupStyles = tv({
   base: [
-    "group relative",
-    "flex items-center p-0",
+    "group/field",
+    "relative",
+    "flex items-center",
+    "p-0",
     "overflow-hidden",
     "has-data-field-group-segment:focus-visible:outline-0",
   ],
-  extend: fieldVariants,
+  extend: fieldStyles,
 });
 
 /* -----------------------------------------------------------------------------
@@ -89,7 +87,9 @@ FieldGroupSegment.displayName = "FieldGroupSegment";
 const fieldGroupSegmentStyles = tv({
   base: [
     "flex items-center self-stretch",
-    "border-inherit not-last:border-e",
+    "text-lo-contrast",
+    "border-inherit",
     "focus-ring-inset",
+    "not-last:border-e",
   ],
 });

@@ -237,7 +237,7 @@ function DraftRange({
           value={range}
         />
       </div>
-      <div className="border-lo-contrast flex justify-end gap-2 border-t px-4 py-3">
+      <div className="flex justify-end gap-2 border-t border-lo-contrast px-4 py-3">
         <RangeText range={range} />
         <Button slot="close" variant="secondary">
           Cancel
@@ -304,7 +304,7 @@ function RangeText({ range }: { range: null | Range }) {
   });
 
   return (
-    <p className="text-lo-contrast mr-auto self-center text-sm max-md:hidden">
+    <p className="mr-auto self-center text-sm text-lo-contrast max-md:hidden">
       {formatter.formatRange(
         range.start.toDate("UTC"),
         range.end.toDate("UTC"),

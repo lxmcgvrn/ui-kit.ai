@@ -91,48 +91,12 @@ const COMPONENTS = {
     );
   },
   code: ({ children }) => <CodeInline>{String(children)}</CodeInline>,
-  h1: ({ node: _node, ...props }) => (
-    <Heading
-      {...props}
-      className={twMerge(props.className, "mb-4")}
-      level={1}
-    />
-  ),
-  h2: ({ node: _node, ...props }) => (
-    <Heading
-      {...props}
-      className={twMerge(props.className, "mb-4")}
-      level={2}
-    />
-  ),
-  h3: ({ node: _node, ...props }) => (
-    <Heading
-      {...props}
-      className={twMerge(props.className, "mb-4")}
-      level={3}
-    />
-  ),
-  h4: ({ node: _node, ...props }) => (
-    <Heading
-      {...props}
-      className={twMerge(props.className, "mb-4")}
-      level={4}
-    />
-  ),
-  h5: ({ node: _node, ...props }) => (
-    <Heading
-      {...props}
-      className={twMerge(props.className, "mb-4")}
-      level={5}
-    />
-  ),
-  h6: ({ node: _node, ...props }) => (
-    <Heading
-      {...props}
-      className={twMerge(props.className, "mb-4")}
-      level={6}
-    />
-  ),
+  h1: ({ node: _node, ...props }) => <Heading {...props} level={1} />,
+  h2: ({ node: _node, ...props }) => <Heading {...props} level={2} />,
+  h3: ({ node: _node, ...props }) => <Heading {...props} level={3} />,
+  h4: ({ node: _node, ...props }) => <Heading {...props} level={4} />,
+  h5: ({ node: _node, ...props }) => <Heading {...props} level={5} />,
+  h6: ({ node: _node, ...props }) => <Heading {...props} level={6} />,
   img({ alt, src }) {
     return <img alt={alt} className="h-auto max-w-full" src={src} />;
   },
@@ -155,7 +119,7 @@ const COMPONENTS = {
   strong: ({ node: _node, ...props }) => (
     <strong
       {...props}
-      className={twMerge("text-hi-contrast font-medium", props.className)}
+      className={twMerge("font-medium text-hi-contrast", props.className)}
     />
   ),
   ul: ({ node: _node, ...props }) => (

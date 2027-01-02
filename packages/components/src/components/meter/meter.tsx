@@ -32,7 +32,7 @@ export function Meter({ intent, ...props }: MeterProps) {
   return (
     <RACMeter
       {...props}
-      className={mergeClassName([trackLayoutStyles(), intent], props.className)}
+      className={mergeClassName(trackLayoutStyles({ intent }), props.className)}
     >
       {composeRenderProps(props.children, (children, renderProps) => (
         <ValueTrack {...renderProps}>{children}</ValueTrack>

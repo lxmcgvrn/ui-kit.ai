@@ -42,14 +42,14 @@ export function SwitchField(props: SwitchFieldProps) {
   return (
     <RACSwitchField
       {...props}
-      className={mergeClassName(fieldStyles(), props.className)}
+      className={mergeClassName(switchFieldStyles(), props.className)}
     />
   );
 }
 SwitchField.displayName = "SwitchField";
 
-const fieldStyles = tv({
-  base: "[:where(&>[slot])]:ms-10",
+const switchFieldStyles = tv({
+  base: "[--choice-indent:--spacing(10)]",
   extend: choiceFieldStyles,
 });
 
@@ -87,17 +87,21 @@ export function SwitchButton(props: SwitchButtonProps) {
 SwitchButton.displayName = "SwitchButton";
 
 const trackStyles = tv({
-  base: "w-7 justify-start rounded-full px-px",
+  base: ["justify-start", "px-px", "w-7", "rounded-full"],
   extend: choiceBoxStyles,
 });
 
 const thumbStyles = tv({
   base: [
-    "size-3 rounded-full",
-    "bg-(--theme-default-text-lo-contrast)",
-    "transition duration-150 ease-out",
-    "group-selected:bg-(--theme-default-text-on-accent)",
-    "group-selected:translate-x-3 rtl:group-selected:-translate-x-3",
+    "size-3",
+    "text-lo-contrast",
+    "bg-current",
+    "rounded-full",
+    "transform-gpu duration-150 ease-out",
+    "motion-safe:transition-[color,translate]",
+    "group-selected/choice:translate-x-3",
+    "group-selected/choice:text-on-accent",
+    "rtl:group-selected/choice:-translate-x-3",
     "forced-colors:bg-[ButtonText]",
   ],
 });

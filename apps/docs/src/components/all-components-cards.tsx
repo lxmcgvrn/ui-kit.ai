@@ -12,7 +12,7 @@ export function AllComponentsCards() {
   return (
     <>
       {getComponentPages().map((page) => (
-        <div className="group relative" key={page.slug}>
+        <div className="group/card relative" key={page.slug}>
           <div className={frameStyles()}>
             <Screenshot page={page} />
           </div>
@@ -37,8 +37,8 @@ export function AllComponentsCards() {
 const frameStyles = tv({
   base: [
     "overflow-hidden rounded-lg",
-    "border-lo-contrast group-hover:border-md-contrast border",
-    "transition-colors",
+    "border border-lo-contrast group-hover/card:border-md-contrast",
+    "duration-150 ease-out motion-safe:transition-colors",
   ],
 });
 
@@ -59,13 +59,13 @@ async function getImages(slug: string) {
 async function Screenshot({ page }: { page: Page }) {
   const images = await getImages(page.slug);
   if (!images) {
-    return <div className="bg-base-raised aspect-video" />;
+    return <div className="aspect-video bg-base-raised" />;
   }
 
   return (
     <>
-      <Image alt="" className="ease-out not-dark:hidden" src={images.dark} />
-      <Image alt="" className="ease-in-out dark:hidden" src={images.light} />
+      <Image alt="" className="not-dark:hidden" src={images.dark} />
+      <Image alt="" className="dark:hidden" src={images.light} />
     </>
   );
 }

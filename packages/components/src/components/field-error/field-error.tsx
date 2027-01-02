@@ -4,6 +4,7 @@ import type { FieldErrorProps as RACFieldErrorProps } from "react-aria-component
 
 import { type ForwardedRef } from "react";
 import { FieldError as RACFieldError } from "react-aria-components";
+import { tv } from "tailwind-variants";
 
 import { mergeClassName } from "../../lib/merge-class-name";
 
@@ -21,12 +22,18 @@ export function FieldError({ ref, ...props }: FieldErrorProps) {
   return (
     <RACFieldError
       {...props}
-      className={mergeClassName(
-        ["error text-lo-contrast block text-sm font-medium", "mt-1"],
-        props.className,
-      )}
+      className={mergeClassName(fieldErrorStyles(), props.className)}
       ref={ref}
     />
   );
 }
 FieldError.displayName = "FieldError";
+
+const fieldErrorStyles = tv({
+  base: [
+    "intent-error",
+    "block",
+    "ms-(--choice-indent,0) mt-1",
+    "text-sm font-medium text-lo-contrast",
+  ],
+});

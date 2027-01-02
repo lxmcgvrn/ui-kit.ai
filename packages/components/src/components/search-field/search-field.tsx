@@ -35,7 +35,10 @@ export function SearchField({
   return (
     <RACSearchField
       {...props}
-      className={mergeClassName("group relative w-full", props.className)}
+      className={mergeClassName(
+        "group/field relative w-full invalid:intent-error",
+        props.className,
+      )}
       ref={ref}
     >
       {children}
@@ -60,7 +63,10 @@ export function SearchFieldClearButton(props: SearchFieldClearButtonProps) {
     <TooltipTrigger delay={0}>
       <FieldButton
         {...props}
-        className={mergeClassName("group-empty:invisible", props.className)}
+        className={mergeClassName(
+          "group-empty/field:invisible",
+          props.className,
+        )}
         slot="clear"
       >
         <IconX aria-hidden />

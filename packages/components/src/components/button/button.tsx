@@ -45,13 +45,7 @@ export function Button({
     <RACButton
       {...props}
       className={mergeClassName(
-        [
-          buttonStyles({
-            isIcon,
-            variant,
-          }),
-          intent,
-        ],
+        buttonStyles({ intent, isIcon, variant }),
         props.className,
       )}
       isPending={isPending}
@@ -123,13 +117,7 @@ export const LinkButton = ({
     <RACLink
       {...props}
       className={mergeClassName(
-        [
-          buttonStyles({
-            isIcon,
-            variant,
-          }),
-          intent,
-        ],
+        buttonStyles({ intent, isIcon, variant }),
         props.className,
       )}
       ref={ref}

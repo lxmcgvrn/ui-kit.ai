@@ -39,14 +39,24 @@ export function Tabs(props: TabsProps) {
   return (
     <RACTabs
       {...props}
-      className={mergeClassName(
-        "orientation-horizontal:flex-col flex w-full",
+      className={composeRenderProps(
         props.className,
+        (className, { orientation }) => tabsStyles({ className, orientation }),
       )}
     />
   );
 }
 Tabs.displayName = "Tabs";
+
+const tabsStyles = tv({
+  base: ["flex", "w-full"],
+  variants: {
+    orientation: {
+      horizontal: "flex-col",
+      vertical: "flex-row",
+    },
+  },
+});
 
 /* -----------------------------------------------------------------------------
  * TabList
@@ -81,14 +91,19 @@ TabList.displayName = "TabList";
 const tabListStyles = tv({
   base: [
     "group/tabs",
-    "relative flex max-w-full",
-    // carries the tabs' line to the end of the list
-    "after:border-lo-contrast after:grow",
+    "relative",
+    "flex",
+    "max-w-full",
+    "after:grow after:border-lo-contrast",
   ],
   variants: {
     orientation: {
-      horizontal: "scrollbar-none flex-row overflow-x-auto after:border-b",
-      vertical: "flex-col after:border-r",
+      horizontal: [
+        "flex-row",
+        "scrollbar-none overflow-x-auto",
+        "after:border-b",
+      ],
+      vertical: ["flex-col", "after:border-r"],
     },
   },
 });
@@ -124,30 +139,31 @@ Tab.displayName = "Tab";
 
 const tabStyles = tv({
   base: [
-    "px-5 py-2.75",
-    // outlines and tints the text, so that the tab's own corners, and its line, stay straight
-    "relative isolate outline-0",
-    "before:absolute before:inset-1.5 before:-z-10 before:rounded-sm",
-    "before:transition-colors before:ease-out",
-    "before:outline-focus",
-    "text-lo-contrast text-sm whitespace-nowrap",
-    "font-medium",
+    "relative isolate",
     "flex items-center",
-    "cursor-pointer",
-    "transition-colors ease-out",
-    "forced-color-adjust-none",
-    "hover:text-hi-contrast hover:before:bg-tint-lo-contrast",
-    "focus-visible:before:outline-2",
-    "pressed:text-hi-contrast pressed:before:bg-tint-md-contrast",
-    "disabled:text-placeholder disabled:cursor-not-allowed",
-    "selected:border-(--theme-default-bg-accent-lo-contrast) selected:text-hi-contrast",
-    "selected:disabled:text-lo-contrast",
-    // horizontal
+    "px-5 py-2.75",
+    "text-sm font-medium whitespace-nowrap text-lo-contrast",
+    "border-lo-contrast",
+    "cursor-pointer outline-0",
+    "duration-150 ease-out motion-safe:transition-colors",
+    "hover:text-hi-contrast",
+    "pressed:text-hi-contrast",
+    "disabled:cursor-not-allowed disabled:text-placeholder",
     "group-orientation-horizontal/tabs:border-b",
-    "group-orientation-horizontal/tabs:border-lo-contrast",
-    // vertical
     "group-orientation-vertical/tabs:border-r",
-    "group-orientation-vertical/tabs:border-lo-contrast",
+    "selected:text-hi-contrast",
+    "selected:border-(--theme-default-bg-accent-lo-contrast)",
+    "selected:disabled:text-lo-contrast",
+    // on `before:`, because rounding the tab would bend its line
+    "before:absolute before:inset-1.5 before:-z-10",
+    "before:rounded-sm",
+    "before:outline-focus",
+    "before:duration-150 before:ease-out",
+    "before:motion-safe:transition-colors",
+    "hover:before:bg-tint-lo-contrast",
+    "pressed:before:bg-tint-md-contrast",
+    "focus-visible:before:outline-2",
+    "forced-color-adjust-none",
   ],
 });
 
@@ -170,7 +186,7 @@ export function TabPanel(props: TabPanelProps) {
     <RACTabPanel
       {...props}
       className={mergeClassName(
-        "focus-ring flex-1 rounded-sm",
+        "flex-1 rounded-sm focus-ring",
         props.className,
       )}
     />

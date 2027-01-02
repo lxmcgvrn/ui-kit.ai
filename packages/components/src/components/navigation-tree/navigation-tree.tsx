@@ -10,6 +10,7 @@ import type {
 
 import { IconChevronRight } from "@tabler/icons-react";
 import {
+  composeRenderProps,
   Button as RACButton,
   Link as RACLink,
   NavigationTree as RACNavigationTree,
@@ -23,10 +24,10 @@ import { tv, twMerge } from "tailwind-variants";
 import { mergeClassName } from "../../lib/merge-class-name";
 import {
   collectionHeaderStyles,
-  collectionItemStyles,
-  collectionItemTextStyles,
+  collectionListItemStyles,
+  collectionListItemTextStyles,
+  collectionListStyles,
   collectionSectionStyles,
-  collectionStyles,
 } from "../../styles/collection";
 
 /* -----------------------------------------------------------------------------
@@ -53,10 +54,7 @@ export function NavigationTree<T extends object>(
   return (
     <RACNavigationTree
       {...props}
-      className={mergeClassName(
-        [collectionStyles(), "w-full"],
-        props.className,
-      )}
+      className={mergeClassName(collectionListStyles(), props.className)}
     />
   );
 }
@@ -144,24 +142,34 @@ export function NavigationTreeItem<T extends object>(
   return (
     <RACNavigationTreeItem
       {...props}
-      className={mergeClassName(
-        [
-          collectionItemStyles(),
-          "group/navigation-tree-item",
-          "flex gap-2",
-          // indents each level by an icon and its gap
-          "pl-[calc((var(--tree-item-level)-1)*(--spacing(5.5))+(--spacing(2)))]",
-          // the link, rather than the row, is what's pressed
-          "has-pressed:bg-tint-md-contrast!",
-          // the folded item that hides the current page
-          "data-current-ancestor:not-expanded:font-medium",
-        ],
+      className={composeRenderProps(
         props.className,
+        (className, { isFocusVisible }) =>
+          itemStyles({ className, isFocusVisible }),
       )}
     />
   );
 }
 NavigationTreeItem.displayName = "NavigationTreeItem";
+
+const itemStyles = tv({
+  base: [
+    "pl-[calc((var(--tree-item-level)-1)*(--spacing(5.5))+(--spacing(2)))]",
+    "data-current-ancestor:not-expanded:font-medium",
+  ],
+  extend: collectionListItemStyles,
+  variants: {
+    isFocusVisible: {
+      false: [
+        "has-pressed:bg-tint-md-contrast",
+        // `has-pressed:` alone is weaker than a row's hover
+        "has-pressed:hover:bg-tint-md-contrast",
+        "current:has-pressed:bg-tint-md-contrast",
+      ],
+      true: "has-pressed:bg-accent-hi-contrast",
+    },
+  },
+});
 
 /* -----------------------------------------------------------------------------
  * NavigationTreeItemContent
@@ -186,10 +194,7 @@ export function NavigationTreeItemContent({
         <>
           {children}
           {hasChildItems ? (
-            <RACButton
-              className="svg-lh text-placeholder focus-ring rounded-sm"
-              slot="chevron"
-            >
+            <RACButton className={chevronButtonStyles()} slot="chevron">
               <IconChevronRight aria-hidden className={chevronStyles()} />
             </RACButton>
           ) : null}
@@ -200,10 +205,21 @@ export function NavigationTreeItemContent({
 }
 NavigationTreeItemContent.displayName = "NavigationTreeItemContent";
 
+const chevronButtonStyles = tv({
+  base: [
+    "svg-lh",
+    "text-placeholder",
+    "rounded-sm",
+    "focus-ring",
+    "group-focus-visible/item:text-on-accent",
+  ],
+});
+
 const chevronStyles = tv({
   base: [
-    "transition-transform ease-out",
-    "group-expanded/navigation-tree-item:rotate-90",
+    "transform-gpu duration-150 ease-out",
+    "motion-safe:transition-transform",
+    "group-expanded/item:rotate-90",
   ],
 });
 
@@ -222,11 +238,13 @@ export function NavigationTreeItemLink(props: NavigationTreeItemLinkProps) {
   return (
     <RACLink
       {...props}
-      className={mergeClassName(
-        [collectionItemTextStyles(), "flex-1 cursor-default outline-0"],
-        props.className,
-      )}
+      className={mergeClassName(linkStyles(), props.className)}
     />
   );
 }
 NavigationTreeItemLink.displayName = "NavigationTreeItemLink";
+
+const linkStyles = tv({
+  base: "cursor-default outline-0",
+  extend: collectionListItemTextStyles,
+});

@@ -48,23 +48,14 @@ export function EmptyState({
   title,
 }: EmptyStateProps) {
   return (
-    <div
-      className={twMerge(
-        "text-center text-balance",
-        "w-full",
-        "p-6",
-        "flex flex-col items-center justify-center",
-        className,
-      )}
-      ref={ref}
-    >
+    <div className={twMerge(emptyStateStyles(), className)} ref={ref}>
       {renderSlot(icon, {
         "aria-hidden": true,
-        className: "text-lo-contrast mb-4 block size-8 [&>*]:stroke-[1.5]",
+        className: "text-lo-contrast mb-4 block size-8 stroke-[1.5]",
         role: "img",
       })}
 
-      <Heading className="text-hi-contrast mb-1 text-base" level={2}>
+      <Heading className="mb-1 text-base text-hi-contrast" level={2}>
         {title}
       </Heading>
       {body != null ? (
@@ -72,11 +63,7 @@ export function EmptyState({
       ) : null}
 
       {actions && actions.length > 0 ? (
-        <div
-          className={actionsStyle({
-            actions: actions.length,
-          })}
-        >
+        <div className="mx-auto grid auto-cols-fr grid-flow-col gap-2">
           {actions[0]}
           {actions[1]}
         </div>
@@ -86,12 +73,11 @@ export function EmptyState({
 }
 EmptyState.displayName = "EmptyState";
 
-const actionsStyle = tv({
-  base: "mx-auto",
-  variants: {
-    actions: {
-      1: "",
-      2: "grid grid-cols-2 gap-2",
-    },
-  },
+const emptyStateStyles = tv({
+  base: [
+    "flex flex-col items-center justify-center",
+    "p-6",
+    "w-full",
+    "text-center text-balance",
+  ],
 });

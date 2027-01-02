@@ -1,6 +1,6 @@
 import type { HTMLProps, ReactNode } from "react";
 
-import { twMerge } from "tailwind-variants";
+import { tv, twMerge } from "tailwind-variants";
 
 export interface TopNavProps extends HTMLProps<HTMLElement> {
   /**
@@ -24,14 +24,23 @@ export function TopNav({ sticky = true, ...props }: TopNavProps) {
   return (
     <nav
       {...props}
-      className={twMerge(
-        sticky === true ? "sticky top-0 z-50" : "",
-        "border-lo-contrast bg-base h-12 border-b",
-        "flex items-center justify-between",
-        "px-6 py-2",
-        props.className,
-      )}
+      className={twMerge(topNavStyles({ sticky }), props.className)}
     />
   );
 }
 TopNav.displayName = "TopNav";
+
+const topNavStyles = tv({
+  base: [
+    "flex items-center justify-between",
+    "px-6 py-2",
+    "h-12",
+    "bg-base",
+    "border-b border-lo-contrast",
+  ],
+  variants: {
+    sticky: {
+      true: "sticky top-0 z-50",
+    },
+  },
+});

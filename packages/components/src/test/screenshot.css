@@ -1,5 +1,4 @@
-@import "tailwindcss";
-@import "@ui-kit.ai/components/style.css";
+@import "../../tailwind.css";
 
 @source "..";
 

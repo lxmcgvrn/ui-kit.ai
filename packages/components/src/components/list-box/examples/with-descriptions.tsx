@@ -4,10 +4,7 @@ import {
   IconCarrot,
   IconLeaf,
 } from "@tabler/icons-react";
-import { ListBox } from "@ui-kit.ai/components";
-
-const tile =
-  "bg-tint-hi-contrast flex size-8 items-center justify-center rounded-sm text-base";
+import { ItemIcon, ListBox } from "@ui-kit.ai/components";
 
 export default function ListBoxWithDescriptions() {
   return (
@@ -18,9 +15,9 @@ export default function ListBoxWithDescriptions() {
           {
             description: "Crisp and sweet",
             icon: (
-              <div className={tile}>
+              <ItemIcon>
                 <IconApple />
-              </div>
+              </ItemIcon>
             ),
             id: "apple",
             textValue: "Apple",
@@ -28,9 +25,9 @@ export default function ListBoxWithDescriptions() {
           {
             description: "Soft and creamy",
             icon: (
-              <div className={tile}>
+              <ItemIcon>
                 <IconBanana />
-              </div>
+              </ItemIcon>
             ),
             id: "banana",
             textValue: "Banana",
@@ -38,9 +35,9 @@ export default function ListBoxWithDescriptions() {
           {
             description: "Crunchy and earthy",
             icon: (
-              <div className={tile}>
+              <ItemIcon>
                 <IconCarrot />
-              </div>
+              </ItemIcon>
             ),
             id: "carrot",
             textValue: "Carrot",
@@ -48,9 +45,9 @@ export default function ListBoxWithDescriptions() {
           {
             description: "Leafy and mild",
             icon: (
-              <div className={tile}>
+              <ItemIcon>
                 <IconLeaf />
-              </div>
+              </ItemIcon>
             ),
             id: "spinach",
             textValue: "Spinach",

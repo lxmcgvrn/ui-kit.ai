@@ -28,7 +28,10 @@ export function ColorField({
   return (
     <RACColorField
       {...props}
-      className={mergeClassName("group relative w-full grow", props.className)}
+      className={mergeClassName(
+        "group/field relative w-full grow invalid:intent-error",
+        props.className,
+      )}
       ref={ref}
     >
       {(renderProps) =>

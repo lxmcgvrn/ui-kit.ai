@@ -3,8 +3,9 @@ import { Color, Intent } from "../types";
 
 export function genIntentUtils(): string {
   return Object.values(Intent)
+    .filter((intent) => intent !== Intent.DEFAULT)
     .map((intent) => {
-      return `@utility ${intent} {\n${getStyles(intent)}\n}`;
+      return `@utility intent-${intent} {\n${getStyles(intent)}\n}`;
     })
     .join("\n");
 }

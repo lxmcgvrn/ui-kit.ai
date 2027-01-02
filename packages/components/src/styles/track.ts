@@ -1,13 +1,18 @@
 import { tv } from "tailwind-variants";
 
+import { intentStyles } from "./intent";
+
 /**
  * A value on a scale, such as a `Meter`: its label and its text share a line, above a track.
  */
 export const trackLayoutStyles = tv({
   base: [
-    "group grid grid-cols-[1fr_auto] items-baseline gap-x-4",
-    "text-lo-contrast w-full text-sm tabular-nums",
+    "group/field",
+    "grid grid-cols-[1fr_auto] items-baseline gap-x-4",
+    "w-full",
+    "text-sm text-lo-contrast tabular-nums",
   ],
+  extend: intentStyles,
 });
 
 /**
@@ -15,7 +20,11 @@ export const trackLayoutStyles = tv({
  */
 export const trackStyles = tv({
   base: [
-    "bg-tint-hi-contrast col-span-full h-1.5 overflow-hidden rounded-full",
+    "col-span-full",
+    "h-1.5",
+    "bg-tint-hi-contrast",
+    "rounded-full",
+    "overflow-hidden",
     "forced-colors:border",
   ],
 });
@@ -24,10 +33,15 @@ export const trackStyles = tv({
  * The filled part of a track, which is as wide as its value.
  */
 export const trackFillStyles = tv({
-  base: "bg-accent-lo-contrast h-full rounded-full forced-colors:bg-[Highlight]",
+  base: [
+    "h-full",
+    "bg-accent-lo-contrast",
+    "rounded-full",
+    "forced-colors:bg-[Highlight]",
+  ],
   variants: {
     isIndeterminate: {
-      true: "animate-indeterminate w-2/5",
+      true: ["w-2/5", "animate-indeterminate"],
     },
   },
 });

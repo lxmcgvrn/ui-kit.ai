@@ -1,5 +1,7 @@
 import jsPlugin from "@eslint/js";
-import { moduleOrder } from "@ui-kit.ai/eslint-rules";
+import { classOrder } from "@ui-kit.ai/eslint-rules/class-order";
+import { moduleOrder } from "@ui-kit.ai/eslint-rules/module-order";
+import { transition } from "@ui-kit.ai/eslint-rules/transition";
 import eslintConfigPrettier from "eslint-config-prettier";
 import tailwindPlugin from "eslint-plugin-better-tailwindcss";
 import { getDefaultSelectors } from "eslint-plugin-better-tailwindcss/defaults";
@@ -11,7 +13,23 @@ import reactHooksPlugin from "eslint-plugin-react-hooks";
 import { configs as sonarjsConfigs } from "eslint-plugin-sonarjs";
 import { defineConfig } from "eslint/config";
 import globals from "globals";
+import path from "node:path";
 import { configs as tseslintConfigs } from "typescript-eslint";
+
+/** Sets Tailwind up with the theme and the components' own classes. */
+const COMPONENTS_CSS = path.resolve(
+  import.meta.dirname,
+  "packages/components/tailwind.css",
+);
+
+/** The rules in `tooling/eslint-rules`. */
+const UI_KIT = {
+  rules: {
+    "class-order": classOrder,
+    "module-order": moduleOrder,
+    transition,
+  },
+};
 
 const SOURCE_FILES = ["**/*.{ts,tsx,js,jsx,mjs,cjs}"];
 
@@ -120,9 +138,44 @@ const RESTRICTED_SYNTAX = [
   {
     // A longer class list rarely fits on a line.
     message:
-      "Move a class list of over 70 characters to `tv`, as an array with a string for each group of related classes.",
+      "Move a class list of over 60 characters to `tv`, as an array with a string for each group of related classes.",
     selector:
-      "JSXAttribute[name.name=/[cC]lassName$/] :matches(Literal[value=/^[^]{71,}$/], TemplateElement[value.raw=/^[^]{71,}$/])",
+      "JSXAttribute[name.name=/[cC]lassName$/] :matches(Literal[value=/^(?=\\S+\\s)[^]{61,}$/], TemplateElement[value.raw=/^(?=\\S+\\s)[^]{61,}$/])",
+  },
+  {
+    message:
+      "Give this a string or one `tv` call, then the `className`. Put anything more in the `tv` call, such as a condition or another component's styles.",
+    selector: [
+      ":not([arguments.length=2])",
+      " > :matches(ArrayExpression, ConditionalExpression, LogicalExpression, TemplateLiteral)",
+      " > Literal.arguments:nth-child(2)",
+    ]
+      .map(
+        (rest) =>
+          `CallExpression[callee.name=/^(mergeClassName|twMerge)$/]${rest}`,
+      )
+      .join(),
+  },
+  {
+    message:
+      "End the name of a `tv` call in `Styles`, as in `buttonStyles`, so that they read alike.",
+    selector:
+      "VariableDeclarator[init.callee.name='tv']:not([id.name=/Styles$/])",
+  },
+  {
+    message:
+      "Leave out a value with no classes, or say what it looks like, such as `flex-row`.",
+    selector: "CallExpression[callee.name='tv'] Property > Literal[value='']",
+  },
+  {
+    message:
+      "Put only strings in a `tv` list. Take another component's styles with `extend`, and use a variant for a condition.",
+    selector: [
+      "ArrayExpression > :not(Literal, ObjectExpression)",
+      "Property[key.name!='extend'] > :not(ArrayExpression, Literal, ObjectExpression, TSSatisfiesExpression).value",
+    ]
+      .map((rest) => `CallExpression[callee.name='tv'] ${rest}`)
+      .join(),
   },
 ];
 
@@ -161,6 +214,59 @@ const javascript = {
   },
 };
 
+/** What a class that sets a color starts with. */
+const COLOR_UTILITY =
+  "(?:bg|border|caret|decoration|divide|fill|from|outline|ring|shadow|stroke|text|to|via)-";
+
+/** Classes that no file may use. A config that restricts more has to include them. */
+const RESTRICTED_CLASSES = [
+  {
+    message:
+      "Name the group, as in `group/field` and `group-hover/field:`, so that it answers only to its own.",
+    pattern: String.raw`(?:^|:)(?:group|peer)(?:$|-(?:[^:[\]/]|\[[^\]]*\])+:)`,
+  },
+  {
+    message:
+      "Set `invalid:intent-error` on the field, which passes its colors down to what's in it.",
+    pattern: "(?:^|:)group-invalid(?:/[^:]+)?:",
+  },
+  {
+    message:
+      "Write each state on its own, such as `hover:` and `disabled:`, as the later one wins.",
+    pattern: String.raw`\[&:not\(`,
+  },
+  {
+    message:
+      "Find what the class is losing to, and change that, instead of using `!`.",
+    pattern: "(?:^|:)!|!$",
+  },
+  {
+    message:
+      "Use one of the theme's colors, which suit every theme, in light and dark.",
+    // Such as `text-[white]` or `border-t-[#fff]`, but not `forced-colors:bg-[Canvas]`.
+    pattern: String.raw`^(?!.*forced-colors:)(?:.*:)?${COLOR_UTILITY}(?:[a-z]+-)?\[(?:[A-Za-z]+\]|[^\]]*(?:#[\dA-Fa-f]{3}|(?:rgb|hsl|hwb|lab|lch|color|color-mix)a?\())`,
+  },
+  {
+    message:
+      "Name what changes, as in `transition-colors` or `transition-[opacity,scale]`, so that nothing else animates.",
+    pattern: "(?:^|:)transition(?:-all)?$",
+  },
+  {
+    message: "Use `duration-150`, `duration-300` or `duration-450`.",
+    pattern: "(?:^|:)duration-(?!(?:150|300|450)$)",
+  },
+  {
+    fix: "$1motion-safe:transition-$2",
+    message:
+      "Use `motion-safe:transition-$2`, so that it only runs for people who haven't asked for less motion.",
+    pattern: "^(?!.*motion-safe:)(.*:)?transition-(?!none$)(.+)$",
+  },
+  {
+    message: "Use `motion-safe:` on what moves, instead of undoing it.",
+    pattern: "(?:^|:)motion-reduce:",
+  },
+];
+
 /** @type {import('eslint').Linter.Config} */
 const tailwind = {
   files: SOURCE_FILES,
@@ -173,6 +279,10 @@ const tailwind = {
     "better-tailwindcss/no-conflicting-classes": "error",
     "better-tailwindcss/no-deprecated-classes": "error",
     "better-tailwindcss/no-duplicate-classes": "error",
+    "better-tailwindcss/no-restricted-classes": [
+      "error",
+      { restrict: RESTRICTED_CLASSES },
+    ],
     "better-tailwindcss/no-unknown-classes": "error",
   },
   settings: {
@@ -201,10 +311,23 @@ const tailwindComponents = {
       "error",
       {
         restrict: [
+          ...RESTRICTED_CLASSES,
           {
             message: "Use one of the theme's colors as it is, without opacity.",
             // Such as `bg-base/50`, but not `text-sm/6`, which sets a line height.
-            pattern: String.raw`(?:^|:)(?!text-(?:xs|sm|base|lg|\d?xl)\/)(?:bg|border|caret|decoration|divide|fill|from|outline|ring|shadow|stroke|text|to|via)-[^:]+\/`,
+            pattern: String.raw`(?:^|:)(?!text-(?:xs|sm|base|lg|\d?xl)\/)${COLOR_UTILITY}[^:]+\/`,
+          },
+          {
+            message:
+              "Give the element classes of its own, instead of styling it from around it.",
+            // Such as `*:border-0`, `**:[input]:block`, `[&>*]:p-2` or `[&_svg]:size-4`.
+            pattern: String.raw`(?:^|:)(?:\*{1,2}:|\[[^\]]*&\)?[\s_>+~])`,
+          },
+          {
+            message:
+              "Use a `tv` variant, as this is set once, so that a `className` can override it.",
+            // But not `group-orientation-*`, for an element that isn't given it.
+            pattern: "(?:^|:)(?:layout|orientation)-[a-z]+:",
           },
         ],
       },
@@ -212,7 +335,7 @@ const tailwindComponents = {
   },
   settings: {
     "better-tailwindcss": {
-      entryPoint: "packages/components/src/test/screenshot.css",
+      entryPoint: COMPONENTS_CSS,
     },
   },
 };
@@ -286,6 +409,23 @@ const SHARED_PROPS = {
 };
 
 /** @type {import('eslint').Linter.Config} */
+const classes = {
+  files: ["packages/components/src/**"],
+  ignores: ["**/examples/**", "**/*.test.*"],
+  name: "ui-kit/classes",
+  plugins: { "ui-kit": UI_KIT },
+  rules: { "ui-kit/class-order": "error" },
+};
+
+/** @type {import('eslint').Linter.Config} */
+const transitions = {
+  files: SOURCE_FILES,
+  name: "ui-kit/transitions",
+  plugins: { "ui-kit": UI_KIT },
+  rules: { "ui-kit/transition": "error" },
+};
+
+/** @type {import('eslint').Linter.Config} */
 const modules = {
   files: [
     "packages/components/src/components/*/*.tsx",
@@ -293,7 +433,7 @@ const modules = {
   ],
   ignores: ["**/*.test.*"],
   name: "ui-kit/modules",
-  plugins: { "ui-kit": { rules: { "module-order": moduleOrder } } },
+  plugins: { "ui-kit": UI_KIT },
   rules: {
     "perfectionist/sort-modules": "off",
     "ui-kit/module-order": "error",
@@ -370,6 +510,8 @@ export default defineConfig([
   tailwindComponents,
   tailwindDocs,
   components,
+  classes,
+  transitions,
   modules,
   jsdoc,
   examples,

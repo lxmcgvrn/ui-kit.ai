@@ -23,13 +23,13 @@ import {
   SubmenuTrigger as RACSubmenuTrigger,
 } from "react-aria-components";
 import { flushSync } from "react-dom";
-import { twMerge } from "tailwind-variants";
+import { tv, twMerge } from "tailwind-variants";
 
 import type { OptionsSchema } from "../../types/options";
 
 import {
   collectionGridItemStyles,
-  collectionItemTextStyles,
+  collectionGridItemTextStyles,
   collectionPopoverStyles,
 } from "../../styles/collection";
 import { Button } from "../button/button";
@@ -133,15 +133,10 @@ function FilterMenuSubmenu({ children, name }: FilterMenuPartProps) {
   return (
     <RACSubmenuTrigger>
       <RACMenuItem
-        className={twMerge(
-          collectionGridItemStyles(),
-          "open:bg-tint-lo-contrast",
-        )}
+        className={({ isFocusVisible }) => submenuStyles({ isFocusVisible })}
         textValue={name}
       >
-        <span className={twMerge(collectionItemTextStyles(), "col-start-2")}>
-          {name}
-        </span>
+        <span className={collectionGridItemTextStyles()}>{name}</span>
         <IconChevronRight aria-hidden />
       </RACMenuItem>
       <Popover>{children}</Popover>
@@ -149,6 +144,15 @@ function FilterMenuSubmenu({ children, name }: FilterMenuPartProps) {
   );
 }
 FilterMenuSubmenu.displayName = "FilterMenuSubmenu";
+
+const submenuStyles = tv({
+  extend: collectionGridItemStyles,
+  variants: {
+    isFocusVisible: {
+      false: "open:bg-tint-lo-contrast",
+    },
+  },
+});
 
 interface FilterMenuFieldProps extends FilterMenuPartProps {
   onRemove: () => void;
@@ -192,7 +196,7 @@ function FilterMenuField({
             variant="tertiary"
           >
             {name}{" "}
-            <span className="text-hi-contrast truncate">
+            <span className="truncate text-hi-contrast">
               {picked.join(", ")}
             </span>
           </Button>

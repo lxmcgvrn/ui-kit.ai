@@ -5,30 +5,26 @@ import { tv } from "tailwind-variants";
  */
 export const overlayStyles = tv({
   base: [
-    "border-lo-contrast bg-base-raised text-hi-contrast rounded-sm border",
-    "forced-colors:bg-[Canvas]",
-    // transition
-    "transition-[opacity,translate] duration-200 ease-out will-change-transform",
-    "translate-y-0",
-    "translate-x-0",
-    // transform origin
-    "[--origin-x:0]",
-    "[--origin-y:0]",
-    // placement
-    "placement-top:[--origin-y:var(--spacing)]",
-    "placement-right:[--origin-x:--spacing(-1)]",
-    "placement-bottom:[--origin-y:--spacing(-1)]",
+    "[--origin-x:0] [--origin-y:0]",
+    "translate-0",
+    "text-hi-contrast",
+    "bg-base-raised",
+    "rounded-sm border border-lo-contrast",
+    "transform-gpu duration-150 ease-out",
+    "motion-safe:transition-[opacity,translate]",
     "placement-left:[--origin-x:var(--spacing)]",
-    // entering
-    "entering:opacity-0",
-    "entering:translate-y-(--origin-y)",
+    "placement-right:[--origin-x:--spacing(-1)]",
+    "placement-top:[--origin-y:var(--spacing)]",
+    "placement-bottom:[--origin-y:--spacing(-1)]",
     "entering:translate-x-(--origin-x)",
-    // exiting
-    "exiting:ease-in",
-    "exiting:opacity-0",
-    "exiting:translate-y-(--origin-y)",
+    "entering:translate-y-(--origin-y)",
+    "entering:opacity-0",
     "exiting:translate-x-(--origin-x)",
-    "exiting:pointer-events-none", // ensure content behind is immediately interactive
+    "exiting:translate-y-(--origin-y)",
+    "exiting:opacity-0",
+    "exiting:pointer-events-none",
+    "exiting:ease-in",
+    "forced-colors:bg-[Canvas]",
   ],
 });
 
@@ -37,11 +33,13 @@ export const overlayStyles = tv({
  */
 export const overlayArrowStyles = tv({
   base: [
-    "block fill-(--theme-default-bg-base-raised)",
+    "block",
+    "fill-(--theme-default-bg-base-raised)",
     "stroke-(--theme-default-border-lo-contrast) stroke-1",
-    "group-placement-left:-rotate-90",
-    "group-placement-right:rotate-90",
-    "group-placement-bottom:rotate-180",
-    "forced-colors:fill-[Canvas] forced-colors:stroke-[ButtonBorder]",
+    "group-placement-left/overlay-arrow:-rotate-90",
+    "group-placement-right/overlay-arrow:rotate-90",
+    "group-placement-bottom/overlay-arrow:rotate-180",
+    "forced-colors:fill-[Canvas]",
+    "forced-colors:stroke-[ButtonBorder]",
   ],
 });

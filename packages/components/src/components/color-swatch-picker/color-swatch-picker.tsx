@@ -7,6 +7,7 @@ import type {
 } from "react-aria-components";
 
 import {
+  composeRenderProps,
   ColorSwatchPicker as RACColorSwatchPicker,
   ColorSwatchPickerItem as RACColorSwatchPickerItem,
 } from "react-aria-components";
@@ -35,14 +36,23 @@ export function ColorSwatchPicker(props: ColorSwatchPickerProps) {
   return (
     <RACColorSwatchPicker
       {...props}
-      className={mergeClassName(
-        "layout-stack:flex-col flex w-fit flex-wrap gap-1",
-        props.className,
+      className={composeRenderProps(props.className, (className, { layout }) =>
+        colorSwatchPickerStyles({ className, layout }),
       )}
     />
   );
 }
 ColorSwatchPicker.displayName = "ColorSwatchPicker";
+
+const colorSwatchPickerStyles = tv({
+  base: ["flex flex-wrap gap-1", "w-fit"],
+  variants: {
+    layout: {
+      grid: "flex-row",
+      stack: "flex-col",
+    },
+  },
+});
 
 /* -----------------------------------------------------------------------------
  * ColorSwatchPickerItem
@@ -75,13 +85,15 @@ ColorSwatchPickerItem.displayName = "ColorSwatchPickerItem";
 
 const itemStyles = tv({
   base: [
-    "cursor-pointer rounded-lg border-2 border-transparent p-0.5",
-    "transition-colors ease-out",
+    "p-0.5",
+    "text-hi-contrast",
+    "rounded-lg border-2 border-transparent",
+    "cursor-pointer focus-ring",
+    "duration-150 ease-out motion-safe:transition-colors",
     "hover:border-md-contrast",
-    "focus-ring",
-    "disabled:cursor-not-allowed disabled:opacity-50",
     "pressed:border-hi-contrast",
-    "text-hi-contrast selected:border-current",
+    "disabled:cursor-not-allowed disabled:opacity-50",
+    "selected:border-current",
     "selected:forced-colors:border-[Highlight]",
   ],
 });

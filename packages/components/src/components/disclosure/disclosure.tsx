@@ -20,8 +20,8 @@ import { tv } from "tailwind-variants";
 
 import { mergeClassName } from "../../lib/merge-class-name";
 import {
-  collectionItemStyles,
-  collectionStyles,
+  collectionListItemStyles,
+  collectionListStyles,
 } from "../../styles/collection";
 
 /* -----------------------------------------------------------------------------
@@ -44,7 +44,7 @@ export function Disclosure({ children, className, ...props }: DisclosureProps) {
   return (
     <RACDisclosure
       {...props}
-      className={mergeClassName([collectionStyles(), "w-full"], className)}
+      className={mergeClassName(collectionListStyles(), className)}
     >
       {children}
     </RACDisclosure>
@@ -84,9 +84,8 @@ DisclosurePanel.displayName = "DisclosurePanel";
 
 const disclosurePanelStyles = tv({
   base: [
-    "text-lo-contrast text-sm",
-    // lines its text up with the button's, which comes after a chevron
     "ps-7.5 pe-2",
+    "text-sm text-lo-contrast",
     // a closed panel takes no space
     "not-aria-hidden:pt-1 not-aria-hidden:pb-2",
   ],
@@ -114,25 +113,45 @@ export function DisclosureButton({
   return (
     <RACButton
       {...props}
-      className={mergeClassName(
-        [collectionItemStyles(), "flex w-full gap-2 text-start"],
+      className={composeRenderProps(
         className,
+        (className, { isFocusVisible }) =>
+          triggerStyles({ className, isFocusVisible }),
       )}
       slot="trigger"
     >
       {composeRenderProps(children, (children) => (
         <>
-          <IconChevronRight
-            aria-hidden
-            className="transition-transform ease-out in-aria-expanded:rotate-90"
-          />
-          <span className="text-hi-contrast flex-1 py-1.25">{children}</span>
+          <IconChevronRight aria-hidden className={chevronStyles()} />
+          <span className={labelStyles()}>{children}</span>
         </>
       ))}
     </RACButton>
   );
 }
 DisclosureButton.displayName = "DisclosureButton";
+
+const triggerStyles = tv({
+  base: ["w-full", "text-start"],
+  extend: collectionListItemStyles,
+});
+
+const chevronStyles = tv({
+  base: [
+    "transform-gpu duration-150 ease-out",
+    "motion-safe:transition-transform",
+    "in-aria-expanded:rotate-90",
+  ],
+});
+
+const labelStyles = tv({
+  base: [
+    "flex-1",
+    "py-1.25",
+    "text-hi-contrast",
+    "group-focus-visible/item:text-on-accent",
+  ],
+});
 
 /* -----------------------------------------------------------------------------
  * DisclosureGroup

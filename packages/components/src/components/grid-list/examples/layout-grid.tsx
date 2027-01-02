@@ -18,21 +18,21 @@ export default function GridListLayoutGrid() {
         layout="grid"
       >
         <GridListItem
-          className="border-lo-contrast flex-col border p-3"
+          className="flex-col border border-lo-contrast p-3"
           textValue="Notes"
         >
           <IconFileTypePdf />
           <GridListItemText>Notes</GridListItemText>
         </GridListItem>
         <GridListItem
-          className="border-lo-contrast flex-col border p-3"
+          className="flex-col border border-lo-contrast p-3"
           textValue="Logo"
         >
           <IconFileTypeSvg />
           <GridListItemText>Logo</GridListItemText>
         </GridListItem>
         <GridListItem
-          className="border-lo-contrast flex-col border p-3"
+          className="flex-col border border-lo-contrast p-3"
           textValue="Homepage"
         >
           <IconFileTypePng />

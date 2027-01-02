@@ -160,11 +160,11 @@ test("allows overriding each part's styles with `className`", async () => {
   const footer = screen.getByTestId("footer");
   await expect.element(modal).toHaveClass("items-center");
   await expect.element(dialog).toHaveClass("outline-0");
-  await expect.element(header).toHaveClass("p-4");
+  await expect.element(header).toHaveClass("px-4");
   await expect.element(title).toHaveClass("text-base");
   await expect.element(closeButton).toHaveClass("px-2");
-  await expect.element(content).toHaveClass("p-4");
-  await expect.element(footer).toHaveClass("p-4");
+  await expect.element(content).toHaveClass("px-4");
+  await expect.element(footer).toHaveClass("px-4");
 
   await screen.rerender(
     parts({
@@ -183,15 +183,15 @@ test("allows overriding each part's styles with `className`", async () => {
   await expect.element(dialog).toHaveClass("outline-1");
   await expect.element(dialog).not.toHaveClass("outline-0");
   await expect.element(header).toHaveClass("p-6");
-  await expect.element(header).not.toHaveClass("p-4");
+  await expect.element(header).not.toHaveClass("px-4");
   await expect.element(title).toHaveClass("text-xl");
   await expect.element(title).not.toHaveClass("text-base");
   await expect.element(closeButton).toHaveClass("px-8");
   await expect.element(closeButton).not.toHaveClass("px-2");
   await expect.element(content).toHaveClass("p-6");
-  await expect.element(content).not.toHaveClass("p-4");
+  await expect.element(content).not.toHaveClass("px-4");
   await expect.element(footer).toHaveClass("p-6");
-  await expect.element(footer).not.toHaveClass("p-4");
+  await expect.element(footer).not.toHaveClass("px-4");
 });
 
 test("gives refs to each of its parts", async () => {

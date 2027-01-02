@@ -25,6 +25,81 @@ Workflows that run on `main` set `cache-mode: none`, and only the checks that sa
 caches for pull requests get `write-only`. Nothing on `main` reads a cache, because
 a poisoned one could end up in a release.
 
+## Writing styles
+
+Every list of classes has the same shape, and `eslint --fix` sorts it, with no
+blank lines:
+
+1. **Name**: `group/field` or `@container/main`, which other classes refer to. A plain
+   `group` would also answer to one around it, so lint asks for a name.
+2. **At rest**, with a string for each of these, in this order:
+   - **Icons**: `svg-lh`, which sizes the icons inside.
+   - **Variables**: those we set, such as `[--choice-gap:0px]` or `intent-error`.
+   - **Position**: `absolute`, `inset-0`, `z-10`, and moving, turning or scaling.
+   - **Layout**: flex and grid.
+   - **Spacing**: margin and padding.
+   - **Size**: width, height, and their limits.
+   - **Text**: size, weight, color, alignment and wrapping.
+   - **Background**: its color, and any fill or stroke.
+   - **Edges**: border width and color, and corners.
+   - **Overflow**: scrolling, scrollbars and clipping.
+   - **Shadow**: `shadow-xs` and the like.
+   - **Effects**: opacity, blur, masks and blending.
+   - **Interaction**: cursor, focus ring and text selection.
+   - **Motion**: transitions, with `transform-gpu`, and animations.
+3. **Variants**, with a string for each: `hover:`, `pressed:`, `focus:` and `disabled:`,
+   then the rest in the order of Tailwind's CSS. `not-first:` goes below `first:`.
+4. **`before:` and `after:`**, with the variants that change them, as each is a box of
+   its own: `hover:before:` goes here.
+5. **Forced colors**, for people who replace a site's colors with their own.
+
+```ts
+"group/row",
+"svg-lh",
+"inline-flex items-center gap-1.5",
+"px-4 py-1.25",
+"text-sm font-medium text-lo-contrast",
+"bg-transparent",
+"rounded-sm border border-md-contrast",
+"cursor-pointer focus-ring",
+"duration-150 ease-out motion-safe:transition-colors",
+"hover:border-hi-contrast hover:bg-tint-lo-contrast",
+"pressed:border-hi-contrast pressed:bg-tint-md-contrast",
+"disabled:cursor-not-allowed disabled:opacity-50",
+"has-data-[slot=slot-left]:pl-3",
+"has-data-[slot=slot-right]:pr-3",
+"selected:bg-tint-md-contrast",
+"selected:pressed:bg-tint-hi-contrast",
+"forced-colors:border-[ButtonBorder]",
+```
+
+- **Comment only on a class that looks wrong, or safe to remove, but isn't**, and say
+  why, above its string. Sorting moves a comment with its string, so never use one as
+  a heading, and name the class if the string holds others.
+- **Give a class that needs `eslint-disable-next-line` a string of its own**, so that the
+  rule still covers the rest. Sorting keeps it apart.
+- **Put what changes with the width below the group it changes**, such as
+  `"md:rounded-lg"` right below `"rounded-none border"`.
+- **Keep a string to 60 characters.** A variant that's longer is split into the same
+  groups, in the same order, as the classes at rest.
+- **Put only strings in a list**. Take another component's styles with `extend`, and use
+  a variant for a condition.
+- **Put the state that a string is for first**, such as `pressed:hover:` for a press that
+  has to win over a hover.
+- **Group every list in `tv`**, however short, such as `["w-full", "flex"]`. Classes
+  that are all in one group are a plain string. Prettier sorts a plain `className`.
+- **Use `tv` for anything more**, such as a condition, an `intent` or another
+  component's styles, which it takes with `extend`. `twMerge` and `mergeClassName`
+  only add a `className` to one string or `tv` call.
+- **Put what every value of a variant shares in `base`**, such as a `border` whose
+  color is all that changes, so that each value holds only what's different.
+- **Use a default and an exception if a state and its opposite set the same thing**, such
+  as `mr-px` and `last:mr-1`, not `not-last:mr-px`. A `className` can override a default.
+- **Use a selector for a state**, such as `pressed:`, and a `tv` variant for what's
+  set once, such as an orientation, on the element that React Aria gives it to. A
+  `className` can't override a selector, as it's more specific than a plain class.
+- **Style an element with its own classes**, not its parent's, such as `*:block`.
+
 ## Hover and press
 
 Hovering moves a color one step away from the page, and pressing moves it one
@@ -36,23 +111,27 @@ more, so every control answers in the same way:
 | Tinted, such as a tag                      | `bg-tint-lo-contrast`   | `bg-tint-md-contrast`   | `bg-tint-hi-contrast`   |
 | Solid, such as a primary button            | `bg-accent-lo-contrast` | `bg-accent-md-contrast` | `bg-accent-hi-contrast` |
 
-Write one string per state, next to the component's other styles, in this order:
-
-```ts
-"border-md-contrast text-lo-contrast bg-transparent",
-"hover:border-hi-contrast hover:bg-tint-lo-contrast",
-"focus-visible:border-hi-contrast",
-"pressed:border-hi-contrast pressed:bg-tint-md-contrast",
-"disabled:cursor-not-allowed disabled:opacity-50",
-```
-
 - **Repeat in `pressed:` what `hover:` changes.** A touchscreen never hovers, so
   a press has to stand out from rest on its own.
-- **Put `selected:` last, then `selected:pressed:`.** `selected:` wins over
-  `pressed:`, so without the second, pressing what's selected shows nothing. If
-  being selected changes every state, as in a checkbox, use a variant instead.
-- **Use the theme's colors**, not opacity or a mix. Animate them with
-  `transition-colors ease-out`, and leave the duration to the theme.
+- **Add `selected:pressed:` to `selected:`.** `selected:` wins over `pressed:`, so
+  without the second, pressing what's selected shows nothing. If being selected
+  changes every state, as in a checkbox, use a variant instead.
+- **Set the text color wherever you set a background**, such as `text-on-accent` on an
+  accent. A background changes nothing else, so style each thing on it too.
+- **Use the theme's colors**, not one of your own, such as `text-[white]`, nor opacity
+  or a mix. Animate them with `motion-safe:transition-colors`.
+
+## Transitions
+
+Lint checks these, and `eslint --fix` adds what's missing:
+
+- **Start it with `motion-safe:`**, so that it only runs for people who haven't asked for
+  less motion. Tailwind doesn't do this for us.
+- **Name what changes**, such as `transition-colors` or `transition-[opacity,scale]`. A
+  plain `transition` animates everything else too.
+- **Set a duration**: `duration-150`, or `duration-300` or `duration-450` for something
+  larger. Set an easing too, which is `ease-out` unless something is leaving.
+- **Add `transform-gpu` to what moves**, turns or changes size.
 
 ## Documenting components
 

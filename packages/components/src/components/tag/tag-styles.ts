@@ -1,15 +1,16 @@
 import { tv } from "tailwind-variants";
 
-export const tagVariants = tv({
+import { intentStyles } from "../../styles/intent";
+
+export const tagStyles = tv({
   base: [
-    "text-center text-sm font-medium",
-    // 'shadow-xs',
-    "inline-flex shrink-0 items-center justify-center gap-1.5",
-    "focus-ring rounded-full border",
-    "transition-colors ease-out",
     "svg-lh",
-    // padding
+    "inline-flex shrink-0 items-center justify-center gap-1.5",
     "px-3 py-px",
+    "text-center text-sm font-medium",
+    "rounded-full border",
+    "focus-ring",
+    "duration-150 ease-out motion-safe:transition-colors",
     "has-data-[slot=slot-left]:pl-1.5",
     "has-data-[slot=slot-right]:pr-1.5",
   ],
@@ -17,14 +18,19 @@ export const tagVariants = tv({
     isDashed: false,
     variant: "default",
   },
+  extend: intentStyles,
   variants: {
     isDashed: {
       false: "border-solid",
       true: "border-dashed",
     },
     variant: {
-      default: "bg-tint-lo-contrast border-md-contrast text-lo-contrast",
-      solid: "bg-accent-lo-contrast border-md-contrast text-on-accent",
+      default: [
+        "text-lo-contrast",
+        "bg-tint-lo-contrast",
+        "border-md-contrast",
+      ],
+      solid: ["text-on-accent", "bg-accent-lo-contrast", "border-md-contrast"],
     },
   },
 });
@@ -32,8 +38,8 @@ export const tagVariants = tv({
 /**
  * A tag that can be pressed, such as a `TagButton` or `TagLink`.
  */
-export const pressableTagVariants = tv({
-  extend: tagVariants,
+export const pressableTagStyles = tv({
+  extend: tagStyles,
   variants: {
     variant: {
       default: [

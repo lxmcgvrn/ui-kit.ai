@@ -7,7 +7,7 @@ import { TextArea as RACTextArea } from "react-aria-components";
 import { tv } from "tailwind-variants";
 
 import { mergeClassName } from "../../lib/merge-class-name";
-import { fieldVariants } from "../../styles/field-variants";
+import { fieldStyles } from "../../styles/field";
 
 export interface TextAreaProps extends RACTextAreaProps {
   /**
@@ -44,6 +44,6 @@ export const TextArea = ({ isBorderless, ref, ...props }: TextAreaProps) => {
 TextArea.displayName = "TextArea";
 
 const textAreaStyles = tv({
-  base: "min-h-24 w-full resize-y",
-  extend: fieldVariants,
+  base: ["min-h-24 w-full", "resize-y"],
+  extend: fieldStyles,
 });

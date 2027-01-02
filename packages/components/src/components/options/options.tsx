@@ -2,6 +2,7 @@ import type { ListBoxItemProps as RACListBoxItemProps } from "react-aria-compone
 
 import { IconCheck } from "@tabler/icons-react";
 import {
+  composeRenderProps,
   Collection as RACCollection,
   Header as RACHeader,
   ListBoxItem as RACListBoxItem,
@@ -10,7 +11,7 @@ import {
   MenuSection as RACMenuSection,
   Text as RACText,
 } from "react-aria-components";
-import { twMerge } from "tailwind-variants";
+import { tv } from "tailwind-variants";
 
 import type {
   OptionsItemSchema,
@@ -21,11 +22,10 @@ import type {
 import type { ListBox } from "../list-box/list-box";
 import type { Menu } from "../menu/menu";
 
-import { mergeClassName } from "../../lib/merge-class-name";
 import {
   collectionGridItemStyles,
+  collectionGridItemTextStyles,
   collectionHeaderStyles,
-  collectionItemTextStyles,
   collectionSubgridStyles,
 } from "../../styles/collection";
 import { AnimatedIcon } from "../animated-icon/animated-icon";
@@ -78,23 +78,21 @@ function OptionsItem<TType extends OptionType>({
     <Component
       {...props}
       aria-label={props.textValue}
-      className={mergeClassName(
-        [collectionGridItemStyles(), intent],
+      className={composeRenderProps(
         className,
+        (className, { isFocusVisible }) =>
+          collectionGridItemStyles({ className, intent, isFocusVisible }),
       )}
     >
       {({ isSelected, selectionMode }) => (
         <>
           {props.icon}
-          <div className={twMerge(collectionItemTextStyles(), "col-start-2")}>
+          <div className={collectionGridItemTextStyles()}>
             <span className="block truncate">
               {props.children ?? props.textValue}
             </span>
             {props.description != null ? (
-              <RACText
-                className="text-lo-contrast block truncate"
-                slot="description"
-              >
+              <RACText className={descriptionStyles()} slot="description">
                 {props.description}
               </RACText>
             ) : null}
@@ -111,6 +109,14 @@ function OptionsItem<TType extends OptionType>({
   );
 }
 OptionsItem.displayName = "OptionsItem";
+
+const descriptionStyles = tv({
+  base: [
+    "block",
+    "truncate text-lo-contrast",
+    "group-focus-visible/item:text-on-accent",
+  ],
+});
 
 type OptionsSectionProps<TType extends OptionType> =
   OptionsSectionSchema<TType> & {
@@ -132,7 +138,7 @@ function OptionsSection<TType extends OptionType>({
   const Component = type === "listbox" ? RACListBoxSection : RACMenuSection;
 
   return (
-    <Component className={twMerge(collectionSubgridStyles(), "not-last:mb-2")}>
+    <Component className={sectionStyles()}>
       {props.textValue != null ? (
         <RACHeader className={collectionHeaderStyles()}>
           {props.textValue}
@@ -152,3 +158,8 @@ function OptionsSection<TType extends OptionType>({
   );
 }
 OptionsSection.displayName = "OptionsSection";
+
+const sectionStyles = tv({
+  base: "not-last:mb-2",
+  extend: collectionSubgridStyles,
+});

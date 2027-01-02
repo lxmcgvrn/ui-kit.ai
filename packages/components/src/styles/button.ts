@@ -1,24 +1,33 @@
 import { tv } from "tailwind-variants";
 
+import { intentStyles } from "./intent";
+
 export const buttonStyles = tv({
   base: [
-    "focus-ring rounded-sm",
-    "in-data-field-group:focus-visible:outline-0",
-    "border in-data-field-group-segment:border-0",
+    "svg-lh",
     "inline-flex shrink-0 items-center justify-center gap-1.5",
-    "text-center text-sm font-medium",
-    "cursor-pointer",
-    "transition-colors ease-out",
     "px-4 py-1.25",
+    "text-center text-sm font-medium",
+    "rounded-sm border",
+    "cursor-pointer focus-ring",
+    "duration-150 ease-out motion-safe:transition-colors",
+    "disabled:cursor-not-allowed disabled:opacity-50",
+    "in-data-field-group:focus-visible:outline-0",
+    "in-data-field-group-segment:border-0",
     "has-data-[slot=slot-left]:pl-3",
     "has-data-[slot=slot-right]:pr-3",
-    "svg-lh",
-    "disabled:cursor-not-allowed",
-    "disabled:opacity-50",
+  ],
+  compoundVariants: [
+    {
+      className: "text-lo-contrast",
+      intent: ["error", "success", "warning"],
+      variant: "tertiary",
+    },
   ],
   defaultVariants: {
     variant: "primary",
   },
+  extend: intentStyles,
   variants: {
     isIcon: {
       false: "in-data-field-group-segment:px-3",
@@ -26,21 +35,26 @@ export const buttonStyles = tv({
     },
     variant: {
       primary: [
-        "on-accent text-on-accent",
+        "text-on-accent",
+        "bg-accent-lo-contrast",
+        "border-md-contrast",
         "shadow-xs",
-        "border-md-contrast bg-accent-lo-contrast",
         "hover:bg-accent-md-contrast",
         "pressed:bg-accent-hi-contrast",
       ],
       secondary: [
+        "text-lo-contrast",
+        "bg-transparent",
+        "border-md-contrast",
         "shadow-xs",
-        "border-md-contrast text-lo-contrast bg-transparent",
         "hover:border-hi-contrast hover:bg-tint-lo-contrast",
-        "focus-visible:border-hi-contrast",
         "pressed:border-hi-contrast pressed:bg-tint-md-contrast",
+        "focus-visible:border-hi-contrast",
       ],
       tertiary: [
-        "text-lo-contrast border-transparent bg-transparent",
+        "text-inherit",
+        "bg-transparent",
+        "border-transparent",
         "hover:bg-tint-lo-contrast",
         "pressed:bg-tint-md-contrast",
       ],

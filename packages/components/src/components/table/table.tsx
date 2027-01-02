@@ -65,15 +65,21 @@ export function Table({ className, isCompact, ...props }: TableProps) {
   return (
     <RACTable
       {...props}
-      className={mergeClassName(
-        "group/table w-full border-separate border-spacing-0 focus:outline-0",
-        className,
-      )}
+      className={mergeClassName(tableStyles(), className)}
       data-compact={isCompact === true || undefined}
     />
   );
 }
 Table.displayName = "Table";
+
+const tableStyles = tv({
+  base: [
+    "group/table",
+    "border-separate border-spacing-0",
+    "w-full",
+    "focus:outline-0",
+  ],
+});
 
 /* -----------------------------------------------------------------------------
  * Cell
@@ -128,13 +134,13 @@ Cell.displayName = "Cell";
 
 const cellStyles = tv({
   base: [
-    "text-sm",
     "px-4 py-2",
-    "transition-colors",
+    "text-sm",
+    "border-b border-lo-contrast",
     "focus-ring-inset",
-    "group-data-compact/table:first:pl-0 group-data-compact/table:last:pr-0",
-    // border styles
-    "border-lo-contrast border-b group-last/row:border-b-0",
+    "group-last/row:border-b-0",
+    "group-data-compact/table:first:pl-0",
+    "group-data-compact/table:last:pr-0",
   ],
   defaultVariants: {
     alignment: "start",
@@ -157,7 +163,7 @@ const cellSkeletonStyles = tv({
     alignment: {
       center: "mx-auto",
       end: "ml-auto",
-      start: "",
+      start: "mr-auto",
     },
   },
 });
@@ -200,14 +206,10 @@ export function Column({
       {(renderProps) => (
         <div className="flex items-center">
           <RACGroup
-            className={() =>
-              twMerge(
-                columnStyles({ alignment }),
-                typeof className === "function"
-                  ? className({ ...renderProps, defaultClassName: "" })
-                  : className,
-              )
-            }
+            className={mergeClassName(
+              columnStyles({ alignment }),
+              className,
+            )({ ...renderProps, defaultClassName: undefined })}
             role="presentation"
             tabIndex={-1}
           >
@@ -233,24 +235,24 @@ Column.displayName = "Column";
 const columnWrapperStyles = tv({
   base: [
     "group/column",
-    "border-lo-contrast border-b",
-    "[&:focus-within]:z-20 [&:hover]:z-20",
-    "text-lo-contrast hover:text-hi-contrast",
     "align-bottom",
-    "cursor-default hover:cursor-pointer",
+    "text-lo-contrast",
+    "border-b border-lo-contrast",
+    "cursor-default",
+    "hover:cursor-pointer hover:text-hi-contrast",
+    "[&:focus-within]:z-20",
+    "[&:hover]:z-20",
   ],
 });
 
 const columnStyles = tv({
   base: [
-    "text-sm",
-    "text-start",
+    "flex flex-1 items-center gap-1",
     "px-4 py-2",
+    "text-start text-sm font-semibold",
+    "focus-ring-inset",
     "group-data-compact/table:group-first/column:pl-0",
     "group-data-compact/table:group-last/column:pr-0",
-    "font-semibold",
-    "flex flex-1 items-center gap-1",
-    "focus-ring-inset",
   ],
   variants: {
     alignment: {
@@ -267,15 +269,7 @@ function ColumnSortControl({
   sortDirection: RACSortDirection | undefined;
 }) {
   return (
-    <span
-      className={twMerge(
-        "flex",
-        "svg-lh",
-        "transition-opacity",
-        "forced-colors:text-[ButtonText]",
-        !sortDirection ? "opacity-50" : null,
-      )}
-    >
+    <span className={sortControlStyles({ isSorted: Boolean(sortDirection) })}>
       <AnimatedIcon>
         {sortDirection ? (
           SORT_ICONS[sortDirection]
@@ -287,6 +281,20 @@ function ColumnSortControl({
   );
 }
 ColumnSortControl.displayName = "ColumnSortControl";
+
+const sortControlStyles = tv({
+  base: [
+    "svg-lh",
+    "flex",
+    "duration-150 ease-out motion-safe:transition-opacity",
+    "forced-colors:text-[ButtonText]",
+  ],
+  variants: {
+    isSorted: {
+      false: "opacity-50",
+    },
+  },
+});
 
 const SORT_ICONS = {
   ascending: <IconArrowUp aria-hidden />,
@@ -312,9 +320,7 @@ export function ResizableTableContainer(props: ResizableTableContainerProps) {
     <RACResizableTableContainer
       {...props}
       className={twMerge(
-        "relative",
-        "w-full",
-        "scrollbar-thin overflow-auto",
+        "relative w-full scrollbar-thin overflow-auto",
         props.className,
       )}
     />
@@ -373,13 +379,15 @@ Row.displayName = "Row";
 const rowStyles = tv({
   base: [
     "group/row",
+    "relative",
     "w-full",
-    "focus-ring-inset relative",
     "text-hi-contrast",
-    "transition-colors ease-out",
-    "hover:bg-tint-lo-contrast hover:cursor-pointer hover:select-none",
+    "focus-ring-inset",
+    "duration-150 ease-out motion-safe:transition-colors",
+    "hover:bg-tint-lo-contrast",
+    "hover:cursor-pointer hover:select-none",
     "pressed:bg-tint-md-contrast",
-    "disabled:text-placeholder disabled:cursor-not-allowed",
+    "disabled:cursor-not-allowed disabled:text-placeholder",
     "selected:bg-tint-lo-contrast selected:select-none",
     "selected:pressed:bg-tint-md-contrast",
   ],

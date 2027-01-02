@@ -13,23 +13,16 @@ import {
   DialogTrigger,
   EmptyState,
   Input,
+  ItemIcon,
   Kbd,
   Menu,
   SearchField,
   useKbd,
 } from "@ui-kit.ai/components";
 import { useRef, useState } from "react";
-import { tv } from "tailwind-variants";
 
 import { GUIDES } from "../lib/guides";
 import { usePages } from "./providers/pages-provider";
-
-const iconFrameStyles = tv({
-  base: [
-    "bg-tint-hi-contrast size-8 rounded-sm text-base",
-    "flex items-center justify-center",
-  ],
-});
 
 export function DocsSearchDialog() {
   const items: OptionsSchema<"listbox">[] = [
@@ -43,7 +36,7 @@ export function DocsSearchDialog() {
   ].map(({ description, href, icon, title }) => ({
     description,
     href,
-    icon: <div className={iconFrameStyles()}>{icon}</div>,
+    icon: <ItemIcon>{icon}</ItemIcon>,
     id: title,
     textValue: title,
   }));
@@ -66,14 +59,14 @@ export function DocsSearchDialog() {
         variant="secondary"
       >
         <IconSearch className="text-lo-contrast" />
-        <span className="text-lo-contrast shrink-0">⌘K</span>
+        <span className="shrink-0 text-lo-contrast">⌘K</span>
       </Button>
       {/* ⌘K opens it from anywhere, so focus would return to the last link clicked. */}
       <DialogModalOverlay restoreFocus={searchButtonRef}>
         <DialogModal>
-          <Dialog className="w-full md:h-[50vh]!" width="md">
+          <Dialog className="w-full md:h-[50vh]" width="md">
             <Autocomplete>
-              <DialogHeader className="border-lo-contrast border-b py-2 pr-4 pl-2">
+              <DialogHeader className="border-b border-lo-contrast py-2 pr-4 pl-2">
                 <SearchField aria-label="Search..." autoFocus>
                   <Input
                     className="focus-visible:outline-0"
@@ -84,7 +77,7 @@ export function DocsSearchDialog() {
                 </SearchField>
                 <Kbd>Esc</Kbd>
               </DialogHeader>
-              <DialogContent className="grid p-1!">
+              <DialogContent className="grid p-1">
                 <Menu
                   items={items}
                   renderEmptyState={() => (

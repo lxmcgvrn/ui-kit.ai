@@ -136,16 +136,18 @@ test("allows overriding each part's styles with `className`", async () => {
   const field = screen.getByTestId("field");
   const clearButton = screen.getByRole("button");
   await expect.element(field).toHaveClass("w-full");
-  await expect.element(clearButton).toHaveClass("group-empty:invisible");
+  await expect.element(clearButton).toHaveClass("group-empty/field:invisible");
 
   await screen.rerender(
-    parts({ clearButton: "group-empty:visible", field: "w-64" }),
+    parts({ clearButton: "group-empty/field:visible", field: "w-64" }),
   );
 
   await expect.element(field).toHaveClass("w-64");
   await expect.element(field).not.toHaveClass("w-full");
-  await expect.element(clearButton).toHaveClass("group-empty:visible");
-  await expect.element(clearButton).not.toHaveClass("group-empty:invisible");
+  await expect.element(clearButton).toHaveClass("group-empty/field:visible");
+  await expect
+    .element(clearButton)
+    .not.toHaveClass("group-empty/field:invisible");
 });
 
 test("gives refs to each of its parts", async () => {

@@ -9,7 +9,9 @@ test("returns the component's classes when it has no `className`", () => {
 });
 
 test("adds a `className`, which wins where they conflict", () => {
-  expect(mergeClassName("flex p-4", "p-2 underline")(state)).toBe(
+  const className = "p-2 underline";
+
+  expect(mergeClassName("flex p-4", className)(state)).toBe(
     "flex p-2 underline",
   );
 });

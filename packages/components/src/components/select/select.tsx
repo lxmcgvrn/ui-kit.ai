@@ -15,13 +15,13 @@ import {
   SelectStateContext as RACSelectStateContext,
   SelectValue as RACSelectValue,
 } from "react-aria-components";
-import { tv, twMerge } from "tailwind-variants";
+import { tv } from "tailwind-variants";
 
 import type { OptionsSchema } from "../../types/options";
 
 import { mergeClassName } from "../../lib/merge-class-name";
 import { collectionPopoverStyles } from "../../styles/collection";
-import { fieldVariants } from "../../styles/field-variants";
+import { fieldStyles } from "../../styles/field";
 import { renderSlot, type SlotNode } from "../../types/slotted-node";
 import { OptionRenderer } from "../options/options";
 import { Popover } from "../popover/popover";
@@ -69,7 +69,7 @@ export function Select<
     <RACSelect
       {...props}
       className={mergeClassName(
-        "group invalid:error relative w-full",
+        "group/field relative w-full invalid:intent-error",
         props.className,
       )}
       ref={ref}
@@ -149,13 +149,7 @@ export function SelectButton({
         className: "text-placeholder svg-lh",
         "data-slot": "slot-left",
       })}
-      <RACSelectValue
-        className={twMerge([
-          "inline-flex flex-1 items-center gap-2",
-          "truncate",
-          "placeholder-shown:text-placeholder",
-        ])}
-      >
+      <RACSelectValue className={selectValueStyles()}>
         {({ defaultChildren, isPlaceholder, selectedText }) =>
           isPlaceholder ? defaultChildren : selectedText
         }
@@ -173,9 +167,19 @@ const selectButtonStyles = tv({
   base: [
     "flex items-center gap-2",
     "pr-2.5",
+    "w-full",
+    "text-start",
+    "cursor-pointer",
     "has-data-[slot=slot-left]:pl-2",
     "has-data-[slot=slot-right]:pr-2",
-    "w-full cursor-pointer text-start",
   ],
-  extend: fieldVariants,
+  extend: fieldStyles,
+});
+
+const selectValueStyles = tv({
+  base: [
+    "inline-flex flex-1 items-center gap-2",
+    "truncate",
+    "placeholder-shown:text-placeholder",
+  ],
 });

@@ -51,7 +51,7 @@ export function Tooltip({ children, ...props }: TooltipProps) {
         }),
       )}
     >
-      <RACOverlayArrow className="group">
+      <RACOverlayArrow className="group/overlay-arrow">
         <svg
           className={overlayArrowStyles()}
           height={8}
@@ -69,7 +69,13 @@ export function Tooltip({ children, ...props }: TooltipProps) {
 Tooltip.displayName = "Tooltip";
 
 const tooltipStyles = tv({
-  base: "inline-flex max-w-xs items-center gap-1 px-2 py-1 text-sm shadow-md",
+  base: [
+    "inline-flex items-center gap-1",
+    "px-2 py-1",
+    "max-w-xs",
+    "text-sm",
+    "shadow-md",
+  ],
   extend: overlayStyles,
 });
 

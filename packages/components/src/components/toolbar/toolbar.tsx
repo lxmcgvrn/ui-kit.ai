@@ -9,6 +9,7 @@ import {
   ToggleButtonGroupContext as RACToggleButtonGroupContext,
   Toolbar as RACToolbar,
 } from "react-aria-components";
+import { tv } from "tailwind-variants";
 
 import { mergeClassName } from "../../lib/merge-class-name";
 
@@ -43,7 +44,7 @@ export function Toolbar({
       <RACToolbar
         {...props}
         className={mergeClassName(
-          "orientation-vertical:flex-col flex w-fit items-center gap-1.5",
+          toolbarStyles({ orientation }),
           props.className,
         )}
         orientation={orientation}
@@ -52,3 +53,13 @@ export function Toolbar({
   );
 }
 Toolbar.displayName = "Toolbar";
+
+const toolbarStyles = tv({
+  base: ["flex items-center gap-1.5", "w-fit"],
+  variants: {
+    orientation: {
+      horizontal: "flex-row",
+      vertical: "flex-col",
+    },
+  },
+});

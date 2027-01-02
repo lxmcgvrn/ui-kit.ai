@@ -150,6 +150,10 @@ export interface CalendarGridProps extends Omit<
   "children"
 > {
   /**
+   * Whether to hide the month's name, such as below menus that show it. Screen readers still read it out.
+   */
+  isCaptionHidden?: boolean;
+  /**
    * A [ref](https://react.dev/learn/manipulating-the-dom-with-refs) to the element's DOM node.
    */
   ref?: ForwardedRef<HTMLTableElement>;
@@ -159,25 +163,26 @@ export interface CalendarGridProps extends Omit<
  * {@linkcode CalendarGrid} is one month of a {@linkcode Calendar} or {@linkcode RangeCalendar}, with its name and a row
  * for each week.
  */
-export function CalendarGrid({ ref, ...props }: CalendarGridProps) {
+export function CalendarGrid({
+  isCaptionHidden = false,
+  ref,
+  ...props
+}: CalendarGridProps) {
   return (
     <RACCalendarGrid
       {...props}
-      className={twMerge(
-        "size-fit border-separate border-spacing-x-0 border-spacing-y-0.5",
-        props.className,
-      )}
+      className={twMerge(calendarGridStyles(), props.className)}
       ref={ref}
     >
-      <caption className="pt-1.25 pb-2">
+      <caption className={isCaptionHidden ? "sr-only" : "pt-1.25 pb-2"}>
         <RACCalendarHeading
-          className="text-hi-contrast text-sm font-medium"
+          className="text-sm font-medium text-hi-contrast"
           offset={props.offset}
         />
       </caption>
       <RACCalendarGridHeader>
         {(day) => (
-          <RACCalendarHeaderCell className="text-lo-contrast h-7.25 w-8.25 text-center text-xs font-normal">
+          <RACCalendarHeaderCell className={headerCellStyles()}>
             {day}
           </RACCalendarHeaderCell>
         )}
@@ -189,6 +194,14 @@ export function CalendarGrid({ ref, ...props }: CalendarGridProps) {
   );
 }
 CalendarGrid.displayName = "CalendarGrid";
+
+const calendarGridStyles = tv({
+  base: ["border-separate border-spacing-x-0 border-spacing-y-0.5", "size-fit"],
+});
+
+const headerCellStyles = tv({
+  base: ["h-7.25 w-8.25", "text-center text-xs font-normal text-lo-contrast"],
+});
 
 function CalendarCell(props: RACCalendarCellProps) {
   const { date } = props;
@@ -202,32 +215,38 @@ function CalendarCell(props: RACCalendarCellProps) {
         isSelectionEnd,
         isSelectionStart,
         isToday,
-      }) => (
-        <>
-          {isRange && (
-            <span
-              className={bandStyles({
-                endsLater:
-                  date.day === date.calendar.getDaysInMonth(date) &&
-                  !isSelectionEnd,
-                startsEarlier: date.day === 1 && !isSelectionStart,
-              })}
-            />
-          )}
-          <span
-            className={dayStyles({
-              isFilled: isRange
-                ? isSelectionStart || isSelectionEnd
-                : isSelected,
-            })}
-          >
-            {formattedDate}
-            {isToday && (
-              <span className="absolute bottom-0.5 size-1 rounded-full bg-current" />
+      }) => {
+        const isInRange =
+          isRange && isSelected && !isSelectionStart && !isSelectionEnd;
+
+        return (
+          <>
+            {isRange && isSelected && (
+              <span
+                className={bandStyles({
+                  endsLater:
+                    date.day === date.calendar.getDaysInMonth(date) &&
+                    !isSelectionEnd,
+                  isEnd: isSelectionEnd,
+                  isStart: isSelectionStart,
+                  startsEarlier: date.day === 1 && !isSelectionStart,
+                })}
+              />
             )}
-          </span>
-        </>
-      )}
+            <span
+              className={dayStyles({
+                isFilled: isSelected && !isInRange,
+                isInRange,
+              })}
+            >
+              {formattedDate}
+              {isToday && (
+                <span className="absolute bottom-0.5 size-1 rounded-full bg-current" />
+              )}
+            </span>
+          </>
+        );
+      }}
     </RACCalendarCell>
   );
 }
@@ -235,38 +254,40 @@ CalendarCell.displayName = "CalendarCell";
 
 const cellStyles = tv({
   base: [
-    "group/day relative flex cursor-pointer justify-center outline-0",
-    // keeps its ring above the days around it
+    "group/day",
+    "relative",
+    "flex justify-center",
+    "cursor-pointer outline-0",
     "focus-visible:z-1",
     "disabled:cursor-not-allowed",
     "outside-month:invisible",
   ],
 });
 
-// A day's part of the band behind the range. It ends at the edge of the day's circle where the range or a week starts
-// and ends, and fades out where the range goes on in another month.
+// A day's part of the band behind the range, which is round where the range or a week starts and ends, and fades out
+// where the range goes on in another month.
 const bandStyles = tv({
   base: [
     "absolute inset-0",
+    "bg-tint-md-contrast",
     "from-(--theme-default-bg-tint-md-contrast)",
-    "group-selected/day:bg-tint-md-contrast",
-    "group-selection-start/day:inset-s-0.5 group-selection-start/day:rounded-s-full",
-    "group-selection-end/day:inset-e-0.5 group-selection-end/day:rounded-e-full",
-    "in-[td:first-child]:inset-s-0.5 in-[td:first-child]:rounded-s-full",
-    "in-[td:last-child]:inset-e-0.5 in-[td:last-child]:rounded-e-full",
+    "in-[td:first-child]:inset-s-0.5",
+    "in-[td:first-child]:rounded-s-full",
+    "in-[td:last-child]:inset-e-0.5",
+    "in-[td:last-child]:rounded-e-full",
   ],
   variants: {
     endsLater: {
-      true: [
-        "group-selected/day:bg-transparent",
-        "group-selected/day:bg-linear-to-r group-selected/day:rtl:bg-linear-to-l",
-      ],
+      true: ["bg-transparent bg-linear-to-r", "rtl:bg-linear-to-l"],
+    },
+    isEnd: {
+      true: ["inset-e-0.5", "rounded-e-full"],
+    },
+    isStart: {
+      true: ["inset-s-0.5", "rounded-s-full"],
     },
     startsEarlier: {
-      true: [
-        "group-selected/day:bg-transparent",
-        "group-selected/day:bg-linear-to-l group-selected/day:rtl:bg-linear-to-r",
-      ],
+      true: ["bg-transparent bg-linear-to-l", "rtl:bg-linear-to-r"],
     },
   },
 });
@@ -274,28 +295,33 @@ const bandStyles = tv({
 // The circle around a day's number, filled for a date that's picked, and for the first and last of a range.
 const dayStyles = tv({
   base: [
-    "relative flex size-7.25 items-center justify-center rounded-full",
+    "relative",
+    "flex items-center justify-center",
+    "size-7.25",
     "text-xs tabular-nums",
+    "rounded-full",
+    "-outline-offset-2 outline-focus",
+    "group-hover/day:bg-tint-lo-contrast",
+    "group-pressed/day:bg-tint-md-contrast",
+    "group-focus-visible/day:outline-2",
     "group-data-today/day:font-semibold",
-    "outline-focus group-focus-visible/day:outline-2",
     "group-unavailable/day:line-through",
   ],
   variants: {
     isFilled: {
-      false: [
-        "text-hi-contrast -outline-offset-2",
-        "group-hover/day:bg-tint-lo-contrast",
-        "group-pressed/day:bg-tint-md-contrast",
-        "group-disabled/day:text-placeholder",
-        // on the band behind a range
-        "group-selected/day:group-hover/day:bg-tint-hi-contrast",
-        "group-selected/day:group-pressed/day:bg-tint-hi-contrast",
-      ],
+      false: ["text-hi-contrast", "group-disabled/day:text-placeholder"],
       true: [
-        // the ring goes outside, because the circle is nearly its color
-        "bg-accent-lo-contrast text-on-accent outline-offset-2",
+        "text-on-accent",
+        "bg-accent-lo-contrast",
+        "outline-offset-2",
         "group-hover/day:bg-accent-md-contrast",
         "group-pressed/day:bg-accent-hi-contrast",
+      ],
+    },
+    isInRange: {
+      true: [
+        "group-hover/day:bg-tint-hi-contrast",
+        "group-pressed/day:bg-tint-hi-contrast",
       ],
     },
   },

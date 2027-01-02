@@ -55,7 +55,6 @@ export function HomepageHero({ className }: { className?: string }) {
 const heroStyles = tv({
   base: [
     "relative h-[180px] w-[360px]",
-    // dots overlay
     "after:absolute after:inset-[-75%] after:-z-10",
     "after:bg-[radial-gradient(var(--theme-info-border-hi-contrast)_1px,transparent_1px)]",
     "after:bg-size-[16px_16px]",
@@ -65,11 +64,20 @@ const heroStyles = tv({
 
 function ChatMessages() {
   return (
-    <Card className="bg-base-raised/50 h-[180px] w-[360px] p-4 shadow-xl backdrop-blur-3xl">
+    <Card className={chatMessagesStyles()}>
       <ChatDefault />
     </Card>
   );
 }
+
+const chatMessagesStyles = tv({
+  base: [
+    "h-[180px] w-[360px]",
+    "p-4",
+    "shadow-xl",
+    "bg-base-raised/50 backdrop-blur-3xl",
+  ],
+});
 
 function ChatReactionControls() {
   return (
@@ -106,10 +114,10 @@ function ChatTextArea() {
         />
       </TextField>
       <div className="flex gap-2">
-        <TagButton className="bg-base-raised/20 w-6 px-1.5" excludeFromTabOrder>
+        <TagButton className="w-6 bg-base-raised/20 px-1.5" excludeFromTabOrder>
           <IconPlus />
         </TagButton>
-        <TagButton className="bg-base-raised/20 w-6 px-1.5" excludeFromTabOrder>
+        <TagButton className="w-6 bg-base-raised/20 px-1.5" excludeFromTabOrder>
           <IconPaperclip />
         </TagButton>
         <Button

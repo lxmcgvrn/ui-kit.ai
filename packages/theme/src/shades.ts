@@ -129,58 +129,32 @@ const BG_ACCENT_LO_CONTRAST: ShadeLightDark = {
   },
 };
 
+/**
+ * White, or nearly black on an accent color too light for white to have a contrast of 3:1.
+ */
+function textOnAccent(
+  mode: "dark" | "light",
+  tone: "muted" | "vibrant",
+): ShadeFn {
+  return (hsl) => {
+    const accent = BG_ACCENT_LO_CONTRAST[mode][tone](hsl);
+    const white = { ...hsl, l: 1, s: 0 };
+    if (wcagContrast(accent, white) < 3) {
+      return BG_BASE.dark[tone](hsl);
+    }
+
+    return white;
+  };
+}
+
 const TEXT_ON_ACCENT: ShadeLightDark = {
   dark: {
-    muted: (hsl) => {
-      const contrastRatio = wcagContrast(
-        BG_ACCENT_LO_CONTRAST.dark.muted(hsl),
-        TEXT_HI_CONTRAST.dark.muted(hsl),
-      );
-
-      if (contrastRatio < 2.5) {
-        return BG_BASE.dark.muted(hsl);
-      }
-
-      return TEXT_HI_CONTRAST.dark.muted(hsl);
-    },
-    vibrant: (hsl) => {
-      const contrastRatio = wcagContrast(
-        BG_ACCENT_LO_CONTRAST.dark.vibrant(hsl),
-        TEXT_HI_CONTRAST.dark.vibrant(hsl),
-      );
-
-      if (contrastRatio < 2.5) {
-        return BG_BASE.dark.vibrant(hsl);
-      }
-
-      return TEXT_HI_CONTRAST.dark.vibrant(hsl);
-    },
+    muted: textOnAccent("dark", "muted"),
+    vibrant: textOnAccent("dark", "vibrant"),
   },
   light: {
-    muted: (hsl) => {
-      const contrastRatio = wcagContrast(
-        BG_ACCENT_LO_CONTRAST.light.muted(hsl),
-        TEXT_HI_CONTRAST.dark.muted(hsl),
-      );
-
-      if (contrastRatio < 2.5) {
-        return BG_BASE.dark.muted(hsl);
-      }
-
-      return TEXT_HI_CONTRAST.dark.muted(hsl);
-    },
-    vibrant: (hsl) => {
-      const contrastRatio = wcagContrast(
-        BG_ACCENT_LO_CONTRAST.light.vibrant(hsl),
-        TEXT_HI_CONTRAST.dark.vibrant(hsl),
-      );
-
-      if (contrastRatio < 2.5) {
-        return BG_BASE.dark.vibrant(hsl);
-      }
-
-      return TEXT_HI_CONTRAST.dark.vibrant(hsl);
-    },
+    muted: textOnAccent("light", "muted"),
+    vibrant: textOnAccent("light", "vibrant"),
   },
 };
 

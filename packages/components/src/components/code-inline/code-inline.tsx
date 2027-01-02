@@ -1,6 +1,6 @@
 import type { ForwardedRef } from "react";
 
-import { twMerge } from "tailwind-variants";
+import { tv, twMerge } from "tailwind-variants";
 
 import { Highlighted } from "#highlighted";
 
@@ -35,9 +35,9 @@ export function CodeInline({
   return (
     <code
       className={twMerge(
-        "bg-tint-lo-contrast rounded-sm px-1 py-0.25",
-        "text-hi-contrast text-[92%]",
-        language != null && `language-${language}`,
+        codeInlineStyles({
+          className: language != null ? `language-${language}` : undefined,
+        }),
         className,
       )}
       dir="ltr"
@@ -52,3 +52,12 @@ export function CodeInline({
   );
 }
 CodeInline.displayName = "CodeInline";
+
+const codeInlineStyles = tv({
+  base: [
+    "px-1 py-0.25",
+    "text-[92%] text-hi-contrast",
+    "bg-tint-lo-contrast",
+    "rounded-sm",
+  ],
+});

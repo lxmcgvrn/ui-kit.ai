@@ -60,17 +60,18 @@ export function CodeBlock({
 }
 CodeBlock.displayName = "CodeBlock";
 
-// The empty text stops screen readers from reading the numbers out.
-const LINE_NUMBERS = "data-lines:before:content-[attr(data-lines)_/_'']";
-
 const codeBlockStyles = tv({
   base: [
-    "flex scrollbar-thin overflow-auto",
-    "text-hi-contrast font-mono text-sm",
-    "focus-ring rounded-sm",
-    // line numbers
-    "data-lines:before:text-placeholder data-lines:before:me-4 data-lines:before:text-end",
-    LINE_NUMBERS,
+    "flex",
+    "font-mono text-sm text-hi-contrast",
+    "rounded-sm",
+    "scrollbar-thin overflow-auto",
+    "focus-ring",
+    "data-lines:before:me-4",
+    "data-lines:before:text-end",
+    "data-lines:before:text-placeholder",
+    // the empty text stops screen readers from reading the numbers out
+    "data-lines:before:content-[attr(data-lines)/'']",
   ],
 });
 

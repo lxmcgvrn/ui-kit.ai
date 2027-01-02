@@ -39,7 +39,7 @@ export function ComponentPreviewTabs({
             <Tab id="preview">Preview</Tab>
             <Tab id="code">Code</Tab>
           </TabList>
-          <div className="border-lo-contrast flex items-center gap-0.5 border-b px-1.5">
+          <div className="flex items-center gap-0.5 border-b border-lo-contrast px-1.5">
             <TooltipTrigger>
               <LinkButton
                 aria-label="View source"
@@ -78,7 +78,6 @@ const previewStyles = tv({
   base: [
     "p-8 text-base max-sm:px-4",
     "flex items-center-safe justify-center",
-    // dots
     "bg-[radial-gradient(var(--theme-default-bg-tint-hi-contrast)_1px,transparent_1px)]",
     "bg-size-[16px_16px]",
     "data-inert:hidden",

@@ -218,13 +218,13 @@ test("allows overriding each part's styles with `className`", async () => {
   const copyButton = screen.getByRole("button", { name: "Copy to clipboard" });
   const visibilityButton = screen.getByRole("button", { name: "Hide" });
   await expect.element(field).toHaveClass("w-full");
-  await expect.element(clearButton).toHaveClass("transition-opacity");
+  await expect.element(clearButton).toHaveClass("px-1");
   await expect.element(copyButton).toHaveClass("px-1");
   await expect.element(visibilityButton).toHaveClass("px-1");
 
   await screen.rerender(
     parts({
-      clearButton: "transition-none",
+      clearButton: "px-2",
       copyButton: "px-2",
       field: "w-64",
       visibilityButton: "px-2",
@@ -233,8 +233,8 @@ test("allows overriding each part's styles with `className`", async () => {
 
   await expect.element(field).toHaveClass("w-64");
   await expect.element(field).not.toHaveClass("w-full");
-  await expect.element(clearButton).toHaveClass("transition-none");
-  await expect.element(clearButton).not.toHaveClass("transition-opacity");
+  await expect.element(clearButton).toHaveClass("px-2");
+  await expect.element(clearButton).not.toHaveClass("px-1");
   await expect.element(copyButton).toHaveClass("px-2");
   await expect.element(copyButton).not.toHaveClass("px-1");
   await expect.element(visibilityButton).toHaveClass("px-2");

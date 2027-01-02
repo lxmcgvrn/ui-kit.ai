@@ -7,6 +7,7 @@
   ],
   "tasks": {
     "//#check:eslint-root": {
+      "dependsOn": ["@ui-kit.ai/theme#gen"],
       "inputs": ["*.mjs", ".github/**"],
       "outputLogs": "new-only"
     },
@@ -16,6 +17,7 @@
     },
     "//#check:prettier": {
       "cache": false,
+      "dependsOn": ["@ui-kit.ai/theme#gen"],
       "outputLogs": "new-only"
     },
     "//#check:syncpack": {
@@ -29,6 +31,7 @@
     },
     "//#fix:prettier": {
       "cache": false,
+      "dependsOn": ["@ui-kit.ai/theme#gen"],
       "outputLogs": "new-only"
     },
     "@ui-kit.ai/theme#gen": {
@@ -71,7 +74,7 @@
       "outputLogs": "new-only"
     },
     "check:eslint": {
-      "dependsOn": ["^check:eslint"],
+      "dependsOn": ["^check:eslint", "@ui-kit.ai/theme#gen"],
       "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/eslint.config.mjs"],
       "outputLogs": "new-only"
     },
@@ -101,7 +104,7 @@
     },
     "fix:eslint": {
       "cache": false,
-      "dependsOn": ["^fix:eslint"],
+      "dependsOn": ["^fix:eslint", "@ui-kit.ai/theme#gen"],
       "outputLogs": "new-only"
     },
     "gen": {

@@ -4,12 +4,12 @@ import type { ForwardedRef, ReactNode } from "react";
 import type { InputProps as RACInputProps } from "react-aria-components";
 
 import { Input as RACInput } from "react-aria-components";
-import { tv, twMerge } from "tailwind-variants";
+import { tv } from "tailwind-variants";
 
 import type { TextField } from "../text-field/text-field";
 
 import { mergeClassName } from "../../lib/merge-class-name";
-import { fieldVariants } from "../../styles/field-variants";
+import { fieldStyles } from "../../styles/field";
 
 export interface InputProps extends RACInputProps {
   /**
@@ -33,21 +33,7 @@ export interface InputProps extends RACInputProps {
 export const Input = ({ icon, isBorderless, ref, ...props }: InputProps) => {
   return (
     <div className="relative inline-flex w-full items-center">
-      {icon != null ? (
-        <div
-          className={twMerge(
-            "text-placeholder text-sm",
-            // as wide as the field is tall, so that any icon is as far from the start as from the top
-            "w-8 in-data-field-group:w-7.5",
-            "absolute inset-y-0 left-0",
-            "flex items-center justify-center",
-            "pointer-events-none",
-            "svg-lh",
-          )}
-        >
-          {icon}
-        </div>
-      ) : null}
+      {icon != null ? <div className={iconStyles()}>{icon}</div> : null}
       <RACInput
         {...props}
         className={mergeClassName(
@@ -64,17 +50,27 @@ export const Input = ({ icon, isBorderless, ref, ...props }: InputProps) => {
 };
 Input.displayName = "Input";
 
+const iconStyles = tv({
+  base: [
+    "svg-lh",
+    "absolute inset-y-0 left-0",
+    "flex items-center justify-center",
+    "w-8",
+    "text-sm text-placeholder",
+    "pointer-events-none",
+    "in-data-field-group:w-7.5",
+  ],
+});
+
 const inputStyles = tv({
   base: [
     "w-full",
-    // A search input draws its own clear button, as a FieldButton.
     "[&::-webkit-search-cancel-button]:appearance-none",
     "[&::-webkit-search-decoration]:appearance-none",
   ],
-  extend: fieldVariants,
+  extend: fieldStyles,
   variants: {
     hasIcon: {
-      false: "",
       true: "pl-7.5",
     },
   },
