@@ -70,11 +70,11 @@ Tooltip.displayName = "Tooltip";
 
 const tooltipStyles = tv({
   base: [
-    "max-w-xs",
     "inline-flex items-center gap-1",
     "px-2 py-1",
-    "shadow-md",
+    "max-w-xs",
     "text-sm",
+    "shadow-md",
   ],
   extend: overlayStyles,
 });

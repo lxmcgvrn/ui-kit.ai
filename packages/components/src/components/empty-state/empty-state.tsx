@@ -75,9 +75,9 @@ EmptyState.displayName = "EmptyState";
 
 const emptyStateStyles = tv({
   base: [
-    "w-full",
     "flex flex-col items-center justify-center",
     "p-6",
+    "w-full",
     "text-center text-balance",
   ],
 });

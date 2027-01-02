@@ -26,11 +26,11 @@ ItemIcon.displayName = "ItemIcon";
 
 const itemIconStyles = tv({
   base: [
-    "size-8",
     "flex shrink-0 items-center justify-center",
-    "rounded-sm",
+    "size-8",
     "text-base text-lo-contrast",
     "bg-tint-hi-contrast",
+    "rounded-sm",
     "group-focus-visible/item:text-on-accent",
     "group-focus-visible/item:bg-accent-hi-contrast",
   ],

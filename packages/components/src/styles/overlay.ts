@@ -5,13 +5,13 @@ import { tv } from "tailwind-variants";
  */
 export const overlayStyles = tv({
   base: [
-    "translate-0",
     "[--origin-x:0] [--origin-y:0]",
-    "rounded-sm border border-lo-contrast",
+    "translate-0",
     "text-hi-contrast",
+    "bg-base-raised",
+    "rounded-sm border border-lo-contrast",
     "transform-gpu duration-150 ease-out",
     "motion-safe:transition-[opacity,translate]",
-    "bg-base-raised",
     "placement-left:[--origin-x:var(--spacing)]",
     "placement-right:[--origin-x:--spacing(-1)]",
     "placement-top:[--origin-y:var(--spacing)]",
@@ -21,9 +21,9 @@ export const overlayStyles = tv({
     "entering:opacity-0",
     "exiting:translate-x-(--origin-x)",
     "exiting:translate-y-(--origin-y)",
+    "exiting:opacity-0",
     "exiting:pointer-events-none",
     "exiting:ease-in",
-    "exiting:opacity-0",
     "forced-colors:bg-[Canvas]",
   ],
 });

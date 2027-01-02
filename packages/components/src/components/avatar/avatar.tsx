@@ -93,12 +93,12 @@ function replayEvents(img: HTMLImageElement | null) {
 
 const avatarStyles = tv({
   base: [
-    "size-12",
     "flex shrink-0 items-center justify-center",
-    "overflow-hidden",
-    "border-lo-contrast",
+    "size-12",
     "text-lo-contrast uppercase",
     "bg-tint-hi-contrast",
+    "border-lo-contrast",
+    "overflow-hidden",
   ],
   variants: {
     variant: {

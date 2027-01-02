@@ -38,12 +38,12 @@ Description.displayName = "Description";
 
 const descriptionStyles = tv({
   base: [
-    "w-fit",
     "block",
     "ms-(--choice-indent,0) mt-(--choice-gap,--spacing(2)) mb-1",
+    "w-fit",
     "text-sm font-normal text-lo-contrast",
     "cursor-default",
-    "group-disabled/field:cursor-not-allowed",
     "group-disabled/field:opacity-50",
+    "group-disabled/field:cursor-not-allowed",
   ],
 });

@@ -77,13 +77,13 @@ Alert.displayName = "Alert";
 
 const alertStyles = tv({
   base: [
-    "w-full",
     "flex items-center gap-3",
     "p-2 pl-3",
-    "rounded-lg border border-lo-contrast",
-    "shadow-xs",
+    "w-full",
     "text-sm text-lo-contrast",
     "bg-tint-hi-contrast",
+    "rounded-lg border border-lo-contrast",
+    "shadow-xs",
   ],
   extend: intentStyles,
 });

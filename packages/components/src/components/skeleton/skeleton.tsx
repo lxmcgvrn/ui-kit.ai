@@ -22,8 +22,8 @@ Skeleton.displayName = "Skeleton";
 const skeletonStyles = tv({
   base: [
     "h-4 max-w-full",
+    "bg-tint-hi-contrast",
     "rounded-sm",
     "motion-safe:animate-pulse",
-    "bg-tint-hi-contrast",
   ],
 });

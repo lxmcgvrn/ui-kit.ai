@@ -37,12 +37,12 @@ Label.displayName = "Label";
 
 const labelStyles = tv({
   base: [
-    "w-fit",
     "block",
     "mb-1",
+    "w-fit",
     "text-sm font-medium text-lo-contrast",
     "cursor-default",
-    "group-disabled/field:cursor-not-allowed",
     "group-disabled/field:opacity-50",
+    "group-disabled/field:cursor-not-allowed",
   ],
 });

@@ -208,8 +208,8 @@ NavigationTreeItemContent.displayName = "NavigationTreeItemContent";
 const chevronButtonStyles = tv({
   base: [
     "svg-lh",
-    "rounded-sm",
     "text-placeholder",
+    "rounded-sm",
     "focus-ring",
     "group-focus-visible/item:text-on-accent",
   ],

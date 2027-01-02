@@ -196,7 +196,7 @@ export function CalendarGrid({
 CalendarGrid.displayName = "CalendarGrid";
 
 const calendarGridStyles = tv({
-  base: ["size-fit", "border-separate border-spacing-x-0 border-spacing-y-0.5"],
+  base: ["border-separate border-spacing-x-0 border-spacing-y-0.5", "size-fit"],
 });
 
 const headerCellStyles = tv({
@@ -296,10 +296,10 @@ const bandStyles = tv({
 const dayStyles = tv({
   base: [
     "relative",
-    "size-7.25",
     "flex items-center justify-center",
-    "rounded-full",
+    "size-7.25",
     "text-xs tabular-nums",
+    "rounded-full",
     "-outline-offset-2 outline-focus",
     "group-hover/day:bg-tint-lo-contrast",
     "group-focus-visible/day:outline-2",
@@ -312,8 +312,8 @@ const dayStyles = tv({
       false: ["text-hi-contrast", "group-disabled/day:text-placeholder"],
       true: [
         "text-on-accent",
-        "outline-offset-2",
         "bg-accent-lo-contrast",
+        "outline-offset-2",
         "group-hover/day:bg-accent-md-contrast",
         "group-pressed/day:bg-accent-hi-contrast",
       ],

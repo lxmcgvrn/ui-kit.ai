@@ -34,17 +34,18 @@ blank lines:
    would also answer to one around it, so lint asks for a name.
 2. **At rest**, with a string for each of these, in this order:
    - **Icons**: `svg-lh`, which sizes the icons inside.
+   - **Variables**: those we set, such as `[--choice-gap:0px]`.
    - **Position**: `absolute`, `inset-0`, `z-10` and the like.
-   - **Size**: width, height, and their limits.
-   - **Layout**: flex and grid, and variables.
-   - **Overflow**: scrolling, scrollbars and clipping.
+   - **Layout**: flex and grid.
    - **Spacing**: margin and padding.
-   - **Edges**: border width and color, and corners.
-   - **Shadow**: `shadow-xs` and the like.
+   - **Size**: width, height, and their limits.
    - **Text**: size, weight, color, alignment and wrapping.
+   - **Background**: its color, and any fill, stroke or opacity.
+   - **Edges**: border width and color, and corners.
+   - **Overflow**: scrolling, scrollbars and clipping.
+   - **Shadow**: `shadow-xs` and the like.
    - **Interaction**: cursor, focus ring and text selection.
    - **Motion**: transitions, with `transform-gpu`, and animations.
-   - **Background**: its color, and any fill, stroke or opacity.
 3. **Variants**, such as `hover:`, with a string for each, in the order of
    Tailwind's CSS, where a later one usually wins. `not-first:` goes below `first:`.
 4. **Forced colors**, for people who replace a site's colors with their own.
@@ -54,11 +55,11 @@ blank lines:
 "svg-lh",
 "inline-flex items-center gap-1.5",
 "px-4 py-1.25",
-"rounded-sm border border-md-contrast",
 "text-sm font-medium text-lo-contrast",
+"bg-transparent",
+"rounded-sm border border-md-contrast",
 "cursor-pointer focus-ring",
 "duration-150 ease-out motion-safe:transition-colors",
-"bg-transparent",
 "hover:border-hi-contrast hover:bg-tint-lo-contrast",
 "disabled:cursor-not-allowed disabled:opacity-50",
 "has-data-[slot=slot-left]:pl-3",

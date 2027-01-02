@@ -49,7 +49,7 @@ export function Tabs(props: TabsProps) {
 Tabs.displayName = "Tabs";
 
 const tabsStyles = tv({
-  base: ["w-full", "flex"],
+  base: ["flex", "w-full"],
   variants: {
     orientation: {
       horizontal: "flex-col",
@@ -92,8 +92,8 @@ const tabListStyles = tv({
   base: [
     "group/tabs",
     "relative",
-    "max-w-full",
     "flex",
+    "max-w-full",
     "after:grow after:border-lo-contrast",
   ],
   variants: {
@@ -142,8 +142,8 @@ const tabStyles = tv({
     "relative isolate",
     "flex items-center",
     "px-5 py-2.75",
-    "border-lo-contrast",
     "text-sm font-medium whitespace-nowrap text-lo-contrast",
+    "border-lo-contrast",
     "cursor-pointer outline-0",
     "duration-150 ease-out motion-safe:transition-colors",
     "group-orientation-horizontal/tabs:border-b",
@@ -160,8 +160,8 @@ const tabStyles = tv({
     "disabled:cursor-not-allowed disabled:text-placeholder",
     "pressed:text-hi-contrast",
     "pressed:before:bg-tint-md-contrast",
-    "selected:border-(--theme-default-bg-accent-lo-contrast)",
     "selected:text-hi-contrast",
+    "selected:border-(--theme-default-bg-accent-lo-contrast)",
     "selected:disabled:text-lo-contrast",
     "forced-color-adjust-none",
   ],

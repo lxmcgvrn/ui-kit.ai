@@ -7,8 +7,8 @@ export const tagStyles = tv({
     "svg-lh",
     "inline-flex shrink-0 items-center justify-center gap-1.5",
     "px-3 py-px",
-    "rounded-full border",
     "text-center text-sm font-medium",
+    "rounded-full border",
     "focus-ring",
     "duration-150 ease-out motion-safe:transition-colors",
     "has-data-[slot=slot-left]:pl-1.5",
@@ -26,11 +26,11 @@ export const tagStyles = tv({
     },
     variant: {
       default: [
-        "border-md-contrast",
         "text-lo-contrast",
         "bg-tint-lo-contrast",
+        "border-md-contrast",
       ],
-      solid: ["border-md-contrast", "text-on-accent", "bg-accent-lo-contrast"],
+      solid: ["text-on-accent", "bg-accent-lo-contrast", "border-md-contrast"],
     },
   },
 });

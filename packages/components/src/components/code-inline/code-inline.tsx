@@ -56,8 +56,8 @@ CodeInline.displayName = "CodeInline";
 const codeInlineStyles = tv({
   base: [
     "px-1 py-0.25",
-    "rounded-sm",
     "text-[92%] text-hi-contrast",
     "bg-tint-lo-contrast",
+    "rounded-sm",
   ],
 });

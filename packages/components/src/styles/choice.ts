@@ -7,8 +7,8 @@ export const choiceFieldStyles = tv({
   base: [
     "group/field",
     // `Description` and `FieldError` read these variables
-    "flex flex-col [--choice-gap:0px]",
-    "[--choice-indent:--spacing(7)]",
+    "[--choice-gap:0px] [--choice-indent:--spacing(7)]",
+    "flex flex-col",
     "invalid:intent-error",
     "in-[[role=group],[role=radiogroup]]:mb-1",
     "in-[[role=group],[role=radiogroup]]:last-of-type:mb-2",
@@ -36,8 +36,8 @@ export const choiceButtonStyles = tv({
  */
 export const choiceBoxStyles = tv({
   base: [
-    "size-4",
     "flex shrink-0 items-center justify-center",
+    "size-4",
     "border border-md-contrast",
     "outline-offset-2 outline-focus",
     "duration-150 ease-out motion-safe:transition-colors",
@@ -47,10 +47,10 @@ export const choiceBoxStyles = tv({
     isChecked: {
       false: [
         "bg-base-raised",
-        "group-hover/choice:border-hi-contrast",
         "group-hover/choice:bg-tint-lo-contrast",
-        "group-pressed/choice:border-hi-contrast",
+        "group-hover/choice:border-hi-contrast",
         "group-pressed/choice:bg-tint-md-contrast",
+        "group-pressed/choice:border-hi-contrast",
       ],
       true: [
         "bg-accent-lo-contrast",

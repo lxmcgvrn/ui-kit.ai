@@ -63,9 +63,9 @@ CodeBlock.displayName = "CodeBlock";
 const codeBlockStyles = tv({
   base: [
     "flex",
-    "scrollbar-thin overflow-auto",
-    "rounded-sm",
     "font-mono text-sm text-hi-contrast",
+    "rounded-sm",
+    "scrollbar-thin overflow-auto",
     "focus-ring",
     // the empty text stops screen readers from reading the numbers out
     "data-lines:before:content-[attr(data-lines)/'']",

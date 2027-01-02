@@ -35,11 +35,11 @@ Card.displayName = "Card";
 const cardStyles = tv({
   base: [
     "relative",
-    "overflow-hidden",
-    "rounded-lg border border-lo-contrast",
-    "shadow-xs",
     "text-lo-contrast",
     "bg-base-raised",
+    "rounded-lg border border-lo-contrast",
+    "overflow-hidden",
+    "shadow-xs",
   ],
 });
 
@@ -84,7 +84,7 @@ const cardHeaderStyles = tv({
   },
   variants: {
     variant: {
-      bordered: ["min-h-12", "py-2", "border-b border-lo-contrast"],
+      bordered: ["py-2", "min-h-12", "border-b border-lo-contrast"],
       default: "my-4",
     },
   },

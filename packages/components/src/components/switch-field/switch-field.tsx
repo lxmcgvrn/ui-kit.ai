@@ -87,18 +87,18 @@ export function SwitchButton(props: SwitchButtonProps) {
 SwitchButton.displayName = "SwitchButton";
 
 const trackStyles = tv({
-  base: ["w-7", "justify-start", "px-px", "rounded-full"],
+  base: ["justify-start", "px-px", "w-7", "rounded-full"],
   extend: choiceBoxStyles,
 });
 
 const thumbStyles = tv({
   base: [
     "size-3",
-    "rounded-full",
     "text-lo-contrast",
+    "bg-current",
+    "rounded-full",
     "transform-gpu duration-150 ease-out",
     "motion-safe:transition-[color,translate]",
-    "bg-current",
     "group-selected/choice:translate-x-3",
     "group-selected/choice:text-on-accent",
     "rtl:group-selected/choice:-translate-x-3",

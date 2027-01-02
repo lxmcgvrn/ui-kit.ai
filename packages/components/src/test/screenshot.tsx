@@ -16,9 +16,9 @@ export const COLOR_SCHEMES = ["light", "dark"] as const;
 const cardStyles = tv({
   base: [
     "relative isolate",
-    "h-[270px] w-[480px]",
     "flex items-center-safe justify-center",
     "px-12 py-6",
+    "h-[270px] w-[480px]",
     "bg-base-raised",
     "after:absolute after:inset-3 after:-z-10",
     "after:bg-[radial-gradient(var(--theme-default-bg-tint-hi-contrast)_1px,transparent_1px)]",

@@ -64,7 +64,7 @@ const sliderStyles = tv({
   variants: {
     orientation: {
       horizontal: "grid",
-      vertical: ["w-fit", "flex flex-col items-center"],
+      vertical: ["flex flex-col items-center", "w-fit"],
     },
   },
 });
@@ -144,8 +144,8 @@ const sliderTrackStyles = tv({
   ],
   variants: {
     orientation: {
-      horizontal: ["h-4", "mx-2"],
-      vertical: ["h-40 w-4", "my-2"],
+      horizontal: ["mx-2", "h-4"],
+      vertical: ["my-2", "h-40 w-4"],
     },
   },
 });
@@ -190,13 +190,13 @@ SliderThumb.displayName = "SliderThumb";
 const thumbStyles = tv({
   base: [
     "size-4",
+    "text-on-accent",
+    "bg-current",
     "rounded-full border-2",
     "border-(--theme-default-bg-accent-lo-contrast)",
     "shadow-sm",
-    "text-on-accent",
     "focus-ring",
     "duration-150 ease-out motion-safe:transition-colors",
-    "bg-current",
     "hover:border-(--theme-default-bg-accent-md-contrast)",
     "dragging:border-(--theme-default-bg-accent-hi-contrast)",
   ],

@@ -41,10 +41,10 @@ export const collectionSubgridStyles = tv({
  */
 export const collectionPopoverStyles = tv({
   base: [
-    "max-h-[inherit]",
-    "scrollbar-thin overflow-auto",
     "p-1",
+    "max-h-[inherit]",
     "rounded-sm",
+    "scrollbar-thin overflow-auto",
   ],
   extend: collectionGridStyles,
 });
@@ -76,8 +76,8 @@ const collectionItemStyles = tv({
     "svg-lh",
     "items-center",
     "mb-px px-2",
-    "rounded-sm",
     "text-sm",
+    "rounded-sm",
     "cursor-default outline-0 select-none",
     "disabled:cursor-not-allowed disabled:opacity-50",
     "current:font-medium",

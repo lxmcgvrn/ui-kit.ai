@@ -55,16 +55,16 @@ Dialog.displayName = "Dialog";
 const dialogStyles = tv({
   base: [
     "relative",
+    "flex flex-col",
     "h-dvh max-h-dvh w-full max-w-dvw",
     "md:h-[unset] md:max-h-[inherit]",
-    "flex flex-col",
+    "text-left text-lo-contrast",
+    "bg-base-raised",
     "rounded-none border border-lo-contrast",
     "max-md:border-0",
     "md:rounded-lg",
     "md:shadow-2xl",
-    "text-left text-lo-contrast",
     "outline-0",
-    "bg-base-raised",
     "[[data-placement]>&]:p-4",
   ],
   variants: {
@@ -141,9 +141,9 @@ DialogContent.displayName = "DialogContent";
 const dialogContentStyles = tv({
   base: [
     "shrink grow",
-    "scrollbar-thin overflow-y-auto",
     "px-4 py-2",
     "text-sm",
+    "scrollbar-thin overflow-y-auto",
     "first:pt-4",
     "last:pb-4",
   ],
@@ -181,9 +181,9 @@ DialogFooter.displayName = "DialogFooter";
 
 const dialogFooterStyles = tv({
   base: [
-    "min-h-10",
     "flex shrink-0 items-center justify-between gap-2",
     "px-4 pt-2 pb-4",
+    "min-h-10",
     "first:pt-4",
   ],
 });
@@ -301,9 +301,9 @@ DialogModal.displayName = "DialogModal";
 const modalStyles = tv({
   base: [
     "relative",
+    "flex items-center justify-center",
     "h-dvh w-dvw",
     "md:size-auto md:max-h-[75dvh]",
-    "flex items-center justify-center",
     "transform-gpu duration-150 ease-out",
     "motion-safe:transition-transform",
     "md:entering:scale-95",
@@ -347,11 +347,11 @@ DialogModalOverlay.displayName = "DialogModalOverlay";
 const modalOverlayStyles = tv({
   base: [
     "fixed inset-0 z-50",
-    "h-dvh w-dvw",
     "flex items-center justify-center",
+    "h-dvh w-dvw",
     "text-center",
-    "duration-150 ease-out motion-safe:transition-opacity",
     "bg-overlay",
+    "duration-150 ease-out motion-safe:transition-opacity",
     "entering:opacity-0",
     "exiting:pointer-events-none exiting:opacity-0",
   ],

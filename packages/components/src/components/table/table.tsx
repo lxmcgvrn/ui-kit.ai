@@ -75,8 +75,8 @@ Table.displayName = "Table";
 const tableStyles = tv({
   base: [
     "group/table",
-    "w-full",
     "border-separate border-spacing-0",
+    "w-full",
     "focus:outline-0",
   ],
 });
@@ -135,8 +135,8 @@ Cell.displayName = "Cell";
 const cellStyles = tv({
   base: [
     "px-4 py-2",
-    "border-b border-lo-contrast",
     "text-sm",
+    "border-b border-lo-contrast",
     "focus-ring-inset",
     "group-last/row:border-b-0",
     "group-data-compact/table:first:pl-0",
@@ -236,8 +236,8 @@ const columnWrapperStyles = tv({
   base: [
     "group/column",
     "align-bottom",
-    "border-b border-lo-contrast",
     "text-lo-contrast",
+    "border-b border-lo-contrast",
     "cursor-default",
     "hover:cursor-pointer hover:text-hi-contrast",
     "[&:focus-within]:z-20",
@@ -384,8 +384,8 @@ const rowStyles = tv({
     "text-hi-contrast",
     "focus-ring-inset",
     "duration-150 ease-out motion-safe:transition-colors",
-    "hover:cursor-pointer hover:select-none",
     "hover:bg-tint-lo-contrast",
+    "hover:cursor-pointer hover:select-none",
     "disabled:cursor-not-allowed disabled:text-placeholder",
     "pressed:bg-tint-md-contrast",
     "selected:bg-tint-lo-contrast selected:select-none",

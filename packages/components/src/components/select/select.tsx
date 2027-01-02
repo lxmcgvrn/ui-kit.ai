@@ -165,9 +165,9 @@ SelectButton.displayName = "SelectButton";
 
 const selectButtonStyles = tv({
   base: [
-    "w-full",
     "flex items-center gap-2",
     "pr-2.5",
+    "w-full",
     "text-start",
     "cursor-pointer",
     "has-data-[slot=slot-left]:pl-2",

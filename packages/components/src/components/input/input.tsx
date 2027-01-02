@@ -54,8 +54,8 @@ const iconStyles = tv({
   base: [
     "svg-lh",
     "absolute inset-y-0 left-0",
-    "w-8",
     "flex items-center justify-center",
+    "w-8",
     "text-sm text-placeholder",
     "pointer-events-none",
     "in-data-field-group:w-7.5",

@@ -178,7 +178,8 @@ const createRule = (tailwind) => ({
     }
 
     /**
-     * The group that most of a class's properties are in, or -1 if there's none.
+     * The group that most of a class's properties are in, or -1 if there's none. A tie
+     * goes to the later one, such as to size for `sr-only`, which also sets spacing.
      * @param {string} name
      */
     function readGroup(name) {
@@ -189,7 +190,7 @@ const createRule = (tailwind) => ({
       const properties = readProperties(css);
       const counts = GROUPS.map((group) => countIn(group, properties));
       const most = Math.max(...counts);
-      return most === 0 ? -1 : counts.indexOf(most);
+      return most === 0 ? -1 : counts.lastIndexOf(most);
     }
 
     /**
@@ -292,7 +293,7 @@ const createRule = (tailwind) => ({
       group:
         "`{{name}}` sets CSS that isn't in a group. Add it to one in `class-order.mjs`.",
       order:
-        "Sort these classes, or run `eslint --fix`. Leave no blank lines. Start with a name, such as `group/row`. Then give each of these a string, in this order: icon size, position, size, layout, overflow, spacing, edges, shadow, text, interaction, motion, background. An edge's color goes with the edge, and a text's with the text. Then add the variants, with a string for each, and forced colors. Put `not-first:` and the like below their opposite, such as `first:`. Put `md:` and other widths in a string below the group they change. Split a variant of over 60 characters into the same groups.",
+        "Sort these classes, or run `eslint --fix`. Leave no blank lines. Start with a name, such as `group/row`. Then give each of these a string, in this order: icon size, variables, position, layout, spacing, size, text, background, edges, overflow, shadow, interaction, motion. An edge's color goes with the edge, and a text's with the text. Then add the variants, with a string for each, and forced colors. Put `not-first:` and the like below their opposite, such as `first:`. Put `md:` and other widths in a string below the group they change. Split a variant of over 60 characters into the same groups.",
     },
     schema: [],
     type: "layout",
@@ -424,42 +425,43 @@ function readProperties(nodes) {
 const GROUPS = [
   // icon: the size of the icons inside it, which no property tells apart
   [],
+  // variables: those that we set, rather than the theme's or Tailwind's
+  [/^--(?!theme|tw)/],
   // position: where it goes, and what it's above
   [
     /^(bottom|inset|isolation|left|position|right|rotate|scale|top)/,
     /^(translate|z-index)/,
   ],
-  // size
-  [/^(aspect|height|max-|min-|width)/],
-  // layout: how its content is laid out, and any variables
+  // layout: how its content is laid out
   [
     /^(clip|object|visibility)/,
     /^(align|border-(collapse|spacing)|column|display|flex|gap|grid|justify)/,
     /^(order|place-|row-gap|vertical-align)/,
-    /^--(?!theme|tw)/,
   ],
-  // overflow: what happens to content that doesn't fit
-  [/^(overflow|overscroll|scrollbar)/],
   // spacing: around and inside it
   [/^(margin|padding)/],
-  // edges
-  [/^border.*-(color|radius|style|width)$/],
-  // shadow
-  [/^box-shadow$/],
+  // size
+  [/^(aspect|height|max-|min-|width)/],
   // text
   [
-    /^(font|letter|line-height|list|overflow-wrap|white-space|word)/,
+    /^(font|letter|line-height|list|white-space|word)/,
     /^(-webkit-text-|color$|text)/,
   ],
-  // interaction: how it answers a pointer or keyboard
-  [/^(appearance|cursor|outline|pointer-events|resize|user-select)/],
-  // motion: what animates, and `transform-gpu`, which makes it smooth
-  [/^(animation|transform$|transition|will-change)/],
   // background, and anything else that paints it
   [
     /^(--theme|--tw-gradient|background|fill|filter|opacity|stroke)/,
     /^forced-color-adjust$/,
   ],
+  // edges
+  [/^border.*-(color|radius|style|width)$/],
+  // overflow: what happens to content that doesn't fit
+  [/^(overflow|overscroll|scrollbar)/],
+  // shadow
+  [/^box-shadow$/],
+  // interaction: how it answers a pointer or keyboard
+  [/^(appearance|cursor|outline|pointer-events|resize|user-select)/],
+  // motion: what animates, and `transform-gpu`, which makes it smooth
+  [/^(animation|transform$|transition|will-change)/],
 ];
 
 /**
