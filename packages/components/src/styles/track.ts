@@ -21,7 +21,8 @@ export const trackLayoutStyles = tv({
 export const trackStyles = tv({
   base: [
     "h-1.5",
-    "col-span-full overflow-hidden",
+    "col-span-full",
+    "overflow-hidden",
     "rounded-full",
     "bg-tint-hi-contrast",
     "forced-colors:border",

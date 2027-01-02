@@ -36,7 +36,8 @@ blank lines:
    - **Icons**: `svg-lh`, which sizes the icons inside.
    - **Position**: `absolute`, `inset-0`, `z-10` and the like.
    - **Size**: width, height, and their limits.
-   - **Layout**: flex and grid, overflow, and variables.
+   - **Layout**: flex and grid, and variables.
+   - **Overflow**: scrolling, scrollbars and clipping.
    - **Spacing**: margin and padding.
    - **Edges**: border width and color, corners and shadow.
    - **Text**: size, weight, color, alignment and wrapping.

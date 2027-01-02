@@ -139,7 +139,8 @@ DialogContent.displayName = "DialogContent";
 
 const dialogContentStyles = tv({
   base: [
-    "shrink grow scrollbar-thin overflow-y-auto",
+    "shrink grow",
+    "scrollbar-thin overflow-y-auto",
     "px-4 py-2",
     "text-sm",
     "first:pt-4",

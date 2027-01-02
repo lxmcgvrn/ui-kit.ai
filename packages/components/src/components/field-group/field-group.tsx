@@ -46,7 +46,8 @@ const fieldGroupStyles = tv({
   base: [
     "group/field",
     "relative",
-    "flex items-center overflow-hidden",
+    "flex items-center",
+    "overflow-hidden",
     "p-0",
     "has-data-field-group-segment:focus-visible:outline-0",
   ],

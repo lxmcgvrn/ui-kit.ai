@@ -60,14 +60,14 @@ export function CodeBlock({
 }
 CodeBlock.displayName = "CodeBlock";
 
-// The empty text stops screen readers from reading the numbers out.
-
 const codeBlockStyles = tv({
   base: [
-    "flex scrollbar-thin overflow-auto",
+    "flex",
+    "scrollbar-thin overflow-auto",
     "rounded-sm",
     "font-mono text-sm text-hi-contrast",
     "focus-ring",
+    // the empty text stops screen readers from reading the numbers out
     "data-lines:before:content-[attr(data-lines)/'']",
     "data-lines:before:me-4",
     "data-lines:before:text-end",

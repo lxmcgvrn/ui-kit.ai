@@ -98,7 +98,11 @@ const tabListStyles = tv({
   ],
   variants: {
     orientation: {
-      horizontal: ["scrollbar-none flex-row overflow-x-auto", "after:border-b"],
+      horizontal: [
+        "flex-row",
+        "scrollbar-none overflow-x-auto",
+        "after:border-b",
+      ],
       vertical: ["flex-col", "after:border-r"],
     },
   },

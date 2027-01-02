@@ -205,6 +205,11 @@ tester.run("class-order", classOrder as never, {
       ["relative", "h-dvh max-w-dvw", "flex flex-col"],
     ),
     invalid(
+      "puts what scrolls or clips an element below its layout",
+      ["p-1 flex scrollbar-thin overflow-auto", "items-center"],
+      ["flex items-center", "scrollbar-thin overflow-auto", "p-1"],
+    ),
+    invalid(
       "puts a variable with the layout",
       ["px-2 flex [--gap:0px]"],
       ["flex [--gap:0px]", "px-2"],
