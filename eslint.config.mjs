@@ -1,5 +1,5 @@
 import jsPlugin from "@eslint/js";
-import { createClassOrder } from "@ui-kit.ai/eslint-rules/class-order";
+import { classOrder } from "@ui-kit.ai/eslint-rules/class-order";
 import { moduleOrder } from "@ui-kit.ai/eslint-rules/module-order";
 import { transition } from "@ui-kit.ai/eslint-rules/transition";
 import eslintConfigPrettier from "eslint-config-prettier";
@@ -25,7 +25,7 @@ const COMPONENTS_CSS = path.resolve(
 /** The rules in `tooling/eslint-rules`. */
 const UI_KIT = {
   rules: {
-    "class-order": await createClassOrder(COMPONENTS_CSS),
+    "class-order": classOrder,
     "module-order": moduleOrder,
     transition,
   },
