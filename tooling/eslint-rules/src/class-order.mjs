@@ -281,7 +281,7 @@ const createRule = (tailwind) => ({
       group:
         "`{{name}}` sets CSS that isn't in a group. Add it to one in `class-order.mjs`.",
       order:
-        "Sort these classes, or run `eslint --fix`. Leave no blank lines. Start with a name, such as `group/row`. Then give each of these a string, in this order: icon size, position, size, layout, overflow, spacing, edges, text, interaction, motion, background. An edge's color goes with the edge, and a text's with the text. Then add the variants, with a string for each, and forced colors. Put `md:` and other widths in a string below the group they change. Split a variant of over 60 characters into the same groups.",
+        "Sort these classes, or run `eslint --fix`. Leave no blank lines. Start with a name, such as `group/row`. Then give each of these a string, in this order: icon size, position, size, layout, overflow, spacing, edges, shadow, text, interaction, motion, background. An edge's color goes with the edge, and a text's with the text. Then add the variants, with a string for each, and forced colors. Put `md:` and other widths in a string below the group they change. Split a variant of over 60 characters into the same groups.",
     },
     schema: [],
     type: "layout",
@@ -432,7 +432,9 @@ const GROUPS = [
   // spacing: around and inside it
   [/^(margin|padding)/],
   // edges
-  [/^box-shadow$/, /^border.*-(color|radius|style|width)$/],
+  [/^border.*-(color|radius|style|width)$/],
+  // shadow
+  [/^box-shadow$/],
   // text
   [
     /^(font|letter|line-height|list|overflow-wrap|white-space|word)/,

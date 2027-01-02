@@ -210,6 +210,11 @@ tester.run("class-order", classOrder as never, {
       ["flex items-center", "scrollbar-thin overflow-auto", "p-1"],
     ),
     invalid(
+      "puts a shadow below the edges",
+      ["text-sm rounded-sm border shadow-xs border-md-contrast"],
+      ["rounded-sm border border-md-contrast", "shadow-xs", "text-sm"],
+    ),
+    invalid(
       "puts a variable with the layout",
       ["px-2 flex [--gap:0px]"],
       ["flex [--gap:0px]", "px-2"],
@@ -257,9 +262,10 @@ tester.run("class-order", classOrder as never, {
       ],
       [
         "flex",
-        "shadow-lg rounded-full",
+        "rounded-full",
         "// eslint-disable-next-line no-undef -- over any color",
         "border-[#ffffff]",
+        "shadow-lg",
       ],
     ),
     invalid(

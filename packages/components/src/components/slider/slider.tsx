@@ -191,7 +191,8 @@ const thumbStyles = tv({
   base: [
     "size-4",
     "rounded-full border-2",
-    "border-(--theme-default-bg-accent-lo-contrast) shadow-sm",
+    "border-(--theme-default-bg-accent-lo-contrast)",
+    "shadow-sm",
     "text-on-accent",
     "focus-ring",
     "transition-colors ease-out",

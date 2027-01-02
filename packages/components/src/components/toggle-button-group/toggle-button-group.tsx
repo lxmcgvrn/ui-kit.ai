@@ -43,7 +43,8 @@ const toggleButtonGroupStyles = tv({
     "isolate",
     "w-fit",
     "flex",
-    "rounded-sm border border-md-contrast shadow-xs",
+    "rounded-sm border border-md-contrast",
+    "shadow-xs",
     "disabled:border-lo-contrast",
   ],
   variants: {

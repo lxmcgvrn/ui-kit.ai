@@ -39,7 +39,8 @@ blank lines:
    - **Layout**: flex and grid, and variables.
    - **Overflow**: scrolling, scrollbars and clipping.
    - **Spacing**: margin and padding.
-   - **Edges**: border width and color, corners and shadow.
+   - **Edges**: border width and color, and corners.
+   - **Shadow**: `shadow-xs` and the like.
    - **Text**: size, weight, color, alignment and wrapping.
    - **Interaction**: cursor, focus ring and text selection.
    - **Motion**: transitions and animations.

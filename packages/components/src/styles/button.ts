@@ -35,14 +35,16 @@ export const buttonStyles = tv({
     },
     variant: {
       primary: [
-        "border-md-contrast shadow-xs",
+        "border-md-contrast",
+        "shadow-xs",
         "text-on-accent",
         "bg-accent-lo-contrast",
         "hover:bg-accent-md-contrast",
         "pressed:bg-accent-hi-contrast",
       ],
       secondary: [
-        "border-md-contrast shadow-xs",
+        "border-md-contrast",
+        "shadow-xs",
         "text-lo-contrast",
         "bg-transparent",
         "hover:border-hi-contrast hover:bg-tint-lo-contrast",
