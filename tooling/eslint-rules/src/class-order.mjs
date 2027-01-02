@@ -12,7 +12,7 @@ import { join } from "node:path";
  * @property {string} name
  * @property {number} order Its place in Tailwind's CSS.
  * @property {string[]} path Its section, then its variants. Classes with the same path share a string.
- * @property {number} section Its group if it's at rest, or else one below them all.
+ * @property {number} section Its group if it's at rest, or else one of the sections below them all.
  */
 
 /**
@@ -123,21 +123,29 @@ const findString = (nodes, { loc, range }) =>
 
 /**
  * A class's variants, without `motion-safe`, so that a transition shares a string
- * with its duration.
+ * with its duration. Those that have a section come first, so that it holds together.
  * @type {(name: string) => string[]}
  */
 const readVariants = (name) =>
   (tailwind.parseCandidate(name)[0]?.variants ?? [])
     .map((variant) => tailwind.printVariant(variant))
     .filter((variant) => variant !== "motion-safe")
-    .toReversed();
+    .toReversed()
+    .toSorted((a, b) => Number(SECTION.test(b)) - Number(SECTION.test(a)));
+
+/** A variant with a section of its own, below the others. */
+const SECTION = /^(after|before|forced-colors)$/;
 
 /**
- * The group of a class at rest, or a section below them for one that isn't.
+ * The group of a class at rest, or a section below them for one that isn't: its
+ * variants, then `before` and `after`, then forced colors.
  * @type {(name: string, variants: string[]) => number}
  */
 function readSection(name, variants) {
   if (name.includes("forced-color")) {
+    return GROUPS.length + 2;
+  }
+  if (variants.some((variant) => SECTION.test(variant))) {
     return GROUPS.length + 1;
   }
   const isAtRest = variants.every((variant) => WIDTH.test(variant));
@@ -149,51 +157,40 @@ function readSection(name, variants) {
  * sets the CSS of several groups can be in one by its name, such as `truncate`.
  */
 const GROUPS = [
-  // name, such as `group/row`, which sets no CSS
-  /^$/,
+  // name, such as `group/row`, which sets no CSS, or `@container/main`
+  /^($|container-type)/,
   // icons
   /svg-lh/,
-  // variables, but not the theme's or Tailwind's
-  /^--(?!theme|tw)/,
+  // variables
+  /^--/,
   // position
-  /^(bottom|inset|isolation|left|position|right|rotate|scale|top|translate|z-index)/,
+  /^(backface|bottom|inset|isolation|left|perspective|position|right|rotate|scale|skew|top|transform-|translate|z-index)/,
   // layout
-  /^(align|border-(collapse|spacing)|clip|column|display|flex|gap|grid|justify|object|order|place|row-gap|vertical|visibility)/,
+  /^(align|border-(collapse|spacing)|break|caption|clear|column|display|flex|float|gap|grid|justify|object|order|place|row-gap|table|vertical|visibility)/,
   // spacing
-  /^(margin|padding)/,
+  /^(margin|padding|space)/,
   // size
-  /sr-only|^(aspect|height|max-|min-|width)/,
+  /sr-only|^(aspect|block-size|box-sizing|contain|field|height|inline-size|max-|min-|width|zoom)/,
   // text
-  /truncate|^(color|font|letter|line-height|list|text|white-space|word)/,
+  /line-clamp|truncate|^(color:|content(?!: var\(--tw)|font|hyphens|letter|line-height|list|overflow-wrap|tab-size|text|white-space|word)/,
   // background
-  /^(--theme|--tw-gradient|background|fill|filter|forced|opacity|stroke)/,
+  /^(accent|background|color-scheme|fill|forced|gradient|stroke)/,
   // edges
-  /^border/,
+  /^(border|box-decoration|divide)/,
   // overflow
-  /^(overflow|overscroll|scrollbar)/,
+  /^(overflow|overscroll|scroll)/,
   // shadow
-  /^box-shadow/,
+  /^(box-shadow|drop-shadow|ring|shadow)/,
+  // effects
+  /^(backdrop|filter|mask|mix|opacity)/,
   // interaction
-  /^(appearance|cursor|outline|pointer|resize|user-select)/,
+  /^(appearance|caret|cursor|outline|pan|pinch|pointer|resize|touch|user-select)/,
   // motion
-  /^(animation|transform|transition|will-change)/,
+  /^(animation|duration|ease|transform:|transition|will-change)/,
 ];
 
 /** A variant for a width of the screen or a container, such as `md` or `@max-lg`. */
 const WIDTH = /^@?((max|min)-.+|\d?xl|lg|md|sm)$/;
-
-/**
- * The group of the first line of its CSS that's in one. If none is, it comes first.
- * @type {(name: string) => number}
- */
-const readGroup = (name) =>
-  readCss(name)
-    .split("\n")
-    .map((line) => GROUPS.findIndex((group) => group.test(line.trim())))
-    .find((group) => group !== -1) ?? -1;
-
-/** @type {(name: string) => string} */
-const readCss = (name) => tailwind.candidatesToCss([name])[0]?.trim() ?? "";
 
 /**
  * Whether Tailwind knows a class, or it's a name for others to refer to, such as `group/row`.
@@ -201,6 +198,9 @@ const readCss = (name) => tailwind.candidatesToCss([name])[0]?.trim() ?? "";
  */
 const isKnown = ({ name }) =>
   /^(group|peer)(\/|$)/.test(name) || readCss(name) !== "";
+
+/** @type {(name: string) => string} */
+const readCss = (name) => tailwind.candidatesToCss([name])[0]?.trim() ?? "";
 
 /**
  * Gives the classes of each string, in order.
@@ -227,15 +227,30 @@ function groupByPath(classes, depth = 0) {
 }
 
 /**
- * Puts a variant such as `not-first` right below its opposite, if that's there.
- * @type {(variants: string[], variant: string) => number}
+ * Puts the states in `STATES` first, then the rest in Tailwind's order. A variant such
+ * as `not-first` goes right below its opposite, if that's there.
+ * @type {(steps: string[], step: string) => number}
  */
-function findPlace(variants, variant) {
-  const opposite = variant.replace(/^(group-|peer-)?not-/, "$1");
-  return opposite !== variant && variants.includes(opposite)
-    ? variants.indexOf(opposite) + 0.5
-    : variants.indexOf(variant);
+function findPlace(steps, step) {
+  const opposite = step.replace(/^(group-|peer-)?not-/, "$1");
+  const variant = steps.includes(opposite) ? opposite : step;
+  const state = STATES.findIndex((pattern) => pattern.test(variant));
+  return (
+    (state === -1 ? STATES.length : state) * steps.length +
+    steps.indexOf(variant) +
+    (variant === step ? 0 : 0.5)
+  );
 }
+
+/** The states that most controls have, in the order that people reach them. */
+const STATES = [
+  // the classes without another variant
+  /^$/,
+  /^(group-|peer-)?hover\b/,
+  /^(group-|peer-)?pressed\b/,
+  /^(group-|peer-)?focus\b/,
+  /^(group-|peer-)?disabled\b/,
+];
 
 /**
  * Splits a string that's too long into its groups, and then fills each string.
@@ -277,3 +292,18 @@ const print = (strings) =>
       return `${comments.join("")}${JSON.stringify(joinNames(classes))}`;
     })
     .join(",\n");
+
+/** Every class that Tailwind lists, for a test that each has a group. */
+export const readAllNames = () => tailwind.getClassList().map(([name]) => name);
+
+/**
+ * The group of the first line of its CSS that's in one. If none is, it comes first.
+ * Tailwind's own variables are named like the CSS that they're for.
+ * @type {(name: string) => number}
+ */
+export const readGroup = (name) =>
+  readCss(name)
+    .split("\n")
+    .map((line) => line.trim().replace(/^-(-tw(-inset)?|moz-osx|webkit)-/, ""))
+    .map((line) => GROUPS.findIndex((group) => group.test(line)))
+    .find((group) => group !== -1) ?? -1;

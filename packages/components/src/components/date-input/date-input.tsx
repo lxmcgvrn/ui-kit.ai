@@ -75,8 +75,8 @@ const segmentStyles = tv({
     "tabular-nums",
     "rounded-sm",
     "outline-0",
-    "placeholder-shown:text-placeholder",
     "focus:bg-accent-lo-contrast focus:text-on-accent",
+    "placeholder-shown:text-placeholder",
     "type-literal:px-0 type-literal:text-placeholder",
   ],
 });

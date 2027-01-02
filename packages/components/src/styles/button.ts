@@ -48,8 +48,8 @@ export const buttonStyles = tv({
         "border-md-contrast",
         "shadow-xs",
         "hover:border-hi-contrast hover:bg-tint-lo-contrast",
-        "focus-visible:border-hi-contrast",
         "pressed:border-hi-contrast pressed:bg-tint-md-contrast",
+        "focus-visible:border-hi-contrast",
       ],
       tertiary: [
         "text-inherit",

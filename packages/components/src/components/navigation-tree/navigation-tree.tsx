@@ -163,7 +163,7 @@ const itemStyles = tv({
       false: [
         "has-pressed:bg-tint-md-contrast",
         // `has-pressed:` alone is weaker than a row's hover
-        "hover:has-pressed:bg-tint-md-contrast",
+        "has-pressed:hover:bg-tint-md-contrast",
         "current:has-pressed:bg-tint-md-contrast",
       ],
       true: "has-pressed:bg-accent-hi-contrast",

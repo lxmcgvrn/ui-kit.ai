@@ -302,10 +302,10 @@ const dayStyles = tv({
     "rounded-full",
     "-outline-offset-2 outline-focus",
     "group-hover/day:bg-tint-lo-contrast",
+    "group-pressed/day:bg-tint-md-contrast",
     "group-focus-visible/day:outline-2",
     "group-data-today/day:font-semibold",
     "group-unavailable/day:line-through",
-    "group-pressed/day:bg-tint-md-contrast",
   ],
   variants: {
     isFilled: {

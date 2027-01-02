@@ -26,8 +26,8 @@ export const choiceButtonStyles = tv({
     "-mx-1 px-1",
     "text-sm font-medium text-hi-contrast",
     "cursor-pointer",
-    "invalid:intent-error",
     "disabled:cursor-not-allowed disabled:opacity-50",
+    "invalid:intent-error",
   ],
 });
 

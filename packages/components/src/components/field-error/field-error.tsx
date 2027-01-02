@@ -31,9 +31,9 @@ FieldError.displayName = "FieldError";
 
 const fieldErrorStyles = tv({
   base: [
+    "intent-error",
     "block",
     "ms-(--choice-indent,0) mt-1",
     "text-sm font-medium text-lo-contrast",
-    "intent-error",
   ],
 });

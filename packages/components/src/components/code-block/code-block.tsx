@@ -67,11 +67,11 @@ const codeBlockStyles = tv({
     "rounded-sm",
     "scrollbar-thin overflow-auto",
     "focus-ring",
-    // the empty text stops screen readers from reading the numbers out
-    "data-lines:before:content-[attr(data-lines)/'']",
     "data-lines:before:me-4",
     "data-lines:before:text-end",
     "data-lines:before:text-placeholder",
+    // the empty text stops screen readers from reading the numbers out
+    "data-lines:before:content-[attr(data-lines)/'']",
   ],
 });
 

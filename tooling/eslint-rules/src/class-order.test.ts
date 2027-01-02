@@ -1,8 +1,8 @@
 import { RuleTester } from "eslint";
 import { parser } from "typescript-eslint";
-import { describe, test } from "vitest";
+import { describe, expect, test } from "vitest";
 
-import { classOrder } from "./class-order.mjs";
+import { classOrder, readAllNames, readGroup } from "./class-order.mjs";
 
 RuleTester.describe = describe;
 RuleTester.it = test;
@@ -33,7 +33,7 @@ tester.run("class-order", classOrder as never, {
       [
         "transition-colors shadow-xs border-md-contrast bg-base truncate",
         "sr-only -mx-1 flex absolute [--gap:0px] svg-lh group/row",
-        "cursor-pointer overflow-auto border text-hi-contrast w-full px-2",
+        "cursor-pointer opacity-50 overflow-auto border text-hi-contrast w-full px-2",
       ],
       [
         "group/row",
@@ -48,14 +48,15 @@ tester.run("class-order", classOrder as never, {
         "border border-md-contrast",
         "overflow-auto",
         "shadow-xs",
+        "opacity-50",
         "cursor-pointer",
         "transition-colors",
       ],
     ),
     sorts(
       "puts a class that's in no group first, and apart from the rest",
-      ["flex", "[hyphens:auto]"],
-      ["[hyphens:auto]", "flex"],
+      ["flex", "[quotes:none]"],
+      ["[quotes:none]", "flex"],
     ),
     sorts(
       "keeps a transition with its duration, for people who allow motion",
@@ -78,6 +79,37 @@ tester.run("class-order", classOrder as never, {
         "selected:flex",
         "selected:pressed:flex",
         "[&:focus-within]:flex",
+      ],
+    ),
+    sorts(
+      "puts hover, pressed, focus and disabled above the other variants",
+      [
+        "first:flex disabled:flex focus-visible:flex group-pressed/row:flex",
+        "hover:flex group-disabled/row:flex pressed:flex group-hover/row:flex",
+      ],
+      [
+        "group-hover/row:flex",
+        "hover:flex",
+        "group-pressed/row:flex",
+        "pressed:flex",
+        "focus-visible:flex",
+        "group-disabled/row:flex",
+        "disabled:flex",
+        "first:flex",
+      ],
+    ),
+    sorts(
+      "keeps what `before` and `after` change together, below the other variants",
+      [
+        "hover:after:flex hover:before:flex before:absolute",
+        "selected:flex after:flex",
+      ],
+      [
+        "selected:flex",
+        "before:absolute",
+        "hover:before:flex",
+        "after:flex",
+        "hover:after:flex",
       ],
     ),
     sorts(
@@ -106,15 +138,15 @@ tester.run("class-order", classOrder as never, {
         "group-first/row:flex",
       ],
       [
+        "hover:first:flex",
+        "hover:not-first:flex",
+        "focus:flex",
+        "focus:not-last:flex",
         "group-first/row:flex",
         "group-not-first/row:flex",
         "first:flex",
         "first:hover:flex",
         "not-first:flex",
-        "hover:first:flex",
-        "hover:not-first:flex",
-        "focus:flex",
-        "focus:not-last:flex",
       ],
     ),
     sorts(
@@ -124,8 +156,16 @@ tester.run("class-order", classOrder as never, {
     ),
     sorts(
       "puts what changes in forced colors last",
-      ["forced-color-adjust-none", "disabled:forced-colors:flex", "open:flex"],
-      ["open:flex", "forced-color-adjust-none", "disabled:forced-colors:flex"],
+      [
+        "selected:pressed:forced-colors:flex selected:forced-colors:flex",
+        "forced-color-adjust-none before:flex",
+      ],
+      [
+        "before:flex",
+        "forced-color-adjust-none",
+        "selected:forced-colors:flex",
+        "selected:pressed:forced-colors:flex",
+      ],
     ),
     sorts(
       "splits a string of over 60 characters into its groups, and fills each string",
@@ -227,4 +267,10 @@ tester.run("class-order", classOrder as never, {
       name: "leaves classes outside `tv`",
     },
   ],
+});
+
+test("every class that Tailwind has is in a group", () => {
+  const names = readAllNames();
+  expect(names).toContain("flex");
+  expect(names.filter((name) => readGroup(name) === -1)).toEqual([]);
 });

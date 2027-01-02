@@ -88,11 +88,11 @@ const collectionItemStyles = tv({
     isFocusVisible: {
       false: [
         "text-lo-contrast",
-        "group-not-has-data-focus-visible/collection:hover:bg-tint-lo-contrast",
-        "current:bg-tint-lo-contrast",
+        "hover:group-not-has-data-focus-visible/collection:bg-tint-lo-contrast",
         "pressed:bg-tint-md-contrast",
-        // `pressed:` alone is weaker than the hover above
-        "hover:pressed:bg-tint-md-contrast",
+        // `pressed:` alone is weaker than the hover tint
+        "pressed:hover:bg-tint-md-contrast",
+        "current:bg-tint-lo-contrast",
         // a selected row keeps its weight, unlike the current page, because medium text is wider
         "selected:bg-tint-lo-contrast",
         "selected:pressed:bg-tint-md-contrast",
@@ -118,7 +118,7 @@ export const collectionListItemStyles = tv({
  * A row of a grid. The space between its parts is their margin, because a gap would also indent rows without an icon.
  */
 export const collectionGridItemStyles = tv({
-  base: [collectionSubgridStyles(), "space-x-2"],
+  base: ["col-span-full grid grid-cols-subgrid", "space-x-2"],
   extend: collectionItemStyles,
 });
 

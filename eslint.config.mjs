@@ -167,6 +167,16 @@ const RESTRICTED_SYNTAX = [
       "Leave out a value with no classes, or say what it looks like, such as `flex-row`.",
     selector: "CallExpression[callee.name='tv'] Property > Literal[value='']",
   },
+  {
+    message:
+      "Put only strings in a `tv` list. Take another component's styles with `extend`, and use a variant for a condition.",
+    selector: [
+      "ArrayExpression > :not(Literal, ObjectExpression)",
+      "Property[key.name!='extend'] > :not(ArrayExpression, Literal, ObjectExpression, TSSatisfiesExpression).value",
+    ]
+      .map((rest) => `CallExpression[callee.name='tv'] ${rest}`)
+      .join(),
+  },
 ];
 
 /** @type {import('eslint').Linter.Config} */

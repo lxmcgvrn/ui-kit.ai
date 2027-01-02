@@ -30,25 +30,28 @@ a poisoned one could end up in a release.
 Every list of classes has the same shape, and `eslint --fix` sorts it, with no
 blank lines:
 
-1. **Name**: `group/field`, which other elements' classes refer to. A plain `group`
-   would also answer to one around it, so lint asks for a name.
+1. **Name**: `group/field` or `@container/main`, which other classes refer to. A plain
+   `group` would also answer to one around it, so lint asks for a name.
 2. **At rest**, with a string for each of these, in this order:
    - **Icons**: `svg-lh`, which sizes the icons inside.
-   - **Variables**: those we set, such as `[--choice-gap:0px]`.
-   - **Position**: `absolute`, `inset-0`, `z-10` and the like.
+   - **Variables**: those we set, such as `[--choice-gap:0px]` or `intent-error`.
+   - **Position**: `absolute`, `inset-0`, `z-10`, and moving, turning or scaling.
    - **Layout**: flex and grid.
    - **Spacing**: margin and padding.
    - **Size**: width, height, and their limits.
    - **Text**: size, weight, color, alignment and wrapping.
-   - **Background**: its color, and any fill, stroke or opacity.
+   - **Background**: its color, and any fill or stroke.
    - **Edges**: border width and color, and corners.
    - **Overflow**: scrolling, scrollbars and clipping.
    - **Shadow**: `shadow-xs` and the like.
+   - **Effects**: opacity, blur, masks and blending.
    - **Interaction**: cursor, focus ring and text selection.
    - **Motion**: transitions, with `transform-gpu`, and animations.
-3. **Variants**, such as `hover:`, with a string for each, in the order of
-   Tailwind's CSS, where a later one usually wins. `not-first:` goes below `first:`.
-4. **Forced colors**, for people who replace a site's colors with their own.
+3. **Variants**, with a string for each: `hover:`, `pressed:`, `focus:` and `disabled:`,
+   then the rest in the order of Tailwind's CSS. `not-first:` goes below `first:`.
+4. **`before:` and `after:`**, with the variants that change them, as each is a box of
+   its own: `hover:before:` goes here.
+5. **Forced colors**, for people who replace a site's colors with their own.
 
 ```ts
 "group/row",
@@ -61,10 +64,10 @@ blank lines:
 "cursor-pointer focus-ring",
 "duration-150 ease-out motion-safe:transition-colors",
 "hover:border-hi-contrast hover:bg-tint-lo-contrast",
+"pressed:border-hi-contrast pressed:bg-tint-md-contrast",
 "disabled:cursor-not-allowed disabled:opacity-50",
 "has-data-[slot=slot-left]:pl-3",
 "has-data-[slot=slot-right]:pr-3",
-"pressed:border-hi-contrast pressed:bg-tint-md-contrast",
 "selected:bg-tint-md-contrast",
 "selected:pressed:bg-tint-hi-contrast",
 "forced-colors:border-[ButtonBorder]",
@@ -79,6 +82,10 @@ blank lines:
   `"md:rounded-lg"` right below `"rounded-none border"`.
 - **Keep a string to 60 characters.** A variant that's longer is split into the same
   groups, in the same order, as the classes at rest.
+- **Put only strings in a list**. Take another component's styles with `extend`, and use
+  a variant for a condition.
+- **Put the state that a string is for first**, such as `pressed:hover:` for a press that
+  has to win over a hover.
 - **Group every list in `tv`**, however short, such as `["w-full", "flex"]`. Classes
   that are all in one group are a plain string. Prettier sorts a plain `className`.
 - **Use `tv` for anything more**, such as a condition, an `intent` or another

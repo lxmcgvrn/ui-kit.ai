@@ -32,7 +32,7 @@ const linkStyles = tv({
     "focus-ring",
     "duration-150 ease-out motion-safe:transition-colors",
     "hover:underline",
-    "disabled:cursor-not-allowed disabled:text-placeholder",
     "pressed:underline pressed:decoration-current",
+    "disabled:cursor-not-allowed disabled:text-placeholder",
   ],
 });
