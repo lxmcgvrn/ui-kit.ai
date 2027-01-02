@@ -202,6 +202,10 @@ const javascript = {
   },
 };
 
+/** What a class that sets a color starts with. */
+const COLOR_UTILITY =
+  "(?:bg|border|caret|decoration|divide|fill|from|outline|ring|shadow|stroke|text|to|via)-";
+
 /** Classes that no file may use. A config that restricts more has to include them. */
 const RESTRICTED_CLASSES = [
   {
@@ -223,6 +227,12 @@ const RESTRICTED_CLASSES = [
     message:
       "Find what the class is losing to, and change that, instead of using `!`.",
     pattern: "(?:^|:)!|!$",
+  },
+  {
+    message:
+      "Use one of the theme's colors, which suit every theme, in light and dark.",
+    // Such as `text-[white]` or `border-t-[#fff]`, but not `forced-colors:bg-[Canvas]`.
+    pattern: String.raw`^(?!.*forced-colors:)(?:.*:)?${COLOR_UTILITY}(?:[a-z]+-)?\[(?:[A-Za-z]+\]|[^\]]*(?:#[\dA-Fa-f]{3}|(?:rgb|hsl|hwb|lab|lch|color|color-mix)a?\())`,
   },
 ];
 
@@ -274,7 +284,7 @@ const tailwindComponents = {
           {
             message: "Use one of the theme's colors as it is, without opacity.",
             // Such as `bg-base/50`, but not `text-sm/6`, which sets a line height.
-            pattern: String.raw`(?:^|:)(?!text-(?:xs|sm|base|lg|\d?xl)\/)(?:bg|border|caret|decoration|divide|fill|from|outline|ring|shadow|stroke|text|to|via)-[^:]+\/`,
+            pattern: String.raw`(?:^|:)(?!text-(?:xs|sm|base|lg|\d?xl)\/)${COLOR_UTILITY}[^:]+\/`,
           },
           {
             message:

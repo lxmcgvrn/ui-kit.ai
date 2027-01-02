@@ -13,6 +13,7 @@ const thumbStyles = tv({
   base: [
     "top-1/2",
     "size-6",
+    // eslint-disable-next-line better-tailwindcss/no-restricted-classes -- It's on a user's colors, not the theme's.
     "rounded-full border-3 border-[#ffffff] shadow-lg",
     "focus-ring",
   ],

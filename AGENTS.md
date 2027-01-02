@@ -107,8 +107,9 @@ more, so every control answers in the same way:
   changes every state, as in a checkbox, use a variant instead.
 - **Set the text color wherever you set a background**, such as `text-on-accent` on an
   accent. A background changes nothing else, so style each thing on it too.
-- **Use the theme's colors**, not opacity or a mix. Animate them with
-  `transition-colors ease-out`, and leave the duration to the theme.
+- **Use the theme's colors**, not one of your own, such as `text-[white]`, nor opacity
+  or a mix. Animate them with `transition-colors ease-out`, and leave the duration to
+  the theme.
 
 ## Documenting components
 

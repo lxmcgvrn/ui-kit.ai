@@ -103,7 +103,7 @@ const collectionItemStyles = tv({
         "selected:pressed:bg-tint-md-contrast",
       ],
       true: [
-        "text-[white]",
+        "text-on-accent",
         "bg-accent-lo-contrast",
 
         "pressed:bg-accent-hi-contrast",
@@ -136,7 +136,7 @@ const collectionItemTextStyles = tv({
     "py-1.25",
     "truncate text-hi-contrast",
 
-    "group-focus-visible/item:text-[white]",
+    "group-focus-visible/item:text-on-accent",
   ],
 });
 
